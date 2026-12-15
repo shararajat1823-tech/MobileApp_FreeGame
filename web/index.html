@@ -14,6 +14,93 @@ small{display:block;font-weight:500;margin-top:5px;font-size:13px}
 #area>*{min-width:0;min-height:0;padding:0;touch-action:none;border-radius:9px}
 #status{background:#242441;border-radius:12px;padding:13px;color:#98f7cf;font-weight:bold}
 footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;display:block}
+/* Ludo's table fills only the active game screen. */
+#ludo{
+ --gold:#ffdb64;--gap:clamp(6px,1.5dvh,16px);
+ position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;
+ font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;
+ background:radial-gradient(ellipse at 50% 38%,#3449a5 0%,#1a2d74 43%,#101947 83%,#0f153a);
+}
+#ludo:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(circle at 16px 31px,#94acff 1px,transparent 1.5px),radial-gradient(circle at 104px 69px,#97adff 1.3px,transparent 1.8px),radial-gradient(circle at 80px 9px,#647fff .7px,transparent 1.2px);
+ background-size:169px 157px,223px 205px,113px 99px}
+#ludo .table{
+ --space:calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
+ --board:min(100vw - 24px,100dvh - var(--space) - 290px - 4 * var(--gap),520px);
+ max-width:550px;margin:auto;position:relative;box-sizing:border-box;min-height:100%;
+ display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+ padding:calc(6px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));gap:var(--gap);
+}
+#ludo button{display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+#ludo button:disabled{opacity:1;cursor:default}
+#ludo .tools,#ludo .seats,#ludo .controls{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ludo .icon{width:46px;height:46px;border-radius:50%;background:linear-gradient(#4357a8,#273a80);box-shadow:inset 0 1px 2px #a8ceff88,0 3px 0 #0a123b,0 4px 8px #060c3529;border:1px solid #a2b6ff30}
+#ludo .icon:active,#ludo .gold:enabled:active{transform:translateY(2px)}
+#ludo .logo{width:144px;height:54px;overflow:visible;filter:drop-shadow(0 3px 0 #0a123b)}
+#ludo .seats{gap:5px;min-height:60px}
+#ludo .seat{display:flex;align-items:center;gap:7px;border-radius:32px 17px 17px 32px;padding:4px 7px 4px 4px;
+ background:linear-gradient(#253879,#152358);border:2px solid #7187c7;box-shadow:0 4px 0 #09164199;min-width:0}
+#ludo .seat.right{flex-direction:row-reverse;border-radius:17px 32px 32px 17px;padding:4px 4px 4px 7px}
+#ludo .seat.active{border-color:var(--gold);background:linear-gradient(110deg,var(--shade),#23295c 96%);box-shadow:0 0 14px #ffbb4259,0 3px 0 #9a560d}
+#ludo .portrait{width:clamp(34px,11.5vw,49px);border-radius:50%;background:var(--hue);border:2px solid #fff9;flex-shrink:0}
+#ludo .seat b{font-size:15px;text-shadow:0 2px 1px #0005}
+#ludo .progress{display:flex;gap:3px;margin:5px 0 0;justify-content:center}
+#ludo .progress i{width:8px;height:8px;border-radius:50%;background:#091538;box-shadow:inset 0 1px 2px #000,0 1px #fff5}
+#ludo .progress .done{background:#ffe478;box-shadow:0 0 5px #ffb121}
+#ludo .die{width:45px;height:45px;background:none;perspective:200px}
+#ludo .face{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;width:39px;height:39px;padding:5px;border-radius:10px;background:linear-gradient(150deg,white 40%,#d7e6ff);box-shadow:inset 1px 2px 2px white,0 3px 0 #91a1c6,0 5px 4px #0c113a8c;margin-bottom:3px}
+#ludo .face i{width:7px;height:7px;background:#263461;box-shadow:inset 0 2px 2px #081236;border-radius:50%}
+#ludo .die:enabled .face{animation:diceHint 1.7s ease-in-out infinite}
+#ludo .rolling .face{animation:tumble .5s ease-out}
+@keyframes tumble{0%{transform:rotate(0)}50%{transform:translateY(-7px) rotate(176deg) rotateX(43deg) scale(1.14)}100%{transform:rotate(360deg)}}
+@keyframes diceHint{50%{transform:translateY(-2px) rotate(7deg)}}
+#ludo .frame{width:100%;width:clamp(252px,var(--board),100%);padding:5px;flex:none;
+ background:linear-gradient(145deg,#fff,#c5d9ff 50%,#f7fcff);border-radius:5%;box-shadow:0 3px #90a8de,0 7px #415798,0 9px #0b1642,0 15px 25px #080d3a88;margin-bottom:6px}
+#ludo .board{position:relative;width:100%;aspect-ratio:1;isolation:isolate;touch-action:none}
+#ludo .surface{display:block;width:100%;border-radius:4%;background:#fff}
+#ludo .pawn{position:absolute;background:transparent;min-height:0;width:6.6667%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#ludo .pawn svg{position:absolute;width:90%;height:110%;bottom:0;overflow:visible;filter:drop-shadow(0 1.6px 1px #121a4d88)}
+#ludo .pawn.yard svg{width:134%;height:172%;bottom:-12%}
+#ludo .pawn.choice{z-index:4;pointer-events:auto}
+#ludo .pawn.choice:before{content:"";position:absolute;inset:6%;background:#fff6;border-radius:50%;box-shadow:0 0 0 2px white,0 0 0 3px #16295b,0 0 12px 5px #ffe342;animation:ringPulse 1s infinite alternate}
+#ludo .pawn.yard.choice:before{inset:-31%}
+#ludo .pawn .count{position:absolute;right:-14%;bottom:-5%;background:#122050;color:white;border:1px solid white;font:bold 10px/13px system-ui;border-radius:50%;width:15px;height:15px}
+#ludo .pawn.travelling{z-index:6}
+#ludo .pawn.travelling svg{animation:bounceStep .13s ease-out infinite}
+@keyframes bounceStep{50%{transform:translateY(-16%)}}
+@keyframes ringPulse{to{transform:scale(1.09);filter:brightness(1.3)}}
+#ludo .turn{font-weight:700;font-size:clamp(15px,4.4vw,18px);text-shadow:0 2px 2px #0004}
+#ludo .turn:before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;background:var(--hue);border:2px solid white;border-radius:50%;vertical-align:-1px}
+#ludo .pad{width:100%;display:grid;gap:12px}
+#ludo .gold{gap:9px;min-height:54px;flex:1;color:#542908;border-radius:19px;font-size:21px;font-weight:900;
+ background:linear-gradient(#fff09c,#ffcc38 55%,#ffb12a);box-shadow:inset 0 2px #fffbd3,0 4px #c66b0b,0 6px #652e14,0 9px 15px #060b3066;text-shadow:0 1px #fff6aa}
+#ludo .gold:disabled{background:linear-gradient(#40569e,#253782);color:#e7edff;box-shadow:inset 0 2px #6378b9,0 4px #0b163c;text-shadow:none;font-size:17px}
+#ludo .gold svg{transform:rotate(-15deg)}
+#ludo .mode{gap:6px;padding:0 9px;color:#dae4ff;background:#0c194566;border:1px solid #718ac055;border-radius:24px;font-size:14px}
+#ludo dialog{width:min(90vw,375px);background:linear-gradient(#2b428e,#172358);border:2px solid #728bd3;border-radius:26px;color:white;padding:20px;box-shadow:0 18px 80px #080a37aa;overflow:auto}
+#ludo dialog::backdrop{background:#080e35ba;backdrop-filter:blur(4px)}
+#ludo dialog h2{font-size:24px;margin:0}
+#ludo dialog p{min-height:0;text-align:left;font-size:16px;line-height:1.5;color:#e4ebff}
+#ludo dialog button:not(.icon){width:100%;margin-top:12px}
+#ludo dialog .option{background:#101d50;border:1px solid #6277b9}
+#ludo dialog .option.selected{border:2px solid var(--gold);color:var(--gold)}
+#ludo .spark{position:absolute;pointer-events:none;z-index:8;width:7px;height:9px;animation:burst .72s ease-out forwards}
+#ludo .win{display:block;width:100px;margin:10px auto}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(350deg);opacity:0}}
+@media(max-width:365px){
+ #ludo .seat{gap:4px}#ludo .seat b{font-size:13px}#ludo .progress i{width:6px;height:6px}
+ #ludo .icon{width:44px;height:44px}#ludo .mode{font-size:12px;padding:0 6px}
+}
+@media(max-height:680px){
+ #ludo{--gap:6px}#ludo .logo{height:44px}#ludo .table{--board:min(100vw - 24px,100dvh - var(--space) - 294px)}
+ #ludo .pad{gap:7px}#ludo .gold{min-height:48px}
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:560px){
+ #ludo .table{display:grid;max-width:950px;padding:8px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));grid-template-columns:min(47vw,100dvh - var(--space) - 30px) 1fr;gap:6px 14px}
+ #ludo .frame{grid-column:1;grid-row:1/5;width:100%}#ludo .seat{gap:3px}#ludo .portrait{width:32px}
+ #ludo .seat b{font-size:12px}#ludo .progress i{width:6px;height:6px}#ludo .gold{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#ludo *{animation:none!important}#ludo .spark{display:none}}
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -42,6 +129,7 @@ function home(){
 }
 function play(i,m=0){
  reset();current=i;mode=m;let [name,,,hint,start]=games[i]
+ if(start===ludo)return start()
  main.innerHTML='<header><button onclick="home()">‹ Home</button><h2>'+name+'</h2><button onclick="play(current,mode)">Retry</button></header><p>'+hint+'</p><div id=status>Ready</div><div id=area></div><footer></footer>'
  area=document.querySelector('#area');statusBar=document.querySelector('#status');foot=document.querySelector('footer');start()
 }
@@ -187,54 +275,358 @@ function brick(){
  area.onpointermove=e=>{let r=area.getBoundingClientRect();p=Math.max(36,Math.min(324,(e.clientX-r.left)*360/r.width));if(!active&&!ended){x=p;draw()}}
  area.onpointerdown=e=>{area.setPointerCapture(e.pointerId);if(!active&&!ended){active=true;step()}};draw()
 }
+// Ludo art uses a 600-unit board. Each of its 15 squares spans 40 units.
+function ludoBoard(colors, ring, safe, starts){
+ const star='<path d="M0 -14 4 -5 14 -4 6 3 9 13 0 8 -9 13 -6 3 -14 -4 -4 -5Z" stroke-linejoin="round" stroke-width="2"/>'
+ const defs=colors.map(([bright,base,dark],k)=>`
+  <linearGradient id="tile${k}" x2=".2" y2="1">
+   <stop stop-color="${bright}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/>
+  </linearGradient>
+  <radialGradient id="ball${k}" cx=".3" cy=".18" r=".85">
+   <stop stop-color="#fff"/><stop offset=".24" stop-color="${bright}"/><stop offset=".68" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/>
+  </radialGradient>
+  <linearGradient id="stem${k}">
+   <stop stop-color="${dark}"/><stop offset=".3" stop-color="${bright}"/><stop offset=".55" stop-color="${base}"/><stop offset=".95" stop-color="${dark}"/>
+  </linearGradient>
+  <g id="token${k}" stroke-linejoin="round">
+   <path d="M20 3a13 13 0 0 0-6 24l-5 10Q3 39 3 44C3 54 37 54 37 44Q37 39 31 37l-5-10A13 13 0 0 0 20 3Z" fill="${dark}" stroke="#fff" stroke-width="3"/>
+   <ellipse cx="20" cy="43" rx="17" ry="7.6" fill="url(#stem${k})"/>
+   <ellipse cx="20" cy="41" rx="16" ry="6" fill="${bright}"/>
+   <path d="M15 22Q15 31 7 40C7 46 33 46 33 40Q25 31 25 22Z" fill="url(#stem${k})"/>
+   <ellipse cx="20" cy="26" rx="7" ry="4" fill="${dark}"/>
+   <circle cx="20" cy="16" r="13" fill="url(#ball${k})"/>
+   <ellipse cx="15" cy="10" rx="5" ry="3.2" fill="white" opacity=".84" transform="rotate(-32 15 10)"/>
+   <path d="M8 43q9 5 23 1" stroke="white" stroke-width="1.4" opacity=".62" fill="none"/>
+  </g>`).join('')
+ const track=ring.map((p,i)=>{
+  const k=starts.indexOf(i), arrow=[45,6,19,32].indexOf(i)
+  let mark=''
+  if(safe.includes(i))mark=`<g fill="${k<0?'#91a2c4':'#fff'}" stroke="${k<0?'#6275a2':colors[k][2]}">${star}</g>`
+  if(arrow>=0)mark=`<path transform="rotate(${90*arrow})" d="M-13 -4H1V-13L14 0 1 13V4H-13Z" fill="${colors[arrow][1]}"/>`
+  return `<g transform="translate(${p%15*40+20} ${Math.floor(p/15)*40+20})"><rect x="-20" y="-20" width="40" height="40" fill="${k<0?'url(#porcelain)':'url(#tile'+k+')'}" stroke="#93a4c6" stroke-width="1.3"/>${mark}</g>`
+ }).join('')
+ // Rotate the red quadrant and home lane to keep all four paths symmetric.
+ const zones=colors.map(([bright,base,dark],k)=>{
+  const slots=range(4).map(i=>`<g transform="translate(${74+i%2*92} ${74+(i>>1)*92})">
+   <circle r="37" cy="2" fill="#fff"/><circle r="35" fill="${dark}"/><circle r="32" cy="2" fill="${base}"/>
+   <circle r="28" cy="4" fill="${bright}" opacity=".6"/><circle r="30" fill="#fff" opacity=".32"/>
+  </g>`).join('')
+  const lane=range(5).map(i=>`<g transform="translate(${60+i*40} 300)">
+   <rect x="-20" y="-20" width="40" height="40" fill="${base}" stroke="${dark}" stroke-width="1.2"/>
+   <path d="M-6 -9 4 0 -6 9" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  </g>`).join('')
+  return `<g transform="rotate(${90*k} 300 300)">
+   <rect width="240" height="240" fill="url(#tile${k})" stroke="${dark}" stroke-width="2"/>
+   <path d="M0 0H240L120 120H0Z" fill="white" opacity=".09"/>
+   <path d="M0 0 26 26M240 0 214 26M240 240 214 214M0 240 26 214" stroke="${dark}" stroke-width="2" opacity=".6"/>
+   <rect x="23" y="26" width="194" height="194" rx="38" fill="${dark}"/>
+   <rect x="23" y="21" width="194" height="194" rx="38" fill="url(#porcelain)" stroke="white" stroke-width="4"/>
+   ${slots}${lane}
+   <path d="M240 240 300 300 240 360Z" fill="${base}" stroke="${dark}" stroke-width="1.5"/>
+   <path d="M240 240 300 300H240Z" fill="white" opacity=".18"/>
+  </g>`
+ }).join('')
+ return `<svg class="surface" viewBox="0 0 600 600" aria-hidden="true">
+ <defs>${defs}
+  <linearGradient id="porcelain" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e6ecfb"/></linearGradient>
+  <linearGradient id="treasure" x2=".2" y2="1"><stop stop-color="#fff8a0"/><stop offset=".55" stop-color="#ffd534"/><stop offset="1" stop-color="#ff950d"/></linearGradient>
+  <g id="crown"><path d="M-17 9 -23 -11 -9 -4 0 -18 9 -4 23 -11 17 9Z M-16 15H16" fill="url(#treasure)" stroke="#9a5207" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M-17 9 -23 -11 -9 -4 0 -18 9 -4 23 -11 17 9Z M-16 15H16" fill="url(#treasure)" stroke="#ffe780" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M0 -6 4 0 0 6 -4 0Z" fill="#fa3046"/><g fill="#ffdf54"><circle cy="-18" r="3.5"/><circle cx="-23" cy="-11" r="3.5"/><circle cx="23" cy="-11" r="3.5"/></g>
+  </g>
+ </defs>${zones}${track}
+ <circle cx="300" cy="302" r="30" fill="#17245b" stroke="#ffde60" stroke-width="3"/>
+ <use href="#crown" x="300" y="302"/></svg>`
+}
+function ludoAvatar(k,cpu){
+ const face=cpu?`<path stroke="white" stroke-width="4" d="M32 8V20"/><circle cx="32" cy="9" r="5" fill="#ff5741"/>
+ <rect x="3" y="27" width="58" height="17" rx="6" fill="#4457b8"/><rect x="8" y="16" width="48" height="38" rx="13" fill="#d5eaff"/>
+ <rect x="8" y="16" width="48" height="33" rx="13" fill="white"/><rect x="13" y="22" width="38" height="24" rx="9" fill="#142453"/>
+ <path stroke="#5cf9fc" stroke-width="5" stroke-linecap="round" d="M23 30v5M41 30v5"/><path d="M28 39q4 4 8 0" fill="none" stroke="#5cf9fc" stroke-width="2"/>`:[
+ '<path d="M7 32 5 6 24 16Q32 13 40 16L59 6 57 32 62 41Q32 78 2 41Z" fill="#ff9729"/><path d="M10 14 12 26 19 19M54 14 52 26 45 19" fill="#802933"/><path d="M3 40Q19 34 32 45 45 34 61 40Q32 76 3 40" fill="#fff6d7"/><path d="M25 42Q32 39 39 42L32 49Z" fill="#342438"/>',
+ '<g fill="#9cee73"><circle cx="17" cy="24" r="13"/><circle cx="47" cy="24" r="13"/><ellipse cx="32" cy="39" rx="29" ry="20"/></g><path d="M19 43Q32 55 45 43" fill="none" stroke="#18384c" stroke-width="3"/>',
+ '<path fill="#ffe690" d="M4 9 22 20H42L60 9 57 36Q62 58 32 59 2 58 7 36Z"/><path d="M12 30h16m8 0h16" stroke="#f08c28" stroke-width="4"/><path d="M27 41H37L32 47Z" fill="#8a4256"/>',
+ '<ellipse cx="32" cy="36" rx="26" ry="29" fill="#152956"/><path fill="white" d="M9 42Q8 8 32 26 56 8 55 42Q31 75 9 42Z"/><path fill="#ffa31e" d="M24 40 32 36 40 40 32 47Z"/>'
+ ][k]+`<g fill="#15213d"><circle cx="20" cy="33" r="4"/><circle cx="44" cy="33" r="4"/></g><g fill="white"><circle cx="19" cy="32" r="1.5"/><circle cx="43" cy="32" r="1.5"/></g>`
+ return '<svg aria-hidden="true" class="portrait" viewBox="0 0 64 64">'+face+'</svg>'
+}
 function ludo(){
- options('vs CPU','2 players','3 players','4 players')
- const ring=[81,66,51,36,21,6,7,8,23,38,53,68,83,99,100,101,102,103,104,119,134,133,132,131,130,129,143,158,173,188,203,218,217,216,201,186,171,156,141,125,124,123,122,121,120,105,90,91,92,93,94,95],colors=['#e44863','#219765','#e5a111','#4177e3'],names=['Red','Green','Yellow','Blue'],players=mode<2?[0,2]:range(mode+1)
- let pieces=players.map(()=>[-1,-1,-1,-1]),turn=0,die=0,sixes=0,legal=[],busy=false
- const index=(k,v)=>([47,8,21,34][k]+v)%52,safe=[8,16,21,29,34,42,47,51]
- function cell(k,v,i){if(v<0)return [16,25,160,151][k]+i%2*3+(i>>1)*45
- if(v<51)return ring[index(k,v)]
- return [106,22,118,202][k]+(v-51)*[1,15,-1,-15][k]}
- let board=grid(15,()=>{});area.style.gap='0';area.style.background='#f4f2ff'
- board.forEach((b,i)=>{b.style.cssText='background:transparent;border-radius:0;font-size:12px;color:#191934'
- let x=i%15,y=Math.floor(i/15)
- if((x<6||x>8)&&(y<6||y>8))b.style.background=colors[y<6?(x<6?0:1):(x<6?3:2)]+'55'
- if(ring.includes(i)){b.style.border='1px solid #d5d3e3';if(safe.includes(ring.indexOf(i)))b.textContent='★'}
+ const ring=[81,66,51,36,21,6,7,8,23,38,53,68,83,99,100,101,102,103,104,119,134,133,132,131,130,129,143,158,173,188,203,218,217,216,201,186,171,156,141,125,124,123,122,121,120,105,90,91,92,93,94,95]
+ const starts=[47,8,21,34],safe=[8,16,21,29,34,42,47,51],index=(k,v)=>(starts[k]+v)%52
+ const colors=[['#ff8b80','#f3324c','#ae1037'],['#67ebad','#0ac577','#008359'],['#ffec6c','#ffbf0c','#de8105'],['#74d7ff','#2483fc','#2544c8']]
+ const names=['Red','Green','Yellow','Blue'],modes=['vs CPU','2 players','3 players','4 players']
+ const players=mode<2?[0,2]:range(mode+1),pieces=players.map(()=>[-1,-1,-1,-1])
+ const bot=()=>!mode&&turn===1, label=t=>mode?names[players[t]]:t?'CPU':'You'
+ let turn=0,die=0,sixes=0,legal=[],phase='ready',message='',muted=false
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const icons={
+  back:'M20 12H4m7-7-7 7 7 7',
+  sound:'M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q6 6 0 12',
+  mute:'M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5',
+  restart:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+  help:'M8 8a4 4 0 1 1 6 3.5Q12 13 12 15M12 19v.2',
+  close:'M6 6l12 12M6 18 18 6',
+  down:'M7 10l5 5 5-5',
+  roll:'M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3ZM8 8v.2m8-.2v.2M12 12v.2M8 16v.2m8-.2v.2'
+ }
+ const icon=id=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[id]}"/></svg>`
+ const logo=`<svg class="logo" viewBox="0 0 172 62" role="img" aria-label="Ludo">
+ <defs><linearGradient id="letters" x2="0" y2="1"><stop stop-color="#fffcba"/><stop offset=".44" stop-color="#ffe359"/><stop offset="1" stop-color="#ffad13"/></linearGradient>
+ <path id="word" d="M21 9H32V39H45V49H21Z M49 9H60V34Q60 40 65 40T70 34V9H81V34Q81 50 65 50T49 34Z M87 9H101Q119 9 119 29T101 49H87Z M98 19V39H101Q108 39 108 29T101 19Z M141 8Q158 8 158 29T141 50 124 29 141 8Z M141 18Q135 18 135 29T141 40 147 29 141 18Z" fill-rule="evenodd"/></defs>
+ <g transform="skewX(-6)" stroke-linejoin="round"><use href="#word" fill="#b64a17" stroke="#662b2a" stroke-width="6" y="4"/><use href="#word" fill="#ec791c" stroke="#ed8512" stroke-width="3" y="3"/><use href="#word" fill="url(#letters)" stroke="#fff5b7" stroke-width="1.6"/></g>
+ <path fill="#ffe368" d="M6 8 8 15 14 17 8 19 6 26 4 19 -2 17 4 15Z M165 28 167 36 174 38 167 40 165 48 163 40 156 38 163 36Z"/></svg>`
+ main.innerHTML=`<div id="ludo"><section class="table">
+  <div class="tools"><button class="icon back" aria-label="Back to games">${icon('back')}</button>${logo}<button class="icon audio"></button></div>
+  <div class="seats top"></div>
+  <div class="frame"><div class="board" role="group" aria-label="Ludo board">${ludoBoard(colors,ring,safe,starts)}</div></div>
+  <div class="seats bottom"></div>
+  <div class="pad">
+   <div class="turn" role="status"></div>
+   <div class="controls"><button class="icon restart" aria-label="New game or change players">${icon('restart')}</button><button class="gold roll"></button><button class="icon help" aria-label="How to play">${icon('help')}</button></div>
+  </div></section><dialog aria-labelledby="sheet-title"></dialog></div>`
+ const root=main.firstElementChild,find=s=>root.querySelector(s)
+ const board=find('.board'),sheet=find('dialog'),action=find('.roll'),status=find('.turn'),audio=find('.audio')
+ function sheetTitle(title){
+  sheet.innerHTML=`<div class="tools"><h2 id="sheet-title">${title}</h2><button aria-label="Close" class="icon">${icon('close')}</button></div>`
+  sheet.querySelector('button').onclick=()=>sheet.close()
+  sheet.showModal()
+ }
+ function setup(){
+  sheetTitle('New game')
+  let choice=mode
+  const options=modes.map((name,i)=>{
+   let b=btn(sheet,name,()=>{choice=i;options.forEach((o,j)=>o.classList.toggle('selected',i===j))})
+   b.className='option'+(mode===i?' selected':'');return b
+  })
+  btn(sheet,'Start new game',()=>play(0,choice)).className='gold'
+ }
+ find('.restart').onclick=setup
+ find('.back').onclick=()=>{
+  if(phase==='won'||pieces.every(row=>row.every(v=>v<0)))return home()
+  sheetTitle('Leave this game?')
+  sheet.insertAdjacentHTML('beforeend','<p>Your current match will end.</p>')
+  btn(sheet,'Keep playing',()=>sheet.close()).className='gold'
+  btn(sheet,'Leave game',home).className='option'
+ }
+ find('.help').onclick=()=>{
+  sheetTitle('How to play')
+  sheet.insertAdjacentHTML('beforeend',`<p>Roll a 6 to bring a pawn out. Tap a glowing pawn to move it. A single legal move plays automatically.</p>
+  <p>Follow the track clockwise. Land on a rival to send them back. Stars protect everyone.</p>
+  <p>Rolling a 6, capturing or reaching home earns another roll. Three sixes in a row lose the turn.</p>
+  <p>Bring all four pawns to the crown with exact rolls to win. Use ↻ to change players or restart.</p>`)
+  btn(sheet,'Got it',()=>sheet.close()).className='gold'
+ }
+ try{muted=localStorage.ludoMuted==='true'}catch{}
+ function showAudio(){
+  audio.innerHTML=icon(muted?'mute':'sound')
+  audio.setAttribute('aria-label',muted?'Turn on sound':'Mute sound')
+ }
+ function unlock(){
+  if(muted)return
+  try{
+   const ctx=ludo.audio||(ludo.audio=new (window.AudioContext||window.webkitAudioContext)())
+   if(ctx.state!=='running')ctx.resume().catch(()=>{})
+  }catch{}
+ }
+ function note(hz,duration=.09){
+  const ctx=ludo.audio
+  if(muted||!ctx||ctx.state!=='running')return
+  const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime
+  osc.type='triangle';osc.frequency.value=hz
+  gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(.13,t+.006)
+  gain.gain.exponentialRampToValueAtTime(.001,t+duration)
+  osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+duration)
+ }
+ audio.onclick=()=>{
+  muted=!muted;showAudio();unlock();note(740)
+  try{localStorage.ludoMuted=muted}catch{}
+ }
+ showAudio()
+ // Keep pending bot actions and rolls paused behind the modal.
+ function wait(fn,time){
+  later(()=>{
+   if(sheet.open)sheet.addEventListener('close',()=>{if(root.isConnected)fn()},{once:true})
+   else fn()
+  },time)
+ }
+ function face(b,d){
+  const dots=[[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]][d-1]
+  b.firstChild.innerHTML=dots.map(i=>'<i style="grid-area:'+Math.ceil(i/3)+'/'+((i-1)%3+1)+'"></i>').join('')
+  b.setAttribute('aria-label',b.dataset.name+' die, '+d)
+ }
+ const seats=players.map((k,t)=>{
+  let seat=document.createElement('div')
+  seat.className='seat'+(k===1||k===2?' right':'')
+  seat.style.setProperty('--hue',colors[k][1]);seat.style.setProperty('--shade',colors[k][2])
+  seat.innerHTML=ludoAvatar(k,!mode&&t===1)+'<div><b>'+label(t)+'</b><div class="progress"><i></i><i></i><i></i><i></i></div></div>'
+  const dice=btn(seat,'',()=>{if(t===turn&&!bot())roll()})
+  dice.className='die';dice.dataset.name=names[k];dice.innerHTML='<span class="face"></span>';face(dice,6)
+  const row=find(k<2?'.top':'.bottom')
+  if(k===3)row.prepend(seat);else row.append(seat)
+  return {seat,dice,progress:seat.querySelector('.progress')}
  })
- colors.forEach((color,k)=>{for(let v of [0,51,52,53,54,55])board[cell(k,v)].style.background=color+'aa'})
- board[112].textContent='🏆'
- let roll=btn(foot,'Roll 🎲',throwDie)
- function bot(){return !mode&&turn===1}
- function draw(){
- area.querySelectorAll('.piece').forEach(b=>b.remove())
- let stacks={}
- pieces.forEach((row,t)=>row.forEach((v,i)=>{
- let k=players[t],pos=cell(k,v,i),can=t===turn&&legal.includes(i)&&!bot()
- if(v===56)return
- if(stacks[pos]&&(!can||stacks[pos].can)){stacks[pos].b.textContent=++stacks[pos].n;return}
- let b=btn(area,'',()=>{if(can)move(i)})
- stacks[pos]={b,n:1,can};b.className='piece'
- b.style.cssText='position:absolute;border-radius:50%;width:6.6%;height:6.6%;font-size:12px;border:2px solid white;box-shadow:0 1px 4px #24243688;left:'+pos%15*100/15+'%;top:'+Math.floor(pos/15)*100/15+'%;background:'+colors[k]+(can?';outline:3px solid #191931;z-index:2;transform:scale(1.22)':'')
+ if(!players.includes(1)){
+  let b=btn(find('.top'),modes[mode],setup);b.className='mode';b.insertAdjacentHTML('beforeend',icon('down'))
+ }
+ if(!players.includes(3))find('.bottom').style.justifyContent='flex-end'
+ action.onclick=()=>{if(phase==='won')play(0,mode);else if(!bot())roll()}
+ // Centre positions in board units, with a separate finish point for each colour.
+ function point(k,v,i){
+  if(v<0)return [74+(k===1||k===2?360:0)+i%2*92,74+(k>=2?360:0)+(i>>1)*92]
+  if(v<51){const p=ring[index(k,v)];return [p%15*40+20,Math.floor(p/15)*40+20]}
+  const r=(56-v)*40+40
+  return [300+[-r,0,r,0][k],300+[0,-r,0,r][k]]
+ }
+ function place(b,[x,y]){
+  b.style.left=x/6+'%';b.style.top=y/6+'%'
+ }
+ const pawns=players.map((k,t)=>range(4).map(i=>{
+  let b=btn(board,'',()=>{if(turn===t&&!bot())move(i)})
+  b.innerHTML=`<svg aria-hidden="true" viewBox="0 0 40 54"><use href="#token${k}"/></svg><span></span>`
+  return b
  }))
- roll.disabled=busy||bot()||!!die
- roll.style.background=colors[players[turn]]
- say(names[players[turn]]+' · '+pieces[turn].filter(v=>v===56).length+'/4 home'+(die?' · Rolled '+die:bot()?' · Thinking…':' · Roll'))
+ // Extend the touch target into nearby empty space without covering adjacent pawns.
+ board.onclick=e=>{
+  if(phase!=='choose'||e.target.closest('.pawn'))return
+  let nearest,limit=24
+  for(const b of pawns[turn]){
+   if(b.disabled)continue
+   const r=b.getBoundingClientRect()
+   const d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
+   if(d<limit){nearest=b;limit=d}
+  }
+  nearest?.click()
  }
- function advance(extra){if(!extra){turn=(turn+1)%players.length;sixes=0}legal=[];die=0;busy=false;draw();if(bot())later(throwDie,600)}
- function throwDie(){
- die=1+rand(6);sixes=die===6?sixes+1:0
- legal=range(4).filter(i=>{let v=pieces[turn][i];return sixes<3&&(v<0?die===6:v+die<=56)})
- busy=true;draw()
- if(!legal.length)later(()=>advance(false),700)
- else if(bot()||legal.length===1)later(()=>move(pick(legal)),450)
+ // One visible pawn per colour per cell, with a count for friendly stacks.
+ function draw(moving=-1){
+  const stacks=new Map(),ready=phase==='ready'&&!bot(),winner=phase==='won'
+  pieces.forEach((row,t)=>{
+   const {seat,dice,progress}=seats[t],homeCount=row.filter(v=>v===56).length
+   seat.classList.toggle('active',t===turn)
+   dice.disabled=!ready||t!==turn
+   progress.setAttribute('aria-label',homeCount+' of 4 home')
+   Array.from(progress.children).forEach((dot,i)=>dot.classList.toggle('done',i<homeCount))
+   row.forEach((v,i)=>{
+    const b=pawns[t][i],pos=point(players[t],v,i),key=pos.join()
+    b.disabled=true;b.style.display='none'
+    if(v===56||t===turn&&i===moving)return
+    if(!stacks.has(key))stacks.set(key,new Map())
+    const group=stacks.get(key)
+    if(!group.has(t))group.set(t,{t,i,v,pos,count:0})
+    group.get(t).count++
+   })
+  })
+  for(const group of stacks.values()){
+   Array.from(group.values()).forEach(({t,i,v,pos,count},j)=>{
+    const k=players[t],b=pawns[t][i],can=phase==='choose'&&!bot()&&t===turn&&legal.includes(i)
+    b.disabled=!can;b.className='pawn'+(v<0?' yard':'')+(can?' choice':'')
+    b.style.display='flex'
+    b.style.transform='translate(-50%,-50%)'
+    if(group.size>1){
+     pos[0]+=j%2?9:-9
+     if(group.size>2)pos[1]+=j<2?-9:9
+     b.style.transform+=' scale(.68)'
+    }
+    place(b,pos)
+    b.setAttribute('aria-label',names[k]+' pawn '+(i+1)+(v<0?' in base':' at step '+v)+(count>1?', stack of '+count:''))
+    b.lastChild.className=count>1?'count':''
+    b.lastChild.textContent=count>1?count:''
+   })
+  }
+  const who=mode?label(turn)+'’s turn':bot()?'CPU’s turn':'Your turn'
+  status.style.setProperty('--hue',colors[players[turn]][1])
+  status.textContent=message||who+(pieces[turn].every(v=>v<0)?' · Roll a 6 to start':'')
+  action.disabled=!ready&&!winner
+  action.innerHTML=winner?'Play again':ready?icon('roll')+'Roll dice':phase==='rolling'?'Rolling…':phase==='choose'?'Tap a pawn':bot()?'CPU playing…':phase==='moving'?'Moving…':'Next turn…'
  }
- function move(i){
- if(!legal.includes(i))return
- let a=pieces[turn],v=a[i]=a[i]<0?0:a[i]+die,captured=false
- let idx=index(players[turn],v)
- if(v<=50&&!safe.includes(idx))pieces.forEach((row,t)=>{if(t!==turn)row.forEach((u,j)=>{if(u>=0&&u<=50&&index(players[t],u)===idx){row[j]=-1;captured=true}})})
- if(a.every(u=>u===56)){draw();return finish(names[players[turn]]+' wins!')}
- advance(die===6||captured||v===56)
+ function burst(pos,n){
+  if(reduced)return
+  for(let i=0;i<n;i++){
+   const el=document.createElement('span'),a=i*Math.PI*2/n,r=n>20?55+rand(105):20+rand(32)
+   el.className='spark';place(el,pos)
+   el.style.background=['#fff799','#ff5959','#65e5ff','#ffaf19','#fff'][i%5]
+   el.style.setProperty('--x',Math.cos(a)*r+'px');el.style.setProperty('--y',Math.sin(a)*r+'px')
+   board.append(el);later(()=>el.remove(),750)
+  }
+ }
+ function advance(extra){
+  if(!extra){turn=(turn+1)%players.length;sixes=0}
+  legal=[];die=0;phase='ready';message=extra?(bot()?'CPU rolls again':mode?label(turn)+' rolls again':'Roll again!'):''
+  draw()
+  if(bot())wait(roll,560)
+ }
+ function roll(){
+  if(phase!=='ready'||sheet.open)return
+  if(!bot())unlock()
+  phase='rolling';message=bot()?'CPU rolling…':'Rolling…'
+  const dice=seats[turn].dice
+  dice.classList.add('rolling')
+  die=rand(6)+1;draw()
+  function tumble(n){
+   if(n>0){
+    face(dice,1+(die+n)%6);note(200+n*45,.055)
+    wait(()=>tumble(n-1),65);return
+   }
+   dice.classList.remove('rolling');face(dice,die);note(die===6?880:540)
+   sixes=die===6?sixes+1:0
+   legal=range(4).filter(i=>{let v=pieces[turn][i];return sixes<3&&(v<0?die===6:v+die<=56)})
+   const auto=bot()||legal.length===1
+   phase=legal.length&&!auto?'choose':'waiting'
+   message=sixes===3?'Three sixes · Turn lost':label(turn)+' rolled '+die+(!legal.length?' · No move':'')
+   draw()
+   if(!legal.length)wait(()=>advance(false),850)
+   else if(auto)wait(()=>move(pick(legal),true),390)
+  }
+  tumble(reduced?0:7)
+ }
+ function move(i,auto=false){
+  if(phase!==(auto?'waiting':'choose')||!legal.includes(i)||sheet.open)return
+  const k=players[turn],a=pieces[turn],from=a[i],v=from<0?0:from+die
+  phase='moving';legal=[];draw(i)
+  const pawn=pawns[turn][i],stepMs=reduced?0:130
+  pawn.lastChild.className='';pawn.lastChild.textContent=''
+  pawn.style.display='flex';pawn.className='pawn travelling';pawn.style.transform='translate(-50%,-50%)'
+  place(pawn,point(k,from,i))
+  function step(p){
+   pawn.style.transition='left '+stepMs+'ms linear,top '+stepMs+'ms linear'
+   place(pawn,point(k,p,i));note(365+(p-from)*42,.07)
+   wait(()=>p===v?land():step(p+1),stepMs)
+  }
+  function land(){
+   pawn.style.transition='';a[i]=v
+   const idx=index(k,v),taken=[]
+   if(v<=50&&!safe.includes(idx))pieces.forEach((row,t)=>{
+    if(t!==turn)row.forEach((u,j)=>{
+     if(u>=0&&u<=50&&index(players[t],u)===idx){taken.push([t,j]);row[j]=-1}
+    })
+   })
+   draw()
+   if(a.every(u=>u===56))return victory()
+   if(taken.length){
+    message=label(turn)+(mode||bot()?' captures!':' capture!');draw()
+    burst(point(k,v,i),16);note(310);later(()=>note(180),120)
+    if(!reduced)taken.forEach(([t,j])=>{
+     const [x,y]=point(k,v,i),[tx,ty]=point(players[t],-1,j),s=board.clientWidth/600
+     pawns[t][j].animate([{transform:'translate(-50%,-50%) translate('+(x-tx)*s+'px,'+(y-ty)*s+'px) scale(.7)'},{transform:'translate(-50%,-50%)'}],{duration:480,easing:'ease-out'})
+    })
+   }else if(v===56||from<0){
+    burst(point(k,v,i),12);note(660);later(()=>note(880),100)
+    if(v===56){message='Pawn home!';draw()}
+   }
+   wait(()=>advance(die===6||taken.length||v===56),taken.length||v===56?720:180)
+  }
+  wait(()=>step(reduced?v:from+1),20)
+ }
+ function victory(){
+  phase='won';message=label(turn)+(mode||bot()?' wins!':' win!');draw()
+  burst([300,300],58)
+  ;[523,659,784,1047,1318].forEach((hz,i)=>later(()=>note(hz,.25),i*110))
+  wait(()=>{
+   sheetTitle(message)
+   sheet.insertAdjacentHTML('beforeend','<svg class="win" viewBox="-30 -28 60 56" aria-hidden="true"><use href="#crown"/></svg>All four pawns are home!')
+   btn(sheet,'Play again',()=>play(0,mode)).className='gold'
+   btn(sheet,'Back to games',home).className='option'
+  },780)
  }
  draw()
 }
