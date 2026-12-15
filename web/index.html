@@ -8,7 +8,7 @@ button,select{border:none;border-radius:14px;color:white;background:#343453;font
 button:active{filter:brightness(1.35)}button:disabled{opacity:.6}
 .list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{text-align:left;padding:16px;background:linear-gradient(135deg,var(--c),#252343);border:1px solid #ffffff26;border-radius:22px;font-size:17px}
-.card b{display:block;font-size:36px;margin-bottom:12px}.card:first-child{grid-column:span 2;background:#193565;font-size:25px}.card:first-child b{float:right;font-size:58px;transform:rotate(12deg);margin:0 12px}
+.card b{display:block;font-size:36px;margin-bottom:12px}.card:first-child{grid-column:span 2;background:linear-gradient(120deg,#7443f7,#4430a2);font-size:25px}.card:first-child b{float:right;font-size:58px;transform:rotate(12deg);margin:0 12px}
 small{display:block;font-weight:500;margin-top:5px;font-size:13px}
 #area{display:grid;position:relative;gap:4px;margin:14px auto;width:100%;aspect-ratio:1;touch-action:none}
 #area>*{min-width:0;min-height:0;padding:0;touch-action:none;border-radius:9px}
@@ -16,11 +16,14 @@ small{display:block;font-weight:500;margin-top:5px;font-size:13px}
 footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;display:block}
 /* Ludo's table fills only the active game screen. */
 #ludo{
- --navy:#10244a;--panel:#1b3766;--line:#5273a4;--gold:#ffcf3c;--gap:clamp(6px,1.5dvh,16px);
+ --gold:#ffdb64;--gap:clamp(6px,1.5dvh,16px);
  position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;
  font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;
- background:var(--navy);color:white;-webkit-text-size-adjust:100%;
+ background:radial-gradient(ellipse at 46% 35%,#238468,#0e503e 54%,#052e28 93%);
+ color:#fff8dc;-webkit-text-size-adjust:100%;
 }
+#ludo:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.21;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0H160V160H0Z' filter='url(%23f)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
 #ludo .table{
  --space:calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
  --board:min(90%,.9 * (100dvh - var(--space) - 290px - 4 * var(--gap)),468px);
@@ -32,23 +35,19 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo button{display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
 #ludo button:disabled{opacity:1;cursor:default}
 #ludo .tools,#ludo .seats,#ludo .controls{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
-#ludo .icon{width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--line)}
-#ludo button:active{filter:none}
-#ludo button:focus-visible{outline:3px solid #65dfff;outline-offset:2px}
+#ludo .icon{width:46px;height:46px;border-radius:50%;background:linear-gradient(#296451,#0a372d);box-shadow:inset 0 1px 2px #ffefaa69,0 3px 0 #041f1a,0 4px 8px #060c3529;border:1px solid #d1b46d99}
 #ludo .icon:active,#ludo .gold:enabled:active{transform:translateY(2px)}
-#ludo .logo{width:122px;height:46px;overflow:visible}
+#ludo .logo{width:122px;height:46px;overflow:visible;filter:drop-shadow(0 3px 0 #082719)}
 #ludo .seats{gap:5px;min-height:48px}
 #ludo .seat{display:flex;align-items:center;gap:3px;border-radius:26px 14px 14px 26px;padding:0 2px 0 4px;
- background:var(--panel);border:2px solid var(--line);min-width:0}
+ background:linear-gradient(#114e3e,#072f28);border:2px solid #749980;box-shadow:0 4px 0 #02241e99;min-width:0}
 #ludo .seat.right{flex-direction:row-reverse;border-radius:14px 26px 26px 14px;padding:0 4px 0 2px}
-#ludo .seat.active{border-color:var(--gold);background:var(--gold);color:var(--navy)}
-#ludo .seat.active .progress i{background:#fff}
-#ludo .seat.active .progress .done{background:var(--navy)}
-#ludo .portrait{width:clamp(30px,9vw,38px);border-radius:50%;background:var(--hue);border:2px solid white;flex-shrink:0}
-#ludo .seat b{font-size:13px}
+#ludo .seat.active{border-color:var(--gold);background:linear-gradient(110deg,var(--shade),#112f25 96%);box-shadow:0 0 14px #ffbb4259,0 3px 0 #9a560d}
+#ludo .portrait{width:clamp(30px,9vw,38px);border-radius:50%;background:var(--hue);border:2px solid #fff9;flex-shrink:0}
+#ludo .seat b{font-size:13px;text-shadow:0 2px 1px #0005}
 #ludo .progress{display:flex;gap:3px;margin:4px 0 0;justify-content:center}
-#ludo .progress i{width:6px;height:6px;border-radius:50%;background:#7992b9}
-#ludo .progress .done{background:var(--gold)}
+#ludo .progress i{width:6px;height:6px;border-radius:50%;background:#041f1a;box-shadow:inset 0 1px 2px #000,0 1px #fff5}
+#ludo .progress .done{background:#ffe478;box-shadow:0 0 5px #ffb121}
 #ludo .die{width:44px;height:44px;min-height:44px;background:transparent}
 #ludo .die canvas{width:46px;height:46px;flex-shrink:0}
 #ludo .die:enabled canvas{animation:diceHint 1.7s ease-in-out infinite}
@@ -56,25 +55,32 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .throw[hidden]{display:none}
 #ludo .throw{position:absolute;z-index:8;pointer-events:none;left:50%;top:50%;width:37%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
 #ludo .frame{width:100%;width:var(--play-width);padding:clamp(7px,2.25vw,12px);flex:none;
- position:relative;border-radius:4%;margin-bottom:6px;background:white}
+ position:relative;border-radius:5%;margin-bottom:6px;
+ background:linear-gradient(160deg,#ffdfa946,transparent 26%,#3d110666 65%,#e9953526),
+ repeating-linear-gradient(3deg,#49160744 0 1px,transparent 1px 4px,#ffbd6d42 4px 5px,transparent 5px 8px),
+ repeating-radial-gradient(ellipse 160% 10% at 20% 50%,#7b3519,#ca7940 7%,#9b4925 10%,#733118 14%);
+ box-shadow:inset 0 0 0 1px #391805,inset 0 0 0 2px #f4c074,inset 0 2px 4px 3px #ffc06d8c,0 2px #572009,0 5px #713017,0 8px #321206,0 15px 24px #001b18a1}
+#ludo .board:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:3%;
+ box-shadow:0 0 0 1px #421807,0 0 0 2px #ffdc8a,inset 1px 2px 6px #42180099}
 #ludo .board{position:relative;width:100%;aspect-ratio:1;isolation:isolate;touch-action:none}
-#ludo .surface{display:block;width:100%;border-radius:1.5%;background:white;outline:1px solid var(--navy);overflow:hidden}
+#ludo .surface{display:block;width:100%;border-radius:3%;background:#fffae8}
 #ludo .pawn{position:absolute;background:transparent;min-height:0;width:6.6667%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-#ludo .pawn img{position:absolute;width:74%;height:auto;bottom:5%;pointer-events:none}
-#ludo .pawn.yard img{width:113%;bottom:50%;transform:translateY(50%)}
+#ludo .pawn img{position:absolute;width:74%;height:auto;bottom:5%;filter:drop-shadow(1px 2px 1px #3116066b);pointer-events:none}
+#ludo .pawn.yard img{width:113%;bottom:-5%}
 #ludo .pawn.choice{z-index:4;pointer-events:auto}
-#ludo .pawn.choice:before{content:"";position:absolute;inset:0;background:white;border-radius:50%;outline:2px dashed var(--navy);animation:ringPulse 1s infinite alternate}
+#ludo .pawn.choice:before{content:"";position:absolute;inset:6%;background:#fff6;border-radius:50%;box-shadow:0 0 0 2px white,0 0 0 3px #16295b,0 0 12px 5px #ffe342;animation:ringPulse 1s infinite alternate}
 #ludo .pawn.yard.choice:before{inset:-22%}
 #ludo .pawn .count{position:absolute;right:-12%;bottom:-4%;background:#122050;color:white;border:1px solid white;font:bold 9px/11px system-ui;border-radius:50%;width:13px;height:13px}
 #ludo .pawn.travelling{z-index:6}
 #ludo .pawn.travelling img{animation:bounceStep .15s ease-out infinite}
 @keyframes bounceStep{50%{transform:translateY(-30%) scale(1.09)}}
-@keyframes ringPulse{to{transform:scale(1.09)}}
-#ludo .turn{font-weight:700;font-size:clamp(14px,3.8vw,16px)}
+@keyframes ringPulse{to{transform:scale(1.09);filter:brightness(1.3)}}
+#ludo .turn{font-weight:700;font-size:clamp(14px,3.8vw,16px);text-shadow:0 2px 2px #0004}
 #ludo .turn:before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;background:var(--hue);border:2px solid white;border-radius:50%;vertical-align:-1px}
 #ludo .pad{width:100%;display:grid;gap:12px}
-#ludo .gold{gap:9px;min-height:54px;flex:1;color:var(--navy);border-radius:19px;font-size:21px;font-weight:900;background:var(--gold)}
-#ludo .gold:disabled{background:var(--panel);color:white;font-size:17px}
+#ludo .gold{gap:9px;min-height:54px;flex:1;color:#542908;border-radius:19px;font-size:21px;font-weight:900;
+ background:linear-gradient(#fff09c,#ffcc38 55%,#ffb12a);box-shadow:inset 0 2px #fffbd3,0 4px #c66b0b,0 6px #652e14,0 9px 15px #060b3066;text-shadow:0 1px #fff6aa}
+#ludo .gold:disabled{background:linear-gradient(#296451,#0a372d);color:#e1efde;box-shadow:inset 0 2px #5a8c76,0 4px #04231c;text-shadow:none;font-size:17px}
 #ludo .gold svg{transform:rotate(-15deg)}
 /* Keep finger targets large while giving the artwork more space. */
 #ludo .table:not(.lobby)>:is(.tools,.seats,.pad){width:max(272px,var(--play-width));max-width:100%}
@@ -83,49 +89,50 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .table:not(.lobby) .icon svg,#ludo .roll svg{width:20px;height:20px}
 #ludo .controls .roll{min-height:46px;max-width:232px;font-size:18px;border-radius:16px}
 #ludo .controls .roll:disabled{font-size:15px}
-#ludo dialog{width:min(90vw,375px);background:var(--panel);border:1px solid var(--line);border-radius:26px;color:white;padding:20px;overflow:auto}
-#ludo dialog::backdrop{background:#07142ecc}
+#ludo dialog{width:min(90vw,375px);background:linear-gradient(#165943,#082e27);border:2px solid #dec17e;border-radius:26px;color:white;padding:20px;box-shadow:0 18px 80px #03110daa;overflow:auto}
+#ludo dialog::backdrop{background:#041e19ba;backdrop-filter:blur(4px)}
 #ludo dialog h2{font-size:24px;margin:0}
-#ludo dialog p{min-height:0;text-align:left;font-size:16px;line-height:1.5;color:#f0f5ff}
+#ludo dialog p{min-height:0;text-align:left;font-size:16px;line-height:1.5;color:#fff7dd}
 #ludo dialog button:not(.icon){width:100%;margin-top:12px}
-#ludo dialog .option{background:var(--navy);border:1px solid var(--line)}
+#ludo dialog .option{background:#0a392e;border:1px solid #809c80}
 #ludo .spark{position:absolute;pointer-events:none;z-index:8;width:7px;height:9px;animation:burst .72s ease-out forwards}
 #ludo dialog.champion{max-width:none;width:100%;height:100%;max-height:none;box-sizing:border-box;margin:0;border-radius:0;border:none;
- background:var(--navy)}
+ background:radial-gradient(circle at 50% 34%,#ffc55e55,transparent 38%),linear-gradient(#0b503bea,#05221df5)}
 #ludo .prize{max-width:340px;margin:auto;min-height:90%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
-#ludo .prize h2{font-size:40px;color:var(--gold)}
+#ludo .prize h2{font-size:40px;color:#ffe38a;text-shadow:0 3px 0 #753611}
 #ludo .prize button{flex:none}
-#ludo .prize .portrait{width:88px;border:4px solid var(--gold)}
-#ludo .win{width:130px;margin-bottom:-30px;z-index:1;animation:award .65s ease-out}
+#ludo .prize .portrait{width:88px;border:4px solid #ffd36a;box-shadow:0 0 55px #ffc13888}
+#ludo .win{width:130px;filter:drop-shadow(0 5px 6px #220f0066);margin-bottom:-30px;z-index:1;animation:award .65s ease-out}
 @keyframes award{from{transform:translateY(-60px) rotate(20deg) scale(.3)}}
 #ludo .champion .spark{top:-14px;position:fixed;animation:shower 3s linear infinite}
 @keyframes shower{to{transform:translate(var(--x),110vh) rotate(540deg)}}
 #ludo .route{position:absolute;inset:0;width:100%;pointer-events:none;z-index:5;overflow:visible}
-#ludo .pawn.chosen:before{background:var(--gold);outline:2px solid var(--navy);animation:none}
-#ludo .landing{position:absolute;width:7%;aspect-ratio:1;min-height:0;border-radius:50%;z-index:7;transform:translate(-50%,-50%);background:transparent;border:3px solid var(--gold);outline:2px solid var(--navy)}
+#ludo .pawn.chosen:before{background:#ffdc61;box-shadow:0 0 0 3px #ffdf64,0 0 0 5px #402d0b}
+#ludo .landing{position:absolute;width:7%;aspect-ratio:1;min-height:0;border-radius:50%;z-index:7;transform:translate(-50%,-50%);background:#fff6;border:3px solid #ffdd43;box-shadow:0 0 0 2px #17302a,0 0 10px 3px #f9e790}
 #ludo .landing:after{content:"";position:absolute;inset:-10px}
 #ludo .lobby{gap:12px;max-width:464px;justify-content:center;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 #ludo .lobby .logo{width:178px;height:62px}
 #ludo .display{position:relative;width:100%;height:clamp(96px,23dvh,212px);pointer-events:none}
-#ludo .display .frame{position:absolute;width:min(62%,31dvh);top:46%;left:50%;transform:translate(-50%,-50%) perspective(600px) rotateX(56deg) rotateZ(-13deg)}
-#ludo .display img,#ludo .display canvas{position:absolute;width:auto}
+#ludo .display .frame{position:absolute;width:min(62%,31dvh);top:46%;left:50%;transform:translate(-50%,-50%) perspective(600px) rotateX(56deg) rotateZ(-13deg);box-shadow:0 9px #652d10,0 14px #381202,0 22px 25px #001b18bd,inset 0 0 0 2px #ffc674}
+#ludo .display img,#ludo .display canvas{position:absolute;width:auto;filter:drop-shadow(4px 8px 4px #1b0a0077)}
 #ludo .display img:nth-of-type(1){left:28%;height:78%;bottom:22%}
 #ludo .display img:nth-of-type(2){left:48%;height:56%;bottom:37%}
 #ludo .display img:nth-of-type(3){left:56%;height:61%;bottom:16%}
 #ludo .display canvas{height:65%;bottom:0;left:30%;transform:rotate(-13deg)}
 #ludo .settings{width:100%;padding:18px;display:grid;gap:15px;box-sizing:border-box;border-radius:24px;position:relative;
- background:var(--panel);border:1px solid var(--line)}
-#ludo .settings h2{color:white;font-size:23px;letter-spacing:-.4px;margin:0}
+ background:linear-gradient(#104838,#092f27);border:1px solid #d4ac64;box-shadow:inset 0 0 0 4px #082f2666,0 6px 0 #031d18,0 10px 20px #031d1833}
+#ludo .settings h2{color:#ffebb6;font-size:23px;letter-spacing:-.4px;margin:0}
 #ludo .setting{text-align:left;display:grid;gap:8px}
-#ludo .setting strong{font-size:15px;color:#edf4ff}
+#ludo .setting strong{font-size:15px;color:#f5edcf}
 #ludo .choices{display:flex;gap:7px}
-#ludo .choices button{gap:6px;flex:1;min-width:0;background:var(--navy);border:1px solid var(--line);color:white;min-height:46px;border-radius:13px;font-size:15px}
-#ludo .choices button[aria-pressed=true]{background:white;color:var(--navy);border-color:white}
-#ludo .choices img{height:39px}
+#ludo .choices button{gap:6px;flex:1;min-width:0;background:#07291f;border:1px solid #43725e;color:#fefbed;min-height:46px;border-radius:13px;font-size:15px}
+#ludo .choices button[aria-pressed=true]{background:linear-gradient(#36785b,#1a5845);border-color:#ffdf7d;box-shadow:inset 0 0 0 1px #ffdf7d;color:#ffea9e}
+#ludo .choices img{height:39px;filter:drop-shadow(0 2px 2px #031c1b80)}
 #ludo .choices.colours button{padding:5px 0;flex-direction:column;gap:3px;font-size:13px}
-#ludo .resume{width:100%;display:flex;justify-content:space-between;gap:12px;z-index:1;background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:18px;text-align:left;align-items:center}
-#ludo .resume small{margin:2px 0 0;color:#dce8ff}
-#ludo .resume button{padding:0 15px;color:var(--navy);background:var(--gold)}
+#ludo .choices.colours button[aria-pressed=true]{background:linear-gradient(#fff8d4,#f5d182);color:#362308}
+#ludo .resume{width:100%;display:flex;justify-content:space-between;gap:12px;z-index:1;background:#08352d;box-shadow:0 0 0 1px #628b72;padding:10px 14px;border-radius:18px;text-align:left;align-items:center}
+#ludo .resume small{margin:2px 0 0;color:#bcd7c7}
+#ludo .resume button{padding:0 15px;color:#ffda72;background:#204d38;border:1px solid #d4b862}
 #ludo .saved-lobby .display{display:none}
 #ludo .settings .gold{margin:3px 0 6px}
 @media(max-height:720px){
@@ -165,7 +172,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const games=[
-['Ludo','⚄','Strategy','Roll a six to enter. Tap a highlighted piece. Get all four home with exact rolls.',ludo],
+['Ludo','🎲','Strategy','Roll a six to enter. Tap a highlighted piece. Get all four home with exact rolls.',ludo],
 ['Snake','🐍','Arcade','Swipe or use arrows to eat fruit. Avoid your tail and the edges.',snake],
 ['2048','🔢','Puzzle','Swipe to merge equal numbers and reach 2048.',merge],
 ['Memory Match','🧠','Memory','Tap two cards to find matching pairs.',memory],
@@ -335,6 +342,43 @@ function brick(){
  area.onpointermove=e=>{let r=area.getBoundingClientRect();p=Math.max(36,Math.min(324,(e.clientX-r.left)*360/r.width));if(!active&&!ended){x=p;draw()}}
  area.onpointerdown=e=>{area.setPointerCapture(e.pointerId);if(!active&&!ended){active=true;step()}};draw()
 }
+// Render each turned pawn once, projecting its circular profile from above.
+function ludoPawn(k){
+ const cache=ludoPawn.images??=[]
+ if(cache[k])return cache[k]
+ const c=document.createElement('canvas'),w=c.width=180,h=c.height=250
+ const ctx=c.getContext('2d'),img=ctx.createImageData(w,h)
+ const rgb=[[232,32,47],[4,171,94],[255,181,5],[27,106,234]][k]
+ const profile=[[0,0],[0,67],[2,72],[5,76],[11,76],[14,74],[16,69],[17,65],[19,65],[20,69],[24,69],[28,64],[32,55],[36,48],[42,41],[52,34],[64,28],[77,24],[92,22],[100,23],[104,26],[105,33],[108,36],[112,36],[115,34],[117,29],[118,26],[124,26]]
+ for(let n=-59;n<=90;n++){
+  const a=n*Math.PI/180
+  profile.push([167+51*Math.sin(a),51*Math.cos(a)])
+ }
+ // Back to front scanlines. Normals drive studio lights, highlights and rim reflections.
+ for(let i=1;i<profile.length;i++){
+  const [z0,r0]=profile[i-1],[z1,r1]=profile[i],dz=z1-z0,dr=r1-r0
+  const len=Math.hypot(dz,dr),nz=-dr/len,nr=dz/len
+  for(let j=0;j<len*4;j++){
+   const z=z0+dz*j/(len*4),r=r0+dr*j/(len*4)
+   for(let x=1-Math.ceil(r);x<r;x++){
+    const depth=Math.sqrt(r*r-x*x)
+    for(const side of [-1,1]){
+     const nx=nr*x/r,ny=nr*side*depth/r,up=.94*nz-.34*ny,front=.94*ny+.34*nz
+     if(front<0)continue
+     const y=Math.round(216-.94*z+.34*side*depth),p=4*(w*y+x+90)
+     const shade=z>94&&z<123?.7:1
+     const light=(.38+.68*Math.max(0,-.48*nx+.67*up+.56*front)+.23*up)*shade
+     const gloss=185*Math.max(0,-.42*nx+.53*up+.737*front)**32+
+      92*Math.max(0,.83*nx+.17*up+.53*front)**32+68*(1-front)**3
+     for(let ch=0;ch<3;ch++)img.data[p+ch]=rgb[ch]*light+gloss
+     img.data[p+3]=255
+    }
+   }
+  }
+ }
+ ctx.putImageData(img,0,0)
+ return cache[k]='<img alt="" draggable="false" src="'+c.toDataURL()+'">'
+}
 // Project the upper faces of a rotating cube, with shorter flights after each bounce.
 function ludoDie(canvas,value,animate=false,done){
  const g=canvas.getContext('2d'),dpr=Math.min(3,Math.max(2,window.devicePixelRatio||1))
@@ -348,31 +392,43 @@ function ludoDie(canvas,value,animate=false,done){
   const t=animate?Math.min(1,elapsed/820):1
   const a=t<.57?0:t<.85?.57:.85,b=t<.57?.57:t<.85?.85:1
   const lift=185*(t-a)*(b-t),spin=(1-t)**2
-  const x=12*spin,y=9*spin,z=-4*spin
+  const x=-.23+12*spin,y=-.28+9*spin,z=-.1-4*spin
   const cx=Math.cos(x),sx=Math.sin(x),cy=Math.cos(y),sy=Math.sin(y),cz=Math.cos(z),sz=Math.sin(z)
   const axis=(i,j,k)=>[i*cz-j*sz,i*sz+j*cz,k]
   const X=axis(cy,0,-sy),Y=axis(sy*sx,cx,cy*sx),Z=axis(sy*cx,-sx,cy*cx)
   const faces=[[X,Z,Y,right],[Y,X,Z,7-top],[Z,X,Y,value]]
   g.setTransform(dpr,0,0,dpr,0,0)
-  g.clearRect(0,0,120,120)
+  g.clearRect(0,0,120,120);g.save();g.translate(60-7*spin,107);g.scale(1,.23)
+  const shadow=g.createRadialGradient(0,0,0,0,0,50)
+  shadow.addColorStop(0,'rgba(15,7,3,'+(.56-lift*.022)+')')
+  shadow.addColorStop(1,'rgba(15,7,3,0)')
+  g.fillStyle=shadow;g.fillRect(-50,-50,100,100);g.restore()
   g.translate(60-7*spin,61-lift)
-  const size=28+15*t*t
+  const size=28+10*t*t
   g.scale(size,size)
   faces.sort((u,v)=>Math.abs(u[0][2])-Math.abs(v[0][2]))
   for(const [n,u,v,num] of faces){
    const sign=n[2]>0?1:-1,d=sign>0?num:7-num
    const [i,j,k]=n.map(q=>sign*q)
    if(k<.001)continue
+   const light=Math.round(184+69*k-43*j-28*i)
+   const ivory=m=>'rgb('+m+','+(m-5)+','+(m-17)+')'
+   const enamel=g.createLinearGradient(-.45,-1.2,.5,1.15)
+   enamel.addColorStop(0,ivory(light+37));enamel.addColorStop(.58,ivory(light+12));enamel.addColorStop(1,ivory(light-10))
    g.beginPath()
    for(const [p,q] of [[-1,-1],[1,-1],[1,1],[-1,1]])g.lineTo(.82*(i+p*u[0]+q*v[0]),.82*(j+p*u[1]+q*v[1]))
    g.closePath()
-   g.lineJoin='round'
-   g.strokeStyle='#10244a';g.lineWidth=.43;g.stroke()
-   g.fillStyle=g.strokeStyle='#fff';g.lineWidth=.36;g.stroke();g.fill()
+   g.lineJoin='round';g.lineWidth=.36
+   g.fillStyle=g.strokeStyle=enamel;g.stroke();g.fill()
+   g.strokeStyle='rgba(255,255,255,.42)';g.lineWidth=.025;g.stroke()
    g.save();g.transform(u[0],u[1],v[0],v[1],i,j)
    function pip(px,py){
     const r=d===1?.205:.146
-    g.fillStyle='#000';g.beginPath();g.arc(px,py,r,0,Math.PI*2);g.fill()
+    const ink=g.createLinearGradient(px,py-r,px,py+r)
+    ink.addColorStop(0,'#080916');ink.addColorStop(1,'#394059')
+    g.fillStyle='rgba(255,255,255,.82)'
+    g.beginPath();g.arc(px,py+.026,r+.015,0,Math.PI*2);g.fill()
+    g.fillStyle=ink;g.beginPath();g.arc(px,py,r,0,Math.PI*2);g.fill()
    }
    if(d%2)pip(0,0)
    if(d>1){pip(-.48,-.48);pip(.48,.48)}
@@ -385,35 +441,53 @@ function ludoDie(canvas,value,animate=false,done){
  }
  frame(last)
 }
-// Each square spans 40 units on a 600-unit board.
-function ludoBoard(colors,ring,safe,starts){
- const line='#182b49'
+// Ludo art uses a 600-unit board. Each of its 15 squares spans 40 units.
+function ludoBoard(colors, ring, safe, starts){
+ const star='<path d="M0 -14 4 -5 14 -4 6 3 9 13 0 8 -9 13 -6 3 -14 -4 -4 -5Z" stroke-linejoin="round" stroke-width="2"/>'
+ const defs=colors.map(([bright,base,dark],k)=>`
+  <linearGradient id="tile${k}" x2=".2" y2="1">
+   <stop stop-color="${bright}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/>
+  </linearGradient>
+  `).join('')
  const track=ring.map((p,i)=>{
-  const k=starts.indexOf(i),arrow=[45,6,19,32].indexOf(i)
+  const k=starts.indexOf(i), arrow=[45,6,19,32].indexOf(i)
   let mark=''
-  if(safe.includes(i))mark=`<path d="M0 -14 4 -5 14 -4 6 3 9 13 0 8 -9 13 -6 3 -14 -4 -4 -5Z" fill="${k<0||k===2?line:'#fff'}"/>`
+  if(safe.includes(i))mark=`<g fill="${k<0?'#be9244':'#fff'}" stroke="${k<0?'#896630':colors[k][2]}">${star}</g>`
   if(arrow>=0)mark=`<path transform="rotate(${90*arrow})" d="M-13 -4H1V-13L14 0 1 13V4H-13Z" fill="${colors[arrow][1]}"/>`
-  return `<g transform="translate(${p%15*40+20} ${Math.floor(p/15)*40+20})"><rect x="-20" y="-20" width="40" height="40" fill="${k<0?'#fff':colors[k][1]}" stroke="${line}" stroke-width="1.6"/>${mark}</g>`
+  return `<g transform="translate(${p%15*40+20} ${Math.floor(p/15)*40+20})"><rect x="-20" y="-20" width="40" height="40" fill="${k<0?'url(#porcelain)':'url(#tile'+k+')'}" stroke="#a28c6c" stroke-width="1.3"/>${mark}</g>`
  }).join('')
- // Rotate one quadrant and home lane to keep all four paths symmetric.
- const zones=colors.map(([tint,base],k)=>{
-  const slots=range(4).map(i=>`<circle cx="${74+i%2*92}" cy="${74+(i>>1)*92}" r="34" fill="${tint}" stroke="${base}" stroke-width="4"/>`).join('')
-  const lane=range(5).map(i=>`<rect x="${40+i*40}" y="280" width="40" height="40" fill="${base}" stroke="${line}" stroke-width="1.6"/>`).join('')
+ // Rotate the red quadrant and home lane to keep all four paths symmetric.
+ const zones=colors.map(([bright,base,dark],k)=>{
+  const slots=range(4).map(i=>`<g transform="translate(${74+i%2*92} ${74+(i>>1)*92})">
+   <circle r="37" cy="2" fill="#fff"/><circle r="35" fill="${dark}"/><circle r="32" cy="2" fill="${base}"/>
+   <circle r="28" cy="4" fill="${bright}" opacity=".6"/><circle r="30" fill="#fff" opacity=".32"/>
+  </g>`).join('')
+  const lane=range(5).map(i=>`<g transform="translate(${60+i*40} 300)">
+   <rect x="-20" y="-20" width="40" height="40" fill="${base}" stroke="${dark}" stroke-width="1.2"/>
+   <path d="M-6 -9 4 0 -6 9" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  </g>`).join('')
   return `<g transform="rotate(${90*k} 300 300)">
-   <rect width="240" height="240" fill="${base}" stroke="${line}" stroke-width="1.6"/>
-   <rect x="26" y="26" width="188" height="188" rx="16" fill="white"/>
+   <rect width="240" height="240" fill="url(#tile${k})" stroke="${dark}" stroke-width="2"/>
+   <path d="M0 0H240L120 120H0Z" fill="white" opacity=".09"/>
+   <path d="M0 0 26 26M240 0 214 26M240 240 214 214M0 240 26 214" stroke="${dark}" stroke-width="2" opacity=".6"/>
+   <rect x="23" y="26" width="194" height="194" rx="38" fill="${dark}"/>
+   <rect x="23" y="21" width="194" height="194" rx="38" fill="url(#porcelain)" stroke="#ffecb4" stroke-width="4"/>
    ${slots}${lane}
-   <path d="M240 240 300 300 240 360Z" fill="${base}" stroke="${line}" stroke-width="1.6"/>
+   <path d="M240 240 300 300 240 360Z" fill="${base}" stroke="${dark}" stroke-width="1.5"/>
+   <path d="M240 240 300 300H240Z" fill="white" opacity=".18"/>
   </g>`
  }).join('')
  return `<svg class="surface" viewBox="0 0 600 600" aria-hidden="true">
- <defs><g id="crown" fill="#ffcf3c" stroke="#ffcf3c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M-17 9 -23 -11 -9 -4 0 -18 9 -4 23 -11 17 9Z M-16 15H16"/>
-  <path d="M0 -6 4 0 0 6 -4 0Z" fill="${line}" stroke="none"/>
-  <circle cy="-18" r="2"/><circle cx="-23" cy="-11" r="2"/><circle cx="23" cy="-11" r="2"/>
- </g></defs>${zones}${track}
- <circle cx="300" cy="300" r="30" fill="${line}"/>
- <use href="#crown" x="300" y="300"/></svg>`
+ <defs>${defs}
+  <linearGradient id="porcelain" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#ebd9b3"/></linearGradient>
+  <linearGradient id="treasure" x2=".2" y2="1"><stop stop-color="#fff8a0"/><stop offset=".55" stop-color="#ffd534"/><stop offset="1" stop-color="#ff950d"/></linearGradient>
+  <g id="crown"><path d="M-17 9 -23 -11 -9 -4 0 -18 9 -4 23 -11 17 9Z M-16 15H16" fill="url(#treasure)" stroke="#9a5207" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M-17 9 -23 -11 -9 -4 0 -18 9 -4 23 -11 17 9Z M-16 15H16" fill="url(#treasure)" stroke="#ffe780" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M0 -6 4 0 0 6 -4 0Z" fill="#fa3046"/><g fill="#ffdf54"><circle cy="-18" r="3.5"/><circle cx="-23" cy="-11" r="3.5"/><circle cx="23" cy="-11" r="3.5"/></g>
+  </g>
+ </defs>${zones}${track}
+ <circle cx="300" cy="302" r="30" fill="#163e32" stroke="#ffde60" stroke-width="3"/>
+ <use href="#crown" x="300" y="302"/></svg>`
 }
 function ludoAvatar(k,cpu){
  const face=cpu?`<path stroke="white" stroke-width="4" d="M32 8V20"/><circle cx="32" cy="9" r="5" fill="#ff5741"/>
@@ -431,16 +505,7 @@ function ludoAvatar(k,cpu){
 function ludo(match){
  const ring=[81,66,51,36,21,6,7,8,23,38,53,68,83,99,100,101,102,103,104,119,134,133,132,131,130,129,143,158,173,188,203,218,217,216,201,186,171,156,141,125,124,123,122,121,120,105,90,91,92,93,94,95]
  const starts=[47,8,21,34],safe=[8,16,21,29,34,42,47,51],index=(k,v)=>(starts[k]+v)%52
- // Slot, pawn and outline colours for red, green, yellow and blue.
- const colors=[['#ffe3e6','#ee384b','#99182b'],['#d6f6e6','#10b66b','#006a43'],['#fff3bf','#ffca19','#9e6500'],['#dcedff','#217af3','#12499f']]
- const pawnImages=colors.map(([,base,edge])=>{
-  const path='M22 4a12 12 0 0 0-5 23Q17 36 9 43L5 49V54H39V49L35 43Q27 36 27 27A12 12 0 0 0 22 4Z'
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 60" stroke-linejoin="round">
-   <path d="${path}" stroke="white" stroke-width="7"/>
-   <path d="${path}" fill="${base}" stroke="${edge}" stroke-width="3"/>
-  </svg>`
-  return '<img alt="" draggable="false" src="data:image/svg+xml,'+encodeURIComponent(svg)+'">'
- })
+ const colors=[['#ff8b80','#f3324c','#ae1037'],['#67ebad','#0ac577','#008359'],['#ffec6c','#ffbf0c','#de8105'],['#74d7ff','#2483fc','#2544c8']]
  const names=['Red','Green','Yellow','Blue'],modes=['vs CPU','2 players','3 players','4 players']
  let muted=false
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -457,13 +522,10 @@ function ludo(match){
  }
  const icon=id=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[id]}"/></svg>`
  const logo=`<svg class="logo" viewBox="0 0 172 62" role="img" aria-label="Ludo">
- <g transform="translate(2 2) skewX(-6)" stroke="white" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd">
-  <path fill="${colors[0][1]}" d="M21 9H32V39H45V49H21Z"/>
-  <path fill="${colors[1][1]}" d="M49 9H60V34Q60 40 65 40T70 34V9H81V34Q81 50 65 50T49 34Z"/>
-  <path fill="${colors[2][1]}" d="M87 9H101Q119 9 119 29T101 49H87Z M98 19V39H101Q108 39 108 29T101 19Z"/>
-  <path fill="${colors[3][1]}" d="M141 8Q158 8 158 29T141 50 124 29 141 8Z M141 18Q135 18 135 29T141 40 147 29 141 18Z"/>
- </g>
- <path fill="#ffcf3c" d="M6 8 8 15 14 17 8 19 6 26 4 19 -2 17 4 15Z M165 28 167 36 174 38 167 40 165 48 163 40 156 38 163 36Z"/></svg>`
+ <defs><linearGradient id="letters" x2="0" y2="1"><stop stop-color="#fffcba"/><stop offset=".44" stop-color="#ffe359"/><stop offset="1" stop-color="#ffad13"/></linearGradient>
+ <path id="word" d="M21 9H32V39H45V49H21Z M49 9H60V34Q60 40 65 40T70 34V9H81V34Q81 50 65 50T49 34Z M87 9H101Q119 9 119 29T101 49H87Z M98 19V39H101Q108 39 108 29T101 19Z M141 8Q158 8 158 29T141 50 124 29 141 8Z M141 18Q135 18 135 29T141 40 147 29 141 18Z" fill-rule="evenodd"/></defs>
+ <g transform="skewX(-6)" stroke-linejoin="round"><use href="#word" fill="#b64a17" stroke="#662b2a" stroke-width="6" y="4"/><use href="#word" fill="#ec791c" stroke="#ed8512" stroke-width="3" y="3"/><use href="#word" fill="url(#letters)" stroke="#fff5b7" stroke-width="1.6"/></g>
+ <path fill="#ffe368" d="M6 8 8 15 14 17 8 19 6 26 4 19 -2 17 4 15Z M165 28 167 36 174 38 167 40 165 48 163 40 156 38 163 36Z"/></svg>`
 
  const levels=['Easy','Medium','Hard'],key='ludo.match.v1'
  const valid=(n,max,min=0)=>Number.isInteger(n)&&n>=min&&n<=max
@@ -497,7 +559,7 @@ function ludo(match){
    table.insertAdjacentHTML('beforeend',`<div class="resume"><div><b>Saved match</b><small>${names[first]} · ${mode?modes[mode]:levels[difficulty]+' CPU'}</small></div></div>`)
    btn(find('.resume'),'Resume',()=>openMatch(saved))
   }else{
-   table.insertAdjacentHTML('beforeend',`<div class="display" aria-hidden="true"><div class="frame">${boardArt}</div>${pawnImages[0]+pawnImages[1]+pawnImages[3]}<canvas></canvas></div>`)
+   table.insertAdjacentHTML('beforeend',`<div class="display" aria-hidden="true"><div class="frame">${boardArt}</div>${ludoPawn(0)+ludoPawn(1)+ludoPawn(3)}<canvas></canvas></div>`)
    ludoDie(find('.display canvas'),5)
   }
   table.insertAdjacentHTML('beforeend','<section class="settings"><h2>New game</h2></section>')
@@ -520,7 +582,7 @@ function ludo(match){
   })
   const level=group('Computer difficulty',levels,difficulty,i=>difficulty=i)
   const number=group('Players on this device',['2','3','4'],count-1,i=>{mode=count=i+1})
-  const color=group('Your colour',names.map((name,i)=>pawnImages[i]+name),first,i=>first=i,true)
+  const color=group('Your colour',names.map((name,i)=>ludoPawn(i)+name),first,i=>first=i,true)
   function showOptions(){
    number.style.display=mode?'grid':'none';level.style.display=mode?'none':'grid'
    color.firstChild.textContent=mode?'Starting colour':'Your colour'
@@ -604,7 +666,7 @@ function ludo(match){
  document.onvisibilitychange=()=>{if(document.hidden&&phase!=='won')pause()}
  find('.help').onclick=()=>{
   sheetTitle('How to play')
-  sheet.insertAdjacentHTML('beforeend',`<p>Roll a 6 to enter. Tap a pawn with a dashed ring to preview its path. Tap the marked square or the yellow button to move.</p>
+  sheet.insertAdjacentHTML('beforeend',`<p>Roll a 6 to enter. Tap a glowing pawn to preview its path. Tap the marked square or the gold button to move.</p>
   <p>Follow the track clockwise. Land on a rival to send them back. Stars protect everyone.</p>
   <p>Rolling a 6, capturing or reaching home earns another roll. Three sixes in a row lose the turn.</p>
   <p>Bring all four pawns to the crown with exact rolls to win.</p>`)
@@ -613,7 +675,7 @@ function ludo(match){
  const seats=players.map((k,t)=>{
   const seat=document.createElement('div')
   seat.className='seat'+(k===1||k===2?' right':'')
-  seat.style.setProperty('--hue',colors[k][1])
+  seat.style.setProperty('--hue',colors[k][1]);seat.style.setProperty('--shade',colors[k][2])
   seat.innerHTML=ludoAvatar(k,!mode&&t===1)+'<div><b>'+label(t)+'</b><div class="progress"><i></i><i></i><i></i><i></i></div></div>'
   const dice=btn(seat,'',()=>{if(t===turn&&!bot()&&phase==='ready')roll()})
   dice.className='die';dice.innerHTML='<canvas></canvas>'
@@ -642,7 +704,7 @@ function ludo(match){
  }
  const pawns=players.map((k,t)=>range(4).map(i=>{
   let b=btn(board,'',()=>{if(turn===t&&!bot())preview(i)})
-  b.innerHTML=pawnImages[k]+'<span></span>'
+  b.innerHTML=ludoPawn(k)+'<span></span>'
   return b
  }))
  // Extend the touch target into nearby empty space without covering adjacent pawns.
@@ -737,8 +799,8 @@ function ludo(match){
   const capture=victims(to).length>0
   pawns[turn][i].classList.add('chosen')
   board.insertAdjacentHTML('beforeend',`<svg class="route" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke-linecap="round">
-   <polyline points="${path}" stroke="#10244a" stroke-width="10"/>
-   <polyline points="${path}" stroke="#ffcf3c" stroke-width="5" stroke-dasharray="4 10"/></svg>`)
+   <polyline points="${path}" stroke="#15251c" stroke-width="10" opacity=".77"/>
+   <polyline points="${path}" stroke="#fff495" stroke-width="5" stroke-dasharray="4 10"/></svg>`)
   const target=btn(board,'',()=>move(i))
   target.className='landing';target.setAttribute('aria-label','Move here');place(target,pos)
   status.textContent=label(turn)+' rolled '+die+' · '+(capture?'Capture':to===56?'Reach home':from<0?'Enter board':'Move '+die)
@@ -858,7 +920,7 @@ function ludo(match){
    btn(prize,'Back to games',home).className='option'
    if(!reduced)for(let i=0;i<54;i++){
     const el=document.createElement('span')
-    el.className='spark';el.style.left=rand(100)+'%';el.style.background=colors[i%4][1]
+    el.className='spark';el.style.left=rand(100)+'%';el.style.background=colors[i%4][0]
     el.style.animationDelay=-rand(3000)+'ms';el.style.setProperty('--x',(rand(140)-70)+'px')
     sheet.append(el)
    }
