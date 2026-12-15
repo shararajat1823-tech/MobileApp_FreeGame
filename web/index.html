@@ -26,7 +26,8 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0H160V160H0Z' filter='url(%23f)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
 #ludo .table{
  --space:calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
- --board:min(100vw - 24px,100dvh - var(--space) - 290px - 4 * var(--gap),520px);
+ --board:min(90%,.9 * (100dvh - var(--space) - 290px - 4 * var(--gap)),468px);
+ --play-width:clamp(246px,var(--board),100%);
  max-width:550px;margin:auto;position:relative;box-sizing:border-box;min-height:100%;
  display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
  padding:calc(6px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));gap:var(--gap);
@@ -36,24 +37,24 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .tools,#ludo .seats,#ludo .controls{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
 #ludo .icon{width:46px;height:46px;border-radius:50%;background:linear-gradient(#296451,#0a372d);box-shadow:inset 0 1px 2px #ffefaa69,0 3px 0 #041f1a,0 4px 8px #060c3529;border:1px solid #d1b46d99}
 #ludo .icon:active,#ludo .gold:enabled:active{transform:translateY(2px)}
-#ludo .logo{width:144px;height:54px;overflow:visible;filter:drop-shadow(0 3px 0 #082719)}
-#ludo .seats{gap:5px;min-height:60px}
-#ludo .seat{display:flex;align-items:center;gap:7px;border-radius:32px 17px 17px 32px;padding:4px 7px 4px 4px;
+#ludo .logo{width:122px;height:46px;overflow:visible;filter:drop-shadow(0 3px 0 #082719)}
+#ludo .seats{gap:5px;min-height:48px}
+#ludo .seat{display:flex;align-items:center;gap:3px;border-radius:26px 14px 14px 26px;padding:0 2px 0 4px;
  background:linear-gradient(#114e3e,#072f28);border:2px solid #749980;box-shadow:0 4px 0 #02241e99;min-width:0}
-#ludo .seat.right{flex-direction:row-reverse;border-radius:17px 32px 32px 17px;padding:4px 4px 4px 7px}
+#ludo .seat.right{flex-direction:row-reverse;border-radius:14px 26px 26px 14px;padding:0 4px 0 2px}
 #ludo .seat.active{border-color:var(--gold);background:linear-gradient(110deg,var(--shade),#112f25 96%);box-shadow:0 0 14px #ffbb4259,0 3px 0 #9a560d}
-#ludo .portrait{width:clamp(34px,11.5vw,49px);border-radius:50%;background:var(--hue);border:2px solid #fff9;flex-shrink:0}
-#ludo .seat b{font-size:15px;text-shadow:0 2px 1px #0005}
-#ludo .progress{display:flex;gap:3px;margin:5px 0 0;justify-content:center}
-#ludo .progress i{width:8px;height:8px;border-radius:50%;background:#041f1a;box-shadow:inset 0 1px 2px #000,0 1px #fff5}
+#ludo .portrait{width:clamp(30px,9vw,38px);border-radius:50%;background:var(--hue);border:2px solid #fff9;flex-shrink:0}
+#ludo .seat b{font-size:13px;text-shadow:0 2px 1px #0005}
+#ludo .progress{display:flex;gap:3px;margin:4px 0 0;justify-content:center}
+#ludo .progress i{width:6px;height:6px;border-radius:50%;background:#041f1a;box-shadow:inset 0 1px 2px #000,0 1px #fff5}
 #ludo .progress .done{background:#ffe478;box-shadow:0 0 5px #ffb121}
-#ludo .die{width:45px;height:45px;background:transparent}
-#ludo .die canvas{width:57px;height:57px;flex-shrink:0}
+#ludo .die{width:44px;height:44px;min-height:44px;background:transparent}
+#ludo .die canvas{width:46px;height:46px;flex-shrink:0}
 #ludo .die:enabled canvas{animation:diceHint 1.7s ease-in-out infinite}
 @keyframes diceHint{50%{transform:translateY(-2px) rotate(7deg)}}
 #ludo .throw[hidden]{display:none}
-#ludo .throw{position:absolute;z-index:8;pointer-events:none;left:50%;top:50%;width:42%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
-#ludo .frame{width:100%;width:clamp(246px,var(--board),100%);padding:clamp(8px,2.5vw,13px);flex:none;
+#ludo .throw{position:absolute;z-index:8;pointer-events:none;left:50%;top:50%;width:37%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
+#ludo .frame{width:100%;width:var(--play-width);padding:clamp(7px,2.25vw,12px);flex:none;
  position:relative;border-radius:5%;margin-bottom:6px;
  background:linear-gradient(160deg,#ffdfa946,transparent 26%,#3d110666 65%,#e9953526),
  repeating-linear-gradient(3deg,#49160744 0 1px,transparent 1px 4px,#ffbd6d42 4px 5px,transparent 5px 8px),
@@ -64,23 +65,30 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .board{position:relative;width:100%;aspect-ratio:1;isolation:isolate;touch-action:none}
 #ludo .surface{display:block;width:100%;border-radius:3%;background:#fffae8}
 #ludo .pawn{position:absolute;background:transparent;min-height:0;width:6.6667%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-#ludo .pawn img{position:absolute;width:95%;height:auto;bottom:-2%;filter:drop-shadow(1px 2px 1px #3116066b);pointer-events:none}
-#ludo .pawn.yard img{width:145%;bottom:0}
+#ludo .pawn img{position:absolute;width:74%;height:auto;bottom:5%;filter:drop-shadow(1px 2px 1px #3116066b);pointer-events:none}
+#ludo .pawn.yard img{width:113%;bottom:-5%}
 #ludo .pawn.choice{z-index:4;pointer-events:auto}
 #ludo .pawn.choice:before{content:"";position:absolute;inset:6%;background:#fff6;border-radius:50%;box-shadow:0 0 0 2px white,0 0 0 3px #16295b,0 0 12px 5px #ffe342;animation:ringPulse 1s infinite alternate}
-#ludo .pawn.yard.choice:before{inset:-31%}
-#ludo .pawn .count{position:absolute;right:-14%;bottom:-5%;background:#122050;color:white;border:1px solid white;font:bold 10px/13px system-ui;border-radius:50%;width:15px;height:15px}
+#ludo .pawn.yard.choice:before{inset:-22%}
+#ludo .pawn .count{position:absolute;right:-12%;bottom:-4%;background:#122050;color:white;border:1px solid white;font:bold 9px/11px system-ui;border-radius:50%;width:13px;height:13px}
 #ludo .pawn.travelling{z-index:6}
 #ludo .pawn.travelling img{animation:bounceStep .15s ease-out infinite}
 @keyframes bounceStep{50%{transform:translateY(-30%) scale(1.09)}}
 @keyframes ringPulse{to{transform:scale(1.09);filter:brightness(1.3)}}
-#ludo .turn{font-weight:700;font-size:clamp(15px,4.4vw,18px);text-shadow:0 2px 2px #0004}
-#ludo .turn:before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;background:var(--hue);border:2px solid white;border-radius:50%;vertical-align:-1px}
+#ludo .turn{font-weight:700;font-size:clamp(14px,3.8vw,16px);text-shadow:0 2px 2px #0004}
+#ludo .turn:before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;background:var(--hue);border:2px solid white;border-radius:50%;vertical-align:-1px}
 #ludo .pad{width:100%;display:grid;gap:12px}
 #ludo .gold{gap:9px;min-height:54px;flex:1;color:#542908;border-radius:19px;font-size:21px;font-weight:900;
  background:linear-gradient(#fff09c,#ffcc38 55%,#ffb12a);box-shadow:inset 0 2px #fffbd3,0 4px #c66b0b,0 6px #652e14,0 9px 15px #060b3066;text-shadow:0 1px #fff6aa}
 #ludo .gold:disabled{background:linear-gradient(#296451,#0a372d);color:#e1efde;box-shadow:inset 0 2px #5a8c76,0 4px #04231c;text-shadow:none;font-size:17px}
 #ludo .gold svg{transform:rotate(-15deg)}
+/* Keep finger targets large while giving the artwork more space. */
+#ludo .table:not(.lobby)>:is(.tools,.seats,.pad){width:max(272px,var(--play-width));max-width:100%}
+#ludo .table:not(.lobby) .icon{width:39px;height:39px;min-height:39px;position:relative}
+#ludo .table:not(.lobby) .icon:after{content:"";position:absolute;inset:-4px}
+#ludo .table:not(.lobby) .icon svg,#ludo .roll svg{width:20px;height:20px}
+#ludo .controls .roll{min-height:46px;max-width:232px;font-size:18px;border-radius:16px}
+#ludo .controls .roll:disabled{font-size:15px}
 #ludo dialog{width:min(90vw,375px);background:linear-gradient(#165943,#082e27);border:2px solid #dec17e;border-radius:26px;color:white;padding:20px;box-shadow:0 18px 80px #03110daa;overflow:auto}
 #ludo dialog::backdrop{background:#041e19ba;backdrop-filter:blur(4px)}
 #ludo dialog h2{font-size:24px;margin:0}
@@ -139,13 +147,9 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #ludo .settings{padding:12px;gap:9px}
 }
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(350deg);opacity:0}}
-@media(max-width:365px){
- #ludo .seat{gap:4px}#ludo .seat b{font-size:13px}#ludo .progress i{width:6px;height:6px}
- #ludo .icon{width:44px;height:44px}
-}
 @media(max-height:680px){
- #ludo{--gap:6px}#ludo .logo{height:44px}#ludo .table{--board:min(100vw - 24px,100dvh - var(--space) - 294px)}
- #ludo .pad{gap:7px}#ludo .gold{min-height:48px}
+ #ludo{--gap:6px}#ludo .logo{height:37px}#ludo .table{--board:min(90%,.9 * (100dvh - var(--space) - 294px))}
+ #ludo .pad{gap:9px}#ludo .gold{min-height:48px}#ludo .controls .roll{min-height:44px}
 }
 @media(orientation:landscape) and (max-height:550px) and (min-width:560px){
  #ludo .lobby{max-width:850px;gap:5px;padding:6px max(12px,env(safe-area-inset-left),env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom))}
@@ -158,9 +162,10 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #ludo .lobby .choices img{height:30px}
  #ludo .lobby .resume{padding:3px 10px}
  #ludo .lobby .resume small{display:inline-block;margin-left:8px}
- #ludo .table:not(.lobby){display:grid;max-width:950px;padding:8px max(12px,env(safe-area-inset-left),env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom));grid-template-columns:min(47vw,100dvh - var(--space) - 30px) 1fr;gap:6px 14px}
- #ludo .table:not(.lobby) .frame{grid-column:1;grid-row:1/5;width:100%}#ludo .seat{gap:3px}#ludo .portrait{width:32px}
- #ludo .seat b{font-size:12px}#ludo .progress i{width:6px;height:6px}#ludo .gold{font-size:16px}
+ #ludo .table:not(.lobby){display:grid;max-width:950px;padding:8px max(12px,env(safe-area-inset-left),env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom));grid-template-columns:min(42.3vw,.9 * (100dvh - var(--space) - 30px)) minmax(0,1fr);gap:6px 22px;justify-items:center}
+ #ludo .table:not(.lobby)>:is(.tools,.seats,.pad){width:min(100%,368px)}
+ #ludo .table:not(.lobby) .frame{grid-column:1;grid-row:1/5;width:100%}#ludo .portrait{width:30px}
+ #ludo .seat b{font-size:12px}#ludo .controls .roll{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){#ludo *{animation:none!important}#ludo .spark{display:none}}
 </style><main></main><script>
