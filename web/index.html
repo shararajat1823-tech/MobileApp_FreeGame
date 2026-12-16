@@ -95,6 +95,16 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 }
 #ludo .pawn.yard.choice:before{inset:-2%;box-shadow:0 0 0 2px var(--gold),0 0 0 3px white,0 0 0 5px #ffb916,0 0 12px 5px #ffc63299}
 #ludo .pawn .count{position:absolute;right:-12%;bottom:-4%;background:#122050;color:white;border:1px solid white;font:bold 9px/11px system-ui;border-radius:50%;width:13px;height:13px}
+#ludo .pawn.finished{width:3.2%;background:#fff;box-shadow:0 1px 2px #13204066;z-index:3}
+#ludo .pawn.finished img{width:66%;filter:none}
+#ludo .pawn.returning{z-index:7}
+#ludo .capture-scene{position:absolute;width:19%;pointer-events:none;z-index:9;transform:translate(-80%,-66.667%);filter:drop-shadow(0 2px 1px #16245844)}
+#ludo .capture-scene svg{display:block;width:100%;overflow:visible}
+#ludo .capture-scene.flip svg{transform-origin:80% 66.667%;transform:scaleX(-1)}
+#ludo .capture-scene .sword{transform-origin:48px 52px;animation:swipe .48s ease-out both}
+#ludo .capture-scene .splash{transform-origin:80px 64px;animation:splash .28s .21s ease-out both}
+@keyframes swipe{0%,25%{transform:rotate(-85deg)}48%{transform:rotate(21deg)}65%{transform:rotate(32deg)}100%{transform:rotate(-12deg)}}
+@keyframes splash{from{opacity:0;transform:scale(.15)}20%{opacity:1}to{opacity:0;transform:scale(1.25)}}
 #ludo .pawn.travelling{z-index:6}
 #ludo .pawn.travelling img{animation:bounceStep .15s ease-out infinite}
 @keyframes bounceStep{50%{transform:translateY(-30%) scale(1.09)}}
@@ -506,7 +516,7 @@ function ludoPawn(k){
  return cache[k]='<img alt="" draggable="false" src="'+c.toDataURL()+'">'
 }
 // Project the upper faces of a rotating cube, with shorter flights after each bounce.
-function ludoDie(canvas,value,animate=false,done,progress){
+function ludoDie(canvas,value,animate=false,done){
  const g=canvas.getContext('2d'),dpr=Math.min(3,Math.max(2,window.devicePixelRatio||1))
  canvas.width=canvas.height=Math.round(120*dpr)
  const compact=!!canvas.closest('.seat')
@@ -564,7 +574,6 @@ function ludoDie(canvas,value,animate=false,done,progress){
    if(d===6){pip(-.48,0);pip(.48,0)}
    g.restore()
   }
-  progress?.(t)
   if(t<1)requestAnimationFrame(frame)
   else done?.()
  }
@@ -625,8 +634,10 @@ function ludoBoard(colors, ring, safe, starts){
    <path d="M0 -6 4 0 0 6 -4 0Z" fill="#fa3046"/><g fill="#ffdf54"><circle cy="-18" r="3.5"/><circle cx="-23" cy="-11" r="3.5"/><circle cx="23" cy="-11" r="3.5"/></g>
   </g>
  </defs>${zones}${track}
- <circle class="mark" cx="300" cy="302" r="30" fill="white" stroke="#e1e5f0" stroke-width="3"/>
- <use href="#crown" x="300" y="302"/></svg>`
+ <g transform="translate(300 300) scale(.7)">
+  <circle class="mark" r="30" fill="white" stroke="#e1e5f0" stroke-width="3"/>
+  <use href="#crown"/>
+ </g></svg>`
 }
 function ludoAvatar(k,cpu){
  const face=cpu?`<path stroke="white" stroke-width="4" d="M32 8V20"/><circle cx="32" cy="9" r="5" fill="#ff5741"/>
@@ -643,7 +654,8 @@ function ludoAvatar(k,cpu){
 
 function ludo(match){
  const ring=[81,66,51,36,21,6,7,8,23,38,53,68,83,99,100,101,102,103,104,119,134,133,132,131,130,129,143,158,173,188,203,218,217,216,201,186,171,156,141,125,124,123,122,121,120,105,90,91,92,93,94,95]
- const starts=[47,8,21,34],safe=[8,16,21,29,34,42,47,51],index=(k,v)=>(starts[k]+v)%52
+ const starts=[47,8,21,34],index=(k,v)=>(starts[k]+v)%ring.length
+ const safe=starts.concat(starts.map((_,k)=>index(k,8)))
  const colors=[['#ff93a7','#E74A6C','#b52851'],['#82e2b1','#23B26D','#11744a'],['#ffe38d','#F5B921','#c4870a'],['#8bb1ff','#2F6FE4','#1948a7']]
  const names=['Red','Green','Yellow','Blue'],modes=['vs CPU','2 players','3 players','4 players']
  let muted=false
@@ -800,7 +812,14 @@ function ludo(match){
   try{
    const ctx=ludo.audio||(ludo.audio=new (window.AudioContext||window.webkitAudioContext)())
    if(ctx.state!=='running')ctx.resume().catch(()=>{})
-   if(!ludo.hit)ludo.hit=makeDiceHit(ctx)
+   if(!ludo.rollLoad)ludo.rollLoad=fetch('./ludo-dice.wav')
+    .then(response=>{
+     if(!response.ok)throw new Error('Dice sound unavailable')
+     return response.arrayBuffer()
+    })
+    .then(data=>ctx.decodeAudioData(data))
+    .then(buffer=>{ludo.rollSound=buffer})
+    .catch(()=>{ludo.rollLoad=null})
   }catch{}
  }
  function note(hz,duration=.09){
@@ -812,28 +831,13 @@ function ludo(match){
   gain.gain.exponentialRampToValueAtTime(.001,t+duration)
   osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+duration)
  }
- // A short edge tap excites the wood, followed by a softer, lower resonance.
- function makeDiceHit(ctx){
-  const sample=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.14),ctx.sampleRate)
-  const data=sample.getChannelData(0),noise=crypto.getRandomValues(new Int16Array(data.length))
-  const filter=1-Math.exp(-2*Math.PI*1700/ctx.sampleRate)
-  let grain=0
-  for(let i=0;i<data.length;i++){
-   const t=i/ctx.sampleRate,w=2*Math.PI*t,n=noise[i]/32768
-   grain+=filter*(n-grain)
-   const tap=(.15*n+.18*Math.sin(w*1430)+.12*Math.sin(w*895))*Math.exp(-t*240)
-   const wood=(.17*Math.sin(w*258)+.13*Math.sin(w*417)+.48*grain)*Math.exp(-t*78)
-   const tail=(.08*Math.sin(w*158)+.14*grain)*Math.exp(-t*42)
-   data[i]=(tap+wood+tail)*Math.min(1,t*3600)
-  }
-  return sample
- }
- function diceHit(volume,rate){
+ function playDiceSound(){
   const ctx=ludo.audio
-  if(muted||!ludo.hit||ctx.state!=='running'||sheet.open)return
-  const hit=ctx.createBufferSource(),gain=ctx.createGain()
-  hit.buffer=ludo.hit;hit.playbackRate.value=rate;gain.gain.value=volume
-  hit.connect(gain).connect(ctx.destination);hit.start()
+  if(muted||ctx?.state!=='running'||!ludo.rollSound)return
+  const source=ctx.createBufferSource()
+  source.buffer=ludo.rollSound
+  source.connect(ctx.destination)
+  source.start()
  }
  audio.onclick=()=>{
   muted=!muted;showAudio();unlock();note(740)
@@ -885,7 +889,7 @@ function ludo(match){
  document.onvisibilitychange=()=>{if(document.hidden&&phase!=='won')pause()}
  find('.help').onclick=()=>{
   sheetTitle('How to play')
-  sheet.insertAdjacentHTML('beforeend',`<p>Tap the glowing die beside your name. Roll a 6 to enter, then tap a glowing pawn once to move it. A dashed outline marks a single possible destination.</p>
+  sheet.insertAdjacentHTML('beforeend',`<p>Tap the glowing die beside your name. Roll a 6 to enter. If only one pawn can move, it moves automatically. Otherwise, tap a glowing pawn to choose. A dashed outline marks a single possible destination.</p>
   <p>Follow the track clockwise. Land on a rival to send them back. Stars protect everyone.</p>
   <p>Rolling a 6, capturing or reaching home earns another roll. Three sixes in a row lose the turn.</p>
   <p>Bring all four pawns to the crown with exact rolls to win.</p>`)
@@ -911,6 +915,10 @@ function ludo(match){
  function point(k,v,i){
   if(v<0)return [74+(k===1||k===2?360:0)+i%2*92,74+(k>=2?360:0)+(i>>1)*92]
   if(v<51){const p=ring[index(k,v)];return [p%15*40+20,Math.floor(p/15)*40+20]}
+  if(v===56){
+   const inward=i%2===0?50:30,side=i<2?-14:14
+   return [300+[-inward,-side,inward,side][k],300+[side,-inward,-side,inward][k]]
+  }
   const r=(56-v)*40+40
   return [300+[-r,0,r,0][k],300+[0,-r,0,r][k]]
  }
@@ -949,7 +957,7 @@ function ludo(match){
    row.forEach((v,i)=>{
     const b=pawns[t][i],pos=point(players[t],v,i),key=pos.join()
     b.disabled=true;b.style.display='none'
-    if(v===56||t===turn&&i===moving)return
+    if(t===turn&&i===moving)return
     if(!stacks.has(key))stacks.set(key,new Map())
     const group=stacks.get(key)
     if(!group.has(t))group.set(t,{t,i,v,pos,count:0})
@@ -959,7 +967,7 @@ function ludo(match){
   for(const group of stacks.values()){
    Array.from(group.values()).forEach(({t,i,v,pos,count},j)=>{
     const k=players[t],b=pawns[t][i],can=phase==='choose'&&!bot()&&t===turn&&legal.includes(i)
-    b.disabled=!can;b.className='pawn'+(v<0?' yard':'')+(can?' choice':'')
+    b.disabled=!can;b.className='pawn'+(v<0?' yard':'')+(v===56?' finished':'')+(can?' choice':'')
     b.style.display='flex'
     b.style.transform='translate(-50%,-50%)'
     if(group.size>1){
@@ -968,7 +976,7 @@ function ludo(match){
      b.style.transform+=' scale(.68)'
     }
     place(b,pos)
-    b.setAttribute('aria-label',names[k]+' pawn '+(i+1)+(v<0?' in base':' at step '+v)+(count>1?', stack of '+count:''))
+    b.setAttribute('aria-label',names[k]+' pawn '+(i+1)+(v<0?' in base':v===56?' home':' at step '+v)+(count>1?', stack of '+count:''))
     b.lastChild.className=count>1?'count':''
     b.lastChild.textContent=count>1?count:''
    })
@@ -1052,12 +1060,17 @@ function ludo(match){
   const forfeit=die===6&&sixes===2
   legal=forfeit?[]:range(4).filter(i=>pieces[turn][i]<0?die===6:destination(i)<=56)
   const committed=legal.includes(pending)
-  phase=!legal.length||bot()||committed?'waiting':'choose'
+  const automatic=legal.length===1
+  phase=!legal.length||bot()||committed||automatic?'waiting':'choose'
   message=forfeit?{text:'Three sixes',hint:'Turn lost'}:playerEvent(' rolled a '+die)
   if(!legal.length&&!forfeit)message.hint='No move'
+  if(automatic&&!bot())message.hint='Moving your only available pawn'
   draw()
   if(!legal.length)wait(()=>advance(false),760)
-  else if(committed||bot())wait(()=>move(committed?pending:cpuMove(),true),340)
+  else if(committed||automatic||bot()){
+   const choice=committed?pending:automatic?legal[0]:cpuMove()
+   wait(()=>move(choice,true),340)
+  }
   else markLanding()
  }
  function roll(){
@@ -1065,18 +1078,53 @@ function ludo(match){
   if(!bot())unlock()
   phase='rolling';message=mode||bot()?playerEvent(' rolling…'):{text:'Rolling…'}
   die=rand(6)+1;save();draw()
-  // Follow animation time so pausing the die also pauses its rattle and bounces.
-  const hits=reduced?[[1,.8,1]]:[
-   [0,.37,1.25],[.08,.54,1.1],[.19,.28,1.28],[.27,.44,1.06],[.39,.24,1.19],
-   [.57,.92,.93],[.71,.34,1.13],[.85,.56,1.02],[.93,.21,1.16],[1,.38,.98]
-  ]
-  let next=0
-  ludoDie(cube,die,!reduced,()=>wait(resolveRoll,reduced?0:210),t=>{
-   if(next<hits.length&&t>=hits[next][0]){
-    const [,volume,rate]=hits[next++]
-    diceHit(volume,rate)
-   }
-  })
+  playDiceSound()
+  ludoDie(cube,die,!reduced,()=>wait(resolveRoll,reduced?0:210))
+ }
+
+ function captureScene(pos,taken,k){
+  if(reduced)return
+  const [x,y]=pos,scene=document.createElement('div')
+  scene.className='capture-scene'+(x<300?' flip':'')
+  scene.setAttribute('aria-hidden','true')
+  // The blade and splash meet the captured pawn at (80,64) in the illustration.
+  scene.innerHTML=`<svg viewBox="0 0 100 96" fill="none" stroke="#202b4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M22 55 16 76H6M32 56 37 76H46" stroke-width="8"/>
+   <path d="M17 37 5 65 26 59 45 63 36 36Z" fill="${colors[k][1]}"/>
+   <path d="M20 40 39 40 37 61 17 61Z" fill="#d5e5fd"/>
+   <path d="M31 42 46 52" stroke-width="8"/>
+   <path d="M23 13Q10 14 7 2Q25 0 30 14" fill="${colors[k][1]}"/>
+   <rect x="9" y="10" width="36" height="34" rx="15" fill="#b3cef5"/>
+   <rect x="17" y="23" width="29" height="19" rx="9" fill="#ffcf99"/>
+   <path d="M28 29V32M40 29V32M32 36Q35 38 37 36" stroke-width="2.6"/>
+   <path d="M15 20Q19 13 26 14" stroke="white"/>
+   <path d="M5 46 16 42 27 46Q27 61 16 65Q5 61 5 46Z" fill="${colors[k][1]}"/>
+   <path d="M16 49V57M12 53H20" stroke="white"/>
+   <g class="sword">
+    <path d="M53 47H78L87 52 78 57H53Z" fill="#f3fbff"/>
+    <path d="M56 53H77" stroke="#a5cced"/>
+    <path d="M55 44V60" stroke="#f6b722" stroke-width="5"/>
+    <circle cx="48" cy="52" r="5" fill="#ffcf99"/>
+   </g>
+   <g class="splash" stroke="#ee304d" stroke-width="4">
+    <path d="M82 53 83 47M90 57 95 52M91 66 98 68M85 74 88 79"/>
+    <circle cx="71" cy="77" r="1"/><circle cx="100" cy="60" r=".7"/>
+   </g>
+  </svg>`
+  place(scene,pos)
+  board.append(scene)
+  scene.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],520).onfinish=()=>scene.remove()
+  const scale=board.clientWidth/600
+  for(const [t,j] of taken){
+   const captured=pawns[t][j],[tx,ty]=point(players[t],-1,j)
+   const origin='translate(-50%,-50%) translate('+(x-tx)*scale+'px,'+(y-ty)*scale+'px)'
+   captured.className='pawn returning'
+   captured.animate([
+    {transform:origin},
+    {transform:origin+' rotate(18deg) scale(.82)',offset:.18},
+    {transform:'translate(-50%,-50%)'}
+   ],{delay:225,duration:420,fill:'backwards',easing:'ease-in-out'})
+  }
  }
 
  function move(i,auto=false){
@@ -1098,19 +1146,17 @@ function ludo(match){
    pawn.style.transition='';a[i]=v
    const taken=victims(v)
    taken.forEach(([t,j])=>pieces[t][j]=-1)
+   if(taken.length)message=playerEvent(mode||bot()?' captures!':' capture!')
+   else if(v===56)message={text:'Pawn home!'}
    draw()
-   if(a.every(u=>u===56))return victory()
    if(taken.length){
-    message=playerEvent(mode||bot()?' captures!':' capture!');draw()
-    burst(point(k,v,i),16);note(310);later(()=>note(180),120)
-    if(!reduced)taken.forEach(([t,j])=>{
-     const [x,y]=point(k,v,i),[tx,ty]=point(players[t],-1,j),s=board.clientWidth/600
-     pawns[t][j].animate([{transform:'translate(-50%,-50%) translate('+(x-tx)*s+'px,'+(y-ty)*s+'px) scale(.7)'},{transform:'translate(-50%,-50%)'}],{duration:480,easing:'ease-out'})
-    })
+    captureScene(point(k,v,i),taken,k)
+    note(310);later(()=>note(180),120)
    }else if(v===56||from<0){
     burst(point(k,v,i),12);note(660);later(()=>note(880),100)
-    if(v===56){message={text:'Pawn home!'};draw()}
+    if(v===56&&!reduced)pawn.animate([{scale:1},{scale:1.65,offset:.35},{scale:1}],550)
    }
+   if(a.every(u=>u===56))return victory()
    wait(()=>advance(die===6||taken.length||v===56),taken.length||v===56?720:180)
   }
   wait(()=>step(reduced?v:from+1),20)

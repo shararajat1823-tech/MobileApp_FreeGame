@@ -5,6 +5,7 @@ on:
     branches: [claude/gracious-pasteur-veq1g5]
     paths:
       - web/index.html
+      - web/ludo-dice.wav
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -29,7 +30,7 @@ jobs:
           persist-credentials: false
       - uses: actions/configure-pages@v5
       - name: Stage the standalone game
-        run: install -D -m 644 web/index.html public/index.html
+        run: install -D -m 644 -t public web/index.html web/ludo-dice.wav
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
