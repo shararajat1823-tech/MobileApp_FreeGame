@@ -446,7 +446,7 @@ function reset(){timers.forEach(clearTimeout);timers=[];document.onvisibilitycha
 function later(fn,t){timers.push(setTimeout(()=>{if(!ended)fn()},t))}
 function btn(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(parent!==area||!ended)action()};parent.append(b);return b}
 function home(){
- reset();main.innerHTML='<header><h1>Mini<span style="color:#b79aff">Play</span></h1><small>10 games</small></header><div class=list></div>'
+ reset();main.innerHTML='<header><h1>Game<span style="color:#b79aff">WePlay</span></h1><small>10 games</small></header><div class=list></div>'
  games.forEach(([name,icon,type],i)=>{
  let b=btn(main.lastChild,'',()=>play(i));b.className='card';b.style.setProperty('--c',['#424786','#245f51','#8f5228','#793e75','#903e58'][i%5])
  b.innerHTML='<b>'+icon+'</b>'+name+'<small>'+type+(records[i]!=null?' · Best '+records[i]:'')+'</small>'
