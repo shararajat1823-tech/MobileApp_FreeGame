@@ -1600,5 +1600,8 @@ function ludo(match){
  if(die){ludoDie(cube,die);resolveRoll()}
  else{draw();if(bot())wait(roll,530)}
 }
-home()
+const gameSlugs={ludo:0,snake:1,'2048':2,'memory-match':3,'brick-breaker':4,'tic-tac-toe':5,minesweeper:6,'reaction-test':7,'number-puzzle':8,'tap-challenge':9}
+function routeHash(){const s=decodeURIComponent(location.hash.replace(/^#/,'')).toLowerCase();if(Object.prototype.hasOwnProperty.call(gameSlugs,s))play(gameSlugs[s]);else home()}
+window.addEventListener('hashchange',routeHash)
+routeHash()
 </script></html>
