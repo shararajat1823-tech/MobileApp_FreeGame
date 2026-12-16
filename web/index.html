@@ -369,6 +369,55 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 }
 @supports not (height:1cqh){#ludo .display{display:none}}
 @media(prefers-reduced-motion:reduce){#ludo *,#ludo *:before{animation:none!important;transition:none!important}#ludo .spark{display:none}}
+/* 2048 */
+#tiles{
+ position:fixed;inset:0;overflow:auto;background:#f8f9ff;color:#22294d;
+ padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+ display:flex;user-select:none
+}
+#tiles:focus{outline:none}
+#tiles section{
+ width:min(100%,440px,max(260px,100dvh - 258px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+ margin:auto;display:grid;gap:clamp(12px,2.2dvh,22px)
+}
+#tiles button{background:white;color:inherit;border:1px solid #e2e5f3;box-shadow:0 3px 0 #e1e4f2;
+ display:flex;align-items:center;justify-content:center;gap:8px;font:750 16px system-ui;min-height:46px;padding:0 12px}
+#tiles button:active:enabled{transform:translateY(2px);box-shadow:none}
+#tiles button:disabled{opacity:.52}
+#tiles header button{border-radius:50%;width:46px;padding:0}
+#tiles svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#tiles h1{display:flex;gap:3px;margin:0;font:900 clamp(23px,7vw,32px)/1 system-ui}
+#tiles h1 span{display:grid;place-items:center;width:1.14em;height:1.32em;border-radius:9px;box-shadow:inset 0 -3px #1820471a}
+#tiles h1 span:first-child{background:#b7d9ff;transform:rotate(-7deg)}
+#tiles h1 span:nth-child(2){background:#9debd8;transform:translateY(-3px)}
+#tiles h1 span:nth-child(3){background:#ffda80;transform:rotate(5deg)}
+#tiles h1 span:last-child{background:#ffb39f;transform:translateY(-2px) rotate(-3deg)}
+#tiles .scores,#tiles footer{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#tiles .scores>div{background:#e9e6ff;color:#4937ab;border-radius:17px;padding:9px 4px;position:relative}
+#tiles .scores>div+div{background:#fff0cc;color:#834912}
+#tiles small{color:inherit;font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:1.3px;margin:0}
+#tiles strong{display:block;font:850 clamp(21px,3.4dvh,29px)/1.2 system-ui;font-variant-numeric:tabular-nums}
+#tiles .gain{position:absolute;right:8%;top:25%;font-weight:900;color:#5031cf;text-shadow:0 1px 3px white;z-index:3}
+#tiles .well{padding:2.6%;border-radius:6%;background:#41496d;box-shadow:0 5px #272f56,0 13px 24px #34397526}
+#tiles .grid{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:2.4%;touch-action:none;container-type:inline-size}
+#tiles .slot,#tiles .tile{background:#687295;border-radius:16%;box-shadow:inset 0 3px #1b25442e}
+#tiles .tile{position:absolute;display:grid;place-items:center;width:23.2%;height:23.2%;background:var(--paint);
+ font:850 calc(var(--size)*1cqw)/1 system-ui;letter-spacing:-.04em;box-shadow:inset 0 2px #ffffff66,inset 0 -4px #25243a22,0 2px 3px #17214a45}
+#tiles p{margin:0;color:#59607d;font:600 14px/1.4 system-ui;min-height:0}
+#tiles .primary{background:#5444d9;color:white;box-shadow:0 3px #36299d;border-color:transparent}
+#tiles dialog{background:white;color:inherit;width:min(82vw,315px);border:0;border-radius:24px;padding:25px;box-shadow:0 20px 60px #18224744}
+#tiles dialog::backdrop{background:#19234380}
+#tiles dialog h2{font-size:26px;margin:0 0 12px}
+#tiles dialog button{width:100%;margin-top:14px}
+#tiles dialog i{position:fixed;width:8px;height:13px;top:-15px;pointer-events:none}
+@media(max-height:580px) and (orientation:landscape){
+ #tiles section{width:min(100%,740px);grid-template-columns:min(100dvh - 38px,55%) 1fr;align-items:center}
+ #tiles .well{grid-row:1/5;grid-column:1}
+ #tiles header button{min-height:38px;width:38px}
+ #tiles h1{font-size:20px}
+ #tiles footer{gap:6px}
+ #tiles footer button{font-size:14px;padding:0 5px;gap:4px}
+}
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -397,7 +446,7 @@ function home(){
 }
 function play(i,m=0){
  reset();current=i;mode=m;let [name,,,hint,start]=games[i]
- if(start===ludo)return start()
+ if(start===ludo||start===merge)return start()
  main.innerHTML='<header><button onclick="home()">‹ Home</button><h2>'+name+'</h2><button onclick="play(current,mode)">Retry</button></header><p>'+hint+'</p><div id=status>Ready</div><div id=area></div><footer></footer>'
  area=document.querySelector('#area');statusBar=document.querySelector('#status');foot=document.querySelector('footer');start()
 }
@@ -456,23 +505,200 @@ function reaction(){
  });b.style.fontSize='32px'
 }
 function merge(){
- let a=Array(16).fill(0),score=0,prev
- function spawn(){let i=pick(range(16).filter(i=>!a[i]));if(i!=null)a[i]=rand(10)?2:4}
- let c=grid(4,()=>{})
- function draw(){say('Score '+score+(a.includes(2048)?' · You reached 2048!':''));c.forEach((b,i)=>{b.textContent=a[i]||'';b.style.fontSize=a[i]>999?'19px':'26px';b.style.background=a[i]?'hsl('+Math.log2(a[i])*28+',58%,42%)':'#292943'})}
- spawn();spawn();draw()
- swipe(d=>{
- let old=a.slice(),s=score
- for(let k=0;k<4;k++){
- let line=range(4).map(j=>d%2?4*k+j:4*j+k);if(d===1||d===2)line.reverse()
- let v=line.map(i=>a[i]).filter(Boolean)
- for(let j=1;j<v.length;j++)if(v[j]===v[j-1]){score+=v[j-1]*=2;v.splice(j,1)}
- line.forEach((i,j)=>a[i]=v[j]||0)
+ const key='miniplay.2048.v1'
+ const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'
+ main.innerHTML=`<div id="tiles"><section>
+  <header><button aria-label="Back to games">${icon('M20 12H4m7-7-7 7 7 7')}</button>
+   <h1 aria-label="2048"><span>2</span><span>0</span><span>4</span><span>8</span></h1>
+   <button class="sound"></button></header>
+  <div class="scores"><div><small>Score</small><strong aria-live="polite"></strong></div><div><small>Best</small><strong></strong></div></div>
+  <div class="well"><div class="grid" role="group" aria-label="2048 board">${'<div class="slot"></div>'.repeat(16)}</div></div>
+  <p></p>
+  <footer><button>${icon('M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2')}Undo</button>
+   <button class="primary">${icon('M4 10a8 8 0 1 1 1 7M4 4v6h6')}Restart</button></footer>
+  <dialog aria-labelledby="tile-title"></dialog>
+ </section></div>`
+ const root=main.firstChild,find=s=>root.querySelector(s)
+ area=find('.grid')
+ const board=area,dialog=find('dialog'),undo=find('footer button'),sound=find('.sound')
+ const [scoreLabel,bestLabel]=root.querySelectorAll('strong')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const palette=['#d5e6ff','#a7eddc','#ffe19a','#ffb995','#ff98aa','#d6b9ff','#95dafe','#82e0be','#ffcb71','#ff9976','#ffe34e']
+ let cells,score,prev,muted=false
+ function valid(state){
+  return state&&Number.isSafeInteger(state.score)&&state.score>=0&&Array.isArray(state.cells)&&
+   state.cells.length===16&&state.cells.some(Boolean)&&state.cells.every(n=>n===0||
+    (Number.isSafeInteger(n)&&n>=2&&Number.isInteger(Math.log2(n))))
  }
- if(a.some((x,i)=>x!==old[i])){prev=[old,s];spawn();draw()}
- if(a.every((x,i)=>x&&x!==a[i+4]&&(i%4===3||x!==a[i+1])))finish('Game over · '+score,score)
- })
- btn(foot,'Undo',()=>{if(prev){[a,score]=prev;prev=null;draw()}})
+ function spawn(){
+  const i=pick(range(16).filter(i=>!cells[i]))
+  cells[i]=rand(10)?2:4
+  return i
+ }
+ function save(){
+  const best=Math.max(score,records[current]||0)
+  records[current]=best
+  scoreLabel.textContent=score
+  bestLabel.textContent=best
+  undo.disabled=!prev
+  try{
+   localStorage.miniPlay=JSON.stringify(records)
+   localStorage.setItem(key,JSON.stringify({cells,score,prev,muted}))
+  }catch{}
+ }
+ function showSound(){
+  sound.setAttribute('aria-label',muted?'Turn on sound':'Mute sound')
+  sound.innerHTML=icon('M11 4 5 9H2v6h3l6 5Z '+(muted?'M16 9l6 6m0-6-6 6':'M15 8q4 4 0 8M18 5q7 7 0 14'))
+ }
+ function chime(value){
+  if(muted)return
+  try{
+   const ctx=merge.audio??=new (window.AudioContext||window.webkitAudioContext)()
+   if(ctx.state!=='running')ctx.resume().catch(()=>{})
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime
+   osc.frequency.value=295*2**(Math.min(12,Math.log2(value))/12)
+   gain.gain.setValueAtTime(0,t)
+   gain.gain.linearRampToValueAtTime(.085,t+.012)
+   gain.gain.exponentialRampToValueAtTime(.001,t+.21)
+   osc.connect(gain).connect(ctx.destination)
+   osc.start(t);osc.stop(t+.22)
+  }catch{}
+ }
+ function place(tile,i){
+  tile.style.left=(i%4)*25.6+'%'
+  tile.style.top=Math.floor(i/4)*25.6+'%'
+ }
+ function draw(merged=[],fresh=-1){
+  find('section>p').textContent=cells.some(n=>n>=2048)?'2048 reached! Keep merging for a higher score.':'Swipe to combine matching tiles. Reach 2048!'
+  board.querySelectorAll('.tile').forEach(el=>el.remove())
+  cells.forEach((n,i)=>{
+   if(!n)return
+   const el=document.createElement('div')
+   el.className='tile'
+   el.dataset.cell=i
+   el.textContent=n
+   el.style.setProperty('--paint',palette[Math.log2(n)-1]||'#ffdc78')
+   el.style.setProperty('--size',Math.min(11,32/String(n).length))
+   place(el,i)
+   board.append(el)
+   if(!reduced&&(i===fresh||merged.includes(i))){
+    el.animate([{transform:i===fresh?'scale(.2)':'scale(.87)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],145)
+   }
+  })
+ }
+ function stuck(){
+  return cells.every((n,i)=>n&&n!==cells[i+4]&&(i%4===3||n!==cells[i+1]))
+ }
+ function start(){
+  cells=Array(16).fill(0);score=0;prev=null
+  spawn();spawn();save();draw()
+ }
+ function restore(){
+  if(!prev)return
+  cells=prev.cells;score=prev.score;prev=null
+  save();draw()
+ }
+ function promptGame(kind){
+  const won=kind==='win',restart=kind==='restart'
+  const title=won?'You reached 2048!':restart?'Restart game?':'Game over'
+  dialog.innerHTML='<h2 id="tile-title">'+title+'</h2><p></p>'
+  dialog.querySelector('p').textContent=restart?'Your current board will be cleared.':'Score '+score+' · Best '+records[current]
+  btn(dialog,won?'Keep playing':restart?'Restart':'Play again',()=>{
+   dialog.close()
+   if(!won)start()
+   else if(stuck())promptGame('over')
+  }).className='primary'
+  if(!won)btn(dialog,restart?'Cancel':prev?'Undo last move':'Back to games',()=>{
+   dialog.close()
+   if(!restart)prev?restore():home()
+  })
+  dialog.oncancel=e=>{
+   if(!restart){
+    e.preventDefault()
+    dialog.querySelector('button').click()
+   }
+  }
+  dialog.showModal()
+  if(won&&!reduced)for(let i=0;i<48;i++){
+   const piece=document.createElement('i')
+   piece.style.left=rand(100)+'vw'
+   piece.style.background=palette[i%palette.length]
+   dialog.append(piece)
+   piece.animate([{transform:'translateY(0)'},{transform:'translateY(110dvh) rotate(600deg)'}],
+    {duration:1200+rand(950),delay:rand(400),easing:'ease-in'}).onfinish=()=>piece.remove()
+  }
+ }
+ let sliding=false
+ function move(d){
+  if(sliding||dialog.open)return
+  const next=Array(16).fill(0),targets=[],merged=[]
+  let points=0
+  for(let k=0;k<4;k++){
+   const line=range(4).map(j=>d%2?4*k+j:4*j+k)
+   if(d===1||d===2)line.reverse()
+   const occupied=line.filter(i=>cells[i])
+   let offset=0
+   for(let j=0;j<occupied.length;j++){
+    const source=occupied[j],to=line[offset++]
+    targets[source]=to
+    next[to]=cells[source]
+    if(cells[occupied[j+1]]===cells[source]){
+     targets[occupied[++j]]=to
+     next[to]*=2
+     points+=next[to]
+     merged.push(to)
+    }
+   }
+  }
+  if(next.every((n,i)=>n===cells[i]))return
+  const win=merged.some(i=>next[i]===2048)&&!cells.some(n=>n>=2048)
+  prev={cells,score}
+  cells=next;score+=points
+  const fresh=spawn()
+  save()
+  if(points){
+   chime(Math.max(...merged.map(i=>cells[i])))
+   if(!reduced){
+    const gain=document.createElement('b')
+    gain.className='gain';gain.textContent='+'+points
+    scoreLabel.parentNode.append(gain)
+    gain.animate([{transform:'translateY(0)'},{transform:'translateY(-30px)',opacity:0}],620).onfinish=()=>gain.remove()
+   }
+  }
+  function settle(){
+   sliding=false
+   draw(merged,fresh)
+   if(win)promptGame('win')
+   else if(stuck())promptGame('over')
+  }
+  if(reduced)return settle()
+  sliding=true
+  board.querySelectorAll('.tile').forEach(el=>{
+   el.style.transition='left .11s ease-out,top .11s ease-out'
+   place(el,targets[el.dataset.cell])
+  })
+  later(settle,115)
+ }
+ find('header button').onclick=home
+ sound.onclick=()=>{muted=!muted;showSound();save();chime(8)}
+ undo.onclick=()=>{if(!sliding)restore()}
+ find('footer .primary').onclick=()=>{if(!sliding)promptGame('restart')}
+ swipe(move)
+ root.tabIndex=-1
+ root.onkeydown=e=>{
+  const d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key)
+  if(d>=0){e.preventDefault();move(d)}
+ }
+ root.focus({preventScroll:true})
+ let saved
+ try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+ if(valid(saved)){
+  cells=saved.cells;score=saved.score;muted=saved.muted===true
+  prev=valid(saved.prev)?saved.prev:null
+  save();draw()
+  if(stuck())promptGame('over')
+ }else start()
+ showSound()
 }
 function mines(){
  options('Easy','Medium','Hard')
