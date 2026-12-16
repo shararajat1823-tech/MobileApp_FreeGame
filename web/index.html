@@ -19,7 +19,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;
  font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;
  -webkit-text-size-adjust:100%;
- --indigo:#4F46E5;--gold:#F7C948;--ink:#1b2036;--chip:56px;
+ --indigo:#4F46E5;--gold:#F7C948;--ink:#1b2036;--chip:64px;
  --float:0 2px 4px #1424470d,0 6px 16px #15265512;
  color:var(--ink);background:linear-gradient(#fff,#f5f6fc 83%)
 }
@@ -31,43 +31,51 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 }
 #ludo button{display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
 #ludo button:disabled{opacity:1;cursor:default}
-#ludo .tools,#ludo .seats,#ludo .controls{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ludo .tools,#ludo .seats,#ludo .pad{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
 #ludo .icon{width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid #e9ecf4;background:white;color:var(--ink);box-shadow:var(--float)}
-#ludo .icon svg,#ludo .roll svg{width:21px;height:21px}
+#ludo .icon svg{width:21px;height:21px}
 #ludo .icon:active,#ludo .gold:enabled:active{transform:translateY(2px)}
 #ludo .logo{width:108px;height:40px;overflow:visible;filter:drop-shadow(0 2px 1px #522a1d26)}
 /* Match layout leaves room for the iPhone safe areas and the bottom controls. */
 #ludo.match .table{
- --board:min(100%,100dvh - var(--space) - 332px);
+ --board:min(100%,100dvh - var(--space) - 294px);
  --play-width:clamp(240px,var(--board),100%);
  padding-block:calc(12px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-bottom));
- gap:8px
+ gap:8px;padding-inline:10px
 }
 #ludo.match .table>:is(.tools,.seats,.pad){width:max(280px,var(--play-width));max-width:100%}
 #ludo.match .table>.tools{margin-bottom:auto}
 #ludo .seats{gap:4px;height:var(--chip);flex:none;z-index:1}
 #ludo .seat{
- display:flex;align-items:center;gap:9px;min-width:0;height:calc(100% - 4px);padding:0 12px 0 7px;
+ display:flex;align-items:center;gap:8px;min-width:108px;height:calc(100% - 10px);padding:0 12px 0 7px;
  border-radius:24px;background:#fff;border:2px solid #fff;box-shadow:var(--float);
  opacity:.62;text-align:left
 }
 #ludo .seat.right{flex-direction:row-reverse;padding:0 7px 0 12px;text-align:right}
 #ludo .seat.active{
- height:100%;opacity:1;border-color:var(--indigo);padding-inline:7px;
+ height:100%;min-width:calc(var(--chip) + 95px);opacity:1;border-color:var(--indigo);padding-inline:7px;
  box-shadow:0 0 0 4px #4f46e51a,0 4px 13px #3731c326
 }
 #ludo .portrait{width:36px;flex:none;border-radius:50%;background:var(--hue)}
 #ludo .seat .portrait{padding:2px;border:3px solid var(--hue);background:#fff;background:color-mix(in srgb,var(--hue) 24%,white)}
 #ludo .active .portrait{border-color:var(--indigo);animation:turnRing 1.8s ease-in-out infinite}
 @keyframes turnRing{50%{box-shadow:0 0 0 3px #4f46e529}}
-#ludo .seat b{display:block;font-size:14px;line-height:1.15}
+#ludo .seat>div{min-width:0}
+#ludo .seat b,#ludo .turn bdi,#ludo .resume small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ludo .seat b{font-size:14px;line-height:1.25}
 #ludo .progress{display:flex;gap:3px;margin-top:3px}
+#ludo .right .progress{justify-content:flex-end}
 #ludo .progress i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--hue)}
 #ludo .progress .done{background:var(--hue)}
-#ludo .die{width:44px;height:44px;min-height:44px;margin-inline:-4px;background:transparent}
+#ludo .die{position:relative;width:calc(var(--chip) - 8px);height:calc(var(--chip) - 8px);margin-inline:-4px;background:transparent}
+#ludo .die:enabled:before{
+ content:"";position:absolute;inset:8%;border-radius:13px;background:#fff1bc;
+ box-shadow:0 0 0 2px var(--gold),0 0 12px 4px #ffc42885;animation:ringPulse .9s ease-in-out infinite alternate
+}
+#ludo .die:enabled:active{transform:scale(.92)}
 #ludo .die canvas{filter:drop-shadow(0 1px 1px #1e345444) drop-shadow(0 2px 4px #1424472a)}
 #ludo .die:enabled canvas{animation:diceHint 1.7s ease-in-out infinite}
-@keyframes diceHint{50%{transform:translateY(-2px) rotate(7deg)}}
+@keyframes diceHint{50%{transform:translateY(-1px) rotate(5deg)}}
 #ludo .frame{width:var(--play-width);padding:clamp(7px,2.4vw,13px);flex:none;position:relative;border-radius:5%;margin-bottom:4px;
  background:#283859;box-shadow:inset 0 2px 2px #52617f,inset 0 -4px 4px #161e3a,0 4px #131d39,0 16px 28px #1c2d5440}
 #ludo .board:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:3%;box-shadow:inset 0 2px 7px #192c5236,0 0 0 1px #121f41}
@@ -96,22 +104,21 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  background:#f7c94826;border:2px dashed #fcb81a;box-shadow:inset 0 0 0 1px #fff9,0 0 0 1px #af692278,0 0 7px #ffc344
 }
 #ludo .turn{
- justify-self:center;display:flex;align-items:center;gap:9px;min-height:38px;
- padding:5px 16px;background:white;border-radius:24px;box-shadow:var(--float);
- font-size:clamp(12px,3.5vw,15px);font-weight:700
+ flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;min-height:54px;
+ padding:4px 10px;background:white;border-radius:22px;box-shadow:var(--float);font-size:15px
 }
-#ludo .turn:before{content:"";flex:none;width:11px;height:11px;background:var(--hue);border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--hue) 25%,white)}
-#ludo .pad{width:100%;display:grid;gap:14px;margin-top:auto}
-#ludo .pad .icon{width:52px;height:52px}
-#ludo .controls{gap:14px}
+#ludo .turn b{display:flex;align-items:center;justify-content:center}
+#ludo .turn b:before{content:"";flex:none;width:10px;height:10px;margin:0 8px 0 3px;background:var(--hue);border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--hue) 25%,white)}
+#ludo .turn span{white-space:pre}
+#ludo .turn small{color:#555c75;font-weight:600;margin-top:1px}
+#ludo .turn small:empty{display:none}
+#ludo .pad{margin-top:auto}
+#ludo .pad .icon{width:50px;height:50px}
 #ludo .gold{gap:9px;min-height:54px;flex:1;color:#462c08;font-size:20px;font-weight:800;border-radius:17px;background:var(--gold);box-shadow:inset 0 2px #ffdf79,0 4px #df9c1c,0 8px 14px #da971d30}
-#ludo .controls .roll{height:56px}
-#ludo .roll:disabled{color:#85818a;background:#ebe9e3;box-shadow:inset 0 2px #f1f0ed,0 4px #dcdae0}
-#ludo .roll svg{transform:rotate(-12deg)}
 #ludo dialog{width:min(90vw,375px);background:white;border:0;border-radius:26px;color:var(--ink);padding:20px;box-shadow:0 18px 80px #19274740;overflow:auto}
 #ludo dialog::backdrop{background:#1320418c;backdrop-filter:blur(4px)}
 #ludo dialog h2{font-size:24px;margin:0}
-#ludo dialog p{min-height:0;text-align:left;font-size:16px;line-height:1.5;color:#454d65}
+#ludo dialog p{min-height:0;text-align:left;overflow-wrap:anywhere;font-size:16px;line-height:1.5;color:#454d65}
 #ludo dialog button:not(.icon){width:100%;margin-top:12px}
 #ludo dialog .option{background:#f0f1fa;color:var(--indigo)}
 #ludo .champion .option{background:#0a392e;color:white;border:1px solid #809c80}
@@ -119,7 +126,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo dialog.champion{color:white;max-width:none;width:100%;height:100%;max-height:none;box-sizing:border-box;margin:0;border-radius:0;border:none;
  background:radial-gradient(circle at 50% 34%,#ffc55e55,transparent 38%),linear-gradient(#0b503bea,#05221df5)}
 #ludo .prize{max-width:340px;margin:auto;min-height:90%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
-#ludo .prize h2{font-size:40px;color:#ffe38a;text-shadow:0 3px 0 #753611}
+#ludo .prize h2{max-width:100%;overflow-wrap:anywhere;font-size:40px;color:#ffe38a;text-shadow:0 3px 0 #753611}
 #ludo .prize button{flex:none}
 #ludo .prize .portrait{width:88px;border:4px solid #ffd36a;box-shadow:0 0 55px #ffc13888}
 #ludo .win{width:130px;filter:drop-shadow(0 5px 6px #220f0066);margin-bottom:-30px;z-index:1;animation:award .65s ease-out}
@@ -177,11 +184,40 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  content:"✓";font:bold 11px/16px system-ui;position:absolute;right:4px;top:4px;
  width:16px;border-radius:50%;color:white;background:var(--indigo)
 }
+#ludo .setting.player-names{display:none}
+#ludo .local .player-names{display:grid}
+#ludo .player-names strong span{float:right;color:#68708b;font-weight:500;font-size:13px}
+#ludo .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ludo .fields label:not([hidden]){
+ display:flex;align-items:center;gap:7px;background:white;padding:0 9px;min-height:44px;
+ border:1px solid #e0e5ef;border-radius:14px;box-shadow:0 2px 5px #1424470d
+}
+#ludo .fields label:focus-within{border-color:var(--indigo);box-shadow:0 0 0 2px #4f46e51f}
+#ludo .fields .portrait{display:block;width:29px;padding:2px;background:white;border:2px solid var(--hue)}
+#ludo .fields input{
+ min-width:0;width:100%;height:42px;font:600 16px system-ui;color:var(--ink);border:0;outline:none;
+ background:transparent;padding:0;-webkit-user-select:text;user-select:text
+}
+#ludo .fields input::placeholder{color:#6a728a;font-weight:500}
+#ludo .fields input:not(:focus){text-overflow:ellipsis}
+#ludo .lobby.local{gap:12px}
+#ludo .local .settings{gap:14px}
+#ludo .local .setting{gap:6px}
 #ludo .resume{width:100%;display:flex;flex:none;align-items:center;gap:10px;padding:10px 12px;text-align:left}
+#ludo .resume>div{min-width:0}
 #ludo .resume img{height:36px}
 #ludo .resume small{margin:2px 0 0;color:#586078}
 #ludo .resume button{margin-left:auto;padding:0 16px;background:var(--indigo);font-size:15px}
 #ludo .start{margin-top:3px;min-height:56px}
+@media(max-height:800px){
+ #ludo .lobby.local{gap:8px}
+ #ludo .local .settings{gap:10px}
+ #ludo .local .setting{gap:4px}
+ #ludo .local .setting:first-child button{min-height:46px}
+ #ludo .local .colours button{min-height:62px;gap:1px}
+ #ludo .local .colours img{height:33px}
+ #ludo .local .resume{padding-block:4px}
+}
 @media(max-height:740px){
  #ludo .lobby{gap:12px;padding-block:calc(6px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-bottom))}
  #ludo .settings{gap:15px}
@@ -203,6 +239,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #ludo .resume small{font-size:12px}
 }
 @media(max-height:620px){
+ #ludo .local .setting:first-child strong{display:none}
  #ludo .settings{gap:11px}
  #ludo .setting{gap:4px}
  #ludo .choices button{min-height:44px}
@@ -211,37 +248,47 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 }
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(350deg);opacity:0}}
 @media(max-height:720px){
- #ludo.match{--chip:50px}
- #ludo.match .table{--board:min(100%,100dvh - var(--space) - 282px);padding-block:calc(6px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-bottom));gap:6px}
- #ludo .pad{gap:10px}#ludo .turn{min-height:34px}
+ #ludo.match{--chip:58px}
+ #ludo.match .table{--board:min(100%,100dvh - var(--space) - 256px);padding-block:calc(6px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-bottom));gap:6px}
+ #ludo .turn{min-height:50px}
  #ludo .pad .icon{width:46px;height:46px}
- #ludo .controls .roll{height:48px;min-height:48px;font-size:18px}
 }
 @media(max-width:359px),(orientation:landscape) and (max-height:550px){
- #ludo .seat{gap:6px}
+ #ludo .seat{gap:6px;min-width:98px}
+ #ludo .seat.active{min-width:calc(var(--chip) + 83px)}
  #ludo .seat b{font-size:12px}
  #ludo .seat .portrait{width:32px;padding:3px}
  #ludo .progress i{width:7px;height:7px}
- #ludo .turn{font-size:12px;padding-inline:10px}
- #ludo .controls{gap:9px}
- #ludo .controls .roll{font-size:16px}
+ #ludo .turn{font-size:13px;padding-inline:6px}
+ #ludo .turn small{font-size:12px}
+ #ludo .pad{gap:6px}
 }
 @media(orientation:landscape) and (max-height:550px) and (min-width:560px){
- #ludo .lobby{max-width:850px;gap:5px;padding:6px max(12px,env(safe-area-inset-left),env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom))}
+ #ludo .table.lobby{max-width:850px;gap:5px;padding:6px max(12px,env(safe-area-inset-left),env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom))}
  #ludo .display{display:none}
- #ludo .lobby .settings{grid-template-columns:1fr 1fr;align-items:end;gap:8px 14px}
+ #ludo .lobby .settings{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:8px 14px}
+ #ludo .local .player-names{grid-column:2;grid-row:1/3;align-self:center}
+ #ludo .local .fields label{padding-inline:5px;gap:4px}
+ #ludo .local .fields .portrait{width:24px}
+ #ludo .local .fields{gap:5px}
  #ludo .lobby .settings .gold{align-self:end;margin-bottom:4px}
  #ludo .setting:first-child button{min-height:44px}
  #ludo .colours img{height:30px}
  #ludo .colours button{min-height:62px}
  #ludo .lobby .resume{padding:3px 10px}
- #ludo .lobby .resume small{display:inline-block;margin-left:8px}
+ #ludo .lobby .resume>div{display:flex;align-items:center;gap:8px}
+ #ludo .lobby .resume b{flex:none}
  #ludo.match .table{display:grid;max-width:950px;padding:8px max(12px,env(safe-area-inset-left),env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom));grid-template-columns:min(46vw,100dvh - var(--space) - 28px) minmax(0,1fr);gap:6px 14px;justify-items:center}
  #ludo.match .table>:is(.tools,.seats,.pad){width:min(100%,368px);margin:0}
  #ludo .frame{grid-column:1;grid-row:1/5;width:100%;padding:7px}
 }
+@media(orientation:landscape) and (max-height:350px){
+ #ludo .local .settings{row-gap:4px}
+ #ludo .local .colours button{min-height:54px;gap:0}
+ #ludo .local .colours img{height:28px}
+}
 @media(orientation:landscape) and (max-height:550px) and (min-width:800px) and (min-height:340px){
- #ludo .lobby{display:grid;max-width:1020px;grid-template-columns:1fr max(540px,65%);align-content:center;gap:14px}
+ #ludo .table.lobby{display:grid;max-width:1020px;grid-template-columns:1fr max(540px,65%);align-content:center;gap:10px}
  #ludo .lobby>.tools{grid-column:1/-1}
  #ludo .display{display:block;align-self:stretch;grid-row:2/span 2}
 }
@@ -608,8 +655,7 @@ function ludo(match){
   pause:'M8 5v14M16 5v14',
   play:'M6 4v16l13-8Z',
   help:'M8 8a4 4 0 1 1 6 3.5Q12 13 12 15M12 19v.2',
-  close:'M6 6l12 12M6 18 18 6',
-  roll:'M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3ZM8 8v.2m8-.2v.2M12 12v.2M8 16v.2m8-.2v.2'
+  close:'M6 6l12 12M6 18 18 6'
  }
  const icon=id=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[id]}"/></svg>`
  const logo=`<svg class="logo" viewBox="0 0 172 62" role="img" aria-label="Ludo">
@@ -632,6 +678,12 @@ function ludo(match){
  const saved=match?null:readMatch(),config=match||saved||{mode:0,first:0,difficulty:1}
  let {mode,first,difficulty}=config
  const playerColors=()=>range(Math.max(2,mode+1)).map(t=>(first+t*(mode<2?2:1))%4)
+ const nameLimit=20
+ // Names follow seats, even when the starting colour changes. Old saves have no names.
+ const playerNames=mode?playerColors().map((_,i)=>{
+  const name=Array.isArray(config.playerNames)&&config.playerNames[i]
+  return typeof name==='string'?name.trim().replace(/\s+/g,' ').slice(0,nameLimit):''
+ }):[]
  const boardArt=ludoBoard(colors,ring,safe,starts)
  const header=`<div class="tools"><button class="icon back" aria-label="Back">${icon('back')}</button>${logo}<button class="icon audio"></button></div>`
  main.innerHTML=`<div id="ludo"><section class="table">${header}</section><dialog aria-labelledby="sheet-title"></dialog></div>`
@@ -652,7 +704,9 @@ function ludo(match){
   ludoDie(find('.display canvas'),5)
   const preview=table.querySelectorAll('.display img')
   if(saved){
-   table.insertAdjacentHTML('beforeend',`<div class="resume">${ludoPawn(first)}<div><b>Saved match</b><small>${names[first]} · ${mode?modes[mode]:levels[difficulty]+' CPU'}</small></div></div>`)
+   const k=playerColors()[saved.turn]
+   table.insertAdjacentHTML('beforeend',`<div class="resume">${ludoPawn(k)}<div><b>Saved match</b><small></small></div></div>`)
+   find('.resume small').textContent=(mode?modes[mode]:levels[difficulty]+' CPU')+' · '+(playerNames[saved.turn]||names[k])
    btn(find('.resume'),'Resume',()=>openMatch(saved))
   }
   table.insertAdjacentHTML('beforeend','<section class="settings" aria-label="New game"></section>')
@@ -676,21 +730,55 @@ function ludo(match){
   const level=group('Difficulty',levels,difficulty,i=>difficulty=i)
   const number=group('Players on this device',['2','3','4'],count-1,i=>{mode=count=i+1;showPreview()})
   const color=group('Your colour',names.map((name,i)=>ludoPawn(i)+name),first,i=>{first=i;showPreview()},true)
+  settings.insertAdjacentHTML('beforeend',`<div class="setting player-names">
+   <strong>Player names <span>Optional</span></strong><div class="fields"></div>
+  </div>`)
+  const fields=find('.fields')
+  const inputs=range(4).map(i=>{
+   const field=document.createElement('label')
+   field.innerHTML='<span></span><input type="text" autocomplete="off" autocapitalize="words" spellcheck="false" dir="auto">'
+   const input=field.lastChild
+   input.maxLength=nameLimit
+   input.value=playerNames[i]||''
+   fields.append(field)
+   return input
+  })
   function showPreview(){
    const active=playerColors()
    preview.forEach((pawn,k)=>{
     pawn.hidden=!active.includes(k)
     pawn.classList.toggle('first',k===first)
    })
+   inputs.forEach((input,i)=>{
+    const field=input.parentNode,k=active[i]
+    field.hidden=i>=active.length
+    if(!mode||field.hidden)return
+    field.style.setProperty('--hue',colors[k][1])
+    field.firstChild.innerHTML=ludoAvatar(k,false)
+    input.placeholder=names[k]
+    input.setAttribute('aria-label','Player '+(i+1)+' name, '+names[k])
+    input.enterKeyHint=i===active.length-1?'done':'next'
+   })
+  }
+  fields.onkeydown=e=>{
+   if(e.key!=='Enter'||e.isComposing)return
+   e.preventDefault()
+   const next=inputs[inputs.indexOf(e.target)+1]
+   if(next&&!next.parentNode.hidden)next.focus()
+   else e.target.blur()
   }
   function showOptions(){
+   table.classList.toggle('local',!!mode)
    showPreview()
    number.style.display=mode?'grid':'none';level.style.display=mode?'none':'grid'
    color.firstChild.textContent=mode?'Starting colour':'Your colour'
    color.lastChild.setAttribute('aria-label',color.firstChild.textContent)
   }
   showOptions()
-  function start(){openMatch({mode,first,difficulty})}
+  function start(){
+   const playerNames=mode?inputs.slice(0,mode+1).map(input=>input.value):[]
+   openMatch({mode,first,difficulty,playerNames})
+  }
   const startButton=btn(settings,'Start game',()=>{
    if(!saved)return start()
    sheetTitle('Replace saved match?')
@@ -724,18 +812,19 @@ function ludo(match){
   gain.gain.exponentialRampToValueAtTime(.001,t+duration)
   osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+duration)
  }
- // A brief plastic click over a lower table knock. Reuse the sample at different pitches.
+ // A short edge tap excites the wood, followed by a softer, lower resonance.
  function makeDiceHit(ctx){
-  const sample=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.095),ctx.sampleRate)
+  const sample=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.14),ctx.sampleRate)
   const data=sample.getChannelData(0),noise=crypto.getRandomValues(new Int16Array(data.length))
-  const delay=Math.floor(ctx.sampleRate*.012)
-  let low=0
+  const filter=1-Math.exp(-2*Math.PI*1700/ctx.sampleRate)
+  let grain=0
   for(let i=0;i<data.length;i++){
    const t=i/ctx.sampleRate,w=2*Math.PI*t,n=noise[i]/32768
-   low+=.22*(n-low)
-   const click=(.26*n+.17*Math.sin(w*2357)+.16*Math.sin(w*3617))*Math.exp(-t*300)
-   const knock=(.49*low+.13*Math.sin(w*390)+.11*Math.sin(w*677))*Math.exp(-t*96)
-   data[i]=(click+knock)*Math.min(1,t*6000)+(i>=delay ? .31*data[i-delay] : 0)
+   grain+=filter*(n-grain)
+   const tap=(.15*n+.18*Math.sin(w*1430)+.12*Math.sin(w*895))*Math.exp(-t*240)
+   const wood=(.17*Math.sin(w*258)+.13*Math.sin(w*417)+.48*grain)*Math.exp(-t*78)
+   const tail=(.08*Math.sin(w*158)+.14*grain)*Math.exp(-t*42)
+   data[i]=(tap+wood+tail)*Math.min(1,t*3600)
   }
   return sample
  }
@@ -763,13 +852,14 @@ function ludo(match){
  root.classList.add('match')
  const players=playerColors()
  const pieces=match.pieces||players.map(()=>[-1,-1,-1,-1])
- const bot=()=>!mode&&turn===1,label=t=>mode?names[players[t]]:t?'CPU':'You'
- let {turn=0,die=0,sixes=0,pending=-1}=match,legal=[],phase='ready',message=''
+ const bot=()=>!mode&&turn===1,label=t=>mode?playerNames[t]||names[players[t]]:t?'CPU':'You'
+ let {turn=0,die=0,sixes=0,pending=-1}=match,legal=[],phase='ready',message
+ const playerEvent=text=>({name:label(turn),text})
  let stored=false
  // Save the roll before animating. A reload replays any pending move from its original position.
  function save(){
   try{
-   localStorage.setItem(key,JSON.stringify({mode,first,difficulty,pieces,turn,sixes,die,pending}))
+   localStorage.setItem(key,JSON.stringify({mode,first,difficulty,playerNames,pieces,turn,sixes,die,pending}))
    stored=true
   }catch{stored=false}
  }
@@ -777,15 +867,17 @@ function ludo(match){
   <div class="frame"><div class="board" role="group" aria-label="Ludo board">${boardArt}</div></div>
   <div class="seats bottom"></div>
   <div class="pad">
-   <div class="turn" role="status"></div>
-   <div class="controls"><button class="icon pause" aria-label="Pause">${icon('pause')}</button><button class="gold roll"></button><button class="icon help" aria-label="How to play">${icon('help')}</button></div>
+   <button class="icon pause" aria-label="Pause">${icon('pause')}</button>
+   <div class="turn" role="status" aria-atomic="true"><b><bdi></bdi><span></span></b><small></small></div>
+   <button class="icon help" aria-label="How to play">${icon('help')}</button>
   </div>`)
- const board=find('.board'),action=find('.roll'),status=find('.turn')
+ const board=find('.board'),status=find('.turn')
  function pause(){
   if(sheet.open)return
   if(phase==='won')return play(0)
   sheetTitle('Paused')
-  sheet.insertAdjacentHTML('beforeend',`<p>${mode?modes[mode]:levels[difficulty]+' CPU'} · ${names[players[turn]]} to play</p><p>${stored?'Match saved in this browser.':'Browser storage unavailable. Leaving will end your match.'}</p>`)
+  sheet.insertAdjacentHTML('beforeend',`<p></p><p>${stored?'Match saved in this browser.':'Browser storage unavailable. Leaving will end your match.'}</p>`)
+  sheet.querySelector('p').textContent=(mode?modes[mode]:levels[difficulty]+' CPU')+' · '+label(turn)+' to play'
   btn(sheet,'Resume',()=>{unlock();sheet.close()}).className='gold'
   btn(sheet,stored?'Save & exit':'Leave match',()=>play(0)).className='option'
  }
@@ -793,7 +885,7 @@ function ludo(match){
  document.onvisibilitychange=()=>{if(document.hidden&&phase!=='won')pause()}
  find('.help').onclick=()=>{
   sheetTitle('How to play')
-  sheet.insertAdjacentHTML('beforeend',`<p>Roll a 6 to enter. Tap a glowing pawn once to move it. If there’s only one possible destination, a dashed outline marks it.</p>
+  sheet.insertAdjacentHTML('beforeend',`<p>Tap the glowing die beside your name. Roll a 6 to enter, then tap a glowing pawn once to move it. A dashed outline marks a single possible destination.</p>
   <p>Follow the track clockwise. Land on a rival to send them back. Stars protect everyone.</p>
   <p>Rolling a 6, capturing or reaching home earns another roll. Three sixes in a row lose the turn.</p>
   <p>Bring all four pawns to the crown with exact rolls to win.</p>`)
@@ -803,7 +895,8 @@ function ludo(match){
   const seat=document.createElement('div')
   seat.className='seat'+(k===1||k===2?' right':'')
   seat.style.setProperty('--hue',colors[k][1])
-  seat.innerHTML=ludoAvatar(k,!mode&&t===1)+'<div><b>'+label(t)+'</b><div class="progress"><i></i><i></i><i></i><i></i></div></div>'
+  seat.innerHTML=ludoAvatar(k,!mode&&t===1)+'<div><b dir="auto"></b><div class="progress"><i></i><i></i><i></i><i></i></div></div>'
+  seat.querySelector('b').textContent=label(t)
   const row=find(k<2?'.top':'.bottom')
   if(k===3||k===0)row.prepend(seat);else row.append(seat)
   return {seat,progress:seat.querySelector('.progress')}
@@ -813,10 +906,6 @@ function ludo(match){
  const cube=dice.firstChild
  if(!players.includes(0))find('.top').style.justifyContent='flex-end'
  if(!players.includes(3))find('.bottom').style.justifyContent='flex-end'
- action.onclick=()=>{
-  if(phase==='won')openMatch({mode,difficulty,first})
-  else if(!bot())roll()
- }
 
  // Centre positions in board units, with a separate finish point for each colour.
  function point(k,v,i){
@@ -847,7 +936,7 @@ function ludo(match){
  }
  // One visible pawn per colour per cell, with a count for friendly stacks.
  function draw(moving=-1){
-  const stacks=new Map(),ready=phase==='ready'&&!bot(),winner=phase==='won'
+  const stacks=new Map(),ready=phase==='ready'&&!bot()
   if(dice.parentNode!==seats[turn].seat)seats[turn].seat.append(dice)
   dice.disabled=!ready
   dice.setAttribute('aria-label',label(turn)+(ready?' · Roll dice':die?' rolled a '+die:' · Die'))
@@ -884,11 +973,12 @@ function ludo(match){
     b.lastChild.textContent=count>1?count:''
    })
   }
-  const who=mode?label(turn)+'’s turn':bot()?'CPU’s turn':'Your turn'
+  const title=message||(mode||bot()?playerEvent('’s turn'):{text:'Your turn'})
   status.style.setProperty('--hue',colors[players[turn]][1])
-  status.textContent=message||who+(!bot()&&pieces[turn].every(v=>v<0)?' · Roll a 6 to start':'')
-  action.disabled=!ready&&!winner
-  action.innerHTML=winner?'Play again':icon('roll')+'Roll dice'
+  status.querySelector('bdi').textContent=title.name||''
+  status.querySelector('span').textContent=title.text
+  status.lastChild.textContent=ready?(pieces[turn].every(v=>v<0)?'Tap the die · 6 to enter':'Tap the die to roll')
+   :phase==='choose'?'Tap a glowing pawn':title.hint||''
  }
  function burst(pos,n){
   if(reduced)return
@@ -953,7 +1043,8 @@ function ludo(match){
  function advance(extra){
   sixes=extra&&die===6?sixes+1:0
   if(!extra)turn=(turn+1)%players.length
-  legal=[];die=0;pending=-1;phase='ready';message=extra?(bot()?'CPU rolls again':mode?label(turn)+' rolls again':'Roll again!'):''
+  legal=[];die=0;pending=-1;phase='ready'
+  message=extra?(mode||bot()?playerEvent(' rolls again'):{text:'Roll again!'}):null
   save();draw()
   if(bot())wait(roll,530)
  }
@@ -962,9 +1053,8 @@ function ludo(match){
   legal=forfeit?[]:range(4).filter(i=>pieces[turn][i]<0?die===6:destination(i)<=56)
   const committed=legal.includes(pending)
   phase=!legal.length||bot()||committed?'waiting':'choose'
-  message=forfeit?'Three sixes · Turn lost':label(turn)+' rolled a '+die
-  if(!legal.length)message+=' · No move'
-  else if(phase==='choose')message+=' · Tap a glowing pawn'
+  message=forfeit?{text:'Three sixes',hint:'Turn lost'}:playerEvent(' rolled a '+die)
+  if(!legal.length&&!forfeit)message.hint='No move'
   draw()
   if(!legal.length)wait(()=>advance(false),760)
   else if(committed||bot())wait(()=>move(committed?pending:cpuMove(),true),340)
@@ -973,12 +1063,12 @@ function ludo(match){
  function roll(){
   if(phase!=='ready'||sheet.open)return
   if(!bot())unlock()
-  phase='rolling';message=bot()?'CPU rolling…':'Rolling…'
+  phase='rolling';message=mode||bot()?playerEvent(' rolling…'):{text:'Rolling…'}
   die=rand(6)+1;save();draw()
   // Follow animation time so pausing the die also pauses its rattle and bounces.
-  const hits=reduced?[[1,.85,1]]:[
-   [0,.5,1.12],[.07,.32,1.35],[.16,.58,.94],[.23,.34,1.2],[.34,.47,1.04],[.42,.26,1.31],
-   [.57,.95,.84],[.66,.28,1.23],[.85,.7,1.07],[1,.55,.96]
+  const hits=reduced?[[1,.8,1]]:[
+   [0,.37,1.25],[.08,.54,1.1],[.19,.28,1.28],[.27,.44,1.06],[.39,.24,1.19],
+   [.57,.92,.93],[.71,.34,1.13],[.85,.56,1.02],[.93,.21,1.16],[1,.38,.98]
   ]
   let next=0
   ludoDie(cube,die,!reduced,()=>wait(resolveRoll,reduced?0:210),t=>{
@@ -993,7 +1083,6 @@ function ludo(match){
   if(phase!==(auto?'waiting':'choose')||!legal.includes(i)||sheet.open)return
   if(!auto)unlock()
   const k=players[turn],a=pieces[turn],from=a[i],v=destination(i)
-  message=label(turn)+' rolled a '+die
   board.querySelector('.landing')?.remove()
   pending=i;save();phase='moving';legal=[];draw(i)
   const pawn=pawns[turn][i],stepMs=reduced?0:150
@@ -1012,7 +1101,7 @@ function ludo(match){
    draw()
    if(a.every(u=>u===56))return victory()
    if(taken.length){
-    message=label(turn)+(mode||bot()?' captures!':' capture!');draw()
+    message=playerEvent(mode||bot()?' captures!':' capture!');draw()
     burst(point(k,v,i),16);note(310);later(()=>note(180),120)
     if(!reduced)taken.forEach(([t,j])=>{
      const [x,y]=point(k,v,i),[tx,ty]=point(players[t],-1,j),s=board.clientWidth/600
@@ -1020,7 +1109,7 @@ function ludo(match){
     })
    }else if(v===56||from<0){
     burst(point(k,v,i),12);note(660);later(()=>note(880),100)
-    if(v===56){message='Pawn home!';draw()}
+    if(v===56){message={text:'Pawn home!'};draw()}
    }
    wait(()=>advance(die===6||taken.length||v===56),taken.length||v===56?720:180)
   }
@@ -1028,7 +1117,7 @@ function ludo(match){
  }
 
  function victory(){
-  phase='won';message=label(turn)+(mode||bot()?' wins!':' win!');draw()
+  phase='won';message=playerEvent(mode||bot()?' wins!':' win!');draw()
   try{localStorage.removeItem(key)}catch{}
   burst([300,300],58)
   ;[523,659,784,1047,1318].forEach((hz,i)=>later(()=>note(hz,.25),i*110))
@@ -1036,11 +1125,12 @@ function ludo(match){
    sheet.className='champion'
    sheet.innerHTML=`<div class="prize">
     <svg class="win" viewBox="-30 -28 60 56" aria-hidden="true"><use href="#crown"/></svg>
-    ${ludoAvatar(players[turn],bot())}<h2 id="sheet-title">${message}</h2>All four pawns are home!
+    ${ludoAvatar(players[turn],bot())}<h2 id="sheet-title"></h2>All four pawns are home!
     </div>`
    const prize=sheet.firstChild
+   prize.querySelector('h2').textContent=message.name+message.text
    prize.style.setProperty('--hue',colors[players[turn]][1])
-   btn(prize,'Play again',()=>openMatch({mode,difficulty,first})).className='gold'
+   btn(prize,'Play again',()=>openMatch({mode,difficulty,first,playerNames})).className='gold'
    btn(prize,'New game',()=>play(0)).className='option'
    btn(prize,'Back to games',home).className='option'
    if(!reduced)for(let i=0;i<54;i++){
@@ -1049,7 +1139,7 @@ function ludo(match){
     el.style.animationDelay=-rand(3000)+'ms';el.style.setProperty('--x',(rand(140)-70)+'px')
     sheet.append(el)
    }
-   sheet.onclose=()=>sheet.classList.remove('champion')
+   sheet.onclose=()=>{if(root.isConnected)play(0)}
    sheet.showModal()
   },700)
  }
