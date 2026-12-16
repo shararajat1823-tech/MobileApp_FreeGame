@@ -550,18 +550,30 @@ function merge(){
   sound.setAttribute('aria-label',muted?'Turn on sound':'Mute sound')
   sound.innerHTML=icon('M11 4 5 9H2v6h3l6 5Z '+(muted?'M16 9l6 6m0-6-6 6':'M15 8q4 4 0 8M18 5q7 7 0 14'))
  }
- function chime(value){
+ function chime(value,win=false){
   if(muted)return
   try{
    const ctx=merge.audio??=new (window.AudioContext||window.webkitAudioContext)()
    if(ctx.state!=='running')ctx.resume().catch(()=>{})
-   const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime
-   osc.frequency.value=295*2**(Math.min(12,Math.log2(value))/12)
-   gain.gain.setValueAtTime(0,t)
-   gain.gain.linearRampToValueAtTime(.085,t+.012)
-   gain.gain.exponentialRampToValueAtTime(.001,t+.21)
-   osc.connect(gain).connect(ctx.destination)
-   osc.start(t);osc.stop(t+.22)
+   const now=ctx.currentTime
+   function tone(hz,volume,duration,delay=0,bend=1){
+    const osc=ctx.createOscillator(),gain=ctx.createGain(),t=now+delay
+    osc.frequency.setValueAtTime(hz*bend,t)
+    osc.frequency.exponentialRampToValueAtTime(hz,t+.045)
+    gain.gain.setValueAtTime(0,t)
+    gain.gain.linearRampToValueAtTime(volume,t+.008)
+    gain.gain.exponentialRampToValueAtTime(volume*.55,t+duration*.32)
+    gain.gain.exponentialRampToValueAtTime(.001,t+duration)
+    osc.connect(gain).connect(ctx.destination)
+    osc.start(t);osc.stop(t+duration+.01)
+   }
+   const pitch=392*2**(Math.min(12,Math.log2(value))/12)
+   tone(pitch,.36,.22,0,1.32)
+   tone(pitch*2,.14,.13,0,1.32)
+   if(win){
+    const melody=[523,659,784,1047]
+    melody.forEach((hz,i)=>tone(hz,.32,i===3?.48:.24,.14+i*.13))
+   }
   }catch{}
  }
  function place(tile,i){
@@ -657,7 +669,7 @@ function merge(){
   const fresh=spawn()
   save()
   if(points){
-   chime(Math.max(...merged.map(i=>cells[i])))
+   chime(Math.max(...merged.map(i=>cells[i])),win)
    if(!reduced){
     const gain=document.createElement('b')
     gain.className='gain';gain.textContent='+'+points
