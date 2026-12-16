@@ -126,6 +126,16 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  background:#17213c45;animation:captureFocus var(--capture-time) both
 }
 #ludo .pawn.returning{z-index:7;filter:drop-shadow(0 0 2px white)}
+#ludo .pawn.broken img{visibility:hidden}
+#ludo .pawn.broken canvas{
+ position:absolute;width:180%;height:180%;left:-40%;top:-40%;
+ filter:drop-shadow(0 2px 1px #1a143b66);animation:knockback .38s ease-out
+}
+@keyframes knockback{
+ from{transform:rotate(60deg) scale(.76)}
+ 45%{transform:translateY(-22%) rotate(-14deg) scale(1.1)}
+ to{transform:none}
+}
 #ludo .capture-scene{position:absolute;z-index:9;pointer-events:none;width:32%;aspect-ratio:1.04;transform-origin:0 0}
 #ludo .ninja,#ludo .capture-scene svg{position:absolute;left:0;top:-62%;width:100%;height:100%;overflow:visible}
 #ludo .ninja{
@@ -135,7 +145,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 /* Frame widths include a little extra room for the outstretched pose. */
 #ludo .ninja img{display:block;width:192%;height:200%;animation:ninjaPoses var(--capture-time) step-end both}
 #ludo .capture-scene .arc{transform-origin:43px 62px;animation:bladeArc var(--capture-time) both}
-#ludo .capture-scene .splash{transform-origin:0 62px;animation:splash var(--capture-time) both}
+#ludo .capture-scene .splash{animation:splash var(--capture-time) ease-out both}
 @keyframes captureFocus{0%,100%{opacity:0}12%,79%{opacity:1}}
 @keyframes ninjaPoses{
  0%{transform:translate(0,0)}31%{transform:translate(-52%,0)}
@@ -155,9 +165,10 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  60%,100%{opacity:0;transform:rotate(-19deg)}
 }
 @keyframes splash{
- 0%,49%{opacity:0;transform:scale(.1)}
- 55%{opacity:1;transform:scale(.78)}
- 72%,100%{opacity:0;transform:scale(1.15)}
+ 0%,50%{opacity:0;transform:scale(.08)}
+ 54%{opacity:1;transform:scale(.65)}
+ 60%{opacity:.86;transform:scale(1)}
+ 78%,100%{opacity:0;transform:scale(1.45)}
 }
 #ludo .pawn.travelling{z-index:6}
 #ludo .pawn.travelling img{animation:bounceStep .15s ease-out infinite}
@@ -1140,6 +1151,48 @@ function ludo(match){
   ludoDie(cube,die,!reduced,()=>wait(resolveRoll,reduced?0:210))
  }
 
+ // Cut the original 180 x 250 pawn along a jagged seam, preserving its colour and shading.
+ function breakPawn(pawn){
+  const image=pawn.firstElementChild,canvas=document.createElement('canvas')
+  canvas.width=canvas.height=300
+  canvas.setAttribute('aria-hidden','true')
+  const ctx=canvas.getContext('2d'),tilt=-Math.PI/3
+  ctx.translate(150,150)
+  ctx.rotate(tilt)
+  ctx.translate(-90,-128)
+  const seam='M0 173H49L74 184 91 158 105 182 124 167 146 177H180'
+  for(const upper of [true,false]){
+   ctx.save()
+   ctx.translate(upper?-6:6,upper?-4:16)
+   ctx.clip(new Path2D(seam+(upper?'V0H0Z':'V250H0Z')))
+   ctx.drawImage(image,upper?-22:0,0,upper?224:180,250)
+   ctx.globalCompositeOperation='source-atop'
+   ctx.strokeStyle=upper?'#271528':'#fff2d1'
+   ctx.lineWidth=12
+   ctx.stroke(new Path2D(seam))
+   ctx.restore()
+  }
+  // Keep both crosses readable even when the pawn is on its side.
+  for(const x of [57,111]){
+   ctx.save()
+   ctx.translate(x,57)
+   ctx.rotate(-tilt)
+   ctx.fillStyle='white'
+   ctx.strokeStyle='#190f20'
+   ctx.lineWidth=4
+   ctx.beginPath()
+   ctx.arc(0,0,26,0,Math.PI*2)
+   ctx.fill()
+   ctx.stroke()
+   ctx.lineWidth=10
+   ctx.lineCap='round'
+   ctx.stroke(new Path2D('M-11 -11 11 11M-11 11 11 -11'))
+   ctx.restore()
+  }
+  pawn.lastChild.replaceChildren(canvas)
+  pawn.classList.add('broken')
+ }
+
  // Both directions use the pawn's own track, including its start and yard slot.
  function walkPawn(t,i,from,to,done){
   const pawn=pawns[t][i],returning=to===-1
@@ -1154,7 +1207,10 @@ function ludo(match){
    wait(()=>{
     if(p!==to)return step(p+direction)
     pawn.style.transition=''
-    if(returning)pawn.className='pawn yard'
+    if(returning){
+     pawn.lastChild.replaceChildren()
+     pawn.className='pawn yard'
+    }
     done()
    },ms)
   }
@@ -1176,9 +1232,23 @@ function ludo(match){
   scene.innerHTML=`<div class="ninja"></div>
    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
     <path class="arc" fill="#fffde8" stroke="#ffc642" stroke-width=".7" d="M0 62Q-2 24 43 15Q9 28 0 62Z"/>
-    <g class="splash" fill="#ef2447" stroke="#ef2447" stroke-width="3.4" stroke-linecap="round">
-     <path d="M-8 55 -13 50M-10 63 -17 64M-6 71 -10 77M2 51 3 46M5 72 7 76"/>
-     <circle cx="-17" cy="56" r=".5"/><circle cx="-16" cy="72" r=".6"/>
+    <defs>
+     <radialGradient id="hit-flash">
+      <stop stop-color="#ff243a" stop-opacity=".12"/>
+      <stop offset=".5" stop-color="#ff102e" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ff102e" stop-opacity="0"/>
+     </radialGradient>
+    </defs>
+    <g transform="translate(0 62)">
+     <g class="splash" fill="#e5082b">
+      <circle r="26" fill="url(#hit-flash)"/>
+      <path d="M-6-10Q-25-24-17-25Q-13-25-6-10 M3-12Q3-29 9-26Q13-23 3-12
+       M10-5Q26-19 28-13Q29-9 10-5 M10 6Q28 8 24 13Q21 17 10 6
+       M2 10Q15 24 8 26Q3 28 2 10 M-7 9Q-13 26-18 21Q-21 17-7 9
+       M-10 2Q-31 12-29 4Q-29 0-10 2 M-12-4Q-30-5-26-11Q-23-14-12-4"/>
+      <circle cx="-32" cy="-7" r="2"/><circle cx="18" cy="-23" r="2.4"/>
+      <circle cx="-5" cy="25" r="2"/><circle cx="29" cy="4" r="1.7"/>
+     </g>
     </g>
    </svg>`
   scene.firstElementChild.append(ninja)
@@ -1187,16 +1257,14 @@ function ludo(match){
   board.append(scene)
   // The third pose makes contact halfway through the scene.
   const impact=captureMs/2
-  later(()=>{note(310);later(()=>note(180),120)},impact)
+  later(()=>{
+   for(const [t,j] of taken)breakPawn(pawns[t][j])
+   note(310);later(()=>note(180),120)
+  },impact)
   for(const [t,j] of taken){
    const captured=pawns[t][j]
    captured.className='pawn returning'
    place(captured,[x,y])
-   captured.firstElementChild.animate([
-    {transform:'scale(1.18)'},
-    {transform:'translateY(-28%) rotate(25deg) scale(.92)',offset:.35},
-    {transform:'none'}
-   ],{delay:impact,duration:460,fill:'backwards',easing:'ease-in-out'})
   }
   wait(()=>{
    board.classList.remove('capturing')
