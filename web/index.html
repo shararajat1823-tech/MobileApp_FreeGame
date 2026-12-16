@@ -97,14 +97,44 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .pawn .count{position:absolute;right:-12%;bottom:-4%;background:#122050;color:white;border:1px solid white;font:bold 9px/11px system-ui;border-radius:50%;width:13px;height:13px}
 #ludo .pawn.finished{width:3.2%;background:#fff;box-shadow:0 1px 2px #13204066;z-index:3}
 #ludo .pawn.finished img{width:66%;filter:none}
-#ludo .pawn.returning{z-index:7}
-#ludo .capture-scene{position:absolute;width:19%;pointer-events:none;z-index:9;transform:translate(-80%,-66.667%);filter:drop-shadow(0 2px 1px #16245844)}
-#ludo .capture-scene svg{display:block;width:100%;overflow:visible}
-#ludo .capture-scene.flip svg{transform-origin:80% 66.667%;transform:scaleX(-1)}
-#ludo .capture-scene .sword{transform-origin:48px 52px;animation:swipe .48s ease-out both}
-#ludo .capture-scene .splash{transform-origin:80px 64px;animation:splash .28s .21s ease-out both}
-@keyframes swipe{0%,25%{transform:rotate(-85deg)}48%{transform:rotate(21deg)}65%{transform:rotate(32deg)}100%{transform:rotate(-12deg)}}
-@keyframes splash{from{opacity:0;transform:scale(.15)}20%{opacity:1}to{opacity:0;transform:scale(1.25)}}
+#ludo .board.capturing:before{
+ content:"";position:absolute;inset:0;border-radius:3%;z-index:6;pointer-events:none;
+ background:#17213c45;animation:captureFocus var(--capture-time) both
+}
+#ludo .pawn.returning{z-index:7;filter:drop-shadow(0 0 2px white)}
+#ludo .capture-scene{position:absolute;z-index:9;pointer-events:none;width:32%;aspect-ratio:1.04;transform-origin:0 0}
+#ludo .ninja,#ludo .capture-scene svg{position:absolute;left:0;top:-62%;width:100%;height:100%;overflow:visible}
+#ludo .ninja{
+ overflow:hidden;filter:drop-shadow(0 2px 2px #10183555);
+ animation:ninjaLeap var(--capture-time) ease-in-out both
+}
+/* Frame widths include a little extra room for the outstretched pose. */
+#ludo .ninja img{display:block;width:192%;height:200%;animation:ninjaPoses var(--capture-time) step-end both}
+#ludo .capture-scene .arc{transform-origin:43px 62px;animation:bladeArc var(--capture-time) both}
+#ludo .capture-scene .splash{transform-origin:0 62px;animation:splash var(--capture-time) both}
+@keyframes captureFocus{0%,100%{opacity:0}12%,79%{opacity:1}}
+@keyframes ninjaPoses{
+ 0%{transform:translate(0,0)}31%{transform:translate(-52%,0)}
+ 50%{transform:translate(0,-50%)}71%{transform:translate(-52%,-50%)}
+}
+@keyframes ninjaLeap{
+ 0%{opacity:0;transform:translate(22%,-9%) scale(.65)}
+ 13%,28%{opacity:1;transform:translateX(4%)}
+ 39%{transform:translate(10%,-5%)}
+ 50%,65%{transform:translateX(-3%)}
+ 76%,83%{opacity:1;transform:translateX(2%)}
+ 97%,100%{opacity:0;transform:translate(15%,-7%) scale(.75)}
+}
+@keyframes bladeArc{
+ 0%,41%{opacity:0;transform:rotate(67deg)}
+ 50%{opacity:1;transform:rotate(0)}
+ 60%,100%{opacity:0;transform:rotate(-19deg)}
+}
+@keyframes splash{
+ 0%,49%{opacity:0;transform:scale(.1)}
+ 55%{opacity:1;transform:scale(.78)}
+ 72%,100%{opacity:0;transform:scale(1.15)}
+}
 #ludo .pawn.travelling{z-index:6}
 #ludo .pawn.travelling img{animation:bounceStep .15s ease-out infinite}
 @keyframes bounceStep{50%{transform:translateY(-30%) scale(1.09)}}
@@ -876,6 +906,10 @@ function ludo(match){
    <button class="icon help" aria-label="How to play">${icon('help')}</button>
   </div>`)
  const board=find('.board'),status=find('.turn')
+ const captureMs=reduced?0:1500
+ const ninja=new Image()
+ if(!reduced)ninja.src='./ninja.png'
+ board.style.setProperty('--capture-time',captureMs+'ms')
  function pause(){
   if(sheet.open)return
   if(phase==='won')return play(0)
@@ -1082,49 +1116,48 @@ function ludo(match){
   ludoDie(cube,die,!reduced,()=>wait(resolveRoll,reduced?0:210))
  }
 
- function captureScene(pos,taken,k){
-  if(reduced)return
-  const [x,y]=pos,scene=document.createElement('div')
-  scene.className='capture-scene'+(x<300?' flip':'')
+ function captureScene([x,y],taken){
+  if(reduced){
+   note(310)
+   return
+  }
+  const scene=document.createElement('div')
+  scene.className='capture-scene'
   scene.setAttribute('aria-hidden','true')
-  // The blade and splash meet the captured pawn at (80,64) in the illustration.
-  scene.innerHTML=`<svg viewBox="0 0 100 96" fill="none" stroke="#202b4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-   <path d="M22 55 16 76H6M32 56 37 76H46" stroke-width="8"/>
-   <path d="M17 37 5 65 26 59 45 63 36 36Z" fill="${colors[k][1]}"/>
-   <path d="M20 40 39 40 37 61 17 61Z" fill="#d5e5fd"/>
-   <path d="M31 42 46 52" stroke-width="8"/>
-   <path d="M23 13Q10 14 7 2Q25 0 30 14" fill="${colors[k][1]}"/>
-   <rect x="9" y="10" width="36" height="34" rx="15" fill="#b3cef5"/>
-   <rect x="17" y="23" width="29" height="19" rx="9" fill="#ffcf99"/>
-   <path d="M28 29V32M40 29V32M32 36Q35 38 37 36" stroke-width="2.6"/>
-   <path d="M15 20Q19 13 26 14" stroke="white"/>
-   <path d="M5 46 16 42 27 46Q27 61 16 65Q5 61 5 46Z" fill="${colors[k][1]}"/>
-   <path d="M16 49V57M12 53H20" stroke="white"/>
-   <g class="sword">
-    <path d="M53 47H78L87 52 78 57H53Z" fill="#f3fbff"/>
-    <path d="M56 53H77" stroke="#a5cced"/>
-    <path d="M55 44V60" stroke="#f6b722" stroke-width="5"/>
-    <circle cx="48" cy="52" r="5" fill="#ffcf99"/>
-   </g>
-   <g class="splash" stroke="#ee304d" stroke-width="4">
-    <path d="M82 53 83 47M90 57 95 52M91 66 98 68M85 74 88 79"/>
-    <circle cx="71" cy="77" r="1"/><circle cx="100" cy="60" r=".7"/>
-   </g>
-  </svg>`
-  place(scene,pos)
+  // Face the pawn from inside the board, including captures along the outer edges.
+  const tilt=y<100?32:y>500?-22:0
+  scene.style.transform='scaleX('+(x>300?-1:1)+') rotate('+tilt+'deg)'
+  scene.innerHTML=`<div class="ninja"></div>
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+    <path class="arc" fill="#fffde8" stroke="#ffc642" stroke-width=".7" d="M0 62Q-2 24 43 15Q9 28 0 62Z"/>
+    <g class="splash" fill="#ef2447" stroke="#ef2447" stroke-width="3.4" stroke-linecap="round">
+     <path d="M-8 55 -13 50M-10 63 -17 64M-6 71 -10 77M2 51 3 46M5 72 7 76"/>
+     <circle cx="-17" cy="56" r=".5"/><circle cx="-16" cy="72" r=".6"/>
+    </g>
+   </svg>`
+  scene.firstElementChild.append(ninja)
+  place(scene,[x,y])
+  board.classList.add('capturing')
   board.append(scene)
-  scene.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],520).onfinish=()=>scene.remove()
   const scale=board.clientWidth/600
+  // The third pose makes contact halfway through the scene.
+  const impact=captureMs/2
+  later(()=>{note(310);later(()=>note(180),120)},impact)
   for(const [t,j] of taken){
    const captured=pawns[t][j],[tx,ty]=point(players[t],-1,j)
    const origin='translate(-50%,-50%) translate('+(x-tx)*scale+'px,'+(y-ty)*scale+'px)'
    captured.className='pawn returning'
    captured.animate([
-    {transform:origin},
-    {transform:origin+' rotate(18deg) scale(.82)',offset:.18},
+    {transform:origin+' scale(1.18)'},
+    {transform:origin+' translateY(-28%) rotate(25deg) scale(.92)',offset:.23},
+    {transform:origin+' rotate(16deg) scale(.88)',offset:.36},
     {transform:'translate(-50%,-50%)'}
-   ],{delay:225,duration:420,fill:'backwards',easing:'ease-in-out'})
+   ],{delay:impact,duration:captureMs*.46,fill:'backwards',easing:'ease-in-out'})
   }
+  later(()=>{
+   board.classList.remove('capturing')
+   scene.remove()
+  },captureMs)
  }
 
  function move(i,auto=false){
@@ -1150,14 +1183,15 @@ function ludo(match){
    else if(v===56)message={text:'Pawn home!'}
    draw()
    if(taken.length){
-    captureScene(point(k,v,i),taken,k)
-    note(310);later(()=>note(180),120)
+    captureScene(point(k,v,i),taken)
+    wait(()=>advance(true),captureMs||180)
+    return
    }else if(v===56||from<0){
     burst(point(k,v,i),12);note(660);later(()=>note(880),100)
     if(v===56&&!reduced)pawn.animate([{scale:1},{scale:1.65,offset:.35},{scale:1}],550)
    }
    if(a.every(u=>u===56))return victory()
-   wait(()=>advance(die===6||taken.length||v===56),taken.length||v===56?720:180)
+   wait(()=>advance(die===6||v===56),v===56?720:180)
   }
   wait(()=>step(reduced?v:from+1),20)
  }
