@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
       - uses: actions/configure-pages@v5
       - name: Stage the standalone game
-        run: install -D -m 644 -t public web/index.html web/ludo-dice.wav web/ninja.png web/robots.txt web/sitemap.xml web/og-image.png
+        run: mkdir -p public && cp -a web/. public/
       - name: Set custom domain
         run: echo 'gameweplay.com' > public/CNAME
       - uses: actions/upload-pages-artifact@v4
