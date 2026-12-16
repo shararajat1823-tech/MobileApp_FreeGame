@@ -18,42 +18,33 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo{
  position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;
  font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;
- background:radial-gradient(ellipse at 46% 35%,#238468,#0e503e 54%,#052e28 93%);
- color:#fff8dc;-webkit-text-size-adjust:100%;
+ -webkit-text-size-adjust:100%;
+ --indigo:#4F46E5;--gold:#F7C948;--ink:#1b2036;--chip:56px;
+ --float:0 2px 4px #1424470d,0 6px 16px #15265512;
+ color:var(--ink);background:linear-gradient(#fff,#f5f6fc 83%)
 }
-#ludo:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.21;
- background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0H160V160H0Z' filter='url(%23f)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
 #ludo .table{
  --space:calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
  max-width:550px;margin:auto;position:relative;box-sizing:border-box;min-height:100%;
- display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
  padding:calc(6px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
 }
 #ludo button{display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
 #ludo button:disabled{opacity:1;cursor:default}
 #ludo .tools,#ludo .seats,#ludo .controls{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
-#ludo .icon{width:46px;height:46px;border-radius:50%;background:linear-gradient(#296451,#0a372d);box-shadow:inset 0 1px 2px #ffefaa69,0 3px 0 #041f1a,0 4px 8px #060c3529;border:1px solid #d1b46d99}
+#ludo .icon{width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid #e9ecf4;background:white;color:var(--ink);box-shadow:var(--float)}
+#ludo .icon svg,#ludo .roll svg{width:21px;height:21px}
 #ludo .icon:active,#ludo .gold:enabled:active{transform:translateY(2px)}
-#ludo .logo{width:122px;height:46px;overflow:visible;filter:drop-shadow(0 3px 0 #082719)}
+#ludo .logo{width:108px;height:40px;overflow:visible;filter:drop-shadow(0 2px 1px #522a1d26)}
 /* Match layout leaves room for the iPhone safe areas and the bottom controls. */
-#ludo.match{
- --indigo:#4F46E5;--gold:#F7C948;--ink:#1b2036;--chip:56px;
- --float:0 2px 4px #1424470d,0 6px 16px #15265512;
- color:var(--ink);background:linear-gradient(#fff,#f5f6fc 83%)
-}
-#ludo.match:before{display:none}
 #ludo.match .table{
  --board:min(100%,100dvh - var(--space) - 332px);
  --play-width:clamp(240px,var(--board),100%);
  padding-block:calc(12px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-bottom));
- justify-content:center;gap:8px
+ gap:8px
 }
 #ludo.match .table>:is(.tools,.seats,.pad){width:max(280px,var(--play-width));max-width:100%}
 #ludo.match .table>.tools{margin-bottom:auto}
-#ludo.match .logo{width:108px;height:40px;filter:drop-shadow(0 2px 1px #522a1d26)}
-#ludo.match .logo g{transform:none}
-#ludo.match .icon{width:44px;height:44px;min-height:44px;border:1px solid #e9ecf4;background:white;color:var(--ink);box-shadow:var(--float)}
-#ludo.match .icon svg,#ludo .roll svg{width:21px;height:21px}
 #ludo .seats{gap:4px;height:var(--chip);flex:none;z-index:1}
 #ludo .seat{
  display:flex;align-items:center;gap:9px;min-width:0;height:calc(100% - 4px);padding:0 12px 0 7px;
@@ -82,8 +73,8 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .board:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:3%;box-shadow:inset 0 2px 7px #192c5236,0 0 0 1px #121f41}
 #ludo .board{position:relative;width:100%;aspect-ratio:1;isolation:isolate;touch-action:none}
 #ludo .surface{display:block;width:100%;border-radius:3%;background:#f7f8fd}
-#ludo.match .yard-frame{filter:drop-shadow(0 4px 4px #15275438)}
-#ludo.match .mark{filter:drop-shadow(0 2px 1px #15275438)}
+#ludo .yard-frame{filter:drop-shadow(0 4px 4px #15275438)}
+#ludo .mark{filter:drop-shadow(0 2px 1px #15275438)}
 #ludo .pawn{position:absolute;background:transparent;min-height:0;width:6.6667%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
 #ludo .pawn img{position:absolute;width:72%;height:auto;bottom:5%;filter:drop-shadow(0 2px 1px #3116064d);pointer-events:none}
 #ludo .pawn.yard img{width:84%;bottom:-7%;filter:drop-shadow(0 0 1px white) drop-shadow(0 1px 1px #fff8)}
@@ -115,24 +106,19 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .pad{width:100%;display:grid;gap:14px;margin-top:auto}
 #ludo .pad .icon{width:52px;height:52px}
 #ludo .controls{gap:14px}
-#ludo .gold{gap:9px;min-height:54px;flex:1;color:#542908;border-radius:19px;font-size:21px;font-weight:900;
- background:linear-gradient(#fff09c,#ffcc38 55%,#ffb12a);box-shadow:inset 0 2px #fffbd3,0 4px #c66b0b,0 6px #652e14,0 9px 15px #060b3066;text-shadow:0 1px #fff6aa}
-#ludo.match .gold{color:#462c08;font-size:20px;font-weight:800;border-radius:17px;background:var(--gold);box-shadow:inset 0 2px #ffdf79,0 4px #df9c1c,0 8px 14px #da971d30;text-shadow:none}
+#ludo .gold{gap:9px;min-height:54px;flex:1;color:#462c08;font-size:20px;font-weight:800;border-radius:17px;background:var(--gold);box-shadow:inset 0 2px #ffdf79,0 4px #df9c1c,0 8px 14px #da971d30}
 #ludo .controls .roll{height:56px}
-#ludo.match .roll:disabled{color:#85818a;background:#ebe9e3;box-shadow:inset 0 2px #f1f0ed,0 4px #dcdae0}
+#ludo .roll:disabled{color:#85818a;background:#ebe9e3;box-shadow:inset 0 2px #f1f0ed,0 4px #dcdae0}
 #ludo .roll svg{transform:rotate(-12deg)}
-#ludo.match dialog:not(.champion){border:0;color:var(--ink);background:white}
-#ludo.match dialog:not(.champion) p{color:#454d65}
-#ludo.match dialog:not(.champion) .option{background:#f0f1fa;color:var(--indigo);border:0}
-#ludo.match dialog::backdrop{background:#1320418c}
-#ludo dialog{width:min(90vw,375px);background:linear-gradient(#165943,#082e27);border:2px solid #dec17e;border-radius:26px;color:white;padding:20px;box-shadow:0 18px 80px #03110daa;overflow:auto}
-#ludo dialog::backdrop{background:#041e19ba;backdrop-filter:blur(4px)}
+#ludo dialog{width:min(90vw,375px);background:white;border:0;border-radius:26px;color:var(--ink);padding:20px;box-shadow:0 18px 80px #19274740;overflow:auto}
+#ludo dialog::backdrop{background:#1320418c;backdrop-filter:blur(4px)}
 #ludo dialog h2{font-size:24px;margin:0}
-#ludo dialog p{min-height:0;text-align:left;font-size:16px;line-height:1.5;color:#fff7dd}
+#ludo dialog p{min-height:0;text-align:left;font-size:16px;line-height:1.5;color:#454d65}
 #ludo dialog button:not(.icon){width:100%;margin-top:12px}
-#ludo dialog .option{background:#0a392e;border:1px solid #809c80}
+#ludo dialog .option{background:#f0f1fa;color:var(--indigo)}
+#ludo .champion .option{background:#0a392e;color:white;border:1px solid #809c80}
 #ludo .spark{position:absolute;pointer-events:none;z-index:8;width:7px;height:9px;animation:burst .72s ease-out forwards}
-#ludo dialog.champion{max-width:none;width:100%;height:100%;max-height:none;box-sizing:border-box;margin:0;border-radius:0;border:none;
+#ludo dialog.champion{color:white;max-width:none;width:100%;height:100%;max-height:none;box-sizing:border-box;margin:0;border-radius:0;border:none;
  background:radial-gradient(circle at 50% 34%,#ffc55e55,transparent 38%),linear-gradient(#0b503bea,#05221df5)}
 #ludo .prize{max-width:340px;margin:auto;min-height:90%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
 #ludo .prize h2{font-size:40px;color:#ffe38a;text-shadow:0 3px 0 #753611}
@@ -142,46 +128,88 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 @keyframes award{from{transform:translateY(-60px) rotate(20deg) scale(.3)}}
 #ludo .champion .spark{top:-14px;position:fixed;animation:shower 3s linear infinite}
 @keyframes shower{to{transform:translate(var(--x),110vh) rotate(540deg)}}
-#ludo .lobby{gap:12px;max-width:464px;justify-content:center;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-#ludo .lobby .logo{width:178px;height:62px}
-#ludo .display{position:relative;width:100%;height:clamp(96px,23dvh,212px);pointer-events:none}
-#ludo .display .frame{position:absolute;width:min(62%,31dvh);padding:clamp(7px,2.25vw,12px);top:46%;left:50%;transform:translate(-50%,-50%) perspective(600px) rotateX(56deg) rotateZ(-13deg);
-0 9px #652d10,0 14px #381202,0 22px 25px #001b18bd,inset 0 0 0 2px #ffc674} background:linear-gradient(160deg,#ffdfa946,transparent 26%,#3d110666 65%,#e9953526),
- repeating-linear-gradient(3deg,#49160744 0 1px,transparent 1px 4px,#ffbd6d42 4px 5px,transparent 5px 8px),
- repeating-radial-gradient(ellipse 160% 10% at 20% 50%,#7b3519,#ca7940 7%,#9b4925 10%,#733118 14%);
- box-shadow:0 9px #652d10,0 14px #381202,0 22px 25px #001b18bd,inset 0 0 0 2px #ffc674}
-#ludo .display .surface{background:#fffae8}
-#ludo .display img,#ludo .display canvas{position:absolute;width:auto;filter:drop-shadow(4px 8px 4px #1b0a0077)}
-#ludo .display img:nth-of-type(1){left:28%;height:78%;bottom:22%}
-#ludo .display img:nth-of-type(2){left:48%;height:56%;bottom:37%}
-#ludo .display img:nth-of-type(3){left:56%;height:61%;bottom:16%}
-#ludo .display canvas{height:65%;bottom:0;left:30%;transform:rotate(-13deg)}
-#ludo .settings{width:100%;padding:18px;display:grid;gap:15px;box-sizing:border-box;border-radius:24px;position:relative;
- background:linear-gradient(#104838,#092f27);border:1px solid #d4ac64;box-shadow:inset 0 0 0 4px #082f2666,0 6px 0 #031d18,0 10px 20px #031d1833}
-#ludo .settings h2{color:#ffebb6;font-size:23px;letter-spacing:-.4px;margin:0}
-#ludo .setting{text-align:left;display:grid;gap:8px}
-#ludo .setting strong{font-size:15px;color:#f5edcf}
-#ludo .choices{display:flex;gap:7px}
-#ludo .choices button{gap:6px;flex:1;min-width:0;background:#07291f;border:1px solid #43725e;color:#fefbed;min-height:46px;border-radius:13px;font-size:15px}
-#ludo .choices button[aria-pressed=true]{background:linear-gradient(#36785b,#1a5845);border-color:#ffdf7d;box-shadow:inset 0 0 0 1px #ffdf7d;color:#ffea9e}
-#ludo .choices img{height:39px;filter:drop-shadow(0 2px 2px #031c1b80)}
-#ludo .choices.colours button{padding:5px 0;flex-direction:column;gap:3px;font-size:13px}
-#ludo .choices.colours button[aria-pressed=true]{background:linear-gradient(#fff8d4,#f5d182);color:#362308}
-#ludo .resume{width:100%;display:flex;justify-content:space-between;gap:12px;z-index:1;background:#08352d;box-shadow:0 0 0 1px #628b72;padding:10px 14px;border-radius:18px;text-align:left;align-items:center}
-#ludo .resume small{margin:2px 0 0;color:#bcd7c7}
-#ludo .resume button{padding:0 15px;color:#ffda72;background:#204d38;border:1px solid #d4b862}
-#ludo .saved-lobby .display{display:none}
-#ludo .settings .gold{margin:3px 0 6px}
-@media(max-height:720px){
- #ludo .lobby .logo{height:46px}
- #ludo .settings{gap:11px;padding:14px}
- #ludo .setting{gap:6px}
- #ludo .display{height:clamp(76px,100dvh - 520px,141px)}
- #ludo .display .frame{width:min(57%,100dvh - 465px)}
+/* The setup preview shares the board and pieces used during play. */
+#ludo .lobby{
+ max-width:468px;height:100%;justify-content:flex-start;gap:18px;
+ padding:calc(12px + env(safe-area-inset-top)) clamp(14px,5vw,22px) calc(24px + env(safe-area-inset-bottom))
 }
-@media(max-height:600px){
- #ludo .display{display:none}
- #ludo .settings{padding:12px;gap:9px}
+#ludo .lobby>.tools{margin-top:auto;flex:none}
+/* The preview takes only the space left by the touch controls. */
+#ludo .display{
+ position:relative;flex:1;width:100%;min-height:0;pointer-events:none;
+ container-type:size;--size:min(68cqw,100cqh)
+}
+@container (max-height:90px){#ludo .display>*{display:none}}
+#ludo .display .frame{
+ position:absolute;top:50%;left:50%;width:var(--size);padding:calc(var(--size) * .026);transform-style:preserve-3d;
+ transform:translate(-50%,-50%) rotateX(45deg) rotateZ(-12deg);
+ box-shadow:inset 0 2px 2px #52617f,0 6px #131d39,0 16px 22px #1c2d543d
+}
+#ludo .display img{
+ position:absolute;left:22%;top:22%;width:20%;transform-origin:bottom;
+ transform:translate(-50%,-100%) rotateZ(12deg) rotateX(-45deg) translateY(8%);
+ filter:drop-shadow(0 3px 2px #17234d52)
+}
+#ludo .display .first{width:23%}
+#ludo .display img:nth-of-type(2),#ludo .display img:nth-of-type(3){left:78%}
+#ludo .display img:nth-of-type(n+3){top:78%}
+#ludo .display canvas{position:absolute;left:50%;top:50%;width:calc(var(--size) * .33);height:auto;transform:translate(97%,34%) rotate(12deg);filter:drop-shadow(0 5px 4px #14214733)}
+#ludo .settings{display:grid;flex:none;width:100%;gap:20px;margin-bottom:auto}
+#ludo .setting{display:grid;text-align:left;gap:9px}
+#ludo .setting strong{font-size:16px;line-height:20px;letter-spacing:-.2px}
+#ludo .choices{display:flex;gap:10px}
+#ludo .choices button,#ludo .resume{
+ background:white;color:var(--ink);border:1px solid #e4e8f2;box-shadow:var(--float);border-radius:16px
+}
+#ludo .choices button{
+ position:relative;flex:1;min-width:0;gap:8px;min-height:48px;font-size:15px;
+ transition:background .15s,box-shadow .15s
+}
+#ludo .choices button[aria-pressed=true]{
+ color:#3931be;background:#f4f3ff;border-color:var(--indigo);
+ box-shadow:inset 0 0 0 1px var(--indigo),0 0 0 3px #4f46e513,0 4px 10px #4f46e512
+}
+#ludo .choices button:active{transform:translateY(1px);filter:none}
+#ludo .setting:first-child button{min-height:58px}
+#ludo .choices .portrait{width:30px;background:#eef0ff}
+#ludo .choices .portrait+.portrait{margin-left:-17px;background:#e0efff}
+#ludo .colours button{min-height:86px;flex-direction:column;gap:4px;font-size:13px}
+#ludo .colours img{height:44px;filter:drop-shadow(0 3px 2px #17224e30)}
+#ludo .colours [aria-pressed=true]:after{
+ content:"✓";font:bold 11px/16px system-ui;position:absolute;right:4px;top:4px;
+ width:16px;border-radius:50%;color:white;background:var(--indigo)
+}
+#ludo .resume{width:100%;display:flex;flex:none;align-items:center;gap:10px;padding:10px 12px;text-align:left}
+#ludo .resume img{height:36px}
+#ludo .resume small{margin:2px 0 0;color:#586078}
+#ludo .resume button{margin-left:auto;padding:0 16px;background:var(--indigo);font-size:15px}
+#ludo .start{margin-top:3px;min-height:56px}
+@media(max-height:740px){
+ #ludo .lobby{gap:12px;padding-block:calc(6px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-bottom))}
+ #ludo .settings{gap:15px}
+ #ludo .setting{gap:6px}
+ #ludo .setting strong{font-size:15px}
+ #ludo .setting:first-child button{min-height:52px}
+ #ludo .colours button{min-height:76px}
+ #ludo .colours img{height:38px}
+ #ludo .start{min-height:50px}
+}
+@media(max-width:365px),(orientation:landscape) and (max-height:550px){
+ #ludo .choices{gap:7px}
+ #ludo .choices button{gap:4px;font-size:13px}
+ #ludo .colours button{font-size:12px}
+ #ludo .choices .portrait{width:24px}
+ #ludo .choices .portrait+.portrait{margin-left:-13px}
+ #ludo .resume{gap:6px;padding:7px}
+ #ludo .resume button{padding:0 10px}
+ #ludo .resume small{font-size:12px}
+}
+@media(max-height:620px){
+ #ludo .settings{gap:11px}
+ #ludo .setting{gap:4px}
+ #ludo .choices button{min-height:44px}
+ #ludo .colours button{min-height:70px}
+ #ludo .start{min-height:48px}
 }
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(350deg);opacity:0}}
 @media(max-height:720px){
@@ -200,25 +228,27 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #ludo .controls{gap:9px}
  #ludo .controls .roll{font-size:16px}
 }
-@media(max-height:680px){
- #ludo .lobby .gold{min-height:48px}
-}
 @media(orientation:landscape) and (max-height:550px) and (min-width:560px){
  #ludo .lobby{max-width:850px;gap:5px;padding:6px max(12px,env(safe-area-inset-left),env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom))}
- #ludo .lobby .tools{width:100%}
- #ludo .lobby .settings{grid-template-columns:1fr 1fr;align-items:end;gap:8px}
- #ludo .lobby .settings h2{display:none}
- #ludo .lobby .settings .gold{align-self:center}
- #ludo .choices button{font-size:13px;gap:3px}
- #ludo .lobby .choices.colours button{font-size:12px}
- #ludo .lobby .choices img{height:30px}
+ #ludo .display{display:none}
+ #ludo .lobby .settings{grid-template-columns:1fr 1fr;align-items:end;gap:8px 14px}
+ #ludo .lobby .settings .gold{align-self:end;margin-bottom:4px}
+ #ludo .setting:first-child button{min-height:44px}
+ #ludo .colours img{height:30px}
+ #ludo .colours button{min-height:62px}
  #ludo .lobby .resume{padding:3px 10px}
  #ludo .lobby .resume small{display:inline-block;margin-left:8px}
  #ludo.match .table{display:grid;max-width:950px;padding:8px max(12px,env(safe-area-inset-left),env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom));grid-template-columns:min(46vw,100dvh - var(--space) - 28px) minmax(0,1fr);gap:6px 14px;justify-items:center}
  #ludo.match .table>:is(.tools,.seats,.pad){width:min(100%,368px);margin:0}
  #ludo .frame{grid-column:1;grid-row:1/5;width:100%;padding:7px}
 }
-@media(prefers-reduced-motion:reduce){#ludo *,#ludo *:before{animation:none!important}#ludo .spark{display:none}}
+@media(orientation:landscape) and (max-height:550px) and (min-width:800px) and (min-height:340px){
+ #ludo .lobby{display:grid;max-width:1020px;grid-template-columns:1fr max(540px,65%);align-content:center;gap:14px}
+ #ludo .lobby>.tools{grid-column:1/-1}
+ #ludo .display{display:block;align-self:stretch;grid-row:2/span 2}
+}
+@supports not (height:1cqh){#ludo .display{display:none}}
+@media(prefers-reduced-motion:reduce){#ludo *,#ludo *:before{animation:none!important;transition:none!important}#ludo .spark{display:none}}
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -495,9 +525,9 @@ function ludoDie(canvas,value,animate=false,done){
  frame(last)
 }
 // Ludo art uses a 600-unit board. Each of its 15 squares spans 40 units.
-function ludoBoard(colors, ring, safe, starts, outline){
+function ludoBoard(colors, ring, safe, starts){
  const star='<path d="M0 -14 4 -5 14 -4 6 3 9 13 0 8 -9 13 -6 3 -14 -4 -4 -5Z" stroke-linejoin="round" stroke-width="2"/>'
- const defs=colors.map(([bright,base,dark],k)=>outline?`
+ const defs=colors.map(([bright,base,dark],k)=>`
   <linearGradient id="rim${k}" x2="0" y2="1">
    <stop stop-color="${bright}"/><stop offset=".55" stop-color="${base}"/>
   </linearGradient>
@@ -506,65 +536,50 @@ function ludoBoard(colors, ring, safe, starts, outline){
   </linearGradient>
   <linearGradient id="tile${k}" x2="0" y2="1">
    <stop stop-color="${bright}"/><stop offset=".33" stop-color="${base}"/><stop offset="1" stop-color="${base}"/>
-  </linearGradient>`:`
-  <linearGradient id="tile${k}" x2=".2" y2="1">
-   <stop stop-color="${bright}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/>
   </linearGradient>`).join('')
  function tile(k){
   const fill=k<0?'url(#porcelain)':'url(#tile'+k+')'
-  return outline?`<rect x="-18" y="-15" width="36" height="36" rx="6" fill="#20356b" opacity=".1"/>
+  return `<rect x="-18" y="-15" width="36" height="36" rx="6" fill="#20356b" opacity=".1"/>
    <rect x="-18" y="-18" width="36" height="36" rx="6" fill="${fill}" stroke="#fff" stroke-opacity=".7"/>`
-   :`<rect x="-20" y="-20" width="40" height="40" fill="${fill}" stroke="#a28c6c" stroke-width="1.3"/>`
  }
  const track=ring.map((p,i)=>{
   const k=starts.indexOf(i),arrow=[45,6,19,32].indexOf(i)
   let mark=''
   if(safe.includes(i)){
-   const hue=outline?colors[(Math.floor(i/13)+1)%4][1]:'#be9244'
-   const edge=k<0?'#896630':colors[k][2]
-   mark=`<g class="mark" fill="${k<0?hue:'white'}" stroke="${outline?'none':edge}">${star}</g>`
+   const hue=colors[(Math.floor(i/13)+1)%4][1]
+   mark=`<g class="mark" fill="${k<0?hue:'white'}">${star}</g>`
   }
   if(arrow>=0)mark=`<path class="mark" transform="rotate(${90*arrow})" d="M-13 -4H1V-13L14 0 1 13V4H-13Z" fill="${colors[arrow][1]}"/>`
   return `<g transform="translate(${p%15*40+20} ${Math.floor(p/15)*40+20})">${tile(k)}${mark}</g>`
  }).join('')
  // Undo quadrant rotation on the raised surfaces so the light always comes from above.
- const zones=colors.map(([bright,base,dark],k)=>{
+ const zones=colors.map(([,base,dark],k)=>{
   const upright=-90*k
-  const yard=outline?`<g class="yard-frame">
+  const yard=`<g class="yard-frame">
    <rect x="8" y="8" width="224" height="224" rx="40" fill="url(#rim${k})"/>
    <rect x="24" y="24" width="192" height="192" rx="25" fill="url(#inset)" stroke="${dark}" stroke-opacity=".22" stroke-width="2"/>
-  </g>`:`
-   <rect width="240" height="240" fill="url(#tile${k})" stroke="${dark}" stroke-width="2"/>
-   <path d="M0 0H240L120 120H0Z" fill="white" opacity=".09"/>
-   <path d="M0 0 26 26M240 0 214 26M240 240 214 214M0 240 26 214" stroke="${dark}" stroke-width="2" opacity=".6"/>
-   <rect x="23" y="26" width="194" height="194" rx="38" fill="${dark}"/>
-   <rect x="23" y="21" width="194" height="194" rx="38" fill="url(#porcelain)" stroke="#ffecb4" stroke-width="4"/>`
-  const slot=outline?`<circle r="20" fill="url(#well${k})" stroke="#fff" stroke-width="2"/>
-   <path d="M-18 0a18 18 0 0 1 36 0" fill="none" stroke="${dark}" stroke-opacity=".32" stroke-width="2"/>`:`
-   <circle r="37" cy="2" fill="#fff"/><circle r="35" fill="${dark}"/><circle r="32" cy="2" fill="${base}"/>
-   <circle r="28" cy="4" fill="${bright}" opacity=".6"/><circle r="30" fill="#fff" opacity=".32"/>`
+  </g>`
+  const slot=`<circle r="20" fill="url(#well${k})" stroke="#fff" stroke-width="2"/>
+   <path d="M-18 0a18 18 0 0 1 36 0" fill="none" stroke="${dark}" stroke-opacity=".32" stroke-width="2"/>`
   const slots=range(4).map(i=>`<g transform="translate(${74+i%2*92} ${74+(i>>1)*92})">${slot}</g>`).join('')
-  const cell=outline?`<g transform="rotate(${upright})">${tile(k)}</g>`:`
-   <rect x="-20" y="-20" width="40" height="40" fill="${base}" stroke="${dark}" stroke-width="1.2"/>
-   <path d="M-6 -9 4 0 -6 9" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`
+  const cell=`<g transform="rotate(${upright})">${tile(k)}</g>`
   const lane=range(5).map(i=>`<g transform="translate(${60+i*40} 300)">${cell}</g>`).join('')
   return `<g transform="rotate(${90*k} 300 300)">
-   <g transform="rotate(${outline?upright:0} 120 120)">${yard}${slots}</g>${lane}
-   <path d="M240 240 300 300 240 360Z" fill="${base}" stroke="${outline?'white':dark}" stroke-width="${outline?3:1.5}"/>
-   ${outline?'':'<path d="M240 240 300 300H240Z" fill="white" opacity=".18"/>'}
+   <g transform="rotate(${upright} 120 120)">${yard}${slots}</g>${lane}
+   <path d="M240 240 300 300 240 360Z" fill="${base}" stroke="white" stroke-width="3"/>
   </g>`
  }).join('')
  return `<svg class="surface" viewBox="0 0 600 600" aria-hidden="true">
  <defs>${defs}
   <linearGradient id="inset" x2="0" y2="1"><stop stop-color="#e4e8f2"/><stop offset=".08" stop-color="white"/></linearGradient>
-  <linearGradient id="porcelain" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="${outline?'#e7ebf5':'#ebd9b3'}"/></linearGradient>
+  <linearGradient id="porcelain" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e7ebf5"/></linearGradient>
   <linearGradient id="treasure" x2=".2" y2="1"><stop stop-color="#fff8a0"/><stop offset=".55" stop-color="#ffd534"/><stop offset="1" stop-color="#ff950d"/></linearGradient>
   <g id="crown"><path d="M-17 9 -23 -11 -9 -4 0 -18 9 -4 23 -11 17 9Z M-16 15H16" fill="url(#treasure)" stroke="#9a5207" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
    <path d="M-17 9 -23 -11 -9 -4 0 -18 9 -4 23 -11 17 9Z M-16 15H16" fill="url(#treasure)" stroke="#ffe780" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
    <path d="M0 -6 4 0 0 6 -4 0Z" fill="#fa3046"/><g fill="#ffdf54"><circle cy="-18" r="3.5"/><circle cx="-23" cy="-11" r="3.5"/><circle cx="23" cy="-11" r="3.5"/></g>
   </g>
  </defs>${zones}${track}
- <circle class="mark" cx="300" cy="302" r="30" fill="${outline?'white':'#163e32'}" stroke="${outline?'#e1e5f0':'#ffde60'}" stroke-width="3"/>
+ <circle class="mark" cx="300" cy="302" r="30" fill="white" stroke="#e1e5f0" stroke-width="3"/>
  <use href="#crown" x="300" y="302"/></svg>`
 }
 function ludoAvatar(k,cpu){
@@ -583,9 +598,7 @@ function ludoAvatar(k,cpu){
 function ludo(match){
  const ring=[81,66,51,36,21,6,7,8,23,38,53,68,83,99,100,101,102,103,104,119,134,133,132,131,130,129,143,158,173,188,203,218,217,216,201,186,171,156,141,125,124,123,122,121,120,105,90,91,92,93,94,95]
  const starts=[47,8,21,34],safe=[8,16,21,29,34,42,47,51],index=(k,v)=>(starts[k]+v)%52
- const colors=match?
-  [['#ff93a7','#E74A6C','#b52851'],['#82e2b1','#23B26D','#11744a'],['#ffe38d','#F5B921','#c4870a'],['#8bb1ff','#2F6FE4','#1948a7']]:
-  [['#ff8b80','#f3324c','#ae1037'],['#67ebad','#0ac577','#008359'],['#ffec6c','#ffbf0c','#de8105'],['#74d7ff','#2483fc','#2544c8']]
+ const colors=[['#ff93a7','#E74A6C','#b52851'],['#82e2b1','#23B26D','#11744a'],['#ffe38d','#F5B921','#c4870a'],['#8bb1ff','#2F6FE4','#1948a7']]
  const names=['Red','Green','Yellow','Blue'],modes=['vs CPU','2 players','3 players','4 players']
  let muted=false
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -594,8 +607,7 @@ function ludo(match){
   sound:'M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q6 6 0 12',
   mute:'M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5',
   pause:'M8 5v14M16 5v14',
-  people:'M3 19q0-5 6-5t6 5M9 4a3.5 3.5 0 1 0 .1 0M16 5q5 3 0 6m1 3q4 1 4 5',
-  cpu:'M4 7h16v12H4ZM12 7V3M9 12v1M15 12v1',
+  play:'M6 4v16l13-8Z',
   help:'M8 8a4 4 0 1 1 6 3.5Q12 13 12 15M12 19v.2',
   close:'M6 6l12 12M6 18 18 6',
   roll:'M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3ZM8 8v.2m8-.2v.2M12 12v.2M8 16v.2m8-.2v.2'
@@ -604,7 +616,7 @@ function ludo(match){
  const logo=`<svg class="logo" viewBox="0 0 172 62" role="img" aria-label="Ludo">
  <defs><linearGradient id="letters" x2="0" y2="1"><stop stop-color="#fffcba"/><stop offset=".44" stop-color="#ffe359"/><stop offset="1" stop-color="#ffad13"/></linearGradient>
  <path id="word" d="M21 9H32V39H45V49H21Z M49 9H60V34Q60 40 65 40T70 34V9H81V34Q81 50 65 50T49 34Z M87 9H101Q119 9 119 29T101 49H87Z M98 19V39H101Q108 39 108 29T101 19Z M141 8Q158 8 158 29T141 50 124 29 141 8Z M141 18Q135 18 135 29T141 40 147 29 141 18Z" fill-rule="evenodd"/></defs>
- <g transform="skewX(-6)" stroke-linejoin="round"><use href="#word" fill="#b64a17" stroke="#662b2a" stroke-width="6" y="4"/><use href="#word" fill="#ec791c" stroke="#ed8512" stroke-width="3" y="3"/><use href="#word" fill="url(#letters)" stroke="#fff5b7" stroke-width="1.6"/></g>
+ <g stroke-linejoin="round"><use href="#word" fill="#b64a17" stroke="#662b2a" stroke-width="6" y="4"/><use href="#word" fill="#ec791c" stroke="#ed8512" stroke-width="3" y="3"/><use href="#word" fill="url(#letters)" stroke="#fff5b7" stroke-width="1.6"/></g>
  <path fill="#ffe368" d="M6 8 8 15 14 17 8 19 6 26 4 19 -2 17 4 15Z M165 28 167 36 174 38 167 40 165 48 163 40 156 38 163 36Z"/></svg>`
 
  const levels=['Easy','Medium','Hard'],key='ludo.match.v1'
@@ -620,7 +632,8 @@ function ludo(match){
  }
  const saved=match?null:readMatch(),config=match||saved||{mode:0,first:0,difficulty:1}
  let {mode,first,difficulty}=config
- const boardArt=ludoBoard(colors,ring,safe,starts,!!match)
+ const playerColors=()=>range(Math.max(2,mode+1)).map(t=>(first+t*(mode<2?2:1))%4)
+ const boardArt=ludoBoard(colors,ring,safe,starts)
  const header=`<div class="tools"><button class="icon back" aria-label="Back">${icon('back')}</button>${logo}<button class="icon audio"></button></div>`
  main.innerHTML=`<div id="ludo"><section class="table">${header}</section><dialog aria-labelledby="sheet-title"></dialog></div>`
  const root=main.firstElementChild,find=s=>root.querySelector(s)
@@ -634,15 +647,16 @@ function ludo(match){
  function setup(){
   find('.back').onclick=home
   table.classList.add('lobby')
+  table.insertAdjacentHTML('beforeend',`<div class="display" aria-hidden="true">
+   <div class="frame">${boardArt}${range(4).map(ludoPawn).join('')}</div><canvas></canvas>
+  </div>`)
+  ludoDie(find('.display canvas'),5)
+  const preview=table.querySelectorAll('.display img')
   if(saved){
-   table.classList.add('saved-lobby')
-   table.insertAdjacentHTML('beforeend',`<div class="resume"><div><b>Saved match</b><small>${names[first]} · ${mode?modes[mode]:levels[difficulty]+' CPU'}</small></div></div>`)
+   table.insertAdjacentHTML('beforeend',`<div class="resume">${ludoPawn(first)}<div><b>Saved match</b><small>${names[first]} · ${mode?modes[mode]:levels[difficulty]+' CPU'}</small></div></div>`)
    btn(find('.resume'),'Resume',()=>openMatch(saved))
-  }else{
-   table.insertAdjacentHTML('beforeend',`<div class="display" aria-hidden="true"><div class="frame">${boardArt}</div>${ludoPawn(0)+ludoPawn(1)+ludoPawn(3)}<canvas></canvas></div>`)
-   ludoDie(find('.display canvas'),5)
   }
-  table.insertAdjacentHTML('beforeend','<section class="settings"><h2>New game</h2></section>')
+  table.insertAdjacentHTML('beforeend','<section class="settings" aria-label="New game"></section>')
   const settings=find('.settings')
   function group(title,labels,initial,set,colours=false){
    const box=document.createElement('div')
@@ -657,26 +671,36 @@ function ludo(match){
    select(initial);return box
   }
   let count=mode||1
-  group('Play against',[icon('cpu')+'Computer',icon('people')+'Pass & play'],mode?1:0,i=>{
+  group('Game mode',[ludoAvatar(0,true)+'Computer',ludoAvatar(0,false)+ludoAvatar(3,false)+'Pass & play'],mode?1:0,i=>{
    mode=i?count:0;showOptions()
   })
-  const level=group('Computer difficulty',levels,difficulty,i=>difficulty=i)
-  const number=group('Players on this device',['2','3','4'],count-1,i=>{mode=count=i+1})
-  const color=group('Your colour',names.map((name,i)=>ludoPawn(i)+name),first,i=>first=i,true)
+  const level=group('Difficulty',levels,difficulty,i=>difficulty=i)
+  const number=group('Players on this device',['2','3','4'],count-1,i=>{mode=count=i+1;showPreview()})
+  const color=group('Your colour',names.map((name,i)=>ludoPawn(i)+name),first,i=>{first=i;showPreview()},true)
+  function showPreview(){
+   const active=playerColors()
+   preview.forEach((pawn,k)=>{
+    pawn.hidden=!active.includes(k)
+    pawn.classList.toggle('first',k===first)
+   })
+  }
   function showOptions(){
+   showPreview()
    number.style.display=mode?'grid':'none';level.style.display=mode?'none':'grid'
    color.firstChild.textContent=mode?'Starting colour':'Your colour'
    color.lastChild.setAttribute('aria-label',color.firstChild.textContent)
   }
   showOptions()
   function start(){openMatch({mode,first,difficulty})}
-  btn(settings,'Start game',()=>{
+  const startButton=btn(settings,'Start game',()=>{
    if(!saved)return start()
    sheetTitle('Replace saved match?')
    sheet.insertAdjacentHTML('beforeend','<p>Starting a new game will replace your unfinished match on this device.</p>')
    btn(sheet,'Start new game',start).className='gold'
    btn(sheet,'Cancel',()=>sheet.close()).className='option'
-  }).className='gold start'
+  })
+  startButton.className='gold start'
+  startButton.insertAdjacentHTML('afterbegin',icon('play'))
  }
 
  try{muted=localStorage.ludoMuted==='true'}catch{}
@@ -715,7 +739,7 @@ function ludo(match){
 
  if(!match)return setup()
  root.classList.add('match')
- const players=range(Math.max(2,mode+1)).map(t=>(first+t*(mode<2?2:1))%4)
+ const players=playerColors()
  const pieces=match.pieces||players.map(()=>[-1,-1,-1,-1])
  const bot=()=>!mode&&turn===1,label=t=>mode?names[players[t]]:t?'CPU':'You'
  let {turn=0,die=0,sixes=0,pending=-1}=match,legal=[],phase='ready',message='',selected=-1
