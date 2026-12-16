@@ -895,19 +895,19 @@ function canvas(size){let c=document.createElement('canvas');c.width=c.height=si
 function snake(){
  // A 3D serpent on a stone dais in a crypt. The board is projected with a fixed tilted camera and every
  // slice of the body, apple and stone is depth sorted so nearer pieces cover farther ones.
- const COLS=15,ROWS=17,KEY='miniplay.snake.v1',SLAB=1.25,BODY=.36,HEAD=.45,APPLE=.34,GOLD_MS=6500,DEMO_MS=170,DEMO_LEN=14
+ const COLS=11,ROWS=13,KEY='miniplay.snake.v1',SLAB=.94,BODY=.36,HEAD=.45,APPLE=.34,GOLD_MS=6500,DEMO_MS=170,DEMO_LEN=10
  // the head is held up like a cobra's and the neck rises to meet it; DS is the spacing of body slices and
  // SA, SB the size of the scales along the body and around it (PERIOD holds a whole number of scale rows)
- const HEAD_Y=.62,LIFT=.2,NECK=1.5,DS=.12,SA=.075,SB=Math.PI/14,PERIOD=.6
- const TILT=.76,DIST=35,COS=Math.cos(TILT),SIN=Math.sin(TILT),CX=COLS/2,CY=DIST*COS,CZ=ROWS/2+DIST*SIN
+ const HEAD_Y=.62,LIFT=.2,NECK=1.5,DS=.12,SA=.06,SB=Math.PI/17,PERIOD=.6
+ const TILT=.76,DIST=26,COS=Math.cos(TILT),SIN=Math.sin(TILT),CX=COLS/2,CY=DIST*COS,CZ=ROWS/2+DIST*SIN
  const DIRS=[[0,-1],[1,0],[0,1],[-1,0]]
  const MODES=[['Classic','🍎','Hit an edge and the run is over'],['Zen','🌀','No edges: slip through to the other side'],
   ['Time','⏱️','60 seconds. Golden apples add 5 more'],['Rocks','🪨','Steer around the stone blocks']]
  const SPEEDS=[['Slow','🐢',190,128],['Normal','🐍',148,92],['Fast','⚡',112,72]]
  const SKINS=[['Serpent','#2e4a3b'],['Blue','#4a7cf0'],['Violet','#8b5cf6'],['Amber','#f59e0b'],['Pink','#ec4899'],['Rainbow','']]
- const MID=ROWS>>1,FAR=ROWS-4
- const ROCKS=[[3,3],[4,3],[5,3],[9,3],[10,3],[11,3],[3,FAR],[4,FAR],[5,FAR],[9,FAR],[10,FAR],[11,FAR],[7,5],[7,ROWS-6]].map(([c,r])=>r*COLS+c)
- const START=[[5,MID],[4,MID],[3,MID]].map(([c,r])=>r*COLS+c),FIRST_APPLE=MID*COLS+10
+ const MID=ROWS>>1,FAR=ROWS-3
+ const ROCKS=[[2,2],[3,2],[7,2],[8,2],[2,FAR],[3,FAR],[7,FAR],[8,FAR],[5,4],[5,ROWS-5]].map(([c,r])=>r*COLS+c)
+ const START=[[4,MID],[3,MID],[2,MID]].map(([c,r])=>r*COLS+c),FIRST_APPLE=MID*COLS+8
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches
  const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
@@ -970,7 +970,7 @@ function snake(){
   bgc.width=Math.round(RW*bdpr);bgc.height=Math.round(RH*bdpr)
   shade.width=Math.ceil(W*dpr/3);shade.height=Math.ceil(H*dpr/3)
   F=1;ox=oy=0
-  const pts=[[0,0,0],[COLS,0,0],[0,0,ROWS],[COLS,0,ROWS],[0,-SLAB,ROWS],[COLS,-SLAB,ROWS],[0,1.25,0],[COLS,1.25,0],[CX,-SLAB-.45,ROWS]].map(p=>P(...p))
+  const pts=[[0,0,0],[COLS,0,0],[0,0,ROWS],[COLS,0,ROWS],[0,-SLAB,ROWS],[COLS,-SLAB,ROWS],[0,1.25,0],[COLS,1.25,0],[CX,-SLAB-.34,ROWS]].map(p=>P(...p))
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys)
   const pad=Math.max(4,Math.min(14,W*.015))
   F=Math.min((W-pad*2)/(x1-x0),(H-pad*2)/(y1-y0))
@@ -986,24 +986,28 @@ function snake(){
  // The crypt. Everything that never moves is painted once per size into a canvas behind the whole screen: the
  // stone dais with the flagstone board on top, the flooded floor around it, a wall of arches and carved pillars
  // behind, bones and slime, all fading into the dark away from the cold light that falls on the board.
- const FY=-SLAB,ZW=-5,DARK=[6,11,13],STONE=[66,79,84],FLOOR=[54,66,71],INK2='#030607',BONE=[226,216,190]
+ // The scenery is laid out around a board of 15 by 17 units and scaled onto the real board, so it keeps
+ // its size on screen whatever size the cells are. Q projects those units, as P does the board's own.
+ const OC=15,OR=17,OX=OC/2,GX=COLS/OC,GZ=ROWS/OR,GY=(GX+GZ)/2
+ const Q=(x,y,z)=>{const p=P(x*GX,y*GY,z*GZ);p[2]*=GY;return p}
+ const FY=-SLAB/GY,ZW=-5,DARK=[6,11,13],STONE=[66,79,84],FLOOR=[54,66,71],INK2='#030607',BONE=[226,216,190]
  const hash=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296}
  // how much of the light over the board reaches a spot on the floor
- const lit=(x,z)=>{const o=Math.hypot(Math.max(0,-x,x-COLS),Math.max(0,-z,z-ROWS));return .8*Math.exp(-o/2.7)+.2*Math.exp(-o/9)}
+ const lit=(x,z)=>{const o=Math.hypot(Math.max(0,-x,x-OC),Math.max(0,-z,z-OR));return .8*Math.exp(-o/2.7)+.2*Math.exp(-o/9)}
  // the back wall is lit from the board below it, most near the middle and the floor
- const wlit=(x,y)=>.5*Math.exp(-Math.abs(x-CX)/15)*Math.exp(-(y-FY)/6.5)+.05
+ const wlit=(x,y)=>.5*Math.exp(-Math.abs(x-OX)/15)*Math.exp(-(y-FY)/6.5)+.05
  const dim=(c,l,a=1)=>css(mix(DARK,c,Math.max(0,l)).map(v=>Math.min(255,v)),a)
  // the spot at height y that shows at a screen point, and the height on the back wall at a screen height
  function onLevel(sx,sy,y){
-  const u=Math.min((oy-sy)/F,COS/SIN*.98),vy=y-CY,vz=vy*(SIN+u*COS)/(COS-u*SIN),d=-vy*COS-vz*SIN
-  return[CX+(sx-ox)*d/F,vz+CZ]
+  const u=Math.min((oy-sy)/F,COS/SIN*.98),vy=y*GY-CY,vz=vy*(SIN+u*COS)/(COS-u*SIN),d=-vy*COS-vz*SIN
+  return[(CX+(sx-ox)*d/F)/GX,(vz+CZ)/GZ]
  }
- function onWall(sy){const u=Math.min((oy-sy)/F,COS/SIN*.98),vz=ZW-CZ;return vz*(COS-u*SIN)/(SIN+u*COS)+CY}
+ function onWall(sy){const u=Math.min((oy-sy)/F,COS/SIN*.98),vz=ZW*GZ-CZ;return(vz*(COS-u*SIN)/(SIN+u*COS)+CY)/GY}
  function line2(g,a,b){g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])}
  function path(g,pts){g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1])}
  const PUDDLES=[[7.4,-2.7,2.4,.8,1],[-2.4,19.6,1.6,.9,2],[15.9,20.3,1.8,.9,3],[17.3,4.4,.9,1.3,4],[-3.4,-2.4,1.4,.8,5],[-5.6,10.5,1.5,1.2,6],[21.5,13,2,1.2,7],[3.8,21.6,1.3,.6,8]]
  const SLIME=[[2.4,-3.6,.5,1],[-1.2,18.5,.55,2],[16.4,-.9,.5,3],[-4.8,4.4,.6,4],[18.9,16,.5,5],[11.2,18.6,.38,6]]
- const COLUMNS=[[-2.5,-1.9,24],[COLS+2.5,-1.9,24],[-3.7,7.5,5.4],[COLS+3.7,7.5,3.9],[-3.7,16,3.3],[COLS+3.7,16,4.6]]
+ const COLUMNS=[[-2.5,-1.9,24],[OC+2.5,-1.9,24],[-3.7,7.5,5.4],[OC+3.7,7.5,3.9],[-3.7,16,3.3],[OC+3.7,16,4.6]]
  const BONES=[[1.2,19.3,.85,.5],[2.7,20.4,.7,-1],[-1.4,20.6,.8,2.1],[13.2,19,.8,-.6],[14.5,20.3,.65,1.3],[-2.9,3.2,.8,1.9],
   [17.8,10.4,.9,.3],[18.5,1.4,.7,-.8],[-3.9,12.6,.9,-.3],[9.8,-3.5,.75,.2],[4.6,-2.2,.6,2.6],[-6,16.5,.8,1]]
  const SKULLS=[[3.4,18.7,.5,-.25],[18,-.7,.48,.3],[-4.3,9.6,.5,.15],[12,-3.2,.42,-.1],[-.4,21.5,.5,.4]]
@@ -1012,25 +1016,25 @@ function snake(){
   const g=bctx,L=-offX,T=-offY,R=RW-offX,B=RH-offY
   g.setTransform(bdpr,0,0,bdpr,0,0);g.globalAlpha=1;g.fillStyle=css(DARK);g.fillRect(0,0,RW,RH)
   g.setTransform(bdpr,0,0,bdpr,offX*bdpr,offY*bdpr);g.lineJoin=g.lineCap='round'
-  const kw=P(CX,FY,ZW)[2],xA=Math.floor(CX+(L-ox)/kw)-3,xB=Math.ceil(CX+(R-ox)/kw)+3
-  const zNear=Math.min(CZ-6,Math.max(ROWS+3,onLevel(L,B,FY)[1]+2,onLevel(R,B,FY)[1]+2))
-  wall(g,xA,xB,Math.min(CY-2,onWall(T-8)+1))
+  const kw=Q(OX,FY,ZW)[2],xA=Math.floor(OX+(L-ox)/kw)-3,xB=Math.ceil(OX+(R-ox)/kw)+3
+  const zNear=Math.min(CZ/GZ-6,Math.max(OR+3,onLevel(L,B,FY)[1]+2,onLevel(R,B,FY)[1]+2))
+  wall(g,xA,xB,Math.min(CY/GY-2,onWall(T-8)+1))
   floor(g,xA,xB,zNear)
   for(const p of PUDDLES)puddle(g,...p)
   // the dais darkens the floor around its foot
-  for(const [o,a] of [[1.7,.1],[1,.14],[.5,.2],[.16,.28]]){g.fillStyle=`rgba(0,0,0,${a})`;poly(g,P(-o,FY,-o),P(COLS+o,FY,-o),P(COLS+o,FY,ROWS+o*1.2),P(-o,FY,ROWS+o*1.2));g.fill()}
+  for(const [o,a] of [[1.7,.1],[1,.14],[.5,.2],[.16,.28]]){g.fillStyle=`rgba(0,0,0,${a})`;poly(g,Q(-o,FY,-o),Q(OC+o,FY,-o),Q(OC+o,FY,OR+o*1.2),Q(-o,FY,OR+o*1.2));g.fill()}
   for(const s of SLIME)slime(g,...s)
   rubble(g)
   for(const c of COLUMNS)column(g,...c)
   // everything high up fades into the dark
-  const y0=P(CX,FY,ZW)[1],y1=P(CX,FY+9,ZW)[1]
+  const y0=Q(OX,FY,ZW)[1],y1=Q(OX,FY+9,ZW)[1]
   let gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,css(DARK,0));gr.addColorStop(1,css(DARK,.94))
   g.fillStyle=gr;g.fillRect(L,T,R-L,y0-T)
-  props(g,z=>z<ROWS)
+  props(g,z=>z<OR)
   dais(g)
-  props(g,z=>z>=ROWS)
+  props(g,z=>z>=OR)
   // the dark closes in around the board, deepest behind the header and the controls
-  const c=P(CX,0,ROWS/2),w=P(COLS,0,ROWS)[0]-P(0,0,ROWS)[0]
+  const c=Q(OX,0,OR/2),w=Q(OC,0,OR)[0]-Q(0,0,OR)[0]
   const rx=w*.75,ry=rx*.8
   g.save();g.translate(c[0],c[1]);g.scale(1,ry/rx)
   gr=g.createRadialGradient(0,0,rx*.62,0,0,rx*1.9);gr.addColorStop(0,css(DARK,0));gr.addColorStop(1,css(DARK,.88))
@@ -1041,53 +1045,53 @@ function snake(){
 
  // the back wall: courses of big blocks, round arches opening onto the dark and carved pilasters between them
  function wall(g,xA,xB,yTop){
-  const BW=1.9,BH=.95,lw=Math.max(.7,P(CX,FY,ZW)[2]*.045)
+  const BW=1.9,BH=.95,lw=Math.max(.7,Q(OX,FY,ZW)[2]*.045)
   for(let r=0,y=FY;y<yTop;r++,y+=BH){
    const sh=(r&1)*BW/2
    for(let x=Math.floor((xA-sh)/BW)*BW+sh;x<xB;x+=BW){
     const l=wlit(x+BW/2,y+BH/2);if(l<.03)continue
     const h=hash(Math.round(x*2)+50,r)
-    g.fillStyle=dim(STONE.map(v=>v*(.8+.32*h)),l);poly(g,P(x+.05,y+BH-.05,ZW),P(x+BW-.05,y+BH-.05,ZW),P(x+BW-.05,y+.05,ZW),P(x+.05,y+.05,ZW));g.fill()
+    g.fillStyle=dim(STONE.map(v=>v*(.8+.32*h)),l);poly(g,Q(x+.05,y+BH-.05,ZW),Q(x+BW-.05,y+BH-.05,ZW),Q(x+BW-.05,y+.05,ZW),Q(x+.05,y+.05,ZW));g.fill()
    }
   }
-  for(let i=-7;i<=7;i++){const ax=CX+i*6.6;if(ax>xA-3&&ax<xB+3)arch(g,ax,lw)}
-  for(let i=-7;i<=7;i++){const px=CX+i*6.6+3.3;if(px>xA-2&&px<xB+2)pilaster(g,px,lw,i)}
+  for(let i=-7;i<=7;i++){const ax=OX+i*6.6;if(ax>xA-3&&ax<xB+3)arch(g,ax,lw)}
+  for(let i=-7;i<=7;i++){const px=OX+i*6.6+3.3;if(px>xA-2&&px<xB+2)pilaster(g,px,lw,i)}
  }
  function arch(g,ax,lw){
-  const r=2.05,sp=FY+3.5,Z=ZW+.01,ring=.55,N=14,open=[P(ax-r,FY,Z)],outer=[],inner=[]
+  const r=2.05,sp=FY+3.5,Z=ZW+.01,ring=.55,N=14,open=[Q(ax-r,FY,Z)],outer=[],inner=[]
   for(let i=0;i<=N;i++){
    const a=Math.PI*(1-i/N),c=Math.cos(a),s=Math.sin(a)
-   inner.push(P(ax+c*r,sp+s*r,Z));outer.push(P(ax+c*(r+ring),sp+s*(r+ring),Z))
+   inner.push(Q(ax+c*r,sp+s*r,Z));outer.push(Q(ax+c*(r+ring),sp+s*(r+ring),Z))
   }
-  open.push(...inner,P(ax+r,FY,Z))
+  open.push(...inner,Q(ax+r,FY,Z))
   const l=wlit(ax,sp+r)
-  g.fillStyle=dim([84,100,105],l*1.2);poly(g,P(ax-r-ring,sp-.6,Z),...outer,P(ax+r+ring,sp-.6,Z),P(ax+r,sp-.6,Z),...inner.slice().reverse(),P(ax-r,sp-.6,Z));g.fill()
+  g.fillStyle=dim([84,100,105],l*1.2);poly(g,Q(ax-r-ring,sp-.6,Z),...outer,Q(ax+r+ring,sp-.6,Z),Q(ax+r,sp-.6,Z),...inner.slice().reverse(),Q(ax-r,sp-.6,Z));g.fill()
   g.strokeStyle='rgba(3,6,7,.85)';g.lineWidth=lw;g.beginPath()
-  for(let i=1;i<9;i++){const a=Math.PI*i/9;line2(g,P(ax+Math.cos(a)*r,sp+Math.sin(a)*r,Z),P(ax+Math.cos(a)*(r+ring),sp+Math.sin(a)*(r+ring),Z))}
+  for(let i=1;i<9;i++){const a=Math.PI*i/9;line2(g,Q(ax+Math.cos(a)*r,sp+Math.sin(a)*r,Z),Q(ax+Math.cos(a)*(r+ring),sp+Math.sin(a)*(r+ring),Z))}
   g.stroke()
   // the opening: black, with the floor beyond just catching the light
-  const b0=P(ax,FY,Z),b1=P(ax,sp+r,Z),gr=g.createLinearGradient(0,b0[1],0,b1[1])
+  const b0=Q(ax,FY,Z),b1=Q(ax,sp+r,Z),gr=g.createLinearGradient(0,b0[1],0,b1[1])
   gr.addColorStop(0,dim([46,64,70],wlit(ax,FY)*.85));gr.addColorStop(.3,'#05090a');gr.addColorStop(1,'#020405')
   g.fillStyle=gr;poly(g,...open);g.fill()
   g.strokeStyle=INK2;g.lineWidth=lw*2.2;g.beginPath();path(g,open);g.stroke()
  }
  function pilaster(g,px,lw,i){
-  const w=.68,dp=.55,Z1=ZW+dp,yT=FY+40,sx=px>CX?px-w:px+w,l=wlit(px,FY+1.5)
-  const lo=P(px,FY,Z1)[1],hi=P(px,FY+10,Z1)[1]
-  g.fillStyle=dim(STONE,l*.5);poly(g,P(sx,FY,ZW),P(sx,FY,Z1),P(sx,yT,Z1),P(sx,yT,ZW));g.fill()
+  const w=.68,dp=.55,Z1=ZW+dp,yT=FY+40,sx=px>OX?px-w:px+w,l=wlit(px,FY+1.5)
+  const lo=Q(px,FY,Z1)[1],hi=Q(px,FY+10,Z1)[1]
+  g.fillStyle=dim(STONE,l*.5);poly(g,Q(sx,FY,ZW),Q(sx,FY,Z1),Q(sx,yT,Z1),Q(sx,yT,ZW));g.fill()
   let gr=g.createLinearGradient(0,lo,0,hi);gr.addColorStop(0,dim([80,95,100],l*1.25));gr.addColorStop(1,dim([80,95,100],l*.2))
-  const fr=[P(px-w,FY,Z1),P(px+w,FY,Z1),P(px+w,yT,Z1),P(px-w,yT,Z1)]
+  const fr=[Q(px-w,FY,Z1),Q(px+w,FY,Z1),Q(px+w,yT,Z1),Q(px-w,yT,Z1)]
   g.fillStyle=gr;poly(g,...fr);g.fill()
   g.strokeStyle=INK2;g.lineWidth=lw*1.6;g.beginPath();line2(g,fr[0],fr[3]);line2(g,fr[1],fr[2]);g.stroke()
   // a plinth at the foot and a capital level with the arch tops
   for(const [y0,y1,e] of [[FY,FY+.75,.16],[FY+6.15,FY+6.7,.2]]){
-   const Z2=Z1+e,f=[P(px-w-e,y1,Z2),P(px+w+e,y1,Z2),P(px+w+e,y0,Z2),P(px-w-e,y0,Z2)],x2=px>CX?px-w-e:px+w+e
-   g.fillStyle=dim(STONE,wlit(px,y1)*.55);poly(g,P(x2,y1,ZW),P(x2,y1,Z2),P(x2,y0,Z2),P(x2,y0,ZW));g.fill()
+   const Z2=Z1+e,f=[Q(px-w-e,y1,Z2),Q(px+w+e,y1,Z2),Q(px+w+e,y0,Z2),Q(px-w-e,y0,Z2)],x2=px>OX?px-w-e:px+w+e
+   g.fillStyle=dim(STONE,wlit(px,y1)*.55);poly(g,Q(x2,y1,ZW),Q(x2,y1,Z2),Q(x2,y0,Z2),Q(x2,y0,ZW));g.fill()
    g.fillStyle=dim([88,104,108],wlit(px,y1)*1.3);poly(g,...f);g.fill();g.strokeStyle=INK2;g.lineWidth=lw*1.3;g.stroke()
   }
   // a serpent carved winding up the face
-  const pts=[];for(let y=FY+1.2;y<=FY+5.7;y+=.12)pts.push(P(px+w*.42*Math.sin((y-FY)*1.45+i),y,Z1+.02))
-  const k=P(px,FY+3,Z1)[2]
+  const pts=[];for(let y=FY+1.2;y<=FY+5.7;y+=.12)pts.push(Q(px+w*.42*Math.sin((y-FY)*1.45+i),y,Z1+.02))
+  const k=Q(px,FY+3,Z1)[2]
   g.lineWidth=.24*k+lw*2;g.strokeStyle=INK2;g.beginPath();path(g,pts);g.stroke()
   g.lineWidth=.24*k;g.strokeStyle=dim([96,114,108],l*1.35);g.stroke()
   g.lineWidth=.07*k;g.strokeStyle=dim([150,172,165],l*1.3);g.beginPath();path(g,pts.map(p=>[p[0]-.05*k,p[1]-.03*k]));g.stroke()
@@ -1097,14 +1101,14 @@ function snake(){
   // cobwebs in some of the corners where the pilaster meets the arches, and now and then a spider
   if(hash(i+40,3)<.6){const sd=hash(i+40,5)<.5?1:-1;web(g,px+sd*w,FY+6.1,sd,l)}
   if(hash(i+60,2)<.35){
-   const s=P(px+w*.3,FY+2.6+hash(i,9)*2,Z1+.03),r=.07*s[2]
+   const s=Q(px+w*.3,FY+2.6+hash(i,9)*2,Z1+.03),r=.07*s[2]
    g.strokeStyle=INK2;g.lineWidth=Math.max(.5,r*.35);g.beginPath()
    for(let j=0;j<8;j++){const a=(j<4?-1:1)*(.5+j%4*.45)+(j<4?Math.PI:0);g.moveTo(s[0],s[1]);g.quadraticCurveTo(s[0]+Math.cos(a)*r*1.6,s[1]+Math.sin(a)*r*1.6-r,s[0]+Math.cos(a)*r*2.4,s[1]+Math.sin(a)*r*2.4+r*.6)}
    g.stroke();g.fillStyle=INK2;g.beginPath();g.arc(s[0],s[1],r,0,7);g.arc(s[0],s[1]+r*1.4,r*.7,0,7);g.fill()
   }
  }
  function web(g,x,y,dir,l){
-  const Z=ZW+.6,a=P(x,y,Z),R=1.2,end=[0,.4,.8,1.2,1.57].map(t=>P(x+Math.sin(t*dir)*R,y-Math.cos(t)*R,Z))
+  const Z=ZW+.6,a=Q(x,y,Z),R=1.2,end=[0,.4,.8,1.2,1.57].map(t=>Q(x+Math.sin(t*dir)*R,y-Math.cos(t)*R,Z))
   g.strokeStyle=`rgba(195,214,218,${Math.min(.3,.12+l*.5)})`;g.lineWidth=Math.max(.5,a[2]*.012);g.beginPath()
   for(const e of end)line2(g,a,e)
   for(const f of [.3,.55,.8,1]){
@@ -1118,7 +1122,7 @@ function snake(){
 
  // the floor: big flagstones in staggered rows, wet and cracked, too dark to see far from the dais
  function floor(g,xA,xB,zNear){
-  const S=2,lw=Math.max(.6,kMid*.03)
+  const S=2,lw=Math.max(.6,kMid*GY*.03)
   g.lineWidth=lw
   const cracks=[]
   for(let r=0,z=ZW;z<zNear;r++,z+=S){
@@ -1126,14 +1130,14 @@ function snake(){
    for(let x=Math.floor((xA-sh)/S)*S+sh;x<xB;x+=S){
     const l=lit(x+S/2,z+S/2);if(l<.025)continue
     const h=hash(Math.round(x)*2+3,r*7+1),h2=hash(r*3+5,Math.round(x)*5+2),j=.05+.05*h
-    const q=[P(x+j,FY,z+j),P(x+S-j,FY,z+j),P(x+S-j,FY,z+S-j),P(x+j,FY,z+S-j)]
+    const q=[Q(x+j,FY,z+j),Q(x+S-j,FY,z+j),Q(x+S-j,FY,z+S-j),Q(x+j,FY,z+S-j)]
     const tint=h2<.14?[52,68,62]:h2>.9?[64,63,58]:FLOOR
     g.fillStyle=dim(tint.map(v=>v*(.86+.24*h)),l);poly(g,...q);g.fill()
     if(l>.1){g.strokeStyle=`rgba(175,208,214,${.08*l})`;g.beginPath();line2(g,q[0],q[1]);g.stroke()}
     if(h2>.4&&h2<.58&&l>.06){
      const u=hash(r,Math.round(x)+9),pts=[[x+.2+u*1.6,z+j]]
      for(let s=1;s<4;s++)pts.push([pts[s-1][0]+(hash(r+s,Math.round(x))-.5)*.7,pts[s-1][1]+.35+hash(Math.round(x)+s,r)*.3])
-     cracks.push(pts.map(([a,b])=>P(a,FY,b)))
+     cracks.push(pts.map(([a,b])=>Q(a,FY,b)))
     }
    }
   }
@@ -1142,59 +1146,59 @@ function snake(){
  // shallow water over the flagstones: the stones show through a cold tint that mirrors the light on its far side
  function puddle(g,x,z,rx,rz,s){
   const l=lit(x,z);if(l<.03)return
-  const pts=[],far=[];for(let i=0;i<22;i++){const a=i/22*Math.PI*2,w=1+.16*Math.sin(3*a+s*5)+.1*Math.sin(5*a+s*9),p=P(x+Math.cos(a)*rx*w,FY+.01,z+Math.sin(a)*rz*w);pts.push(p);if(Math.sin(a)<.15)far.push(p)}
-  const top=P(x,FY,z-rz),bot=P(x,FY,z+rz),gr=g.createLinearGradient(0,top[1],0,bot[1])
+  const pts=[],far=[];for(let i=0;i<22;i++){const a=i/22*Math.PI*2,w=1+.16*Math.sin(3*a+s*5)+.1*Math.sin(5*a+s*9),p=Q(x+Math.cos(a)*rx*w,FY+.01,z+Math.sin(a)*rz*w);pts.push(p);if(Math.sin(a)<.15)far.push(p)}
+  const top=Q(x,FY,z-rz),bot=Q(x,FY,z+rz),gr=g.createLinearGradient(0,top[1],0,bot[1])
   gr.addColorStop(0,`rgba(125,175,195,${.3*l+.05})`);gr.addColorStop(.5,`rgba(40,82,100,${.28*l+.08})`);gr.addColorStop(1,`rgba(12,32,42,${.3*l+.1})`)
   g.save();g.fillStyle=gr;poly(g,...pts);g.fill();g.clip()
   g.strokeStyle=`rgba(215,238,245,${.5*l})`;g.lineWidth=Math.max(.8,top[2]*.03);g.beginPath()
-  for(let i=0;i<3;i++){const u=hash(s*13+i,7)-.5,v=hash(s*7+i,3)*.9-.55;line2(g,P(x+u*rx-.25*rx,FY,z+v*rz),P(x+u*rx+.05*rx,FY,z+v*rz))}
+  for(let i=0;i<3;i++){const u=hash(s*13+i,7)-.5,v=hash(s*7+i,3)*.9-.55;line2(g,Q(x+u*rx-.25*rx,FY,z+v*rz),Q(x+u*rx+.05*rx,FY,z+v*rz))}
   g.stroke();g.restore()
   far.sort((p,q)=>p[0]-q[0])
   g.strokeStyle=`rgba(170,210,220,${.35*l})`;g.lineWidth=Math.max(.7,top[2]*.03);g.beginPath();path(g,far);g.stroke()
  }
  // green ooze glows a little, so it shows even away from the light
  function slime(g,x,z,r,s){
-  const l=Math.max(.45,lit(x,z)),blob=(rr,y)=>{const p=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2,w=1+.22*Math.sin(3*a+s*4)+.12*Math.sin(5*a+s);p.push(P(x+Math.cos(a)*rr*w,y,z+Math.sin(a)*rr*w*.8))}return p}
+  const l=Math.max(.45,lit(x,z)),blob=(rr,y)=>{const p=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2,w=1+.22*Math.sin(3*a+s*4)+.12*Math.sin(5*a+s);p.push(Q(x+Math.cos(a)*rr*w,y,z+Math.sin(a)*rr*w*.8))}return p}
   g.fillStyle=dim([96,128,26],l,.92);poly(g,...blob(r,FY+.01));g.fill()
   g.fillStyle=dim([150,190,44],l,.9);poly(g,...blob(r*.55,FY+.02));g.fill()
-  const k=P(x,FY,z)[2]
+  const k=Q(x,FY,z)[2]
   g.fillStyle=dim([214,240,120],l,.9)
-  for(let i=0;i<3;i++){const p=P(x+(hash(s,i)-.5)*r,FY+.03,z+(hash(i,s)-.5)*r*.8);g.beginPath();g.arc(p[0],p[1],Math.max(.6,k*.035*(1+i%2)),0,7);g.fill()}
+  for(let i=0;i<3;i++){const p=Q(x+(hash(s,i)-.5)*r,FY+.03,z+(hash(i,s)-.5)*r*.8);g.beginPath();g.arc(p[0],p[1],Math.max(.6,k*.035*(1+i%2)),0,7);g.fill()}
  }
  // loose stones along the foot of the wall and in the corners
  function rubble(g){
   for(let i=0;i<34;i++){
-   const x=i<22?-8+31*hash(i,11):(i&1?-3.2:COLS+.6)+2.6*hash(i,12),z=i<22?ZW+.4+1.6*hash(i,13):ROWS+.4+2.4*hash(i,14),s=.1+.22*hash(i,15)
+   const x=i<22?-8+31*hash(i,11):(i&1?-3.2:OC+.6)+2.6*hash(i,12),z=i<22?ZW+.4+1.6*hash(i,13):OR+.4+2.4*hash(i,14),s=.1+.22*hash(i,15)
    const l=lit(x,z);if(l<.04)continue
-   const p=[];for(let j=0;j<6;j++){const a=j/6*Math.PI*2+hash(i,j),w=.75+.4*hash(j,i);p.push(P(x+Math.cos(a)*s*w,FY+s*.5*(1+Math.sin(a))*.6,z+Math.sin(a)*s*w*.8))}
+   const p=[];for(let j=0;j<6;j++){const a=j/6*Math.PI*2+hash(i,j),w=.75+.4*hash(j,i);p.push(Q(x+Math.cos(a)*s*w,FY+s*.5*(1+Math.sin(a))*.6,z+Math.sin(a)*s*w*.8))}
    g.fillStyle=dim(STONE.map(v=>v*1.25),l*1.1);g.strokeStyle=INK2;g.lineWidth=Math.max(.6,p[0][2]*.03);poly(g,...p);g.fill();g.stroke()
   }
  }
  // free standing round columns with a stone serpent coiled up each one
  function column(g,x,z,tall){
-  const rad=.62,pr=.86,l0=lit(x,z)*1.2,ys=FY+.55,yt=FY+tall,lw=Math.max(.8,P(x,FY,z)[2]*.04),sx=x>CX?x-pr:x+pr
+  const rad=.62,pr=.86,l0=lit(x,z)*1.2,ys=FY+.55,yt=FY+tall,lw=Math.max(.8,Q(x,FY,z)[2]*.04),sx=x>OX?x-pr:x+pr
   g.strokeStyle=INK2;g.lineWidth=lw
-  g.fillStyle=dim(STONE,l0*.5);poly(g,P(sx,ys,z-pr),P(sx,ys,z+pr),P(sx,FY,z+pr),P(sx,FY,z-pr));g.fill();g.stroke()
-  g.fillStyle=dim(STONE,l0*.85);poly(g,P(x-pr,ys,z+pr),P(x+pr,ys,z+pr),P(x+pr,FY,z+pr),P(x-pr,FY,z+pr));g.fill();g.stroke()
-  g.fillStyle=dim(STONE.map(v=>v*1.15),l0);poly(g,P(x-pr,ys,z-pr),P(x+pr,ys,z-pr),P(x+pr,ys,z+pr),P(x-pr,ys,z+pr));g.fill();g.stroke()
-  const a=P(x-rad,ys,z),b=P(x+rad,ys,z),out=[P(x-rad,yt,z)]
-  for(let i=0;i<=10;i++){const t=-Math.PI/2+Math.PI*i/10;out.push(P(x+rad*Math.sin(t),ys,z+rad*Math.cos(t)))}
-  out.push(P(x+rad,yt,z))
+  g.fillStyle=dim(STONE,l0*.5);poly(g,Q(sx,ys,z-pr),Q(sx,ys,z+pr),Q(sx,FY,z+pr),Q(sx,FY,z-pr));g.fill();g.stroke()
+  g.fillStyle=dim(STONE,l0*.85);poly(g,Q(x-pr,ys,z+pr),Q(x+pr,ys,z+pr),Q(x+pr,FY,z+pr),Q(x-pr,FY,z+pr));g.fill();g.stroke()
+  g.fillStyle=dim(STONE.map(v=>v*1.15),l0);poly(g,Q(x-pr,ys,z-pr),Q(x+pr,ys,z-pr),Q(x+pr,ys,z+pr),Q(x-pr,ys,z+pr));g.fill();g.stroke()
+  const a=Q(x-rad,ys,z),b=Q(x+rad,ys,z),out=[Q(x-rad,yt,z)]
+  for(let i=0;i<=10;i++){const t=-Math.PI/2+Math.PI*i/10;out.push(Q(x+rad*Math.sin(t),ys,z+rad*Math.cos(t)))}
+  out.push(Q(x+rad,yt,z))
   const gr=g.createLinearGradient(a[0],a[1],b[0],b[1])
   gr.addColorStop(0,dim(STONE,l0*.3));gr.addColorStop(.3,dim(STONE,l0*1.05));gr.addColorStop(.62,dim(STONE,l0*.62));gr.addColorStop(1,dim(STONE,l0*.2))
   g.fillStyle=gr;poly(g,...out);g.fill();g.stroke()
   // flutes
   g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=lw;g.beginPath()
-  for(const t of [-1,-.5,0,.5,1])line2(g,P(x+rad*Math.sin(t),ys+.15,z+rad*Math.cos(t)),P(x+rad*Math.sin(t),yt,z+rad*Math.cos(t)))
+  for(const t of [-1,-.5,0,.5,1])line2(g,Q(x+rad*Math.sin(t),ys+.15,z+rad*Math.cos(t)),Q(x+rad*Math.sin(t),yt,z+rad*Math.cos(t)))
   g.stroke()
   // the coiled serpent: only the turns on the near side of the column show
   const runs=[];let run=[]
   for(let i=0;i<=150;i++){
    const t=i/40,th=t*Math.PI*2-1.3,y=ys+.55+t*1.5;if(y>yt-.45)break
-   if(Math.cos(th)>-.05)run.push([P(x+rad*1.06*Math.sin(th),y,z+rad*1.06*Math.cos(th)),th]);else if(run.length){runs.push(run);run=[]}
+   if(Math.cos(th)>-.05)run.push([Q(x+rad*1.06*Math.sin(th),y,z+rad*1.06*Math.cos(th)),th]);else if(run.length){runs.push(run);run=[]}
   }
   if(run.length)runs.push(run)
-  const k=P(x,ys+3,z)[2]
+  const k=Q(x,ys+3,z)[2]
   for(const rn of runs){
    g.strokeStyle=INK2;g.lineWidth=.3*k+lw*2;g.beginPath();path(g,rn.map(p=>p[0]));g.stroke()
    g.lineWidth=.3*k
@@ -1204,9 +1208,9 @@ function snake(){
   }
   // a broken column ends in a jagged top, seen from above
   if(tall<10){
-   const top=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2;top.push(P(x+Math.cos(a)*rad,yt+.32*hash(i,Math.round(x*3+z)),z+Math.sin(a)*rad))}
+   const top=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2;top.push(Q(x+Math.cos(a)*rad,yt+.32*hash(i,Math.round(x*3+z)),z+Math.sin(a)*rad))}
    g.fillStyle=dim(STONE.map(v=>v*1.2),l0*1.1);g.strokeStyle=INK2;g.lineWidth=lw;poly(g,...top);g.fill();g.stroke()
-   g.strokeStyle='rgba(0,0,0,.35)';g.beginPath();for(let i=0;i<3;i++){const a=hash(i,7)*6.3;line2(g,P(x,yt+.15,z),P(x+Math.cos(a)*rad*.8,yt+.15,z+Math.sin(a)*rad*.8))}g.stroke()
+   g.strokeStyle='rgba(0,0,0,.35)';g.beginPath();for(let i=0;i<3;i++){const a=hash(i,7)*6.3;line2(g,Q(x,yt+.15,z),Q(x+Math.cos(a)*rad*.8,yt+.15,z+Math.sin(a)*rad*.8))}g.stroke()
   }
  }
  // bones, skulls and a rib cage lying about
@@ -1216,7 +1220,7 @@ function snake(){
   if(want(19.8))ribs(g,12.2,19.8,.3)
  }
  function bone(g,x,z,len,a){
-  const l=Math.max(.3,lit(x,z)),h=FY+.06,c=Math.cos(a)*len/2,s=Math.sin(a)*len/2,e1=P(x-c,h,z-s),e2=P(x+c,h,z+s)
+  const l=Math.max(.3,lit(x,z)),h=FY+.06,c=Math.cos(a)*len/2,s=Math.sin(a)*len/2,e1=Q(x-c,h,z-s),e2=Q(x+c,h,z+s)
   const k=(e1[2]+e2[2])/2,t=.075*k,dx=e2[0]-e1[0],dy=e2[1]-e1[1],m=Math.hypot(dx,dy)||1,nx=-dy/m*t*.6,ny=dx/m*t*.6,ink=Math.max(.8,k*.02)
   const draw=(w,r)=>{g.lineWidth=w;g.beginPath();line2(g,e1,e2);g.stroke();g.beginPath();for(const e of [e1,e2])for(const sd of [1,-1]){g.moveTo(e[0]+nx*sd+r,e[1]+ny*sd);g.arc(e[0]+nx*sd,e[1]+ny*sd,r,0,7)}g.fill()}
   g.strokeStyle=g.fillStyle=INK2;draw(t*1.3+ink*2,t*.8+ink)
@@ -1224,7 +1228,7 @@ function snake(){
   g.strokeStyle=dim([150,138,112],l);g.lineWidth=t*.45;g.beginPath();line2(g,[e1[0]+t*.25,e1[1]+t*.3],[e2[0]+t*.25,e2[1]+t*.3]);g.stroke()
  }
  function skull(g,x,z,s,rot){
-  const l=Math.max(.35,lit(x,z)),p=P(x,FY+s*.42,z),k=p[2]*s,ink=Math.max(1,k*.06)
+  const l=Math.max(.35,lit(x,z)),p=Q(x,FY+s*.42,z),k=p[2]*s,ink=Math.max(1,k*.06)
   g.save();g.translate(p[0],p[1]);g.rotate(rot);g.scale(k,k)
   const shape=()=>{g.beginPath();g.moveTo(-.43,.15);g.arc(0,-.1,.5,2.62,.52);g.lineTo(.3,.3);g.lineTo(.25,.47);g.lineTo(-.25,.47);g.lineTo(-.3,.3);g.closePath()}
   const gr=g.createRadialGradient(-.18,-.3,.05,0,0,.75);gr.addColorStop(0,dim([240,232,210],l*1.1));gr.addColorStop(1,dim([138,126,102],l))
@@ -1237,41 +1241,41 @@ function snake(){
   g.stroke();g.restore()
  }
  function ribs(g,x,z,a){
-  const l=Math.max(.35,lit(x,z)),ca=Math.cos(a),sa=Math.sin(a),W=(u,v,h)=>P(x+u*ca-v*sa,FY+.05+h,z+u*sa+v*ca)
+  const l=Math.max(.35,lit(x,z)),ca=Math.cos(a),sa=Math.sin(a),W=(u,v,h)=>Q(x+u*ca-v*sa,FY+.05+h,z+u*sa+v*ca)
   const lines=[[W(-.55,0,0),W(.55,0,0)]]
   for(let i=0;i<5;i++){const u=-.34+i*.16;for(const sd of [1,-1]){const p=[];for(let j=0;j<=6;j++){const t=j/6;p.push(W(u+.12*Math.sin(t*Math.PI)-.08*t,sd*(.04+.38*Math.sin(t*Math.PI*.85)),.2*Math.sin(t*Math.PI)))}lines.push(p)}}
-  const k=P(x,FY,z)[2],w=Math.max(1,.05*k),ink=Math.max(.8,k*.02)
+  const k=Q(x,FY,z)[2],w=Math.max(1,.05*k),ink=Math.max(.8,k*.02)
   for(const [st,lwid] of [[INK2,w+ink*2],[dim(BONE,l),w]]){g.strokeStyle=st;g.lineWidth=lwid;g.beginPath();for(const p of lines)path(g,p);g.stroke()}
  }
 
  // the dais: a lip of capstones over two courses of blocks, and on top the board of square flagstones
  function dais(g){
-  const a=P(0,0,ROWS),b=P(COLS,0,ROWS),c=P(COLS,FY,ROWS),d=P(0,FY,ROWS),t0=P(0,0,0),t1=P(COLS,0,0)
-  const lw=Math.max(1,kMid*.035),lip=-.26,mid=-.76,e=P(COLS,lip,ROWS),f=P(0,lip,ROWS)
+  const fy=-SLAB,a=P(0,0,ROWS),b=P(COLS,0,ROWS),c=P(COLS,fy,ROWS),d=P(0,fy,ROWS),t0=P(0,0,0),t1=P(COLS,0,0)
+  const lw=Math.max(1,kMid*GY*.035),lip=-.26*GY,mid=-.76*GY,bw=1.5*GX,e=P(COLS,lip,ROWS),f=P(0,lip,ROWS)
   let gr=g.createLinearGradient(0,a[1],0,d[1]);gr.addColorStop(0,css([62,76,81]));gr.addColorStop(1,css([28,36,40]))
   g.fillStyle=gr;poly(g,a,b,c,d);g.fill()
-  for(let row=0;row<2;row++)for(let x=row?-.75:0;x<COLS;x+=1.5){
-   const h=hash(Math.round(x*2)+7,row+3);if(h>.3&&h<.7)continue
+  for(let row=0;row<2;row++)for(let xo=row?-.75:0;xo<OC;xo+=1.5){
+   const x=xo*GX,h=hash(Math.round(xo*2)+7,row+3);if(h>.3&&h<.7)continue
    g.fillStyle=h<.3?'rgba(0,0,0,.18)':'rgba(200,225,230,.06)'
-   poly(g,P(Math.max(0,x),row?mid:lip,ROWS),P(Math.min(COLS,x+1.5),row?mid:lip,ROWS),P(Math.min(COLS,x+1.5),row?FY:mid,ROWS),P(Math.max(0,x),row?FY:mid,ROWS));g.fill()
+   poly(g,P(Math.max(0,x),row?mid:lip,ROWS),P(Math.min(COLS,x+bw),row?mid:lip,ROWS),P(Math.min(COLS,x+bw),row?fy:mid,ROWS),P(Math.max(0,x),row?fy:mid,ROWS));g.fill()
   }
   gr=g.createLinearGradient(0,a[1],0,f[1]);gr.addColorStop(0,css([108,125,130]));gr.addColorStop(1,css([72,86,91]))
   g.fillStyle=gr;poly(g,a,b,e,f);g.fill()
   g.strokeStyle='rgba(3,6,7,.85)';g.lineWidth=lw;g.beginPath()
   for(const y of [lip,mid])line2(g,P(0,y,ROWS),P(COLS,y,ROWS))
-  for(let x=2.5;x<COLS;x+=2.5)line2(g,P(x,0,ROWS),P(x,lip,ROWS))
-  for(let row=0;row<2;row++)for(let x=row?.75:1.5;x<COLS;x+=1.5)line2(g,P(x,row?mid:lip,ROWS),P(x,row?FY:mid,ROWS))
+  for(let x=2.5*GX;x<COLS;x+=2.5*GX)line2(g,P(x,0,ROWS),P(x,lip,ROWS))
+  for(let row=0;row<2;row++)for(let x=(row?.75:1.5)*GX;x<COLS;x+=bw)line2(g,P(x,row?mid:lip,ROWS),P(x,row?fy:mid,ROWS))
   g.stroke()
   // ooze running down from the lip
   for(const [x,len,w] of [[2.1,.62,.16],[2.5,.35,.1],[9.3,.8,.14],[13.6,.5,.12]]){
-   const p=P(x,lip+.02,ROWS+.01),q=P(x,lip-len,ROWS+.01),k=p[2],ww=w*k
+   const p=P(x*GX,lip+.02,ROWS+.01),q=P(x*GX,lip-len*GY,ROWS+.01),k=p[2]*GY,ww=w*k
    g.fillStyle='rgba(150,190,44,.85)';g.beginPath();g.moveTo(p[0]-ww,p[1]);g.lineTo(p[0]+ww,p[1]);g.lineTo(q[0]+ww*.35,q[1]);g.arc(q[0],q[1],ww*.55,0,Math.PI);g.closePath();g.fill()
    g.fillStyle='rgba(214,240,120,.7)';g.beginPath();g.arc(q[0]-ww*.15,q[1]-ww*.1,ww*.18,0,7);g.fill()
   }
   g.strokeStyle='rgba(205,228,232,.5)';g.lineWidth=lw;g.beginPath();line2(g,a,b);g.stroke()
   // the top: dark grout, then the flagstones over it
   g.fillStyle='#172023';poly(g,t0,t1,b,a);g.fill()
-  const gw=.04,hiP=[],loP=[],specL=[],specD=[],cracks=[],chips=[],tk=P(CX,0,ROWS/2)[2]
+  const gw=.03,hiP=[],loP=[],specL=[],specD=[],cracks=[],chips=[]
   for(let r=0;r<ROWS;r++)for(let col=0;col<COLS;col++){
    const h=hash(col*7+1,r*13+5),h2=hash(col*3+31,r*5+17),h3=hash(col+101,r*11+3)
    const ed=Math.hypot((col+.5-CX)/CX,(r+.5-ROWS/2)/(ROWS/2)),tone=((col+r)&1?1:.93)*(.96+.07*h)*(1-.16*ed*ed)
@@ -1281,9 +1285,9 @@ function snake(){
    const sg=g.createLinearGradient(q[0][0],q[0][1],q[2][0],q[2][1]);sg.addColorStop(0,css(base.map(v=>v*1.07)));sg.addColorStop(1,css(base.map(v=>v*.93)))
    g.fillStyle=sg;poly(g,...q);g.fill()
    hiP.push([q[3],q[0],q[1]]);loP.push([q[1],q[2],q[3]])
-   for(let s=0;s<4;s++){const u=hash(col*4+s,r+77),v=hash(r*4+s,col+91),p=P(col+.12+u*.76,0,r+.12+v*.76);(s&1?specD:specL).push([p[0],p[1],p[2]*(.02+.025*hash(s,col*r))])}
+   for(let s=0;s<6;s++){const u=hash(col*6+s,r+77),v=hash(r*6+s,col+91),p=P(col+.1+u*.8,0,r+.1+v*.8);(s&1?specD:specL).push([p[0],p[1],p[2]*GY*(.02+.025*hash(s,col*r))])}
    if(h3<.07){const pts=[[col+.1+h*.8,r+gw]];for(let s=1;s<4;s++)pts.push([pts[s-1][0]+(hash(col+s,r)-.5)*.35,pts[s-1][1]+.18+hash(r+s,col)*.12]);cracks.push(pts.map(([u,v])=>P(u,0,v)))}
-   if(h3>.93){const u=col+gw,v=r+gw;chips.push([P(u,0,v),P(u+.16,0,v),P(u,0,v+.16)])}
+   if(h3>.93){const u=col+gw,v=r+gw;chips.push([P(u,0,v),P(u+.12,0,v),P(u,0,v+.12)])}
   }
   g.lineWidth=Math.max(.6,lw*.8)
   g.strokeStyle='rgba(215,236,240,.2)';g.beginPath();for(const p of hiP)path(g,p);g.stroke()
@@ -1296,7 +1300,7 @@ function snake(){
   const moss=[[],[],[]]
   for(let r=0;r<=ROWS;r++)for(let col=0;col<=COLS;col++){
    const edge=Math.min(col,COLS-col,r,ROWS-r),h=hash(col*17+3,r*29+11);if(h>(edge<1?.5:edge<2?.18:.03))continue
-   for(let s=0;s<5;s++){const u=(hash(col+s*7,r)-.5)*.3,v=(hash(r+s*5,col)-.5)*.3,p=P(col+u,0,r+v);moss[s%3].push([p[0],p[1],p[2]*(.03+.035*hash(s,col+r))])}
+   for(let s=0;s<5;s++){const u=(hash(col+s*7,r)-.5)*.3*GY,v=(hash(r+s*5,col)-.5)*.3*GY,p=P(col+u,0,r+v);moss[s%3].push([p[0],p[1],p[2]*GY*(.03+.035*hash(s,col+r))])}
   }
   ;[[52,86,40],[74,112,48],[110,150,62]].forEach((c,i)=>{g.fillStyle=css(c,.9);g.beginPath();for(const [x,y,r] of moss[i]){g.moveTo(x+r,y);g.arc(x,y,r,0,7)}g.fill()})
   g.strokeStyle='rgba(205,228,232,.22)';g.lineWidth=lw;g.beginPath();line2(g,t0,t1);g.stroke()
@@ -1318,7 +1322,7 @@ function snake(){
   g.fillStyle=gr;g.fillRect(0,0,size,size)
   cache.set(key,s);return s
  }
- const WHITE=[255,255,255],INK='#050a07'
+ const WHITE=[255,255,255],INK='#050a07',BOUNCE=[150,165,170]
  const hsl=h=>{const f=n=>{const k=(n+h/30)%12;return 255*(.56-.374*Math.max(-1,Math.min(k-3,9-k,1)))};return[f(0),f(8),f(4)]}
  const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),css=(c,a=1)=>`rgba(${c.map(Math.round)},${a})`
  const ss=(e0,e1,x)=>{const t=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return t*t*(3-2*t)}
@@ -1336,24 +1340,28 @@ function snake(){
  function strip(b,hue){
   const key=1e4+(SKINS[cfg.skin][1]?0:hue+1)*16+b
   let st=cache.get(key);if(st)return st
-  const a=b*Math.PI/16,o=.55*Math.sin(a)-.84*Math.cos(a),lu=o*.72,hu=o*.39,hm=Math.hypot(hu,.92),pal=palette(hue)
+  const a=b*Math.PI/16,ca=Math.cos(a),o=.55*Math.sin(a)-.84*ca,lu=o*.72,hu=o*.39,hm=Math.hypot(hu,.92),pal=palette(hue)
   const w=Math.max(8,Math.round(PERIOD*TPX)),Wt=2*w,tp=w/PERIOD,Ht=Math.max(8,Math.round(2*(BODY+.08)*TPX)),px=1/(2*SA*tp)
   const c=document.createElement('canvas');c.width=Wt;c.height=Ht
   const g=c.getContext('2d'),img=g.createImageData(Wt,Ht),d=img.data
   for(let y=0;y<Ht;y++){
    const v=(y+.5)/Ht*2-1,av=Math.abs(v),w=Math.sqrt(1-v*v),th=Math.asin(v)/SB,dot=Math.max(0,v*lu+w*.69),spec=Math.max(0,(v*hu+w*.92)/hm)
-   // dark in shadow; the scale edges only catch the light on the lit side, as in an inked drawing
-   const lit=.24+1.05*dot,E=Math.min(1,dot*1.25),broad=.2*spec**6,narrow=.65*spec**28,rim=.32*ss(.62,1,av)*(v*o<0?1:.25),ink=ss(.87,.97,av)
+   // a round tube: a glossy band toward the light, a deep core shadow, the underside darkened where it rests on
+   // the board (low is 1 on the edge lowest on the screen) with a little light bounced back off the stone
+   const low=ss(.15,1,v*ca),lit=(.07+1.3*dot)*(1-.55*low),E=Math.min(1,dot*1.3)
+   const broad=.42*spec**9,narrow=.95*spec**48,rim=.22*ss(.66,1,av)*(v*o<0?1:.2),bounce=.16*low*(1-dot),ink=ss(.88,.975,av)
    for(let x=0;x<Wt;x++){
     const fu=(x+.5)/(SA*tp),X=(fu+th)/2,Y=(fu-th)/2,lx=X-Math.floor(X)-.5,ly=Y-Math.floor(Y)-.5
     // post runs 0..1 from a scale's front tip to its back tip; its back edges catch the light and its
     // front edges sit in the shadow of the scale before it
     const post=(lx+ly+1)/2,edge=1-ss(px,3*px,Math.min(.5-lx,.5-ly)),gap=1-ss(0,2*px,Math.min(lx+.5,ly+.5)),i=(y*Wt+x)*4
+    // each scale is a little domed plate, so the gloss breaks up into one glint per scale
+    const dome=(1-4*lx*lx)*(1-4*ly*ly),glint=broad*(.6+.4*post)*(1-.5*gap)+narrow*dome*(1-gap)
     for(let k=0;k<3;k++){
-     let col=pal.base[k]*(.6+.55*post)
-     col+=(pal.hi[k]-col)*edge*.8*E
+     let col=pal.base[k]*(.58+.55*post)
+     col+=(pal.hi[k]-col)*edge*.28*E
      col+=(pal.gap[k]-col)*gap
-     d[i+k]=(col*lit+pal.sheen[k]*(broad+narrow*(.35+.65*post))+pal.rim[k]*rim)*(1-ink)+4*ink
+     d[i+k]=(col*lit+pal.sheen[k]*glint+pal.rim[k]*rim+BOUNCE[k]*bounce)*(1-ink)+4*ink
     }
     d[i+3]=255
    }
@@ -1606,16 +1614,18 @@ function snake(){
   const shift=shx||shy?`translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)`:''
   if(shift!==bgShift){bgShift=shift;bgc.style.transform=shift}
   if(cfg.mode===1)portal(g)
-  sh.setTransform(dpr/3,0,0,dpr/3,0,0);sh.clearRect(0,0,W,H);sh.fillStyle='#000';sh.beginPath()
-  const shadow=(x,z,r,k=1)=>{const p=P(wrapX(x+.11),0,wrapZ(z+.14)),rx=r*p[2]*k;sh.moveTo(p[0]+rx,p[1]);sh.ellipse(p[0],p[1],rx,rx*.8,0,0,7)}
+  sh.setTransform(dpr/3,0,0,dpr/3,0,0);sh.clearRect(0,0,W,H)
+  // every piece casts a soft shadow away from the light, further the higher it is, and a dark one where it
+  // touches the board; both are drawn small and scaled up, which blurs them
+  const soft=[],touch=[],shadow=(x,z,r,k=1,h=0)=>{soft.push(x+.12+.3*h,z+.17+.35*h,r*k*1.08);if(!h)touch.push(x+.03,z+.05,r*k*.84)}
   const pts=smooth(line(t)),pn=pts.length
   if(pn>1){const a=pts[pn-2],b=pts[pn-1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>1e-6)pts.push([b[0]+(b[0]-a[0])/l*.3,b[1]+(b[1]-a[1])/l*.3])}
   const S=[]
   let neckD=Infinity,len=0,taper=1
   walk(pts,DS,(x,z,s,total)=>{
-   // full width behind the head, narrowing evenly to a point over the last stretch of the tail
+   // a slimmer neck behind the head, then full width, narrowing evenly to a point over the last stretch of the tail
    taper=Math.max(.6,Math.min(2.4,total*.35))
-   let r=BODY*Math.min(1,.12+.88*(total-s)/taper)
+   let r=BODY*Math.min(1,.12+.88*(total-s)/taper)*(.86+.14*ss(.2,1.1,s))
    for(const b of bulges){const d=s-b.s;r+=.075*Math.exp(-d*d/.3)}
    if(idle)r*=1+.025*Math.sin(time*3.2-s*1.1)
    S.push({x,z,s,r});len=total
@@ -1630,7 +1640,6 @@ function snake(){
    else if(a&&(Math.abs((b.x-a.x)*(c.z-b.z)-(b.z-a.z)*(c.x-b.x))>1e-4||Math.abs(b.r-(a.r+c.r)/2)>.002))keep[i-1]=keep[i]=keep[i+1]=1
   }
   for(let i=0,last=0;i<n;i++)if(keep[i]||i-last>=3){K.push(i);last=i}
-  for(let i=0;i<n;i+=2)shadow(S[i].x,S[i].z,S[i].r)
   for(let j=1;j<K.length;j++){
    const i=K[j],a=S[i];if(a.s<.22)continue
    // each slice is a quad between the midpoints to its neighbours, worked out in its own copy of the board
@@ -1657,7 +1666,7 @@ function snake(){
   const hwx=wrapX(hx),hwz=wrapZ(hz),hp=P(hwx,HEAD_Y,hwz)
   // the raised head always covers its own neck
   items.push({d:Math.min(hp[3],neckD)-1e-3,kind:'head',k:hp[2],wx:hwx,wz:hwz})
-  shadow(hx,hz,HEAD*1.1)
+  shadow(hx,hz,HEAD*1.05*HS,1,HEAD_Y-.2)
   const fruit=(c,r,gold,bornAt)=>{
    // back-out pop-in; at the first frame the curve is 0 and float rounding can dip just below it
    const pop=Math.min(1,(time-bornAt)/.35),ease=Math.max(0,1+2.7*(pop-1)**3+1.7*(pop-1)**2),bob=.07*Math.sin(time*3.4+c),[x,z]=cell(c)
@@ -1670,8 +1679,24 @@ function snake(){
   if(golden)fruit(golden.cell,APPLE*1.08,true,golden.born)
   for(const e of eating)fruit(e.cell,APPLE*Math.max(.2,1-prog*.9),!!e.gold,-9)
   if(cfg.mode===3)for(const i of ROCKS){const x=i%COLS,z=(i/COLS)|0;items.push({d:P(x+.5,.37,z+.5)[3],kind:'rock',c:x,z})}
-  sh.fill()
-  g.globalAlpha=.22;g.drawImage(shade,0,0,W,H);g.globalAlpha=1
+  // Each layer is one filled path: ellipses under the head and apples, and a band along the body that narrows
+  // with it, split where the body wraps in Zen. Every piece runs the same way round, so where pieces overlap the
+  // path still fills once and the shadow never darkens itself. The contact layer goes over the soft one.
+  const layer=(L,dx,dz,f,al)=>{
+   sh.fillStyle=`rgba(0,0,0,${al})`;sh.beginPath()
+   for(let i=0;i<L.length;i+=3){const p=P(wrapX(L[i]),0,wrapZ(L[i+1])),rx=L[i+2]*p[2];sh.moveTo(p[0]+rx,p[1]);sh.ellipse(p[0],p[1],rx,rx*.8,0,0,7)}
+   let A=[],B=[],lx=0,lz=0
+   const out=()=>{if(A.length>1){path(sh,A);for(let j=B.length-1;j>=0;j--)sh.lineTo(B[j][0],B[j][1]);sh.closePath()}A=[];B=[]}
+   for(let i=0;i<n;i+=2){
+    const a=S[i],q=S[Math.min(n-1,i+1)],o=S[Math.max(0,i-1)],tx=q.x-o.x,tz=q.z-o.z,w=a.r*f/(Math.hypot(tx,tz)||1)
+    const x=a.x+dx,z=a.z+dz,wx=wrapX(x),wz=wrapZ(z),ex=wx-x,ez=wz-z
+    if(A.length&&(Math.abs(wx-lx)>1||Math.abs(wz-lz)>1))out()
+    A.push(P(x+ex+tz*w,0,z+ez-tx*w));B.push(P(x+ex-tz*w,0,z+ez+tx*w));lx=wx;lz=wz
+   }
+   out();sh.fill()
+  }
+  layer(soft,.12,.17,1.08,.62);layer(touch,.03,.05,.84,1)
+  g.globalAlpha=.46;g.drawImage(shade,0,0,W,H);g.globalAlpha=1
   if(cfg.mode===3){
    g.fillStyle='rgba(0,0,0,.3)';g.beginPath()
    for(const i of ROCKS){const x=i%COLS,z=(i/COLS)|0,q=[P(x+.1,0,z+.18),P(x+1.12,0,z+.18),P(x+1.12,0,z+1.14),P(x+.1,0,z+1.14)];path(g,q);g.closePath()}
@@ -1705,19 +1730,21 @@ function snake(){
  function portal(g){
   const q=[P(0,0,0),P(COLS,0,0),P(COLS,0,ROWS),P(0,0,ROWS)],pulse=.5+.5*Math.sin(time*3)
   g.save();g.lineJoin='round'
-  g.strokeStyle=`rgba(64,196,255,${.2+.16*pulse})`;g.lineWidth=kMid*.55;poly(g,...q);g.stroke()
-  g.strokeStyle=`rgba(170,238,255,${.6+.3*pulse})`;g.lineWidth=Math.max(1.5,kMid*.09);poly(g,...q);g.stroke()
+  g.strokeStyle=`rgba(64,196,255,${.2+.16*pulse})`;g.lineWidth=kMid*GY*.55;poly(g,...q);g.stroke()
+  g.strokeStyle=`rgba(170,238,255,${.6+.3*pulse})`;g.lineWidth=Math.max(1.5,kMid*GY*.09);poly(g,...q);g.stroke()
   g.restore()
  }
  // The serpent's head, seen from above: a viper's wedge with a narrow neck, wide jaw hinge and tapering snout,
  // big glowing slit eyes under angled brow plates, nostrils, fangs and a crest of spikes. Flat details are drawn
  // in the head's own plane (forward f, side s) mapped onto the screen, so the perspective stays right whichever
  // way the head turns.
+ // the head is drawn a little bigger than a cell, so it stands out from the body at phone size
+ const HS=1.12
  const HEAD_OUT=[[-.62,0],[-.6,.17],[-.5,.31],[-.34,.46],[-.16,.55],[.04,.53],[.22,.44],[.4,.31],[.54,.18],[.63,.08],[.66,0]]
  const HEAD_RING=[...HEAD_OUT,...HEAD_OUT.slice(1,-1).reverse().map(([f,s])=>[f,-s])]
  function drawHead(g,it){
   const {wx,wz,k}=it,hy=HEAD_Y,fx=Math.cos(headAng),fz=Math.sin(headAng),sx=-fz,sz=fx
-  const at=(f,s,y)=>P(wx+fx*f+sx*s,y,wz+fz*f+sz*s),flat=()=>g.setTransform(dpr,0,0,dpr,shx*dpr,shy*dpr)
+  const at=(f,s,y)=>P(wx+(fx*f+sx*s)*HS,y,wz+(fz*f+sz*s)*HS),flat=()=>g.setTransform(dpr,0,0,dpr,shx*dpr,shy*dpr)
   let A,B
   const plane=y=>{
    const o=at(0,0,y),a=at(1,0,y),b=at(0,1,y);A=[a[0]-o[0],a[1]-o[1]];B=[b[0]-o[0],b[1]-o[1]]
@@ -1729,8 +1756,20 @@ function snake(){
   if(fz<=.35)tongue(g,at,hy)
   // jaw: the lower half of the head, a little wider, seen below the crown
   plane(hy-.17);g.scale(1.02,1.05);outline();g.fillStyle=css(mix(pal.gap,pal.base,.4));g.fill();g.lineWidth=.045;g.strokeStyle=INK;g.stroke()
-  // the open mouth shows between jaw and crown when the head faces the camera or turns aside
+  // the sides of the head, from jaw to crown, each face shaded by how it turns to the light; the far ones are
+  // hidden under the crown, so only the near ones show, giving the head its thickness
   flat()
+  const faces=[]
+  for(let i=0;i<HEAD_RING.length;i++){
+   const [f0,s0]=HEAD_RING[i],[f1,s1]=HEAD_RING[(i+1)%HEAD_RING.length],nf=s0-s1,ns=f1-f0,m=Math.hypot(nf,ns)||1
+   const nx=(fx*nf-fz*ns)/m,nz=(fz*nf+fx*ns)/m,l=Math.max(0,-.62*nx-.5*nz)
+   const q=[at(f0,s0,hy-.17),at(f1,s1,hy-.17),at(f1,s1,hy+.04),at(f0,s0,hy+.04)]
+   faces.push([q[0][3]+q[1][3],q,l])
+  }
+  faces.sort((a,b)=>b[0]-a[0])
+  g.lineWidth=lw*.5
+  for(const [,q,l] of faces){g.fillStyle=g.strokeStyle=css(mix(mix(pal.gap,pal.base,.45),pal.hi,.5*l));poly(g,...q);g.fill();g.stroke()}
+  // the open mouth shows between jaw and crown when the head faces the camera or turns aside
   const mouth=[[.3,-.29,-.2],[.46,-.2,-.1],[.6,-.08,-.08],[.6,.08,-.08],[.46,.2,-.1],[.3,.29,-.2],[.42,.15,-.24],[.5,0,-.24],[.42,-.15,-.24]].map(([f,s,y])=>at(f,s,hy+y))
   g.fillStyle='#5a0d12';poly(g,...mouth);g.fill()
   if(fz>-.3)for(const sd of [-1,1]){
@@ -1740,10 +1779,12 @@ function snake(){
   // crown, shaded toward the light at the upper left of the screen
   plane(hy+.04)
   const det=A[0]*B[1]-A[1]*B[0]||1,lf=(.84*B[0]-.55*B[1])/det,ls=(.55*A[1]-.84*A[0])/det,lm=Math.hypot(lf,ls)||1,Lf=lf/lm,Ls=ls/lm
-  let gr=g.createLinearGradient(Lf*.5,Ls*.5,-Lf*.5,-Ls*.5)
-  gr.addColorStop(0,css(mix(pal.base,pal.hi,.55)));gr.addColorStop(.45,css(pal.base));gr.addColorStop(1,css(mix(pal.gap,pal.base,.3)))
+  // the crown is domed: lit toward the light, darkening toward its rim, with a glossy highlight
+  let gr=g.createRadialGradient(Lf*.24-.04,Ls*.24,.02,-Lf*.06-.02,-Ls*.06,.74)
+  gr.addColorStop(0,css(mix(pal.base,pal.hi,.62)));gr.addColorStop(.42,css(mix(pal.base,pal.hi,.1)))
+  gr.addColorStop(.78,css(mix(pal.gap,pal.base,.6)));gr.addColorStop(1,css(mix(pal.gap,pal.base,.25)))
   outline();g.fillStyle=gr;g.fill()
-  gr=g.createRadialGradient(Lf*.2-.05,Ls*.2,0,Lf*.2-.05,Ls*.2,.34);gr.addColorStop(0,css(pal.sheen,.32));gr.addColorStop(1,css(pal.sheen,0))
+  gr=g.createRadialGradient(Lf*.26-.04,Ls*.26,0,Lf*.26-.04,Ls*.26,.36);gr.addColorStop(0,css(pal.sheen,.62));gr.addColorStop(.5,css(pal.sheen,.2));gr.addColorStop(1,css(pal.sheen,0))
   g.fillStyle=gr;g.fill()
   // head plates, edged with light like the body scales
   g.lineWidth=.022;g.strokeStyle=css(pal.hi,.5);g.beginPath()
@@ -1758,7 +1799,7 @@ function snake(){
   // eyes: amber almonds slanting in toward the snout
   for(const sd of [-1,1]){
    gr=g.createRadialGradient(.12,sd*.42,0,.1,sd*.41,.18)
-   gr.addColorStop(0,dead?'#857563':'#fff8c0');gr.addColorStop(.4,dead?'#5e4d3b':'#ffc233');gr.addColorStop(.75,dead?'#4a3b2c':css(pal.eye));gr.addColorStop(1,dead?'#33291f':css(pal.eye.map(x=>x*.5)))
+   gr.addColorStop(0,dead?'#857563':'#ffe27a');gr.addColorStop(.4,dead?'#5e4d3b':'#ffbb2e');gr.addColorStop(.75,dead?'#4a3b2c':css(pal.eye));gr.addColorStop(1,dead?'#33291f':css(pal.eye.map(x=>x*.5)))
    g.fillStyle=gr;g.beginPath();g.ellipse(.1,sd*.41,.17,.1,-sd*.35,0,7);g.fill();g.lineWidth=.03;g.strokeStyle=INK;g.stroke()
   }
   // brows: raised plates over the inner front of each eye give the glare
@@ -1767,6 +1808,12 @@ function snake(){
    g.fillStyle=css(mix(pal.gap,pal.base,.75));g.fill();g.lineWidth=.03;g.strokeStyle=INK;g.stroke()
    g.beginPath();g.moveTo(.31,sd*.375);g.lineTo(.16,sd*.345);g.lineTo(.02,sd*.315);g.lineTo(-.1,sd*.305);g.lineWidth=.032;g.strokeStyle=css(pal.hi,.75);g.stroke()
   }
+  g.save();outline();g.clip()
+  gr=g.createRadialGradient(Lf*.3-.06,Ls*.3,0,Lf*.3-.06,Ls*.3,.44);gr.addColorStop(0,css(pal.sheen,.42));gr.addColorStop(.45,css(pal.sheen,.13));gr.addColorStop(1,css(pal.sheen,0))
+  g.fillStyle=gr;g.fillRect(-.8,-.7,1.6,1.4)
+  gr=g.createLinearGradient(Lf*.62,Ls*.62,-Lf*.62,-Ls*.62);gr.addColorStop(0,css(pal.sheen,.9));gr.addColorStop(.5,css(pal.sheen,0))
+  outline();g.lineWidth=.1;g.strokeStyle=gr;g.stroke()
+  g.restore()
   if(!dead){
    g.globalCompositeOperation='lighter'
    for(const sd of [-1,1]){
@@ -1783,7 +1830,8 @@ function snake(){
   for(const sd of [-1,1]){
    const e=at(.12,sd*.43,hy+.04);let px=0,py=0
    if(look){const dx=look[0]-e[0],dy=look[1]-e[1],m=Math.hypot(dx,dy)||1;px=dx/m*k*.02;py=dy/m*k*.02}
-   g.fillStyle=dead?'rgba(20,12,6,.6)':'#160a00';g.beginPath();g.ellipse(e[0]+px,e[1]+py,Math.max(.6,k*.017),Math.max(1.4,k*.066),0,0,7);g.fill()
+   g.fillStyle=dead?'rgba(20,12,6,.6)':'#160a00';g.beginPath();g.ellipse(e[0]+px,e[1]+py,Math.max(.6,k*HS*.017),Math.max(1.4,k*HS*.066),0,0,7);g.fill()
+   if(!dead){const q=at(.12+Lf*.06,sd*.43+Ls*.045,hy+.05);g.fillStyle="rgba(255,255,255,.92)";g.beginPath();g.ellipse(q[0],q[1],Math.max(.8,k*.032),Math.max(.6,k*.022),-.5,0,7);g.fill()}
   }
   // crest: spikes down the back of the head, carried on down the neck by the body's own spikes
   for(const [f0,h] of [[-.08,.17],[-.24,.21],[-.4,.2],[-.56,.17]])
