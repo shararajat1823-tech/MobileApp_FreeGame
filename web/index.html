@@ -550,16 +550,35 @@ function merge(){
   sound.setAttribute('aria-label',muted?'Turn on sound':'Mute sound')
   sound.innerHTML=icon('M11 4 5 9H2v6h3l6 5Z '+(muted?'M16 9l6 6m0-6-6 6':'M15 8q4 4 0 8M18 5q7 7 0 14'))
  }
+ function woodenClick(ctx){
+  const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.18),ctx.sampleRate)
+  const samples=buffer.getChannelData(0)
+  // A brief grainy attack followed by the uneven resonances of a wood block.
+  let grain=0
+  for(let i=0;i<samples.length;i++){
+   const t=i/ctx.sampleRate,w=2*Math.PI*t
+   grain+=.38*(2*Math.random()-1-grain)
+   const attack=(.48*grain+.13*Math.sin(2310*w))*Math.exp(-210*t)
+   const body=.55*Math.sin(625*w)*Math.exp(-26*t)
+   const edge=.24*Math.sin(1430*w)*Math.exp(-58*t)
+   samples[i]=(attack+body+edge)*Math.min(1,t/.0015,(.18-t)/.015)
+  }
+  return buffer
+ }
  function chime(value,win=false){
   if(muted)return
   try{
    const ctx=merge.audio??=new (window.AudioContext||window.webkitAudioContext)()
    if(ctx.state!=='running')ctx.resume().catch(()=>{})
    const now=ctx.currentTime
-   function tone(hz,volume,duration,delay=0,bend=1){
+   const click=ctx.createBufferSource()
+   click.buffer=merge.click??=woodenClick(ctx)
+   click.playbackRate.value=2**(-Math.min(9,Math.log2(value)-2)/18)
+   click.connect(ctx.destination)
+   click.start(now)
+   function tone(hz,volume,duration,delay){
     const osc=ctx.createOscillator(),gain=ctx.createGain(),t=now+delay
-    osc.frequency.setValueAtTime(hz*bend,t)
-    osc.frequency.exponentialRampToValueAtTime(hz,t+.045)
+    osc.frequency.value=hz
     gain.gain.setValueAtTime(0,t)
     gain.gain.linearRampToValueAtTime(volume,t+.008)
     gain.gain.exponentialRampToValueAtTime(volume*.55,t+duration*.32)
@@ -567,9 +586,6 @@ function merge(){
     osc.connect(gain).connect(ctx.destination)
     osc.start(t);osc.stop(t+duration+.01)
    }
-   const pitch=392*2**(Math.min(12,Math.log2(value))/12)
-   tone(pitch,.36,.22,0,1.32)
-   tone(pitch*2,.14,.13,0,1.32)
    if(win){
     const melody=[523,659,784,1047]
     melody.forEach((hz,i)=>tone(hz,.32,i===3?.48:.24,.14+i*.13))
