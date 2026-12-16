@@ -948,9 +948,14 @@ function snake(){
  // World x runs along columns, z along rows (toward the viewer) and y up from the lawn.
  function P(x,y,z){const vy=y-CY,vz=z-CZ,d=-vy*COS-vz*SIN,k=F/d;return[ox+(x-CX)*k,oy-(vy*SIN-vz*COS)*k,k,d]}
  function poly(g,...p){g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)g.lineTo(p[i][0],p[i][1]);g.closePath()}
+ // Resizing a canvas wipes it, so this only runs when the size really changes, and it redraws at once so a
+ // blank frame is never shown (on phones the browser bars can change the size in the middle of a game).
+ let fitKey=''
  function fit(){
   const r=stage.getBoundingClientRect();if(!r.width||!r.height)return
-  W=r.width;H=r.height;dpr=Math.min(2.5,window.devicePixelRatio||1)
+  const d=Math.min(2.5,window.devicePixelRatio||1),key=r.width+'x'+r.height+'@'+d
+  if(key===fitKey)return
+  fitKey=key;W=r.width;H=r.height;dpr=d
   for(const c of [cv,layer]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
   shade.width=Math.ceil(W*dpr/3);shade.height=Math.ceil(H*dpr/3)
   F=1;ox=oy=0
@@ -962,8 +967,11 @@ function snake(){
   kMid=P(CX,0,ROWS/2)[2]
   size=Math.max(24,Math.ceil(HEAD*2.2*P(CX,0,ROWS)[2]*dpr))
   TPX=Math.min(150,Math.max(20,Math.round(P(CX,0,ROWS)[2]*dpr)))
-  cache.clear();paintLayer()
+  dropCache();paintLayer()
+  if(body)render()
  }
+ // iPhones cap the memory all canvases together may use, so cached ones are freed at once, not left to the GC
+ function dropCache(){for(const v of cache.values()){const c=v.c||v;c.width=c.height=0}cache.clear()}
  // The lawn, soil and stone contact shadows never move, so they are painted once per size.
  function paintLayer(){
   const g=lctx;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H)
@@ -1036,14 +1044,14 @@ function snake(){
   const c=SKINS[cfg.skin][1],v=c?rgb(c):hsl(hue)
   return{base:v.map(x=>x*.62),hi:mix(v,WHITE,.45),gap:v.map(x=>x*.12),sheen:mix(v,WHITE,.8),rim:mix(v,WHITE,.3).map(x=>x*.6),eye:cfg.skin===3?[160,255,60]:[255,146,18]}
  }
- // The body is filled slice by slice with a repeating texture of overlapping diamond scales (x runs along the
- // body toward the tail, y across it), shaded as a tube lit from the upper left, with a dark ink edge.
- // One texture per 11.25 degree step of the body's direction on screen keeps the light fixed as it turns.
+ // The body is drawn slice by slice from a texture of overlapping diamond scales (x runs along the body toward
+ // the tail, y across it), shaded as a tube lit from the upper left, with a dark ink edge. The texture holds two
+ // repeats of the pattern; one texture per 11.25 degree step of the body's direction keeps the light fixed.
  function strip(b,hue){
   const key=1e4+(SKINS[cfg.skin][1]?0:hue+1)*16+b
   let st=cache.get(key);if(st)return st
   const a=b*Math.PI/16,o=.55*Math.sin(a)-.84*Math.cos(a),lu=o*.72,hu=o*.39,hm=Math.hypot(hu,.92),pal=palette(hue)
-  const Wt=Math.max(8,Math.round(PERIOD*TPX)),tp=Wt/PERIOD,Ht=Math.max(8,Math.round(2*(BODY+.08)*TPX)),px=1/(2*SA*tp)
+  const w=Math.max(8,Math.round(PERIOD*TPX)),Wt=2*w,tp=w/PERIOD,Ht=Math.max(8,Math.round(2*(BODY+.08)*TPX)),px=1/(2*SA*tp)
   const c=document.createElement('canvas');c.width=Wt;c.height=Ht
   const g=c.getContext('2d'),img=g.createImageData(Wt,Ht),d=img.data
   for(let y=0;y<Ht;y++){
@@ -1065,20 +1073,21 @@ function snake(){
    }
   }
   g.putImageData(img,0,0)
-  st={c,tp,pat:ctx.createPattern(c,'repeat-x'),flat:css(pal.base)}
+  st={c,tp,w}
   cache.set(key,st);return st
  }
- const MX=typeof DOMMatrix==='function'?new DOMMatrix():null
  function slice(g,it){
-  const st=strip(it.b,it.hue),q=it.q
-  g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[2],q[3]);g.lineTo(q[4],q[5]);g.lineTo(q[6],q[7]);g.closePath()
-  if(MX&&st.pat&&st.pat.setTransform){
-   // map the texture onto the slice: x along the body (continuing from the slices before), y across it
-   const Ht=st.c.height,k=it.L/st.tp,h=2*it.R/Ht*it.flip,u=it.s*st.tp%st.c.width
-   MX.a=it.tx*k;MX.b=it.ty*k;MX.c=-it.ty*h;MX.d=it.tx*h;MX.e=it.px-MX.a*u-MX.c*Ht/2;MX.f=it.py-MX.b*u-MX.d*Ht/2
-   st.pat.setTransform(MX);g.fillStyle=st.pat
-  }else g.fillStyle=st.flat
-  g.fill()
+  const st=strip(it.b,it.hue),q=it.q,Ht=st.c.height,k=it.L/st.tp,h=2*it.R/Ht*it.flip
+  // the texture column under the slice's centre continues from the slices before; it is kept in the middle
+  // of the texture so the slice (at most about a third of a repeat either side) never runs off its ends
+  let u=it.s*st.tp%st.w;if(u<st.w/2)u+=st.w
+  const a=it.tx*k,b=it.ty*k,c=-it.ty*h,d=it.tx*h
+  // plain clip and drawImage, which every browser draws the same way
+  g.save()
+  g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[2],q[3]);g.lineTo(q[4],q[5]);g.lineTo(q[6],q[7]);g.closePath();g.clip()
+  g.transform(a,b,c,d,it.px-a*u-c*Ht/2,it.py-b*u-d*Ht/2)
+  g.drawImage(st.c,0,0)
+  g.restore()
  }
  // a horn-like spike from a base triangle (front, left, right) to its tip, with a lit and a shaded side
  function spike(g,fr,l,r,tip,pal,k){
@@ -1592,7 +1601,7 @@ function snake(){
  })
  root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{cfg.mode=+b.dataset.mode;store();ready();paintLayer();syncMenu();sfx.click()})
  root.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{cfg.speed=+b.dataset.speed;store();ready();syncMenu();sfx.click()})
- root.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{cfg.skin=+b.dataset.skin;cache.clear();store();syncMenu();sfx.click()})
+ root.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{cfg.skin=+b.dataset.skin;dropCache();store();syncMenu();sfx.click()})
  $('.go').onclick=()=>{audio();ready();setState('ready');sfx.click()}
  $('.back').onclick=home
  soundBtn.onclick=()=>{cfg.muted=!cfg.muted;store();showSound();sfx.click()}
