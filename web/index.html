@@ -429,46 +429,49 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 /* Snake 3D */
 #snake{
  --f:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;
- position:fixed;inset:0;overflow:hidden;color:#1d2742;text-align:center;font-family:var(--f);
- background:radial-gradient(120% 75% at 50% 0%,#fff 0%,#eef5ff 52%,#e1f0e4 100%);
+ position:fixed;inset:0;overflow:hidden;color:#e6eee9;text-align:center;font-family:var(--f);
+ background:radial-gradient(120% 80% at 50% 42%,#15232a 0%,#0a1215 55%,#06090b 100%);color-scheme:dark;
  padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
  touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none
 }
 #snake:focus{outline:none}
-#snake section{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;gap:clamp(8px,1.5dvh,14px)}
+/* the crypt is painted on a canvas behind everything; the controls sit on it as dark glass */
+#snake>.bg{position:absolute;inset:0;pointer-events:none}
+#snake section{position:relative;height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;gap:clamp(8px,1.5dvh,14px)}
 #snake header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 #snake .back{justify-self:start}
 #snake .tools{justify-self:end;display:flex;gap:8px}
 #snake button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border-radius:16px;
- border:1px solid #dde4f0;background:#fff;color:inherit;font:800 15px/1.1 var(--f);box-shadow:0 3px 0 #d9e0ec;cursor:pointer;
+ border:1px solid #37494f;background:linear-gradient(#24343a,#182327);color:inherit;font:800 15px/1.1 var(--f);
+ box-shadow:0 3px 0 #030607,inset 0 1px 0 #ffffff12;cursor:pointer;
  transition:transform .08s,box-shadow .08s}
-#snake button:active{transform:translateY(2px);box-shadow:0 1px 0 #d9e0ec;filter:none}
+#snake button:active{transform:translateY(2px);box-shadow:0 1px 0 #030607,inset 0 1px 0 #ffffff12;filter:none}
 #snake .icon{width:44px;padding:0;border-radius:50%}
 #snake svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#snake h1{display:flex;align-items:center;gap:6px;margin:0;font:900 clamp(24px,7vw,30px)/1 var(--f);letter-spacing:-.5px;color:#2e9b48;text-shadow:0 2px 0 #c4ecd0}
-#snake h1 b{padding:4px 6px;border-radius:7px;background:#1d2742;color:#fff;font-size:11px;letter-spacing:.6px;text-shadow:none;transform:rotate(-6deg)}
+#snake h1{display:flex;align-items:center;gap:6px;margin:0;font:900 clamp(24px,7vw,30px)/1 var(--f);letter-spacing:-.5px;color:#8be9ab;text-shadow:0 2px 0 #06301b,0 0 18px #3fd0804d}
+#snake h1 b{padding:4px 6px;border-radius:7px;background:#e6eee9;color:#0a1215;font-size:11px;letter-spacing:.6px;text-shadow:none;transform:rotate(-6deg)}
 #snake .hud{display:flex;gap:10px}
-#snake .pill{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:9px;padding:6px 12px;border:1px solid #e2e8f2;border-radius:16px;
- background:#fff;box-shadow:0 3px 0 #dfe6f0;text-align:left}
+#snake .pill{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:9px;padding:6px 12px;border:1px solid #33454b;border-radius:16px;
+ background:#101a1ee0;box-shadow:0 3px 0 #030607;text-align:left;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #snake .pill[hidden]{display:none}
 #snake .pill i{font-style:normal;font-size:21px;line-height:1}
-#snake small{display:block;margin:0;color:#7a839b;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+#snake small{display:block;margin:0;color:#8fa3a8;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
 #snake .pill strong{display:block;font-size:21px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
-#snake .time.low strong{color:#e5484d}
+#snake .time.low strong{color:#ff6b6b}
 #snake .stage{position:relative;flex:1;min-height:0}
 #snake canvas{position:absolute;inset:0}
 #snake .veil{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:7%;pointer-events:none}
 #snake .veil:empty{display:none}
-#snake .hint{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:#1d2742e6;color:#fff;
- font-weight:800;font-size:15px;text-align:left;box-shadow:0 10px 24px #1d274233;animation:snakeBob 1.8s ease-in-out infinite}
+#snake .hint{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:#0b1417eb;color:#fff;border:1px solid #2e4248;
+ font-weight:800;font-size:15px;text-align:left;box-shadow:0 10px 24px #0008;animation:snakeBob 1.8s ease-in-out infinite}
 #snake .hint i{font-style:normal;font-size:22px;animation:snakeNudge 1.8s ease-in-out infinite}
-#snake .hint small{margin-top:2px;color:#b9c3dc;letter-spacing:.6px}
-#snake .veil.card{place-items:center;padding:0;pointer-events:auto;border-radius:20px;background:#eef4ff99;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-#snake .paused{display:grid;gap:10px;width:min(78%,250px);padding:20px;border-radius:22px;background:#fff;box-shadow:0 18px 40px #1d274230}
+#snake .hint small{margin-top:2px;color:#9fb5ba;letter-spacing:.6px}
+#snake .veil.card{place-items:center;padding:0;pointer-events:auto;border-radius:20px;background:#03070999;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#snake .paused{display:grid;gap:10px;width:min(78%,250px);padding:20px;border-radius:22px;background:#131e22;border:1px solid #2e4248;box-shadow:0 18px 40px #000a}
 #snake .paused b{font-size:25px;letter-spacing:-.5px}
 #snake .paused .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#snake .primary,#snake .go{border-color:transparent;background:#34a853;color:#fff;box-shadow:0 4px 0 #23803d}
-#snake .primary:active,#snake .go:active{box-shadow:0 1px 0 #23803d}
+#snake .primary,#snake .go{border-color:transparent;background:linear-gradient(#45cf78,#2a9f57);color:#fff;box-shadow:0 4px 0 #155f35,inset 0 1px 0 #ffffff3a}
+#snake .primary:active,#snake .go:active{box-shadow:0 1px 0 #155f35,inset 0 1px 0 #ffffff3a}
 #snake .primary svg,#snake .go svg{fill:currentColor;stroke:none}
 #snake .dock{flex:none}
 #snake .setup{display:grid;gap:7px;text-align:left}
@@ -478,19 +481,19 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #snake .modes button{flex-direction:column;gap:4px;min-height:58px;padding:6px 2px;font-size:13px}
 #snake .speeds button{min-height:42px;padding:0 6px;font-size:14px}
 #snake .setup i{font-style:normal;font-size:20px;line-height:1}
-#snake .modes .on,#snake .speeds .on{border-color:#34a853;background:#eefaf1;color:#1e7a36;box-shadow:0 3px 0 #34a853}
-#snake .about{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;margin:0;min-height:0;font:600 13px/1.3 var(--f);color:#5d6682}
-#snake .about b{padding:2px 8px;border-radius:999px;background:#fff5d6;color:#8a5a00;font-weight:800}
+#snake .modes .on,#snake .speeds .on{border-color:#45d483;background:linear-gradient(#1b3a2a,#12291d);color:#9df2bf;box-shadow:0 3px 0 #2a9f57,0 0 14px #45d48333}
+#snake .about{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;margin:0;min-height:0;font:600 13px/1.3 var(--f);color:#a7b8bc}
+#snake .about b{padding:2px 8px;border-radius:999px;background:#3a2d0c;color:#ffd166;font-weight:800}
 #snake[data-state=menu] .hud{display:none}
 #snake .skins{display:flex;justify-content:space-between;padding:2px 6px}
-#snake .skins button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #d8dfeb,0 3px 0 #d3dae6;
+#snake .skins button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:3px solid #dfe8e4;box-shadow:0 0 0 1px #0009,0 3px 0 #030607;
  background:radial-gradient(circle at 34% 28%,#fffc 0 9%,#fff0 30%),radial-gradient(circle at 42% 38%,color-mix(in srgb,var(--c) 52%,#fff),var(--c) 50%,color-mix(in srgb,var(--c) 55%,#000))}
 #snake .skins .rainbow{background:radial-gradient(circle at 34% 28%,#fffc 0 9%,#fff0 30%),radial-gradient(circle,#0000 45%,#0003),
  conic-gradient(#ff5a5f,#ffb547,#ffe14d,#5fd068,#4ab8ff,#8b5cf6,#ff5ad2,#ff5a5f)}
 /* the serpent swatch: dark scales and one glowing eye */
 #snake .skins [data-skin="0"]{background:radial-gradient(circle at 64% 40%,#ffe08a 0 6%,#ff9a1a 11%,#ff9a1a00 22%),radial-gradient(circle at 34% 28%,#fff6 0 7%,#fff0 26%),
  repeating-linear-gradient(45deg,#0000 0 5px,#0005 5px 6px),repeating-linear-gradient(-45deg,#0000 0 5px,#0005 5px 6px),radial-gradient(circle at 42% 38%,#5c8c70,#2e4a3b 52%,#0d1712)}
-#snake .skins .on{transform:scale(1.12);box-shadow:0 0 0 3px #34a853,0 3px 0 #23803d}
+#snake .skins .on{transform:scale(1.12);box-shadow:0 0 0 3px #45d483,0 3px 0 #155f35,0 0 14px #45d48366}
 #snake .go{min-height:54px;margin-top:5px;border-radius:18px;font-size:19px}
 #snake .pad,#snake .keys{display:none}
 #snake:not([data-state=menu]) .setup{display:none}
@@ -499,18 +502,18 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #snake .pad button{min-height:0;padding:0;border-radius:16px}
 #snake .pad svg{width:28px;height:28px;stroke-width:2.8}
 #snake .pad .u{grid-area:1/2}#snake .pad .l{grid-area:2/1}#snake .pad .r{grid-area:2/3}#snake .pad .d{grid-area:3/2}
-#snake .pad .hub{grid-area:2/2;margin:12px 15px;border-radius:50%;background:#dfe6f1;box-shadow:inset 0 2px 3px #1d274214}
-#snake .keys{margin:0;min-height:0;font:600 13px/1.4 var(--f);color:#68718c}
+#snake .pad .hub{grid-area:2/2;margin:12px 15px;border-radius:50%;background:#121c20;box-shadow:inset 0 2px 3px #000a}
+#snake .keys{margin:0;min-height:0;font:600 13px/1.4 var(--f);color:#8fa3a8}
 #snake:not([data-state=play]):not([data-state=pause]) .pause{visibility:hidden}
-#snake dialog{width:min(86vw,330px);padding:24px;border:0;border-radius:26px;background:#fff;color:inherit;font-family:var(--f);text-align:center;box-shadow:0 20px 60px #18224744}
-#snake dialog::backdrop{background:#19234370}
+#snake dialog{width:min(86vw,330px);padding:24px;border:1px solid #2e4248;border-radius:26px;background:#131e22;color:inherit;font-family:var(--f);text-align:center;box-shadow:0 20px 60px #000c}
+#snake dialog::backdrop{background:#02050699}
 #snake dialog h2{margin:0;font-size:27px;letter-spacing:-.6px}
-#snake .flag{margin:8px 0 0;min-height:0;font-weight:800;color:#c2410c}
+#snake .flag{margin:8px 0 0;min-height:0;font-weight:800;color:#ffb26b}
 #snake .result{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 8px}
-#snake .result div{padding:10px 4px;border-radius:16px;background:#f1f5fb}
-#snake .result div+div{background:#fff5d6}
+#snake .result div{padding:10px 4px;border-radius:16px;background:#1c2a2f}
+#snake .result div+div{background:#33290f;color:#ffd166}
 #snake .result b{display:block;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
-#snake .stats{margin:0 0 6px;min-height:0;font:600 14px var(--f);color:#5d6682}
+#snake .stats{margin:0 0 6px;min-height:0;font:600 14px var(--f);color:#a7b8bc}
 #snake dialog button{width:100%;margin-top:10px;min-height:50px;font-size:17px}
 #snake dialog .bit{position:fixed;top:-16px;width:8px;height:13px;pointer-events:none}
 @media (hover:hover) and (pointer:fine){
@@ -525,6 +528,8 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #snake .hud{grid-column:2;grid-row:2}
  /* kept inside its row: if the controls are taller than the screen they scroll instead of spilling over the header */
  #snake .dock{grid-column:2;grid-row:3;overflow:auto;max-height:100%;align-self:center;align-self:safe center}
+ /* on the wide layout the menu stands over the crypt, so it gets a dark glass panel of its own */
+ #snake[data-state=menu] .dock{padding:14px;border:1px solid #26363b;border-radius:22px;background:#081013c2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 }
 @media (orientation:landscape) and (max-height:560px){
  #snake section{column-gap:18px;row-gap:8px}
@@ -539,6 +544,8 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #snake .skins button{width:32px;height:32px}
  #snake .go{min-height:44px;margin-top:2px;font-size:17px}
  #snake .pad{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,44px)}
+ /* no room to spare on a phone held sideways, so the menu goes without its panel */
+ #snake[data-state=menu] .dock{padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @keyframes snakeBob{50%{transform:translateY(-4px)}}
 @keyframes snakeNudge{0%,100%{transform:translateX(-3px)}50%{transform:translateX(5px)}}
@@ -886,8 +893,8 @@ function tap(){
 }
 function canvas(size){let c=document.createElement('canvas');c.width=c.height=size;area.append(c);return c.getContext('2d')}
 function snake(){
- // A 3D snake on a floating lawn. The board is projected with a fixed tilted camera and every
- // ball, apple and stone is depth sorted so nearer pieces cover farther ones.
+ // A 3D serpent on a stone dais in a crypt. The board is projected with a fixed tilted camera and every
+ // slice of the body, apple and stone is depth sorted so nearer pieces cover farther ones.
  const COLS=15,ROWS=17,KEY='miniplay.snake.v1',SLAB=1.25,BODY=.36,HEAD=.45,APPLE=.34,GOLD_MS=6500,DEMO_MS=170,DEMO_LEN=14
  // the head is held up like a cobra's and the neck rises to meet it; DS is the spacing of body slices and
  // SA, SB the size of the scales along the body and around it (PERIOD holds a whole number of scale rows)
@@ -921,7 +928,7 @@ function snake(){
  }else if(Number.isSafeInteger(records[current])&&records[current]>0)cfg.best[0]=records[current]
  function store(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch{}}
 
- main.innerHTML=`<div id="snake" tabindex="-1" data-state="menu"><section>
+ main.innerHTML=`<div id="snake" tabindex="-1" data-state="menu"><canvas class="bg" aria-hidden="true"></canvas><section>
 <header><button class="icon back" aria-label="Back to games">${svg(ICON.back)}</button><h1>Snake<b>3D</b></h1>
 <div class="tools"><button class="icon sound"></button><button class="icon pause" aria-label="Pause">${svg(ICON.pause)}</button></div></header>
 <div class="hud"><div class="pill"><i>🍎</i><div><small>Score</small><strong class="score" aria-live="polite">0</strong></div></div>
@@ -939,24 +946,28 @@ function snake(){
 <dialog aria-labelledby="snake-title"></dialog></section></div>`
 
  const root=main.firstChild,$=s=>root.querySelector(s)
- const stage=$('.stage'),cv=$('canvas'),veil=$('.veil'),dialog=$('dialog'),soundBtn=$('.sound'),pauseBtn=$('.pause')
+ const stage=$('.stage'),cv=$('.stage canvas'),veil=$('.veil'),dialog=$('dialog'),soundBtn=$('.sound'),pauseBtn=$('.pause')
  const scoreEl=$('.score'),bestEl=$('.best'),timePill=$('.time'),timeEl=$('.time strong'),about=$('.about')
- const ctx=cv.getContext('2d'),layer=document.createElement('canvas'),lctx=layer.getContext('2d')
+ const ctx=cv.getContext('2d'),bgc=$('.bg'),bctx=bgc.getContext('2d')
  const shade=document.createElement('canvas'),sctx=shade.getContext('2d'),cache=new Map()
- let W=1,H=1,dpr=1,F=1,ox=0,oy=0,kMid=1,size=48,TPX=40,shx=0,shy=0
+ let W=1,H=1,dpr=1,F=1,ox=0,oy=0,kMid=1,size=48,TPX=40,shx=0,shy=0,RW=1,RH=1,offX=0,offY=0,bdpr=1,bgShift=''
 
- // World x runs along columns, z along rows (toward the viewer) and y up from the lawn.
+ // World x runs along columns, z along rows (toward the viewer) and y up from the board.
  function P(x,y,z){const vy=y-CY,vz=z-CZ,d=-vy*COS-vz*SIN,k=F/d;return[ox+(x-CX)*k,oy-(vy*SIN-vz*COS)*k,k,d]}
  function poly(g,...p){g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)g.lineTo(p[i][0],p[i][1]);g.closePath()}
  // Resizing a canvas wipes it, so this only runs when the size really changes, and it redraws at once so a
  // blank frame is never shown (on phones the browser bars can change the size in the middle of a game).
+ // The game canvas covers the play area; the crypt behind it covers the whole screen.
  let fitKey=''
  function fit(){
-  const r=stage.getBoundingClientRect();if(!r.width||!r.height)return
-  const d=Math.min(2.5,window.devicePixelRatio||1),key=r.width+'x'+r.height+'@'+d
+  const r=stage.getBoundingClientRect(),o=root.getBoundingClientRect();if(!r.width||!r.height||!o.width||!o.height)return
+  const d=Math.min(2.5,window.devicePixelRatio||1),key=[r.width,r.height,o.width,o.height,r.left-o.left,r.top-o.top,d].join()
   if(key===fitKey)return
-  fitKey=key;W=r.width;H=r.height;dpr=d
-  for(const c of [cv,layer]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  fitKey=key;W=r.width;H=r.height;dpr=d;RW=o.width;RH=o.height;offX=r.left-o.left;offY=r.top-o.top
+  // the crypt never moves, so on very big screens it is painted at a lower resolution to save memory
+  bdpr=Math.min(2,d,Math.sqrt(6e6/(RW*RH)))
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)
+  bgc.width=Math.round(RW*bdpr);bgc.height=Math.round(RH*bdpr)
   shade.width=Math.ceil(W*dpr/3);shade.height=Math.ceil(H*dpr/3)
   F=1;ox=oy=0
   const pts=[[0,0,0],[COLS,0,0],[0,0,ROWS],[COLS,0,ROWS],[0,-SLAB,ROWS],[COLS,-SLAB,ROWS],[0,1.25,0],[COLS,1.25,0],[CX,-SLAB-.45,ROWS]].map(p=>P(...p))
@@ -967,53 +978,328 @@ function snake(){
   kMid=P(CX,0,ROWS/2)[2]
   size=Math.max(24,Math.ceil(HEAD*2.2*P(CX,0,ROWS)[2]*dpr))
   TPX=Math.min(150,Math.max(20,Math.round(P(CX,0,ROWS)[2]*dpr)))
-  dropCache();paintLayer()
+  dropCache();paintBg()
   if(body)render()
  }
  // iPhones cap the memory all canvases together may use, so cached ones are freed at once, not left to the GC
  function dropCache(){for(const v of cache.values()){const c=v.c||v;c.width=c.height=0}cache.clear()}
- // The lawn, soil and stone contact shadows never move, so they are painted once per size.
- function paintLayer(){
-  const g=lctx;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H)
-  const a=P(0,0,ROWS),b=P(COLS,0,ROWS),c=P(COLS,-SLAB,ROWS),d=P(0,-SLAB,ROWS)
-  g.save()
-  const rx=(c[0]-d[0])*.54,ry=Math.max(8,rx*.08);g.translate((c[0]+d[0])/2,c[1]+ry*.4);g.scale(1,ry/rx)
-  let gr=g.createRadialGradient(0,0,0,0,0,rx)
-  gr.addColorStop(0,'rgba(40,62,104,.3)');gr.addColorStop(.6,'rgba(40,62,104,.12)');gr.addColorStop(1,'rgba(40,62,104,0)')
-  g.fillStyle=gr;g.beginPath();g.arc(0,0,rx,0,7);g.fill();g.restore()
-  gr=g.createLinearGradient(0,a[1],0,d[1]);gr.addColorStop(0,'#a5733f');gr.addColorStop(1,'#704729')
+ // The crypt. Everything that never moves is painted once per size into a canvas behind the whole screen: the
+ // stone dais with the flagstone board on top, the flooded floor around it, a wall of arches and carved pillars
+ // behind, bones and slime, all fading into the dark away from the cold light that falls on the board.
+ const FY=-SLAB,ZW=-5,DARK=[6,11,13],STONE=[66,79,84],FLOOR=[54,66,71],INK2='#030607',BONE=[226,216,190]
+ const hash=(a,b)=>{let h=Math.imul(a|0,374761393)+Math.imul(b|0,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296}
+ // how much of the light over the board reaches a spot on the floor
+ const lit=(x,z)=>{const o=Math.hypot(Math.max(0,-x,x-COLS),Math.max(0,-z,z-ROWS));return .8*Math.exp(-o/2.7)+.2*Math.exp(-o/9)}
+ // the back wall is lit from the board below it, most near the middle and the floor
+ const wlit=(x,y)=>.5*Math.exp(-Math.abs(x-CX)/15)*Math.exp(-(y-FY)/6.5)+.05
+ const dim=(c,l,a=1)=>css(mix(DARK,c,Math.max(0,l)).map(v=>Math.min(255,v)),a)
+ // the spot at height y that shows at a screen point, and the height on the back wall at a screen height
+ function onLevel(sx,sy,y){
+  const u=Math.min((oy-sy)/F,COS/SIN*.98),vy=y-CY,vz=vy*(SIN+u*COS)/(COS-u*SIN),d=-vy*COS-vz*SIN
+  return[CX+(sx-ox)*d/F,vz+CZ]
+ }
+ function onWall(sy){const u=Math.min((oy-sy)/F,COS/SIN*.98),vz=ZW-CZ;return vz*(COS-u*SIN)/(SIN+u*COS)+CY}
+ function line2(g,a,b){g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])}
+ function path(g,pts){g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1])}
+ const PUDDLES=[[7.4,-2.7,2.4,.8,1],[-2.4,19.6,1.6,.9,2],[15.9,20.3,1.8,.9,3],[17.3,4.4,.9,1.3,4],[-3.4,-2.4,1.4,.8,5],[-5.6,10.5,1.5,1.2,6],[21.5,13,2,1.2,7],[3.8,21.6,1.3,.6,8]]
+ const SLIME=[[2.4,-3.6,.5,1],[-1.2,18.5,.55,2],[16.4,-.9,.5,3],[-4.8,4.4,.6,4],[18.9,16,.5,5],[11.2,18.6,.38,6]]
+ const COLUMNS=[[-2.5,-1.9,24],[COLS+2.5,-1.9,24],[-3.7,7.5,5.4],[COLS+3.7,7.5,3.9],[-3.7,16,3.3],[COLS+3.7,16,4.6]]
+ const BONES=[[1.2,19.3,.85,.5],[2.7,20.4,.7,-1],[-1.4,20.6,.8,2.1],[13.2,19,.8,-.6],[14.5,20.3,.65,1.3],[-2.9,3.2,.8,1.9],
+  [17.8,10.4,.9,.3],[18.5,1.4,.7,-.8],[-3.9,12.6,.9,-.3],[9.8,-3.5,.75,.2],[4.6,-2.2,.6,2.6],[-6,16.5,.8,1]]
+ const SKULLS=[[3.4,18.7,.5,-.25],[18,-.7,.48,.3],[-4.3,9.6,.5,.15],[12,-3.2,.42,-.1],[-.4,21.5,.5,.4]]
+
+ function paintBg(){
+  const g=bctx,L=-offX,T=-offY,R=RW-offX,B=RH-offY
+  g.setTransform(bdpr,0,0,bdpr,0,0);g.globalAlpha=1;g.fillStyle=css(DARK);g.fillRect(0,0,RW,RH)
+  g.setTransform(bdpr,0,0,bdpr,offX*bdpr,offY*bdpr);g.lineJoin=g.lineCap='round'
+  const kw=P(CX,FY,ZW)[2],xA=Math.floor(CX+(L-ox)/kw)-3,xB=Math.ceil(CX+(R-ox)/kw)+3
+  const zNear=Math.min(CZ-6,Math.max(ROWS+3,onLevel(L,B,FY)[1]+2,onLevel(R,B,FY)[1]+2))
+  wall(g,xA,xB,Math.min(CY-2,onWall(T-8)+1))
+  floor(g,xA,xB,zNear)
+  for(const p of PUDDLES)puddle(g,...p)
+  // the dais darkens the floor around its foot
+  for(const [o,a] of [[1.7,.1],[1,.14],[.5,.2],[.16,.28]]){g.fillStyle=`rgba(0,0,0,${a})`;poly(g,P(-o,FY,-o),P(COLS+o,FY,-o),P(COLS+o,FY,ROWS+o*1.2),P(-o,FY,ROWS+o*1.2));g.fill()}
+  for(const s of SLIME)slime(g,...s)
+  rubble(g)
+  for(const c of COLUMNS)column(g,...c)
+  // everything high up fades into the dark
+  const y0=P(CX,FY,ZW)[1],y1=P(CX,FY+9,ZW)[1]
+  let gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,css(DARK,0));gr.addColorStop(1,css(DARK,.94))
+  g.fillStyle=gr;g.fillRect(L,T,R-L,y0-T)
+  props(g,z=>z<ROWS)
+  dais(g)
+  props(g,z=>z>=ROWS)
+  // the dark closes in around the board, deepest behind the header and the controls
+  const c=P(CX,0,ROWS/2),w=P(COLS,0,ROWS)[0]-P(0,0,ROWS)[0]
+  const rx=w*.75,ry=rx*.8
+  g.save();g.translate(c[0],c[1]);g.scale(1,ry/rx)
+  gr=g.createRadialGradient(0,0,rx*.62,0,0,rx*1.9);gr.addColorStop(0,css(DARK,0));gr.addColorStop(1,css(DARK,.88))
+  g.fillStyle=gr;g.fillRect(L-c[0],(T-c[1])*rx/ry,R-L,(B-T)*rx/ry);g.restore()
+  gr=g.createLinearGradient(0,T,0,T+120);gr.addColorStop(0,css(DARK,.7));gr.addColorStop(1,css(DARK,0));g.fillStyle=gr;g.fillRect(L,T,R-L,120)
+  gr=g.createLinearGradient(0,B-140,0,B);gr.addColorStop(0,css(DARK,0));gr.addColorStop(1,css(DARK,.6));g.fillStyle=gr;g.fillRect(L,B-140,R-L,140)
+ }
+
+ // the back wall: courses of big blocks, round arches opening onto the dark and carved pilasters between them
+ function wall(g,xA,xB,yTop){
+  const BW=1.9,BH=.95,lw=Math.max(.7,P(CX,FY,ZW)[2]*.045)
+  for(let r=0,y=FY;y<yTop;r++,y+=BH){
+   const sh=(r&1)*BW/2
+   for(let x=Math.floor((xA-sh)/BW)*BW+sh;x<xB;x+=BW){
+    const l=wlit(x+BW/2,y+BH/2);if(l<.03)continue
+    const h=hash(Math.round(x*2)+50,r)
+    g.fillStyle=dim(STONE.map(v=>v*(.8+.32*h)),l);poly(g,P(x+.05,y+BH-.05,ZW),P(x+BW-.05,y+BH-.05,ZW),P(x+BW-.05,y+.05,ZW),P(x+.05,y+.05,ZW));g.fill()
+   }
+  }
+  for(let i=-7;i<=7;i++){const ax=CX+i*6.6;if(ax>xA-3&&ax<xB+3)arch(g,ax,lw)}
+  for(let i=-7;i<=7;i++){const px=CX+i*6.6+3.3;if(px>xA-2&&px<xB+2)pilaster(g,px,lw,i)}
+ }
+ function arch(g,ax,lw){
+  const r=2.05,sp=FY+3.5,Z=ZW+.01,ring=.55,N=14,open=[P(ax-r,FY,Z)],outer=[],inner=[]
+  for(let i=0;i<=N;i++){
+   const a=Math.PI*(1-i/N),c=Math.cos(a),s=Math.sin(a)
+   inner.push(P(ax+c*r,sp+s*r,Z));outer.push(P(ax+c*(r+ring),sp+s*(r+ring),Z))
+  }
+  open.push(...inner,P(ax+r,FY,Z))
+  const l=wlit(ax,sp+r)
+  g.fillStyle=dim([84,100,105],l*1.2);poly(g,P(ax-r-ring,sp-.6,Z),...outer,P(ax+r+ring,sp-.6,Z),P(ax+r,sp-.6,Z),...inner.slice().reverse(),P(ax-r,sp-.6,Z));g.fill()
+  g.strokeStyle='rgba(3,6,7,.85)';g.lineWidth=lw;g.beginPath()
+  for(let i=1;i<9;i++){const a=Math.PI*i/9;line2(g,P(ax+Math.cos(a)*r,sp+Math.sin(a)*r,Z),P(ax+Math.cos(a)*(r+ring),sp+Math.sin(a)*(r+ring),Z))}
+  g.stroke()
+  // the opening: black, with the floor beyond just catching the light
+  const b0=P(ax,FY,Z),b1=P(ax,sp+r,Z),gr=g.createLinearGradient(0,b0[1],0,b1[1])
+  gr.addColorStop(0,dim([46,64,70],wlit(ax,FY)*.85));gr.addColorStop(.3,'#05090a');gr.addColorStop(1,'#020405')
+  g.fillStyle=gr;poly(g,...open);g.fill()
+  g.strokeStyle=INK2;g.lineWidth=lw*2.2;g.beginPath();path(g,open);g.stroke()
+ }
+ function pilaster(g,px,lw,i){
+  const w=.68,dp=.55,Z1=ZW+dp,yT=FY+40,sx=px>CX?px-w:px+w,l=wlit(px,FY+1.5)
+  const lo=P(px,FY,Z1)[1],hi=P(px,FY+10,Z1)[1]
+  g.fillStyle=dim(STONE,l*.5);poly(g,P(sx,FY,ZW),P(sx,FY,Z1),P(sx,yT,Z1),P(sx,yT,ZW));g.fill()
+  let gr=g.createLinearGradient(0,lo,0,hi);gr.addColorStop(0,dim([80,95,100],l*1.25));gr.addColorStop(1,dim([80,95,100],l*.2))
+  const fr=[P(px-w,FY,Z1),P(px+w,FY,Z1),P(px+w,yT,Z1),P(px-w,yT,Z1)]
+  g.fillStyle=gr;poly(g,...fr);g.fill()
+  g.strokeStyle=INK2;g.lineWidth=lw*1.6;g.beginPath();line2(g,fr[0],fr[3]);line2(g,fr[1],fr[2]);g.stroke()
+  // a plinth at the foot and a capital level with the arch tops
+  for(const [y0,y1,e] of [[FY,FY+.75,.16],[FY+6.15,FY+6.7,.2]]){
+   const Z2=Z1+e,f=[P(px-w-e,y1,Z2),P(px+w+e,y1,Z2),P(px+w+e,y0,Z2),P(px-w-e,y0,Z2)],x2=px>CX?px-w-e:px+w+e
+   g.fillStyle=dim(STONE,wlit(px,y1)*.55);poly(g,P(x2,y1,ZW),P(x2,y1,Z2),P(x2,y0,Z2),P(x2,y0,ZW));g.fill()
+   g.fillStyle=dim([88,104,108],wlit(px,y1)*1.3);poly(g,...f);g.fill();g.strokeStyle=INK2;g.lineWidth=lw*1.3;g.stroke()
+  }
+  // a serpent carved winding up the face
+  const pts=[];for(let y=FY+1.2;y<=FY+5.7;y+=.12)pts.push(P(px+w*.42*Math.sin((y-FY)*1.45+i),y,Z1+.02))
+  const k=P(px,FY+3,Z1)[2]
+  g.lineWidth=.24*k+lw*2;g.strokeStyle=INK2;g.beginPath();path(g,pts);g.stroke()
+  g.lineWidth=.24*k;g.strokeStyle=dim([96,114,108],l*1.35);g.stroke()
+  g.lineWidth=.07*k;g.strokeStyle=dim([150,172,165],l*1.3);g.beginPath();path(g,pts.map(p=>[p[0]-.05*k,p[1]-.03*k]));g.stroke()
+  const hd=pts[pts.length-1]
+  g.fillStyle=INK2;g.beginPath();g.ellipse(hd[0],hd[1]-.05*k,.2*k,.15*k,0,0,7);g.fill()
+  g.fillStyle=dim([110,130,122],l*1.4);g.beginPath();g.ellipse(hd[0],hd[1]-.05*k,.15*k,.1*k,0,0,7);g.fill()
+  // cobwebs in some of the corners where the pilaster meets the arches, and now and then a spider
+  if(hash(i+40,3)<.6){const sd=hash(i+40,5)<.5?1:-1;web(g,px+sd*w,FY+6.1,sd,l)}
+  if(hash(i+60,2)<.35){
+   const s=P(px+w*.3,FY+2.6+hash(i,9)*2,Z1+.03),r=.07*s[2]
+   g.strokeStyle=INK2;g.lineWidth=Math.max(.5,r*.35);g.beginPath()
+   for(let j=0;j<8;j++){const a=(j<4?-1:1)*(.5+j%4*.45)+(j<4?Math.PI:0);g.moveTo(s[0],s[1]);g.quadraticCurveTo(s[0]+Math.cos(a)*r*1.6,s[1]+Math.sin(a)*r*1.6-r,s[0]+Math.cos(a)*r*2.4,s[1]+Math.sin(a)*r*2.4+r*.6)}
+   g.stroke();g.fillStyle=INK2;g.beginPath();g.arc(s[0],s[1],r,0,7);g.arc(s[0],s[1]+r*1.4,r*.7,0,7);g.fill()
+  }
+ }
+ function web(g,x,y,dir,l){
+  const Z=ZW+.6,a=P(x,y,Z),R=1.2,end=[0,.4,.8,1.2,1.57].map(t=>P(x+Math.sin(t*dir)*R,y-Math.cos(t)*R,Z))
+  g.strokeStyle=`rgba(195,214,218,${Math.min(.3,.12+l*.5)})`;g.lineWidth=Math.max(.5,a[2]*.012);g.beginPath()
+  for(const e of end)line2(g,a,e)
+  for(const f of [.3,.55,.8,1]){
+   for(let j=0;j<end.length-1;j++){
+    const p=[a[0]+(end[j][0]-a[0])*f,a[1]+(end[j][1]-a[1])*f],q=[a[0]+(end[j+1][0]-a[0])*f,a[1]+(end[j+1][1]-a[1])*f]
+    g.moveTo(p[0],p[1]);g.quadraticCurveTo((p[0]+q[0])/2*.85+a[0]*.15,(p[1]+q[1])/2*.85+a[1]*.15,q[0],q[1])
+   }
+  }
+  g.stroke()
+ }
+
+ // the floor: big flagstones in staggered rows, wet and cracked, too dark to see far from the dais
+ function floor(g,xA,xB,zNear){
+  const S=2,lw=Math.max(.6,kMid*.03)
+  g.lineWidth=lw
+  const cracks=[]
+  for(let r=0,z=ZW;z<zNear;r++,z+=S){
+   const sh=(r&1)*S/2
+   for(let x=Math.floor((xA-sh)/S)*S+sh;x<xB;x+=S){
+    const l=lit(x+S/2,z+S/2);if(l<.025)continue
+    const h=hash(Math.round(x)*2+3,r*7+1),h2=hash(r*3+5,Math.round(x)*5+2),j=.05+.05*h
+    const q=[P(x+j,FY,z+j),P(x+S-j,FY,z+j),P(x+S-j,FY,z+S-j),P(x+j,FY,z+S-j)]
+    const tint=h2<.14?[52,68,62]:h2>.9?[64,63,58]:FLOOR
+    g.fillStyle=dim(tint.map(v=>v*(.86+.24*h)),l);poly(g,...q);g.fill()
+    if(l>.1){g.strokeStyle=`rgba(175,208,214,${.08*l})`;g.beginPath();line2(g,q[0],q[1]);g.stroke()}
+    if(h2>.4&&h2<.58&&l>.06){
+     const u=hash(r,Math.round(x)+9),pts=[[x+.2+u*1.6,z+j]]
+     for(let s=1;s<4;s++)pts.push([pts[s-1][0]+(hash(r+s,Math.round(x))-.5)*.7,pts[s-1][1]+.35+hash(Math.round(x)+s,r)*.3])
+     cracks.push(pts.map(([a,b])=>P(a,FY,b)))
+    }
+   }
+  }
+  g.strokeStyle='rgba(2,5,6,.7)';g.lineWidth=lw*1.2;g.beginPath();for(const c of cracks)path(g,c);g.stroke()
+ }
+ // shallow water over the flagstones: the stones show through a cold tint that mirrors the light on its far side
+ function puddle(g,x,z,rx,rz,s){
+  const l=lit(x,z);if(l<.03)return
+  const pts=[],far=[];for(let i=0;i<22;i++){const a=i/22*Math.PI*2,w=1+.16*Math.sin(3*a+s*5)+.1*Math.sin(5*a+s*9),p=P(x+Math.cos(a)*rx*w,FY+.01,z+Math.sin(a)*rz*w);pts.push(p);if(Math.sin(a)<.15)far.push(p)}
+  const top=P(x,FY,z-rz),bot=P(x,FY,z+rz),gr=g.createLinearGradient(0,top[1],0,bot[1])
+  gr.addColorStop(0,`rgba(125,175,195,${.3*l+.05})`);gr.addColorStop(.5,`rgba(40,82,100,${.28*l+.08})`);gr.addColorStop(1,`rgba(12,32,42,${.3*l+.1})`)
+  g.save();g.fillStyle=gr;poly(g,...pts);g.fill();g.clip()
+  g.strokeStyle=`rgba(215,238,245,${.5*l})`;g.lineWidth=Math.max(.8,top[2]*.03);g.beginPath()
+  for(let i=0;i<3;i++){const u=hash(s*13+i,7)-.5,v=hash(s*7+i,3)*.9-.55;line2(g,P(x+u*rx-.25*rx,FY,z+v*rz),P(x+u*rx+.05*rx,FY,z+v*rz))}
+  g.stroke();g.restore()
+  far.sort((p,q)=>p[0]-q[0])
+  g.strokeStyle=`rgba(170,210,220,${.35*l})`;g.lineWidth=Math.max(.7,top[2]*.03);g.beginPath();path(g,far);g.stroke()
+ }
+ // green ooze glows a little, so it shows even away from the light
+ function slime(g,x,z,r,s){
+  const l=Math.max(.45,lit(x,z)),blob=(rr,y)=>{const p=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2,w=1+.22*Math.sin(3*a+s*4)+.12*Math.sin(5*a+s);p.push(P(x+Math.cos(a)*rr*w,y,z+Math.sin(a)*rr*w*.8))}return p}
+  g.fillStyle=dim([96,128,26],l,.92);poly(g,...blob(r,FY+.01));g.fill()
+  g.fillStyle=dim([150,190,44],l,.9);poly(g,...blob(r*.55,FY+.02));g.fill()
+  const k=P(x,FY,z)[2]
+  g.fillStyle=dim([214,240,120],l,.9)
+  for(let i=0;i<3;i++){const p=P(x+(hash(s,i)-.5)*r,FY+.03,z+(hash(i,s)-.5)*r*.8);g.beginPath();g.arc(p[0],p[1],Math.max(.6,k*.035*(1+i%2)),0,7);g.fill()}
+ }
+ // loose stones along the foot of the wall and in the corners
+ function rubble(g){
+  for(let i=0;i<34;i++){
+   const x=i<22?-8+31*hash(i,11):(i&1?-3.2:COLS+.6)+2.6*hash(i,12),z=i<22?ZW+.4+1.6*hash(i,13):ROWS+.4+2.4*hash(i,14),s=.1+.22*hash(i,15)
+   const l=lit(x,z);if(l<.04)continue
+   const p=[];for(let j=0;j<6;j++){const a=j/6*Math.PI*2+hash(i,j),w=.75+.4*hash(j,i);p.push(P(x+Math.cos(a)*s*w,FY+s*.5*(1+Math.sin(a))*.6,z+Math.sin(a)*s*w*.8))}
+   g.fillStyle=dim(STONE.map(v=>v*1.25),l*1.1);g.strokeStyle=INK2;g.lineWidth=Math.max(.6,p[0][2]*.03);poly(g,...p);g.fill();g.stroke()
+  }
+ }
+ // free standing round columns with a stone serpent coiled up each one
+ function column(g,x,z,tall){
+  const rad=.62,pr=.86,l0=lit(x,z)*1.2,ys=FY+.55,yt=FY+tall,lw=Math.max(.8,P(x,FY,z)[2]*.04),sx=x>CX?x-pr:x+pr
+  g.strokeStyle=INK2;g.lineWidth=lw
+  g.fillStyle=dim(STONE,l0*.5);poly(g,P(sx,ys,z-pr),P(sx,ys,z+pr),P(sx,FY,z+pr),P(sx,FY,z-pr));g.fill();g.stroke()
+  g.fillStyle=dim(STONE,l0*.85);poly(g,P(x-pr,ys,z+pr),P(x+pr,ys,z+pr),P(x+pr,FY,z+pr),P(x-pr,FY,z+pr));g.fill();g.stroke()
+  g.fillStyle=dim(STONE.map(v=>v*1.15),l0);poly(g,P(x-pr,ys,z-pr),P(x+pr,ys,z-pr),P(x+pr,ys,z+pr),P(x-pr,ys,z+pr));g.fill();g.stroke()
+  const a=P(x-rad,ys,z),b=P(x+rad,ys,z),out=[P(x-rad,yt,z)]
+  for(let i=0;i<=10;i++){const t=-Math.PI/2+Math.PI*i/10;out.push(P(x+rad*Math.sin(t),ys,z+rad*Math.cos(t)))}
+  out.push(P(x+rad,yt,z))
+  const gr=g.createLinearGradient(a[0],a[1],b[0],b[1])
+  gr.addColorStop(0,dim(STONE,l0*.3));gr.addColorStop(.3,dim(STONE,l0*1.05));gr.addColorStop(.62,dim(STONE,l0*.62));gr.addColorStop(1,dim(STONE,l0*.2))
+  g.fillStyle=gr;poly(g,...out);g.fill();g.stroke()
+  // flutes
+  g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=lw;g.beginPath()
+  for(const t of [-1,-.5,0,.5,1])line2(g,P(x+rad*Math.sin(t),ys+.15,z+rad*Math.cos(t)),P(x+rad*Math.sin(t),yt,z+rad*Math.cos(t)))
+  g.stroke()
+  // the coiled serpent: only the turns on the near side of the column show
+  const runs=[];let run=[]
+  for(let i=0;i<=150;i++){
+   const t=i/40,th=t*Math.PI*2-1.3,y=ys+.55+t*1.5;if(y>yt-.45)break
+   if(Math.cos(th)>-.05)run.push([P(x+rad*1.06*Math.sin(th),y,z+rad*1.06*Math.cos(th)),th]);else if(run.length){runs.push(run);run=[]}
+  }
+  if(run.length)runs.push(run)
+  const k=P(x,ys+3,z)[2]
+  for(const rn of runs){
+   g.strokeStyle=INK2;g.lineWidth=.3*k+lw*2;g.beginPath();path(g,rn.map(p=>p[0]));g.stroke()
+   g.lineWidth=.3*k
+   for(let i=1;i<rn.length;i++){
+    g.strokeStyle=dim([92,112,104],l0*(.25+.95*Math.max(0,Math.cos(rn[i][1]+.8))));g.beginPath();line2(g,rn[i-1][0],rn[i][0]);g.stroke()
+   }
+  }
+  // a broken column ends in a jagged top, seen from above
+  if(tall<10){
+   const top=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2;top.push(P(x+Math.cos(a)*rad,yt+.32*hash(i,Math.round(x*3+z)),z+Math.sin(a)*rad))}
+   g.fillStyle=dim(STONE.map(v=>v*1.2),l0*1.1);g.strokeStyle=INK2;g.lineWidth=lw;poly(g,...top);g.fill();g.stroke()
+   g.strokeStyle='rgba(0,0,0,.35)';g.beginPath();for(let i=0;i<3;i++){const a=hash(i,7)*6.3;line2(g,P(x,yt+.15,z),P(x+Math.cos(a)*rad*.8,yt+.15,z+Math.sin(a)*rad*.8))}g.stroke()
+  }
+ }
+ // bones, skulls and a rib cage lying about
+ function props(g,want){
+  for(const [x,z,len,a] of BONES)if(want(z))bone(g,x,z,len,a)
+  for(const [x,z,s,rot] of SKULLS)if(want(z))skull(g,x,z,s,rot)
+  if(want(19.8))ribs(g,12.2,19.8,.3)
+ }
+ function bone(g,x,z,len,a){
+  const l=Math.max(.3,lit(x,z)),h=FY+.06,c=Math.cos(a)*len/2,s=Math.sin(a)*len/2,e1=P(x-c,h,z-s),e2=P(x+c,h,z+s)
+  const k=(e1[2]+e2[2])/2,t=.075*k,dx=e2[0]-e1[0],dy=e2[1]-e1[1],m=Math.hypot(dx,dy)||1,nx=-dy/m*t*.6,ny=dx/m*t*.6,ink=Math.max(.8,k*.02)
+  const draw=(w,r)=>{g.lineWidth=w;g.beginPath();line2(g,e1,e2);g.stroke();g.beginPath();for(const e of [e1,e2])for(const sd of [1,-1]){g.moveTo(e[0]+nx*sd+r,e[1]+ny*sd);g.arc(e[0]+nx*sd,e[1]+ny*sd,r,0,7)}g.fill()}
+  g.strokeStyle=g.fillStyle=INK2;draw(t*1.3+ink*2,t*.8+ink)
+  g.strokeStyle=g.fillStyle=dim(BONE,l);draw(t*1.3,t*.8)
+  g.strokeStyle=dim([150,138,112],l);g.lineWidth=t*.45;g.beginPath();line2(g,[e1[0]+t*.25,e1[1]+t*.3],[e2[0]+t*.25,e2[1]+t*.3]);g.stroke()
+ }
+ function skull(g,x,z,s,rot){
+  const l=Math.max(.35,lit(x,z)),p=P(x,FY+s*.42,z),k=p[2]*s,ink=Math.max(1,k*.06)
+  g.save();g.translate(p[0],p[1]);g.rotate(rot);g.scale(k,k)
+  const shape=()=>{g.beginPath();g.moveTo(-.43,.15);g.arc(0,-.1,.5,2.62,.52);g.lineTo(.3,.3);g.lineTo(.25,.47);g.lineTo(-.25,.47);g.lineTo(-.3,.3);g.closePath()}
+  const gr=g.createRadialGradient(-.18,-.3,.05,0,0,.75);gr.addColorStop(0,dim([240,232,210],l*1.1));gr.addColorStop(1,dim([138,126,102],l))
+  shape();g.fillStyle=gr;g.fill();g.lineWidth=ink/k*1.6;g.strokeStyle=INK2;g.stroke()
+  g.fillStyle='#100d0a'
+  for(const sd of [-1,1]){g.beginPath();g.ellipse(sd*.19,-.02,.15,.13,sd*.25,0,7);g.fill()}
+  g.beginPath();g.moveTo(-.06,.21);g.lineTo(.06,.21);g.lineTo(0,.09);g.closePath();g.fill()
+  g.strokeStyle='#100d0a';g.lineWidth=ink/k;g.beginPath();g.moveTo(-.22,.37);g.lineTo(.22,.37)
+  for(const tx of [-.15,-.05,.05,.15]){g.moveTo(tx,.31);g.lineTo(tx,.45)}
+  g.stroke();g.restore()
+ }
+ function ribs(g,x,z,a){
+  const l=Math.max(.35,lit(x,z)),ca=Math.cos(a),sa=Math.sin(a),W=(u,v,h)=>P(x+u*ca-v*sa,FY+.05+h,z+u*sa+v*ca)
+  const lines=[[W(-.55,0,0),W(.55,0,0)]]
+  for(let i=0;i<5;i++){const u=-.34+i*.16;for(const sd of [1,-1]){const p=[];for(let j=0;j<=6;j++){const t=j/6;p.push(W(u+.12*Math.sin(t*Math.PI)-.08*t,sd*(.04+.38*Math.sin(t*Math.PI*.85)),.2*Math.sin(t*Math.PI)))}lines.push(p)}}
+  const k=P(x,FY,z)[2],w=Math.max(1,.05*k),ink=Math.max(.8,k*.02)
+  for(const [st,lwid] of [[INK2,w+ink*2],[dim(BONE,l),w]]){g.strokeStyle=st;g.lineWidth=lwid;g.beginPath();for(const p of lines)path(g,p);g.stroke()}
+ }
+
+ // the dais: a lip of capstones over two courses of blocks, and on top the board of square flagstones
+ function dais(g){
+  const a=P(0,0,ROWS),b=P(COLS,0,ROWS),c=P(COLS,FY,ROWS),d=P(0,FY,ROWS),t0=P(0,0,0),t1=P(COLS,0,0)
+  const lw=Math.max(1,kMid*.035),lip=-.26,mid=-.76,e=P(COLS,lip,ROWS),f=P(0,lip,ROWS)
+  let gr=g.createLinearGradient(0,a[1],0,d[1]);gr.addColorStop(0,css([62,76,81]));gr.addColorStop(1,css([28,36,40]))
   g.fillStyle=gr;poly(g,a,b,c,d);g.fill()
-  g.strokeStyle='rgba(66,38,18,.26)';g.lineWidth=Math.max(1,kMid*.05)
-  for(const y of [-.7,-1]){g.beginPath();const p=P(0,y,ROWS);g.moveTo(p[0],p[1]);for(let x=1;x<=COLS;x++){const q=P(x,y+(x%2?.04:-.03),ROWS);g.lineTo(q[0],q[1])}g.stroke()}
-  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647
-  for(let i=0;i<26;i++){
-   const p=P(rnd()*COLS,-.46-rnd()*(SLAB-.56),ROWS)
-   g.fillStyle=rnd()<.5?'rgba(255,226,190,.2)':'rgba(58,32,14,.25)'
-   g.beginPath();g.ellipse(p[0],p[1],p[2]*(.07+rnd()*.09),p[2]*(.045+rnd()*.05),0,0,7);g.fill()
+  for(let row=0;row<2;row++)for(let x=row?-.75:0;x<COLS;x+=1.5){
+   const h=hash(Math.round(x*2)+7,row+3);if(h>.3&&h<.7)continue
+   g.fillStyle=h<.3?'rgba(0,0,0,.18)':'rgba(200,225,230,.06)'
+   poly(g,P(Math.max(0,x),row?mid:lip,ROWS),P(Math.min(COLS,x+1.5),row?mid:lip,ROWS),P(Math.min(COLS,x+1.5),row?FY:mid,ROWS),P(Math.max(0,x),row?FY:mid,ROWS));g.fill()
   }
-  const e=P(COLS,-.28,ROWS),f=P(0,-.28,ROWS)
-  g.fillStyle='#7cbd45';poly(g,a,b,e,f);g.fill()
-  g.fillStyle='#68a83a';g.beginPath();g.moveTo(f[0],f[1])
-  for(let i=0;i<COLS*3;i++){
-   const x=i/3,q=P(x+1/6,-.4-(i%3===1?.1:0)-(i%2)*.04,ROWS),n=P(x+1/3,-.28,ROWS)
-   g.lineTo(q[0],q[1]);g.lineTo(n[0],n[1])
+  gr=g.createLinearGradient(0,a[1],0,f[1]);gr.addColorStop(0,css([108,125,130]));gr.addColorStop(1,css([72,86,91]))
+  g.fillStyle=gr;poly(g,a,b,e,f);g.fill()
+  g.strokeStyle='rgba(3,6,7,.85)';g.lineWidth=lw;g.beginPath()
+  for(const y of [lip,mid])line2(g,P(0,y,ROWS),P(COLS,y,ROWS))
+  for(let x=2.5;x<COLS;x+=2.5)line2(g,P(x,0,ROWS),P(x,lip,ROWS))
+  for(let row=0;row<2;row++)for(let x=row?.75:1.5;x<COLS;x+=1.5)line2(g,P(x,row?mid:lip,ROWS),P(x,row?FY:mid,ROWS))
+  g.stroke()
+  // ooze running down from the lip
+  for(const [x,len,w] of [[2.1,.62,.16],[2.5,.35,.1],[9.3,.8,.14],[13.6,.5,.12]]){
+   const p=P(x,lip+.02,ROWS+.01),q=P(x,lip-len,ROWS+.01),k=p[2],ww=w*k
+   g.fillStyle='rgba(150,190,44,.85)';g.beginPath();g.moveTo(p[0]-ww,p[1]);g.lineTo(p[0]+ww,p[1]);g.lineTo(q[0]+ww*.35,q[1]);g.arc(q[0],q[1],ww*.55,0,Math.PI);g.closePath();g.fill()
+   g.fillStyle='rgba(214,240,120,.7)';g.beginPath();g.arc(q[0]-ww*.15,q[1]-ww*.1,ww*.18,0,7);g.fill()
   }
-  g.closePath();g.fill()
-  const t0=P(0,0,0),t1=P(COLS,0,0)
-  g.fillStyle='#9bcf5b';poly(g,t0,t1,b,a);g.fill()
-  g.fillStyle='#acdb6b';g.beginPath()
-  for(let r=0;r<ROWS;r++)for(let col=r%2;col<COLS;col+=2){
-   const p=[P(col,0,r),P(col+1,0,r),P(col+1,0,r+1),P(col,0,r+1)]
-   g.moveTo(p[0][0],p[0][1]);for(let k=1;k<4;k++)g.lineTo(p[k][0],p[k][1]);g.closePath()
+  g.strokeStyle='rgba(205,228,232,.5)';g.lineWidth=lw;g.beginPath();line2(g,a,b);g.stroke()
+  // the top: dark grout, then the flagstones over it
+  g.fillStyle='#172023';poly(g,t0,t1,b,a);g.fill()
+  const gw=.04,hiP=[],loP=[],specL=[],specD=[],cracks=[],chips=[],tk=P(CX,0,ROWS/2)[2]
+  for(let r=0;r<ROWS;r++)for(let col=0;col<COLS;col++){
+   const h=hash(col*7+1,r*13+5),h2=hash(col*3+31,r*5+17),h3=hash(col+101,r*11+3)
+   const ed=Math.hypot((col+.5-CX)/CX,(r+.5-ROWS/2)/(ROWS/2)),tone=((col+r)&1?1:.93)*(.96+.07*h)*(1-.16*ed*ed)
+   const base=[122+6*(h2-.5),134,138-6*(h2-.5)].map(v=>v*tone)
+   const q=[P(col+gw,0,r+gw),P(col+1-gw,0,r+gw),P(col+1-gw,0,r+1-gw),P(col+gw,0,r+1-gw)]
+   // each slab is a little lighter toward its far left corner, where the light comes from
+   const sg=g.createLinearGradient(q[0][0],q[0][1],q[2][0],q[2][1]);sg.addColorStop(0,css(base.map(v=>v*1.07)));sg.addColorStop(1,css(base.map(v=>v*.93)))
+   g.fillStyle=sg;poly(g,...q);g.fill()
+   hiP.push([q[3],q[0],q[1]]);loP.push([q[1],q[2],q[3]])
+   for(let s=0;s<4;s++){const u=hash(col*4+s,r+77),v=hash(r*4+s,col+91),p=P(col+.12+u*.76,0,r+.12+v*.76);(s&1?specD:specL).push([p[0],p[1],p[2]*(.02+.025*hash(s,col*r))])}
+   if(h3<.07){const pts=[[col+.1+h*.8,r+gw]];for(let s=1;s<4;s++)pts.push([pts[s-1][0]+(hash(col+s,r)-.5)*.35,pts[s-1][1]+.18+hash(r+s,col)*.12]);cracks.push(pts.map(([u,v])=>P(u,0,v)))}
+   if(h3>.93){const u=col+gw,v=r+gw;chips.push([P(u,0,v),P(u+.16,0,v),P(u,0,v+.16)])}
   }
-  g.fill()
-  gr=g.createLinearGradient(t0[0],t0[1],b[0],b[1]);gr.addColorStop(0,'rgba(255,255,225,.18)');gr.addColorStop(1,'rgba(20,70,20,.08)')
-  g.fillStyle=gr;poly(g,t0,t1,b,a);g.fill()
-  g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=Math.max(1,kMid*.05);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()
-  if(cfg.mode===3){
-   g.fillStyle='rgba(30,70,15,.22)'
-   for(const i of ROCKS){const x=i%COLS,z=(i/COLS)|0;poly(g,P(x+.1,0,z+.18),P(x+1.12,0,z+.18),P(x+1.12,0,z+1.14),P(x+.1,0,z+1.14));g.fill()}
+  g.lineWidth=Math.max(.6,lw*.8)
+  g.strokeStyle='rgba(215,236,240,.2)';g.beginPath();for(const p of hiP)path(g,p);g.stroke()
+  g.strokeStyle='rgba(0,0,0,.32)';g.beginPath();for(const p of loP)path(g,p);g.stroke()
+  g.fillStyle='rgba(215,236,240,.13)';g.beginPath();for(const [x,y,r] of specL){g.moveTo(x+r,y);g.arc(x,y,r,0,7)}g.fill()
+  g.fillStyle='rgba(0,0,0,.2)';g.beginPath();for(const [x,y,r] of specD){g.moveTo(x+r,y);g.arc(x,y,r,0,7)}g.fill()
+  g.fillStyle='#172023';g.beginPath();for(const p of chips){g.moveTo(p[0][0],p[0][1]);g.lineTo(p[1][0],p[1][1]);g.lineTo(p[2][0],p[2][1]);g.closePath()}g.fill()
+  g.strokeStyle='rgba(4,8,9,.6)';g.lineWidth=Math.max(.6,lw*.7);g.beginPath();for(const p of cracks)path(g,p);g.stroke()
+  // moss in the joints, thickest toward the edges
+  const moss=[[],[],[]]
+  for(let r=0;r<=ROWS;r++)for(let col=0;col<=COLS;col++){
+   const edge=Math.min(col,COLS-col,r,ROWS-r),h=hash(col*17+3,r*29+11);if(h>(edge<1?.5:edge<2?.18:.03))continue
+   for(let s=0;s<5;s++){const u=(hash(col+s*7,r)-.5)*.3,v=(hash(r+s*5,col)-.5)*.3,p=P(col+u,0,r+v);moss[s%3].push([p[0],p[1],p[2]*(.03+.035*hash(s,col+r))])}
   }
+  ;[[52,86,40],[74,112,48],[110,150,62]].forEach((c,i)=>{g.fillStyle=css(c,.9);g.beginPath();for(const [x,y,r] of moss[i]){g.moveTo(x+r,y);g.arc(x,y,r,0,7)}g.fill()})
+  g.strokeStyle='rgba(205,228,232,.22)';g.lineWidth=lw;g.beginPath();line2(g,t0,t1);g.stroke()
  }
  const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]}
  const tint=(c,t,to)=>'rgb('+c.map((v,i)=>Math.round(v+(to[i]-v)*t))+')'
@@ -1317,7 +1603,8 @@ function snake(){
   if(shake>0&&!reduced){shx=(Math.random()-.5)*shake*9;shy=(Math.random()-.5)*shake*7}
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H)
   g.setTransform(dpr,0,0,dpr,shx*dpr,shy*dpr)
-  g.drawImage(layer,0,0,W,H)
+  const shift=shx||shy?`translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)`:''
+  if(shift!==bgShift){bgShift=shift;bgc.style.transform=shift}
   if(cfg.mode===1)portal(g)
   sh.setTransform(dpr/3,0,0,dpr/3,0,0);sh.clearRect(0,0,W,H);sh.fillStyle='#000';sh.beginPath()
   const shadow=(x,z,r,k=1)=>{const p=P(wrapX(x+.11),0,wrapZ(z+.14)),rx=r*p[2]*k;sh.moveTo(p[0]+rx,p[1]);sh.ellipse(p[0],p[1],rx,rx*.8,0,0,7)}
@@ -1385,6 +1672,11 @@ function snake(){
   if(cfg.mode===3)for(const i of ROCKS){const x=i%COLS,z=(i/COLS)|0;items.push({d:P(x+.5,.37,z+.5)[3],kind:'rock',c:x,z})}
   sh.fill()
   g.globalAlpha=.22;g.drawImage(shade,0,0,W,H);g.globalAlpha=1
+  if(cfg.mode===3){
+   g.fillStyle='rgba(0,0,0,.3)';g.beginPath()
+   for(const i of ROCKS){const x=i%COLS,z=(i/COLS)|0,q=[P(x+.1,0,z+.18),P(x+1.12,0,z+.18),P(x+1.12,0,z+1.14),P(x+.1,0,z+1.14)];path(g,q);g.closePath()}
+   g.fill()
+  }
   items.sort((a,b)=>b.d-a.d)
   for(const it of items){
    if(it.kind==='slice')slice(g,it)
@@ -1525,16 +1817,24 @@ function snake(){
  }
  function cube(g,c,z){
   const x0=c+.07,x1=c+.93,z0=z+.07,z1=z+.93,h=.74
-  const A=P(x0,h,z0),B=P(x1,h,z0),C=P(x1,h,z1),D=P(x0,h,z1),E=P(x0,0,z1),Fr=P(x1,0,z1),G=P(x1,0,z0),Hb=P(x0,0,z0)
-  g.fillStyle='#8a92a3'
-  if(c+.5<CX-.01){poly(g,B,C,Fr,G);g.fill()}else if(c+.5>CX+.01){poly(g,A,D,E,Hb);g.fill()}
-  let gr=g.createLinearGradient(0,D[1],0,E[1]);gr.addColorStop(0,'#9aa2b2');gr.addColorStop(1,'#717a8c');g.fillStyle=gr;poly(g,D,C,Fr,E);g.fill()
-  gr=g.createLinearGradient(0,A[1],0,D[1]);gr.addColorStop(0,'#cdd3dd');gr.addColorStop(1,'#b2b9c6');g.fillStyle=gr;poly(g,A,B,C,D);g.fill()
-  g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=Math.max(1,C[2]*.045);g.beginPath();g.moveTo(D[0],D[1]);g.lineTo(C[0],C[1]);g.stroke()
-  if((c+z)%2===0){
-   const m=[P(x0+.22,h,z0+.28),P(x0+.44,h,z0+.47),P(x0+.38,h,z0+.7)]
-   g.strokeStyle='rgba(70,78,96,.38)';g.lineWidth=Math.max(.8,C[2]*.03);g.beginPath();g.moveTo(m[0][0],m[0][1]);g.lineTo(m[1][0],m[1][1]);g.lineTo(m[2][0],m[2][1]);g.stroke()
-  }
+  const A=P(x0,h,z0),B=P(x1,h,z0),C=P(x1,h,z1),D=P(x0,h,z1),E=P(x0,0,z1),Fr=P(x1,0,z1),G=P(x1,0,z0),Hb=P(x0,0,z0),lw=Math.max(1,C[2]*.045)
+  g.lineJoin='round';g.strokeStyle=INK2;g.lineWidth=lw;g.fillStyle='#4c473d'
+  if(c+.5<CX-.01){poly(g,B,C,Fr,G);g.fill();g.stroke()}else if(c+.5>CX+.01){poly(g,A,D,E,Hb);g.fill();g.stroke()}
+  let gr=g.createLinearGradient(0,D[1],0,E[1]);gr.addColorStop(0,'#8e8671');gr.addColorStop(1,'#575143');g.fillStyle=gr;poly(g,D,C,Fr,E);g.fill();g.stroke()
+  gr=g.createLinearGradient(A[0],A[1],C[0],C[1]);gr.addColorStop(0,'#d3caad');gr.addColorStop(1,'#a39a80');g.fillStyle=gr;poly(g,A,B,C,D);g.fill();g.stroke()
+  g.strokeStyle='rgba(255,246,220,.5)';g.lineWidth=lw*.8;g.beginPath();line2(g,D,C);g.stroke()
+  g.strokeStyle='rgba(70,60,44,.6)';g.lineWidth=Math.max(.8,C[2]*.03);g.beginPath()
+  if((c+z)%2===0)path(g,[P(x0+.22,h,z0+.28),P(x0+.44,h,z0+.47),P(x0+.38,h,z0+.7)])
+  else path(g,[P(x1-.18,h,z0+.2),P(x1-.36,h,z0+.38),P(x1-.3,h,z0+.55),P(x1-.46,h,z0+.66)])
+  g.stroke()
+  // moss creeping over the near edge
+  const k=C[2],u=hash(c,z)
+  g.fillStyle='#4f7a2e';g.beginPath()
+  for(let i=0;i<4;i++){const p=P(x0+.15+.2*i+.08*u,h,z1-.03);const r=k*(.05+.035*((i+c+z)%3));g.moveTo(p[0]+r,p[1]);g.arc(p[0],p[1],r,0,7)}
+  g.fill()
+  g.fillStyle='#78a843';g.beginPath()
+  for(let i=0;i<3;i++){const p=P(x0+.22+.2*i+.08*u,h,z1-.07);const r=k*.035;g.moveTo(p[0]+r,p[1]);g.arc(p[0],p[1],r,0,7)}
+  g.fill()
  }
 
  let last=performance.now(),raf=0
@@ -1599,7 +1899,7 @@ function snake(){
   b.onpointerdown=e=>{e.preventDefault();steer(d)}
   b.onclick=e=>{if(e.detail===0)steer(d)}
  })
- root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{cfg.mode=+b.dataset.mode;store();ready();paintLayer();syncMenu();sfx.click()})
+ root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{cfg.mode=+b.dataset.mode;store();ready();syncMenu();sfx.click()})
  root.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{cfg.speed=+b.dataset.speed;store();ready();syncMenu();sfx.click()})
  root.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{cfg.skin=+b.dataset.skin;dropCache();store();syncMenu();sfx.click()})
  $('.go').onclick=()=>{audio();ready();setState('ready');sfx.click()}
@@ -1609,7 +1909,7 @@ function snake(){
  const onHide=()=>{if(document.hidden)pause()}
  document.addEventListener('visibilitychange',onHide)
  window.addEventListener('keydown',onKey)
- const ro=new ResizeObserver(fit);ro.observe(stage)
+ const ro=new ResizeObserver(fit);ro.observe(stage);ro.observe(root)
  function cleanup(){cancelAnimationFrame(raf);window.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onHide);ro.disconnect()}
 
  showSound();ready();setState('menu');syncMenu();fit()
