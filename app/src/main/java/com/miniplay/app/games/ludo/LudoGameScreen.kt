@@ -24,8 +24,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -44,12 +44,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
@@ -63,8 +63,9 @@ import com.miniplay.app.core.ui.components.PrimaryButton
 import com.miniplay.app.core.ui.modifier.bounceClick
 import kotlinx.coroutines.flow.SharedFlow
 
-private val GOLD = Color(0xFFFFC53D)
-private val CIRCLE_BTN = Color(0xFF3C4EA8)
+private val GOLD = LudoColors.gold
+private val INDIGO = LudoColors.indigo
+private val INK = LudoColors.ink
 
 @Composable
 fun LudoGameScreen(
@@ -85,74 +86,70 @@ fun LudoGameScreen(
             .background(Brush.verticalGradient(listOf(LudoColors.bgTop, LudoColors.bgBottom))),
     ) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
-            // Top bar.
+            // Top bar — light theme, white circular icon buttons.
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 CircleButton(onClick = onMenu) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.game_back), tint = Color.White)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.game_back), tint = INK)
                 }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("👑", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        stringResource(R.string.ludo_title),
+                        "👑 " + stringResource(R.string.ludo_title),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Black,
-                        color = GOLD,
+                        color = INDIGO,
                     )
                 }
                 CircleButton(onClick = onPause, enabled = state.winner == null) {
-                    Icon(Icons.Rounded.Pause, contentDescription = stringResource(R.string.game_pause), tint = Color.White)
+                    Icon(Icons.Rounded.Pause, contentDescription = stringResource(R.string.game_pause), tint = INK)
                 }
             }
 
-            // Top players: Red (left), Green (right) — each with its own dice.
+            // Top seats: Red (left), Green (right).
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                PlayerPanel(state, LudoColor.RED, onRoll, Modifier.weight(1f))
-                PlayerPanel(state, LudoColor.GREEN, onRoll, Modifier.weight(1f))
+                SeatChip(state, LudoColor.RED, mirrored = false, onRoll = onRoll, modifier = Modifier.weight(1f))
+                SeatChip(state, LudoColor.GREEN, mirrored = true, onRoll = onRoll, modifier = Modifier.weight(1f))
             }
 
-            // Board inside a raised frame.
+            // Board inside a raised navy frame.
             Box(Modifier.fillMaxWidth().weight(1f).padding(10.dp), contentAlignment = Alignment.Center) {
                 Box(
                     Modifier
                         .fillMaxWidth()
                         .widthIn(max = 460.dp)
                         .aspectRatio(1f)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(Color(0xFF2A3B86))
-                        .padding(7.dp),
+                        .shadow(16.dp, RoundedCornerShape(22.dp), clip = false)
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(Brush.verticalGradient(listOf(LudoColors.boardFrame, LudoColors.boardFrameDark)))
+                        .padding(9.dp),
                 ) {
                     LudoBoardView(
                         state = state,
                         moveAnims = moveAnims,
                         onTokenTap = onTokenTap,
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(10.dp)),
                     )
                 }
             }
 
-            // Bottom players: Blue (left), Yellow (right) — each with its own dice.
+            // Bottom seats: Blue (left), Yellow (right).
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                PlayerPanel(state, LudoColor.BLUE, onRoll, Modifier.weight(1f))
-                PlayerPanel(state, LudoColor.YELLOW, onRoll, Modifier.weight(1f))
+                SeatChip(state, LudoColor.BLUE, mirrored = false, onRoll = onRoll, modifier = Modifier.weight(1f))
+                SeatChip(state, LudoColor.YELLOW, mirrored = true, onRoll = onRoll, modifier = Modifier.weight(1f))
             }
 
-            // Slim turn prompt — the dice now live in each player's panel.
-            Text(
-                turnPrompt(state),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-                color = Color.White.copy(alpha = 0.9f),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(vertical = 12.dp),
+            // Status pill — the current turn and what to do.
+            StatusPill(
+                state = state,
+                modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 12.dp),
             )
         }
 
@@ -167,78 +164,233 @@ private fun CircleButton(onClick: () -> Unit, enabled: Boolean = true, content: 
     Box(
         Modifier
             .size(44.dp)
+            .shadow(6.dp, CircleShape, clip = false)
             .clip(CircleShape)
-            .background(CIRCLE_BTN)
+            .background(Color.White)
+            .border(1.dp, Color(0xFFE9ECF4), CircleShape)
             .alpha(if (enabled) 1f else 0.5f)
             .then(if (enabled) Modifier.bounceClick(onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) { content() }
 }
 
+/**
+ * A white pill seat chip (web ".seat"): a circular tinted portrait, the player's
+ * name and four progress dots, plus that player's die. The active player's chip
+ * gets an indigo ring and its die glows gold.
+ */
 @Composable
-private fun PlayerPanel(state: LudoUiState, color: LudoColor, onRoll: () -> Unit, modifier: Modifier = Modifier) {
+private fun SeatChip(
+    state: LudoUiState,
+    color: LudoColor,
+    mirrored: Boolean,
+    onRoll: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val game = state.game ?: return
     val active = color in game.players
     val isCurrent = active && color == game.currentColor && state.winner == null
     val seat = state.seats.firstOrNull { it.color == color }
     val isBot = seat?.isBot ?: false
     val home = if (active) game.tokensHome(color) else 0
-    val c = LudoColors.of(color)
+    val hue = LudoColors.of(color)
 
-    Row(
-        modifier
-            .alpha(if (active) 1f else 0.4f)
-            .clip(RoundedCornerShape(14.dp))
-            .background(Brush.horizontalGradient(listOf(c, LudoColors.dark(color))))
-            .then(if (isCurrent) Modifier.border(3.dp, GOLD, RoundedCornerShape(14.dp)) else Modifier)
-            .padding(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Box(
-                Modifier.size(38.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.92f))
-                    .border(2.dp, LudoColors.dark(color), CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("👤", style = MaterialTheme.typography.titleMedium)
-            }
-            if (isCurrent) {
-                Text("👑", style = MaterialTheme.typography.labelMedium, modifier = Modifier.align(Alignment.TopStart).offset(x = (-6).dp, y = (-10).dp))
-            }
+    // Soft indigo ring pulse on the active chip.
+    val infinite = rememberInfiniteTransition(label = "seat")
+    val ringAlpha by infinite.animateFloat(
+        0.10f, 0.28f,
+        infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Reverse),
+        label = "ring",
+    )
+
+    val portrait: @Composable () -> Unit = {
+        Box(
+            Modifier
+                .size(38.dp)
+                .clip(CircleShape)
+                .background(LudoColors.light(color))
+                .border(2.5.dp, if (isCurrent) INDIGO else hue, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(if (isBot) "🤖" else "👤", style = MaterialTheme.typography.titleMedium)
         }
-        Spacer(Modifier.size(8.dp))
-        Column(Modifier.weight(1f)) {
+    }
+    val info: @Composable () -> Unit = {
+        Column(horizontalAlignment = if (mirrored) Alignment.End else Alignment.Start) {
             Text(
                 stringResource(colorNameRes(color)),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = INK,
                 maxLines = 1,
             )
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("🏠 $home/4", style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.95f))
-                if (active) {
-                    Text(
-                        if (isBot) "CPU" else "You",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color.White.copy(alpha = 0.7f),
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                modifier = Modifier.padding(top = 3.dp),
+            ) {
+                repeat(4) { i ->
+                    Box(
+                        Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(if (i < home) hue else Color.Transparent)
+                            .border(1.5.dp, hue, CircleShape),
                     )
                 }
             }
         }
-        // Each player's own dice sits beside their home — only the current
-        // player's is bright and animated, and only a human's is tappable.
+    }
+    val die: @Composable () -> Unit = {
         if (active) {
-            Spacer(Modifier.size(6.dp))
             PanelDice(
                 face = if (isCurrent) state.diceFace else 1,
                 rolling = isCurrent && state.diceRolling,
                 active = isCurrent,
                 enabled = isCurrent && state.canRoll,
-                color = LudoColors.of(color),
-                darkColor = LudoColors.dark(color),
                 onRoll = onRoll,
             )
+        }
+    }
+
+    Row(
+        modifier
+            .height(60.dp)
+            .alpha(if (active) 1f else 0.5f)
+            .shadow(6.dp, RoundedCornerShape(22.dp), clip = false)
+            .clip(RoundedCornerShape(22.dp))
+            .background(Color.White)
+            .then(
+                if (isCurrent) Modifier.border(2.5.dp, INDIGO.copy(alpha = 0.35f + ringAlpha), RoundedCornerShape(22.dp))
+                else Modifier.border(1.dp, Color(0xFFE9ECF4), RoundedCornerShape(22.dp)),
+            )
+            .padding(horizontal = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (mirrored) {
+            die()
+            Spacer(Modifier.weight(1f))
+            info()
+            portrait()
+        } else {
+            portrait()
+            info()
+            Spacer(Modifier.weight(1f))
+            die()
+        }
+    }
+}
+
+/**
+ * A per-seat die. The current player's die glows gold (web ".die:enabled") and
+ * tumbles while rolling; idle players' dice rest dimmed at 1.
+ */
+@Composable
+private fun PanelDice(
+    face: Int,
+    rolling: Boolean,
+    active: Boolean,
+    enabled: Boolean,
+    onRoll: () -> Unit,
+) {
+    val infinite = rememberInfiniteTransition(label = "dice")
+    val spin by infinite.animateFloat(
+        0f, 360f,
+        infiniteRepeatable(tween(420, easing = LinearEasing), RepeatMode.Restart),
+        label = "spin",
+    )
+    val tilt by infinite.animateFloat(
+        -16f, 16f,
+        infiniteRepeatable(tween(150, easing = LinearEasing), RepeatMode.Reverse),
+        label = "tilt",
+    )
+    // Breathing glow invites the current human to tap their die.
+    val glow by infinite.animateFloat(
+        1f, 1.1f,
+        infiniteRepeatable(tween(900, easing = LinearEasing), RepeatMode.Reverse),
+        label = "glow",
+    )
+    val pop by animateFloatAsState(
+        if (rolling) 1.16f else 1f,
+        spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "pop",
+    )
+    Box(
+        Modifier
+            .size(50.dp)
+            .then(if (enabled) Modifier.bounceClick(onClick = onRoll) else Modifier),
+        contentAlignment = Alignment.Center,
+    ) {
+        // Gold glow plate behind the enabled die.
+        if (enabled) {
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .graphicsLayer { scaleX = glow; scaleY = glow }
+                    .clip(RoundedCornerShape(13.dp))
+                    .background(Color(0xFFFFF1BC))
+                    .border(2.dp, GOLD, RoundedCornerShape(13.dp)),
+            )
+        }
+        Box(
+            Modifier
+                .graphicsLayer {
+                    if (rolling) {
+                        rotationZ = spin
+                        rotationX = tilt
+                    }
+                    scaleX = pop
+                    scaleY = pop
+                    cameraDistance = 16f * density
+                }
+                .alpha(if (active) 1f else 0.5f),
+            contentAlignment = Alignment.Center,
+        ) {
+            DieFace(face, Modifier.size(34.dp))
+        }
+    }
+}
+
+/** The white status pill: a coloured dot, the turn text and a small hint. */
+@Composable
+private fun StatusPill(state: LudoUiState, modifier: Modifier = Modifier) {
+    val game = state.game ?: return
+    val hue = LudoColors.of(game.currentColor)
+    Row(
+        modifier
+            .shadow(6.dp, RoundedCornerShape(22.dp), clip = false)
+            .clip(RoundedCornerShape(22.dp))
+            .background(Color.White)
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        Box(
+            Modifier
+                .size(11.dp)
+                .clip(CircleShape)
+                .background(hue)
+                .border(3.dp, hue.copy(alpha = 0.25f), CircleShape),
+        )
+        Spacer(Modifier.size(10.dp))
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                turnPrompt(state),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = INK,
+                textAlign = TextAlign.Center,
+            )
+            val hint = turnHint(state)
+            if (hint.isNotEmpty()) {
+                Text(
+                    hint,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = LudoColors.inkMuted,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }
@@ -258,77 +410,23 @@ private fun turnPrompt(state: LudoUiState): String {
     }
 }
 
+/** A short secondary instruction under the turn text, like the web status hint. */
+@Composable
+private fun turnHint(state: LudoUiState): String {
+    val game = state.game ?: return ""
+    return when {
+        state.winner != null || state.animating -> ""
+        game.phase == LudoPhase.AWAIT_ROLL && state.isCurrentHuman -> stringResource(R.string.ludo_roll_dice)
+        game.phase == LudoPhase.AWAIT_MOVE && state.isCurrentHuman -> stringResource(R.string.ludo_tap_piece)
+        else -> ""
+    }
+}
+
 private fun colorNameRes(color: LudoColor): Int = when (color) {
     LudoColor.RED -> R.string.ludo_color_red
     LudoColor.GREEN -> R.string.ludo_color_green
     LudoColor.YELLOW -> R.string.ludo_color_yellow
     LudoColor.BLUE -> R.string.ludo_color_blue
-}
-
-/**
- * A compact per-player die shown inside a [PlayerPanel]. The current player's
- * die is bright, gold-ringed and (for a human) pulses to invite a tap and
- * tumbles while rolling; idle players' dice rest dimmed at 1.
- */
-@Composable
-private fun PanelDice(
-    face: Int,
-    rolling: Boolean,
-    active: Boolean,
-    enabled: Boolean,
-    color: Color,
-    darkColor: Color,
-    onRoll: () -> Unit,
-) {
-    val infinite = rememberInfiniteTransition(label = "dice")
-    val spin by infinite.animateFloat(
-        0f, 360f,
-        infiniteRepeatable(tween(420, easing = LinearEasing), RepeatMode.Restart),
-        label = "spin",
-    )
-    val tilt by infinite.animateFloat(
-        -16f, 16f,
-        infiniteRepeatable(tween(150, easing = LinearEasing), RepeatMode.Reverse),
-        label = "tilt",
-    )
-    // A gentle breathing pulse invites the current human to tap their die.
-    val pulse by infinite.animateFloat(
-        1f, 1.12f,
-        infiniteRepeatable(tween(640, easing = LinearEasing), RepeatMode.Reverse),
-        label = "pulse",
-    )
-    // Bounce/pop when a roll settles.
-    val pop by animateFloatAsState(
-        if (rolling) 1.18f else 1f,
-        spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
-        label = "pop",
-    )
-    val scale = pop * if (enabled && !rolling) pulse else 1f
-    Box(
-        Modifier
-            .size(46.dp)
-            .graphicsLayer {
-                if (rolling) {
-                    rotationZ = spin
-                    rotationX = tilt
-                }
-                scaleX = scale
-                scaleY = scale
-                cameraDistance = 16f * density
-            }
-            .clip(RoundedCornerShape(11.dp))
-            .background(Brush.radialGradient(listOf(lerp(color, Color.White, 0.30f), darkColor)))
-            .border(
-                if (active) 2.5.dp else 1.5.dp,
-                if (active) GOLD else Color.White.copy(alpha = 0.45f),
-                RoundedCornerShape(11.dp),
-            )
-            .alpha(if (active) 1f else 0.5f)
-            .then(if (enabled) Modifier.bounceClick(onClick = onRoll) else Modifier),
-        contentAlignment = Alignment.Center,
-    ) {
-        DieFace(face, Modifier.size(32.dp))
-    }
 }
 
 /** A 3D-looking die face: beveled ivory cube with raised, shaded pips. */
