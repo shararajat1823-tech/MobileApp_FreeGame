@@ -930,7 +930,7 @@ function ludo(match){
    <button class="icon help" aria-label="How to play">${icon('help')}</button>
   </div>`)
  const board=find('.board'),status=find('.turn')
- const captureMs=reduced?0:1500
+ const captureMs=2000
  const ninja=new Image()
  if(!reduced)ninja.src='./ninja.png'
  board.style.setProperty('--capture-time',captureMs+'ms')
@@ -1065,7 +1065,7 @@ function ludo(match){
   const hits=[],target=index(players[turn],v)
   if(v<=50&&!safe.includes(target))pieces.forEach((row,t)=>{
    if(t!==turn)row.forEach((u,j)=>{
-    if(u>=0&&u<=50&&index(players[t],u)===target)hits.push([t,j])
+    if(u>=0&&u<=50&&index(players[t],u)===target)hits.push([t,j,u])
    })
   })
   return hits
@@ -1140,9 +1140,31 @@ function ludo(match){
   ludoDie(cube,die,!reduced,()=>wait(resolveRoll,reduced?0:210))
  }
 
+ // Both directions use the pawn's own track, including its start and yard slot.
+ function walkPawn(t,i,from,to,done){
+  const pawn=pawns[t][i],returning=to===-1
+  const direction=returning?-1:1
+  const stepMs=returning?100:150
+  const timing=returning?'ease-in-out':'linear'
+  function step(p){
+   const ms=reduced?0:(p===-1?180:stepMs)
+   pawn.style.transition='left '+ms+'ms '+timing+',top '+ms+'ms '+timing
+   place(pawn,point(players[t],p,i))
+   if(!returning)note(365+(p-from)*42,.07)
+   wait(()=>{
+    if(p!==to)return step(p+direction)
+    pawn.style.transition=''
+    if(returning)pawn.className='pawn yard'
+    done()
+   },ms)
+  }
+  step(reduced?to:from+direction)
+ }
+
  function captureScene([x,y],taken){
   if(reduced){
    note(310)
+   wait(()=>advance(true),180)
    return
   }
   const scene=document.createElement('div')
@@ -1163,24 +1185,29 @@ function ludo(match){
   place(scene,[x,y])
   board.classList.add('capturing')
   board.append(scene)
-  const scale=board.clientWidth/600
   // The third pose makes contact halfway through the scene.
   const impact=captureMs/2
   later(()=>{note(310);later(()=>note(180),120)},impact)
   for(const [t,j] of taken){
-   const captured=pawns[t][j],[tx,ty]=point(players[t],-1,j)
-   const origin='translate(-50%,-50%) translate('+(x-tx)*scale+'px,'+(y-ty)*scale+'px)'
+   const captured=pawns[t][j]
    captured.className='pawn returning'
-   captured.animate([
-    {transform:origin+' scale(1.18)'},
-    {transform:origin+' translateY(-28%) rotate(25deg) scale(.92)',offset:.23},
-    {transform:origin+' rotate(16deg) scale(.88)',offset:.36},
-    {transform:'translate(-50%,-50%)'}
-   ],{delay:impact,duration:captureMs*.46,fill:'backwards',easing:'ease-in-out'})
+   place(captured,[x,y])
+   captured.firstElementChild.animate([
+    {transform:'scale(1.18)'},
+    {transform:'translateY(-28%) rotate(25deg) scale(.92)',offset:.35},
+    {transform:'none'}
+   ],{delay:impact,duration:460,fill:'backwards',easing:'ease-in-out'})
   }
-  later(()=>{
+  wait(()=>{
    board.classList.remove('capturing')
    scene.remove()
+   let remaining=taken.length
+   for(const [t,j,progress] of taken){
+    walkPawn(t,j,progress,-1,()=>{
+     remaining--
+     if(!remaining)advance(true)
+    })
+   }
   },captureMs)
  }
 
@@ -1190,34 +1217,26 @@ function ludo(match){
   const k=players[turn],a=pieces[turn],from=a[i],v=destination(i)
   board.querySelector('.landing')?.remove()
   pending=i;save();phase='moving';legal=[];draw(i)
-  const pawn=pawns[turn][i],stepMs=reduced?0:150
+  const pawn=pawns[turn][i]
   pawn.lastChild.className='';pawn.lastChild.textContent=''
   pawn.style.display='flex';pawn.className='pawn travelling';pawn.style.transform='translate(-50%,-50%)'
   place(pawn,point(k,from,i))
-  function step(p){
-   pawn.style.transition='left '+stepMs+'ms linear,top '+stepMs+'ms linear'
-   place(pawn,point(k,p,i));note(365+(p-from)*42,.07)
-   wait(()=>p===v?land():step(p+1),stepMs)
-  }
   function land(){
-   pawn.style.transition='';a[i]=v
+   a[i]=v
    const taken=victims(v)
    taken.forEach(([t,j])=>pieces[t][j]=-1)
    if(taken.length)message=playerEvent(mode||bot()?' captures!':' capture!')
    else if(v===56)message={text:'Pawn home!'}
    draw()
-   if(taken.length){
-    captureScene(point(k,v,i),taken)
-    wait(()=>advance(true),captureMs||180)
-    return
-   }else if(v===56||from<0){
+   if(taken.length)return captureScene(point(k,v,i),taken)
+   if(v===56||from<0){
     burst(point(k,v,i),12);note(660);later(()=>note(880),100)
     if(v===56&&!reduced)pawn.animate([{scale:1},{scale:1.65,offset:.35},{scale:1}],550)
    }
    if(a.every(u=>u===56))return victory()
    wait(()=>advance(die===6||v===56),v===56?720:180)
   }
-  wait(()=>step(reduced?v:from+1),20)
+  wait(()=>walkPawn(turn,i,from,v,land),20)
  }
 
  function victory(){
