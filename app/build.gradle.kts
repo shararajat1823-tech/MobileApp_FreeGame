@@ -69,6 +69,39 @@ android {
     }
 }
 
+// The games in the app are the website's games: web/index.html (and the files it loads)
+// is copied into the APK's assets on every build, so the app always matches gameweplay.com.
+abstract class CopyWebGames : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val webFiles: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = outputDir.get().asFile.resolve("web")
+        out.deleteRecursively()
+        out.mkdirs()
+        webFiles.files.forEach { it.copyTo(out.resolve(it.name), overwrite = true) }
+    }
+}
+
+val copyWebGames = tasks.register<CopyWebGames>("copyWebGames") {
+    webFiles.from(
+        rootProject.file("web/index.html"),
+        rootProject.file("web/ludo-dice.wav"),
+        rootProject.file("web/ninja.png"),
+    )
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(copyWebGames, CopyWebGames::outputDir)
+    }
+}
+
 // Room: write the generated schema out so migrations can be reviewed in code review.
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")

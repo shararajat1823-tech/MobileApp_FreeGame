@@ -25,3 +25,7 @@
     public static **[] values();
     public static ** valueOf(java.lang.String);
 }
+
+# --- Web games ---
+# The WebView calls these bridge methods from JavaScript by name.
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }

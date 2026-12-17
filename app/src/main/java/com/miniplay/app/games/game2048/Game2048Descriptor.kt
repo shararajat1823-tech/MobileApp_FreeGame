@@ -3,6 +3,7 @@ package com.miniplay.app.games.game2048
 import androidx.compose.runtime.Composable
 import com.miniplay.app.R
 import com.miniplay.app.core.game.GameDescriptor
+import com.miniplay.app.core.web.WebGameScreen
 import com.miniplay.app.domain.model.GameCategory
 import com.miniplay.app.domain.model.GameDifficulty
 import com.miniplay.app.domain.model.GameIds
@@ -25,5 +26,5 @@ object Game2048Descriptor : GameDescriptor {
     )
 
     @Composable
-    override fun Screen(onExit: () -> Unit) = Game2048Screen(onExit)
+    override fun Screen(onExit: () -> Unit) = WebGameScreen("2048", onExit)
 }

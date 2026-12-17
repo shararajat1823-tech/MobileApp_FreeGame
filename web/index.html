@@ -1438,7 +1438,11 @@ try{records=JSON.parse(localStorage.miniPlay||'{}')}catch{}
 function reset(){timers.forEach(clearTimeout);timers=[];document.onvisibilitychange=null;ended=false}
 function later(fn,t){timers.push(setTimeout(()=>{if(!ended)fn()},t))}
 function btn(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(parent!==area||!ended)action()};parent.append(b);return b}
+/* Android app bridge: when the page runs inside the MiniPlay app, home goes back to the app and results are saved there. */
+const inApp=()=>!!window.MiniPlayApp
+function appResult(o){try{if(inApp())MiniPlayApp.result(JSON.stringify(Object.assign({game:current},o)))}catch{}}
 function home(){
+ if(inApp()){try{MiniPlayApp.exit();return}catch{}}
  reset();main.innerHTML='<header><h1>Game<span style="color:#b79aff">WePlay</span></h1><small>10 games</small></header><div class=list></div>'
  games.forEach(([name,icon,type],i)=>{
  let b=btn(main.lastChild,'',()=>play(i));b.className='card';b.style.setProperty('--c',['#424786','#245f51','#8f5228','#793e75','#903e58'][i%5])
@@ -1597,6 +1601,7 @@ function memory(){
  }
  function win(){
   done=true;elapsed=now();clearInterval(tick)
+  appResult({score:Math.max(0,deck.length/2*100-12*(moves-deck.length/2)),won:true,ms:elapsed,diff:deck.length<=12?0:deck.length<=20?1:2})
   const old=bestFor(),newBest=!old||elapsed<old.time,pairs=deck.length/2
   store.best[sizeKey()]={time:old?Math.min(old.time,elapsed):elapsed,moves:old&&Number.isFinite(old.moves)?Math.min(old.moves,moves):moves}
   store.wins++;store.streak++;store.bestStreak=Math.max(store.bestStreak,store.streak);store.pending=false;save()
@@ -1764,6 +1769,7 @@ function puzzle(){
  }
  function win(){
   elapsed=now();setState('won');board.classList.add('won')
+  appResult({score:moves,won:true,ms:elapsed,diff:n<=3?0:n===4?1:2})
   const old=bestOf(),newBest=!old||elapsed<old.time
   store.best[n]={time:old?Math.min(old.time,elapsed):elapsed,moves:old?Math.min(old.moves,moves):moves};save()
   if(records[current]==null||moves<records[current]){records[current]=moves;try{localStorage.miniPlay=JSON.stringify(records)}catch{}}
@@ -2099,6 +2105,7 @@ function tic(){
   const s=store.stats,sc=store.score[store.mode],before=badges().filter(x=>x[2]>=x[3]).length
   if(who)sc[who==='X'?0:1]++
   s.games++
+  appResult({score:who==='X'?1:0,won:cpu()?(who?who==='X':null):null,diff:cpu()?store.diff:1})
   let gain=0
   if(cpu()){
    const r=who==='X'?0:who==='O'?1:2;s.by[store.diff][r]++
@@ -2432,6 +2439,7 @@ function reaction(){
   clearT()
   const r=run,m=r.mode,t=r.times,avg=t.length?Math.round(mean(t)):null
   const score=avg==null?null:m==='rush'?avg+100*r.miss+50*r.mistakes:m==='trap'?avg+100*r.mistakes:avg
+  if(score!=null)appResult({score,won:true,diff:1})
   const prev=S.hist[m].slice()
   S.games++;S.plays[m]++
   let nb=false
@@ -2481,6 +2489,7 @@ function reaction(){
  }
  async function share(text){
   const url='https://gameweplay.com/reaction-test/'
+  if(inApp()){try{MiniPlayApp.share(text+' '+url);return}catch{}}
   try{if(navigator.share){await navigator.share({title:'Reaction Test',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+' '+url);toast('Result copied. Paste it anywhere!')}catch{toast('Sharing is not available in this browser')}
  }
@@ -2638,6 +2647,7 @@ function merge(){
  function promptGame(kind){
   const won=kind==='win',restart=kind==='restart'
   const title=won?'You reached 2048!':restart?'Restart game?':'Game over'
+  if(!restart)appResult({score,won})
   dialog.innerHTML='<h2 id="tile-title">'+title+'</h2><p></p>'
   dialog.querySelector('p').textContent=restart?'Your current board will be cleared.':'Score '+score+' · Best '+records[current]
   btn(dialog,won?'Keep playing':restart?'Restart':'Play again',()=>{
@@ -2907,6 +2917,7 @@ function mines(){
  }
  function lose(hit){
   lostAt=hit;elapsed=now();state='lost';clearInterval(tick)
+  appResult({score:0,won:false,ms:elapsed,diff:store.level})
   store.streak=0;store.pending=false;save()
   draw();hud();board.classList.remove('lost');void board.offsetWidth;board.classList.add('lost')
   say('Boom! Tap Undo for a second chance.','lose','💥')
@@ -2914,6 +2925,7 @@ function mines(){
  }
  function win(){
   elapsed=now();state='won';clearInterval(tick)
+  appResult({score:Math.max(1,(store.level+1)*1000-Math.round(elapsed/1000)),won:true,ms:elapsed,diff:store.level})
   mines_.forEach(j=>flags.add(j))
   const old=store.best[store.level],newBest=old==null||elapsed<old
   if(newBest)store.best[store.level]=elapsed
@@ -3201,7 +3213,7 @@ function tap(){
 
  // ---------- results ----------
  function end(title){
-  const r=run;if(r.state==='over')return;r.state='over';r.targets.slice().forEach(removeT);field.classList.remove('slow')
+  const r=run;if(r.state==='over')return;r.state='over';appResult({score:r.score,diff:{easy:0,normal:1,hard:2}[r.diff]});r.targets.slice().forEach(removeT);field.classList.remove('slow')
   banner(title,title==="Time's up!"?'go':'bad');tone(392,.15,'triangle',.05);tone(262,.3,'triangle',.05,.15)
   const k=r.mode+'-'+r.diff,prev=S.best[k]??null,nb=r.score>0&&(prev==null||r.score>prev)
   if(nb)S.best[k]=r.score
@@ -3236,6 +3248,7 @@ function tap(){
  }
  async function share(text){
   const url='https://gameweplay.com/tap-challenge/'
+  if(inApp()){try{MiniPlayApp.share(text+' '+url);return}catch{}}
   try{if(navigator.share){await navigator.share({title:'Tap Challenge',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+' '+url);toast('Result copied. Paste it anywhere!')}catch{toast('Sharing is not available in this browser')}
  }
@@ -3812,6 +3825,7 @@ function snake(){
  function finishRun(hit,kind){crashed=hit;setState('dead');deathAt=time;finishRun.kind=kind}
  function over(kind){
   setState('over')
+  appResult({score,won:kind==='win'?true:null})
   const isBest=score>cfg.best[cfg.mode]
   if(isBest)cfg.best[cfg.mode]=score
   records[current]=Math.max(records[current]||0,...cfg.best)
@@ -4845,6 +4859,7 @@ function brick(){
   }
  }
  function gameOver(){
+  appResult({score:g.score,won:false})
   const newBest=g.score>=S.best&&g.score>0
   dialog.innerHTML=`<h2>Game over</h2><div class="center">${newBest?'<span class="badge">New best score!</span>':''}</div>
    <div class="grid2" style="margin-top:12px"><div>Score<b>${g.score}</b></div><div>Best score<b>${S.best}</b></div><div>Level reached<b>${g.level}</b></div><div>Best combo<b>×${S.bestCombo}</b></div></div>
@@ -5742,6 +5757,7 @@ function ludo(match){
  }
 
  function victory(){
+  appResult({score:1,won:mode?null:turn===0})
   phase='won';message=playerEvent(mode||bot()?' wins!':' win!');draw()
   try{localStorage.removeItem(key)}catch{}
   burst([300,300],58)

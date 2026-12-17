@@ -3,6 +3,7 @@ package com.miniplay.app.games.ludo
 import androidx.compose.runtime.Composable
 import com.miniplay.app.R
 import com.miniplay.app.core.game.GameDescriptor
+import com.miniplay.app.core.web.WebGameScreen
 import com.miniplay.app.domain.model.GameCategory
 import com.miniplay.app.domain.model.GameDifficulty
 import com.miniplay.app.domain.model.GameIds
@@ -25,5 +26,5 @@ object LudoDescriptor : GameDescriptor {
     )
 
     @Composable
-    override fun Screen(onExit: () -> Unit) = LudoScreen(onExit)
+    override fun Screen(onExit: () -> Unit) = WebGameScreen("ludo", onExit)
 }
