@@ -921,6 +921,105 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 }
 @media (max-height:720px){#mem .sub{display:none}#mem section{--bw:min(100%,480px,calc(max(230px,100dvh - 460px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * var(--c) / var(--r)))}}
 @media (prefers-reduced-motion:reduce){#mem .mc .in{transition:none}#mem .mc.done.just .in,#mem .mc.miss .in,#mem .cards.mix .card,#mem .msg.pop{animation:none}}
+/* Minesweeper */
+#mine{
+ position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;color:#f1efff;
+ padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+ font-family:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;
+ background:radial-gradient(60% 30% at 50% 0%,#241c63 0%,transparent 70%),radial-gradient(50% 30% at 100% 100%,#1c1a5a77 0%,transparent 70%),linear-gradient(#11102e,#0b0a22 70%,#0d0c28);
+}
+#mine section{--bw:min(100%,470px,max(280px,100dvh - 510px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+ width:100%;max-width:500px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(9px,1.4dvh,14px)}
+#mine svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#mine svg.fill{fill:currentColor;stroke:none}
+#mine button{font-family:inherit;color:inherit}
+#mine .glass{background:linear-gradient(160deg,#ffffff11,#ffffff05);border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff14,0 8px 22px #0005}
+#mine .top{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+#mine .top button{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 18px 0 14px;border-radius:16px;font-size:17px;font-weight:750}
+#mine .top .retry{padding:0 18px}
+#mine h1{margin:0;font-size:clamp(24px,7vw,38px);font-weight:850;letter-spacing:-.6px;white-space:nowrap;min-width:0}
+#mine .sub{margin:-2px 0 0;min-height:0;color:#c9c4e8;font-size:15px}
+#mine .stats,#mine .foot,#mine .acts{width:min(100%,480px)}
+#mine .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#mine .stats>div{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px;border-radius:18px;text-align:left}
+#mine .stats svg{width:30px;height:30px}
+#mine .stats .ml svg{color:#ff4f6b}#mine .stats .tm svg{color:#3ee08f}#mine .stats .bs svg{color:#ffc23a}
+#mine small{margin:0;font-size:12.5px;color:#c3badf;font-weight:600;white-space:nowrap}
+#mine .stats b,#mine .foot b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+#mine .seg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;padding:4px;border-radius:99px;width:min(100%,390px)}
+#mine .seg button{min-height:44px;border-radius:99px;font-size:18px;font-weight:750;background:none;border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 8px}
+#mine .seg button.on{background:linear-gradient(135deg,#8b5cff,#6a3df0);border-color:#c7b0ff99;box-shadow:inset 0 1px 0 #ffffff44,0 0 18px #7b4dff77}
+#mine .mode svg{width:24px;height:24px}#mine .mode .fl svg{color:#ff4f6b}
+#mine .diff{background:none;border:0;box-shadow:none;padding:0;gap:10px}
+#mine .diff button{min-height:42px;background:#ffffff0c;border:1px solid #ffffff1a;font-size:17px}
+#mine .note{width:min(100%,480px);display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:0 16px;border-radius:99px;font-size:17px;font-weight:750;
+ color:#ffcf7a;background:linear-gradient(90deg,#3a2a1a,#2e2318 50%,#3a2a1a);border:1px solid #d9953a88;box-shadow:0 0 16px #d9953a33}
+#mine .note.info{color:#cfc4ff;background:linear-gradient(90deg,#272263,#1f1b52);border-color:#8b6bff77;box-shadow:0 0 16px #7b4dff33}
+#mine .note.win{color:#b6ffd9;background:linear-gradient(90deg,#123d33,#0f3029);border-color:#3ee08f88;box-shadow:0 0 18px #3ee08f44}
+#mine .note.lose{color:#ffc2cc;background:linear-gradient(90deg,#4a1726,#35121d);border-color:#ff4f6b88;box-shadow:0 0 18px #ff4f6b44}
+#mine .note.pop{animation:minePop .3s ease-out}
+@keyframes minePop{from{transform:scale(.95);opacity:.6}}
+#mine .note .ic{font-size:20px}
+#mine .board{width:var(--bw);aspect-ratio:1;padding:min(3.2%,14px);border-radius:24px;background:linear-gradient(160deg,#1c1b47,#151439);
+ border:1px solid #6b5cff55;box-shadow:inset 0 1px 0 #ffffff12,0 0 24px #5a4dff33,0 20px 40px #0007;touch-action:manipulation}
+#mine .grid{display:grid;width:100%;height:100%;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:var(--g,4px)}
+#mine .t{min-height:0;padding:0;border:0;border-radius:var(--r,9px);display:grid;place-items:center;font-size:var(--fs,20px);font-weight:850;line-height:1;
+ background:linear-gradient(160deg,#3d3c7a,#2e2d66);box-shadow:inset 0 1px 0 #ffffff26,inset 0 -3px 6px #0003,0 3px 6px #0005;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#mine .t:not(.o):hover{background:linear-gradient(160deg,#4a4890,#36357a)}
+#mine .t.o{background:#1d1c45;box-shadow:inset 0 1px 3px #0005;cursor:default}
+#mine .t.o.n0{background:#1a1940}
+#mine .t svg{width:58%;height:58%}
+#mine .t.f{background:linear-gradient(160deg,#4d3f7e,#3a3170);box-shadow:inset 0 1px 0 #ffffff26,0 0 10px #ff4f6b33,0 3px 6px #0005}
+#mine .t.f svg{color:#ff4f6b;filter:drop-shadow(0 0 4px #ff2f55aa)}
+#mine .t.f.pl svg{animation:mineFlag .25s ease-out}
+@keyframes mineFlag{from{transform:scale(.3) rotate(-20deg)}}
+#mine .t.o.new{animation:mineOpen .25s ease-out both;animation-delay:calc(var(--d,0) * 18ms)}
+@keyframes mineOpen{from{transform:scale(.7);opacity:.3}}
+#mine .n1{color:#5ec8ff}#mine .n2{color:#4ee08a}#mine .n3{color:#ff5f9e}#mine .n4{color:#c77dff}#mine .n5{color:#ff9a3d}#mine .n6{color:#3ee0d0}#mine .n7{color:#fff}#mine .n8{color:#aab}
+#mine .t.m{background:#2a1530}#mine .t.m svg,#mine .t.boom svg{color:#ff4f6b;width:72%;height:72%}
+#mine .t.boom{background:radial-gradient(circle,#ff5a6e,#a3142f);box-shadow:0 0 18px #ff2f55}
+#mine .t.boom svg{color:#fff}
+#mine .t.bad{background:#2a1530;color:#ff8899}
+#mine .t.hint{animation:mineHint .45s ease-in-out 4 alternate}
+@keyframes mineHint{to{box-shadow:0 0 0 3px #ffd45a,0 0 18px #ffcc4d;background:linear-gradient(160deg,#6a5a2a,#4a3f1e)}}
+#mine .board.won .t.f{background:linear-gradient(160deg,#1f6a55,#14503f);box-shadow:0 0 12px #3ee08f88}
+#mine .board.won .t.f svg{color:#b6ffd9;filter:drop-shadow(0 0 4px #3ee08f)}
+#mine .board.lost{animation:mineShake .4s ease-in-out}
+@keyframes mineShake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+#mine .acts{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+#mine .acts button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:18px;font-size:18px;font-weight:750;padding:0 8px;position:relative;white-space:nowrap}
+#mine .acts .ng{background:linear-gradient(135deg,#8b5cff,#6a3df0);border:1px solid #c7b0ff99;box-shadow:inset 0 1px 0 #ffffff44,0 0 18px #7b4dff77}
+#mine .acts .ng svg{width:24px;height:24px}
+#mine .acts em{position:absolute;top:-7px;right:8px;min-width:22px;height:22px;border-radius:11px;background:#ffd45a;color:#3a2300;font-style:normal;font-size:13px;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #0006}
+#mine .acts button:disabled{opacity:.45}
+#mine .foot{display:grid;grid-template-columns:repeat(3,1fr);border-radius:22px;padding:12px 4px}
+#mine .foot>div{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
+#mine .foot>div+div{border-left:1px solid #ffffff1c}
+#mine .foot svg{width:30px;height:30px}
+#mine .foot .wr svg{color:#8b7bff}#mine .foot .gp svg{color:#b48aff}#mine .foot .sk svg{color:#ffb02e}
+#mine dialog{width:min(88vw,360px);border:1px solid #8b6bff66;border-radius:26px;padding:22px;color:#f1efff;text-align:center;
+ background:linear-gradient(160deg,#251c66,#13103c);box-shadow:0 0 40px #6d4cff55,0 24px 60px #000a}
+#mine dialog::backdrop{background:#05031acc;backdrop-filter:blur(4px)}
+#mine dialog h2{margin:4px 0 8px;font-size:26px}
+#mine dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#mine dialog .row div{padding:10px;border-radius:16px;background:#ffffff10;border:1px solid #ffffff1c}
+#mine dialog .row b{display:block;font-size:22px}
+#mine dialog p{min-height:0;margin:6px 0;color:#c9c2ee}
+#mine dialog .badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#ffd45a;color:#3a2300;font-weight:800;font-size:13px}
+#mine dialog button{width:100%;margin-top:10px;min-height:50px;border-radius:14px;border:0;font-size:17px;font-weight:800;background:linear-gradient(135deg,#8b5cff,#6a3df0)}
+#mine dialog button.plain{background:#ffffff14;border:1px solid #ffffff22}
+#mine button:focus-visible{outline:2px solid #c9a8ff;outline-offset:2px}
+@media (max-width:420px){
+ #mine .top button{min-height:42px;font-size:15px;padding:0 13px 0 10px}#mine .top .retry{padding:0 14px}
+ #mine .stats{gap:7px}#mine .stats>div{gap:7px;padding:8px 4px}#mine .stats svg{width:24px;height:24px}#mine .stats b,#mine .foot b{font-size:19px}#mine small{font-size:11.5px}
+ #mine .seg button{font-size:16px;min-height:42px}#mine .diff button{min-height:38px;font-size:15px}
+ #mine .note{font-size:15px;min-height:40px}
+ #mine .acts{gap:8px}#mine .acts button{font-size:15.5px;min-height:50px;gap:6px}#mine .acts svg{width:20px;height:20px}
+ #mine .foot svg{width:24px;height:24px}#mine .foot>div{gap:7px}
+ #mine .sub{font-size:13.5px}
+}
+@media (max-height:720px){#mine .sub{display:none}#mine section{--bw:min(100%,470px,max(280px,100dvh - 450px))}}
+@media (prefers-reduced-motion:reduce){#mine .t.o.new,#mine .t.f.pl svg,#mine .board.lost,#mine .t.hint,#mine .note.pop{animation:none}#mine .t.hint{outline:3px solid #ffd45a}}
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -949,7 +1048,7 @@ function home(){
 }
 function play(i,m=0){
  reset();current=i;mode=m;let [name,,,hint,start]=games[i]
- if(start===ludo||start===merge||start===snake||start===puzzle||start===tic||start===memory)return start()
+ if(start===ludo||start===merge||start===snake||start===puzzle||start===tic||start===memory||start===mines)return start()
  main.innerHTML='<header><button onclick="home()">‹ Home</button><h2>'+name+'</h2><button onclick="play(current,mode)">Retry</button></header><p>'+hint+'</p><div id=status>Ready</div><div id=area></div><footer></footer>'
  area=document.querySelector('#area');statusBar=document.querySelector('#status');foot=document.querySelector('footer');start()
 }
@@ -1930,21 +2029,238 @@ function merge(){
  showSound()
 }
 function mines(){
- options('Easy','Medium','Hard')
- let n=9+mode,N=n*n,count=[10,18,26][mode],bomb,flags=new Set,open=new Set,flag=false
- const near=i=>range(N).filter(j=>i!==j&&Math.abs(i%n-j%n)<=1&&Math.abs(Math.floor(i/n)-Math.floor(j/n))<=1)
- let c=grid(n,i=>{
- if(open.has(i))return
- if(flag){if(flags.has(i))flags.delete(i);else flags.add(i);c[i].textContent=flags.has(i)?'🚩':'';info();return}
- if(flags.has(i))return
- if(!bomb)bomb=new Set(shuffle(range(N).filter(j=>i!==j&&!near(i).includes(j))).slice(0,count))
- if(bomb.has(i)){bomb.forEach(j=>c[j].textContent='💣');return finish('Boom!')}
- function show(j){if(flags.has(j)||open.has(j))return;open.add(j);let adj=near(j),num=adj.filter(k=>bomb.has(k)).length;c[j].style.background='#15172d';c[j].textContent=num||'';if(!num)adj.forEach(show)}
- show(i);if(open.size===N-count)finish('Board cleared!')
- })
- area.style.gap='2px';c.forEach(b=>b.style.fontSize='15px')
- function info(){say((count-flags.size)+' mines left · '+(flag?'Flagging':'Revealing'))}
- btn(foot,'Switch mode 🚩',()=>{flag=!flag;info()});info()
+ const key='miniplay.mines.v1'
+ const I={
+  back:'M15 5l-7 7 7 7',
+  bomb:'M10.5 21a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM14.6 7.6l1.8-1.8 1.8 1.8-1.8 1.8zM17.6 5.4l1.4-1.4M19.4 7.4h1.6M17.4 2.4V4',
+  time:'M12 21a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM12 9.5v4l2.6 1.6M9.5 2.5h5M18.5 5.5 20 4',
+  trophy:'M7 3.5h10v5.5a5 5 0 0 1-10 0zM7 5.5H4a3.2 3.2 0 0 0 3.6 4.4M17 5.5h3a3.2 3.2 0 0 1-3.6 4.4M10.6 14h2.8v3.5h-2.8zM8 18h8v2.8H8z',
+  eye:'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  flag:'M6 21V3.5M6 4.5c3.5-1.8 6 1.8 12.5 0v8.5C12 14.8 9.5 11.2 6 13z',
+  flagF:'M5.5 21.5V3h1.8v.8c3.6-1.6 6.3 1.9 12.7.2v9.3c-6.4 1.8-9-1.8-12.7-.2v8.4z',
+  play:'M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z',
+  bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z',
+  undo:'M4 10a8 8 0 1 1 1.2 6M4 4v6h6',
+  target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12l8-8M16.5 4H20v3.5',
+  pad:'M7 6.5h10a4.5 4.5 0 0 1 4.4 5.4l-1 5a2.4 2.4 0 0 1-4.2 1L14.5 16h-5l-1.7 1.9a2.4 2.4 0 0 1-4.2-1l-1-5A4.5 4.5 0 0 1 7 6.5zM8 9.8v3.6M6.2 11.6h3.6M15.6 10.6h.01M17.6 12.6h.01',
+  flame:'M12 2.5c.8 3.2 5.8 5.4 5.8 11a5.8 5.8 0 0 1-11.6 0c0-2.8 1.4-4.5 2.7-5.5.1 1.7.9 2.9 2 3.4C10.3 8.3 10.7 5.2 12 2.5z',
+  x:'M6 6l12 12M18 6 6 18'
+ }
+ const svg=(d,c)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(c?' class="'+c+'"':'')+'><path d="'+I[d]+'"/></svg>'
+ const bombIcon='<svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><circle cx="11" cy="13" r="7"/><path d="M14.5 7.5l2-2 2 2-2 2z"/><circle cx="8.6" cy="10.6" r="1.6" fill="#fff8" /></svg>'
+ const LEVELS=[['Easy',9,10],['Medium',10,18],['Hard',11,26]]
+ main.innerHTML=`<div id="mine"><section>
+  <div class="top"><button class="glass home-b">${svg('back')}Home</button><h1>Minesweeper</h1><button class="glass retry">Retry</button></div>
+  <p class="sub">Reveal safe tiles. Use flag mode to mark mines.</p>
+  <div class="stats"><div class="glass ml">${bombIcon.replace('class="fill"','class="fill"')}<span><small>Mines Left</small><b>0</b></span></div>
+   <div class="glass tm">${svg('time')}<span><small>Time</small><b>00:00</b></span></div>
+   <div class="glass bs">${svg('trophy','fill')}<span><small>Best</small><b>--</b></span></div></div>
+  <div class="seg mode glass" style="--n:2" role="group" aria-label="Tap action"><button class="rv">${svg('eye')}Reveal</button><button class="fl">${svg('flagF','fill')}Flag</button></div>
+  <div class="seg diff" style="--n:3" role="group" aria-label="Difficulty">${LEVELS.map((l,k)=>`<button data-k="${k}">${l[0]}</button>`).join('')}</div>
+  <div class="note info" aria-live="polite"><span class="ic"></span><span class="tx"></span></div>
+  <div class="board"><div class="grid" role="grid" aria-label="Minefield"></div></div>
+  <div class="acts"><button class="ng">${svg('play','fill')}New Game</button><button class="glass ht">${svg('bulb')}Hint<em></em></button><button class="glass ud">${svg('undo')}Undo</button></div>
+  <div class="foot glass"><div class="wr">${svg('target')}<span><small>Win Rate</small><b>--</b></span></div>
+   <div class="gp">${svg('pad')}<span><small>Games Played</small><b>0</b></span></div>
+   <div class="sk">${svg('flame')}<span><small>Streak</small><b>0</b></span></div></div>
+  <dialog></dialog>
+ </section></div>`
+ const root=main.firstChild,find=s=>root.querySelector(s)
+ const grid=find('.grid'),board=find('.board'),note=find('.note'),dialog=find('dialog'),hintB=find('.ht'),undoB=find('.ud')
+ const [leftL,timeL,bestL]=root.querySelectorAll('.stats b'),[rateL,gamesL,streakL]=root.querySelectorAll('.foot b')
+ area=grid
+ const num=v=>Number.isSafeInteger(v)&&v>=0?v:0
+ let store={};try{store=JSON.parse(localStorage[key]||'{}')}catch{}
+ if(!store||typeof store!=='object')store={}
+ store={level:[0,1,2].includes(store.level)?store.level:1,games:num(store.games),wins:num(store.wins),streak:num(store.streak),
+  pending:store.pending===true,best:Array.isArray(store.best)?[0,1,2].map(k=>Number.isFinite(store.best[k])?store.best[k]:null):[null,null,null]}
+ const save=()=>{try{localStorage[key]=JSON.stringify(store)}catch{}}
+ const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.min(99,Math.floor(s/60))).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+ let n,N,count,mines_,opened,flags,state,flagMode=false,tiles,near,elapsed,startAt,tick,history,hints,counted
+ const now=()=>elapsed+(state==='play'&&!document.hidden?performance.now()-startAt:0)
+ const around=i=>near[i]
+ const value=i=>near[i].filter(j=>mines_.has(j)).length
+ function say(text,kind='',ic='⚠️'){
+  note.className='note '+kind;void note.offsetWidth;note.classList.add('pop')
+  note.querySelector('.ic').textContent=ic;note.querySelector('.tx').textContent=text
+ }
+ function hud(){
+  leftL.textContent=count-flags.size;timeL.textContent=fmt(now())
+  const b=store.best[store.level];bestL.textContent=b!=null?fmt(b):'--'
+  rateL.textContent=store.games?Math.round(store.wins/store.games*100)+'%':'--';gamesL.textContent=store.games;streakL.textContent=store.streak
+  hintB.querySelector('em').textContent=hints;hintB.disabled=!hints||state==='won'||state==='lost'
+  undoB.disabled=!history.length||state==='won'
+  find('.rv').classList.toggle('on',!flagMode);find('.fl').classList.toggle('on',flagMode)
+  root.querySelectorAll('.diff button').forEach(b=>b.classList.toggle('on',+b.dataset.k===store.level))
+ }
+ function status(){
+  if(state==='ready'&&mines_)say('Same board as before. Good luck!','info','🔁')
+  else if(state==='ready')say(flagMode?'Flag mode is on. Switch to Reveal to start.':'Tap any tile to start. The first tap is always safe.','info','👆')
+  else if(state==='play')say(flagMode?'Flag mode: tap tiles to mark mines':'Careful! '+Math.max(0,count-flags.size)+' mines left',flagMode?'info':'',flagMode?'🚩':'⚠️')
+ }
+ function setup(fresh){
+  clearInterval(tick);dialog.open&&dialog.close()
+  ;[,n,count]=LEVELS[store.level];N=n*n
+  near=range(N).map(i=>range(N).filter(j=>i!==j&&Math.abs(i%n-j%n)<=1&&Math.abs(Math.floor(i/n)-Math.floor(j/n))<=1))
+  if(fresh||!mines_||mines_.size!==count||[...mines_].some(j=>j>=N))mines_=null
+  opened=new Set;flags=new Set;state='ready';elapsed=0;history=[];hints=3;counted=false
+  board.classList.remove('won','lost')
+  grid.style.setProperty('--n',n)
+  tiles=range(N).map(i=>{
+   const t=document.createElement('button');t.className='t';t.setAttribute('aria-label','Hidden tile')
+   bindTile(t,i);return t
+  })
+  grid.replaceChildren(...tiles);fit();hud();status()
+ }
+ function fit(){
+  const w=grid.clientWidth/n
+  grid.style.setProperty('--fs',Math.round(w*.5)+'px');grid.style.setProperty('--r',Math.max(5,Math.round(w*.2))+'px');grid.style.setProperty('--g',Math.max(2,Math.round(w*.09))+'px')
+ }
+ const ro=new ResizeObserver(()=>n&&fit());ro.observe(grid)
+ function snapshot(){history.push({opened:[...opened],flags:[...flags],state,elapsed:now()});if(history.length>200)history.shift()}
+ function plant(first){
+  const safe=new Set([first,...near[first]])
+  mines_=new Set(shuffle(range(N).filter(j=>!safe.has(j))).slice(0,count))
+ }
+ function begin(){
+  state='play';startAt=performance.now()
+  if(!counted){counted=true;if(store.pending)store.streak=0;store.games++;store.pending=true;save()}
+  clearInterval(tick);tick=setInterval(()=>{if(!root.isConnected)return cleanup();timeL.textContent=fmt(now())},250)
+ }
+ function draw(fresh=new Set,origin=-1){
+  tiles.forEach((t,i)=>{
+   const o=opened.has(i),f=flags.has(i)
+   let cls='t',html='',label='Hidden tile'
+   if(o){const v=value(i);cls+=' o n'+v;html=v||'';label=v?v+' nearby':'Empty'}
+   else if(f){cls+=' f';html=svg('flagF','fill');label='Flagged'}
+   if(state==='lost'&&mines_.has(i)&&!f){cls+=' m';html=bombIcon;label='Mine'}
+   if(state==='lost'&&f&&!mines_.has(i)){cls+=' bad';html=svg('x');label='Wrong flag'}
+   if(state==='lost'&&i===lostAt){cls+=' boom'}
+   if(fresh.has(i)){cls+=o?' new':' pl'}
+   const sig=cls+'|'+html
+   if(t.dataset.k!==sig||fresh.has(i)){t.className=cls;t.innerHTML=html;t.dataset.k=sig}
+   if(fresh.has(i)&&origin>=0)t.style.setProperty('--d',Math.abs(i%n-origin%n)+Math.abs(Math.floor(i/n)-Math.floor(origin/n)))
+   t.setAttribute('aria-label',label)
+  })
+ }
+ let lostAt=-1
+ function flood(i,acc){
+  const stack=[i]
+  while(stack.length){
+   const j=stack.pop()
+   if(opened.has(j)||flags.has(j))continue
+   opened.add(j);acc.add(j)
+   if(!value(j))near[j].forEach(k=>{if(!opened.has(k)&&!mines_.has(k))stack.push(k)})
+  }
+ }
+ function reveal(i,origin=i){
+  if(state==='won'||state==='lost')return
+  if(!mines_)plant(i)
+  if(state==='ready')begin()
+  const fresh=new Set
+  let hit=-1
+  const targets=opened.has(i)?near[i].filter(j=>!opened.has(j)&&!flags.has(j)):[i]
+  for(const j of targets){if(mines_.has(j)){hit=j;break}flood(j,fresh)}
+  if(hit>=0)return lose(hit)
+  draw(fresh,origin);hud()
+  if(opened.size===N-count)return win()
+  status()
+ }
+ function act(i){
+  if(state==='won'||state==='lost')return
+  if(flagMode&&!opened.has(i))return toggleFlag(i)
+  if(flags.has(i))return
+  if(opened.has(i)){ // chord: open the neighbours once every nearby mine is flagged
+   const v=value(i),f=near[i].filter(j=>flags.has(j)).length,hidden=near[i].filter(j=>!opened.has(j)&&!flags.has(j))
+   if(!v||f!==v||!hidden.length)return
+  }
+  snapshot();reveal(i)
+ }
+ function toggleFlag(i){
+  if(opened.has(i)||state==='won'||state==='lost')return
+  if(state==='ready'&&!mines_){say('Reveal a tile first, then flag the mines.','info','👆');return}
+  snapshot()
+  if(flags.has(i))flags.delete(i);else flags.add(i)
+  draw(new Set([i]));hud();status()
+  try{navigator.vibrate&&navigator.vibrate(12)}catch{}
+ }
+ function bindTile(t,i){
+  let timer,long=false
+  t.onpointerdown=e=>{
+   if(e.button>0)return
+   long=false;clearTimeout(timer)
+   timer=setTimeout(()=>{long=true;if(!opened.has(i))toggleFlag(i)},420)
+  }
+  const stop=()=>clearTimeout(timer)
+  t.onpointerup=t.onpointerleave=t.onpointercancel=stop
+  t.onclick=e=>{if(long){long=false;e.preventDefault();return}act(i)}
+  t.oncontextmenu=e=>{e.preventDefault();clearTimeout(timer);if(!long)toggleFlag(i);long=false}
+ }
+ function lose(hit){
+  lostAt=hit;elapsed=now();state='lost';clearInterval(tick)
+  store.streak=0;store.pending=false;save()
+  draw();hud();board.classList.remove('lost');void board.offsetWidth;board.classList.add('lost')
+  say('Boom! Tap Undo for a second chance.','lose','💥')
+  try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch{}
+ }
+ function win(){
+  elapsed=now();state='won';clearInterval(tick)
+  mines_.forEach(j=>flags.add(j))
+  const old=store.best[store.level],newBest=old==null||elapsed<old
+  if(newBest)store.best[store.level]=elapsed
+  store.wins++;store.streak++;store.pending=false;save()
+  board.classList.add('won');draw();hud()
+  say('Board cleared! Great sweeping!','win','🎉')
+  setTimeout(()=>{
+   if(!root.isConnected||state!=='won')return
+   dialog.innerHTML=`<h2>Board cleared! 🎉</h2>${newBest?'<span class="badge">New best time</span>':''}
+    <div class="row"><div><small>Time</small><b>${fmt(elapsed)}</b></div><div><small>Level</small><b>${LEVELS[store.level][0]}</b></div></div>
+    <p>Best: ${fmt(store.best[store.level])} · Streak ${store.streak} · Win rate ${Math.round(store.wins/store.games*100)}%</p>
+    <button class="again">New Game</button><button class="plain">Close</button>`
+   dialog.querySelector('.again').onclick=()=>setup(true);dialog.querySelector('.plain').onclick=()=>dialog.close()
+   dialog.showModal()
+  },900)
+ }
+ function undo(){
+  const s=history.pop();if(!s||state==='won')return
+  const wasLost=state==='lost'
+  opened=new Set(s.opened);flags=new Set(s.flags);state=s.state;elapsed=s.elapsed;lostAt=-1
+  board.classList.remove('lost')
+  if(state==='play'){startAt=performance.now();clearInterval(tick);tick=setInterval(()=>{if(!root.isConnected)return cleanup();timeL.textContent=fmt(now())},250)}
+  if(wasLost){store.pending=true;save()}
+  draw();hud()
+  if(wasLost)say('Second chance! Pick another tile.','info','↩️');else status()
+ }
+ function hint(){
+  if(!hints||state==='won'||state==='lost')return
+  if(state==='ready'){say('Tap any tile to start. The first tap is always safe.','info','💡');return}
+  const wrong=[...flags].find(j=>!mines_.has(j))
+  let target,msgText
+  if(wrong!=null){target=wrong;msgText='This flag is wrong. There is no mine here.'}
+  else{
+   const safe=range(N).filter(j=>!opened.has(j)&&!flags.has(j)&&!mines_.has(j))
+   const edge=safe.filter(j=>near[j].some(k=>opened.has(k)))
+   target=pick(edge.length?edge:safe);msgText='This tile is safe. Revealing it for you.'
+  }
+  hints--;tiles[target].classList.remove('hint');void tiles[target].offsetWidth;tiles[target].classList.add('hint')
+  say(msgText,'info','💡');hud()
+  if(wrong==null)setTimeout(()=>{if(root.isConnected&&state==='play'&&!opened.has(target)){snapshot();reveal(target)}},700)
+  setTimeout(()=>tiles[target]&&tiles[target].classList.remove('hint'),1900)
+ }
+ function cleanup(){clearInterval(tick);ro.disconnect()}
+ document.onvisibilitychange=()=>{
+  if(state!=='play')return
+  if(document.hidden)elapsed+=performance.now()-startAt;else startAt=performance.now()
+ }
+ find('.home-b').onclick=()=>{cleanup();home()}
+ find('.retry').onclick=()=>setup(false)
+ find('.ng').onclick=()=>setup(true)
+ find('.rv').onclick=()=>{flagMode=false;hud();status()}
+ find('.fl').onclick=()=>{flagMode=true;hud();status()}
+ root.querySelectorAll('.diff button').forEach(b=>b.onclick=()=>{store.level=+b.dataset.k;save();setup(true)})
+ hintB.onclick=hint;undoB.onclick=undo
+ root.onkeydown=e=>{if(e.key==='f'||e.key==='F'){flagMode=!flagMode;hud();status()}}
+ setup(true)
 }
 function tap(){
  let score=0,combo=0,target,limit,expiry
