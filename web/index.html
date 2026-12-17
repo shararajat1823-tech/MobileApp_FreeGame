@@ -1133,6 +1133,131 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #bb.focus .arena{padding:6px 8px 8px;border-radius:16px}
 #bb.focus .bar{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){#bb .over .tap,#bb .hud b.bump,#bb .combo.pulse span{animation:none}#bb .stage.hurt::after{animation-duration:.01s}#bb .meter i{transition:none}}
+/* Reaction Test */
+#rx{--page:#101126;--cardc:#1c1d42;--card2:#24254A;--txt:#F8FAFF;--mut:#B9BBD7;--acc:#8B6DF5;--mint:#55E5C0;--pink:#FB618D;--gold:#FFC557;--sky:#5AB8FF;
+ position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;color:var(--txt);text-align:center;
+ padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+ font-family:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;
+ background:radial-gradient(80% 40% at 50% 0%,#272a6b 0%,transparent 70%),linear-gradient(var(--page),#0c0d20)}
+#rx section{width:100%;max-width:480px;margin:auto;display:flex;flex-direction:column;gap:clamp(8px,1.6dvh,12px)}
+#rx section.play{margin:0 auto;min-height:100%}
+#rx p{margin:0;min-height:0}
+#rx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#rx svg.fill{fill:currentColor;stroke:none}
+#rx button{font-family:inherit;color:inherit;cursor:pointer;min-height:44px;padding:0;border:0;border-radius:14px;background:none;font-weight:700;font-size:15px}
+#rx .top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px}
+#rx .top h1{margin:0;font-size:clamp(19px,5.4vw,23px);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#rx .top h1 span{color:var(--mint)}
+#rx .ic{width:44px;height:44px;display:grid;place-items:center;background:#ffffff12;border:1px solid #ffffff22}
+#rx .hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#rx .hud>div{background:var(--cardc);border:1px solid #ffffff1c;border-radius:14px;padding:7px 4px;font-size:12px;color:var(--mut);min-width:0}
+#rx .hud b{display:block;color:var(--txt);font-size:clamp(15px,4.6vw,19px);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#rx .hud b.bad{color:var(--pink)}
+#rx .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#rx .mode{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--cardc);border:1px solid #ffffff1c;border-radius:18px;padding:12px;font-weight:400;transition:transform .15s,border-color .15s}
+#rx .mode:active{transform:scale(.97)}
+#rx .mode .e{font-size:24px;line-height:1}
+#rx .mode b{font-size:15px;margin:6px 0 2px}
+#rx .mode small{font-size:12px;color:var(--mut);line-height:1.35;flex:1}
+#rx .mode .tag{margin-top:8px;background:#ffffff14;border-radius:99px;padding:3px 9px;font-size:11px;color:var(--gold);font-weight:700}
+#rx .mode.on{border:2px solid var(--acc);padding:11px;background:linear-gradient(160deg,#3a2f86,var(--cardc));box-shadow:0 0 24px #8b6df555}
+#rx .opt{display:flex;flex-direction:column;gap:6px;text-align:left}
+#rx .lbl{font-size:13px;color:var(--mut);padding-left:2px}
+#rx .seg{display:flex;background:var(--cardc);border-radius:14px;padding:4px;gap:4px;border:1px solid #ffffff14}
+#rx .seg button{flex:1;min-height:42px;border-radius:10px;font-size:15px;color:var(--mut)}
+#rx .seg button[aria-checked="true"]{background:var(--acc);color:#fff}
+#rx .seg.fixed{justify-content:center;align-items:center;min-height:50px;font-size:13px;color:var(--mut);padding:4px 10px}
+#rx .go,#rx .primary{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,var(--mint),#2fc79f);color:#06251d;border-radius:16px;font-size:18px;font-weight:800;min-height:54px;box-shadow:0 8px 24px #55e5c044}
+#rx .ach{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0}
+#rx .ach div{background:var(--cardc);border-radius:12px;padding:7px 2px;font-size:11px;color:var(--mut);border:1px solid #ffffff1c;font-weight:600}
+#rx .ach div.u{border-color:var(--gold);color:var(--gold)}
+#rx .ach b{display:block;font-size:20px}
+#rx .ach div:not(.u) b{filter:grayscale(1);opacity:.55}
+/* playing */
+#rx .prog{display:flex;gap:6px;justify-content:center;height:8px;flex:none}
+#rx .prog i{flex:0 1 30px;border-radius:9px;background:#ffffff22;transition:background .2s}
+#rx .prog i.d{background:var(--mint)}#rx .prog i.c{background:var(--gold)}
+#rx .prog.bar{background:#ffffff1a;border-radius:9px;overflow:hidden;justify-content:flex-start}
+#rx .prog.bar i{flex:none;width:0;height:100%;background:linear-gradient(90deg,var(--mint),var(--acc));transition:width .25s}
+#rx .stagewrap{position:relative;flex:1;min-height:260px;display:flex}
+#rx .panel{flex:1;position:relative;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
+ -webkit-tap-highlight-color:transparent;cursor:pointer;background:var(--card2);border:1px solid #ffffff1c;outline:none;padding:16px}
+#rx .panel:focus-visible{box-shadow:0 0 0 3px var(--acc)}
+#rx .panel .big{font-size:clamp(38px,12vw,52px);font-weight:900;line-height:1.05}
+#rx .panel .huge{font-size:clamp(60px,19vw,84px);position:relative}
+#rx .panel small{display:block;font-size:15px;opacity:.9;margin-top:8px;line-height:1.35}
+#rx .panel.wait{background:radial-gradient(circle at 50% 45%,#ff6f8f,#b3214a 72%);border-color:transparent}
+#rx .panel.go{background:radial-gradient(circle at 50% 45%,#7dffd9,#16a57c 72%);border-color:transparent;color:#03251b}
+#rx .panel.early{background:radial-gradient(circle at 50% 45%,#ffd27a,#c27a12 75%);color:#2a1800;border-color:transparent}
+#rx .ring{position:absolute;width:min(66%,260px);aspect-ratio:1;border-radius:50%;border:3px solid #ffffffaa;animation:rxRing .8s ease-out infinite}
+@keyframes rxRing{from{transform:scale(.55);opacity:1}to{transform:scale(1.25);opacity:0}}
+#rx .panel .num{font-size:clamp(60px,19vw,84px);color:var(--mint);font-variant-numeric:tabular-nums;animation:rxPop .35s ease-out}
+#rx .num u{font-size:.32em;text-decoration:none;color:var(--mut);margin-left:4px}
+#rx .badge{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:99px;font-weight:800;font-size:14px}
+#rx .badge.k0{background:#ffc55726;color:var(--gold)}#rx .badge.k1{background:#55e5c022;color:var(--mint)}
+#rx .badge.k2{background:#5ab8ff22;color:var(--sky)}#rx .badge.k3{background:#ffffff14;color:var(--mut)}
+#rx .nb{position:absolute;top:14px;right:14px;background:#ffc55733;color:var(--gold);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800;animation:rxPop .4s}
+#rx .panel .hint{font-size:13px;color:var(--mut);margin-top:18px}
+@keyframes rxPop{from{transform:scale(.6);opacity:0}}
+#rx .tip{font-size:13px;color:var(--mut);line-height:1.4}
+#rx .bars{display:flex;align-items:flex-end;gap:6px;height:84px;padding:10px 12px 6px;background:var(--cardc);border-radius:16px;border:1px solid #ffffff1c;flex:none}
+#rx .bars div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:10px;color:var(--mut);font-variant-numeric:tabular-nums}
+#rx .bars span{display:block;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--acc),#5b45c4);margin-bottom:4px;transition:height .3s}
+#rx .bars span.best{background:linear-gradient(var(--gold),#e39b1f)}
+#rx .panel.field{cursor:crosshair;background:radial-gradient(circle at 50% 50%,#22245a,#15163a 75%)}
+#rx .panel.trap{cursor:pointer}
+#rx .lead{color:var(--mut)}
+#rx .tg{position:absolute;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff,var(--mint) 30%,#16a57c);box-shadow:0 0 0 6px #55e5c033,0 0 24px #55e5c088;animation:rxShrink var(--life) linear forwards}
+#rx .tg::after{content:'';position:absolute;inset:30%;border-radius:50%;border:3px solid #ffffffcc}
+@keyframes rxShrink{from{transform:scale(1)}to{transform:scale(.3)}}
+#rx .pop{position:absolute;pointer-events:none;font-weight:800;font-size:15px;transform:translate(-50%,-50%);animation:rxFloat .65s ease-out forwards;white-space:nowrap}
+@keyframes rxFloat{to{transform:translate(-50%,-150%);opacity:0}}
+#rx .sig{width:min(60%,230px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(24px,7.5vw,32px);letter-spacing:.05em;animation:rxPop .16s ease-out}
+#rx .msg{font-size:26px;font-weight:900;animation:rxPop .2s}
+#rx .panel.bad{animation:rxShake .3s}
+@keyframes rxShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#rx .pause{position:absolute;inset:0;display:grid;place-items:center;background:#05061acc;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:24px;z-index:3}
+#rx .pause[hidden]{display:none}
+#rx .box{width:min(88%,320px);background:linear-gradient(160deg,#2a2b55,var(--cardc));border:1px solid #ffffff22;border-radius:22px;padding:18px;display:grid;gap:10px}
+#rx .box h2{margin:0;font-size:24px}
+#rx .plain{background:#ffffff12;border:1px solid #ffffff26;font-size:14px;padding:0 10px}
+#rx .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#rx .btns .primary{font-size:16px;min-height:50px}
+#rx .btns .plain{min-height:50px}
+/* results */
+#rx .sum{background:linear-gradient(160deg,#3a2f86,var(--cardc));border:1px solid #8b6df555;border-radius:24px;padding:16px;position:relative}
+#rx .rank{font-size:48px;line-height:1.1;animation:rxPop .5s}
+#rx .sum h2{margin:2px 0 0;font-size:24px}
+#rx .sum p{color:var(--mut);font-size:13px;margin-top:4px}
+#rx .sum p.note{font-size:12px;margin-top:10px}
+#rx .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#rx .g2 div{background:#ffffff10;border-radius:12px;padding:8px;font-size:12px;color:var(--mut)}
+#rx .g2 b{display:block;color:var(--txt);font-size:18px;font-variant-numeric:tabular-nums}
+#rx .ladder{background:var(--cardc);border-radius:16px;padding:8px 12px;border:1px solid #ffffff1c;font-size:13px;color:var(--mut)}
+#rx .ladder div{display:flex;justify-content:space-between;padding:3px 0}
+#rx .ladder .me{color:var(--gold);font-weight:800}
+/* dialog + toast */
+#rx dialog{width:min(92vw,420px);max-height:86dvh;overflow:auto;border:1px solid #8b6df566;border-radius:18px;padding:18px;color:var(--txt);background:linear-gradient(160deg,#25264f,#17183c);text-align:left}
+#rx dialog::backdrop{background:#05061acc;backdrop-filter:blur(3px)}
+#rx dialog h2{margin:0 0 10px;text-align:center;font-size:22px;outline:none}
+#rx dialog h3{margin:14px 0 4px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+#rx dialog .note{color:var(--mut);font-size:13px;margin-top:10px;line-height:1.5}
+#rx dialog .note b{color:var(--txt)}
+#rx table{width:100%;border-collapse:collapse;font-size:14px}
+#rx td,#rx th{padding:7px 4px;border-bottom:1px solid #ffffff14;text-align:right;white-space:nowrap}
+#rx th{color:var(--mut);font-weight:600;font-size:12px}
+#rx td:first-child,#rx th:first-child{text-align:left;white-space:normal}
+#rx .alist div{display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--mut);font-size:13px;line-height:1.35}
+#rx .alist div.u{color:var(--txt)}#rx .alist div.u strong{color:var(--gold)}
+#rx .alist b{font-size:24px}#rx .alist div:not(.u) b{filter:grayscale(1);opacity:.55}
+#rx dialog .primary{width:100%;margin-top:14px;font-size:16px;min-height:50px}
+#rx .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#2a2b55;border:1px solid var(--gold);
+ color:var(--txt);padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;transition:.25s;z-index:5;width:max-content;max-width:90vw}
+#rx .toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-height:700px){#rx .mode{padding:10px}#rx .mode.on{padding:9px}#rx .mode small{font-size:11.5px}#rx .mode .tag{margin-top:6px}
+ #rx .ach div{padding:4px 2px}#rx .go{min-height:50px}#rx .bars{height:72px}#rx .stagewrap{min-height:220px}}
+@media (prefers-reduced-motion:reduce){#rx *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}#rx .tg{animation:none!important}}
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -1161,7 +1286,7 @@ function home(){
 }
 function play(i,m=0){
  reset();current=i;mode=m;let [name,,,hint,start]=games[i]
- if(start===ludo||start===merge||start===snake||start===puzzle||start===tic||start===memory||start===mines||start===brick)return start()
+ if(start===ludo||start===merge||start===snake||start===puzzle||start===tic||start===memory||start===mines||start===brick||start===reaction)return start()
  main.innerHTML='<header><button onclick="home()">‹ Home</button><h2>'+name+'</h2><button onclick="play(current,mode)">Retry</button></header><p>'+hint+'</p><div id=status>Ready</div><div id=area></div><footer></footer>'
  area=document.querySelector('#area');statusBar=document.querySelector('#status');foot=document.querySelector('footer');start()
 }
@@ -1911,11 +2036,321 @@ function tic(){
  startRound()
 }
 function reaction(){
- let t,state=0,b=btn(area,'Tap to start',()=>{
- if(!state){state=1;b.style.background='#b43959';b.textContent='Wait…';later(()=>{state=2;b.style.background='#14845c';b.textContent='Tap!';t=performance.now()},1200+rand(2300))}
- else if(state===1)finish('Too soon!')
- else{let ms=Math.round(performance.now()-t);finish(ms+' ms',ms)}
- });b.style.fontSize='32px'
+ const key='miniplay.reaction.v1',fine=matchMedia('(pointer:fine)').matches
+ const MODES={
+  classic:{name:'Classic',icon:'⚡',desc:'Wait for green, then tap as fast as you can.',tag:'Average score',ladder:[200,250,300]},
+  rush:{name:'Target Rush',icon:'🎯',desc:'Tap the circles where they pop up, before they shrink away.',tag:'Speed + aim',ladder:[450,550,650]},
+  trap:{name:'Color Trap',icon:'🚦',desc:'Tap only on green. Red and fake colours are traps.',tag:'Focus test',ladder:[350,430,520]},
+  daily:{name:'Daily Challenge',icon:'📅',desc:'The same 5 rounds for everyone today.',tag:'Daily',ladder:[200,250,300]}}
+ const RANKS=[['🚀','Lightning'],['⚡','Fast'],['👍','Good'],['🐢','Warming up']]
+ const TITLES=['Lightning Reflexes','Fast Reflexes','Good Reflexes','Warming Up']
+ const ACH=[['sub250','🏅','Sub-250','Average under 250 ms in Classic or Daily'],['clean','🎯','No early taps','Finish 5+ Classic rounds without a false start'],
+  ['sub200','🚀','Sub-200','Average under 200 ms in Classic or Daily'],['trap','🧠','Trap master','Finish Color Trap with 15+ signals and no mistakes']]
+ const LIFE=1600,WINDOW=1100
+ const rankOf=(m,ms)=>{const k=MODES[m].ladder.findIndex(v=>ms<v);return k<0?3:k}
+ const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null
+ const sd=a=>{if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/a.length)}
+ const seeded=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+ const dayKey=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ const today=()=>dayKey(Date.now()),yesterday=()=>dayKey(Date.now()-864e5)
+ // Saved stats and settings. Everything read back is validated; storage failures are ignored.
+ const int=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max?v:null
+ let st={};try{st=JSON.parse(localStorage[key]||'{}')}catch{}
+ if(!st||typeof st!=='object')st={}
+ const obj=v=>v&&typeof v==='object'?v:{}
+ const sd0=obj(st.daily),str=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)?v:''
+ const S={sound:st.sound!==false,rounds:[3,5,10].includes(st.rounds)?st.rounds:5,mode:MODES[st.mode]?st.mode:'classic',games:int(st.games)??0,
+  bestRound:int(st.bestRound,1,99999),best:{},hist:{},plays:{},ach:{},
+  daily:{date:str(sd0.date),best:int(sd0.best,1,99999),streak:int(sd0.streak)??0,last:str(sd0.last)}}
+ for(const m in MODES){S.best[m]=int(obj(st.best)[m],1,99999);const h=obj(st.hist)[m];S.hist[m]=Array.isArray(h)?h.filter(v=>int(v,1,99999)!=null).slice(-10):[];S.plays[m]=int(obj(st.plays)[m])??0}
+ ACH.forEach(([k])=>S.ach[k]=obj(st.ach)[k]===true)
+ if(S.bestRound==null&&int(records[current],1,99999))S.bestRound=records[current]
+ const save=()=>{try{localStorage[key]=JSON.stringify(S)}catch{}}
+ const streakNow=()=>[today(),yesterday()].includes(S.daily.last)?S.daily.streak:0
+ function syncRecord(){if(S.bestRound!=null&&(records[current]==null||S.bestRound<records[current])){records[current]=S.bestRound;try{localStorage.miniPlay=JSON.stringify(records)}catch{}}}
+ syncRecord()
+
+ const P={back:'M15 5l-7 7 7 7',pause:'M8.5 5v14M15.5 5v14',play:'M7 4.5v15l12.5-7.5z',retry:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+  sound:'M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11',mute:'M4 9.5v5h3.5L12 18V6L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5'}
+ const svg=(k,c='')=>`<svg viewBox="0 0 24 24" class="${c}" aria-hidden="true"><path d="${P[k]}"/></svg>`
+ main.innerHTML=`<div id="rx"><section></section><dialog aria-labelledby="rx-dlg"></dialog><div class="toast" role="status" aria-live="polite"></div></div>`
+ const root=main.firstChild,sec=root.querySelector('section'),dialog=root.querySelector('dialog'),toastEl=root.querySelector('.toast')
+ area=sec
+ let view='menu',run=null,gone=false,ac=null,pEl=null,toastT=0
+ const T=[]
+ const wait=(fn,ms)=>{T.push(setTimeout(()=>{if(gone)return;if(!root.isConnected)return cleanup();fn()},ms))}
+ const clearT=()=>{T.forEach(clearTimeout);T.length=0}
+ function audio(){if(!S.sound)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{ac=null}return ac}
+ function tone(f,d=.08,type='sine',v=.05,delay=0){const a=audio();if(!a)return;try{const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.03)}catch{}}
+ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch{}}
+ function toast(s){toastEl.textContent=s;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),2600)}
+ // A tap's own timestamp is more accurate than reading the clock in the handler.
+ const stamp=e=>{const n=performance.now();return e&&e.timeStamp>0&&e.timeStamp<=n+5&&n-e.timeStamp<1000?e.timeStamp:n}
+
+ // ---------- start screen ----------
+ function optHTML(){
+  const m=S.mode
+  if(m==='daily'){const b=S.daily.date===today()&&S.daily.best?` · Today's best ${S.daily.best} ms`:'';return `<span class="lbl">Today's challenge</span><div class="seg fixed">5 rounds, same for everyone${b}</div>`}
+  const lbl=m==='rush'?'Targets':m==='trap'?'Signals':'Rounds',mul=m==='rush'?4:m==='trap'?3:1
+  return `<span class="lbl" id="rx-cnt">${lbl}</span><div class="seg" role="radiogroup" aria-labelledby="rx-cnt">${[3,5,10].map(r=>`<button role="radio" aria-checked="${r===S.rounds}" data-r="${r}">${r*mul}</button>`).join('')}</div>`
+ }
+ function menu(){
+  clearT();view='menu';run=null;dialog.open&&dialog.close()
+  const avg=S.hist.classic.length?Math.round(mean(S.hist.classic)):null,rk=avg?RANKS[rankOf('classic',avg)]:null
+  sec.className='menu'
+  sec.innerHTML=`<div class="top"><button class="ic back" aria-label="Back to games">${svg('back')}</button><h1>Reaction <span>Test</span></h1>
+   <button class="ic snd" aria-label="${S.sound?'Sound on':'Sound off'}" aria-pressed="${S.sound}">${svg(S.sound?'sound':'mute')}</button></div>
+  <div class="hud"><div>Best<b>${S.bestRound?S.bestRound+' ms':'—'}</b></div><div>Average<b>${avg?avg+' ms':'—'}</b></div><div>Rank<b>${rk?rk[0]+' '+rk[1]:'—'}</b></div></div>
+  <div class="modes" role="radiogroup" aria-label="Game mode">${Object.entries(MODES).map(([k,m])=>`<button class="mode${k===S.mode?' on':''}" role="radio" aria-checked="${k===S.mode}" data-m="${k}">
+   <span class="e">${m.icon}</span><b>${m.name}</b><small>${m.desc}</small><span class="tag">${k==='daily'?'🔥 Streak '+streakNow():S.best[k]?'Best '+S.best[k]+' ms':m.tag}</span></button>`).join('')}</div>
+  <div class="opt">${optHTML()}</div>
+  <button class="go">${svg('play','fill')}Start</button>
+  <button class="ach" aria-label="Stats and achievements">${ACH.map(([k,e,n])=>`<div class="${S.ach[k]?'u':''}"><b>${e}</b>${n}</div>`).join('')}</button>`
+  sec.querySelector('.back').onclick=goHome
+  sec.querySelector('.snd').onclick=e=>{S.sound=!S.sound;save();const b=e.currentTarget;b.innerHTML=svg(S.sound?'sound':'mute');b.setAttribute('aria-pressed',S.sound);b.setAttribute('aria-label',S.sound?'Sound on':'Sound off');tone(660,.08,'triangle',.04)}
+  sec.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();sec.querySelectorAll('.mode').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});bindOpt()})
+  bindOpt()
+  sec.querySelector('.go').onclick=()=>{audio();startRun(S.mode)}
+  sec.querySelector('.ach').onclick=statsDlg
+ }
+ function bindOpt(){
+  const o=sec.querySelector('.opt');o.innerHTML=optHTML()
+  o.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.rounds=+b.dataset.r;save();o.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-checked',x===b))})
+ }
+
+ // ---------- playing ----------
+ function startRun(mode){
+  clearT();dialog.open&&dialog.close()
+  const daily=mode==='daily',n=daily?5:mode==='rush'?S.rounds*4:mode==='trap'?S.rounds*3:S.rounds
+  const rng=seeded(daily?+today().replace(/-/g,''):Math.random()*2**32)
+  run={mode,n,i:0,times:[],falses:0,miss:0,dodged:0,mistakes:0,state:'idle',goAt:0,tok:0,rng,paused:false,retry:false,delays:Array.from({length:n},()=>1300+Math.floor(rng()*2700))}
+  view='play';sec.className='play '+mode
+  const classic=mode==='classic'||daily
+  const tip=classic?'Tapping before green is a false start.'+(fine?' Space or a click works too.':''):mode==='rush'?'Tap each circle before it shrinks away. Tapping empty space is a wrong tap.':'Tap only when the circle is green. Ignore the word!'+(fine?' Space works too.':'')
+  sec.innerHTML=`<div class="top"><button class="ic back" aria-label="Quit to modes">${svg('back')}</button><h1 class="ttl"></h1><button class="ic pz" aria-label="Pause">${svg('pause')}</button></div>
+   <div class="prog${classic?'':' bar'}" aria-hidden="true">${classic?'<i></i>'.repeat(n):'<i></i>'}</div>
+   <div class="stagewrap"><div class="panel" tabindex="0" role="button" aria-label="Reaction panel" aria-live="assertive"></div>
+    <div class="pause" hidden><div class="box"><h2>Paused</h2><button class="primary resume">${svg('play','fill')}Resume</button>
+     <div class="btns"><button class="plain restart">Restart</button><button class="plain modes-b">Change Mode</button></div><button class="plain home-b">Home</button></div></div></div>
+   ${classic?'<div class="bars" aria-label="Round times"></div>':''}
+   <p class="tip">${tip}</p>
+   <div class="hud"><div><span></span><b></b></div><div><span></span><b></b></div><div><span></span><b></b></div></div>`
+  pEl=sec.querySelector('.panel')
+  pEl.onpointerdown=e=>{if(e.button>0)return;e.preventDefault();tap(stamp(e),{x:e.clientX,y:e.clientY})}
+  sec.querySelector('.back').onclick=menu
+  sec.querySelector('.pz').onclick=()=>run.paused?resume():pause()
+  sec.querySelector('.resume').onclick=resume
+  sec.querySelector('.restart').onclick=()=>startRun(mode)
+  sec.querySelector('.modes-b').onclick=menu
+  sec.querySelector('.home-b').onclick=goHome
+  bars();next()
+ }
+ function panel(cls,html){pEl.className='panel '+cls;pEl.innerHTML=html}
+ function shake(){pEl.classList.remove('bad');void pEl.offsetWidth;pEl.classList.add('bad')}
+ function floatTxt(x,y,s,c='var(--mint)'){const d=document.createElement('span');d.className='pop';d.textContent=s;d.style.cssText=`left:${x}px;top:${y}px;color:${c}`;pEl.append(d);setTimeout(()=>d.remove(),700)}
+ // The stimulus counts from the frame that draws it, not from when the timer fired.
+ function markGo(){const tok=++run.tok,r=run;r.goAt=performance.now();requestAnimationFrame(ts=>{if(r.tok===tok&&ts>r.goAt&&ts-r.goAt<50)r.goAt=ts})}
+ function next(){
+  if(!run||run.paused||view!=='play')return
+  clearT();if(run.i>=run.n)return finish()
+  run.state='idle';hud()
+  if(run.mode==='rush')rushNext();else if(run.mode==='trap')trapNext();else classicWait()
+ }
+ function tap(at,pt){
+  if(!run||run.paused||view!=='play')return
+  if(run.mode==='rush')return rushTap(at,pt)
+  if(run.mode==='trap')return trapTap(at,pt)
+  const s=run.state
+  if(s==='wait'){clearT();run.falses++;run.retry=true;run.state='early';run.shownAt=performance.now()
+   panel('early',`<div class="big">Too soon!</div><small>Wait for green. Tap to try round ${run.i+1} again.</small>`);shake()
+   tone(150,.25,'sawtooth',.045);buzz([40,40,40]);hud()}
+  else if(s==='go')classicHit(Math.max(1,Math.round(at-run.goAt)))
+  else if((s==='early'||s==='shown')&&performance.now()-run.shownAt>300)next()
+ }
+ function classicWait(){
+  run.state='wait'
+  panel('wait',`<div class="big">Wait…</div><small>Tap when it turns green</small>`)
+  const d=run.retry?1300+Math.floor(Math.random()*2700):run.delays[run.i]
+  wait(()=>{run.state='go';panel('go',`<div class="ring"></div><div class="big huge">TAP!</div>`);markGo();tone(880,.1,'square',.035);buzz(20)},d)
+ }
+ function classicHit(ms){
+  const prev=run.times.at(-1);run.times.push(ms);run.i++;run.retry=false
+  const nb=S.bestRound==null||ms<S.bestRound
+  if(nb){S.bestRound=ms;save();syncRecord()}
+  run.state='shown';run.shownAt=performance.now()
+  const k=rankOf('classic',ms),[e,t]=RANKS[k]
+  const diff=prev==null?'First round done':ms<=prev?`${prev-ms} ms faster than last round`:`${ms-prev} ms slower than last round`
+  panel('res',`${nb?'<span class="nb">NEW BEST!</span>':''}<div class="big num">${ms}<u>ms</u></div><span class="badge k${k}">${e} ${t}</span><small>${diff}</small>
+   <small class="hint">${run.i>=run.n?'Tap to see your results':'Tap for the next round'}</small>`)
+  tone(k<2?1046:740,.09,'triangle',.05);if(nb)tone(1318,.14,'triangle',.05,.1)
+  hud();bars()
+ }
+ function bars(){
+  const el=sec.querySelector('.bars');if(!el)return
+  const t=run.times,mx=Math.max(400,...t),mn=Math.min(...t)
+  el.innerHTML=Array.from({length:run.n},(_,k)=>t[k]!=null?`<div><span class="${t[k]===mn?'best':''}" style="height:${Math.max(6,Math.round(t[k]/mx*52))}px"></span>${t[k]}</div>`:'<div><span style="height:0"></span>–</div>').join('')
+ }
+ // Target Rush
+ function rushNext(){
+  run.state='blank'
+  if(!run.i)panel('field','<small class="lead">Get ready…</small>')
+  wait(spawn,run.i?250+run.rng()*500:900)
+ }
+ function spawn(){
+  const w=pEl.clientWidth,h=pEl.clientHeight,sz=Math.round(Math.max(54,Math.min(86,Math.min(w,h)*.2)))
+  const x=sz/2+8+run.rng()*(w-sz-16),y=sz/2+8+run.rng()*(h-sz-16)
+  pEl.querySelectorAll('.tg,.lead').forEach(n=>n.remove())
+  const d=document.createElement('div');d.className='tg';d.style.cssText=`left:${x}px;top:${y}px;--sz:${sz}px;--life:${LIFE}ms`;pEl.append(d)
+  run.target={x,y,r:sz/2,el:d};run.state='target';markGo();tone(620,.05,'sine',.03)
+  wait(()=>{d.remove();run.target=null;run.miss++;run.i++;floatTxt(x,y,'Miss','var(--pink)');tone(200,.12,'sawtooth',.03);hud();next()},LIFE)
+ }
+ function rushTap(at,pt){
+  if(!pt)return
+  const r=pEl.getBoundingClientRect(),x=pt.x-r.left-pEl.clientLeft,y=pt.y-r.top-pEl.clientTop,tg=run.target
+  if(run.state==='target'&&tg&&Math.hypot(x-tg.x,y-tg.y)<=tg.r+8){
+   clearT();const ms=Math.max(1,Math.round(at-run.goAt));run.times.push(ms);run.i++;run.target=null;tg.el.remove()
+   floatTxt(tg.x,tg.y,ms+' ms');tone(ms<450?1046:880,.07,'triangle',.045);hud();next()
+  }else{run.mistakes++;floatTxt(x,y,'✕','var(--pink)');shake();tone(150,.08,'square',.03);hud()}
+ }
+ // Color Trap: tap only when the circle is green, whatever the word says.
+ function trapNext(){
+  run.state='blank'
+  panel('field trap',run.i?'':'<small class="lead">Tap only when the circle is <b style="color:var(--mint)">green</b>.<br>Ignore the word!</small>')
+  wait(showSig,run.i?550+run.rng()*900:1500)
+ }
+ function showSig(){
+  const r=run.rng(),kind=r<.5?'go':r<.8?'red':'fake'
+  const fakes=[['#8b6df5','#fff'],['#5ab8ff','#05223a'],['#ffc557','#2a1800']],f=fakes[Math.floor(run.rng()*3)]
+  const [col,ink]=kind==='go'?['#2fd39f','#04261c']:kind==='red'?['#f0436b','#fff']:f
+  const word=kind==='go'?(run.rng()<.3?'RED':'GREEN'):kind==='red'?(run.rng()<.5?'GREEN':'RED'):'GREEN'
+  panel('field trap',`<div class="sig" style="background:${col};color:${ink};box-shadow:0 0 44px ${col}88">${word}</div>`)
+  run.kind=kind;run.state=kind==='go'?'go':'trapsig';markGo();tone(kind==='go'?880:560,.06,'sine',.03)
+  wait(()=>{
+   if(kind==='go'){run.mistakes++;fb('Too slow!','var(--pink)',true)}else{run.dodged++;fb('Trap dodged ✓','var(--mint)')}
+   run.i++;hud();wait(next,450)},WINDOW)
+ }
+ function fb(t,c,bad){run.state='fb';panel('field trap',`<div class="msg" style="color:${c}">${t}</div>`);if(bad)shake()}
+ function trapTap(at,pt){
+  const s=run.state
+  if(s==='go'){clearT();const ms=Math.max(1,Math.round(at-run.goAt));run.times.push(ms);run.i++;fb(ms+' ms ✓','var(--mint)');tone(1046,.08,'triangle',.05);hud();wait(next,450)}
+  else if(s==='trapsig'){clearT();run.mistakes++;run.i++;fb(run.kind==='red'?'That was red!':'Not green!','var(--pink)',true);buzz([40,40,40]);tone(150,.2,'sawtooth',.045);hud();wait(next,600)}
+  else if(s==='blank'){run.mistakes++;run.falses++;shake();tone(150,.08,'square',.03);
+   const r=pEl.getBoundingClientRect();floatTxt(pt?pt.x-r.left:r.width/2,pt?pt.y-r.top:r.height/2,'Too soon!','var(--pink)');hud()}
+ }
+ function hud(){
+  if(view!=='play'||!run)return
+  const r=run,m=r.mode,t=r.times,avg=t.length?Math.round(mean(t)):null,shown=r.state==='shown'
+  const cells=m==='rush'?[['Hits',t.length+'/'+r.n],['Average',avg?avg+' ms':'—'],['Misses',r.miss+r.mistakes,r.miss+r.mistakes>0]]
+   :m==='trap'?[['Hits',t.length],['Traps dodged',r.dodged],['Mistakes',r.mistakes,r.mistakes>0]]
+   :[['Last',t.length?t.at(-1)+' ms':'—'],['Average',avg?avg+' ms':'—'],['Best',S.bestRound?S.bestRound+' ms':'—']]
+  sec.querySelectorAll('.hud>div').forEach((d,k)=>{d.firstChild.textContent=cells[k][0];const b=d.lastChild;b.textContent=cells[k][1];b.classList.toggle('bad',!!cells[k][2])})
+  const at=Math.min(r.n,shown?r.i:r.i+1)
+  sec.querySelector('.ttl').textContent=m==='daily'?`Daily · ${at} / ${r.n}`:m==='rush'?`Target ${at} / ${r.n}`:m==='trap'?`Signal ${at} / ${r.n}`:`Round ${at} / ${r.n}`
+  const pr=sec.querySelector('.prog')
+  if(pr.classList.contains('bar'))pr.firstChild.style.width=r.i/r.n*100+'%'
+  else [...pr.children].forEach((d,k)=>d.className=k<r.i?'d':k===r.i&&!shown?'c':'')
+ }
+ function pause(){
+  if(view!=='play'||!run||run.paused)return
+  clearT();run.paused=true;run.tok++
+  if(run.target){run.target.el.remove();run.target=null}
+  const p=sec.querySelector('.pause');p.hidden=false;p.querySelector('.resume').focus({preventScroll:true})
+  const b=sec.querySelector('.pz');b.innerHTML=svg('play','fill');b.setAttribute('aria-label','Resume')
+ }
+ // Resuming restarts the current round or signal; nothing that was on screen is counted.
+ function resume(){
+  if(!run||!run.paused)return
+  run.paused=false;sec.querySelector('.pause').hidden=true
+  const b=sec.querySelector('.pz');b.innerHTML=svg('pause');b.setAttribute('aria-label','Pause')
+  if(run.mode==='rush')panel('field','<small class="lead">Get ready…</small>')
+  next()
+ }
+
+ // ---------- results ----------
+ function finish(){
+  clearT()
+  const r=run,m=r.mode,t=r.times,avg=t.length?Math.round(mean(t)):null
+  const score=avg==null?null:m==='rush'?avg+100*r.miss+50*r.mistakes:m==='trap'?avg+100*r.mistakes:avg
+  const prev=S.hist[m].slice()
+  S.games++;S.plays[m]++
+  let nb=false
+  if(score!=null){if(S.best[m]==null||score<S.best[m]){S.best[m]=score;nb=true}S.hist[m]=[...S.hist[m],score].slice(-10)}
+  if(m==='daily'){
+   const d=today();if(S.daily.date!==d){S.daily.date=d;S.daily.best=null}
+   if(score!=null&&(S.daily.best==null||score<S.daily.best))S.daily.best=score
+   if(S.daily.last!==d){S.daily.streak=S.daily.last===yesterday()?S.daily.streak+1:1;S.daily.last=d}
+  }
+  const unlocked=[],un=k=>{if(!S.ach[k]){S.ach[k]=true;unlocked.push(k)}}
+  if((m==='classic'||m==='daily')&&avg!=null){if(avg<250)un('sub250');if(avg<200)un('sub200');if(r.n>=5&&r.falses===0)un('clean')}
+  if(m==='trap'&&r.n>=15&&r.mistakes===0&&t.length)un('trap')
+  save();syncRecord()
+  let cmp
+  if(score==null)cmp='Try again: tap the moment the signal appears.'
+  else if(!prev.length)cmp='First game in this mode. That is your baseline!'
+  else{const pm=Math.round(mean(prev));cmp=score<=pm?`${pm-score} ms better than your recent average (${pm} ms)`:`${score-pm} ms slower than your recent average (${pm} ms)`}
+  results(r,score,avg,nb,cmp)
+  if(unlocked.length){setTimeout(()=>{if(!gone)toast('🏆 Achievement unlocked: '+unlocked.map(k=>ACH.find(a=>a[0]===k)[2]).join(', '))},500);tone(784,.1,'triangle',.05,.2);tone(1046,.16,'triangle',.05,.32)}
+  else if(nb)tone(1046,.12,'triangle',.05,.15)
+ }
+ function results(r,score,avg,nb,cmp){
+  view='results';const m=r.mode,t=r.times,k=score==null?3:rankOf(m,score),[e]=RANKS[k]
+  const title=score==null?'No hits this time':TITLES[k],L=MODES[m].ladder
+  const g=m==='rush'?[['Score',score!=null?score+' ms':'—'],['Average hit',avg!=null?avg+' ms':'—'],['Hits',t.length+' / '+r.n],['Misses · wrong taps',r.miss+' · '+r.mistakes]]
+   :m==='trap'?[['Score',score!=null?score+' ms':'—'],['Average hit',avg!=null?avg+' ms':'—'],['Traps dodged',r.dodged],['Mistakes',r.mistakes]]
+   :[['Average',avg!=null?avg+' ms':'—'],['Best round',t.length?Math.min(...t)+' ms':'—'],['Consistency',t.length?'±'+Math.round(sd(t))+' ms':'—'],['False starts',r.falses]]
+  const line=m==='rush'?'Score = average hit + 100 ms per missed target + 50 ms per wrong tap'
+   :m==='trap'?'Score = average hit + 100 ms per mistake':m==='daily'?`Today's best: ${S.daily.best??'—'} ms · 🔥 Streak ${streakNow()}`:''
+  const rows=[[RANKS[0],`&lt; ${L[0]} ms`],[RANKS[1],`${L[0]}–${L[1]}`],[RANKS[2],`${L[1]}–${L[2]}`],[RANKS[3],`&gt; ${L[2]}`]]
+  sec.className='results '+m
+  sec.innerHTML=`<div class="top"><button class="ic back" aria-label="Back to modes">${svg('back')}</button><h1>Results</h1><button class="ic again2" aria-label="Play again">${svg('retry')}</button></div>
+  <div class="sum">${nb?'<span class="nb">NEW BEST!</span>':''}<div class="rank">${e}</div><h2>${title}</h2>
+   <p>${MODES[m].icon} ${MODES[m].name}${score!=null?' · '+(m==='rush'||m==='trap'?'Score ':'Average ')+score+' ms':''}</p><p>${cmp}</p>
+   <div class="g2">${g.map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>${line?`<p class="note">${line}</p>`:''}</div>
+  ${m==='classic'||m==='daily'?'<div class="bars" aria-label="Round times"></div>':''}
+  <div class="ladder">${rows.map(([[ic,n],v],j)=>`<div class="${j===k&&score!=null?'me':''}"><span>${ic} ${n}${j===k&&score!=null?' ← you':''}</span><span>${v}</span></div>`).join('')}</div>
+  <div class="btns"><button class="primary again">${svg('play','fill')}Play Again</button><button class="plain share">📤 Share</button></div>
+  <div class="btns"><button class="plain modes-b">Change Mode</button><button class="plain stats">📊 Stats</button></div>`
+  bars()
+  sec.querySelector('.back').onclick=menu;sec.querySelector('.modes-b').onclick=menu
+  sec.querySelector('.again').onclick=sec.querySelector('.again2').onclick=()=>startRun(m)
+  sec.querySelector('.stats').onclick=statsDlg
+  sec.querySelector('.share').onclick=()=>share(score==null?`I just played ${MODES[m].name} on Reaction Test. Can you beat my reflexes?`
+   :`${e} I scored ${score} ms in ${MODES[m].name} on Reaction Test (${RANKS[k][1]})! Can you beat me?`)
+  sec.querySelector('.again').focus({preventScroll:true})
+ }
+ async function share(text){
+  const url='https://gameweplay.com/reaction-test/'
+  try{if(navigator.share){await navigator.share({title:'Reaction Test',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Result copied. Paste it anywhere!')}catch{toast('Sharing is not available in this browser')}
+ }
+ function statsDlg(){
+  dialog.innerHTML=`<h2 id="rx-dlg" tabindex="-1">Stats</h2>
+  <table><tr><th>Mode</th><th>Games</th><th>Best</th><th>Recent</th></tr>${Object.entries(MODES).map(([k,m])=>`<tr><td>${m.icon} ${m.name}</td><td>${S.plays[k]}</td><td>${S.best[k]?S.best[k]+' ms':'—'}</td><td>${S.hist[k].length?Math.round(mean(S.hist[k]))+' ms':'—'}</td></tr>`).join('')}</table>
+  <p class="note">Fastest single tap <b>${S.bestRound?S.bestRound+' ms':'—'}</b> · Games <b>${S.games}</b> · Daily streak <b>🔥 ${streakNow()}</b></p>
+  <h3>Achievements</h3><div class="alist">${ACH.map(([k,e,n,d])=>`<div class="${S.ach[k]?'u':''}"><b>${e}</b><span><strong>${n}${S.ach[k]?' ✓':''}</strong><br>${d}</span></div>`).join('')}</div>
+  <button class="primary close">Close</button>`
+  dialog.querySelector('.close').onclick=()=>dialog.close()
+  dialog.showModal();dialog.querySelector('h2').focus({preventScroll:true});dialog.scrollTop=0
+ }
+
+ // ---------- lifecycle ----------
+ function onKey(e){
+  if(!root.isConnected)return cleanup()
+  if(dialog.open||view!=='play'||e.repeat)return
+  const k=e.key
+  if(k===' '||k==='Spacebar'||k==='Enter'){if(e.target.closest&&e.target.closest('button'))return;e.preventDefault();if(!run.paused&&run.mode!=='rush')tap(stamp(e),null)}
+  else if(k==='Escape'||k==='p'||k==='P'){e.preventDefault();run.paused?resume():pause()}
+ }
+ function onHide(){if(!root.isConnected)return cleanup();if(document.hidden)pause()}
+ function onBlur(){if(!root.isConnected)return cleanup();pause()}
+ window.addEventListener('keydown',onKey);document.addEventListener('visibilitychange',onHide);window.addEventListener('blur',onBlur)
+ function cleanup(){
+  if(gone)return;gone=true;clearT();clearTimeout(toastT)
+  window.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onHide);window.removeEventListener('blur',onBlur)
+  try{ac&&ac.close()}catch{}
+ }
+ function goHome(){cleanup();home()}
+ menu()
 }
 function merge(){
  const key='miniplay.2048.v1'
