@@ -550,6 +550,92 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 @keyframes snakeBob{50%{transform:translateY(-4px)}}
 @keyframes snakeNudge{0%,100%{transform:translateX(-3px)}50%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){#snake .hint,#snake .hint i{animation:none}#snake button{transition:none}}
+/* Number Puzzle */
+#puzzle{
+ position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;color:#f4efff;
+ padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+ font-family:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;
+ background:radial-gradient(90% 55% at 50% 0%,#3b1d86 0%,#1d1046 55%,transparent 100%),
+  radial-gradient(70% 45% at 85% 100%,#2c1470 0%,transparent 70%),linear-gradient(#150b36,#0b0620);
+}
+#puzzle section{
+ --w:min(100%,430px,max(250px,100dvh - 420px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+ width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8dvh,18px)
+}
+#puzzle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#puzzle svg.fill{fill:currentColor;stroke:none}
+#puzzle button,#puzzle select{font-family:inherit;color:inherit;border-radius:16px}
+#puzzle .top{width:100%;display:flex;gap:10px;align-items:center}
+#puzzle .top .gap{flex:1}
+#puzzle .round{width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;border-radius:15px;
+ background:linear-gradient(#ffffff17,#ffffff08);border:1px solid #ffffff22;box-shadow:inset 0 1px 0 #ffffff1f,0 6px 16px #0005}
+#puzzle .title{position:relative;margin-top:2px}
+#puzzle h1{margin:0;font-size:clamp(32px,9vw,44px);font-weight:850;letter-spacing:-1px;display:flex;align-items:center;gap:10px;justify-content:center;line-height:1.05}
+#puzzle h1 em{font-style:normal;background:linear-gradient(100deg,#c9a8ff,#9f6bff 55%,#d58cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#puzzle h1 svg{width:.95em;height:.95em;color:#b98cff;filter:drop-shadow(0 0 10px #9c5cff99)}
+#puzzle .spark{position:absolute;color:#d9c4ff;width:14px;height:14px}
+#puzzle .spark.a{left:-14px;top:-10px}#puzzle .spark.b{right:-10px;top:-16px;width:18px;height:18px}#puzzle .spark.c{right:28%;top:-22px;width:10px;height:10px;opacity:.7}
+#puzzle .sub{margin:0;min-height:0;max-width:330px;color:#bdb2e3;font-size:15px;line-height:1.4}
+#puzzle .stats{width:var(--w);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#puzzle .stats div{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 6px;border-radius:18px;text-align:left;
+ background:linear-gradient(#ffffff14,#ffffff07);border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff17}
+#puzzle .stats svg{color:#b48aff;width:24px;height:24px}
+#puzzle .stats small{margin:0;font-size:12px;color:#b1a6d8;font-weight:600}
+#puzzle .stats b{display:block;font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+#puzzle .board{position:relative;width:var(--w);aspect-ratio:1;padding:3.4%;border-radius:28px;touch-action:none;
+ background:linear-gradient(150deg,#ffffff12,#ffffff05);border:1.5px solid #a77bff88;
+ box-shadow:0 0 0 1px #ffffff0d inset,0 0 30px #8b55ff55,0 0 70px #6d3cff2a,0 20px 40px #0007;backdrop-filter:blur(6px)}
+#puzzle .grid{position:relative;width:100%;height:100%}
+#puzzle .tile,#puzzle .hole{position:absolute;left:0;top:0;width:var(--t);height:var(--t);
+ transform:translate(calc(var(--x)*var(--s)),calc(var(--y)*var(--s)))}
+#puzzle .tile{min-height:0;padding:0;border:0;border-radius:17%;overflow:hidden;color:#fff;font-weight:800;
+ display:grid;place-items:center;font-size:var(--fs);text-shadow:0 2px 6px #2a0a7a99;
+ background:linear-gradient(160deg,#b896ff 0%,#8a5cff 38%,#6a35ec 72%,#5726c9 100%);
+ box-shadow:inset 0 2px 0 #ffffff70,inset 0 -5px 12px #34108a99,0 7px 16px #12053f99,0 0 14px #7b45ff40;
+ transition:transform .14s cubic-bezier(.3,.7,.4,1),filter .2s}
+#puzzle .tile::before{content:"";position:absolute;inset:0 0 52% 0;background:linear-gradient(#ffffff40,#ffffff00);border-radius:inherit;pointer-events:none}
+#puzzle .tile::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-28%;height:55%;pointer-events:none;border-radius:50%;
+ background:radial-gradient(60% 50% at 30% 40%,#ffffff26,#ffffff00 70%),radial-gradient(50% 42% at 78% 30%,#2b0b8a55,#2b0b8a00 70%)}
+#puzzle .tile span{position:relative;z-index:1}
+#puzzle .tile:active{filter:brightness(1.15)}
+#puzzle .tile.hint{animation:pzHint .55s ease-in-out 4 alternate;z-index:2}
+@keyframes pzHint{to{box-shadow:inset 0 2px 0 #ffffff70,0 0 0 3px #ffd66b,0 0 26px #ffcc4d;filter:brightness(1.2)}}
+#puzzle .hole{border:2px dashed #a98bff77;border-radius:17%;display:grid;place-items:center;color:#a98bff55;background:#00000018;
+ transition:transform .14s cubic-bezier(.3,.7,.4,1)}
+#puzzle .hole svg{width:42%;height:42%}
+#puzzle .board.won .tile{animation:pzWin .5s ease calc(var(--i)*40ms) both}
+@keyframes pzWin{50%{filter:brightness(1.45);box-shadow:inset 0 2px 0 #ffffff70,0 0 24px #c9a0ff}}
+#puzzle .veil{position:absolute;inset:0;border-radius:inherit;display:none;place-items:center;align-content:center;gap:6px;
+ background:#140a35bb;backdrop-filter:blur(8px);font-size:22px;font-weight:800}
+#puzzle .veil small{margin:0;font-size:14px;color:#c9bdf0;font-weight:600}
+#puzzle .board.paused .veil{display:grid}
+#puzzle .size{position:relative;display:flex;align-items:center}
+#puzzle select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 44px 0 22px;font-size:17px;font-weight:750;border-radius:22px;
+ background:linear-gradient(#ffffff16,#ffffff08);border:1px solid #ffffff24;box-shadow:inset 0 1px 0 #ffffff1c}
+#puzzle select option{color:#1b1040}
+#puzzle .size svg{position:absolute;right:16px;width:18px;height:18px;pointer-events:none;color:#cbb6ff}
+#puzzle .actions{width:var(--w);display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:12px;align-items:center}
+#puzzle .actions button{min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:750;padding:0 10px;
+ background:linear-gradient(#ffffff16,#ffffff08);border:1px solid #ffffff22;box-shadow:inset 0 1px 0 #ffffff1c,0 6px 16px #0004}
+#puzzle .actions .go{min-height:62px;font-size:20px;border-radius:20px;border:1px solid #c8a6ff88;
+ background:linear-gradient(135deg,#a77bff,#7442f5 55%,#5b2ad8);box-shadow:inset 0 2px 0 #ffffff55,0 0 24px #8b55ffaa,0 10px 24px #3a12a088}
+#puzzle .actions .go svg{width:24px;height:24px}
+#puzzle .actions .bulb svg{color:#ffd66b}
+#puzzle dialog{width:min(88vw,360px);border:1px solid #a77bff66;border-radius:26px;padding:22px;color:#f4efff;text-align:center;
+ background:linear-gradient(160deg,#2c1868,#170b3b);box-shadow:0 0 40px #7b45ff55,0 24px 60px #000a}
+#puzzle dialog::backdrop{background:#07031acc;backdrop-filter:blur(4px)}
+#puzzle dialog h2{margin:4px 0 10px;font-size:26px;letter-spacing:-.5px}
+#puzzle dialog p{min-height:0;color:#c9bdf0;line-height:1.5;margin:6px 0}
+#puzzle dialog ul{text-align:left;color:#d6cdf5;padding-left:20px;line-height:1.55;margin:8px 0 4px}
+#puzzle dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#puzzle dialog .row div{padding:10px;border-radius:16px;background:#ffffff10;border:1px solid #ffffff1c}
+#puzzle dialog .row b{display:block;font-size:22px}
+#puzzle dialog .badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#ffd66b;color:#3a2300;font-weight:800;font-size:13px}
+#puzzle dialog button{width:100%;margin-top:10px;min-height:50px;background:linear-gradient(135deg,#a77bff,#6c3af0);border:0;font-size:17px;font-weight:750}
+#puzzle dialog button.plain{background:#ffffff14;border:1px solid #ffffff22}
+@media (max-height:700px){#puzzle .sub{display:none}#puzzle section{--w:min(100%,430px,max(250px,100dvh - 350px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}}
+#puzzle button:focus-visible,#puzzle select:focus-visible{outline:2px solid #c9a8ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#puzzle .tile,#puzzle .hole{transition:none}#puzzle .tile.hint,#puzzle .board.won .tile{animation:none}#puzzle .tile.hint{outline:3px solid #ffd66b}}
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -562,7 +648,7 @@ const games=[
 ['Tic Tac Toe','⭕','Strategy','Get three in a row. X plays first.',tic],
 ['Minesweeper','💣','Puzzle','Reveal safe squares. Switch to flag mode to mark mines.',mines],
 ['Reaction Test','⚡','Reflex','Tap when the panel turns green.',reaction],
-['Number Puzzle','🧩','Puzzle','Tap tiles next to the gap to arrange them in order.',puzzle],
+['Number Puzzle','🧩','Puzzle','Slide the tiles into order with the fewest moves.',puzzle],
 ['Tap Challenge','🎯','Reflex','Hit targets for 30 seconds. Misses break your combo.',tap]]
 let area,statusBar,foot,timers=[],current,ended,mode=0,records={}
 try{records=JSON.parse(localStorage.miniPlay||'{}')}catch{}
@@ -578,7 +664,7 @@ function home(){
 }
 function play(i,m=0){
  reset();current=i;mode=m;let [name,,,hint,start]=games[i]
- if(start===ludo||start===merge||start===snake)return start()
+ if(start===ludo||start===merge||start===snake||start===puzzle)return start()
  main.innerHTML='<header><button onclick="home()">‹ Home</button><h2>'+name+'</h2><button onclick="play(current,mode)">Retry</button></header><p>'+hint+'</p><div id=status>Ready</div><div id=area></div><footer></footer>'
  area=document.querySelector('#area');statusBar=document.querySelector('#status');foot=document.querySelector('footer');start()
 }
@@ -609,12 +695,249 @@ function memory(){
  })
 }
 function puzzle(){
- options('3 × 3','4 × 4');let n=mode+3,a=range(n*n).map(i=>(i+1)%(n*n)),moves=0
- function legal(i){let j=a.indexOf(0);return Math.abs(i%n-j%n)+Math.abs(Math.floor(i/n)-Math.floor(j/n))===1}
- function swap(i){a[a.indexOf(0)]=a[i];a[i]=0}
- for(let k=0;k<301;k++)swap(pick(range(a.length).filter(legal)))
- let c=grid(n,i=>{if(!legal(i))return;swap(i);draw();say(++moves+' moves');if(a.every((v,i)=>v===(i+1)%a.length))finish('Solved · '+moves+' moves',moves)})
- function draw(){c.forEach((b,i)=>{b.textContent=a[i]||'';b.style.background=a[i]?'#6550cb':'transparent'})}draw()
+ const key='miniplay.puzzle.v1'
+ const I={
+  back:'M15 5l-7 7 7 7',home:'M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5',
+  info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.6v.1',
+  piece:'M5 8h3.4a2.4 2.4 0 1 1 4.6 0h3.5v3.6a2.4 2.4 0 1 1 0 4.6v3.3H13a2.4 2.4 0 1 0-4.6 0H5v-3.4a2.4 2.4 0 1 0 0-4.6z',
+  spark:'M12 3Q13 11 21 12 13 13 12 21 11 13 3 12 11 11 12 3z',
+  time:'M12 21a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM12 9.5v4l2.6 1.6M9.5 2.5h5M18.5 5.5 20 4',
+  moves:'M7 4 3.5 7.5 7 11M3.5 7.5H17M17 13l3.5 3.5L17 20M20.5 16.5H7',
+  trophy:'M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 6h-3a3 3 0 0 0 3.4 4.2M16.5 6h3a3 3 0 0 1-3.4 4.2M12 14v3.5M8 20.5h8M9.5 17.5h5v3h-5z',
+  retry:'M4 10a8 8 0 1 1 1.2 6M4 4v6h6',play:'M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z',
+  pause:'M8.5 5v14M15.5 5v14',
+  bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z',
+  chev:'M6 9l6 6 6-6'
+ }
+ const svg=(d,c)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(c?' class="'+c+'"':'')+'><path d="'+I[d]+'"/></svg>'
+ main.innerHTML=`<div id="puzzle"><section>
+  <div class="top"><button class="round" aria-label="Back to games">${svg('back')}</button><button class="round" aria-label="Home">${svg('home')}</button>
+   <span class="gap"></span><button class="round info" aria-label="How to play">${svg('info')}</button></div>
+  <div class="title">${svg('spark','fill spark a')}${svg('spark','fill spark b')}${svg('spark','fill spark c')}
+   <h1>${svg('piece','fill')}<span>Number <em>Puzzle</em></span></h1></div>
+  <p class="sub">Arrange the numbers in order by sliding tiles into the empty space.</p>
+  <div class="stats"><div>${svg('time')}<span><small>Time</small><b aria-live="off">00:00</b></span></div>
+   <div>${svg('moves')}<span><small>Moves</small><b>0</b></span></div>
+   <div>${svg('trophy')}<span><small>Best</small><b>--</b></span></div></div>
+  <div class="board"><div class="grid" role="group" aria-label="Number puzzle board"></div>
+   <div class="veil">Paused<small>Press Resume to continue</small></div></div>
+  <label class="size"><select aria-label="Board size"><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option></select>${svg('chev')}</label>
+  <div class="actions"><button class="retry">${svg('retry')}Retry</button><button class="go"></button><button class="bulb">${svg('bulb')}Hint</button></div>
+  <dialog></dialog>
+ </section></div>`
+ const root=main.firstChild,find=s=>root.querySelector(s)
+ const grid=find('.grid'),board=find('.board'),dialog=find('dialog'),sel=find('select'),go=find('.go')
+ const [timeLabel,moveLabel,bestLabel]=root.querySelectorAll('.stats b')
+ area=grid
+ let store={}
+ try{store=JSON.parse(localStorage[key]||'{}')}catch{}
+ if(!store||typeof store!=='object')store={}
+ if(!store.best||typeof store.best!=='object')store.best={}
+ let n=[3,4,5].includes(store.size)?store.size:3
+ let a,tiles,hole,adj,moves=0,elapsed=0,startAt=0,state,tick,hintTimer,path,seen
+ const save=()=>{try{localStorage[key]=JSON.stringify(store)}catch{}}
+ const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.min(99,Math.floor(s/60))).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+ const now=()=>elapsed+(state==='playing'?performance.now()-startAt:0)
+ const bestOf=()=>{const b=store.best[n];return b&&Number.isFinite(b.time)&&Number.isFinite(b.moves)?b:null}
+ const solved=()=>a.every((v,i)=>v===(i+1)%a.length)
+ const sig=()=>a.join()
+ function showStats(){
+  timeLabel.textContent=fmt(now());moveLabel.textContent=moves
+  const b=bestOf();bestLabel.textContent=b?fmt(b.time):'--';bestLabel.title=b?'Best '+fmt(b.time)+' · fewest moves '+b.moves:''
+ }
+ function setState(s){
+  state=s;clearInterval(tick)
+  if(s==='playing'){startAt=performance.now();tick=setInterval(()=>{if(!root.isConnected)return cleanup();timeLabel.textContent=fmt(now())},250)}
+  board.classList.toggle('paused',s==='paused')
+  go.innerHTML=s==='playing'?svg('pause')+'Pause':s==='paused'?svg('play','fill')+'Resume':s==='won'?svg('retry')+'Again':svg('play','fill')+'Start'
+ }
+ function pause(){if(state==='playing'){elapsed=now();setState('paused')}}
+ // Remember the route back to the solved board so Hint always has an answer.
+ function remember(){
+  const s=sig()
+  if(seen.has(s)){for(const x of path.splice(seen.get(s)+1))seen.delete(x)}
+  else{seen.set(s,path.length);path.push(s)}
+ }
+ function newGame(){
+  clearHint();board.classList.remove('won');dialog.open&&dialog.close()
+  plan=null
+  const size=n*n
+  adj=range(size).map(i=>[i-n,i+n,i%n?i-1:-1,i%n<n-1?i+1:-1].filter(j=>j>=0&&j<size))
+  a=range(size).map(i=>(i+1)%size);path=[];seen=new Map();remember()
+  let b=size-1,prev=-1
+  for(let k=[150,320,520][n-3];k--;){const j=pick(adj[b].filter(j=>j!==prev));a[b]=a[j];a[j]=0;prev=b;b=j;remember()}
+  if(path.length<n*4)return newGame()
+  moves=0;elapsed=0;build();setState('ready');showStats()
+ }
+ const ro=new ResizeObserver(()=>grid.style.setProperty('--fs',grid.clientWidth/n*.44+'px'))
+ ro.observe(grid)
+ function build(){
+  const G=[4,3.2,2.6][n-3],T=(100-(n-1)*G)/n
+  grid.style.setProperty('--t',T+'%');grid.style.setProperty('--s',100*(T+G)/T+'%')
+  grid.style.setProperty('--fs',grid.clientWidth/n*.44+'px')
+  hole=document.createElement('div');hole.className='hole';hole.innerHTML=svg('piece','fill')
+  tiles=[null]
+  for(let v=1;v<n*n;v++){
+   const t=document.createElement('button');t.className='tile';t.innerHTML='<span>'+v+'</span>'
+   t.style.setProperty('--i',v);t.dataset.v=v;t.setAttribute('aria-label','Tile '+v);tiles.push(t)
+  }
+  grid.replaceChildren(hole,...tiles.slice(1));draw()
+ }
+ function place(el,i){el.style.setProperty('--x',i%n);el.style.setProperty('--y',Math.floor(i/n))}
+ function draw(){a.forEach((v,i)=>place(v?tiles[v]:hole,i))}
+ function move(i){
+  if(state==='paused'||state==='won'||i<0||i>=a.length)return
+  let z=a.indexOf(0)
+  const row=Math.floor(i/n)===Math.floor(z/n),col=i%n===z%n
+  if(i===z||!row&&!col)return
+  const step=row?Math.sign(i-z):Math.sign(i-z)*n
+  while(z!==i){a[z]=a[z+step];a[z+step]=0;z+=step;moves++;remember()}
+  if(state==='ready')setState('playing')
+  clearHint();draw();showStats()
+  if(solved())win()
+ }
+ function slide(dir){ // direction the tile travels: 0 up, 1 right, 2 down, 3 left
+  const z=a.indexOf(0)
+  move(dir===0?z+n:dir===2?z-n:dir===1?(z%n?z-1:-1):(z%n<n-1?z+1:-1))
+ }
+ function win(){
+  elapsed=now();setState('won');board.classList.add('won')
+  const old=bestOf(),newBest=!old||elapsed<old.time
+  store.best[n]={time:old?Math.min(old.time,elapsed):elapsed,moves:old?Math.min(old.moves,moves):moves};save()
+  if(records[current]==null||moves<records[current]){records[current]=moves;try{localStorage.miniPlay=JSON.stringify(records)}catch{}}
+  showStats()
+  const b=bestOf()
+  setTimeout(()=>{
+   if(!root.isConnected||state!=='won')return
+   dialog.innerHTML=`<h2>Solved! 🎉</h2>${newBest?'<span class="badge">New best time</span>':''}
+    <div class="row"><div><small>Time</small><b>${fmt(elapsed)}</b></div><div><small>Moves</small><b>${moves}</b></div></div>
+    <p>Best on ${n} × ${n}: ${fmt(b.time)} · ${b.moves} moves</p><button class="again">Play again</button><button class="plain">Close</button>`
+   dialog.querySelector('.again').onclick=newGame;dialog.querySelector('.plain').onclick=()=>dialog.close()
+   dialog.showModal()
+  },n*n*40+450)
+ }
+ // 3 × 3 gets the optimal next move (IDA* with Manhattan distance); bigger boards retrace the remembered route.
+ function solve8(){
+  const b=a.slice(),dd=(t,i)=>Math.abs(t%3-i%3)+Math.abs((t/3|0)-(i/3|0))
+  let z=b.indexOf(0),first=-1,min,nodes=0,h0=0
+  b.forEach((v,i)=>{if(v)h0+=dd(v-1,i)})
+  if(!h0)return -1
+  function dfs(g,h,prev){
+   if(!h)return true
+   if(g+h>bound){if(g+h<min)min=g+h;return false}
+   if(++nodes>2e6)throw 0
+   const z0=z
+   for(const j of adj[z0]){
+    if(j===prev)continue
+    const v=b[j],dh=dd(v-1,z0)-dd(v-1,j)
+    b[z0]=v;b[j]=0;z=j
+    if(!g)first=j
+    if(dfs(g+1,h+dh,z0))return true
+    b[j]=v;b[z0]=0;z=z0
+   }
+   return false
+  }
+  let bound=h0
+  try{for(let k=0;k<40;k++){min=Infinity;if(dfs(0,h0,-1))return first;bound=min}}catch{}
+  return -1
+ }
+ // 4 × 4 and 5 × 5 use weighted A* (Manhattan + linear conflict) and keep the plan while the player follows it.
+ let plan=null
+ function astar(W,cap){
+  const size=n*n,dd=(t,i)=>Math.abs(t%n-i%n)+Math.abs((t/n|0)-(i/n|0))
+  const H=s=>{
+   let d=0
+   for(let i=0;i<size;i++){const v=s.charCodeAt(i);if(v)d+=dd(v-1,i)}
+   for(let r=0;r<n;r++)for(let i=0;i<n;i++){
+    const v=s.charCodeAt(r*n+i),w=s.charCodeAt(i*n+r)
+    for(let k=i+1;k<n;k++){
+     const u=s.charCodeAt(r*n+k),x=s.charCodeAt(k*n+r)
+     if(v&&u&&u<v&&((v-1)/n|0)===r&&((u-1)/n|0)===r)d+=2
+     if(w&&x&&x<w&&(w-1)%n===r&&(x-1)%n===r)d+=2
+    }
+   }
+   return d
+  }
+  const start=String.fromCharCode(...a),par=new Map([[start,'']]),gs=new Map([[start,0]]),hp=[]
+  const push=e=>{let i=hp.push(e)-1;while(i){const p=i-1>>1;if(hp[p][0]<=e[0])break;hp[i]=hp[p];i=p}hp[i]=e}
+  const pop=()=>{const top=hp[0],e=hp.pop();if(hp.length){let i=0;for(;;){let c=2*i+1;if(c>=hp.length)break;if(c+1<hp.length&&hp[c+1][0]<hp[c][0])c++;if(hp[c][0]>=e[0])break;hp[i]=hp[c];i=c}hp[i]=e}return top}
+  push([W*H(start),start,0])
+  for(let seen=0;hp.length&&seen<cap;seen++){
+   const [,s,g]=pop();if(g>gs.get(s))continue
+   if(!H(s)){const out=[];for(let x=s;x;x=par.get(x))out.unshift(x);return out}
+   const z=s.indexOf('\0')
+   for(const j of adj[z]){
+    const lo=Math.min(z,j),hi=Math.max(z,j),ns=s.slice(0,lo)+s[hi]+s.slice(lo+1,hi)+s[lo]+s.slice(hi+1),ng=g+1
+    if(gs.has(ns)&&gs.get(ns)<=ng)continue
+    gs.set(ns,ng);par.set(ns,s);push([ng+W*H(ns),ns,ng])
+   }
+  }
+  return null
+ }
+ function nextMove(){
+  if(n===3){const i=solve8();if(i>=0)return i}
+  else{
+   const cur=String.fromCharCode(...a)
+   let k=plan?plan.indexOf(cur):-1
+   if(k<0){plan=n===4?astar(2,60000):astar(5,60000)||astar(9,60000);k=0}
+   if(plan&&plan[k+1])return plan[k+1].indexOf('\0')
+  }
+  const s=path[path.length-2]
+  return s?s.split(',').indexOf('0'):-1
+ }
+ function clearHint(){clearTimeout(hintTimer);tiles&&tiles.forEach(t=>t&&t.classList.remove('hint'))}
+ function hint(){
+  if(state==='won'||state==='paused')return
+  clearHint()
+  const i=nextMove();if(i<0)return
+  const t=tiles[a[i]];void t.offsetWidth;t.classList.add('hint')
+  hintTimer=setTimeout(clearHint,2400)
+ }
+ function info(){
+  pause()
+  dialog.innerHTML=`<h2>How to play</h2><ul>
+   <li>Tap a tile next to the empty space to slide it in, or tap any tile in the same row or column to slide the whole line.</li>
+   <li>You can also swipe on the board or use the arrow keys.</li>
+   <li>Put the numbers in order from 1 to ${n*n-1}, with the gap in the bottom-right corner.</li>
+   <li>The clock starts with your first move or when you press Start.</li>
+   <li>Stuck? Hint lights up a good next tile.</li></ul><button>Got it</button>`
+  dialog.querySelector('button').onclick=()=>dialog.close()
+  dialog.showModal()
+ }
+ let sx=0,sy=0,tapped=null,down=false
+ board.onpointerdown=e=>{down=true;sx=e.clientX;sy=e.clientY;tapped=e.target.closest('.tile')}
+ board.onpointercancel=()=>{down=false}
+ board.onpointerup=e=>{
+  if(!down)return;down=false
+  const dx=e.clientX-sx,dy=e.clientY-sy
+  if(Math.max(Math.abs(dx),Math.abs(dy))>22)slide(Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0)
+  else if(tapped)move(a.indexOf(+tapped.dataset.v))
+ }
+ board.onclick=e=>{ // keyboard activation of a focused tile
+  if(e.detail===0){const t=e.target.closest('.tile');if(t)move(a.indexOf(+t.dataset.v))}
+ }
+ function onKey(e){
+  if(!root.isConnected)return cleanup()
+  if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return
+  const d={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,w:0,d:1,s:2,a:3}[e.key]
+  if(d!=null){e.preventDefault();slide(d)}
+ }
+ function cleanup(){clearInterval(tick);clearTimeout(hintTimer);window.removeEventListener('keydown',onKey);ro.disconnect()}
+ window.addEventListener('keydown',onKey)
+ document.onvisibilitychange=()=>{if(document.hidden)pause()}
+ const [back,homeBtn]=root.querySelectorAll('.top .round')
+ back.onclick=homeBtn.onclick=()=>{cleanup();home()}
+ find('.info').onclick=info
+ find('.retry').onclick=newGame
+ find('.bulb').onclick=hint
+ go.onclick=()=>{
+  if(state==='ready'||state==='paused')setState('playing')
+  else if(state==='playing')pause()
+  else newGame()
+ }
+ sel.value=n
+ sel.onchange=()=>{n=+sel.value;store.size=n;save();newGame()}
+ newGame()
 }
 function tic(){
  options('Computer','Two players');let a=Array(9).fill(''),p='X',busy=false
