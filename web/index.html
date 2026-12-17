@@ -1394,6 +1394,31 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #tc .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-height:700px){#tc .mode{padding:8px 5px}#tc .mode.on{padding:7px 4px}#tc .legend{padding:8px;gap:6px}#tc .go{min-height:50px}#tc .ach div{padding:4px 2px}#tc .fieldwrap{min-height:240px}}
 @media (prefers-reduced-motion:reduce){#tc *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+/* The board comes first: play buttons sit right under it, settings and stats below them. */
+ #mem section{gap:8px;--bw:min(100%,480px,calc(max(230px,100dvh - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * var(--c) / var(--r)))}
+ #mem .sub{display:none}
+ #mem .msg{min-height:34px;font-size:14px;padding:0 16px}#mem .msg .em{font-size:17px}
+ #mem .board{order:1}#mem .acts{order:2}#mem .size{order:3}#mem .foot{order:4}
+ #mine section{gap:8px;--bw:min(100%,470px,max(260px,100dvh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+ #mine .sub{display:none}
+ #mine .seg.mode{min-height:0;padding:4px}#mine .seg.mode button{min-height:40px}
+ #mine .note{min-height:34px;font-size:14px;line-height:1.2}#mine .note .ic{font-size:17px}
+ #mine .board{order:1}#mine .acts{order:2}#mine .seg.diff{order:3}#mine .foot{order:4}
+ #puzzle section{gap:10px;--w:min(100%,430px,max(250px,100dvh - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+ #puzzle .sub{display:none}
+ #puzzle .title{margin-top:-56px;height:46px;display:flex;align-items:center;pointer-events:none}
+ #puzzle .title{transform:translateX(28px)}#puzzle h1{font-size:22px;letter-spacing:-.4px}#puzzle h1 svg,#puzzle .spark{display:none}
+ #puzzle .stats div{padding:6px}
+ #puzzle .board{order:1}#puzzle .actions{order:2}#puzzle .size{order:3}
+ #mem .acts button{min-width:0}#ttt .vs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#ttt .side{min-width:0}
+ #ttt .side>span{min-width:0}#puzzle .actions button{min-width:0;padding:0 6px}
+@media (max-width:350px){#puzzle .actions button{font-size:15px;gap:5px}#puzzle .actions .go{font-size:17px}#ttt .side .av{width:36px;height:36px}}
+@media (max-width:1060px){
+ #ttt .title{padding:2px 24px 0}#ttt h1{font-size:32px}#ttt .title p{margin-top:4px;font-size:14px}
+ #ttt .crown{width:30px;height:24px;top:-12px}#ttt .deco{display:none}
+ #ttt .wrap{gap:12px}#ttt .mid{gap:10px;--w:min(100%,max(260px,100dvh - 330px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+ #ttt .board{order:1}#ttt .acts{order:2}#ttt .pick{order:3}
+}
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -4948,7 +4973,8 @@ function brick(){
  find('.pu').onclick=guide
  sndBtn.setAttribute('aria-pressed',S.sound)
  sndBtn.onclick=()=>{S.sound=!S.sound;sndBtn.setAttribute('aria-pressed',S.sound);sndBtn.setAttribute('aria-label',S.sound?'Sound on':'Sound off');save();if(S.sound)tone(660,.08,'triangle',.04)}
- if(S.full)setFocus(true)
+ // Phones open straight into the big arena; the choice is remembered once changed.
+ if(S.full||S.full==null&&matchMedia('(pointer:coarse)').matches)setFocus(true)
  fit();sync(true);raf=requestAnimationFrame(frame)
 }
 // Render each turned pawn once, projecting its circular profile from above.
