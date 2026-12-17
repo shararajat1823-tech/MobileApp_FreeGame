@@ -1048,7 +1048,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 @keyframes bbBump{40%{transform:scale(1.2)}}
 #bb .arena{width:calc(var(--sw) + 22px);max-width:100%;border-radius:18px;padding:8px 10px 10px;
  background:linear-gradient(170deg,#1c1d47,var(--arena));border:1.5px solid #8b6df599;box-shadow:0 0 0 1px #ffffff0a inset,0 0 26px #6d5cff40,0 18px 40px #0008}
-#bb .bar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;margin-bottom:8px}
+#bb .bar{display:grid;grid-template-columns:44px 1fr 44px 44px;align-items:center;gap:8px;margin-bottom:8px}
 #bb .icon{width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;border-radius:12px}
 #bb .icon[aria-pressed="false"] .on,#bb .icon[aria-pressed="true"] .off{display:none}
 #bb .combo{display:grid;justify-items:center;gap:5px}
@@ -1071,6 +1071,8 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #bb .over .card2 p{margin:0;min-height:0;color:var(--mut);font-size:14px;line-height:1.4}
 #bb .over .tap{padding:9px 18px;border-radius:99px;background:#0e0f2cc0;border:1px solid #ffffff26;font-weight:750;font-size:15px;animation:bbFloat 1.6s ease-in-out infinite;margin-top:34%}
 @keyframes bbFloat{50%{transform:translateY(-5px)}}
+#bb .over .more{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:4px}
+#bb .over .more button{background:#ffffff14;border:1px solid #ffffff26;color:var(--txt);padding:0 10px;font-size:14px}
 #bb .over button{min-height:44px;padding:0 22px;border-radius:12px;border:0;font-size:16px;font-weight:800;background:linear-gradient(135deg,#6ee8c8,#2fbf98);color:#062a20}
 #bb .acts{width:min(100%,500px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 #bb .acts button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:14px;font-size:16px;font-weight:750;padding:0 6px;white-space:nowrap}
@@ -1120,6 +1122,16 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #bb .hud{grid-area:hud;width:100%}#bb .acts{grid-area:acts;width:100%;grid-template-columns:1fr}#bb .acts button{min-height:52px;font-size:17px}
  #bb .foot{grid-area:foot;width:100%;flex-direction:column;align-items:flex-start;gap:8px}#bb .foot i{display:none}
 }
+/* Full-screen focus mode: only the HUD and the arena, sized to fill the screen. */
+#bb.focus{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+#bb.focus .top,#bb.focus .sub,#bb.focus .acts,#bb.focus .foot{display:none}
+#bb.focus section{display:flex;width:100%;max-width:none;gap:6px;
+ --sw:min(100vw - 34px,720px,max(240px,(100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .75))}
+#bb.focus .hud{width:calc(var(--sw) + 22px);max-width:100%;gap:6px}
+#bb.focus .hud>div{display:flex;justify-content:center;align-items:center;gap:8px;padding:4px;border-radius:12px}
+#bb.focus .hud b{font-size:20px}
+#bb.focus .arena{padding:6px 8px 8px;border-radius:16px}
+#bb.focus .bar{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){#bb .over .tap,#bb .hud b.bump,#bb .combo.pulse span{animation:none}#bb .stage.hurt::after{animation-duration:.01s}#bb .meter i{transition:none}}
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
@@ -3754,6 +3766,7 @@ function brick(){
   heart:'M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z',
   star:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z',
   bars:'M4.5 14.5h3.4V20H4.5zM10.3 9h3.4v11h-3.4zM16.1 4h3.4v16h-3.4z',
+  full:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',shrink:'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',
   sound:'M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11',mute:'M4 9.5v5h3.5L12 18V6L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5',
   pause:'M8.5 5v14M15.5 5v14',play:'M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z',
   bolt:'M13 2 4 14h7l-1 8 9-12h-7z',trophy:'M7 3.5h10v5.5a5 5 0 0 1-10 0zM7 5.5H4a3.2 3.2 0 0 0 3.6 4.4M17 5.5h3a3.2 3.2 0 0 1-3.6 4.4M10.6 14h2.8v3.5h-2.8zM8 18h8v2.8H8z',
@@ -3776,6 +3789,7 @@ function brick(){
   <div class="arena">
    <div class="bar"><button class="pane icon snd" aria-label="Sound" aria-pressed="true">${svg('sound','on')}${svg('mute','off')}</button>
     <div class="combo dim"><span>Combo ×1</span><div class="meter" role="progressbar" aria-label="Combo" aria-valuemin="0" aria-valuemax="${C.comboCap}"><i></i></div></div>
+    <button class="pane icon fs" aria-label="Full screen" aria-pressed="false">${svg('full','on')}${svg('shrink','off')}</button>
     <button class="pane icon pz" aria-label="Pause">${svg('pause')}</button></div>
    <div class="stage" tabindex="0" aria-label="Brick Breaker arena. Use left and right arrows to move, Space to launch, Escape to pause.">
     <canvas></canvas><div class="chips" aria-live="polite"></div><div class="over"></div></div>
@@ -3794,7 +3808,7 @@ function brick(){
  let store={};try{store=JSON.parse(localStorage[key]||'{}')}catch{}
  if(!store||typeof store!=='object')store={}
  const S={best:int(store.best)??0,highestLevel:int(store.highestLevel,1)??1,games:int(store.games)??0,bricks:int(store.bricks)??0,bestCombo:int(store.bestCombo)??0,
-  playMs:int(store.playMs)??0,bestStreak:int(store.bestStreak)??0,sound:store.sound!==false,snap:null}
+  playMs:int(store.playMs)??0,bestStreak:int(store.bestStreak)??0,sound:store.sound!==false,full:typeof store.full==='boolean'?store.full:null,snap:null}
  const sn=store.snap
  if(sn&&typeof sn==='object'&&sn.v===1&&int(sn.level,1,9999)&&int(sn.score)!=null&&int(sn.lives,1,C.maxLives)&&int(sn.streak)!=null&&
   int(sn.entryScore)!=null&&int(sn.entryLives,1,C.maxLives)&&int(sn.entryStreak)!=null&&Array.isArray(sn.hp))S.snap=sn
@@ -3919,12 +3933,17 @@ function brick(){
   const s=g.state
   if(s==='ready')over.innerHTML=welcome?`<div class="card2"><b>Welcome back!</b><p>Level ${g.level} · Score ${g.score} · ${g.lives} ${g.lives===1?'life':'lives'}</p><p>${fine?'Click or press Space':'Tap'} to continue</p></div>`
    :`<div class="tap">${fine?'Click or press Space to launch':'Tap to launch'}</div>`
-  else if(s==='paused')over.innerHTML=`<div class="card2"><b>Paused</b><p>Level ${g.level} · Score ${g.score}</p><button class="resume">Resume</button></div>`
+  else if(s==='paused')over.innerHTML=`<div class="card2"><b>Paused</b><p>Level ${g.level} · Score ${g.score}</p><button class="resume">Resume</button>
+   <div class="more"><button class="m-retry">Retry level</button><button class="m-new">New Game</button>
+   <button class="m-full">${focused()?'Exit full screen':'Full screen'}</button><button class="m-home">Home</button></div></div>`
   else if(s==='lost')over.innerHTML=`<div class="card2"><b>Life lost</b><p>${g.lives} ${g.lives===1?'life':'lives'} left</p></div>`
   else if(s==='done')over.innerHTML=`<div class="card2"><b>Level ${g.level} complete! 🎉</b><p>${g.lostThisLevel?'Get ready for level '+(g.level+1):'No lives lost · Streak '+g.streak}</p></div>`
   else if(s==='over')over.innerHTML=`<div class="card2"><b>Game over</b><p>Score ${g.score} · Best ${Math.max(S.best,g.score)}</p><button class="again">Play Again</button></div>`
   else over.innerHTML=''
   const r=over.querySelector('.resume');if(r)r.onclick=()=>resume()
+  const on=(c,f)=>{const b=over.querySelector(c);if(b)b.onclick=f}
+  on('.m-retry',retry);on('.m-new',confirmNew);on('.m-home',goHome)
+  on('.m-full',()=>{focused()?exitFull():enterFull();overlay()})
   const a=over.querySelector('.again');if(a)a.onclick=()=>startRun()
  }
  // ---- events from the engine ----
@@ -4000,7 +4019,10 @@ function brick(){
   if(!down)return
   const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),quick=performance.now()-down.t<400
   down=null
-  if(g.state==='ready'&&(e.pointerType==='mouse'||moved<12&&quick))launch()
+  if(g.state==='ready'&&(e.pointerType==='mouse'||moved<12&&quick)){
+   if(e.pointerType==='touch'&&S.full!==false&&!focused())enterFull()
+   launch()
+  }
  }
  stage.onpointercancel=()=>{down=null}
  function onKey(e){
@@ -4031,20 +4053,49 @@ function brick(){
   if(flushAt>15000){flushAt=0;S.best=Math.max(S.best,g.score);save()}
   render(dt);sync()
  }
+ // ---- full screen: hides the page chrome and, where supported, the browser bars ----
+ const focused=()=>root.classList.contains('focus')
+ const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement
+ const fsBtn=find('.fs')
+ function setFocus(on){
+  root.classList.toggle('focus',on)
+  fsBtn.setAttribute('aria-pressed',on);fsBtn.setAttribute('aria-label',on?'Exit full screen':'Full screen')
+  fit();sync(true)
+ }
+ function enterFull(){
+  setFocus(true);S.full=true;save()
+  const el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen
+  if(req&&!fsEl())try{const p=req.call(el,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}catch{}
+ }
+ function exitFull(){
+  setFocus(false);S.full=false;save()
+  const ex=document.exitFullscreen||document.webkitExitFullscreen
+  if(fsEl()&&ex)try{const p=ex.call(document);if(p&&p.catch)p.catch(()=>{})}catch{}
+ }
+ // Leaving the browser's full screen (back gesture, Esc) also leaves focus mode.
+ let hadFs=false
+ function onFs(){if(fsEl()){hadFs=true;return}if(hadFs&&focused()){hadFs=false;setFocus(false);S.full=false;save()}}
+ document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs)
+ fsBtn.onclick=()=>focused()?exitFull():enterFull()
+ function retry(){dialog.open&&dialog.close();welcome=false;g.retry();checkpoint();sync(true)}
+ function goHome(){cleanup();home()}
  function cleanup(){
   if(gone)return;gone=true;cancelAnimationFrame(raf);ro.disconnect()
+  document.removeEventListener('fullscreenchange',onFs);document.removeEventListener('webkitfullscreenchange',onFs)
+  if(fsEl())try{const ex=document.exitFullscreen||document.webkitExitFullscreen,p=ex&&ex.call(document);if(p&&p.catch)p.catch(()=>{})}catch{}
   window.removeEventListener('keydown',onKey);window.removeEventListener('keyup',onKey)
   document.removeEventListener('visibilitychange',onHide);window.removeEventListener('blur',onBlur);window.removeEventListener('pagehide',checkpoint)
   if(g.state==='playing')g.pause()
   checkpoint()
  }
- find('.home-b').onclick=()=>{cleanup();home()}
- find('.retry').onclick=()=>{dialog.open&&dialog.close();welcome=false;g.retry();checkpoint();sync(true)}
+ find('.home-b').onclick=goHome
+ find('.retry').onclick=retry
  find('.ng').onclick=confirmNew
  pzBtn.onclick=pzTop.onclick=togglePause
  find('.pu').onclick=guide
  sndBtn.setAttribute('aria-pressed',S.sound)
  sndBtn.onclick=()=>{S.sound=!S.sound;sndBtn.setAttribute('aria-pressed',S.sound);sndBtn.setAttribute('aria-label',S.sound?'Sound on':'Sound off');save();if(S.sound)tone(660,.08,'triangle',.04)}
+ if(S.full)setFocus(true)
  fit();sync(true);raf=requestAnimationFrame(frame)
 }
 // Render each turned pawn once, projecting its circular profile from above.
