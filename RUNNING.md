@@ -91,6 +91,13 @@ pure Kotlin and covered by unit tests:
 
 CI also runs these on every push.
 
+The web version's Brick Breaker engine (collision, scoring, lives, levels
+and power-ups) has its own tests. They need only Node.js:
+
+```bash
+node tests/web/brick-engine.test.js
+```
+
 ---
 
 ## Notes
