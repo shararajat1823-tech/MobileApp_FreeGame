@@ -1,0 +1,161 @@
+// Run after installing the Playwright browser(s): node tests/web/climb-browser.test.js
+const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),path=require('node:path')
+const root=path.join(__dirname,'../../web'),key='gameweplay.ladders.v1',engines=process.env.GWP_CLIMB_BROWSERS==='chromium'?[['Chromium',chromium]]:[['Chromium',chromium],['WebKit',webkit]]
+const mime={'.html':'text/html; charset=utf-8','.png':'image/png','.wav':'audio/wav','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json'}
+const server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://localhost'),name=path.resolve(root,decodeURIComponent(u.pathname).replace(/^\/+/, '')+(u.pathname.endsWith('/')?'index.html':''))
+ if(!name.startsWith(root+path.sep))return res.writeHead(403).end()
+ fs.readFile(name,(err,bytes)=>err?res.writeHead(404).end():res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream','cache-control':'no-store'}).end(bytes))
+})
+const state=(n=2,cpu=false)=>({cpu,turn:0,die:0,ms:0,players:Array.from({length:n},(_,i)=>({name:'Player '+(i+1),color:i,at:0,up:0,down:0,rolls:0}))})
+const routes=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95],[98,58],[92,51],[86,65],[55,26],[48,13],[42,21],[24,4]]
+function trackErrors(page,errors){page.on('pageerror',e=>errors.push(e.message))}
+async function createPage(browser,base,errors,options={},init){
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block',...options})
+ await context.route('https://**/*',r=>r.abort())
+ if(init)await context.addInitScript(init)
+ const page=await context.newPage();trackErrors(page,errors)
+ await page.goto(base+'/#snakes-and-ladders');await page.locator('#climb .play').waitFor()
+ return {page,context}
+}
+const saved=page=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)
+async function setup(page,s){
+ await page.evaluate(({k,s})=>{localStorage.setItem(k,JSON.stringify(s));play(10)},{k:key,s})
+ await page.locator('#climb .resume').click()
+ await page.locator('#climb .track').waitFor()
+}
+async function force(page,n){await page.evaluate(n=>{Math.random=()=> (n-.5)/6},n)}
+async function completed(page,index,rolls,at,turn){
+ await page.waitForFunction(({key,index,rolls,at,turn})=>{
+  const s=JSON.parse(localStorage.getItem(key));return s&&s.die===0&&s.turn===turn&&s.players[index].rolls===rolls&&s.players[index].at===at
+ },{key,index,rolls,at,turn},{timeout:10000})
+ assert.equal(Number(await page.locator('#climb .player strong').nth(index).textContent()),at)
+ return saved(page)
+}
+async function layout(page,label){
+ await page.locator('#climb .pad').scrollIntoViewIfNeeded()
+ assert(await page.locator('#climb .track').isVisible(),label+' board')
+ assert(await page.locator('#climb .pad').isVisible(),label+' die')
+ assert(await page.locator('#climb').evaluate(e=>e.scrollWidth<=e.clientWidth+2),label+' no horizontal overflow')
+}
+async function runEngine(name,engine,base){
+ const browser=await engine.launch({headless:true}),errors=[]
+ try{
+  const {page,context}=await createPage(browser,base,errors)
+  try{
+   await page.waitForFunction(()=>document.querySelector('#climb .jungle')?.naturalWidth>0)
+   // Real player setup, names, unique colours, 2–4 seats, rapid input guard.
+   await page.locator('#climb .modes button').nth(1).click()
+   await page.getByRole('button',{name:'4 players'}).click()
+   for(let i=0;i<4;i++)await page.getByRole('textbox',{name:'Player '+(i+1)}).fill('Friend '+(i+1))
+   await page.locator('#climb .names .token').first().click()
+   await page.locator('#climb .play').click()
+   const fresh=await saved(page)
+   assert.equal(fresh.players.length,4);assert.equal(new Set(fresh.players.map(p=>p.color)).size,4);assert.equal(fresh.players[0].name,'Friend 1')
+   await force(page,3)
+   await page.locator('#climb .pad').evaluate(b=>{b.click();b.click();b.click()})
+   await completed(page,0,1,3,1)
+   assert.equal((await saved(page)).players[0].rolls,1)
+   for(const dimensions of [{width:320,height:568},{width:844,height:390},{width:1024,height:768}]){
+    await page.setViewportSize(dimensions);await layout(page,name+' '+dimensions.width+'x'+dimensions.height)
+   }
+   await page.setViewportSize({width:390,height:844})
+   // Exercise every real painted route via the saved pending-roll mechanism.
+   for(const [from,to] of routes){
+    const s=state();s.players[0].at=from-1;s.die=1
+    await setup(page,s)
+    const actual=await completed(page,0,1,to,1)
+    assert.equal(actual.players[0].up,to>from?1:0,from+' ladder count')
+    assert.equal(actual.players[0].down,to<from?1:0,from+' snake count')
+   }
+   console.log(name+': all 14 routes, 2–4-player setup, input guard and mobile/landscape/desktop layout passed')
+   // Overshoot on six passes. Legal six retains turn. Shared positions are allowed.
+   let s=state(3);s.players[0].at=98;s.die=6
+   await setup(page,s);await completed(page,0,1,98,1)
+   s=state(3);s.turn=2;s.players[2].at=10;s.die=6
+   await setup(page,s);await completed(page,2,1,16,2);assert(await page.locator('#climb .pad').isEnabled())
+   s=state(2);s.players[0].at=1;s.players[1].at=3;s.die=2
+   await setup(page,s);await completed(page,0,1,3,1)
+   const shared=await page.locator('#climb .onboard').evaluateAll(es=>es.filter(e=>!e.hidden).map(e=>e.style.left+','+e.style.top))
+   assert.equal(shared.length,2);assert.equal(new Set(shared).size,2)
+   // CPU extra turn and handoff: resume a six then CPU rolls a fixed 3.
+   s=state(2,true);s.turn=1;s.players[1].at=10;s.die=6
+   await force(page,3);await setup(page,s);await completed(page,1,2,19,0)
+   assert(await page.locator('#climb .pad').isEnabled())
+   // Exact-100 win with the last local player, static result and one bridge notification.
+   s=state(4);s.turn=3;s.players[3].at=94;s.die=6
+   await page.evaluate(()=>{window.__results=[];window.MiniPlayApp={result:x=>window.__results.push(JSON.parse(x)),exit:()=>{}}})
+   await setup(page,s)
+   const result=page.locator('#climb dialog.climb-result');await result.waitFor()
+   assert.equal(await result.locator('h2').textContent(),'Player 4 wins!')
+   assert.equal(await result.locator('tbody tr').count(),4)
+   assert.equal(await result.locator('i').count(),0)
+   assert.equal(await saved(page),null)
+   const messages=await page.evaluate(()=>window.__results)
+   assert.equal(messages.length,1);assert.equal(messages[0].game,10);assert.equal(messages[0].won,null)
+   await page.evaluate(()=>{delete window.MiniPlayApp})
+   await result.getByRole('button',{name:'Play again'}).click()
+   assert.equal((await saved(page)).players.length,4);assert.equal((await saved(page)).players.every(p=>p.at===0),true)
+   // CPU win and solo human win show distinct correct titles and clear progress.
+   for(const i of [0,1]){
+    s=state(2,true);s.turn=i;s.players[i].at=99;s.die=1
+    await setup(page,s);await result.waitFor()
+    assert.equal(await result.locator('h2').textContent(),i?'Player 2 wins!':'You win!')
+    assert.equal(await saved(page),null)
+    await result.getByRole('button',{name:'Back to setup'}).click()
+    await page.locator('#climb .play').waitFor()
+   }
+   await page.evaluate(k=>{localStorage.setItem(k,'{not valid');play(10)},key)
+   assert.equal(await page.locator('#climb .resume').count(),0)
+   console.log(name+': overshoot, shared square, CPU extra turn, three winner scenarios, replay, corrupt save passed')
+  }finally{await context.close()}
+  // Normal motion: pause while rolling, reload the pending roll, no duplicate move.
+  const normal=await createPage(browser,base,errors,{reducedMotion:'no-preference'})
+  try{
+   const page=normal.page,s=state();await setup(page,s);await force(page,6)
+   await page.locator('#climb .pad').click()
+   await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).die===6,key)
+   await page.getByRole('button',{name:'Pause',exact:true}).click()
+   await page.getByRole('heading',{name:'Game paused'}).waitFor()
+   await page.waitForTimeout(950);let p=await saved(page);assert.equal(p.players[0].at,0);assert.equal(p.die,6);assert.equal(p.players[0].rolls,0)
+   await page.reload();await page.locator('#climb .resume').click()
+   p=await completed(page,0,1,27,0);assert.equal(p.players[0].up,1)
+   await page.getByRole('button',{name:'How to play',exact:true}).click()
+   await page.getByRole('heading',{name:'How to play'}).waitFor();await page.getByRole('button',{name:'Got it'}).click()
+   await page.getByRole('button',{name:'Pause',exact:true}).click()
+   await page.getByRole('button',{name:'Restart',exact:true}).click()
+   await page.getByRole('button',{name:'Keep playing'}).click()
+   assert.equal((await saved(page)).players[0].at,27)
+   await page.getByRole('button',{name:'Pause',exact:true}).click()
+   await page.getByRole('button',{name:'Restart',exact:true}).click()
+   await page.getByRole('button',{name:'Restart',exact:true}).click()
+   assert.equal((await saved(page)).players[0].at,0)
+   // Leaving mid-roll must not mutate the next match.
+   await force(page,6);await page.locator('#climb .pad').click()
+   await page.evaluate(({k,s})=>{localStorage.setItem(k,JSON.stringify(s));play(10)},{k:key,s:state(3)})
+   await page.locator('#climb .resume').click();await page.waitForTimeout(1200)
+   p=await saved(page);assert.equal(p.players.length,3);assert(p.players.every(x=>x.at===0&&x.rolls===0))
+   console.log(name+': normal-motion pause, pending-roll reload, help, restart and abandoned-roll isolation passed')
+  }finally{await normal.context.close()}
+  // Simulate rendering/audio failure. The real production fallback must still finish a snake move.
+  const broken=await createPage(browser,base,errors,{},()=>{
+   HTMLCanvasElement.prototype.getContext=function(){return null}
+   if(window.AudioContext)window.AudioContext.prototype.createOscillator=function(){throw Error('simulated audio error')}
+  })
+  try{
+   const page=broken.page,s=state();s.players[0].at=23;s.die=1
+   await setup(page,s);await completed(page,0,1,4,1)
+   assert(await page.locator('#climb .climb-fallback').isVisible())
+   assert(await page.locator('#climb .die-number').isVisible())
+   assert.equal(await page.locator('#climb .die-number').textContent(),'1')
+   await force(page,1);await page.locator('#climb .pad').click();await completed(page,1,1,1,0)
+   console.log(name+': board, numeric die and pawn fallbacks survived simulated rendering/audio failures')
+  }finally{await broken.context.close()}
+  assert.deepEqual(errors,[],name+' uncaught errors')
+ }finally{await browser.close()}
+}
+;(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+server.address().port
+ for(const [name,engine] of engines)await runEngine(name,engine,base)
+ console.log('All Snakes & Ladders browser scenarios passed on '+engines.map(x=>x[0]).join(' and '))
+})().catch(err=>{console.error(err);process.exitCode=1}).finally(()=>server.close())
