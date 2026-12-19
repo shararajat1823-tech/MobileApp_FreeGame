@@ -7,6 +7,61 @@
   let deferredPrompt = null;
   let installedThisSession = false;
   let prompting = false;
+  let registration = null;
+  let lastUpdateCheck = 0;
+  let lastController = null;
+  let updateReady = false;
+  const updateCheckInterval = 30000;
+
+  function refreshLatest() {
+    // Returning home from a deep-linked game can leave its hash behind.
+    // Clear it when refreshing the hub so the new version opens the hub.
+    if (document.querySelector('main .list') && location.hash) {
+      const url = new URL(location.href);
+      url.hash = '';
+      history.replaceState(history.state, '', url);
+    }
+    location.reload();
+  }
+
+  function showUpdateIfReady() {
+    if (!updateReady) return;
+    // An active game has no install slot. Wait until the player returns home.
+    document.querySelectorAll('[data-gwp-install]').forEach(slot => {
+      if (slot.previousElementSibling?.matches('[data-gwp-update]')) return;
+      const update = document.createElement('div');
+      update.dataset.gwpUpdate = '';
+      update.className = 'gwp-install gwp-update';
+      update.setAttribute('role','status');
+      update.innerHTML = '<div class="gwp-copy"><strong>Update ready</strong><small>Your games and saved scores stay on this device.</small></div><button type="button">Update now</button>';
+      update.querySelector('button').addEventListener('click', refreshLatest);
+      slot.before(update);
+    });
+  }
+
+  function checkForUpdate(force = false) {
+    if (!registration || navigator.onLine === false) return;
+    const now = Date.now();
+    if (!force && now - lastUpdateCheck < updateCheckInterval) return;
+    lastUpdateCheck = now;
+    // Do not clear site storage or interfere with a game if offline.
+    registration.update().catch(error => console.debug('GameWePlay update check:',error.message));
+  }
+
+  function canAutoRefresh() {
+    return !!document.querySelector('main .list') && !location.hash &&
+      document.visibilityState === 'visible' && !prompting && !document.querySelector('dialog[open]');
+  }
+
+  function onControllerChange() {
+    const controller = navigator.serviceWorker.controller;
+    const replacingExisting = !!lastController && !!controller && controller !== lastController;
+    lastController = controller;
+    if (!replacingExisting) return; // First install is not an update.
+    updateReady = true;
+    if (canAutoRefresh()) refreshLatest(); // Hub only, never reload active gameplay.
+    else showUpdateIfReady();
+  }
   const isInstalled = () => mode.matches || navigator.standalone === true || installedThisSession;
   const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -22,6 +77,7 @@
       card.querySelector('button').addEventListener('click', install);
       slot.append(card);
     });
+    showUpdateIfReady();
   }
 
   function showGuide() {
@@ -81,8 +137,22 @@
   const init = () => {
     mount();
     if ('serviceWorker' in navigator && window.isSecureContext) {
+      lastController = navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
       navigator.serviceWorker.register(new URL('sw.js', base), {scope:base.pathname, updateViaCache:'none'})
+        .then(reg => {
+          registration = reg;
+          // Registration itself checks the worker. Recheck existing installs on launch.
+          if (navigator.serviceWorker.controller) checkForUpdate();
+        })
         .catch(error => console.warn('GameWePlay offline setup unavailable:', error));
+      window.addEventListener('pageshow', () => checkForUpdate());
+      window.addEventListener('online', () => checkForUpdate(true));
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        if (updateReady && canAutoRefresh()) refreshLatest();
+        else checkForUpdate();
+      });
     }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init,{once:true});

@@ -35,3 +35,7 @@
 .gwp-brand .gwp-wordmark {color:var(--text,#fff)}
 .gwp-home-brand {font-size:clamp(24px,7vw,32px)}
 @media(max-width:350px){.gwp-brand{gap:6px}.gwp-brand .gwp-brand-icon{width:30px;height:30px}}
+
+/* Updates are only shown on the game hub or informational landing pages. */
+.gwp-update {border-color:#4cb7dd66;background:linear-gradient(120deg,#1e304a,#191932)}
+.gwp-update button {background:#8fdaff;color:#10263e}
