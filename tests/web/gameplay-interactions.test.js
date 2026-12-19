@@ -54,7 +54,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#snake .pause').click();assert.equal(await page.locator('#snake').getAttribute('data-state'),'pause')
   console.log('Snake 3D launch, apple and pause passed')
   // Brick Breaker real launch and pause.
-  await open(4,'#bb .stage');await page.locator('#bb .stage').focus();await page.keyboard.press('Space');await page.locator('#bb .ps').click();await page.locator('#bb .over .resume').waitFor()
+  await open(4,'#bb .stage');await page.locator('#bb .stage').focus();await page.keyboard.press('Space');await page.keyboard.press('Escape');await page.locator('#bb .over .resume').waitFor({timeout:5000})
   console.log('Brick Breaker launch and pause passed')
   // Ludo real roll and legal piece movement, not just winner state.
   await page.evaluate(()=>localStorage.setItem('ludo.match.v1',JSON.stringify({mode:1,first:0,difficulty:1,playerNames:[],pieces:[[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:0,sixes:0,die:0,pending:-1,startedAt:Date.now()})))
