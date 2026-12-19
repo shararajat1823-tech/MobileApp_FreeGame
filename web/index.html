@@ -1495,7 +1495,19 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #climb dialog table{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0;font-size:13px}
 #climb dialog :is(td,th){padding:9px 0;border-bottom:1px solid #e1e9f2}
 #climb dialog td:first-child{color:var(--c)}
-#climb dialog i{position:absolute;width:7px;height:11px;top:-15px;pointer-events:none;animation:slFall 2s ease-in both}
+#climb canvas[hidden]{display:none!important}
+#climb .climb-fallback{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+#climb .climb-pawn-fallback{display:block;font-size:clamp(20px,6vw,38px);line-height:1;color:var(--c,#207542);text-shadow:0 1px 2px #fff}
+#climb .die-number{font-size:40px;color:#633c0e;font-weight:900}
+#climb .pad:disabled{filter:saturate(.68);cursor:wait}
+#climb dialog.climb-result{background:linear-gradient(#e5f6de,#fffdf2);border:1px solid #c8e2bc;text-align:center;max-height:calc(100dvh - 24px);overflow:auto}
+#climb dialog.climb-result h2{color:#14563a;font-size:27px}
+#climb dialog img.climb-result-art{width:100%;height:clamp(115px,25dvh,210px);border-radius:16px;object-fit:cover}
+#climb .climb-result-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#climb .climb-result-stats>div{border:1px solid #cde1c2;background:#fff9;padding:10px 6px;border-radius:12px}
+#climb .climb-result-stats small{color:#526b55;margin:0;font-size:12px}
+#climb .climb-result-stats b{display:block;font-size:23px;color:#14563a}
+#climb dialog.climb-result button{margin-top:9px}
 @keyframes slFall{to{top:105%;transform:rotate(640deg)}}
 @media(max-height:680px){
  #climb .match{--gap:7px}
@@ -5210,17 +5222,20 @@ function ludoPawn(k){
  return cache[k]='<img alt="" draggable="false" src="'+c.toDataURL()+'">'
 }
 // Project the upper faces of a rotating cube, with shorter flights after each bounce.
-function ludoDie(canvas,value,animate=false,done){
- const g=canvas.getContext('2d'),dpr=Math.min(3,Math.max(2,window.devicePixelRatio||1))
+function ludoDie(canvas,value,animate=false,done,onVisualError){
+ let g;try{g=canvas.getContext('2d')}catch{}
+ if(!g){onVisualError?.();done?.();return}
+ const dpr=Math.min(3,Math.max(2,window.devicePixelRatio||1))
  canvas.width=canvas.height=Math.round(120*dpr)
  const compact=!!canvas.closest('.seat')
  const top=[0,2,6,2,2,1,5][value],right=[0,3,3,6,1,3,3][value]
  let last=performance.now(),elapsed=0
  function frame(now){
-  if(!canvas.isConnected)return
-  if(!canvas.closest('#ludo,#climb').querySelector('dialog[open]'))elapsed+=Math.min(55,now-last)
+  if(!canvas.isConnected){if(onVisualError)done?.();return}
+  let t=1;try{
+  if(!canvas.closest('#ludo,#climb')?.querySelector('dialog[open]')&&!document.hidden)elapsed+=Math.max(0,Math.min(55,now-last))
   last=now
-  const t=animate?Math.min(1,elapsed/820):1
+  t=animate?Math.min(1,elapsed/820):1
   const a=t<.57?0:t<.85?.57:.85,b=t<.57?.57:t<.85?.85:1
   const lift=185*(t-a)*(b-t),spin=(1-t)**2
   const tilt=compact?0:1
@@ -5268,6 +5283,7 @@ function ludoDie(canvas,value,animate=false,done){
    if(d===6){pip(-.48,0);pip(.48,0)}
    g.restore()
   }
+  }catch{onVisualError?.();done?.();return}
   if(t<1)requestAnimationFrame(frame)
   else done?.()
  }
@@ -5413,13 +5429,102 @@ function boardSounds(isMuted){
  return {unlock,note,playDiceSound,hiss}
 }
 
-// Coordinates are in board units, with 100 units per square. Routes drive both art and movement.
+// CLIMB-ENGINE-START: deterministic Snakes & Ladders rules and board geometry.
+const CLIMB_LADDERS=Object.freeze([[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95]].map(Object.freeze));
+const CLIMB_SNAKES=Object.freeze([
+ [98,58,'C110 78 65 151 218 211 S111 390','#4b0b20','#e3372f','#ffb151'],
+ [92,51,'C1085 79 864 219 887 289 S1020 378','#002e26','#0d9358','#a8da42'],
+ [86,65,'C696 238 342 226','#3d1b0b','#a86832','#ffd486'],
+ [55,26,'C412 493 590 588 597 640 Q610 700','#002e26','#0d9358','#a8da42'],
+ [48,13,'C898 445 927 566 778 673 S844 756','#421014','#d64716','#ffbc6b'],
+ [42,21,'C-40 533 90 648 108 695 Q139 750','#002939','#007988','#7be1ca'],
+ [24,4,'C452 790 453 840 362 870 Q282 901','#4b0b20','#e3372f','#ffb151']
+].map(Object.freeze));
+const CLIMB_ROUTES=new Map([...CLIMB_LADDERS,...CLIMB_SNAKES].map(([from,to])=>[from,to]));
 function ladderPosition(n){
  const row=Math.floor((n-1)/10),col=(n-1)%10
  return {x:65+(row%2?9-col:col)*100,y:960-row*100}
 }
-function drawLadderBoard(canvas){
- const g=canvas.getContext('2d'),routes=new Map()
+function climbOutcome(start,die){
+ if(!Number.isInteger(start)||start<0||start>=100||!Number.isInteger(die)||die<1||die>6)throw new RangeError('Invalid move')
+ const target=start+die,overshoot=target>100;
+ const at=overshoot?start:CLIMB_ROUTES.get(target)??target;
+ return {target,at,overshoot,route:overshoot||at===target?null:at>target?'up':'down',extra:!overshoot&&die===6&&at!==100,won:at===100}
+}
+function climbCommit(s,turn,die,expectedRolls){
+ // Check the stored pending roll before applying it; a repeated callback cannot move twice.
+ if(s.turn!==turn||s.die!==die||!die||s.players[turn].rolls!==expectedRolls)return null
+ const p=s.players[turn],move=climbOutcome(p.at,die)
+ p.at=move.at;p.rolls++;if(move.route)p[move.route]++
+ s.die=0
+ if(!move.won&&!move.extra)s.turn=(turn+1)%s.players.length
+ return move
+}
+function climbReadSave(s){
+ const integer=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+ if(!s||typeof s!=='object'||!Array.isArray(s.players)||s.players.length<2||s.players.length>4||
+    typeof s.cpu!=='boolean'||(s.cpu&&s.players.length!==2)||!integer(s.turn,s.players.length-1)||
+    !integer(s.die,6)||!Number.isFinite(s.ms)||s.ms<0||s.ms>Number.MAX_SAFE_INTEGER)return null;
+ if(!s.players.every(p=>p&&typeof p.name==='string'&&p.name.length<=20&&integer(p.at,99)&&integer(p.color,3)&&
+    [p.up,p.down,p.rolls].every(n=>integer(n,Number.MAX_SAFE_INTEGER))))return null;
+ if(new Set(s.players.map(p=>p.color)).size!==s.players.length)return null;
+ return {cpu:s.cpu,turn:s.turn,die:s.die,ms:s.ms,players:s.players.map((p,i)=>({
+  name:p.name.trim()||(s.cpu?(i?'CPU':'You'):'Player '+(i+1)),color:p.color,at:p.at,up:p.up,down:p.down,rolls:p.rolls
+ }))};
+}
+// Sample the same cubic/quadratic curves as the painted path. No detached SVG
+// getTotalLength()/getPointAtLength() dependency (works in mobile WebViews too).
+function climbCurve(from,to,bends){
+ const begin=ladderPosition(from),end=ladderPosition(to),tokens=(bends+' '+end.x+' '+end.y).match(/[CSQ]|-?\d+(?:\.\d+)?/g)||[];
+ let start=begin,lastControl=null,previous='',i=0;const points=[begin],lengths=[0];
+ const point=()=>({x:Number(tokens[i++]),y:Number(tokens[i++])})
+ const add=p=>{const a=points[points.length-1];lengths.push(lengths[lengths.length-1]+Math.hypot(p.x-a.x,p.y-a.y));points.push(p)}
+ while(i<tokens.length){
+  const cmd=tokens[i++];let c1,c2,finish;
+  if(cmd==='C'){c1=point();c2=point();finish=point()}
+  else if(cmd==='S'){c1=previous==='C'||previous==='S'?{x:2*start.x-lastControl.x,y:2*start.y-lastControl.y}:start;c2=point();finish=point()}
+  else if(cmd==='Q'){const q=point();finish=point();c1={x:start.x+(q.x-start.x)*2/3,y:start.y+(q.y-start.y)*2/3};c2={x:finish.x+(q.x-finish.x)*2/3,y:finish.y+(q.y-finish.y)*2/3}}
+  else throw Error('Unsupported curve command '+cmd)
+  if(![c1,c2,finish].every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)))throw Error('Invalid curve')
+  for(let n=1;n<=120;n++){const t=n/120,u=1-t;add({x:u*u*u*start.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*finish.x,y:u*u*u*start.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*finish.y})}
+  lastControl=c2;previous=cmd;start=finish;
+ }
+ const len=lengths[lengths.length-1]
+ function getPointAtLength(d){
+  if(d<=0)return {...points[0]};if(d>=len)return {...points[points.length-1]};
+  let lo=0,hi=lengths.length-1;
+  while(hi-lo>1){const mid=(lo+hi)>>1;if(lengths[mid]<d)lo=mid;else hi=mid}
+  const a=points[lo],b=points[hi],t=(d-lengths[lo])/(lengths[hi]-lengths[lo]||1);
+  return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}
+ }
+ return {len,getPointAtLength}
+}
+function climbBoardRoutes(){
+ const routes=new Map();
+ CLIMB_LADDERS.forEach(([from,to])=>{const {x,y}=ladderPosition(from),{x:u,y:v}=ladderPosition(to),length=Math.hypot(u-x,v-y);routes.set(from,{x,y,u,v,to,steps:Math.max(1,Math.round(length/31))})});
+ CLIMB_SNAKES.forEach(([from,to,bends,ink,base,light])=>{
+  const {x,y}=ladderPosition(from),curve=climbCurve(from,to,bends),len=curve.len,point=d=>curve.getPointAtLength(d);
+  const p=point(1),q=point(0);
+  routes.set(from,{x,y,to,ink,base,light,curve,len,angle:Math.atan2(p.y-q.y,p.x-q.x)});
+ })
+ return routes;
+}
+// CLIMB-ENGINE-END
+
+// Fallback uses original positions and route paths; no canvas is needed to play.
+function fallbackClimbBoard(track){
+ const colors=['#c8eadd','#fffaec']
+ const tiles=Array.from({length:100},(_,i)=>{const n=i+1,{x,y}=ladderPosition(n);return `<rect x="${x-65}" y="${y-60}" width="100" height="100" fill="${n===100?'#ffd968':n===1?'#a6efbb':colors[n%2]}" stroke="white" stroke-width="2"/>`}).join('')
+ const routes=[...CLIMB_LADDERS.map(([from,to])=>{const a=ladderPosition(from),b=ladderPosition(to),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),ux=dy/len*18,uy=-dx/len*18;
+  return `<g stroke="#985113" stroke-linecap="round" stroke-width="9"><path d="M${a.x+ux} ${a.y+uy}L${b.x+ux} ${b.y+uy}M${a.x-ux} ${a.y-uy}L${b.x-ux} ${b.y-uy}"/>${Array.from({length:Math.max(2,Math.round(len/35))},(_,i,all)=>{const t=(i+1)/(Math.max(2,Math.round(len/35))+1),x=a.x+dx*t,y=a.y+dy*t;return `<path d="M${x+ux} ${y+uy}L${x-ux} ${y-uy}"/>`}).join('')}</g>`
+ }),...CLIMB_SNAKES.map(([from,to,bends,ink,base])=>{const a=ladderPosition(from),b=ladderPosition(to),d='M'+a.x+' '+a.y+' '+bends+' '+b.x+' '+b.y;return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="25" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${base}" stroke-width="18" stroke-linecap="round"/><ellipse cx="${a.x}" cy="${a.y}" rx="23" ry="18" fill="${base}" stroke="${ink}" stroke-width="4"/><circle cx="${a.x-7}" cy="${a.y-5}" r="4" fill="white"/><circle cx="${a.x+7}" cy="${a.y-5}" r="4" fill="white"/>`})].join('')
+ const labels=Array.from({length:100},(_,i)=>{const n=i+1,{x,y}=ladderPosition(n);return `<text x="${x-59}" y="${y-30}" fill="#183451" font-size="30" font-weight="bold" stroke="#fff" stroke-width="1" paint-order="stroke">${n}</text>`}).join('')
+ const first=track.querySelector('.surface');first.hidden=true;
+ track.insertAdjacentHTML('afterbegin',`<svg class="surface climb-fallback" viewBox="0 0 1000 1000" role="img" aria-label="Snakes and ladders board, squares 1 to 100">${tiles}${routes}${labels}</svg>`)
+}
+
+function drawLadderBoard(canvas,routes=climbBoardRoutes()){
+ const g=canvas.getContext('2d');if(!g)throw Error('Board canvas unavailable')
  g.scale(canvas.width/1000,canvas.height/1000)
  function path(c,d,fill,stroke,width=2){
   const p=new Path2D(d)
@@ -5442,8 +5547,7 @@ function drawLadderBoard(canvas){
  path(g,'M52 54l5 7-5 7-5-7Z','#fff')
  function ladder(from,to){
   const {x,y}=ladderPosition(from),{x:u,y:v}=ladderPosition(to)
-  const length=Math.hypot(u-x,v-y),steps=Math.round(length/31)
-  routes.set(from,{x,y,u,v,to,steps})
+  const length=Math.hypot(u-x,v-y),steps=routes.get(from).steps
   g.save();g.translate(x,y);g.rotate(Math.atan2(u-x,y-v))
   const rail=(a,b,c,d)=>{
    for(const [width,col,offset] of [[15,'#50311242',6],[13,'#773814',0],[9,'#de832e',0],[4,'#ffda79',-1],[1,'#fff8c5',-2]]){
@@ -5455,7 +5559,7 @@ function drawLadderBoard(canvas){
   for(let i=0;i<=steps;i++)rail(-23,-10-(length-20)*i/steps,23,-10-(length-20)*i/steps)
   g.restore()
  }
- for(const [from,to] of [[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95]])ladder(from,to)
+ for(const [from,to] of CLIMB_LADDERS)ladder(from,to)
  function head(c,s,open=0){
   c.save();c.translate(s.x,s.y);c.rotate(s.angle);c.scale(1+open*.55,1+open*.55)
   c.lineJoin=c.lineCap='round'
@@ -5484,13 +5588,8 @@ function drawLadderBoard(canvas){
   c.restore()
  }
  function viper(from,to,bends,ink,base,light){
-  const {x,y}=ladderPosition(from),tail=ladderPosition(to)
-  const curve=document.createElementNS('http://www.w3.org/2000/svg','path')
-  curve.setAttribute('d','M'+x+' '+y+' '+bends+' '+tail.x+' '+tail.y)
-  const len=curve.getTotalLength(),point=d=>curve.getPointAtLength(d)
+  const s=routes.get(from),{curve,len}=s,point=d=>curve.getPointAtLength(d)
   const angle=d=>Math.atan2(point(d+1).y-point(d-1).y,point(d+1).x-point(d-1).x)
-  const s={x,y,to,ink,base,light,curve,len,angle:angle(0)}
-  routes.set(from,s)
   // Taper both edges along the centre line so the sliding pawn follows the painted body.
   const left=[],right=[],width=d=>20*(1-(d/len)**1.7)+.6
   for(let d=0;d<=len;d+=3){
@@ -5517,14 +5616,7 @@ function drawLadderBoard(canvas){
   }
   head(g,s)
  }
- const red=['#4b0b20','#e3372f','#ffb151'],green=['#002e26','#0d9358','#a8da42']
- viper(98,58,'C110 78 65 151 218 211 S111 390',...red)
- viper(92,51,'C1085 79 864 219 887 289 S1020 378',...green)
- viper(86,65,'C696 238 342 226','#3d1b0b','#a86832','#ffd486')
- viper(55,26,'C412 493 590 588 597 640 Q610 700',...green)
- viper(48,13,'C898 445 927 566 778 673 S844 756','#421014','#d64716','#ffbc6b')
- viper(42,21,'C-40 533 90 648 108 695 Q139 750','#002939','#007988','#7be1ca')
- viper(24,4,'C452 790 453 840 362 870 Q282 901',...red)
+ for(const args of CLIMB_SNAKES)viper(...args)
  g.font='bold 30px Arial,sans-serif'
  for(let n=1;n<=100;n++){
   const {x,y}=ladderPosition(n)
@@ -5541,20 +5633,14 @@ function snakesAndLadders(){
   ['Green',1,'#078755','#d6faeb'],['Gold',2,'#a56500','#fff2bd']
  ]
  const paint=k=>`--c:${palette[k][2]};--pale:${palette[k][3]}`
- const pawn=k=>ludoPawn(palette[k][1])
+ const pawn=k=>{try{return ludoPawn(palette[k][1])}catch{return '<span class="climb-pawn-fallback" aria-hidden="true">♟</span>'}}
  const icon=boardIcon
  let muted=false
- const {unlock,note,hiss,playDiceSound}=boardSounds(()=>muted)
- const read=()=>{
-  try{
-   const s=JSON.parse(localStorage.getItem(key)),a=s.players
-   const within=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
-   if(Array.isArray(a)&&a.length>=2&&a.length<=4&&typeof s.cpu==='boolean'&&(!s.cpu||a.length===2)&&
-    within(s.turn,a.length-1)&&within(s.die,6)&&Number.isFinite(s.ms)&&s.ms>=0&&
-    new Set(a.map(p=>p.color)).size===a.length&&a.every(p=>typeof p.name==='string'&&p.name.length<=20&&
-     within(p.at,99)&&within(p.color,3)&&[p.up,p.down,p.rolls].every(n=>within(n,Number.MAX_SAFE_INTEGER))))return s
-  }catch{}
- }
+ const sounds=boardSounds(()=>muted)
+ // Sound must never prevent a legal turn from completing.
+ const safeSound=name=>(...args)=>{try{sounds[name](...args)}catch{}}
+ const unlock=safeSound('unlock'),note=safeSound('note'),hiss=safeSound('hiss'),playDiceSound=safeSound('playDiceSound')
+ const read=()=>{try{return climbReadSave(JSON.parse(localStorage.getItem(key)))}catch{return null}}
  const saved=read()
  let solo=saved?.cpu??true,count=saved?.players.length||2
  const names=range(4).map(i=>saved?.cpu&&i?'':saved?.players[i]?.name||'')
@@ -5686,30 +5772,39 @@ function snakesAndLadders(){
     </div><div class="hint" role="status"></div>
    </div>`,pause)
   const track=find('.track'),hint=find('.hint'),pad=find('.pad'),cube=pad.firstChild,box=find('dialog')
-  const {routes,head}=drawLadderBoard(find('.surface')),fx=find('.fx').getContext('2d')
+  const routes=climbBoardRoutes();let head=()=>{},fx=null
+  try{head=drawLadderBoard(find('.surface'),routes).head}catch{fallbackClimbBoard(track)}
+  try{fx=find('.fx').getContext('2d')}catch{}
   const seats=find('.players'),turn=find('.turn'),computer=()=>s.cpu&&s.turn===1
-  let since=performance.now(),over=false
+  let since=performance.now(),over=false,busy=false,disposed=false
+  const active=()=>track.isConnected&&!disposed
+  const persist=()=>{if(active()&&!over)save()}
+  const observer=new MutationObserver(()=>{if(!track.isConnected)dispose()})
+  observer.observe(main,{childList:true})
+  window.addEventListener('pagehide',persist)
+  function dispose(){if(disposed)return;disposed=true;observer.disconnect();window.removeEventListener('pagehide',persist)}
   function save(){
+   if(!active()||over)return
    const now=performance.now()
    if(since!==null){s.ms+=now-since;since=now}
    try{localStorage.setItem(key,JSON.stringify(s))}catch{}
   }
-  function resume(){since=performance.now()}
+  function resume(){if(active()&&!over)since=performance.now()}
   function pause(){
-   if(over||box.open)return
+   if(!active()||over||box.open)return
    save();since=null
    panel('Game paused','',[['Resume'],['Restart',()=>panel('Restart game?','Everyone will return to the start.',[['Keep playing'],['Restart',fresh]],resume)],['Back to setup',snakesAndLadders],['Exit game',home]],resume)
   }
   find('.pause').onclick=pause
-  find('.help').onclick=()=>{save();since=null;rules(resume)}
-  document.onvisibilitychange=()=>{if(document.hidden)pause()}
+  find('.help').onclick=()=>{if(!active()||over||box.open)return;save();since=null;rules(resume)}
+  document.onvisibilitychange=()=>{if(document.hidden&&active()&&!over){persist();pause()}}
   const pieces=a.map((p,i)=>{
    const seat=document.createElement('div')
    seat.className='player';seat.style.cssText=paint(p.color)
    seat.innerHTML=`<div class="token">${pawn(p.color)}</div><bdi></bdi><strong></strong>`
    seat.children[1].textContent=p.name;seats.append(seat)
    const piece=document.createElement('div')
-   piece.className='onboard';piece.innerHTML=pawn(p.color);track.append(piece)
+   piece.className='onboard';piece.style.cssText=paint(p.color);piece.innerHTML=pawn(p.color);track.append(piece)
    return piece
   })
   function place(i,x,y,z=1){
@@ -5732,17 +5827,18 @@ function snakesAndLadders(){
    turn.style.cssText=paint(p.color)
    turn.lastChild.textContent=s.cpu&&!s.turn?'Your turn':p.name+'’s turn'
   }
-  // A roll stays pending in storage until all travel finishes. Reopening replays that roll once.
+  // A roll remains pending until travel ends. Visual failures are skipped,
+  // and detached matches resolve without writing over a newer match.
   function animate(ms,frame,delay=false){
    return new Promise(resolve=>{
     let last=performance.now(),elapsed=0
     function tick(now){
-     if(!track.isConnected)return
+     if(!active()){resolve(false);return}
      if(!box.open&&!document.hidden){
-      elapsed+=Math.min(65,now-last)
-      const t=reduced&&!delay?1:Math.min(1,elapsed/ms)
-      frame?.(t)
-      if(t===1){resolve();return}
+      elapsed+=Math.max(0,Math.min(65,now-last))
+      const t=reduced&&!delay?1:Math.min(1,elapsed/(reduced?Math.min(ms,160):ms))
+      try{frame?.(t)}catch{resolve(true);return}
+      if(t===1){resolve(true);return}
      }
      last=now;requestAnimationFrame(tick)
     }
@@ -5750,7 +5846,28 @@ function snakesAndLadders(){
    })
   }
   const wait=ms=>animate(ms,null,true)
-  const clear=()=>fx.clearRect(0,0,1000,1000)
+  const clear=()=>{try{fx?.clearRect(0,0,1000,1000)}catch{}}
+  // The die is decorative; its numeric value is always available even when
+  // canvas allocation/drawing fails.
+  function showDie(n,spin=false){
+   pad.dataset.value=String(n);pad.setAttribute('aria-label',busy?'Rolled '+n:'Roll die (last roll '+n+')')
+   const fallback=()=>{
+    cube.hidden=true;let number=pad.querySelector('.die-number')
+    if(!number){number=document.createElement('span');number.className='die-number';pad.append(number)}
+    number.textContent=n
+   }
+   return new Promise(resolve=>{
+    let settled=false
+    const done=()=>{if(settled)return;settled=true;resolve(active())}
+    try{
+     cube.hidden=false;pad.querySelector('.die-number')?.remove()
+     ludoDie(cube,n,spin,done,fallback)
+    }catch{fallback();done()}
+    // ludoDie may stop when the match is removed. Poll only while it's pending.
+    function monitor(){if(settled)return;if(!active()){done();return}requestAnimationFrame(monitor)}
+    if(!settled)requestAnimationFrame(monitor)
+   })
+  }
   async function climb(r){
    let last=-1
    await animate(1500,t=>{
@@ -5759,6 +5876,7 @@ function snakesAndLadders(){
     if(rung!==last){last=rung;note(440*2**t,.17)}
     place(s.turn,x,y,1+.09*rise)
     clear()
+    if(!fx)return
     const light=fx.createRadialGradient(x,y,4,x,y,65)
     light.addColorStop(0,'#fff09599');light.addColorStop(1,'#ffd20000')
     fx.fillStyle=light;fx.fillRect(x-65,y-65,130,130)
@@ -5769,102 +5887,107 @@ function snakesAndLadders(){
     }
     fx.restore()
    })
+   if(!active())return
    clear();note(1046,.3)
   }
   async function slide(r){
    hiss()
    const piece=pieces[s.turn]
    await animate(790,t=>{
-    clear();head(fx,r,Math.sin(Math.PI*t))
+    clear();if(fx)head(fx,r,Math.sin(Math.PI*t))
     if(t>.64)piece.hidden=true
    })
+   if(!active())return
    clear();note(620,1.42,95)
    await animate(1410,t=>{
     const p=r.curve.getPointAtLength(t*r.len)
     clear()
+    if(!fx){place(s.turn,p.x-8,p.y);return}
     const radius=29-t*10,skin=fx.createRadialGradient(p.x-7,p.y-8,0,p.x,p.y,radius)
     skin.addColorStop(0,r.light);skin.addColorStop(.48,r.base);skin.addColorStop(1,r.ink)
     fx.fillStyle=skin;fx.beginPath();fx.arc(p.x,p.y,radius,0,2*Math.PI);fx.fill()
    })
+   if(!active())return
    clear();piece.classList.add('dazed')
    const tail=ladderPosition(r.to)
    note(160,.35,75)
    await animate(580,t=>place(s.turn,tail.x-8+6*Math.sin(t*Math.PI*5),tail.y-20*Math.sin(t*Math.PI)))
-   piece.classList.remove('dazed')
+   if(active())piece.classList.remove('dazed')
   }
-  async function win(){
-   over=true;document.onvisibilitychange=null
+  function win(){
+   if(!active()||over)return
+   over=true;busy=false;pad.disabled=true;document.onvisibilitychange=null;dispose()
    try{localStorage.removeItem(key)}catch{}
    appResult({score:a[0].at,won:s.cpu?s.turn===0:null,ms:s.ms})
-   const sec=Math.floor(s.ms/1000),time=Math.floor(sec/60)+'m '+sec%60+'s'
-   const result=panel('👑 '+(s.cpu&&!s.turn?'You win!':a[s.turn].name+' wins!'),
-    'Finished in '+time+'<table><thead><tr><th>Player</th><th>Rolls</th><th>Climbs</th><th>Bites</th></tr></thead><tbody></tbody></table>',
-    [['Play again',fresh],['Back to setup',snakesAndLadders],['Exit game',home]])
+   const sec=Math.floor(s.ms/1000),time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')
+   const result=panel(s.cpu&&!s.turn?'You win!':a[s.turn].name+' wins!',
+    '<img class="climb-result-art" src="./snakes-and-ladders.png" alt=""><div class="climb-result-stats"><div><small>Match time</small><b></b></div><div><small>Winner rolls</small><b></b></div></div><table><thead><tr><th>Player</th><th>Rolls</th><th>Climbs</th><th>Bites</th></tr></thead><tbody></tbody></table>',
+    [['Play again',fresh],['Back to setup',snakesAndLadders],['All games',home]])
+   result.classList.add('climb-result');result.oncancel=e=>{e.preventDefault();snakesAndLadders()}
+   const metrics=result.querySelectorAll('.climb-result-stats b');metrics[0].textContent=time;metrics[1].textContent=a[s.turn].rolls
    const body=result.querySelector('tbody')
    for(const p of a){
     const row=body.insertRow();row.style.cssText=paint(p.color)
     for(const value of [p.name,p.rolls,p.up,p.down])row.insertCell().textContent=value
    }
-   if(!reduced)for(let i=0;i<46;i++){
-    const bit=document.createElement('i')
-    bit.style.cssText='background:'+palette[i%4][2]+';left:'+rand(99)+'%;animation-delay:'+rand(900)+'ms'
-    result.append(bit)
-   }
-   for(const [i,hz] of [523,659,784,1047,784,1047].entries())later(()=>note(hz,.38),i*145)
+   note(784,.25)
   }
   async function ready(extra=false){
-   sync()
+   if(!active()||over)return
+   sync();busy=false
    if(computer()){
+    pad.disabled=true
     hint.textContent='CPU is rolling…'
-    await wait(780);roll()
+    if(await wait(780)&&active())roll()
    }else{
     const left=100-a[s.turn].at
     hint.textContent=extra?'Six! Roll again':left<=6?'Roll a '+left+' to win':'Tap the die to roll'
-    pad.disabled=false
+    pad.setAttribute('aria-label','Roll die');pad.disabled=false
    }
   }
   async function roll(pending=false){
-   if(!pending){
-    if(s.die||box.open||over)return
-    s.die=rand(6)+1;save()
-   }
-   pad.disabled=true
-   const i=s.turn,p=a[i],n=s.die,start=p.at,target=p.at+n
+   if(!active()||busy||over||box.open)return
+   if(!pending){if(s.die)return;s.die=rand(6)+1;save()}
+   if(!s.die)return
+   busy=true;pad.disabled=true
+   const i=s.turn,p=a[i],n=s.die,start=p.at,expectedRolls=p.rolls,move=climbOutcome(start,n),target=move.target
    hint.textContent='Rolling…'
    if(!pending)playDiceSound()
-   await new Promise(resolve=>ludoDie(cube,n,!pending&&!reduced,resolve))
-   hint.textContent=(s.cpu&&!i?'You':p.name)+' rolled '+n
-   await wait(260)
-   let at=start,route
-   if(target>100){
-    hint.textContent='Too high! Stay on '+start
-    note(230,.28,145);await wait(960)
-   }else{
-    for(let j=start+1;j<=target;j++){
-     const from=ladderPosition(j===1?j:j-1),to=ladderPosition(j)
-     if(j===1)from.x-=46
-     note(340+25*(j-start),.085)
-     await animate(155,t=>place(i,from.x+(to.x-from.x)*t-8,from.y+(to.y-from.y)*t-24*Math.sin(Math.PI*t)))
+   // No visual or audio error may prevent the stored move from being committed.
+   try{
+    if(!await showDie(n,!pending&&!reduced))return
+    hint.textContent=(s.cpu&&!i?'You':p.name)+' rolled '+n
+    if(!await wait(260))return
+    if(move.overshoot){
+     hint.textContent='Too high! Stay on '+start
+     note(230,.28,145);if(!await wait(960))return
+    }else{
+     for(let j=start+1;j<=target;j++){
+      const from=ladderPosition(j===1?j:j-1),to=ladderPosition(j)
+      if(j===1)from.x-=46
+      note(340+25*(j-start),.085)
+      if(!await animate(155,t=>place(i,from.x+(to.x-from.x)*t-8,from.y+(to.y-from.y)*t-24*Math.sin(Math.PI*t))))return
+     }
+     const route=routes.get(target)
+     if(route){
+      hint.textContent=(move.route==='up'?'Ladder! +':'Snake! −')+Math.abs(move.at-target)+'  ·  '+target+' → '+move.at
+      if(move.route==='up')await climb(route)
+      else await slide(route)
+      if(!active()||!await wait(310))return
+     }
     }
-    route=routes.get(target);at=route?.to??target
-    if(route){
-     hint.textContent=(at>target?'Ladder! +':'Snake! −')+Math.abs(at-target)+'  ·  '+target+' → '+at
-     if(at>target)await climb(route)
-     else await slide(route)
-     await wait(310)
-    }
-   }
-   p.rolls++;p.at=at;s.die=0
-   if(route)p[at>target?'up':'down']++
-   const extra=n===6&&target<=100
-   if(at===100){sync();save();win();return}
-   if(!extra)s.turn=(i+1)%a.length
-   save();ready(extra)
+   }catch{/* The rule engine below completes the pending roll even if art failed. */}
+   if(!active()||over)return
+   const committed=climbCommit(s,i,n,expectedRolls)
+   if(!committed){busy=false;ready();return}
+   save();sync()
+   if(committed.won){win();return}
+   ready(committed.extra)
   }
   pad.onclick=()=>{unlock();roll()}
   sync();save()
   if(s.die)roll(true)
-  else {ludoDie(cube,5);ready()}
+  else {showDie(5);ready()}
  }
  lobby()
 }
