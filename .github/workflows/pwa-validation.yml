@@ -21,9 +21,15 @@ jobs:
         run: node --test tests/web/pwa-contract.test.js
       - name: Run existing Brick Breaker regression
         run: node tests/web/brick-engine.test.js
+      - name: Exhaustive Snakes and Ladders rules and saved-state regression
+        run: node --test tests/web/climb-engine.test.js
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright@1.58.2
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
       - name: Validate installation and offline gameplay in Chromium
         run: node tests/web/pwa-browser.test.js
+      - name: Check gameplay interactions in all other games
+        run: node tests/web/gameplay-interactions.test.js
+      - name: Check Snakes and Ladders in Chromium and WebKit
+        run: node tests/web/climb-browser.test.js
