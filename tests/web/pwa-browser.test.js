@@ -9,6 +9,7 @@ const http=require('node:http');
 const root=path.join(__dirname,'../../web');
 const mime={'.html':'text/html','.png':'image/png','.wav':'audio/wav','.js':'text/javascript',
  '.css':'text/css','.webmanifest':'application/manifest+json'};
+let serverRelease='test-release-1';
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');
  const relative=decodeURIComponent(url.pathname).replace(/^\/+/, '');
@@ -16,7 +17,9 @@ const server=http.createServer((req,res)=>{
  if(!name.startsWith(root+path.sep)) {res.writeHead(403).end();return;}
  fs.readFile(name,(err,bytes)=>{
   if(err){res.writeHead(404).end();return;}
-  res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream'}).end(bytes);
+  if(name.endsWith('/sw.js'))bytes=Buffer.from(bytes.toString().replace('__GAMEWEPLAY_RELEASE__',serverRelease));
+  if(name.endsWith('/index.html'))bytes=Buffer.from(bytes.toString().replace('<html lang="en">','<html lang="en" data-test-release="'+serverRelease+'">'));
+  res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream','x-test-release':serverRelease,'cache-control':'no-cache'}).end(bytes);
  });
 });
 const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe','minesweeper','reaction-test','number-puzzle','tap-challenge'];
@@ -70,6 +73,48 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   await page.waitForFunction(()=>document.querySelector('.gwp-brand-icon')?.naturalWidth===192);
   await page.locator('a.play').first().click();
   assert.equal(new URL(page.url()).hash,'#brick-breaker');
+  // Simulate a new deployment while a player is in an active game.
+  await context.setOffline(false);
+  await page.waitForFunction(()=>!!window.GameWePlayPWA&&!!navigator.serviceWorker.controller);
+  await page.evaluate(()=>{
+   window.__gameSessionAlive=true;
+   navigator.serviceWorker.addEventListener('controllerchange',()=>window.__releaseChanged=true,{once:true});
+  });
+  serverRelease='test-release-2';
+  const onlineManifestRelease=await page.evaluate(async()=>{
+   const response=await fetch('/manifest.webmanifest');
+   return response.headers.get('x-test-release');
+  });
+  assert.equal(onlineManifestRelease,'test-release-2','Manifest metadata must not get stuck in old cache');
+  const onlineIconRelease=await page.evaluate(async()=>{
+   const response=await fetch('/icons/icon-192.png?v=next');
+   return response.headers.get('x-test-release');
+  });
+  assert.equal(onlineIconRelease,'test-release-2','A new icon revision must not return old cached bytes while online');
+  await page.evaluate(()=>{navigator.serviceWorker.getRegistration().then(r=>r.update());});
+  await page.waitForFunction(()=>window.__releaseChanged&&window.__gameSessionAlive);
+  assert.equal(await page.locator('main .list').count(),0);
+  assert.equal(await page.getByRole('button',{name:'Update now'}).count(),0);
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.testRelease),'test-release-1');
+  console.log('New worker activated without reloading the active game');
+  // Return to hub; refresh safely using the update action.
+  await page.goto(base+'/#');
+  await page.getByRole('button',{name:'Update now'}).waitFor();
+  await page.getByRole('button',{name:'Update now'}).click();
+  await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-2');
+  assert.equal(await page.locator('.list .card').count(),10);
+  await page.waitForFunction(()=>!!window.GameWePlayPWA&&!!navigator.serviceWorker.controller);
+  // An idle foreground home can automatically refresh, without a user action.
+  serverRelease='test-release-3';
+  await page.evaluate(()=>{navigator.serviceWorker.getRegistration().then(r=>r.update());});
+  await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-3');
+  assert.equal(await page.locator('.list .card').count(),10);
+  console.log('Idle hub refreshed automatically to the completed release');
+  await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-3');
+  assert.equal(await page.locator('.list .card').count(),10);
+  console.log('New release is still available offline');
   assert.deepEqual(errors,[]);
   const ios=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,
     userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1'});

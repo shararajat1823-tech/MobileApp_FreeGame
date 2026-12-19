@@ -1,24 +1,34 @@
 /* The Pages build replaces the release token with its commit SHA. */
 'use strict';
 const RELEASE = '__GAMEWEPLAY_RELEASE__';
+const BRAND_REVISION = '2';
 const scope = new URL(self.registration.scope);
 const prefix = 'gameweplay-pwa:' + scope.pathname + ':';
 const cacheName = prefix + RELEASE;
 const games = ['2048','brick-breaker','ludo','memory-match','minesweeper','number-puzzle',
   'reaction-test','snake','tap-challenge','tic-tac-toe'];
+const manifestURL = new URL('manifest.webmanifest', scope).href;
+const icons = ['icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
+  'icons/apple-touch-icon.png','icons/favicon.png'];
 const files = [
   './', 'pwa.js', 'pwa.css', 'manifest.webmanifest', 'ludo-dice.wav', 'ninja.png',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png',
-  ...games.map(game => game + '/')
+  ...icons.map(file => file + '?v=' + BRAND_REVISION), ...games.map(game => game + '/')
 ];
 const urls = files.map(file => new URL(file, scope).href);
-const known = new Set(urls);
+const known = new Map(urls.map(href => {
+  const canonical = new URL(href);
+  canonical.search = '';
+  return [canonical.href, href];
+}));
+const iconURLs = new Set(icons.map(file => new URL(file, scope).href));
 self.addEventListener('install', event => {
-  // A complete release is prepared before activating. Existing game sessions are
-  // allowed to finish; don't force reload or replace their assets mid-game.
-  event.waitUntil(caches.open(cacheName).then(cache =>
-    cache.addAll(urls.map(url => new Request(url,{cache:'reload'})))
-  ));
+  // Download the complete release first, then activate promptly even if an old
+  // game window remains open. No page is forcibly reloaded by the worker.
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(urls.map(url => new Request(url,{cache:'reload'})));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -32,15 +42,27 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  const requestedRevision = url.searchParams.get('v');
   url.search = '';
   url.hash = '';
   if (url.pathname.endsWith('/index.html')) url.pathname = url.pathname.slice(0,-'index.html'.length);
-  if (!known.has(url.href)) return;
-  // Only known public files are served from the complete release cache.
-  // Analytics, external URLs, other paths, and any user data are untouched.
+  const cachedURL = known.get(url.href);
+  if (!cachedURL) return;
+  // Manifest refreshes and requests for a different icon revision are allowed
+  // to reach the network even while an older app shell remains active. Cache
+  // only the complete precached release, never private/user or external data.
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    const cached = await cache.match(url.href);
+    const cached = await cache.match(cachedURL);
+    if (url.href === manifestURL ||
+        (iconURLs.has(url.href) && requestedRevision !== null && requestedRevision !== BRAND_REVISION)) {
+      try {
+        const fresh = await fetch(req,{cache:'no-cache'});
+        if (fresh.ok || !cached) return fresh;
+      } catch (error) {
+        if (!cached) throw error;
+      }
+    }
     return cached || fetch(req);
   })());
 });

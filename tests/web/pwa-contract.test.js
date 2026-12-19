@@ -38,28 +38,38 @@ test('install affordance is present on the home hub and all ten game landing pag
    assert(s.includes('favicon.png?v=2'),file); assert(s.includes('gwp-brand-icon'),file);
  }
 });
-function worker(){
- const handlers={},added=[],deleted=[];
+function worker(failInstall = false){
+ const handlers={},added=[],deleted=[],actions=[],network=[];
+ let offline=false;
  const url='https://gameweplay.example/';
  const self={
-  registration:{scope:url},clients:{claim:async()=>{}},
+  registration:{scope:url},clients:{claim:async()=>actions.push('claim')},
+  skipWaiting:async()=>actions.push('skipWaiting'),
   addEventListener:(type,fn)=>handlers[type]=fn
  };
  const caches={
   open:async name=>({
-    addAll:async reqs=>added.push(...reqs.map(r=>r.url)),
+    addAll:async reqs=>{
+      if(failInstall)throw Error('Incomplete release');
+      added.push(...reqs.map(r=>r.url));actions.push('precache');
+    },
     match:async key=>key
   }),
   keys:async()=>['gameweplay-pwa:/:old','gameweplay-pwa:/:__GAMEWEPLAY_RELEASE__','unrelated'],
   delete:async name=>deleted.push(name)
  };
- vm.runInNewContext(read('sw.js'),{self,caches,URL,Request,fetch:async req=>req});
- return {handlers,added,deleted,url};
+ vm.runInNewContext(read('sw.js'),{self,caches,URL,Request,fetch:async(req,opts)=>{
+  network.push({url:req.url,opts});
+  if(offline)throw Error('Offline');
+  return {ok:true,url:req.url};
+ }});
+ return {handlers,added,deleted,actions,network,url,setOffline:()=>{offline=true}};
 }
 test('service worker precaches all game landing pages and public assets, then removes only its old caches',async()=>{
- const {handlers,added,deleted,url}=worker();
+ const {handlers,added,deleted,actions,url}=worker();
  let promise;handlers.install({waitUntil:p=>promise=p});await promise;
- assert(added.includes(url));assert(added.includes(url+'ninja.png'));assert(added.includes(url+'ludo-dice.wav'));assert(added.includes(url+'icons/favicon.png'));
+ assert(added.includes(url));assert(added.includes(url+'ninja.png'));assert(added.includes(url+'ludo-dice.wav'));assert(added.includes(url+'icons/favicon.png?v=2'));
+ assert.deepEqual(actions,['precache','skipWaiting']);
  for(const s of slugs)assert(added.includes(url+s+'/'),s);
  for(const entry of added){
    const p=new URL(entry).pathname;
@@ -68,6 +78,7 @@ test('service worker precaches all game landing pages and public assets, then re
  }
  handlers.activate({waitUntil:p=>promise=p});await promise;
  assert.deepEqual(deleted,['gameweplay-pwa:/:old']);
+ assert.deepEqual(actions,['precache','skipWaiting','claim']);
 });
 test('worker handles known public GET paths, never POST, analytics, unknown or range requests',async()=>{
  const {handlers,url}=worker();
@@ -77,9 +88,29 @@ test('worker handles known public GET paths, never POST, analytics, unknown or r
  assert.equal(await fetchEvent('/?utm_source=test'),url);
  assert.equal(await fetchEvent('/brick-breaker/index.html'),url+'brick-breaker/');
  assert.equal(await fetchEvent('/pwa.css'),url+'pwa.css');
- assert.equal(await fetchEvent('/icons/icon-192.png?v=2'),url+'icons/icon-192.png');
+ assert.equal(await fetchEvent('/icons/icon-192.png?v=2'),url+'icons/icon-192.png?v=2');
  assert.equal(fetchEvent('https://www.googletagmanager.com/gtag/js'),undefined);
  assert.equal(fetchEvent('/private'),undefined);
  assert.equal(fetchEvent('/',{method:'POST'}),undefined);
  assert.equal(fetchEvent('/ludo-dice.wav',{headers:{Range:'bytes=0-99'}}),undefined);
+});
+
+test('an incomplete release cannot activate over an existing working version',async()=>{
+ const {handlers,actions}=worker(true);
+ let promise;handlers.install({waitUntil:p=>promise=p});
+ await assert.rejects(promise,/Incomplete release/);
+ assert.equal(actions.includes('skipWaiting'),false);
+});
+test('manifest and new icon revisions use live metadata online and the complete release offline',async()=>{
+ const {handlers,url,network,setOffline}=worker();
+ function fetchEvent(path){
+  let result;handlers.fetch({request:new Request(new URL(path,url)),respondWith:p=>result=p});return result;
+ }
+ assert.equal((await fetchEvent('/manifest.webmanifest')).url,url+'manifest.webmanifest');
+ assert.equal((await fetchEvent('/icons/icon-192.png?v=3')).url,url+'icons/icon-192.png?v=3');
+ assert.deepEqual(network.map(x=>x.opts.cache),['no-cache','no-cache']);
+ assert.equal(await fetchEvent('/icons/icon-192.png?v=2'),url+'icons/icon-192.png?v=2');
+ setOffline();
+ assert.equal(await fetchEvent('/manifest.webmanifest'),url+'manifest.webmanifest');
+ assert.equal(await fetchEvent('/icons/icon-192.png?v=3'),url+'icons/icon-192.png?v=2');
 });
