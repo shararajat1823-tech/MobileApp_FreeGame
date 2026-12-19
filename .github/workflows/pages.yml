@@ -30,6 +30,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Stage the standalone game
         run: mkdir -p public && cp -a web/. public/
+      - name: Version the offline cache for this release
+        run: sed -i "s/__GAMEWEPLAY_RELEASE__/$GITHUB_SHA/g" public/sw.js
       - name: Set custom domain
         run: echo 'gameweplay.com' > public/CNAME
       - uses: actions/upload-pages-artifact@v4

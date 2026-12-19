@@ -16,6 +16,16 @@ gtag('config', 'G-KH39BDXJ5D');
 <meta name="author" content="GameWePlay">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#101024">
+<!-- PWA resources are loaded only on the website, never in the bundled Android file:// game. -->
+<script>
+if (/^https?:$/.test(location.protocol) && !window.MiniPlayApp) {
+ for (const [rel,href] of [['manifest','./manifest.webmanifest'],['apple-touch-icon','./icons/apple-touch-icon.png'],['stylesheet','./pwa.css']]) {
+  const link=document.createElement('link');link.rel=rel;link.href=href;document.head.append(link)
+ }
+ const title=document.createElement('meta');title.name='apple-mobile-web-app-title';title.content='GameWePlay';document.head.append(title)
+ const script=document.createElement('script');script.src='./pwa.js';document.head.append(script)
+}
+</script>
 <link rel="canonical" href="https://gameweplay.com/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 <meta property="og:type" content="website">
@@ -1443,11 +1453,12 @@ const inApp=()=>!!window.MiniPlayApp
 function appResult(o){try{if(inApp())MiniPlayApp.result(JSON.stringify(Object.assign({game:current},o)))}catch{}}
 function home(){
  if(inApp()){try{MiniPlayApp.exit();return}catch{}}
- reset();main.innerHTML='<header><h1>Game<span style="color:#b79aff">WePlay</span></h1><small>10 games</small></header><div class=list></div>'
+ reset();main.innerHTML='<header><h1>Game<span style="color:#b79aff">WePlay</span></h1><small>10 games</small></header><div data-gwp-install hidden></div><div class=list></div>'
  games.forEach(([name,icon,type],i)=>{
  let b=btn(main.lastChild,'',()=>play(i));b.className='card';b.style.setProperty('--c',['#424786','#245f51','#8f5228','#793e75','#903e58'][i%5])
  b.innerHTML='<b>'+icon+'</b>'+name+'<small>'+type+(records[i]!=null?' · Best '+records[i]:'')+'</small>'
  })
+ window.GameWePlayPWA?.mount()
 }
 function play(i,m=0){
  reset();current=i;mode=m;let [name,,,hint,start]=games[i]
