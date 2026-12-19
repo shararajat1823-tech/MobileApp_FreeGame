@@ -1,0 +1,29 @@
+name: GameWePlay PWA validation
+
+on:
+  pull_request:
+    paths: ['web/**', 'tests/web/**', '.github/workflows/pwa-validation.yml', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check manifest, cache, and install integration
+        run: node --test tests/web/pwa-contract.test.js
+      - name: Run existing Brick Breaker regression
+        run: node tests/web/brick-engine.test.js
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Validate installation and offline gameplay in Chromium
+        run: node tests/web/pwa-browser.test.js
