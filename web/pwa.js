@@ -18,7 +18,7 @@
       const card = document.createElement('div');
       card.className = 'gwp-install';
       card.innerHTML = '<img alt="" width="44" height="44"><div class="gwp-copy"><strong>GameWePlay app</strong><small>All your games, one tap away.</small></div><button type="button">Install app</button>';
-      card.querySelector('img').src = new URL('icons/icon-192.png', base).href;
+      card.querySelector('img').src = new URL('icons/icon-192.png?v=2', base).href;
       card.querySelector('button').addEventListener('click', install);
       slot.append(card);
     });

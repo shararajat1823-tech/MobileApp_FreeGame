@@ -28,3 +28,10 @@
 .gwp-guide li+li {margin-top:7px;}
 .gwp-guide button {width:100%;}
 @media(max-width:350px){.gwp-install{gap:8px;padding:10px}.gwp-install img{width:36px;height:36px}.gwp-install button{padding:10px}}
+
+/* Consistent brand identity; limited to the website hub and landing-page headers. */
+.gwp-brand {display:inline-flex;align-items:center;gap:9px;min-width:0;white-space:nowrap;line-height:1.2}
+.gwp-brand .gwp-brand-icon {width:36px;height:36px;flex:none;display:block;border-radius:10px;object-fit:cover}
+.gwp-brand .gwp-wordmark {color:var(--text,#fff)}
+.gwp-home-brand {font-size:clamp(24px,7vw,32px)}
+@media(max-width:350px){.gwp-brand{gap:6px}.gwp-brand .gwp-brand-icon{width:30px;height:30px}}
