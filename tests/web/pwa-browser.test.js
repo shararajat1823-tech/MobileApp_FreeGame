@@ -17,12 +17,12 @@ const server=http.createServer((req,res)=>{
  if(!name.startsWith(root+path.sep)) {res.writeHead(403).end();return;}
  fs.readFile(name,(err,bytes)=>{
   if(err){res.writeHead(404).end();return;}
-  if(name.endsWith('/sw.js'))bytes=Buffer.from(bytes.toString().replace('__GAMEWEPLAY_RELEASE__',serverRelease));
-  if(name.endsWith('/index.html'))bytes=Buffer.from(bytes.toString().replace('<html lang="en">','<html lang="en" data-test-release="'+serverRelease+'">'));
+  if(path.basename(name)==='sw.js')bytes=Buffer.from(bytes.toString().replace('__GAMEWEPLAY_RELEASE__',serverRelease));
+  if(path.basename(name)==='index.html')bytes=Buffer.from(bytes.toString().replace('<html lang="en">','<html lang="en" data-test-release="'+serverRelease+'">'));
   res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream','x-test-release':serverRelease,'cache-control':'no-cache'}).end(bytes);
  });
 });
-const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe','minesweeper','reaction-test','number-puzzle','tap-challenge'];
+const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe','minesweeper','reaction-test','number-puzzle','tap-challenge','snakes-and-ladders'];
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
@@ -62,10 +62,20 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   await page.reload({waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'Install app'}).waitFor();
   await page.waitForFunction(()=>document.querySelector('.gwp-brand-icon')?.naturalWidth===192);
-  assert.equal(await page.locator('.list .card').count(),10);
+  assert.equal(await page.locator('.list .card').count(),slugs.length);
   for(const slug of slugs){
    await page.goto(base+'/#'+slug);
    await page.waitForFunction(()=>!document.querySelector('main .list')&&document.querySelector('main')?.innerText.trim().length>3);
+   if(slug==='snakes-and-ladders'){
+    await page.waitForFunction(()=>document.querySelector('#climb .jungle')?.naturalWidth>0);
+    await page.locator('#climb .play').tap();
+    await page.locator('#climb .pad').tap();
+    await page.waitForFunction(()=>document.querySelector('#climb .player strong')?.textContent!=='0');
+    await page.locator('#climb .pause').tap();
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#climb .resume').tap();
+    assert(Number(await page.locator('#climb .player strong').first().textContent())>0);
+   }
    console.log('Offline game opened: '+slug);
   }
   await page.goto(base+'/brick-breaker/');
@@ -102,18 +112,18 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   await page.getByRole('button',{name:'Update now'}).waitFor();
   await page.getByRole('button',{name:'Update now'}).click();
   await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-2');
-  assert.equal(await page.locator('.list .card').count(),10);
+  assert.equal(await page.locator('.list .card').count(),slugs.length);
   await page.waitForFunction(()=>!!window.GameWePlayPWA&&!!navigator.serviceWorker.controller);
   // An idle foreground home can automatically refresh, without a user action.
   serverRelease='test-release-3';
   await page.evaluate(()=>{navigator.serviceWorker.getRegistration().then(r=>r.update());});
   await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-3');
-  assert.equal(await page.locator('.list .card').count(),10);
+  assert.equal(await page.locator('.list .card').count(),slugs.length);
   console.log('Idle hub refreshed automatically to the completed release');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-3');
-  assert.equal(await page.locator('.list .card').count(),10);
+  assert.equal(await page.locator('.list .card').count(),slugs.length);
   console.log('New release is still available offline');
   assert.deepEqual(errors,[]);
   const ios=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,

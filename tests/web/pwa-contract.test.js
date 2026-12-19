@@ -7,7 +7,7 @@ const {test} = require('node:test');
 const root = path.join(__dirname,'../../web');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const slugs=['2048','brick-breaker','ludo','memory-match','minesweeper','number-puzzle',
- 'reaction-test','snake','tap-challenge','tic-tac-toe'];
+ 'reaction-test','snake','snakes-and-ladders','tap-challenge','tic-tac-toe'];
 test('manifest has a stable ID, standalone launch, correct PNG sizes and maskable icon',()=>{
  const m=JSON.parse(read('manifest.webmanifest'));
  assert.equal(m.id,'./'); assert.equal(m.start_url,'./'); assert.equal(m.scope,'./');
@@ -27,7 +27,7 @@ test('manifest has a stable ID, standalone launch, correct PNG sizes and maskabl
  assert.equal(favicon.readUInt32BE(16),64);assert.equal(favicon.readUInt32BE(20),64);
  assert(m.icons.every(i=>i.src.endsWith('?v=2')), 'Versioned icon URLs refresh previously installed app metadata');
 });
-test('install affordance is present on the home hub and all ten game landing pages',()=>{
+test('install affordance is present on the home hub and all game landing pages',()=>{
  const html=read('index.html');
  assert(html.includes("if (/^https?:$/.test(location.protocol) && !window.MiniPlayApp)"));
  assert(html.includes('window.GameWePlayPWA?.mount()'));
@@ -68,7 +68,7 @@ function worker(failInstall = false){
 test('service worker precaches all game landing pages and public assets, then removes only its old caches',async()=>{
  const {handlers,added,deleted,actions,url}=worker();
  let promise;handlers.install({waitUntil:p=>promise=p});await promise;
- assert(added.includes(url));assert(added.includes(url+'ninja.png'));assert(added.includes(url+'ludo-dice.wav'));assert(added.includes(url+'icons/favicon.png?v=2'));
+ assert(added.includes(url));assert(added.includes(url+'ninja.png'));assert(added.includes(url+'snakes-and-ladders.png'));assert(added.includes(url+'ludo-dice.wav'));assert(added.includes(url+'icons/favicon.png?v=2'));
  assert.deepEqual(actions,['precache','skipWaiting']);
  for(const s of slugs)assert(added.includes(url+s+'/'),s);
  for(const entry of added){

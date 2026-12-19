@@ -6,12 +6,12 @@ const scope = new URL(self.registration.scope);
 const prefix = 'gameweplay-pwa:' + scope.pathname + ':';
 const cacheName = prefix + RELEASE;
 const games = ['2048','brick-breaker','ludo','memory-match','minesweeper','number-puzzle',
-  'reaction-test','snake','tap-challenge','tic-tac-toe'];
+  'reaction-test','snake','snakes-and-ladders','tap-challenge','tic-tac-toe'];
 const manifestURL = new URL('manifest.webmanifest', scope).href;
 const icons = ['icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
   'icons/apple-touch-icon.png','icons/favicon.png'];
 const files = [
-  './', 'pwa.js', 'pwa.css', 'manifest.webmanifest', 'ludo-dice.wav', 'ninja.png',
+  './', 'pwa.js', 'pwa.css', 'manifest.webmanifest', 'ludo-dice.wav', 'ninja.png', 'snakes-and-ladders.png',
   ...icons.map(file => file + '?v=' + BRAND_REVISION), ...games.map(game => game + '/')
 ];
 const urls = files.map(file => new URL(file, scope).href);

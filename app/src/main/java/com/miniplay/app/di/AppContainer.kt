@@ -40,6 +40,7 @@ import com.miniplay.app.domain.usecase.RecordGameResultUseCase
 import com.miniplay.app.games.brickbreaker.BrickBreakerDescriptor
 import com.miniplay.app.games.game2048.Game2048Descriptor
 import com.miniplay.app.games.ludo.LudoDescriptor
+import com.miniplay.app.games.snakesandladders.SnakesAndLaddersDescriptor
 import com.miniplay.app.games.memorymatch.MemoryMatchDescriptor
 import com.miniplay.app.games.minesweeper.MinesweeperDescriptor
 import com.miniplay.app.games.numberpuzzle.NumberPuzzleDescriptor
@@ -84,6 +85,7 @@ class AppContainer(context: Context) {
             SnakeDescriptor,
             MinesweeperDescriptor,
             LudoDescriptor,
+            SnakesAndLaddersDescriptor,
         ),
     )
 

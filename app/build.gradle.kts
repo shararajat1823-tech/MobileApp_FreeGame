@@ -93,6 +93,7 @@ val copyWebGames = tasks.register<CopyWebGames>("copyWebGames") {
         rootProject.file("web/index.html"),
         rootProject.file("web/ludo-dice.wav"),
         rootProject.file("web/ninja.png"),
+        rootProject.file("web/snakes-and-ladders.png"),
     )
 }
 

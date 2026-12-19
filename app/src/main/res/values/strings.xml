@@ -295,6 +295,10 @@
     <string name="difficulty_easy">Easy</string>
     <string name="difficulty_medium">Medium</string>
     <string name="difficulty_hard">Hard</string>
+    <string name="snakes_ladders_title">Snakes &amp; Ladders</string>
+    <string name="snakes_ladders_desc">Race to 100 against the computer or up to three friends.</string>
+    <string name="snakes_ladders_rules">Tap the die to move. Land at the foot of a ladder to climb, or on a snake head to slide down. A six earns another roll. Reach 100 exactly to win. If you roll too high, you stay put and pass the turn.</string>
+
     <!-- Ludo -->
     <string name="ludo_title">Ludo</string>
     <string name="ludo_desc">Race your four tokens home in the classic board game — against the computer or friends.</string>

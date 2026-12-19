@@ -2,7 +2,7 @@
   "id": "./",
   "name": "GameWePlay",
   "short_name": "GameWePlay",
-  "description": "Play ten free games, wherever you are.",
+  "description": "Play free games including Ludo, Snakes & Ladders and 2048, wherever you are.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

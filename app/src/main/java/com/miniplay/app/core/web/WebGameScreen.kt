@@ -51,6 +51,7 @@ private val WebGameIds = listOf(
     GameIds.REACTION,
     GameIds.NUMBER_PUZZLE,
     GameIds.TAP_CHALLENGE,
+    GameIds.SNAKES_AND_LADDERS,
 )
 
 /**
