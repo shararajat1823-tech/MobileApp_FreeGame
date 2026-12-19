@@ -127,80 +127,106 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   assert.equal(await page.locator('.list .card').count(),slugs.length);
   console.log('New release is still available offline');
   assert.deepEqual(errors,[]);
-  // Exercise the manual guides without opening a real OS installer.
+  // Simulate manual installation without opening an OS installer.
   await page.addInitScript(()=>{
-   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();e.stopImmediatePropagation()},true);
+   window.addEventListener('beforeinstallprompt',e=>{
+    if(e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}
+   },true);
    Object.defineProperty(navigator,'install',{configurable:true,value:undefined});
-  });
-  await page.goto(base+'/ludo/');
-  const install=page.getByRole('button',{name:'Install app'});
-  const guide=page.getByRole('dialog');
-  const iphone='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 ';
-  for(const [ua,expected] of [
-   ...['Version/18.6','CriOS/136','FxiOS/138','EdgiOS/135'].map(id=>[iphone+id+' Mobile/15E148 Safari/604.1',/Add to Home Screen/]),
-   ['Mozilla/5.0 (Macintosh) Version/18.6 Safari/605.1.15',/Add to Dock/],
-   ['Mozilla/5.0 (Android 16) Chrome/143.0 Mobile Safari/537.36',/Install and create shortcut/],
-   ['Mozilla/5.0 (Android 16) Firefox/143.0',/Add to Home screen/],
-   ['Mozilla/5.0 (Windows NT 10.0) Chrome/143.0 Safari/537.36 Edg/143.0',/More tools/],
-   ['Mozilla/5.0 (Windows NT 10.0) Firefox/150.0',/taskbar/],
-   ['Mozilla/5.0 (X11) Chrome/143.0 Safari/537.36',/Install page as app/],
-   ['Unknown browser',/bookmark/]
-  ]){
-   await page.evaluate(ua=>{Object.defineProperty(navigator,'userAgent',{configurable:true,value:ua})},ua);
-   await install.click();
-   const help=await guide.innerText();
-   assert.match(help,expected,ua);
-   if(ua.startsWith(iphone)){
-    assert.doesNotMatch(help,/Safari/);
-    assert.match(help,/Share/);
-    assert.match(help,/Open as Web App/);
+   if(sessionStorage.testUA) Object.defineProperty(navigator,'userAgent',{value:sessionStorage.testUA});
+   if(sessionStorage.testUA==='iPad desktop mode'){
+    Object.defineProperty(navigator,'platform',{value:'MacIntel'});
+    Object.defineProperty(navigator,'maxTouchPoints',{value:5});
    }
-   await guide.getByRole('button',{name:'Got it'}).click();
+  });
+  const install=page.getByRole('button',{name:'Install app'});
+  const hint=page.locator('.gwp-hint');
+  const steps=hint.locator('li');
+  async function loadAs(ua,path='/ludo/'){
+   await page.evaluate(value=>{sessionStorage.testUA=value},ua);
+   await page.goto(base+path,{waitUntil:'domcontentloaded'});
+  }
+  await page.setViewportSize({width:320,height:568});
+  const iphone='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 ';
+  for(const id of ['Version/18.6','CriOS/136','FxiOS/138','EdgiOS/135','iPad desktop mode']){
+   const ipad=id==='iPad desktop mode';
+   await loadAs(ipad?id:iphone+id+' Mobile/15E148 Safari/604.1',ipad?'/ludo/':'/');
+   await hint.waitFor();
+   assert.deepEqual((await steps.allTextContents()).map(t=>t.trim()),['Share','Add to Home Screen','Add']);
+   assert.equal(await install.count(),0);
+   assert.equal(await page.getByRole('dialog').count(),0);
+   assert.equal(await page.getByRole('button',{name:'Got it'}).count(),0);
+   assert(await hint.evaluate(el=>el.scrollWidth<=el.clientWidth && el.offsetHeight<100));
+   if(!ipad)assert.equal(await page.locator('.list .card').count(),slugs.length);
   }
   await page.evaluate(()=>{
-   Object.defineProperty(navigator,'platform',{value:'MacIntel'});
-   Object.defineProperty(navigator,'maxTouchPoints',{value:5});
    Object.defineProperty(navigator,'clipboard',{value:{writeText:async link=>{window.copied=link}}});
   });
-  await page.setViewportSize({width:320,height:568});
-  await install.tap();
-  assert.match(await guide.innerText(),/Add to Home Screen/);
-  await guide.locator('summary').tap();
-  assert.match(await guide.innerText(),/Edit Actions/);
-  await guide.getByRole('button',{name:'Copy link'}).tap();
+  await hint.locator('summary').tap();
+  assert.match(await hint.innerText(),/Edit Actions/);
+  await hint.getByRole('button',{name:'Copy link'}).tap();
   assert.equal(await page.evaluate(()=>window.copied),base+'/');
   await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('denied')}});
-  await guide.getByRole('button',{name:'Link copied'}).tap();
-  assert.equal(await guide.getByRole('textbox').inputValue(),base+'/');
-  assert(await guide.evaluate(d=>d.scrollWidth<=d.clientWidth));
-  await page.keyboard.press('Escape');
-  await guide.waitFor({state:'hidden'});
-  await page.evaluate(()=>{HTMLDialogElement.prototype.showModal=undefined;window.alert=message=>{window.legacyGuide=message}});
-  await install.click();
-  assert.match(await page.evaluate(()=>window.legacyGuide),/Add to Home Screen/);
-  await page.reload({waitUntil:'domcontentloaded'});
-  console.log('Simulated phone and desktop guides and copy-link fallback passed');
+  await hint.getByRole('button',{name:'Link copied'}).tap();
+  assert.equal(await hint.getByRole('textbox').inputValue(),base+'/');
+  await hint.locator('summary').tap();
+  assert.equal(await hint.getByRole('textbox').count(),0);
+  console.log('Immediate iPhone and iPad hints and optional copy-link help passed');
 
-  // A dismissed prompt must not mark the app installed or display another dialog.
+  const android='Mozilla/5.0 (Android 16) Chrome/143.0 Mobile Safari/537.36';
+  for(const [ua,expected] of [
+   ['Mozilla/5.0 (Macintosh) Version/18.6 Safari/605.1.15',/Add to Dock/],
+   [android,/Install and create shortcut/],
+   ['Mozilla/5.0 (Android 16) Firefox/143.0',/Add to Home screen/],
+   ['Mozilla/5.0 (Windows NT 10.0) Chrome/143.0 Safari/537.36 Edg/143.0',/More tools/],
+   ['Mozilla/5.0 (Windows NT 10.0) Firefox/150.0',/Pin to taskbar/],
+   ['Mozilla/5.0 (X11) Chrome/143.0 Safari/537.36',/Address bar/],
+   ['Unknown browser',/bookmark/]
+  ]){
+   await loadAs(ua);
+   await install.click();
+   assert.match(await hint.innerText(),expected,ua);
+   assert.equal(await page.getByRole('dialog').count(),0);
+   assert(await hint.evaluate(el=>el.scrollWidth<=el.clientWidth));
+  }
+  console.log('Inline Android and desktop menu instructions passed');
+
+  // A late browser prompt should replace the manual hint and run only on a tap.
+  await loadAs(android,'/');
+  await install.tap();
+  await hint.waitFor();
+  await page.evaluate(()=>{
+   const e=new Event('beforeinstallprompt',{cancelable:true});
+   e.prompt=()=>{window.calls++};
+   e.userChoice=Promise.resolve({outcome:'dismissed'});
+   window.calls=0;
+   window.dispatchEvent(e);
+  });
+  await install.waitFor();
+  assert.equal(await page.evaluate(()=>window.calls),0);
+  await install.tap();
+  assert.equal(await page.evaluate(()=>window.calls),1);
+  assert.equal(await hint.count(),0);
+  assert(await install.isVisible());
   await page.evaluate(()=>{
    Object.defineProperty(navigator,'install',{configurable:true,value:async()=>{throw new DOMException('Dismissed','AbortError')}});
   });
   await install.click();
   assert(await install.isVisible());
-  assert.equal(await guide.count(),0);
+  assert.equal(await hint.count(),0);
   await page.evaluate(()=>{
    Object.defineProperty(navigator,'install',{value:async()=>{throw new Error('unavailable')}});
   });
   await install.click();
-  await guide.waitFor();
+  await hint.waitFor();
   await page.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));
-  await guide.waitFor({state:'hidden'});
+  await hint.waitFor({state:'hidden'});
   await install.waitFor({state:'hidden'});
-  await page.goto(base+'/');
+  await loadAs(android,'/');
   await page.evaluate(()=>{Object.defineProperty(navigator,'install',{value:async()=>({})})});
   await install.click();
   await install.waitFor({state:'hidden'});
-  console.log('Install API, cancellation and installed-state hiding passed');
+  console.log('Native Android prompt, cancellation and installed-state hiding passed');
   assert.deepEqual(errors,[]);
  }finally{await context.close();}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
