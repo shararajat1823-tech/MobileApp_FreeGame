@@ -31,6 +31,9 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);
   await page.getByRole('button',{name:'Install app'}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('.gwp-brand-icon')?.naturalWidth===192
+   &&document.querySelector('.gwp-install img')?.naturalWidth===192);
+  assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'./icons/favicon.png?v=2');
   const cdp=await context.newCDPSession(page);
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
@@ -55,6 +58,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'Install app'}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('.gwp-brand-icon')?.naturalWidth===192);
   assert.equal(await page.locator('.list .card').count(),10);
   for(const slug of slugs){
    await page.goto(base+'/#'+slug);
@@ -63,6 +67,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   }
   await page.goto(base+'/brick-breaker/');
   await page.getByRole('button',{name:'Install app'}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('.gwp-brand-icon')?.naturalWidth===192);
   await page.locator('a.play').first().click();
   assert.equal(new URL(page.url()).hash,'#brick-breaker');
   assert.deepEqual(errors,[]);

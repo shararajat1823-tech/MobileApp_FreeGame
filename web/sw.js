@@ -8,7 +8,7 @@ const games = ['2048','brick-breaker','ludo','memory-match','minesweeper','numbe
   'reaction-test','snake','tap-challenge','tic-tac-toe'];
 const files = [
   './', 'pwa.js', 'pwa.css', 'manifest.webmanifest', 'ludo-dice.wav', 'ninja.png',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png',
   ...games.map(game => game + '/')
 ];
 const urls = files.map(file => new URL(file, scope).href);
