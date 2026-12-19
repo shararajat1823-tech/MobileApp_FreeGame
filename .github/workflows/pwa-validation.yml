@@ -24,12 +24,13 @@ jobs:
       - name: Exhaustive Snakes and Ladders rules and saved-state regression
         run: node --test tests/web/climb-engine.test.js
       - name: Install browser test dependencies
+        id: browsers
         run: |
           npm install --no-save --package-lock=false playwright@1.58.2
           npx playwright install --with-deps chromium webkit
-      - name: Validate installation and offline gameplay in Chromium
+$1        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: node tests/web/pwa-browser.test.js
-      - name: Check gameplay interactions in all other games
+$1        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: node tests/web/gameplay-interactions.test.js
-      - name: Check Snakes and Ladders in Chromium and WebKit
+$1        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: node tests/web/climb-browser.test.js
