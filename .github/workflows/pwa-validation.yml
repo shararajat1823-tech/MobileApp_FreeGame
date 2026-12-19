@@ -28,9 +28,12 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.58.2
           npx playwright install --with-deps chromium webkit
-$1        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+      - name: Validate installation and offline gameplay in Chromium
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: node tests/web/pwa-browser.test.js
-$1        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+      - name: Check gameplay interactions in all other games
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: node tests/web/gameplay-interactions.test.js
-$1        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+      - name: Check Snakes and Ladders in Chromium and WebKit
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: node tests/web/climb-browser.test.js
