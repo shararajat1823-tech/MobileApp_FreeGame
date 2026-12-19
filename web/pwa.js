@@ -3,6 +3,7 @@
   'use strict';
   if (!/^https?:$/.test(location.protocol) || window.MiniPlayApp) return;
   const base = new URL('./', document.currentScript.src);
+  const icon = new URL('icons/icon-192.png?v=2', base).href;
   const mode = matchMedia('(display-mode: standalone)');
   let deferredPrompt = null;
   let installedThisSession = false;
@@ -73,29 +74,87 @@
       const card = document.createElement('div');
       card.className = 'gwp-install';
       card.innerHTML = '<img alt="" width="44" height="44"><div class="gwp-copy"><strong>GameWePlay app</strong><small>All your games, one tap away.</small></div><button type="button">Install app</button>';
-      card.querySelector('img').src = new URL('icons/icon-192.png?v=2', base).href;
+      card.querySelector('img').src = icon;
       card.querySelector('button').addEventListener('click', install);
       slot.append(card);
     });
     showUpdateIfReady();
   }
 
+  // Browser identification only changes the help text. Installation depends on browser capabilities.
+  function installSteps() {
+    const ua = navigator.userAgent;
+    if (isIOS()) {
+      return [
+        'Tap <strong>Share</strong> <svg class="gwp-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg> in your browser.',
+        'Tap <strong>Add to Home Screen</strong>.',
+        'Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.'
+      ];
+    }
+    if (/Android/i.test(ua)) {
+      const chrome = /Chrome\//.test(ua) && !/EdgA|SamsungBrowser|OPR|; wv/.test(ua);
+      return [
+        'Open the browser menu <strong>⋮</strong>.',
+        chrome ? 'Choose <strong>Install and create shortcut</strong> or <strong>Add to Home screen</strong>.'
+               : 'Look for <strong>Install app</strong> or <strong>Add to Home screen</strong>.',
+        'Tap <strong>Install</strong> or <strong>Add</strong> to confirm.'
+      ];
+    }
+    if (/Macintosh/.test(ua) && /Version\/.*Safari\//.test(ua) && !/Chrom(e|ium)\//.test(ua)) {
+      return ['Open the <strong>File</strong> menu in Safari.', 'Choose <strong>Add to Dock</strong>, then click <strong>Add</strong>.'];
+    }
+    if (/Edg\//.test(ua)) {
+      return ['Open the <strong>…</strong> menu, then <strong>More tools → Apps</strong>.',
+        'Choose <strong>Install this site as an app</strong> and confirm.'];
+    }
+    if (/Firefox\//.test(ua) && /Windows/.test(ua)) {
+      return ['Click the <strong>Web apps</strong> button in the address bar if available.',
+        'Choose <strong>Yes</strong> if asked to pin GameWePlay to your taskbar.'];
+    }
+    if (/Chrome\//.test(ua) && !/OPR\//.test(ua)) {
+      return ['Click the <strong>Install</strong> icon in the address bar or open <strong>⋮ → Cast, save, and share</strong>.',
+        'Choose <strong>Install page as app</strong> if shown, then confirm.'];
+    }
+    return ['Check your browser menu for <strong>Install app</strong> or <strong>Add to Home Screen</strong>.',
+      'If neither is available, bookmark GameWePlay or open the link in another browser.'];
+  }
+
   function showGuide() {
-    const previous = document.querySelector('.gwp-guide');
-    if (previous?.open) return;
+    if (isInstalled() || document.querySelector('.gwp-guide[open]')) return;
     const dialog = document.createElement('dialog');
     dialog.className = 'gwp-guide';
     dialog.setAttribute('aria-labelledby','gwp-guide-title');
-    let instructions;
-    if (isIOS()) {
-      instructions = '<p>Install directly to your iPhone or iPad home screen.</p><ol><li>Open this website in Safari.</li><li>Tap Share (square with an upward arrow).</li><li>Choose Add to Home Screen, enable Open as Web App if offered, then tap Add.</li></ol>';
-    } else if (/Android/i.test(navigator.userAgent)) {
-      instructions = '<p>If the install prompt did not appear:</p><ol><li>Open GameWePlay in Chrome or another compatible browser.</li><li>Open the browser menu (⋮).</li><li>Choose Install app or Add to Home screen, if available.</li></ol>';
-    } else {
-      instructions = '<p>If the install prompt did not appear:</p><ol><li>Open GameWePlay in Chrome or Edge.</li><li>Look for the install icon in the address bar or an Install app option in the browser menu.</li><li>Confirm installation. If no option is offered, you can still play in your browser.</li></ol>';
+    const steps = installSteps();
+    if (typeof dialog.showModal !== 'function') {
+      alert(steps.map((step,i) => (i+1)+'. '+step.replace(/<[^>]+>/g,'')).join('\n')+'\n\nIf unavailable, open '+base.href+' in another browser.');
+      return;
     }
-    dialog.innerHTML = '<h2 id="gwp-guide-title">Install GameWePlay</h2>'+instructions+'<button type="button">Got it</button>';
-    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.innerHTML = `<h2 id="gwp-guide-title" tabindex="-1" autofocus><img alt="" width="38" height="38">Install GameWePlay</h2>
+      <ol>${steps.map(step => '<li>'+step+'</li>').join('')}</ol>
+      <details>
+        <summary>Can’t find the install option?</summary>
+        <p>${isIOS() ? 'Scroll to the bottom of Share and check <strong>Edit Actions</strong> if shown.' : 'Some browsers only offer a shortcut.'}
+          If the option is missing, choose <strong>Open in browser</strong> where available or copy the link to another browser.</p>
+        <button type="button" class="gwp-copy-link" aria-live="polite">Copy link</button>
+        <input hidden readonly aria-label="GameWePlay link">
+      </details>
+      <button type="button" class="gwp-done">Got it</button>`;
+    dialog.querySelector('img').src = icon;
+    const copy = dialog.querySelector('.gwp-copy-link');
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(base.href);
+        copy.textContent = 'Link copied';
+      } catch {
+        const input = dialog.querySelector('input');
+        input.value = base.href;
+        input.hidden = false;
+        copy.textContent = 'Select and copy the link below';
+        input.focus();
+        input.select();
+      }
+    };
+    dialog.querySelector('.gwp-done').onclick = () => dialog.close();
     dialog.addEventListener('close', () => dialog.remove(), {once:true});
     document.body.append(dialog);
     dialog.showModal();
@@ -103,16 +162,22 @@
 
   async function install() {
     if (isInstalled() || prompting) return;
-    if (!deferredPrompt) { showGuide(); return; }
     const prompt = deferredPrompt;
     deferredPrompt = null;
     prompting = true;
     try {
       // A real user click is required; never invoke this automatically.
-      await prompt.prompt();
-      await prompt.userChoice;
-    } catch {
-      showGuide();
+      if (prompt) {
+        await prompt.prompt();
+        await prompt.userChoice;
+      } else if (typeof navigator.install === 'function') {
+        await navigator.install();
+        installedThisSession = true;
+      } else {
+        showGuide();
+      }
+    } catch (error) {
+      if (error?.name !== 'AbortError') showGuide();
     } finally {
       prompting = false;
       mount();

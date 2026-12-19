@@ -26,11 +26,13 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch({headless:true});
+ // Chrome excludes private profiles from its installability check. Use an isolated temporary profile.
+ const context=await chromium.launchPersistentContext('',{
+  headless:true,channel:process.env.PLAYWRIGHT_CHANNEL,viewport:{width:390,height:844},isMobile:true,hasTouch:true
+ });
  try{
-  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   await context.route('https://www.googletagmanager.com/**',r=>r.abort());
-  const page=await context.newPage();
+  const page=context.pages()[0] || await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);
   await page.getByRole('button',{name:'Install app'}).waitFor();
@@ -38,7 +40,6 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    &&document.querySelector('.gwp-install img')?.naturalWidth===192);
   assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'./icons/favicon.png?v=2');
   const cdp=await context.newCDPSession(page);
-  await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const manifest=await cdp.send('Page.getAppManifest');
   assert.equal(manifest.errors.length,0,JSON.stringify(manifest.errors));
@@ -126,18 +127,80 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   assert.equal(await page.locator('.list .card').count(),slugs.length);
   console.log('New release is still available offline');
   assert.deepEqual(errors,[]);
-  const ios=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,
-    userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1'});
-  await ios.addInitScript(()=>window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();e.stopImmediatePropagation()},true));
-  await ios.route('https://www.googletagmanager.com/**',r=>r.abort());
-  const ip=await ios.newPage();await ip.goto(base);
-  await ip.getByRole('button',{name:'Install app'}).click();
-  await ip.getByRole('dialog').waitFor();
-  assert.match(await ip.getByRole('dialog').innerText(),/Add to Home Screen/);
-  await ip.getByRole('button',{name:'Got it'}).click();
-  await ip.getByRole('dialog').waitFor({state:'hidden'});
-  await ip.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));
-  await ip.getByRole('button',{name:'Install app'}).waitFor({state:'hidden'});
-  console.log('iOS fallback instructions and installed-state hiding passed (simulated user agent)');
- }finally{await browser.close();}
+  // Exercise the manual guides without opening a real OS installer.
+  await page.addInitScript(()=>{
+   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();e.stopImmediatePropagation()},true);
+   Object.defineProperty(navigator,'install',{configurable:true,value:undefined});
+  });
+  await page.goto(base+'/ludo/');
+  const install=page.getByRole('button',{name:'Install app'});
+  const guide=page.getByRole('dialog');
+  const iphone='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 ';
+  for(const [ua,expected] of [
+   ...['Version/18.6','CriOS/136','FxiOS/138','EdgiOS/135'].map(id=>[iphone+id+' Mobile/15E148 Safari/604.1',/Add to Home Screen/]),
+   ['Mozilla/5.0 (Macintosh) Version/18.6 Safari/605.1.15',/Add to Dock/],
+   ['Mozilla/5.0 (Android 16) Chrome/143.0 Mobile Safari/537.36',/Install and create shortcut/],
+   ['Mozilla/5.0 (Android 16) Firefox/143.0',/Add to Home screen/],
+   ['Mozilla/5.0 (Windows NT 10.0) Chrome/143.0 Safari/537.36 Edg/143.0',/More tools/],
+   ['Mozilla/5.0 (Windows NT 10.0) Firefox/150.0',/taskbar/],
+   ['Mozilla/5.0 (X11) Chrome/143.0 Safari/537.36',/Install page as app/],
+   ['Unknown browser',/bookmark/]
+  ]){
+   await page.evaluate(ua=>{Object.defineProperty(navigator,'userAgent',{configurable:true,value:ua})},ua);
+   await install.click();
+   const help=await guide.innerText();
+   assert.match(help,expected,ua);
+   if(ua.startsWith(iphone)){
+    assert.doesNotMatch(help,/Safari/);
+    assert.match(help,/Share/);
+    assert.match(help,/Open as Web App/);
+   }
+   await guide.getByRole('button',{name:'Got it'}).click();
+  }
+  await page.evaluate(()=>{
+   Object.defineProperty(navigator,'platform',{value:'MacIntel'});
+   Object.defineProperty(navigator,'maxTouchPoints',{value:5});
+   Object.defineProperty(navigator,'clipboard',{value:{writeText:async link=>{window.copied=link}}});
+  });
+  await page.setViewportSize({width:320,height:568});
+  await install.tap();
+  assert.match(await guide.innerText(),/Add to Home Screen/);
+  await guide.locator('summary').tap();
+  assert.match(await guide.innerText(),/Edit Actions/);
+  await guide.getByRole('button',{name:'Copy link'}).tap();
+  assert.equal(await page.evaluate(()=>window.copied),base+'/');
+  await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('denied')}});
+  await guide.getByRole('button',{name:'Link copied'}).tap();
+  assert.equal(await guide.getByRole('textbox').inputValue(),base+'/');
+  assert(await guide.evaluate(d=>d.scrollWidth<=d.clientWidth));
+  await page.keyboard.press('Escape');
+  await guide.waitFor({state:'hidden'});
+  await page.evaluate(()=>{HTMLDialogElement.prototype.showModal=undefined;window.alert=message=>{window.legacyGuide=message}});
+  await install.click();
+  assert.match(await page.evaluate(()=>window.legacyGuide),/Add to Home Screen/);
+  await page.reload({waitUntil:'domcontentloaded'});
+  console.log('Simulated phone and desktop guides and copy-link fallback passed');
+
+  // A dismissed prompt must not mark the app installed or display another dialog.
+  await page.evaluate(()=>{
+   Object.defineProperty(navigator,'install',{configurable:true,value:async()=>{throw new DOMException('Dismissed','AbortError')}});
+  });
+  await install.click();
+  assert(await install.isVisible());
+  assert.equal(await guide.count(),0);
+  await page.evaluate(()=>{
+   Object.defineProperty(navigator,'install',{value:async()=>{throw new Error('unavailable')}});
+  });
+  await install.click();
+  await guide.waitFor();
+  await page.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));
+  await guide.waitFor({state:'hidden'});
+  await install.waitFor({state:'hidden'});
+  await page.goto(base+'/');
+  await page.evaluate(()=>{Object.defineProperty(navigator,'install',{value:async()=>({})})});
+  await install.click();
+  await install.waitFor({state:'hidden'});
+  console.log('Install API, cancellation and installed-state hiding passed');
+  assert.deepEqual(errors,[]);
+ }finally{await context.close();}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
