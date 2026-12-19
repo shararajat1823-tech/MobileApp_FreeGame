@@ -229,4 +229,4 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   console.log('Native Android prompt, cancellation and installed-state hiding passed');
   assert.deepEqual(errors,[]);
  }finally{await context.close();}
-})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
+})().then(()=>require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'result-screens.test.js')],{stdio:'inherit'})).catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
