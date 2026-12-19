@@ -1,0 +1,80 @@
+const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert/strict'),http=require('http'),path=require('path');
+const base=path.resolve(__dirname,'../../web');
+const raw=fs.readFileSync(path.join(base,'index.html'),'utf8');
+const instrumented=raw
+ // Hooks only in test-delivered source: invoke end states from the game's own closures.
+ .replace(" showSound();ready();setState('menu');syncMenu();fit()"," window.__snakeEnd=(v)=>{score=v;apples=Math.floor(v/10);over('crash')};\n showSound();ready();setState('menu');syncMenu();fit()")
+ .replace(" fit();sync(true);raf=requestAnimationFrame(frame)"," window.__brickEnd=()=>{g.score=15600;g.level=8;g.streak=2;g.state='done';g.timer=1700;handle({type:'cleared',level:8})};window.__brickState=()=>({state:g.state,level:g.level,score:g.score});\n fit();sync(true);raf=requestAnimationFrame(frame)")
+ .replace(" save()\n if(die){ludoDie(cube,die);resolveRoll()}"," window.__ludoEnd=()=>{pieces[turn]=[56,56,56,56];victory()};\n save()\n if(die){ludoDie(cube,die);resolveRoll()}");
+const server=http.createServer((req,res)=>{
+  const url=new URL(req.url,'http://localhost');if(url.pathname==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(instrumented);return}
+  const filename=path.join(base,url.pathname);
+  if(!filename.startsWith(base)||!fs.existsSync(filename)||!fs.statSync(filename).isFile()){res.statusCode=404;res.end();return}
+  const ext=path.extname(filename);res.setHeader('Content-Type',{'.js':'text/javascript','.css':'text/css','.png':'image/png','.webmanifest':'application/manifest+json','.html':'text/html','.wav':'audio/wav'}[ext]||'application/octet-stream');res.end(fs.readFileSync(filename))
+});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:'block'});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('https://**/*',r=>r.abort());
+ const u='http://127.0.0.1:'+server.address().port;
+ const open=async slug=>{await page.goto(u+'/#'+slug);await page.waitForTimeout(250)};
+ const result=page.locator('#gwp-result');
+ const verify=async(name,title,stats)=>{
+  await result.waitFor({state:'visible'});
+  assert.equal(await result.locator('h2').textContent(),title);
+  assert.deepEqual(await result.locator('dd').allTextContents(),stats);
+  assert.equal(await result.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>300}),true);
+  assert.equal(await result.evaluate(d=>d.scrollHeight<=d.clientHeight+2),true,'screen should fit mobile '+name);
+  assert((await result.locator('img').evaluate(i=>i.naturalHeight))>400);
+ };
+ await open('snake');
+ await page.evaluate(()=>{const s=JSON.parse(localStorage['miniplay.snake.v1']||'{}');s.best=[210,0,0,0];localStorage['miniplay.snake.v1']=JSON.stringify(s)});
+ await page.reload();
+ await page.evaluate(()=>window.__snakeEnd(240));
+ await verify('snake','New high score!',['240','210']);
+ await result.getByRole('button',{name:'Play again'}).click();
+ assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready');
+ await page.evaluate(()=>window.__snakeEnd(100));
+ assert.equal(await result.locator('h2').textContent(),'Game over');
+ await result.getByRole('button',{name:'Back',exact:true}).click();
+ assert.equal(await page.locator('#snake').getAttribute('data-state'),'menu');
+ await open('brick-breaker');
+ await page.evaluate(()=>window.__brickEnd());
+ await verify('brick','Level complete!',['8','15,600']);
+ await page.waitForTimeout(2100);
+ assert.deepEqual(await page.evaluate(()=>window.__brickState()),{state:'done',level:8,score:15600});
+ const snap=await page.evaluate(()=>JSON.parse(localStorage['miniplay.brick.v1']).snap);
+ assert.equal(snap.level,9);
+ await result.getByRole('button',{name:'Next level'}).click();
+ assert.deepEqual(await page.evaluate(()=>window.__brickState()),{state:'ready',level:9,score:15600});
+ await page.goto(u+'/#tic-tac-toe');
+ await page.evaluate(()=>localStorage['miniplay.tictactoe.v1']=JSON.stringify({mode:'duo',round:0,score:{duo:[4,0]},stats:{games:7},sound:false}));
+ await page.reload();await page.waitForTimeout(150);
+ for(const i of [0,3,1,4,2])await page.locator('#ttt .cell').nth(i).click();
+ // In local play, the on-screen score is specific to the winning X player.
+ await verify('tic','Player X wins!',['5','8']);
+ await result.getByRole('button',{name:'Play again'}).click();
+ assert.equal(await page.locator('#ttt .cell[data-m="X"]').count(),0);
+ await page.goto(u+'/#ludo');
+ await page.evaluate(()=>localStorage.setItem('ludo.match.v1',JSON.stringify({mode:1,first:0,difficulty:1,playerNames:['',''],pieces:[[56,56,56,55],[-1,-1,-1,-1]],turn:0,sixes:0,die:0,pending:-1,startedAt:Date.now()-402000})));
+ await page.reload();
+ await page.getByRole('button',{name:'Resume',exact:true}).click();
+ await page.evaluate(()=>window.__ludoEnd());
+ await result.waitFor({state:'visible'}); const ludoTime=await result.locator('dd').nth(1).textContent(); assert(/^06:4[2-6]$/.test(ludoTime)); await verify('ludo','Red wins!',['4/4',ludoTime]);
+ await result.getByRole('button',{name:'All games'}).click();
+ await page.locator('.list').waitFor();
+ assert.equal(await result.count(),0);
+ // Check same exact layouts down to a small phone.
+ await page.setViewportSize({width:320,height:568});
+ for(const game of ['ludo','brick','snake','tic']){
+  await page.evaluate(g=>showGameResult({game:g,title:g==='ludo'?'Red wins!':g==='brick'?'Level complete!':g==='snake'?'New high score!':'You win!',stats:[['trophy','Score',240],['bars','Previous best',210]],primary:'Play again',onPrimary:()=>{},onBack:()=>{}}),game);
+  assert.equal(await result.evaluate(d=>d.scrollWidth<=d.clientWidth+1),true,game+' horizontal overflow');
+  assert.equal(await result.evaluate(d=>d.scrollHeight<=d.clientHeight+1),true,game+' vertical overflow');
+  await result.getByRole('button',{name:'Play again'}).click();
+ }
+ assert.deepEqual(errors,[]);
+ console.log('PASS: real game result flows, scores, replay, next-level gate/checkpoint, menu/home, four 390px screenshots, 320px layouts, no runtime errors');
+ await browser.close();server.close();
+})().catch(e=>{console.error(e);process.exit(1)});
