@@ -79,14 +79,14 @@ async function runEngine(name,engine,base){
    await page.setViewportSize({width:320,height:568})
    assert.equal(await page.locator('.resume b').count(),0,'resume has no position counters')
    assert.equal(await page.locator('.resume span img').count(),4)
-   assert(await page.locator('#climb').evaluate(e=>e.scrollHeight<=e.clientHeight+1 && e.scrollWidth<=e.clientWidth+1))
+   const lobbySize=await page.locator('#climb').evaluate(e=>({sh:e.scrollHeight,ch:e.clientHeight,sw:e.scrollWidth,cw:e.clientWidth}));assert(lobbySize.sh<=lobbySize.ch+1&&lobbySize.sw<=lobbySize.cw+1,'Compact saved lobby '+JSON.stringify(lobbySize))
    await page.locator('#climb .resume').click()
    assert.equal((await saved(page)).players[0].at,3)
    assert(await page.locator('#climb .onboard').first().isVisible())
    for(const dimensions of [{width:320,height:568},{width:844,height:390},{width:1024,height:768}]){
     await page.setViewportSize(dimensions);await layout(page,name+' '+dimensions.width+'x'+dimensions.height)
    }
-   await page.setViewportSize({width:390,height:844})
+   await page.setViewportSize({width:390,height:844});await layout(page,name+' 390x844')
    // Exercise every real painted route via the saved pending-roll mechanism.
    for(const [from,to] of routes){
     const s=state();s.players[0].at=from-1;s.die=1
