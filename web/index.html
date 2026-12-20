@@ -1547,6 +1547,19 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #climb .pad{justify-self:center}
 }
 
+/* Fit four-player setup with a saved game on compact phone screens. */
+@media(max-height:620px){
+ #climb .lobby.custom.saved{--s:6px;--h:44px}
+ #climb .lobby.custom.saved header{height:48px;padding-block:0}
+ #climb .lobby.custom.saved .settings{padding:6px 4% 2px;border-radius:22px 22px 0 0}
+ #climb .lobby.custom.saved .resume{margin:0 0 4px;padding-block:2px}
+ #climb .lobby.custom.saved .modes{margin:3px 0 4px}
+ #climb .lobby.custom.saved .names{margin-top:4px;gap:3px}
+ #climb .lobby.custom.saved .names .row{padding-block:0}
+ #climb .lobby.custom.saved .names input{height:44px}
+ #climb .lobby.custom.saved .rules{margin-top:0}
+ #climb .lobby.custom.saved .play{margin-top:5px}
+}
 /* Approved Pastel Play: full-height board, name-only chips, die-only control. */
 #climb:has(.match){
  --ivory:#fff;--ruby:#5833b5;--ink:#181b32;--rim:#e7e4f0;--gold:#ae91e9;
