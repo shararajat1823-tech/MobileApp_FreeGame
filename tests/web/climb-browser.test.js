@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{
  fs.readFile(name,(err,bytes)=>err?res.writeHead(404).end():res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream','cache-control':'no-store'}).end(bytes))
 })
 const state=(n=2,cpu=false)=>({cpu,turn:0,die:0,ms:0,players:Array.from({length:n},(_,i)=>({name:'Player '+(i+1),color:i,at:0,up:0,down:0,rolls:0}))})
-const routes=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95],[96,77],[94,66],[92,51],[79,59],[55,26],[53,34],[48,13],[42,21],[24,4],[99,3]]
+const routes=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95],[96,77],[92,51],[79,59],[55,26],[53,34],[48,13],[42,21],[24,4],[99,43]]
 function trackErrors(page,errors){page.on('pageerror',e=>errors.push(e.message))}
 async function createPage(browser,base,errors,options={},init){
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block',...options})
@@ -50,6 +50,12 @@ async function layout(page,label){
  if(width<height){
   assert(board.width>=width-2,label+' full-width board')
   assert(board.height>board.width,label+' tall rectangular board')
+  const die=await page.locator('#climb .pad').boundingBox()
+  assert(Math.abs(die.x+die.width/2-board.x-board.width/2)<1,label+' centered die')
+  assert(await page.locator('#climb .player .token').evaluateAll(tokens=>tokens.every(t=>{
+   const card=t.parentElement.getBoundingClientRect(),pawn=t.getBoundingClientRect()
+   return pawn.top>=card.top && pawn.bottom<=card.bottom
+  })),label+' pawns inside cards')
   const controls=await page.locator('#climb .actions').boundingBox();assert(controls.y>=board.y+board.height-1,label+' controls below board')
   assert(board.height>height*.7,label+' tall portrait board')
  }
@@ -117,9 +123,9 @@ async function runEngine(name,engine,base){
     const actual=await completed(page,0,1,from,1)
     assert.equal(actual.players[0].down,0,from+' removed snake is ordinary')
    }
-   assert.equal(await page.locator('#climb .surface').getAttribute('aria-label'),'Race from 1 to 100 with 10 snakes and 7 ladders')
+   assert.equal(await page.locator('#climb .surface').getAttribute('aria-label'),'Race from 1 to 100 with 9 snakes and 7 ladders')
    console.log(name+': five removed snake squares behave as ordinary tiles')
-   console.log(name+': pastel board, die-only controls, no score or help icon; all 17 routes, 2–4-player setup, input guard and mobile/landscape/desktop layout passed')
+   console.log(name+': pastel board, die-only controls, no score or help icon; all 16 routes, 2–4-player setup, input guard and mobile/landscape/desktop layout passed')
    // Overshoot on six passes. Legal six retains turn. Shared positions are allowed.
    let s=state(3);s.players[0].at=98;s.die=6
    await setup(page,s);await completed(page,0,1,98,1)

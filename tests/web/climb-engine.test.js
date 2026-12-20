@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const html=fs.readFileSync(process.argv[2]||path.join(__dirname,'../../web/index.html'),'utf8')
 const source=html.slice(html.indexOf('// CLIMB-ENGINE-START'),html.indexOf('// CLIMB-ENGINE-END'))
 const {climbOutcome,climbCommit,climbReadSave,climbBoardRoutes,ladderPosition}=new Function(source+';return {climbOutcome,climbCommit,climbReadSave,climbBoardRoutes,ladderPosition}')()
-const ladders=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95]],snakes=[[96,77],[94,66],[92,51],[79,59],[55,26],[53,34],[48,13],[42,21],[24,4],[99,3]],expected=new Map([...ladders,...snakes])
+const ladders=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95]],snakes=[[96,77],[92,51],[79,59],[55,26],[53,34],[48,13],[42,21],[24,4],[99,43]],expected=new Map([...ladders,...snakes])
 const mk=(n=2,cpu=false)=>({cpu,turn:0,die:0,ms:0,players:Array.from({length:n},(_,i)=>({name:'Player '+(i+1),color:i,at:0,up:0,down:0,rolls:0}))})
 test('all 600 valid square/die combinations obey exact finish, routes, overshoot and bonus rules',()=>{
  for(let start=0;start<100;start++)for(let roll=1;roll<=6;roll++){
@@ -11,9 +11,9 @@ test('all 600 valid square/die combinations obey exact finish, routes, overshoot
   assert.deepEqual(m,{target,at,overshoot:target>100,route:target>100||at===target?null:at>target?'up':'down',extra:target<=100&&roll===6&&at!==100,won:at===100},start+' + '+roll)
  }
 })
-test('all seven ladders climb, all ten snakes slide, with matching geometry endpoints and finite path samples',()=>{
+test('all seven ladders climb, all nine snakes slide, with matching geometry endpoints and finite path samples',()=>{
  const routes=climbBoardRoutes()
- assert.equal(routes.size,17)
+ assert.equal(routes.size,expected.size)
  for(const [from,to] of expected){
   const r=routes.get(from),a=ladderPosition(from),b=ladderPosition(to)
   assert.equal(r.to,to);assert.deepEqual({x:r.x,y:r.y},a)
@@ -22,11 +22,25 @@ test('all seven ladders climb, all ten snakes slide, with matching geometry endp
    for(let i=0;i<=100;i++){const p=r.curve.getPointAtLength(r.len*i/100);assert(Number.isFinite(p.x)&&Number.isFinite(p.y))}
   }
  }
- assert.equal(new Set([...expected].flat()).size,34)
- assert.equal(climbOutcome(98,1).at,3)
+ assert.equal(new Set([...expected].flat()).size,expected.size*2)
+ assert.equal(climbOutcome(98,1).at,43)
  const board=Array.from({length:100},(_,i)=>ladderPosition(i+1))
  assert.equal(new Set(board.map(p=>p.x+','+p.y)).size,100)
  assert.deepEqual(board[0],{x:65,y:1709});assert.deepEqual(board[99],{x:65,y:107})
+})
+test('snakes and ladders leave clearance between routes',()=>{
+ const paths=[]
+ for(const [from,r] of climbBoardRoutes()){
+  const points=Array.from({length:121},(_,i)=>{
+   const t=i/120
+   return r.curve?r.curve.getPointAtLength(t*r.len):{x:r.x+t*(r.u-r.x),y:r.y+t*(r.v-r.y)}
+  })
+  for(const other of paths){
+   const clear=points.every(p=>other.points.every(q=>(p.x-q.x)**2+(p.y-q.y)**2>48**2))
+   assert(clear,'routes '+from+' and '+other.from+' are too close')
+  }
+  paths.push({from,points})
+ }
 })
 test('five removed snake heads are ordinary squares, including resumed pending rolls',()=>{
  for(const at of [89,86,43,32,15]){
