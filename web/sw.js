@@ -5,7 +5,7 @@ const BRAND_REVISION = '2';
 const scope = new URL(self.registration.scope);
 const prefix = 'gameweplay-pwa:' + scope.pathname + ':';
 const cacheName = prefix + RELEASE;
-const games = ['2048','brick-breaker','ludo','memory-match','minesweeper','number-puzzle',
+const games = ['2048','arrow-escape','brick-breaker','ludo','memory-match','minesweeper','number-puzzle',
   'reaction-test','snake','snakes-and-ladders','tap-challenge','tic-tac-toe'];
 const manifestURL = new URL('manifest.webmanifest', scope).href;
 const icons = ['icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',

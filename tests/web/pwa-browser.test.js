@@ -22,7 +22,7 @@ const server=http.createServer((req,res)=>{
   res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream','x-test-release':serverRelease,'cache-control':'no-cache'}).end(bytes);
  });
 });
-const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe','minesweeper','reaction-test','number-puzzle','tap-challenge','snakes-and-ladders'];
+const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe','minesweeper','reaction-test','number-puzzle','tap-challenge','snakes-and-ladders','arrow-escape'];
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
@@ -72,6 +72,12 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   for(const slug of slugs){
    await page.goto(base+'/#'+slug);
    await page.waitForFunction(()=>!document.querySelector('main .list')&&document.querySelector('main')?.innerText.trim().length>3);
+   if(slug==='arrow-escape'){
+    await page.locator('#arrows .hint').tap();
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#arrows .ae-badge').textContent(),'2');
+    assert.equal(await page.locator('#arrows .ae-count span').textContent(),'30 left');
+   }
    if(slug==='snakes-and-ladders'){
     await page.waitForFunction(()=>document.querySelector('#climb .jungle')?.naturalWidth>0);
     await page.locator('#climb .play').tap();

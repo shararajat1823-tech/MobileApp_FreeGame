@@ -1,4 +1,4 @@
-// Real gameplay smoke for the other nine games. Existing result tests cover Tic Tac Toe and Ludo wins.
+// Real gameplay smoke tests. Existing result tests cover Tic Tac Toe and Ludo wins.
 const {chromium}=require('playwright'),fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict')
 const root=path.join(__dirname,'../../web'),mime={'.html':'text/html; charset=utf-8','.png':'image/png','.wav':'audio/wav','.js':'text/javascript','.css':'text/css'}
 const server=http.createServer((req,res)=>{
@@ -8,10 +8,59 @@ const server=http.createServer((req,res)=>{
 })
 ;(async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port
- const browser=await chromium.launch({headless:true}),ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
+ const browser=await chromium.launch({headless:true,channel:process.env.PLAYWRIGHT_CHANNEL}),ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort())
  try{
   await page.goto(url)
+  // Arrow Escape: hit the body of an arrow and check that saves reflect actual play.
+  const arrowKey='gameweplay.arrow-escape.v1',arrowState=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),arrowKey)
+  await page.locator('.card').filter({hasText:'Arrow Escape'}).tap()
+  const arrow=page.locator('#arrows')
+  await arrow.locator('.levels').tap()
+  assert.equal(await arrow.locator('.ae-picker button:disabled').count(),99)
+  await arrow.getByText('Back to game').tap()
+  const tapArrow=async(id,level=1)=>{
+   const {x,y}=await page.evaluate(({level,id})=>{
+    const b=arrowBoard(level),p=b.paths[id][1],r=document.querySelector('#arrows canvas').getBoundingClientRect()
+    const unit=Math.min((r.width-22)/b.width,(r.height-18)/b.height)
+    return {x:r.x+r.width/2+(p%b.pitch-.5-b.width/2)*unit,y:r.y+r.height/2+(Math.floor(p/b.pitch)-.5-b.height/2)*unit}
+   },{id,level})
+   await page.touchscreen.tap(x,y)
+   await arrow.locator('canvas[aria-busy=false]').waitFor({timeout:3000})
+  }
+  await arrow.locator('.hint').tap();await arrow.locator('.hint').tap()
+  assert.equal((await arrowState()).runs[1].hints,2,'Revealing the same hint costs only one')
+  await tapArrow(0)
+  assert.deepEqual((await arrowState()).runs[1].removed,[0])
+  await page.goto(url+'/#arrow-escape');await page.reload()
+  assert.equal(await arrow.locator('.ae-count span').textContent(),'29 left')
+  const blocked=await page.evaluate(()=>{
+   const b=arrowBoard(1);arrowRemove(b,0)
+   return b.paths.findIndex((p,id)=>id>0&&arrowBlocker(b,id)>=0)
+  })
+  for(let lives=2;lives>=0;lives--){
+   await tapArrow(blocked)
+   assert.equal(await arrow.locator('.ae-lives').getAttribute('aria-label'),lives+' lives left')
+  }
+  await arrow.getByRole('button',{name:'Try again'}).tap()
+  assert.equal((await arrowState()).runs[1].lives,3)
+  for(let i=0;i<30;i++)await tapArrow(i)
+  await arrow.getByText('Next level').tap({timeout:3000})
+  assert.equal((await arrowState()).level,2)
+  assert.equal((await arrowState()).cleared,1)
+  // Open the final board as a returning player. A tap at overview scale only zooms.
+  await page.evaluate(k=>{localStorage.setItem(k,JSON.stringify({level:100,cleared:99}));play(11)},arrowKey)
+  await arrow.locator('canvas').tap()
+  assert(await arrow.locator('.minus').isEnabled())
+  assert.equal((await arrowState()).runs[100].lives,3)
+  await arrow.locator('.fit').tap()
+  await arrow.locator('.pause').tap()
+  await arrow.getByText('Resume').tap()
+  await arrow.locator('.hint').tap()
+  assert.equal(await arrow.locator('.ae-msg').textContent(),'Follow the green arrow')
+  await arrow.locator('.back').tap()
+  await page.goto(url)
+  console.log('Arrow Escape touch controls, hints, resume, retries, unlock and final board passed')
   const open=async(i,selector)=>{await page.evaluate(i=>play(i),i);await page.locator(selector).waitFor()}
   // 2048 merge, points, undo restores exact board and score.
   await page.evaluate(()=>localStorage.setItem('miniplay.2048.v1',JSON.stringify({cells:[2,2,...Array(14).fill(0)],score:0,prev:null,muted:true})))
@@ -99,6 +148,6 @@ const server=http.createServer((req,res)=>{
   await page.waitForFunction(()=>JSON.parse(localStorage['ludo.match.v1']).pieces[0].some(x=>x>=0),null,{timeout:6000})
   console.log('Ludo six-roll and pawn entry passed')
   assert.deepEqual(errors,[])
-  console.log('All nine gameplay interaction checks passed')
+  console.log('All gameplay interaction checks passed')
  }finally{await ctx.close();await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close())
