@@ -5244,7 +5244,7 @@ const CLIMB_SNAKES=Object.freeze([
  [48,13,'C871 797 961 983 786 1155 S847 1356'],
  [42,21,'C-40 949 90 1153 108 1238 Q139 1335'],
  [24,4,'C452 1406 453 1495 362 1549 Q282 1603'],
- [99,30,'C180 190 370 150 390 340 C410 490 520 460 610 620 C700 780 590 850 760 1010 Q880 1110']
+ [99,43,'C165 185 200 220 205 320 C210 420 185 485 210 570 C235 660 265 700 250 790 C235 880 245 925 260 950 Q270 975']
 ].map(([from,to,path])=>Object.freeze([from,to,path,...(from===99?['#581023','#bb1234','#f84d58']:
  [94,86,55,42,48,15].includes(from)?['#052925','#147058','#55b695']:['#113326','#248247','#86bf51'])])));
 const CLIMB_ROUTES=new Map([...CLIMB_LADDERS,...CLIMB_SNAKES].map(([from,to])=>[from,to]));
@@ -5463,7 +5463,7 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
   const {curve,len,ink,base,light,mark,ruby,pattern}=s,point=curve.getPointAtLength
   const angle=d=>{const a=point(d-1),b=point(d+1);return Math.atan2(b.y-a.y,b.x-a.x)}
   const width=d=>Math.max(.025,(1-(d/len)**2.2)*(.9+.1*Math.sin(Math.PI*Math.min(1,d/len))))
-  const lines=[],half=ruby?17:13.5
+  const lines=[],half=ruby?13.6:13.5
   for(let d=0;d<=len;d+=4){const p=point(d),a=angle(d),w=half*width(d);lines.push([p.x,p.y,-Math.sin(a)*w,Math.cos(a)*w])}
   const tail=point(len);lines.push([tail.x,tail.y,0,0])
   function band(a,b,fill){
@@ -5576,7 +5576,7 @@ function snakesAndLadders(){
  function rules(onClose){
   panel('How to play',`<ol>
    <li>Tap the die. Start off the board and move on any roll, following the numbers.</li>
-   <li>Land at a ladder’s foot to climb. Land on a snake’s head to slide to its tail. The ruby viper takes you from 99 to 30!</li>
+   <li>Land at a ladder’s foot to climb. Land on a snake’s head to slide to its tail. The ruby viper takes you from 99 to 43!</li>
    <li>Pawns can share a square. A six gives you another roll.</li>
    <li>Land exactly on 100 to win. If you roll too high, stay put and pass the turn, even on a six.</li>
    </ol>`,[['Got it']],onClose)
