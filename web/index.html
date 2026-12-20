@@ -5244,7 +5244,7 @@ const CLIMB_SNAKES=Object.freeze([
  [48,13,'C871 797 961 983 786 1155 S847 1356'],
  [42,21,'C-40 949 90 1153 108 1238 Q139 1335'],
  [24,4,'C452 1406 453 1495 362 1549 Q282 1603'],
- [99,3,'C195 190 340 230 425 380 C490 495 590 540 610 720 C630 860 530 960 465 1080 C400 1200 340 1300 360 1430 C375 1540 300 1610']
+ [99,30,'C180 190 370 150 390 340 C410 490 520 460 610 620 C700 780 590 850 760 1010 Q880 1110']
 ].map(([from,to,path])=>Object.freeze([from,to,path,...(from===99?['#581023','#bb1234','#f84d58']:
  [94,86,55,42,48,15].includes(from)?['#052925','#147058','#55b695']:['#113326','#248247','#86bf51'])])));
 const CLIMB_ROUTES=new Map([...CLIMB_LADDERS,...CLIMB_SNAKES].map(([from,to])=>[from,to]));
@@ -5576,7 +5576,7 @@ function snakesAndLadders(){
  function rules(onClose){
   panel('How to play',`<ol>
    <li>Tap the die. Start off the board and move on any roll, following the numbers.</li>
-   <li>Land at a ladder’s foot to climb. Land on a snake’s head to slide to its tail. The ruby viper takes you from 99 to 3!</li>
+   <li>Land at a ladder’s foot to climb. Land on a snake’s head to slide to its tail. The ruby viper takes you from 99 to 30!</li>
    <li>Pawns can share a square. A six gives you another roll.</li>
    <li>Land exactly on 100 to win. If you roll too high, stay put and pass the turn, even on a six.</li>
    </ol>`,[['Got it']],onClose)
