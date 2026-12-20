@@ -7,7 +7,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const root=path.join(__dirname,'../../web');
-const mime={'.html':'text/html','.png':'image/png','.wav':'audio/wav','.js':'text/javascript',
+const mime={'.html':'text/html','.png':'image/png','.webp':'image/webp','.wav':'audio/wav','.js':'text/javascript',
  '.css':'text/css','.webmanifest':'application/manifest+json'};
 let serverRelease='test-release-1';
 const server=http.createServer((req,res)=>{
@@ -59,7 +59,12 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    return (await (await caches.open(key)).keys()).map(r=>r.url);
   });
   assert(cacheURLs.includes(base+'/'));assert(cacheURLs.includes(base+'/ninja.png'));
+  assert(cacheURLs.includes(base+'/snake-game-over.webp'));
   await context.setOffline(true);
+  assert(await page.evaluate(async()=>{
+   const img=new Image();img.src='./snake-game-over.webp';await img.decode();
+   return img.naturalWidth>=1080 && img.naturalHeight>=1080;
+  }));
   await page.reload({waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'Install app'}).waitFor();
   await page.waitForFunction(()=>document.querySelector('.gwp-brand-icon')?.naturalWidth===192);

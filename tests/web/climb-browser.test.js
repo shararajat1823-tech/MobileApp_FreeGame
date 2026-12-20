@@ -61,6 +61,16 @@ async function runEngine(name,engine,base){
    await page.locator('#climb .pad').evaluate(b=>{b.click();b.click();b.click()})
    await completed(page,0,1,3,1)
    assert.equal((await saved(page)).players[0].rolls,1)
+   await page.locator('#climb .pause').click()
+   assert.deepEqual(await page.locator('.standing bdi').allTextContents(),fresh.players.map(p=>p.name))
+   assert.equal(await page.locator('.standing b').first().textContent(),'3 / 100')
+   assert.equal(await page.locator('.meter span').first().evaluate(el=>el.style.width),'3%')
+   await page.getByRole('button',{name:'Back to setup'}).click()
+   await page.setViewportSize({width:320,height:568})
+   assert.deepEqual(await page.locator('.resume b').allTextContents(),['3','0','0','0'])
+   assert(await page.locator('#climb').evaluate(e=>e.scrollHeight<=e.clientHeight+1 && e.scrollWidth<=e.clientWidth+1))
+   await page.locator('#climb .resume').click()
+   assert.equal(await page.locator('#climb .player strong').first().textContent(),'3')
    for(const dimensions of [{width:320,height:568},{width:844,height:390},{width:1024,height:768}]){
     await page.setViewportSize(dimensions);await layout(page,name+' '+dimensions.width+'x'+dimensions.height)
    }

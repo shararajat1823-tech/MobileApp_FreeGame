@@ -3,14 +3,14 @@ const base=path.resolve(__dirname,'../../web');
 const raw=fs.readFileSync(path.join(base,'index.html'),'utf8').replace(/\r\n/g,'\n');
 const instrumented=raw
  // Hooks only in test-delivered source: invoke end states from the game's own closures.
- .replace(" showSound();ready();setState('menu');syncMenu();fit()"," window.__snakeEnd=(v)=>{score=v;apples=Math.floor(v/10);over('crash')};\n showSound();ready();setState('menu');syncMenu();fit()")
+ .replace(" showSound();ready();setState('menu');syncMenu();fit()"," window.__snakeEnd=(v)=>{score=v;over('crash')};\n showSound();ready();setState('menu');syncMenu();fit()")
  .replace(" fit();sync(true);raf=requestAnimationFrame(frame)"," window.__brickEnd=()=>{g.score=15600;g.level=8;g.streak=2;g.state='done';g.timer=1700;handle({type:'cleared',level:8})};window.__brickState=()=>({state:g.state,level:g.level,score:g.score});\n fit();sync(true);raf=requestAnimationFrame(frame)")
  .replace(" save()\n if(die){ludoDie(cube,die);resolveRoll()}"," window.__ludoEnd=()=>{pieces[turn]=[56,56,56,56];victory()};\n save()\n if(die){ludoDie(cube,die);resolveRoll()}");
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');if(url.pathname==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(instrumented);return}
   const filename=path.join(base,url.pathname);
   if(!filename.startsWith(base)||!fs.existsSync(filename)||!fs.statSync(filename).isFile()){res.statusCode=404;res.end();return}
-  const ext=path.extname(filename);res.setHeader('Content-Type',{'.js':'text/javascript','.css':'text/css','.png':'image/png','.webmanifest':'application/manifest+json','.html':'text/html','.wav':'audio/wav'}[ext]||'application/octet-stream');res.end(fs.readFileSync(filename))
+  const ext=path.extname(filename);res.setHeader('Content-Type',{'.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json','.html':'text/html','.wav':'audio/wav'}[ext]||'application/octet-stream');res.end(fs.readFileSync(filename))
 });
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -34,9 +34,13 @@ const server=http.createServer((req,res)=>{
  await page.reload();
  await page.evaluate(()=>window.__snakeEnd(240));
  await verify('snake','New high score!',['240','210']);
+ assert.equal(await result.getAttribute('data-theme'),'light');
+ assert(await result.locator('img').evaluate(i=>Math.min(i.naturalWidth,i.naturalHeight)>=1080));
  await result.getByRole('button',{name:'Play again'}).click();
  assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready');
+ await page.locator('#snake .theme').click();
  await page.evaluate(()=>window.__snakeEnd(100));
+ assert.equal(await result.getAttribute('data-theme'),'dark');
  assert.equal(await result.locator('h2').textContent(),'Game over');
  await result.getByRole('button',{name:'Back',exact:true}).click();
  assert.equal(await page.locator('#snake').getAttribute('data-state'),'menu');

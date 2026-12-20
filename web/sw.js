@@ -11,7 +11,7 @@ const manifestURL = new URL('manifest.webmanifest', scope).href;
 const icons = ['icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
   'icons/apple-touch-icon.png','icons/favicon.png'];
 const files = [
-  './', 'pwa.js', 'pwa.css', 'manifest.webmanifest', 'ludo-dice.wav', 'ninja.png', 'snakes-and-ladders.png',
+  './', 'pwa.js', 'pwa.css', 'manifest.webmanifest', 'ludo-dice.wav', 'ninja.png', 'snakes-and-ladders.png', 'snake-game-over.webp',
   ...icons.map(file => file + '?v=' + BRAND_REVISION), ...games.map(game => game + '/')
 ];
 const urls = files.map(file => new URL(file, scope).href);
