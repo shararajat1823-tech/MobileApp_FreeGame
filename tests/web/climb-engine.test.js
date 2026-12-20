@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const html=fs.readFileSync(process.argv[2]||path.join(__dirname,'../../web/index.html'),'utf8')
 const source=html.slice(html.indexOf('// CLIMB-ENGINE-START'),html.indexOf('// CLIMB-ENGINE-END'))
 const {climbOutcome,climbCommit,climbReadSave,climbBoardRoutes,ladderPosition}=new Function(source+';return {climbOutcome,climbCommit,climbReadSave,climbBoardRoutes,ladderPosition}')()
-const ladders=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95]],snakes=[[96,77],[94,66],[92,51],[89,52],[86,65],[79,59],[55,26],[53,34],[48,13],[43,22],[42,21],[32,12],[24,4],[15,5],[99,3]],expected=new Map([...ladders,...snakes])
+const ladders=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95]],snakes=[[96,77],[94,66],[92,51],[79,59],[55,26],[53,34],[48,13],[42,21],[24,4],[99,3]],expected=new Map([...ladders,...snakes])
 const mk=(n=2,cpu=false)=>({cpu,turn:0,die:0,ms:0,players:Array.from({length:n},(_,i)=>({name:'Player '+(i+1),color:i,at:0,up:0,down:0,rolls:0}))})
 test('all 600 valid square/die combinations obey exact finish, routes, overshoot and bonus rules',()=>{
  for(let start=0;start<100;start++)for(let roll=1;roll<=6;roll++){
@@ -11,9 +11,9 @@ test('all 600 valid square/die combinations obey exact finish, routes, overshoot
   assert.deepEqual(m,{target,at,overshoot:target>100,route:target>100||at===target?null:at>target?'up':'down',extra:target<=100&&roll===6&&at!==100,won:at===100},start+' + '+roll)
  }
 })
-test('all seven ladders climb, all fifteen snakes slide, with matching geometry endpoints and finite path samples',()=>{
+test('all seven ladders climb, all ten snakes slide, with matching geometry endpoints and finite path samples',()=>{
  const routes=climbBoardRoutes()
- assert.equal(routes.size,22)
+ assert.equal(routes.size,17)
  for(const [from,to] of expected){
   const r=routes.get(from),a=ladderPosition(from),b=ladderPosition(to)
   assert.equal(r.to,to);assert.deepEqual({x:r.x,y:r.y},a)
@@ -22,11 +22,24 @@ test('all seven ladders climb, all fifteen snakes slide, with matching geometry 
    for(let i=0;i<=100;i++){const p=r.curve.getPointAtLength(r.len*i/100);assert(Number.isFinite(p.x)&&Number.isFinite(p.y))}
   }
  }
- assert.equal(new Set([...expected].flat()).size,44)
+ assert.equal(new Set([...expected].flat()).size,34)
  assert.equal(climbOutcome(98,1).at,3)
  const board=Array.from({length:100},(_,i)=>ladderPosition(i+1))
  assert.equal(new Set(board.map(p=>p.x+','+p.y)).size,100)
  assert.deepEqual(board[0],{x:65,y:1709});assert.deepEqual(board[99],{x:65,y:107})
+})
+test('five removed snake heads are ordinary squares, including resumed pending rolls',()=>{
+ for(const at of [89,86,43,32,15]){
+  for(let roll=1;roll<=6;roll++){
+   const move=climbOutcome(at-roll,roll)
+   assert.equal(move.at,at);assert.equal(move.route,null);assert.equal(move.extra,roll===6)
+  }
+  const s=mk();s.players[0].at=at-1;s.die=1
+  const restored=climbReadSave(JSON.parse(JSON.stringify(s)))
+  assert.equal(climbCommit(restored,0,1,0).at,at)
+  assert.equal(restored.players[0].down,0)
+  assert.equal(restored.players[0].rolls,1)
+ }
 })
 test('pending rolls commit one time, including duplicate callbacks and consecutive sixes',()=>{
  const s=mk();s.die=6
