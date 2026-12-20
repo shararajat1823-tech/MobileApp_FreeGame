@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert/strict'),http=require('http'),path=require('path');
 const base=path.resolve(__dirname,'../../web');
-const raw=fs.readFileSync(path.join(base,'index.html'),'utf8');
+const raw=fs.readFileSync(path.join(base,'index.html'),'utf8').replace(/\r\n/g,'\n');
 const instrumented=raw
  // Hooks only in test-delivered source: invoke end states from the game's own closures.
  .replace(" showSound();ready();setState('menu');syncMenu();fit()"," window.__snakeEnd=(v)=>{score=v;apples=Math.floor(v/10);over('crash')};\n showSound();ready();setState('menu');syncMenu();fit()")
@@ -14,7 +14,7 @@ const server=http.createServer((req,res)=>{
 });
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({headless:true,channel:process.env.PLAYWRIGHT_CHANNEL,args:['--no-sandbox']});
  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:'block'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('https://**/*',r=>r.abort());
