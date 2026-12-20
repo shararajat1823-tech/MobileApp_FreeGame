@@ -29,17 +29,28 @@ async function completed(page,index,rolls,at,turn){
  await page.waitForFunction(({key,index,rolls,at,turn})=>{
   const s=JSON.parse(localStorage.getItem(key));return s&&s.die===0&&s.turn===turn&&s.players[index].rolls===rolls&&s.players[index].at===at
  },{key,index,rolls,at,turn},{timeout:10000})
- assert.equal(Number(await page.locator('#climb .player strong').nth(index).textContent()),at)
+ // The pawn must be on the correct board square, without exposing a score counter.
+ assert.equal(await page.locator('#climb .player strong').count(),0)
+ assert(await page.locator('#climb .onboard').nth(index).isVisible())
+ const location=await page.locator('#climb .onboard').nth(index).evaluate(el=>({x:parseFloat(el.style.left),y:parseFloat(el.style.top)}))
+ const expected=await page.evaluate(at=>{const p=ladderPosition(at);return {x:p.x/10,y:100*p.y/climbHeight}},at)
+ assert(Math.abs(location.x-expected.x)<5 && Math.abs(location.y-expected.y)<4,'Pawn lies within destination square')
  return saved(page)
 }
 async function layout(page,label){
  await page.locator('#climb .pad').scrollIntoViewIfNeeded()
  assert(await page.locator('#climb .track').isVisible(),label+' board')
  assert(await page.locator('#climb .pad').isVisible(),label+' die')
+ assert.equal(await page.locator('#climb .actions button').count(),4,label+' die + sound/pause/back only')
+ assert.equal(await page.locator('#climb .actions .help').count(),0)
+ assert.equal(await page.locator('#climb .player strong').count(),0)
+ assert.equal(await page.locator('#climb .pad').textContent(),'')
  assert(await page.locator('#climb').evaluate(e=>e.scrollWidth<=e.clientWidth+2),label+' no horizontal overflow')
  const {width,height}=page.viewportSize(),board=await page.locator('#climb .board').boundingBox()
  if(width<height){
   assert(board.width>=width-2,label+' full-width board')
+  assert(board.height>board.width,label+' tall rectangular board')
+  const controls=await page.locator('#climb .actions').boundingBox();assert(controls.y>=board.y+board.height-1,label+' controls below board')
   assert(board.height>height*.7,label+' tall portrait board')
  }
 }
@@ -63,18 +74,19 @@ async function runEngine(name,engine,base){
    assert.equal((await saved(page)).players[0].rolls,1)
    await page.locator('#climb .pause').click()
    assert.deepEqual(await page.locator('.standing bdi').allTextContents(),fresh.players.map(p=>p.name))
-   assert.equal(await page.locator('.standing b').first().textContent(),'3 / 100')
-   assert.equal(await page.locator('.meter span').first().evaluate(el=>el.style.width),'3%')
+   assert.equal(await page.locator('.standing b,.meter').count(),0,'pause menu has no score counters')
    await page.getByRole('button',{name:'Back to setup'}).click()
    await page.setViewportSize({width:320,height:568})
-   assert.deepEqual(await page.locator('.resume b').allTextContents(),['3','0','0','0'])
-   assert(await page.locator('#climb').evaluate(e=>e.scrollHeight<=e.clientHeight+1 && e.scrollWidth<=e.clientWidth+1))
+   assert.equal(await page.locator('.resume b').count(),0,'resume has no position counters')
+   assert.equal(await page.locator('.resume span img').count(),4)
+   const lobbySize=await page.locator('#climb').evaluate(e=>({sh:e.scrollHeight,ch:e.clientHeight,sw:e.scrollWidth,cw:e.clientWidth}));assert(lobbySize.sh<=lobbySize.ch+1&&lobbySize.sw<=lobbySize.cw+1,'Compact saved lobby '+JSON.stringify(lobbySize))
    await page.locator('#climb .resume').click()
-   assert.equal(await page.locator('#climb .player strong').first().textContent(),'3')
+   assert.equal((await saved(page)).players[0].at,3)
+   assert(await page.locator('#climb .onboard').first().isVisible())
    for(const dimensions of [{width:320,height:568},{width:844,height:390},{width:1024,height:768}]){
     await page.setViewportSize(dimensions);await layout(page,name+' '+dimensions.width+'x'+dimensions.height)
    }
-   await page.setViewportSize({width:390,height:844})
+   await page.setViewportSize({width:390,height:844});await layout(page,name+' 390x844')
    // Exercise every real painted route via the saved pending-roll mechanism.
    for(const [from,to] of routes){
     const s=state();s.players[0].at=from-1;s.die=1
@@ -83,7 +95,7 @@ async function runEngine(name,engine,base){
     assert.equal(actual.players[0].up,to>from?1:0,from+' ladder count')
     assert.equal(actual.players[0].down,to<from?1:0,from+' snake count')
    }
-   console.log(name+': all 22 routes, 2–4-player setup, input guard and mobile/landscape/desktop layout passed')
+   console.log(name+': pastel board, die-only controls, no score or help icon; all 22 routes, 2–4-player setup, input guard and mobile/landscape/desktop layout passed')
    // Overshoot on six passes. Legal six retains turn. Shared positions are allowed.
    let s=state(3);s.players[0].at=98;s.die=6
    await setup(page,s);await completed(page,0,1,98,1)
@@ -135,6 +147,8 @@ async function runEngine(name,engine,base){
    await page.waitForTimeout(950);let p=await saved(page);assert.equal(p.players[0].at,0);assert.equal(p.die,6);assert.equal(p.players[0].rolls,0)
    await page.reload();await page.locator('#climb .resume').click()
    p=await completed(page,0,1,27,0);assert.equal(p.players[0].up,1)
+   assert.equal(await page.getByRole('button',{name:'How to play',exact:true}).count(),0)
+   await page.getByRole('button',{name:'Pause',exact:true}).click()
    await page.getByRole('button',{name:'How to play',exact:true}).click()
    await page.getByRole('heading',{name:'How to play'}).waitFor();await page.getByRole('button',{name:'Got it'}).click()
    await page.getByRole('button',{name:'Pause',exact:true}).click()

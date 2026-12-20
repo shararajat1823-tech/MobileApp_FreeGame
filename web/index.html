@@ -1547,6 +1547,75 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #climb .pad{justify-self:center}
 }
 
+/* Fit four-player setup with a saved game on compact phone screens. */
+@media(max-height:620px){
+ #climb .lobby.custom.saved{--s:6px;--h:44px;width:100%;max-width:100%;min-width:0;overflow-x:clip}
+ #climb .lobby.custom.saved header{height:48px;padding-block:0}
+ #climb .lobby.custom.saved .settings{padding:6px 4% 2px;border-radius:22px 22px 0 0;box-sizing:border-box;max-width:100%;min-width:0;overflow-x:clip}
+ #climb .lobby.custom.saved .resume{margin:0 0 4px;padding-block:2px}
+ #climb .lobby.custom.saved .modes{margin:3px 0 4px}
+ #climb .lobby.custom.saved .names{margin-top:4px;gap:3px}
+ #climb .lobby.custom.saved .names .row{padding-block:0;min-width:0;max-width:100%;box-sizing:border-box}
+ #climb .lobby.custom.saved .names input{height:44px}
+ #climb .lobby.custom.saved .rules{margin-top:0}
+ #climb .lobby.custom.saved .play{margin-top:5px}
+}
+/* Approved Pastel Play: full-height board, name-only chips, die-only control. */
+#climb:has(.match){
+ --ivory:#fff;--ruby:#5833b5;--ink:#181b32;--rim:#e7e4f0;--gold:#ae91e9;
+ background:#fff;
+}
+#climb .match{max-width:min(100%,max(320px,71dvh));background:#fff;gap:0;box-sizing:border-box;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+#climb .match header{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:4px 6px 5px;height:auto}
+#climb .match .match-title{font:800 clamp(15px,4.4vw,19px)/1.15 system-ui,sans-serif;letter-spacing:-.45px;text-align:center;color:#251753;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#climb .match .players{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
+#climb .match .player{height:29px;justify-content:center;gap:6px;padding:0 6px;border:1px solid #e9e5f0;border-radius:99px;background:#f9f8fc;font-size:clamp(11px,3.35vw,14px);font-weight:750;box-shadow:none}
+#climb .match .player .token{--h:25px}
+#climb .match .player bdi{font-weight:750;min-width:0}
+#climb .match .active{background:#f1e8ff;border-color:#8d59ea;box-shadow:inset 0 0 0 1px #cdb0fa;color:#482095}
+#climb .match .active:after{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:#20a85a;box-shadow:0 0 0 2px #d6f7df}
+#climb .match.many .players{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+#climb .match.many .player{height:29px;gap:3px;padding-inline:3px;font-size:clamp(10px,2.9vw,13px)}
+#climb .match.many .player .token{--h:18px}
+#climb .match.many .active:after{display:none}
+#climb .match .board{background:white;padding:0 3px;box-shadow:none}
+#climb .match .track{border-radius:9px;overflow:hidden}
+#climb .match .track canvas{width:100%;height:100%}
+#climb .match .onboard{width:7.4%;height:6.5%}
+#climb .match .actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;align-items:center;gap:5px;padding:4px 6px 5px;background:#fff;border-top:1px solid #eeeaf4;--die:clamp(48px,7.6dvh,64px)}
+#climb .match .turnblock{min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left;justify-content:center}
+#climb .match .turn{color:#43228b;background:#f3ebff;border:1px solid #e3d5fb;display:flex;align-items:center;justify-content:center;min-height:25px;padding:4px 7px;border-radius:99px;font:800 clamp(11px,3vw,15px)/1.1 system-ui,sans-serif}
+#climb .match .turn bdi{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#climb .match .hint{font:600 clamp(9px,2.7vw,12px)/1.15 system-ui,sans-serif;color:#625d73;min-height:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+#climb .match .pad{width:var(--die);height:var(--die);min-height:44px;padding:1px;background:linear-gradient(150deg,#f4edff,#e4d5fa);border:1px solid #c3a3ee;border-radius:15px;box-shadow:0 3px 8px #5c318c26,inset 0 1px 0 white;touch-action:manipulation}
+#climb .match .pad:not(:disabled){border-color:#8964d7;box-shadow:0 2px 0 #c1a9ea,0 3px 10px #673d9d26,inset 0 1px 0 white}
+#climb .match .pad canvas{width:100%;height:100%;display:block;pointer-events:none}
+#climb .match .die-number{color:#542b9d}
+#climb .match .icon{width:44px;height:44px;min-height:44px;border:1px solid #e8e3f0;border-radius:13px;background:linear-gradient(150deg,#fff,#f1edf8);color:#49337c;box-shadow:0 2px 4px #34234d13,inset 0 1px #fff;touch-action:manipulation}
+#climb .match .icon svg{width:21px;height:21px}
+#climb .match button:focus-visible{outline:3px solid #8964d7;outline-offset:1px}
+#climb:has(.match) dialog:not(.climb-result){background:#fff;color:#21183a;border:1px solid #e1d4f5;box-shadow:0 18px 55px #20103844}
+#climb:has(.match) dialog:not(.climb-result) h2{font-family:system-ui,sans-serif;color:#43228b}
+#climb:has(.match) dialog:not(.climb-result) button{background:#faf8fe;border-color:#e9e3f0;color:#4e367f;box-shadow:none}
+#climb:has(.match) dialog:not(.climb-result) .primary{background:#633ac4;color:white;border:0;box-shadow:0 3px 7px #633ac445}
+#climb:has(.match) dialog:not(.climb-result) .standing{background:#f9f7fe;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto;gap:8px;border:1px solid #e9e4f3;padding:5px 8px}
+#climb:has(.match) dialog:not(.climb-result) .standing .token{--h:30px;grid-row:1}
+@media(max-width:355px){
+ #climb .match .actions{gap:3px;padding-inline:4px}
+ #climb .match .turn{padding:4px 3px}
+ #climb .match .hint{font-size:9px}
+}
+@media(min-aspect-ratio:4/3) and (max-height:680px){
+ #climb .match{max-width:min(100%,870px);grid-template-columns:minmax(0,1fr) min(41%,300px);grid-template-rows:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ #climb .match .board{height:100%;width:min(100%,calc(75dvh));max-width:none;grid-area:1/1/3/2;justify-self:center}
+ #climb .match header{grid-area:1/2;align-self:end}
+ #climb .match .actions{grid-area:2/2;align-self:start;grid-template-columns:repeat(3,1fr);justify-items:center;gap:8px;padding:6px}
+ #climb .match .turnblock{grid-column:1/-1;width:100%}
+ #climb .match .pad{grid-column:1/-1;grid-row:2;--die:58px}
+ #climb .match .actions .icon{grid-row:3}
+ #climb .match.many .players{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* GameWePlay static result cards — artwork from the owner's approved concept.
    Artwork is embedded to keep standalone Android bundles and installed PWAs offline-compatible. */
 #gwp-result{
@@ -5277,7 +5346,9 @@ function climbBoardRoutes(){
 }
 // CLIMB-ENGINE-END
 function climbTile(n){
- return n===100?'#ffdf85':n===1?'#cef2cd':n===99||n===3?'#ffd4d9':n%2?'#f6e9d0':'#fffdf7'
+ const tones=['#d6f3e8','#e8dcfa','#ffded4','#d7ecfa','#fff1c4','#f9ddec'];
+ const {x,y}=climbCell(n),col=x/100,row=y/178;
+ return n===100?'#c5ebd5':n===1?'#ccefe0':tones[(col+row*5)%tones.length]
 }
 // Keep the numerals in clear corners of the printed board.
 const climbLabels={7:[75,35],11:[58,35],14:[56,162],18:[56,162],23:[53,161],30:[56,162],
@@ -5293,7 +5364,7 @@ function climbLabel(n){
 }
 // Fallback uses original positions and route paths; no canvas is needed to play.
 function fallbackClimbBoard(track){
- const tiles=Array.from({length:100},(_,i)=>{const n=i+1,{x,y}=climbCell(n);return `<rect x="${x}" y="${y}" width="100" height="178" fill="${climbTile(n)}" stroke="#bcd7cd" stroke-width="2"/>`}).join('')
+ const tiles=Array.from({length:100},(_,i)=>{const n=i+1,{x,y}=climbCell(n);return `<rect x="${x}" y="${y}" width="96" height="174" rx="10" fill="${climbTile(n)}" stroke="#fff" stroke-width="1"/>`}).join('')
  const routes=[...CLIMB_LADDERS.map(([from,to])=>{const a=ladderPosition(from),b=ladderPosition(to),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),ux=dy/len*18,uy=-dx/len*18;
   return `<g stroke="#985113" stroke-linecap="round" stroke-width="9"><path d="M${a.x+ux} ${a.y+uy}L${b.x+ux} ${b.y+uy}M${a.x-ux} ${a.y-uy}L${b.x-ux} ${b.y-uy}"/>${Array.from({length:Math.max(2,Math.round(len/35))},(_,i,all)=>{const t=(i+1)/(Math.max(2,Math.round(len/35))+1),x=a.x+dx*t,y=a.y+dy*t;return `<path d="M${x+ux} ${y+uy}L${x-ux} ${y-uy}"/>`}).join('')}</g>`
  }),...CLIMB_SNAKES.map(([from,to,bends,ink,base])=>{const a=ladderPosition(from),b=ladderPosition(to),d='M'+a.x+' '+a.y+' '+bends+' '+b.x+' '+b.y;return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="25" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${base}" stroke-width="18" stroke-linecap="round"/><ellipse cx="${a.x}" cy="${a.y}" rx="23" ry="18" fill="${base}" stroke="${ink}" stroke-width="4"/><circle cx="${a.x-7}" cy="${a.y-5}" r="4" fill="white"/><circle cx="${a.x+7}" cy="${a.y-5}" r="4" fill="white"/>`})].join('')
@@ -5314,20 +5385,18 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
   c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fillStyle=fill;c.fill()
  }
  g.lineJoin=g.lineCap='round'
- g.fillStyle='#c2a780';g.fillRect(0,0,1000,climbHeight)
+ g.fillStyle='#fff';g.fillRect(0,0,1000,climbHeight)
  for(let n=1;n<=100;n++){
-  const {x:a,y:b}=climbCell(n),ruby=n===99||n===3
+  const {x:a,y:b}=climbCell(n)
   g.save();g.translate(a,b)
-  // Raised ivory tiles with a narrow gold bevel.
-  const tile='M10 2H90Q98 2 98 10V163Q98 171 90 171H10Q2 171 2 163V10Q2 2 10 2Z'
-  g.translate(0,5);path(g,tile,ruby?'#b55d5e':'#dbc8a8')
-  g.translate(0,-5);path(g,tile,climbTile(n),ruby?'#bb4255':'#fdf5de',3)
-  path(g,'M5 156V11Q5 5 12 5H86',null,'#ffffffba',4)
+  const tile='M11 2H89Q98 2 98 12V166Q98 176 89 176H11Q2 176 2 166V12Q2 2 11 2Z'
+  path(g,tile,climbTile(n),'#fff',1.5)
+  path(g,'M7 158V14Q7 7 13 7H85',null,'#ffffff7a',1.8)
   g.restore()
  }
- path(g,'M22 1709H78M57 1688L79 1709 57 1730',null,'#11875b',11)
- path(g,'M23 117L16 87 38 96 52 79 66 96 88 87 80 117Z M26 125H77','#ffac17','#cb8218',5)
- path(g,'M52 96l5 7-5 7-5-7Z','#fff')
+ // Start and finish markers supplement the numbers without replacing them.
+ path(g,'M25 1710H70M55 1695L71 1710 55 1725',null,'#128e63',7)
+ path(g,'M26 115L20 92 38 99 51 83 64 99 82 92 76 115Z M29 122H73','#f8bd47','#ce962d',2.2)
  function ladder(from){
   const {x,y,u,v,steps}=routes.get(from),length=Math.hypot(u-x,v-y)
   g.save();g.translate(x,y);g.rotate(Math.atan2(u-x,y-v))
@@ -5362,74 +5431,107 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
   g.restore()
  }
  for(const [from] of CLIMB_LADDERS)ladder(from)
+ // The visual palette is deliberately separate from the game rules.
+ const skins=[
+  ['#10452b','#2a9956','#b7e875','#e3c576'],
+  ['#301a64','#8050c4','#d7a8f6','#e4b8ef'],
+  ['#123a70','#287fc5','#a6daf3','#38558e'],
+  ['#7b3412','#d99028','#ffe999','#994710'],
+  ['#66182d','#bd3154','#f89c9d','#54272a'],
+  ['#0b443f','#178f8a','#a6e9ce','#f3d5a1']
+ ]
+ const skinFor=(s,index)=>s.ruby?{...s,ink:'#501027',base:'#b92d48',light:'#ffac8f',mark:'#352438',pattern:4}:{...s,ink:skins[index%skins.length][0],base:skins[index%skins.length][1],light:skins[index%skins.length][2],mark:skins[index%skins.length][3],pattern:index%3}
+ const colorParts=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
+ function mix(a,b,t){const aa=colorParts(a),bb=colorParts(b);return '#'+aa.map((x,i)=>Math.round(x+(bb[i]-x)*t).toString(16).padStart(2,'0')).join('')}
  function head(c,s,open=0){
-  const {x,y,angle,ruby,ink,base,light}=s
+  const {x,y,angle,ink,base,light}=s
   c.save();c.translate(x,y);c.rotate(angle)
-  const scale=(ruby?1.38:1)*(1+open*.5)
-  c.scale(scale,scale);c.lineJoin=c.lineCap='round'
-  path(c,ruby||s.to===4?'M-25 0h-10m-6-4 6 4-6 4':'M-21 0h-20m-9-6 9 6-9 6',null,'#ad303e',3)
-  if(ruby){
-   path(c,'M-9 -6Q-7 -34 21 -31Q48 -27 26 -12L20 0 26 12Q48 27 21 31Q-7 34 -9 6Z',ink,'#f7c969',2)
-   for(const j of [-1,1]){oval(c,16,j*24,7,4,'#edbb4f');oval(c,16,j*24,4,2,base)}
+  c.scale((s.ruby?1.18:1)*(1+open*.15),(s.ruby?1.18:1)*(1+open*.15))
+  c.lineJoin=c.lineCap='round'
+  // Natural short, tapered reptile snout with a subtle raised head shadow.
+  const shape='M-29 -2 Q-29 -10 -17 -12 Q-9 -15 0 -16 Q16 -20 23 -12 Q28 -5 19 0 Q28 5 23 12 Q16 20 0 16 Q-9 15 -17 12 Q-29 10 -29 -2Z'
+  c.save();c.translate(3,6);c.shadowColor='#18292b65';c.shadowBlur=7;path(c,shape,'#1a222646');c.restore()
+  const g=c.createLinearGradient(0,-22,0,22)
+  g.addColorStop(0,ink);g.addColorStop(.2,base);g.addColorStop(.38,light);g.addColorStop(.6,base);g.addColorStop(1,ink)
+  path(c,shape,g,ink,.8)
+  c.save();c.clip(new Path2D(shape))
+  // Broad scale plates on the crown, smaller textured scales toward the neck.
+  for(let i=-22;i<25;i+=7){for(let j=-14;j<15;j+=6){
+   const z=j+(Math.floor((i+22)/7)%2?3:0)
+   path(c,`M${i-3} ${z}q3 -4 6 0q-3 4 -6 0Z`,null,'#1c223344',.7)
+   path(c,`M${i-1} ${z-1}l2 -1`,null,'#ffffff65',.65)
+  }}
+  c.restore()
+  path(c,'M-21 -2Q-15 -1 -10 0Q-16 1 -21 2',null,ink,.8)
+  for(const j of [-1,1]){
+   oval(c,-12,j*12,4.8,3.4,ink)
+   oval(c,-12.5,j*12,3.6,2.45,'#d1a852')
+   oval(c,-12.7,j*12,1.1,2.3,'#171821')
+   oval(c,-13.8,j*12-.8,.9,.9,'#fff')
+   oval(c,-25,j*4,1.15,1,ink)
   }
-  const shape='M-33 0Q-33 -10 -21 -14L-6 -21Q23 -31 25 -18Q23 -8 18 0Q23 8 25 18Q23 31 -6 21L-21 14Q-33 10 -33 0Z'
-  const sheen=c.createRadialGradient(-8,-10,1,0,0,30)
-  sheen.addColorStop(0,light);sheen.addColorStop(.55,base);sheen.addColorStop(1,ink)
-  path(c,shape,sheen,ruby?'#f7ca70':ink,2)
-  for(const f of [-1,1]){
-   c.save();c.scale(1,f)
-   path(c,'M-24 12Q-13 4 -3 10L15 20Q0 25 -24 12',ink)
-   oval(c,-14,12,6.2,5,'#ffba28')
-   oval(c,-14,12,1.7,4.6,'#29170a')
-   oval(c,-16,10,1.6,1.4,'#fff')
-   oval(c,-28,5,1.9,1.6,ink)
-   for(let i=0;i<3;i++)oval(c,2+i*6,5+i*3,2,2,'#fff3')
-   c.restore()
-  }
-  if(ruby)path(c,'M1 0L9 -7 18 0 9 7Z',base,'#ffd476',2)
-  if(open){
-   oval(c,-25,0,15,16*open,'#501026')
-   for(const j of [-1,1]){
-    c.save();c.scale(1,j*open)
-    path(c,'M-35 10L-27 2 -25 14Z','white')
-    c.restore()
-   }
+  // A fine forked tongue, not an exaggerated cartoon mouth.
+  path(c,'M-29 0L-39 0M-38 0l-6 -3M-38 0l-6 3',null,'#b84c59',1.7)
+  if(open>.09){
+   oval(c,-25,0,5,6*open,'#4c1528')
+   path(c,'M-30 0h-6',null,'#c15a68',1.6)
   }
   c.restore()
  }
  function viper(s){
-  const {curve,len,ink,base,light,ruby}=s,point=curve.getPointAtLength
+  const {curve,len,ink,base,light,mark,ruby,pattern}=s,point=curve.getPointAtLength
   const angle=d=>{const a=point(d-1),b=point(d+1);return Math.atan2(b.y-a.y,b.x-a.x)}
-  const width=d=>1-(d/len)**(ruby?4.1:2.45),lines=[]
-  for(let d=0;d<len;d+=3){
-   const p=point(d),a=angle(d),w=(ruby?23:16.5)*width(d)+.6
-   lines.push([p.x,p.y,-Math.sin(a)*w,Math.cos(a)*w])
-  }
+  const width=d=>Math.max(.025,(1-(d/len)**2.2)*(.9+.1*Math.sin(Math.PI*Math.min(1,d/len))))
+  const lines=[],half=ruby?17:13.5
+  for(let d=0;d<=len;d+=4){const p=point(d),a=angle(d),w=half*width(d);lines.push([p.x,p.y,-Math.sin(a)*w,Math.cos(a)*w])}
+  const tail=point(len);lines.push([tail.x,tail.y,0,0])
   function band(a,b,fill){
    const side=k=>lines.map(([px,py,u,v])=>[px+k*u,py+k*v])
    path(g,'M'+side(a).concat(side(b).reverse()).join('L')+'Z',fill)
   }
-  g.save();g.translate(4,7);g.shadowColor='#5030216b';g.shadowBlur=8;band(-1,1,'#30160244');g.restore()
-  band(-1,1,ink);band(-.91,.84,base);band(.47,.84,'#0003')
-  band(-.85,-.19,light);band(-.7,-.43,'#ffffff40')
-  if(ruby){band(-.96,-.89,'#ffcf68');band(.79,.88,'#ffcf68')}
-  let i=0
-  for(let d=ruby?42:30;d<len*.94;d+=ruby?13:11){
-   const p=point(d),w=(ruby?1.36:1)*width(d)
-   g.save();g.translate(p.x,p.y);g.rotate(angle(d));g.scale(w*.9+.1,w)
-   // Offset rows follow the curve and narrow with the tail.
-   path(g,'M-5 -15Q4 -11 -5 -7Q4 -3 -5 1Q4 5 -5 9Q4 12 -5 15M1 -11Q10 -7 1 -3Q10 1 1 5Q10 9 1 13',null,'#05140e58',1.3)
-   if(i++%(ruby?5:4)===0){
-    path(g,'M-15 0Q0 -22 15 0Q0 22 -15 0Z',ink,ruby?'#ffd973':'#e2c770',2.1)
-    path(g,'M-7 0L0 -5 7 0 0 5Z',ruby?'#ff5064':light)
+  // Soft contact shadow under the raised body.
+  g.save();g.translate(3,5);g.shadowColor='#25303e78';g.shadowBlur=8;band(-1,1,'#26384535');g.restore()
+  // Cross-section shading simulates a rounded, lit reptile body.
+  band(-1,1,ink)
+  const shades=[[-.97,-.80,mix(ink,base,.55)],[-.80,-.61,mix(base,light,.4)],[-.61,-.40,mix(base,light,.74)],[-.40,-.18,mix(base,light,.85)],[-.18,.07,mix(base,light,.6)],[.07,.30,mix(base,light,.24)],[.30,.53,base],[.53,.76,mix(base,ink,.3)],[.76,.96,mix(base,ink,.69)]]
+  for(const [a,b,col] of shades)band(a,b,col)
+  g.save()
+  // Clip all markings and overlapping scale plates to the exact tapered body.
+  const clipSide=k=>lines.map(([px,py,u,v])=>[px+k*u,py+k*v])
+  g.clip(new Path2D('M'+clipSide(-1).concat(clipSide(1).reverse()).join('L')+'Z'))
+  for(let d=18;d<len-5;d+=pattern===4?40:pattern===1?29:34){
+   const p=point(d),w=width(d);if(w<.1)continue
+   g.save();g.translate(p.x,p.y);g.rotate(angle(d));g.scale(.85+w*.15,w)
+   if(pattern===4||pattern===1){
+    path(g,'M-8 -18Q-2 -9 -5 0Q1 8 -7 18H2Q10 7 5 0Q9 -8 4 -18Z',mark)
+    path(g,'M-9 -17Q-3 -8 -6 0Q0 8 -8 17',null,'#ffe7ae88',1.2)
+   }else{
+    path(g,'M-10 -2Q-6 -11 0 -9Q7 -12 12 -3Q9 4 3 6Q-5 5 -10 -2Z',mark)
+    path(g,'M-7 -2Q-2 -7 5 -5Q8 0 2 3Z',mix(mark,base,.48))
    }
    g.restore()
   }
+  // Shingled, offset scale rows follow the curvature and taper of the body.
+  for(let d=13,i=0;d<len-4;d+=6.5,i++){
+   const p=point(d),w=width(d);if(w<.08)continue
+   g.save();g.translate(p.x,p.y);g.rotate(angle(d));g.scale(.75+.25*w,w)
+   for(let k=-2;k<=2;k++){
+    const y=k*half*.37+(i%2?half*.16:0)
+    path(g,`M-3.8 ${y}q3.6 -4.2 7.2 0q-3.6 4.2 -7.2 0Z`,null,'#12263461',.72)
+    path(g,`M-2.1 ${y-1}q2.6 -2.1 4.5 -.5`,null,'#ffffff6e',.74)
+   }
+   g.restore()
+  }
+  g.restore()
+  band(-.40,-.24,'#ffffff37')
   head(g,s)
  }
-
- for(const [from] of CLIMB_SNAKES)viper(routes.get(from))
- g.font='bold 35px Arial,sans-serif';g.strokeStyle='#fffdf4ea';g.lineWidth=4;g.fillStyle='#3c2823'
+ for(const [index,[from]] of CLIMB_SNAKES.entries()){
+  const route=routes.get(from),skin=skinFor(route,index)
+  Object.assign(route,skin)
+  viper(route)
+ }
+ g.font='800 32px Arial,sans-serif';g.strokeStyle='#ffffffee';g.lineWidth=3;g.fillStyle='#17223a'
  for(let n=1;n<=100;n++){
   const {x,y}=climbLabel(n)
   g.strokeText(n,x,y);g.fillText(n,x,y)
@@ -5462,7 +5564,7 @@ function snakesAndLadders(){
   reset()
   const lobby=style==='lobby'
   main.innerHTML=`<div id="climb"><div class="shell ${style}"><header>
-    <button class="icon back" aria-label="Back">${icon('back')}</button>
+    ${lobby?'<button class="icon back" aria-label="Back">'+icon('back')+'</button>':''}
     ${lobby?`<svg class="logo" viewBox="0 0 220 76" role="img" aria-label="Snakes and Ladders">
      <path d="M4 25H26M194 25H216M11 58H24M196 58H209" stroke="#b88032" stroke-width="1.5"/>
      <path d="M11 25l5-5 5 5-5 5ZM199 25l5-5 5 5-5 5Z" fill="#c88926"/>
@@ -5470,7 +5572,7 @@ function snakesAndLadders(){
       <text x="110" y="38" fill="#8d1131" font-size="42" textLength="160" lengthAdjust="spacingAndGlyphs">SNAKES</text>
       <text x="110" y="68" fill="#834415" font-size="29" textLength="164" lengthAdjust="spacingAndGlyphs">&amp; LADDERS</text>
      </g>
-    </svg>${soundButton}`:`<div class="players"></div><button class="icon pause" aria-label="Pause">${icon('pause')}</button>`}</header>${body}</div><dialog aria-labelledby="climbTitle"></dialog></div>`
+    </svg>${soundButton}`:`<div class="match-title">Snakes &amp; Ladders</div><div class="players"></div>`}</header>${body}</div><dialog aria-labelledby="climbTitle"></dialog></div>`
   find('.back').onclick=back
   const sound=find('.sound')
   function showMute(){
@@ -5511,11 +5613,11 @@ function snakesAndLadders(){
    <div class="legend">Game mode</div><div class="row modes"><button>${robot}vs CPU</button><button>${friends}Pass &amp; Play</button></div>
    <div class="choices"></div>
    <button class="primary play">${icon('play')} Play</button>
-   <button class="rules">${icon('help')} How to play</button></div>`,home)
+   <button class="rules">How to play</button></div>`,home)
   const modes=find('.modes').children,choices=find('.choices')
   if(saved){
    find('.shell').classList.add('saved')
-   find('.resume span').innerHTML=saved.players.map(p=>pawn(p.color)+'<b style="'+paint(p.color)+'">'+p.at+'</b>').join('')
+   find('.resume span').innerHTML=saved.players.map(p=>pawn(p.color)).join('')
    find('.resume').onclick=()=>{unlock();match(saved)}
   }
   find('.rules').onclick=()=>rules()
@@ -5578,11 +5680,12 @@ function snakesAndLadders(){
     <canvas class="surface" width="1500" height="${climbHeight*1.5}" aria-label="Race from 1 to 100 with 15 snakes and 7 ladders"></canvas>
     <canvas class="fx" width="1000" height="${climbHeight}"></canvas>
    </div></div>
-   <div class="actions">${soundButton}
-    <div class="turn"><bdi></bdi></div>
-    <button class="pad" aria-label="Roll die" disabled><canvas></canvas></button>
-    <div class="hint" role="status"></div>
-    <button class="icon help" aria-label="How to play">${icon('help')}</button>
+   <div class="actions">
+    <div class="turnblock"><div class="turn"><bdi></bdi></div><div class="hint" role="status"></div></div>
+    <button class="pad" aria-label="Roll die" title="Tap to roll the die" disabled><canvas aria-hidden="true"></canvas></button>
+    ${soundButton}
+    <button class="icon pause" aria-label="Pause">${icon('pause')}</button>
+    <button class="icon back" aria-label="Back">${icon('back')}</button>
    </div>`,pause)
   const track=find('.track'),hint=find('.hint'),pad=find('.pad'),cube=pad.firstChild,box=find('dialog')
   const routes=climbBoardRoutes();let head=()=>{},fx=null
@@ -5607,22 +5710,21 @@ function snakesAndLadders(){
    if(!active()||over||box.open)return
    save();since=null
    const progress=a.map(p=>`<div class="standing" style="${paint(p.color)}">
-    <div class="token">${pawn(p.color)}</div><bdi></bdi><b>${p.at}<small> / 100</small></b>
-    <div class="meter"><span style="width:${p.at}%"></span></div></div>`).join('')
+    <div class="token">${pawn(p.color)}</div><bdi></bdi></div>`).join('')
    panel('Game paused','<div class="standings">'+progress+'</div>',[
     ['Resume',null,'play'],
     ['Restart',()=>panel('Restart game?','Everyone will return to the start.',[['Keep playing'],['Restart',fresh]],resume),'restart'],
-    ['Back to setup',snakesAndLadders,'setup'],['Exit game',home,'exit']],resume)
+    ['Back to setup',snakesAndLadders,'setup'],['How to play',()=>rules(resume)],['Exit game',home,'exit']],resume)
    box.className='pause-menu'
    box.querySelectorAll('bdi').forEach((name,i)=>name.textContent=a[i].name)
   }
   find('.pause').onclick=pause
-  find('.help').onclick=()=>{if(!active()||over||box.open)return;save();since=null;rules(resume)}
+  // Rules remain available from the pause menu and setup, without a separate help icon.
   document.onvisibilitychange=()=>{if(document.hidden&&active()&&!over){persist();pause()}}
   const pieces=a.map((p,i)=>{
    const seat=document.createElement('div')
    seat.className='player';seat.style.cssText=paint(p.color)
-   seat.innerHTML=`<div class="token">${pawn(p.color)}</div><bdi></bdi><strong></strong>`
+   seat.innerHTML=`<div class="token">${pawn(p.color)}</div><bdi></bdi>`
    seat.children[1].textContent=p.name;seats.append(seat)
    const piece=document.createElement('div')
    piece.className='onboard';piece.style.cssText=paint(p.color);piece.innerHTML=pawn(p.color);track.append(piece)
@@ -5636,7 +5738,7 @@ function snakesAndLadders(){
   function sync(){
    a.forEach((p,i)=>{
     const seat=seats.children[i]
-    seat.classList.toggle('active',i===s.turn);seat.lastChild.textContent=p.at
+    seat.classList.toggle('active',i===s.turn);seat.setAttribute('aria-current',i===s.turn?'true':'false')
     pieces[i].style.zIndex=i===s.turn?1:0
     if(!p.at){pieces[i].hidden=true;return}
     const group=a.filter(q=>q.at===p.at),j=group.indexOf(p)
@@ -5762,7 +5864,7 @@ function snakesAndLadders(){
     if(await wait(780)&&active())roll()
    }else{
     const left=100-a[s.turn].at
-    hint.textContent=extra?'Six! Roll again':left<=6?'Roll a '+left+' to win':'Tap to roll'
+    hint.textContent=extra?'Roll again':left<=6?'Exact roll to win':'Tap to roll'
     pad.setAttribute('aria-label','Roll die');pad.disabled=false
    }
   }
