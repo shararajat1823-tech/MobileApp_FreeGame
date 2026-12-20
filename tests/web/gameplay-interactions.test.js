@@ -16,6 +16,19 @@ const server=http.createServer((req,res)=>{
   const arrowKey='gameweplay.arrow-escape.v1',arrowState=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),arrowKey)
   await page.locator('.card').filter({hasText:'Arrow Escape'}).tap()
   const arrow=page.locator('#arrows')
+  assert.deepEqual(await arrow.locator('footer button').evaluateAll(buttons=>buttons.map(b=>b.className)),['restart','fit','hint','minus','plus'])
+  for(const [width,height] of [[320,568],[568,320],[390,844]]){
+   await page.setViewportSize({width,height})
+   const fits=await arrow.locator('header button, footer button').evaluateAll(buttons=>buttons.every(b=>{
+    const r=b.getBoundingClientRect()
+    return r.width>=44&&r.height>=44&&r.top>=0&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight
+   }))
+   assert(fits,'Arrow controls fit '+width+'x'+height)
+  }
+  await arrow.locator('.plus').tap()
+  assert(await arrow.locator('.minus').isEnabled())
+  await arrow.locator('.minus').tap()
+  assert(await arrow.locator('.minus').isDisabled())
   await arrow.locator('.levels').tap()
   assert.equal(await arrow.locator('.ae-picker button:disabled').count(),99)
   await arrow.getByText('Back to game').tap()
@@ -41,6 +54,7 @@ const server=http.createServer((req,res)=>{
   for(let lives=2;lives>=0;lives--){
    await tapArrow(blocked)
    assert.equal(await arrow.locator('.ae-lives').getAttribute('aria-label'),lives+' lives left')
+   assert.equal(await arrow.locator('.ae-lives use:not(.lost)').count(),lives)
   }
   await arrow.getByRole('button',{name:'Try again'}).tap()
   assert.equal((await arrowState()).runs[1].lives,3)
@@ -57,7 +71,7 @@ const server=http.createServer((req,res)=>{
   await arrow.locator('.pause').tap()
   await arrow.getByText('Resume').tap()
   await arrow.locator('.hint').tap()
-  assert.equal(await arrow.locator('.ae-msg').textContent(),'Follow the green arrow')
+  assert.equal(await arrow.locator('.ae-msg').textContent(),'Follow the blue arrow')
   await arrow.locator('.back').tap()
   await page.goto(url)
   console.log('Arrow Escape touch controls, hints, resume, retries, unlock and final board passed')

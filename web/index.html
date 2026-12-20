@@ -1654,35 +1654,42 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 @media(min-width:601px) and (max-height:560px){#gwp-result{max-height:100dvh;height:auto;border-radius:14px}#gwp-result .gwr-art{height:205px;min-height:145px;flex:0 0 auto}}
 
 /* Arrow Escape */
-#arrows{position:fixed;inset:0;z-index:1;background:#f1f3fa;color:#0b1138;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-#arrows .ae-shell{background:white;margin:auto;width:min(100%,max(520px,80dvh));height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto}
-#arrows button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-family:inherit;font-size:15px;line-height:1.15;background:#f0f1fc;border-radius:26px;padding:8px 14px;color:inherit}
+#arrows{position:fixed;inset:0;z-index:1;background:#ecf4fc;color:#152c50;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;-webkit-text-size-adjust:100%;font-family:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif}
+#arrows .ae-shell{position:relative;isolation:isolate;background:white;margin:auto;width:min(100%,max(520px,80dvh));height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template-rows:auto auto minmax(0,1fr) 22px auto}
+#arrows .ae-corner,#arrows .ae-waves{position:absolute;z-index:-1;pointer-events:none}
+#arrows .ae-corner{top:0;left:0;width:26%;height:min(10%,80px);filter:drop-shadow(1px 2px 4px #31578638)}
+#arrows .ae-waves{bottom:0;left:0;width:100%;height:calc(clamp(110px,17dvh,140px) + env(safe-area-inset-bottom))}
+#arrows button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-family:inherit;font-size:15px;line-height:1.15;background:#edf5ff;border-radius:26px;padding:8px 14px;color:inherit}
 #arrows button:active{filter:brightness(.94)}
 #arrows button:disabled{opacity:.46;cursor:default}
-#arrows button:focus-visible,#arrows canvas:focus-visible{outline:3px solid #465af2;outline-offset:-3px}
-#arrows header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;gap:0;padding:6px 9px 1px}
-#arrows .circle{padding:3px;background-clip:content-box;width:44px;height:44px;min-width:44px}
-#arrows .circle svg{width:21px;height:21px}
-#arrows h1{margin:0 0 0 clamp(0px,100% - 158px,44px);font-size:clamp(18px,5.6vw,23px);font-weight:850;letter-spacing:-1px;white-space:nowrap}
-#arrows .ae-stats{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:5px 17px;gap:7px}
-#arrows .levels{font-size:clamp(14px,4vw,17px);justify-self:start;white-space:nowrap;gap:5px;background:none;padding:0 2px;letter-spacing:-.45px}
-#arrows .levels svg{width:14px;height:14px}
-#arrows .ae-lives{display:flex;gap:5px}
-#arrows .ae-lives svg{height:clamp(16px,4.9vw,21px);width:clamp(16px,4.9vw,21px)}
-#arrows .ae-count{font-size:14px;text-align:right;font-weight:750;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
-#arrows .ae-count small{margin:1px 0 0;font-size:11px;color:#626984;font-weight:650}
-#arrows .ae-field{min-height:0;position:relative;overflow:hidden}
+#arrows button:focus-visible,#arrows canvas:focus-visible{outline:3px solid #2664e0;outline-offset:-3px}
+#arrows header{display:grid;grid-template-columns:1fr auto 1fr;gap:0;padding:11px 8px 0}
+#arrows .ae-title{display:grid;justify-items:center}
+#arrows h1{margin:0;padding-left:.31em;font-size:clamp(10px,2.75vw,12px);line-height:1.45;font-weight:760;letter-spacing:.31em;white-space:nowrap;text-transform:uppercase}
+#arrows .levels{background:transparent;font-size:clamp(19px,6.1vw,26px);font-weight:730;min-width:0;white-space:nowrap;gap:7px;padding:0;margin:-5px 0 -4px;letter-spacing:-.2px}
+#arrows .levels svg{width:.64em;height:.64em;stroke-width:3.8}
+#arrows .ae-switches{display:flex;justify-self:end}
+#arrows .circle{position:relative;width:44px;height:44px;padding:0;background:transparent}
+#arrows .circle::before{content:"";position:absolute;inset:6px;border-radius:50%;background:white;box-shadow:0 2px 7px #31598338,0 1px 2px #94bce642}
+#arrows .circle svg{position:relative;width:19px;height:19px}
+#arrows .back svg{transform:rotate(90deg);stroke-width:3.3}
+#arrows .ae-stats{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,17px);padding:5px 4px 9px}
+#arrows .ae-lives{width:clamp(62px,17vw,75px);height:auto}
+#arrows .ae-lives use{fill:url(#ae-coral)}
+#arrows .ae-lives .lost{fill:#dce4ed}
+#arrows .ae-count{border-left:1px solid #a1b6cd;padding-left:clamp(12px,4vw,17px);font-size:clamp(16px,4.65vw,20px);line-height:1.13;font-weight:500;letter-spacing:-.45px;font-variant-numeric:tabular-nums}
+#arrows .ae-count b{font-weight:730}
+#arrows .ae-field{min-height:0;position:relative;overflow:hidden;background:white}
 #arrows canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair;outline-offset:-2px}
-#arrows .ae-tools{display:flex;align-items:center;gap:6px;padding:2px 13px}
-#arrows .ae-msg{font-size:clamp(12px,3.5vw,15px);font-weight:650;text-align:left;padding-left:4px;line-height:1.26;flex:1;color:#4b5377}
-#arrows .ae-zoom{display:flex;align-items:center;background:#f6f7fc;border-radius:30px}
-#arrows .ae-zoom button{background:none;width:44px;padding:0}
-#arrows .ae-zoom svg{width:19px;height:19px}
-#arrows footer{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 15px 15px}
-#arrows footer button{font-weight:750;height:clamp(45px,6.2dvh,54px)}
-#arrows footer svg{width:21px;height:21px}
-#arrows .hint svg{color:#e99b00}
-#arrows .ae-badge{border-radius:15px;font-size:12px;background:white;min-width:21px;padding:3px;color:#4e57a1}
+#arrows .ae-msg{font-weight:650;line-height:22px;font-size:13px;color:#4b6380;opacity:0}
+#arrows .ae-msg.visible{opacity:1}
+#arrows footer{position:relative;isolation:isolate;display:grid;align-items:stretch;justify-self:center;grid-template-columns:repeat(5,1fr);gap:0;width:min(92%,430px);height:clamp(58px,16.5vw,74px);margin:22px 0 clamp(14px,3.3dvh,26px);padding-inline:2%}
+#arrows .ae-dock{position:absolute;z-index:-1;width:100%;height:100%;inset:0;filter:drop-shadow(0 4px 6px #255c9540);pointer-events:none}
+#arrows footer button{position:relative;flex-direction:column;justify-content:flex-end;min-width:0;gap:0;background:transparent;padding:0 0 12%;border-radius:20px;font-weight:730;font-size:clamp(12px,3.46vw,16px);letter-spacing:-.24px}
+#arrows footer button>svg{height:51%;width:auto;stroke-width:2.2;margin-bottom:5%}
+#arrows .ae-disc{position:absolute;top:-28%;height:79%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:white;border:1px solid #b9def9;color:#165ef2;box-shadow:0 3px 7px #215b9940,0 0 0 4px #ddecfa}
+#arrows .ae-disc svg{width:55%;height:55%;stroke-width:1.9}
+#arrows .ae-badge{position:absolute;top:3%;right:2%;display:grid;place-items:center;min-width:33%;aspect-ratio:1;border-radius:50%;font-weight:800;font-size:clamp(10px,2.9vw,13px);background:#ffcc54;color:#152c50}
 #arrows dialog{width:min(92vw,370px);max-height:88dvh;overflow:auto;color:inherit;background:white;border:0;padding:22px;border-radius:25px;box-shadow:0 14px 60px #161a4529}
 #arrows dialog::backdrop{background:#11193966;backdrop-filter:blur(4px)}
 #arrows dialog h2{margin:0 0 12px;font-size:24px}
@@ -1698,23 +1705,21 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .ae-confetti i{position:absolute;top:-10px;width:6px;height:11px;border-radius:2px;animation:ae-fall 1.25s ease-in forwards}
 @keyframes ae-fall{to{transform:translateY(360px) rotate(550deg)}}
 @media(max-height:675px){
- #arrows header{padding-block:0}
- #arrows .ae-stats{padding-block:0}
- #arrows footer{padding-block:3px 6px}
+ #arrows header{padding-top:4px}
+ #arrows .ae-stats{padding-block:2px 4px}
+ #arrows footer{height:58px;margin-block:18px 10px}
 }
 @media(min-aspect-ratio:4/3) and (max-height:650px){
- #arrows .ae-shell{width:min(100%,1050px);grid-template-columns:minmax(0,1fr) min(43%,330px);grid-template-rows:auto auto auto auto;align-content:center}
+ #arrows .ae-shell{width:min(100%,1050px);grid-template-columns:minmax(0,1fr) min(51%,380px);grid-template-rows:auto auto auto auto;align-content:center}
  #arrows .ae-field{grid-area:1/1/5/2;height:calc(100dvh - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
- #arrows header{grid-template-columns:44px 1fr 44px 44px;align-self:end;padding-inline:0}
- #arrows h1{margin:0;font-size:clamp(13px,2.4vw,19px)}
- #arrows .ae-tools{flex-direction:column;align-self:center}
- #arrows .ae-msg{text-align:center}
- #arrows .ae-stats{padding-inline:4px;gap:3px}
- #arrows .ae-lives{gap:2px}
- #arrows .ae-lives svg{width:14px;height:14px}
- #arrows .levels,#arrows .ae-count{font-size:13px}
- #arrows footer{gap:5px;padding-inline:3px;align-self:start}
- #arrows footer button{padding:5px;gap:4px;font-size:14px}
+ #arrows .ae-corner{display:none}
+ #arrows header{grid-template-columns:44px minmax(0,1fr) 88px;align-self:end;padding-inline:0}
+ #arrows h1{font-size:10px;letter-spacing:.2em}
+ #arrows .levels{font-size:18px}
+ #arrows .ae-stats{padding-block:8px}
+ #arrows footer{align-self:start;width:96%}
+ #arrows footer button{font-size:12px}
+ #arrows .ae-badge{font-size:10px}
 }
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
@@ -6668,18 +6673,41 @@ function arrowEscape(){
  const {unlock,note}=boardSounds(()=>state.muted,false)
  const icon=boardIcon
  main.innerHTML=`<div id="arrows"><div class="ae-shell">
-  <header><button class="circle back" aria-label="All games">${icon('back')}</button>
-   <h1>Arrow Escape</h1><button class="circle sound"></button><button class="circle pause" aria-label="Pause">${icon('pause')}</button>
+  <svg class="ae-corner" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100C55 15 28 49 0 70Z" fill="#d3e9fb"/></svg>
+  <svg class="ae-waves" viewBox="0 0 390 130" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M0 107C207 103 266 10 390 0V130H0Z" fill="#d7edff"/>
+   <path d="M0 125C182 107 298 30 390 27V130H0Z" fill="#9acdf4"/>
+  </svg>
+  <header><button class="circle back" aria-label="All games">${icon('down')}</button>
+   <div class="ae-title"><h1>Arrow Escape</h1>
+    <button class="levels" aria-label="Choose level" aria-haspopup="dialog"><span></span>${icon('down')}</button>
+   </div>
+   <div class="ae-switches"><button class="circle sound"></button><button class="circle pause" aria-label="Pause">${icon('pause')}</button></div>
   </header>
-  <div class="ae-stats"><button class="levels" aria-label="Choose level"><span></span>${icon('down')}</button>
-   <div class="ae-lives" role="img"></div><div class="ae-count"><span></span><small></small></div>
+  <div class="ae-stats">
+   <svg class="ae-lives" role="img" viewBox="0 0 80 24">
+    <defs>
+     <radialGradient id="ae-coral" cx=".32" cy=".2" r=".88"><stop stop-color="#ff9384"/><stop offset=".56" stop-color="#fa4d43"/><stop offset="1" stop-color="#d8282e"/></radialGradient>
+     <g id="ae-heart"><path d="M12 22C9 20 1 14 1 7.8C1 1.6 8-.4 12 5C16-.4 23 1.6 23 7.8C23 14 15 20 12 22Z"/>
+      <path d="M4 8Q4.2 4.9 7.4 4.6" fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="1.7" stroke-linecap="round"/>
+     </g>
+    </defs>
+    <use href="#ae-heart"/><use href="#ae-heart" x="28"/><use href="#ae-heart" x="56"/>
+   </svg>
+   <div class="ae-count"><span><b></b> left</span></div>
   </div>
   <div class="ae-field"><canvas tabindex="0" aria-label="Arrow puzzle. Tap a clear arrow to remove it. Use plus and minus to zoom, arrow keys to move, Enter to select."></canvas></div>
-  <div class="ae-tools"><div class="ae-msg" role="status"></div><div class="ae-zoom">
-   <button class="minus" aria-label="Zoom out">${icon('minus')}</button><button class="fit" aria-label="Fit board">${icon('fit')}</button>
-   <button class="plus" aria-label="Zoom in">${icon('plus')}</button></div>
-  </div>
-  <footer><button class="restart">${icon('restart')}Restart</button><button class="hint">${icon('bulb')}Hint <span class="ae-badge"></span></button></footer>
+  <div class="ae-msg" role="status"></div>
+  <footer aria-label="Puzzle controls">
+   <svg class="ae-dock" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="white" d="M32 0H128Q143 0 149 17A33 33 0 0 0 211 17Q217 0 232 0H328A32 32 0 0 1 328 64H32A32 32 0 0 1 32 0Z"/>
+   </svg>
+   <button class="restart">${icon('restart')}Restart</button>
+   <button class="fit" aria-label="Fit board">${icon('fit')}Fit</button>
+   <button class="hint"><span class="ae-disc">${icon('bulb')}<span class="ae-badge"></span></span>Hint</button>
+   <button class="minus" aria-label="Zoom out">${icon('minus')}Out</button>
+   <button class="plus" aria-label="Zoom in">${icon('plus')}In</button>
+  </footer>
  </div><dialog aria-labelledby="aeDialogTitle"></dialog></div>`
  const root=main.firstChild,find=s=>root.querySelector(s),canvas=find('canvas'),ctx=canvas.getContext('2d'),box=find('dialog')
  const msg=find('.ae-msg'),sound=find('.sound'),tips=find('.hint'),pointers=new Map()
@@ -6697,15 +6725,17 @@ function arrowEscape(){
  }
  function tell(text){
   clearTimeout(messageTimer)
-  msg.textContent=text||(unit<10?'Tap to zoom in':run.hint!=null?'Follow the green arrow':'Tap a clear arrow')
-  if(text)messageTimer=setTimeout(()=>tell(),1800)
+  msg.textContent=text||(unit<10?'Tap to zoom in':run.hint!=null?'Follow the blue arrow':'Tap a clear arrow')
+  msg.classList.add('visible')
+  messageTimer=setTimeout(()=>msg.classList.remove('visible'),1800)
  }
  function update(){
   const lives=find('.ae-lives')
   lives.setAttribute('aria-label',run.lives+' lives left')
-  lives.innerHTML=range(3).map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="${i<run.lives?'#fa5062':'#dde1ef'}"><path d="M12 22C8 18 1 13 1 7A5.9 5.9 0 0 1 12 4.4 5.9 5.9 0 0 1 23 7C23 13 16 18 12 22Z"/></svg>`).join('')
-  find('.ae-count span').textContent=board.remaining+' left'
+  lives.querySelectorAll('use').forEach((heart,i)=>heart.classList.toggle('lost',i>=run.lives))
+  find('.ae-count b').textContent=board.remaining
   find('.ae-badge').textContent=run.hints
+  tips.setAttribute('aria-label','Hint, '+run.hints+' left')
   tips.disabled=!run.hints&&run.hint==null
  }
  function start(level,fresh=false){
@@ -6723,13 +6753,16 @@ function arrowEscape(){
   }
   state.runs[level]=run;persist()
   find('.levels span').textContent='Level '+level
-  find('.ae-count small').textContent=board.difficulty
+  find('.levels').setAttribute('aria-label','Choose level, Level '+level+', '+board.difficulty)
   art=board.paths.map(points=>{
    const pts=points.map(p=>[p%board.pitch-.5,Math.floor(p/board.pitch)-.5])
    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),dx=xs[0]-xs[1],dy=ys[0]-ys[1]
    const line=new Path2D(),tip=new Path2D()
    for(const [x,y] of pts)line.lineTo(x,y)
    triangle(tip,xs[0],ys[0],dx,dy)
+   const [tailX,tailY]=pts[pts.length-1]
+   tip.moveTo(tailX+.17,tailY)
+   tip.arc(tailX,tailY,.17,0,Math.PI*2)
    return {pts,dx,dy,line,tip,left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)}
   })
   update();resize(true)
@@ -6786,9 +6819,9 @@ function arrowEscape(){
   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h)
   ctx.translate(x0,y0);ctx.scale(unit,unit)
   ctx.lineJoin=ctx.lineCap='round'
-  ctx.lineWidth=unit<5?.25:.205
+  ctx.lineWidth=unit<5?.25:.22
   const elapsed=fx?cap((now-fx.start)/fx.duration,0,1):0
-  const ink='#111625'
+  const ink='#080a10'
   ctx.strokeStyle=ctx.fillStyle=ink
   for(let id=0;id<art.length;id++){
    const a=art[id]
@@ -6796,10 +6829,9 @@ function arrowEscape(){
    const bad=fx?.block>=0&&fx.id===id,highlight=run.hint===id
    if(highlight||bad){
     ctx.save()
-    ctx.strokeStyle=ctx.fillStyle=bad?'#e62946':'#008c6c'
+    ctx.strokeStyle=ctx.fillStyle=bad?'#e62946':'#145aff'
     ctx.lineWidth=.29
     if(bad&&!reduced){const d=.18*Math.sin(elapsed*Math.PI*3);ctx.translate(a.dx*d,a.dy*d)}
-    if(highlight){ctx.shadowColor='#04d89a';ctx.shadowBlur=6*ratio}
    }
    ctx.stroke(a.line);ctx.fill(a.tip)
    if(highlight||bad)ctx.restore()
