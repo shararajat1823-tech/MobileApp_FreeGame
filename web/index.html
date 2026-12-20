@@ -50,6 +50,8 @@ button:active{filter:brightness(1.35)}button:disabled{opacity:.6}
 .list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{text-align:left;padding:16px;background:linear-gradient(135deg,var(--c),#252343);border:1px solid #ffffff26;border-radius:22px;font-size:17px}
 .card b{display:block;font-size:36px;margin-bottom:12px}.card:first-child{grid-column:span 2;background:linear-gradient(120deg,#7443f7,#4430a2);font-size:25px}.card:first-child b{float:right;font-size:58px;transform:rotate(12deg);margin:0 12px}
+.card .ae-logo{display:block;width:46px;height:46px;filter:drop-shadow(0 3px 4px #10143855)}
+@media(max-width:360px){.list .card:not(:first-child){font-size:15px;padding:12px}}
 small{display:block;font-weight:500;margin-top:5px;font-size:13px}
 #area{display:grid;position:relative;gap:4px;margin:14px auto;width:100%;aspect-ratio:1;touch-action:none}
 #area>*{min-width:0;min-height:0;padding:0;touch-action:none;border-radius:9px}
@@ -1701,9 +1703,44 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .ae-picker button{font-size:14px;padding:0;border-radius:13px}
 #arrows .ae-picker .done{color:#087357;background:#dff8f1}
 #arrows .ae-picker button[aria-current=true]{background:#4656da;color:#fff}
-#arrows .ae-confetti{pointer-events:none;position:absolute;inset:0;overflow:hidden}
-#arrows .ae-confetti i{position:absolute;top:-10px;width:6px;height:11px;border-radius:2px;animation:ae-fall 1.25s ease-in forwards}
-@keyframes ae-fall{to{transform:translateY(360px) rotate(550deg)}}
+#arrows dialog.ae-win[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;padding:0 18px 12px;overflow-x:hidden}
+#arrows .ae-win :is(h2,p,.ae-primary,button:nth-of-type(4)),#arrows .ae-prize{grid-column:1/-1}
+#arrows .ae-win h2{font-size:clamp(24px,7vw,30px);line-height:1.12;font-weight:800;margin:0 0 10px;text-wrap:balance}
+#arrows .ae-win p{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:clamp(13px,3.7vw,15px);color:#4b6380;margin:0 0 12px}
+#arrows .ae-win .ae-lives{width:78px;border-left:1px solid #c4d3e9;padding-left:11px}
+#arrows .ae-win button{padding-inline:3px;font-size:clamp(13px,3.7vw,15px)}
+#arrows .ae-win .ae-primary{height:52px;background:#165ef2;box-shadow:0 4px 0 #0c43bc;font-size:18px;margin-bottom:6px}
+#arrows .ae-win .ae-primary svg{width:18px;transform:rotate(-90deg)}
+#arrows .ae-win button:nth-of-type(4){background:transparent;color:#456181;margin-top:4px}
+#arrows .ae-prize{height:clamp(120px,23dvh,174px);margin:0 -18px 8px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,white 24%,#e4f3ff 65%,#cfe8ff)}
+#arrows .ae-prize::before{content:"";position:absolute;inset:80% -20% -50%;background:white;border-radius:50%}
+#arrows .ae-prize svg{position:absolute;z-index:1;height:90%;top:7%;transform-origin:50% 86%;filter:drop-shadow(0 5px 4px #5c43182e)}
+#arrows .ae-prize i{position:absolute;top:71%;left:50%;width:7px;height:12px;border-radius:2px;animation:ae-fall 1.55s both}
+#arrows .ae-prize i:nth-child(3n){height:7px;border-radius:50%}
+#arrows .ae-prize.celebrate svg{animation:ae-lift 2s both}
+@keyframes ae-lift{
+ 0%{transform:translateY(36%) scale(.38) rotate(-14deg);opacity:0}
+ 22%{transform:translateY(-4%) scale(1.04) rotate(6deg);opacity:1}
+ 37%{transform:scale(.96) rotate(-4deg)}
+ 54%{transform:translateY(-3%) rotate(2deg)}
+ 72%{transform:rotate(-1deg)}
+ 100%{transform:none}
+}
+@keyframes ae-fall{
+ 0%{transform:translate(0,0) rotate(0);animation-timing-function:cubic-bezier(.17,.6,.4,1)}
+ 38%{transform:translate(var(--x),var(--peak)) rotate(235deg);opacity:1;animation-timing-function:ease-in}
+ 100%{transform:translate(calc(var(--x) * 1.3),100px) rotate(610deg);opacity:0}
+}
+@media(max-height:500px) and (min-width:510px){
+ #arrows dialog.ae-win[open]{width:min(94vw,620px);grid-template-columns:32% 1fr 1fr;padding:16px}
+ #arrows .ae-win :is(h2,p,.ae-primary,button:nth-of-type(4)){grid-column:2/-1}
+ #arrows .ae-win .ae-prize{grid-area:1/1/6/2;height:auto;margin:-16px 2px -16px -16px}
+ #arrows .ae-prize svg{width:94%;height:auto;top:auto;transform-origin:center}
+ #arrows .ae-win h2{font-size:21px;margin-bottom:5px}
+ #arrows .ae-win p{margin:0}
+ #arrows .ae-win button{margin-top:6px}
+ #arrows .ae-win .ae-primary{height:44px;margin-bottom:4px}
+}
 @media(max-height:675px){
  #arrows header{padding-top:4px}
  #arrows .ae-stats{padding-block:2px 4px}
@@ -1724,6 +1761,14 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const arrowLogo=`<svg class="ae-logo" viewBox="0 0 64 64" aria-hidden="true">
+ <rect x="1" y="1" width="62" height="62" rx="16" fill="#f9fcff"/>
+ <path d="M1 29V17Q1 1 17 1H43Q17 9 1 29M11 62Q46 59 63 36V47Q63 63 47 63H17Z" fill="#cbe7ff"/>
+ <g fill="none" stroke="#142c54" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+  <path d="M12 31V13H39M33 7l6 6-6 6M52 45V51H26M32 45l-6 6 6 6"/>
+  <path d="M12 49V41H24V27H39V37H51V14M44 21l7-7 7 7" stroke="#1763f9"/>
+ </g>
+</svg>`
 const games=[
 ['Ludo','🎲','Strategy','Roll a six to enter. Tap a highlighted piece. Get all four home with exact rolls.',ludo],
 ['Snake','🐍','Arcade','Swipe or use arrows to eat fruit. Avoid your tail and the edges.',snake],
@@ -1736,7 +1781,7 @@ const games=[
 ['Number Puzzle','🧩','Puzzle','Slide the tiles into order with the fewest moves.',puzzle],
 ['Tap Challenge','🎯','Reflex','Tap targets, build combos and dodge the bombs.',tap],
 ['Snakes & Ladders','🪜','Board','Race to 100 with an exact roll.',snakesAndLadders],
-['Arrow Escape','↗️','Puzzle','Free the arrows in 100 levels.',arrowEscape]]
+['Arrow Escape',arrowLogo,'Puzzle','Free the arrows in 100 levels.',arrowEscape]]
 let area,statusBar,foot,timers=[],current,ended,mode=0,records={}
 try{records=JSON.parse(localStorage.miniPlay||'{}')}catch{}
 let leaveGame
@@ -1793,9 +1838,12 @@ function home(){
  if(inApp()){try{MiniPlayApp.exit();return}catch{}}
  reset();main.innerHTML='<header><h1 class="gwp-brand gwp-home-brand">'+(/^https?:$/.test(location.protocol)?'<img class="gwp-brand-icon" src="./icons/icon-192.png?v=2" alt="" width="36" height="36">':'')+'<span>Game<span style="color:#b79aff">WePlay</span></span></h1><small>'+games.length+' games</small></header><div data-gwp-install hidden></div><div class=list></div>'
  games.forEach(([name,icon,type],i)=>{
- let b=btn(main.lastChild,'',()=>play(i));b.className='card';b.style.setProperty('--c',['#424786','#245f51','#8f5228','#793e75','#903e58'][i%5])
+ let b=btn(main.lastChild,'',()=>play(i));b.className='card';b.style.setProperty('--c',icon===arrowLogo?'#234e99':['#424786','#245f51','#8f5228','#793e75','#903e58'][i%5])
  b.innerHTML='<b>'+icon+'</b>'+name+'<small>'+type+(records[i]!=null?' · Best '+records[i]:'')+'</small>'
  })
+ // Display Arrow Escape second without renumbering games in saved scores or links.
+ const list=main.lastChild
+ list.insertBefore(list.children[gameSlugs['arrow-escape']],list.children[gameSlugs.snake])
  window.GameWePlayPWA?.mount()
 }
 function play(i,m=0){
@@ -6731,7 +6779,7 @@ function arrowEscape(){
  }
  function update(){
   const lives=find('.ae-lives')
-  lives.setAttribute('aria-label',run.lives+' lives left')
+  lives.setAttribute('aria-label',run.lives+(run.lives===1?' life left':' lives left'))
   lives.querySelectorAll('use').forEach((heart,i)=>heart.classList.toggle('lost',i>=run.lives))
   find('.ae-count b').textContent=board.remaining
   find('.ae-badge').textContent=run.hints
@@ -6739,7 +6787,7 @@ function arrowEscape(){
   tips.disabled=!run.hints&&run.hint==null
  }
  function start(level,fresh=false){
-  if(box.open)box.close()
+  if(box.open){box.close();box.replaceChildren()}
   pointers.clear();fx=null;focus=null
   canvas.setAttribute('aria-busy','false')
   board=arrowBoard(level)
@@ -6852,7 +6900,7 @@ function arrowEscape(){
    else{
     fx=null
     canvas.setAttribute('aria-busy','false')
-    if(!board.remaining||run.lives===0)result()
+    if(!board.remaining||run.lives===0)result(true)
    }
   }
  }
@@ -6976,6 +7024,7 @@ function arrowEscape(){
  }
  function modal(title,copy,buttons,cancel=()=>box.close()){
   pointers.clear()
+  box.classList.remove('ae-win')
   box.innerHTML='<h2 id="aeDialogTitle"></h2>'
   box.firstChild.textContent=title
   if(copy){const p=document.createElement('p');p.textContent=copy;box.append(p)}
@@ -7014,28 +7063,62 @@ function arrowEscape(){
  function restart(){
   modal('Restart level '+state.level+'?','This resets the arrows, lives and hints for this level.',[['Restart level',()=>start(state.level,true)],['Cancel',()=>box.close()]])
  }
- function rules(){
-  modal('How to play','Tap any part of an arrow. It escapes if its tip has a clear line to the edge. A blocked arrow costs one heart. Clear the board to unlock the next level. Pinch to zoom and drag to explore. You get three hints per attempt.',[['Got it',()=>box.close()]])
- }
  function pause(){
   if(!board.remaining||!run.lives||box.open)return
   modal('Game paused','Level '+state.level+' · '+board.remaining+' arrows left',[
-   ['Resume',()=>box.close()],['Choose level',levels],['How to play',rules],['Restart level',restart],['All games',home]])
+   ['Resume',()=>box.close()],['Choose level',levels],['Restart level',restart],['All games',home]])
  }
- function result(){
+ function result(celebrate=false){
   const won=!board.remaining,level=state.level
   const again=()=>start(level,true),next=()=>start(level+1)
   const title=!won?'Out of lives':level===100?'All 100 levels complete!':'Level '+level+' complete!'
-  const copy=!won?board.remaining+' arrows left. Try again with three hearts.':run.removed.length+' arrows cleared · '+run.lives+(run.lives===1?' life':' lives')+' left'
+  const copy=!won?board.remaining+' arrows left. Try again with three hearts.':run.removed.length+' arrows cleared'
   const actions=won&&level<100?[['Next level',next],['Play again',again]]:[[won?'Play again':'Try again',again]]
   modal(title,copy,[...actions,['Choose level',levels],['All games',home]],levels)
   if(!won)return
+  box.classList.add('ae-win')
+  const hearts=find('.ae-lives').cloneNode(true)
+  hearts.querySelector('defs').remove()
+  box.querySelector('p').append(hearts)
+  if(level<100)box.querySelector('.ae-primary').insertAdjacentHTML('beforeend',icon('down'))
+  const prize=document.createElement('div')
+  prize.className='ae-prize'
+  prize.setAttribute('aria-hidden','true')
+  prize.innerHTML=`<svg viewBox="0 0 160 156">
+   <defs>
+    <linearGradient id="ae-gold">
+     <stop stop-color="#dd7b05"/><stop offset=".17" stop-color="#ffbd23"/><stop offset=".31" stop-color="#fff69a"/>
+     <stop offset=".53" stop-color="#ffd046"/><stop offset=".82" stop-color="#f49a08"/><stop offset="1" stop-color="#ffda5b"/>
+    </linearGradient>
+   </defs>
+   <path d="M44 26H13Q13 70 57 72M116 26H147Q147 70 103 72" fill="none" stroke="#e5940a" stroke-width="9" stroke-linejoin="round"/>
+   <path d="M44 24H13Q13 68 57 70M116 24H147Q147 68 103 70" fill="none" stroke="#ffdb55" stroke-width="5" stroke-linejoin="round"/>
+   <g fill="url(#ae-gold)" stroke="#e28a09" stroke-width="1.6">
+    <path d="M72 86Q76 110 55 116V123H105V116Q84 110 88 86Z"/>
+    <path d="M33 17H127C126 61 112 89 80 94C48 89 34 61 33 17Z"/>
+    <rect x="28" y="11" width="104" height="10" rx="5"/>
+    <rect x="49" y="116" width="62" height="9" rx="4"/>
+   </g>
+   <path d="M35 14H119M44 28Q45 49 54 61" fill="none" stroke="#fff7c5" stroke-linecap="round" stroke-width="4"/>
+   <circle cx="80" cy="54" r="21" fill="#fff199" stroke="#df8908" stroke-width="2"/>
+   <circle cx="80" cy="54" r="17" fill="#1956ce"/>
+   <path d="M71 62L88 45M75 45H88V58" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+   <rect x="46" y="124" width="68" height="17" rx="4" fill="#243f75"/>
+   <rect x="59" y="128" width="42" height="9" rx="2" fill="url(#ae-gold)"/>
+   <rect x="40" y="140" width="80" height="6" rx="3" fill="#102956"/>
+  </svg>`
+  box.prepend(prize)
+  if(!celebrate)return
   note(780,.21,1200)
   if(reduced)return
-  const confetti=document.createElement('div')
-  confetti.className='ae-confetti'
-  confetti.innerHTML=range(28).map(i=>`<i style="left:${rand(100)}%;animation-delay:${rand(450)}ms;background:${['#6561eb','#ff6472','#1db89e','#ffc443'][i%4]}"></i>`).join('')
-  box.append(confetti)
+  prize.classList.add('celebrate')
+  const colors=['#1965ef','#fd5266','#7554ed','#ffb51f','#14baa0']
+  const {clientWidth,clientHeight}=prize
+  for(let i=0;i<44;i++){
+   const piece=document.createElement('i'),dx=(i%2?1:-1)*(12+rand(30))
+   piece.style.cssText=`--peak:-${clientHeight*(36+rand(42))/100}px;--x:${clientWidth*dx/100}px;animation-delay:${rand(451)}ms;background:${colors[i%colors.length]}`
+   prize.append(piece)
+  }
  }
  find('.restart').onclick=()=>{if(!fx)restart()}
  find('.levels').onclick=()=>{if(!fx)levels()}
