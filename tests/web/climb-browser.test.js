@@ -60,6 +60,21 @@ async function runEngine(name,engine,base){
   const {page,context}=await createPage(browser,base,errors)
   try{
    await page.waitForFunction(()=>document.querySelector('#climb .jungle')?.naturalWidth>0)
+   assert(await page.getByRole('heading',{name:'Snakes & Ladders'}).isVisible())
+   assert(await page.locator('#climb .hero').isVisible())
+   assert(await page.getByRole('textbox',{name:'Your name'}).isVisible())
+   assert.equal(await page.locator('#climb .swatches button').count(),4)
+   await page.getByRole('button',{name:'Green pawn',exact:true}).click()
+   assert.equal(await page.getByRole('button',{name:'Green pawn',exact:true}).getAttribute('aria-pressed'),'true')
+   await page.getByRole('button',{name:'How to play',exact:true}).click()
+   await page.getByRole('heading',{name:'How to play'}).waitFor()
+   await page.getByRole('button',{name:'Got it'}).click()
+   for(const dimensions of [{width:320,height:568},{width:390,height:844},{width:1024,height:768}]){
+    await page.setViewportSize(dimensions)
+    assert(await page.locator('#climb .play').isVisible())
+    assert(await page.locator('#climb').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Setup has no horizontal overflow')
+   }
+   await page.setViewportSize({width:390,height:844})
    // Real player setup, names, unique colours, 2–4 seats, rapid input guard.
    await page.locator('#climb .modes button').nth(1).click()
    await page.getByRole('button',{name:'4 players'}).click()
@@ -125,6 +140,18 @@ async function runEngine(name,engine,base){
    const result=page.locator('#climb dialog.climb-result');await result.waitFor()
    assert.equal(await result.locator('h2').textContent(),'Player 4 wins!')
    assert.equal(await result.locator('tbody tr').count(),4)
+   assert(await result.locator('.winner-pawn img').isVisible())
+   assert(await result.locator('.result-art').isVisible())
+   assert.equal(await result.locator('details').getAttribute('open'),null)
+   await result.locator('summary').click()
+   assert(await result.locator('tbody tr').first().isVisible())
+   await result.locator('summary').click()
+   for(const dimensions of [{width:320,height:568},{width:390,height:844},{width:1024,height:768}]){
+    await page.setViewportSize(dimensions)
+    assert(await result.getByRole('button',{name:'Play again'}).isVisible())
+    assert(await result.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Winner screen has no horizontal overflow')
+   }
+   await page.setViewportSize({width:390,height:844})
    assert.equal(await result.locator('i').count(),0)
    assert.equal(await saved(page),null)
    const messages=await page.evaluate(()=>window.__results)
