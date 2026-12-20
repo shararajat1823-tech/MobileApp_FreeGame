@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{
  fs.readFile(name,(err,bytes)=>err?res.writeHead(404).end():res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream','cache-control':'no-store'}).end(bytes))
 })
 const state=(n=2,cpu=false)=>({cpu,turn:0,die:0,ms:0,players:Array.from({length:n},(_,i)=>({name:'Player '+(i+1),color:i,at:0,up:0,down:0,rolls:0}))})
-const routes=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95],[96,77],[94,66],[92,51],[89,52],[86,65],[79,59],[55,26],[53,34],[48,13],[43,22],[42,21],[32,12],[24,4],[15,5],[99,3]]
+const routes=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95],[96,77],[94,66],[92,51],[79,59],[55,26],[53,34],[48,13],[42,21],[24,4],[99,3]]
 function trackErrors(page,errors){page.on('pageerror',e=>errors.push(e.message))}
 async function createPage(browser,base,errors,options={},init){
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block',...options})
@@ -95,7 +95,16 @@ async function runEngine(name,engine,base){
     assert.equal(actual.players[0].up,to>from?1:0,from+' ladder count')
     assert.equal(actual.players[0].down,to<from?1:0,from+' snake count')
    }
-   console.log(name+': pastel board, die-only controls, no score or help icon; all 22 routes, 2–4-player setup, input guard and mobile/landscape/desktop layout passed')
+   // Removed heads must not swallow a pawn, including resumed pending rolls.
+   for(const from of [89,86,43,32,15]){
+    const s=state();s.players[0].at=from-1;s.die=1
+    await setup(page,s)
+    const actual=await completed(page,0,1,from,1)
+    assert.equal(actual.players[0].down,0,from+' removed snake is ordinary')
+   }
+   assert.equal(await page.locator('#climb .surface').getAttribute('aria-label'),'Race from 1 to 100 with 10 snakes and 7 ladders')
+   console.log(name+': five removed snake squares behave as ordinary tiles')
+   console.log(name+': pastel board, die-only controls, no score or help icon; all 17 routes, 2–4-player setup, input guard and mobile/landscape/desktop layout passed')
    // Overshoot on six passes. Legal six retains turn. Shared positions are allowed.
    let s=state(3);s.players[0].at=98;s.die=6
    await setup(page,s);await completed(page,0,1,98,1)

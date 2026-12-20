@@ -5255,17 +5255,12 @@ const CLIMB_SNAKES=Object.freeze([
  [96,77,'C299 80 416 224 350 290 Q298 364'],
  [94,66,'C838 124 613 276 663 383 S548 534'],
  [92,51,'C1080 116 868 399 911 522 S1005 653'],
- [89,52,'C740 352 863 463 812 557 Q757 677'],
- [86,65,'C667 405 372 421'],
  [79,59,'C67 534 200 599 144 685 Q110 764'],
  [55,26,'C412 877 581 1047 581 1139 Q596 1246'],
  [53,34,'C584 866 739 997 672 1079 Q636 1137'],
  [48,13,'C871 797 961 983 786 1155 S847 1356'],
- [43,22,'C209 1075 272 1133 198 1179 S186 1303'],
  [42,21,'C-40 949 90 1153 108 1238 Q139 1335'],
- [32,12,'C938 1271 801 1302 841 1406 Q873 1448'],
  [24,4,'C452 1406 453 1495 362 1549 Q282 1603'],
- [15,5,'C512 1566 552 1593 498 1614 Q449 1623'],
  [99,3,'C341 89 289 292 237 367 C161 477 382 529 278 688 C172 856 430 816 365 1032 C328 1151 296 1115 313 1326 C327 1466 180 1581']
 ].map(([from,to,path])=>Object.freeze([from,to,path,...(from===99?['#581023','#bb1234','#f84d58']:
  [94,86,55,42,48,15].includes(from)?['#052925','#147058','#55b695']:['#113326','#248247','#86bf51'])])));
@@ -5526,8 +5521,10 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
   band(-.40,-.24,'#ffffff37')
   head(g,s)
  }
- for(const [index,[from]] of CLIMB_SNAKES.entries()){
-  const route=routes.get(from),skin=skinFor(route,index)
+ // Stable visual palette: retaining a snake also retains its original skin.
+ const skinIndex={96:0,94:1,92:2,79:5,55:6,53:7,48:8,42:10,24:12,99:14}
+ for(const [from] of CLIMB_SNAKES){
+  const route=routes.get(from),skin=skinFor(route,skinIndex[from])
   Object.assign(route,skin)
   viper(route)
  }
@@ -5677,7 +5674,7 @@ function snakesAndLadders(){
  function match(s){
   const a=s.players
   layout('match'+(a.length>2?' many':''),`<div class="board"><div class="track">
-    <canvas class="surface" width="1500" height="${climbHeight*1.5}" aria-label="Race from 1 to 100 with 15 snakes and 7 ladders"></canvas>
+    <canvas class="surface" width="1500" height="${climbHeight*1.5}" aria-label="Race from 1 to 100 with ${CLIMB_SNAKES.length} snakes and ${CLIMB_LADDERS.length} ladders"></canvas>
     <canvas class="fx" width="1000" height="${climbHeight}"></canvas>
    </div></div>
    <div class="actions">
