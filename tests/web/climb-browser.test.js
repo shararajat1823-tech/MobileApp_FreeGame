@@ -29,25 +29,30 @@ async function completed(page,index,rolls,at,turn){
  await page.waitForFunction(({key,index,rolls,at,turn})=>{
   const s=JSON.parse(localStorage.getItem(key));return s&&s.die===0&&s.turn===turn&&s.players[index].rolls===rolls&&s.players[index].at===at
  },{key,index,rolls,at,turn},{timeout:10000})
- // The pawn must be on the correct board square, without exposing a score counter.
- assert.equal(await page.locator('#climb .player strong').count(),0)
+ assert.equal(await page.locator('#climb .position').nth(index).textContent(),String(at),'Player card follows the pawn')
  assert(await page.locator('#climb .onboard').nth(index).isVisible())
- const location=await page.locator('#climb .onboard').nth(index).evaluate(el=>({x:parseFloat(el.style.left),y:parseFloat(el.style.top)}))
- const expected=await page.evaluate(at=>{const p=ladderPosition(at);return {x:p.x/10,y:100*p.y/climbHeight}},at)
- assert(Math.abs(location.x-expected.x)<5 && Math.abs(location.y-expected.y)<4,'Pawn lies within destination square')
+ const inside=await page.locator('#climb .onboard').nth(index).evaluate((el,n)=>{
+  const {x,y}=climbCell(n),board=el.parentElement.getBoundingClientRect(),pawn=el.getBoundingClientRect()
+  const left=(pawn.left-board.left)*1000/board.width,top=(pawn.top-board.top)*climbHeight/board.height
+  return left>=x-1&&top>=y-1&&left+pawn.width*1000/board.width<=x+101&&top+pawn.height*climbHeight/board.height<=y+179
+ },at)
+ assert(inside,'Entire pawn lies within square '+at)
  return saved(page)
 }
 async function layout(page,label){
  await page.locator('#climb .pad').scrollIntoViewIfNeeded()
  assert(await page.locator('#climb .track').isVisible(),label+' board')
  assert(await page.locator('#climb .pad').isVisible(),label+' die')
- assert.equal(await page.locator('#climb .actions button').count(),4,label+' die + sound/pause/back only')
+ assert.equal(await page.locator('#climb .actions button').count(),1,label+' die only')
+ assert.equal(await page.locator('#climb .match header button').count(),3,label+' back, sound and pause')
+ assert.deepEqual(await page.locator('#climb .position').allTextContents(),(await saved(page)).players.map(p=>String(p.at)),label+' player positions')
  assert.equal(await page.locator('#climb .actions .help').count(),0)
  assert.equal(await page.locator('#climb .player strong').count(),0)
  assert.equal(await page.locator('#climb .pad').textContent(),'')
  assert(await page.locator('#climb').evaluate(e=>e.scrollWidth<=e.clientWidth+2),label+' no horizontal overflow')
  const {width,height}=page.viewportSize(),board=await page.locator('#climb .board').boundingBox()
  if(width<height){
+  assert(await page.locator('#climb .match-title').evaluate(el=>el.scrollWidth<=el.clientWidth+1),label+' title fits between controls')
   assert(board.width>=width-2,label+' full-width board')
   assert(board.height>board.width,label+' tall rectangular board')
   const die=await page.locator('#climb .pad').boundingBox()
@@ -108,6 +113,22 @@ async function runEngine(name,engine,base){
     await page.setViewportSize(dimensions);await layout(page,name+' '+dimensions.width+'x'+dimensions.height)
    }
    await page.setViewportSize({width:390,height:844});await layout(page,name+' 390x844')
+   // Inspect the board before text is painted so labels cannot hide a crossing.
+   const labels=await page.evaluate(()=>{
+    const canvas=document.createElement('canvas')
+    canvas.width=1000;canvas.height=climbHeight
+    const ctx=canvas.getContext('2d',{willReadFrequently:true}),clear=[]
+    ctx.fillText=(n,x,y)=>{
+     const tile=climbCell(n),width=Math.ceil(ctx.measureText(n).width)+6
+     if(x<tile.x||x+width-2>tile.x+100||y<tile.y+26||y>tile.y+178)return
+     const pixels=ctx.getImageData(x-2,y-26,width,29).data
+     for(let i=0;i<pixels.length;i+=4)if(pixels[i]<190||pixels[i+1]<215)return
+     clear.push(n)
+    }
+    drawLadderBoard(canvas)
+    return clear
+   })
+   assert.deepEqual(labels,Array.from({length:100},(_,i)=>i+1),'All tiles have an unobstructed number')
    // Exercise every real painted route via the saved pending-roll mechanism.
    for(const [from,to] of routes){
     const s=state();s.players[0].at=from-1;s.die=1
@@ -125,7 +146,7 @@ async function runEngine(name,engine,base){
    }
    assert.equal(await page.locator('#climb .surface').getAttribute('aria-label'),'Race from 1 to 100 with 9 snakes and 7 ladders')
    console.log(name+': five removed snake squares behave as ordinary tiles')
-   console.log(name+': pastel board, die-only controls, no score or help icon; all 16 routes, 2–4-player setup, input guard and mobile/landscape/desktop layout passed')
+   console.log(name+': 100 clear labels, player positions, centered die, all 16 routes, 2–4-player setup, input guard and mobile/landscape/desktop layout passed')
    // Overshoot on six passes. Legal six retains turn. Shared positions are allowed.
    let s=state(3);s.players[0].at=98;s.die=6
    await setup(page,s);await completed(page,0,1,98,1)
