@@ -76,11 +76,13 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
     await page.waitForFunction(()=>document.querySelector('#climb .jungle')?.naturalWidth>0);
     await page.locator('#climb .play').tap();
     await page.locator('#climb .pad').tap();
-    await page.waitForFunction(()=>document.querySelector('#climb .player strong')?.textContent!=='0');
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('gameweplay.ladders.v1'))?.players[0].at>0);
     await page.locator('#climb .pause').tap();
     await page.reload({waitUntil:'domcontentloaded'});
     await page.locator('#climb .resume').tap();
-    assert(Number(await page.locator('#climb .player strong').first().textContent())>0);
+    assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('gameweplay.ladders.v1')).players[0].at>0));
+    assert(await page.locator('#climb .onboard').first().isVisible());
+    assert.equal(await page.locator('#climb .player strong, #climb .actions .help').count(),0);
    }
    console.log('Offline game opened: '+slug);
   }
