@@ -1941,7 +1941,7 @@ const games=[
 ['Snake','🐍','Arcade','Swipe or use arrows to eat fruit. Avoid your tail and the edges.',snake],
 ['2048','🔢','Puzzle','Swipe to merge equal numbers and reach 2048.',merge],
 ['Memory Match','🧠','Memory','Tap two cards to find matching pairs.',memory],
-['Brick Breaker','🧱','Arcade','Tap to launch. Drag to move the paddle.',brick],
+['Brick Breaker','🧱','Arcade','Tap to launch. Drag in any direction.',brick],
 ['Tic Tac Toe','⭕','Strategy','Get three in a row to win!',tic],
 ['Minesweeper','💣','Puzzle','Reveal safe squares. Switch to flag mode to mark mines.',mines],
 ['Reaction Test','⚡','Reflex','Tap when the panel turns green.',reaction],
@@ -4894,7 +4894,7 @@ function brickEngine(rand=Math.random){
  function clearTemp(){g.fx={};g.shield=false;g.drops=[];g.lasers=[];g.combo=0;clampPaddle()}
  g.startLevel=(level,score,lives,streak)=>{
   g.level=level;g.score=score;g.lives=lives;g.streak=streak;g.lostThisLevel=false
-  g.bricks=brickLevel(level);clearTemp();g.paddle.x=c.W/2;clampPaddle();restBall()
+  g.bricks=brickLevel(level);clearTemp();g.paddle.x=c.W/2;g.paddle.y=c.paddleY;clampPaddle();restBall()
   g.entry={score,lives,streak};g.state='ready';emit('level',{level})
  }
  g.newRun=()=>{g.bestCombo=0;g.destroyed=0;g.startLevel(1,0,c.lives,0)}
@@ -4915,10 +4915,27 @@ function brickEngine(rand=Math.random){
  }
  g.pause=()=>{if(g.state==='playing'||g.state==='ready'){g.prev=g.state;g.state='paused';emit('pause');return true}return false}
  g.resume=()=>{if(g.state==='paused'){g.state=g.prev||'playing';emit('resume');return true}return false}
- g.setPaddle=x=>{
-  if(!['ready','playing','paused'].includes(g.state)||g.state==='paused')return
-  g.paddle.x=x;clampPaddle()
-  g.balls.forEach(b=>{if(b.stuck)b.x=g.paddle.x})
+ g.setPaddle=(x,y=g.paddle.y)=>{
+  if(g.state!=='ready'&&g.state!=='playing')return
+  const p=g.paddle,oldX=p.x,oldY=p.y
+  p.x=x;clampPaddle()
+  // Leave room for the served ball even under a moving row.
+  const bottom=g.bricks.reduce((edge,k)=>k.alive?Math.max(edge,k.y+k.h):edge,c.top)
+  p.y=Math.max(bottom+2*c.ballR+4,Math.min(c.H-p.h-6,y))
+  for(const b of g.balls){
+   if(b.stuck){b.x=p.x;b.y=p.y-c.ballR-1;continue}
+   // A fast upward drag can cross a falling ball between animation frames.
+   const foot=b.y+c.ballR
+   if(b.vy>0&&p.y<oldY&&foot>=p.y&&foot<=oldY){
+    const hitX=oldX+(p.x-oldX)*(oldY-foot)/(oldY-p.y)
+    if(Math.abs(b.x-hitX)<=p.w/2+c.ballR)bouncePaddle(b,hitX)
+   }
+  }
+ }
+ function bouncePaddle(b,center){
+  const p=g.paddle,rel=Math.max(-1,Math.min(1,(b.x-center)/(p.w/2))),a=rel*Math.PI/3,s=speed()
+  b.vx=s*Math.sin(a);b.vy=-s*Math.cos(a);b.y=p.y-c.ballR
+  g.combo=0;emit('paddle',{x:b.x})
  }
  function award(base,x,y){
   g.combo=Math.min(c.comboCap,g.combo+1);g.bestCombo=Math.max(g.bestCombo,g.combo)
@@ -5012,9 +5029,7 @@ function brickEngine(rand=Math.random){
    if(b.y<c.ballR){b.y=c.ballR;b.vy=Math.abs(b.vy);normalise(b);emit('wall')}
    const p=g.paddle
    if(b.vy>0&&b.y+c.ballR>=p.y&&b.y-c.ballR<=p.y+p.h&&b.x>=p.x-p.w/2-c.ballR&&b.x<=p.x+p.w/2+c.ballR&&b.y<p.y+p.h/2){
-    const rel=Math.max(-1,Math.min(1,(b.x-p.x)/(p.w/2))),a=rel*Math.PI/3,s=speed()
-    b.vx=s*Math.sin(a);b.vy=-s*Math.cos(a);b.y=p.y-c.ballR
-    g.combo=0;emit('paddle',{x:b.x})
+    bouncePaddle(b,p.x)
    }
    collideBricks(b)
    if(b.y-c.ballR>c.H){
@@ -5113,7 +5128,7 @@ function brick(){
  const PCOL={multi:'#ffffff',wide:'#55e5c0',slow:'#7ab8ff',life:'#fb618d',fire:'#ff8a3d',shield:'#5ad1ff',laser:'#ff5a6e',double:'#ffc557'}
  main.innerHTML=`<div id="bb"><section>
   <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1>Brick Breaker</h1><button class="pane retry">${svg('retry')}Retry</button></div>
-  <p class="sub">${fine?'Click to launch. Move the mouse or use ← → to steer.':'Tap to launch. Drag to move the paddle.'}</p>
+  <p class="sub">${fine?'Click to launch. Drag or use arrow keys.':'Tap to launch. Drag in any direction.'}</p>
   <div class="hud" aria-live="polite"><div class="lv"><small>${svg('heart','fill')}Lives</small><b>3</b></div>
    <div class="sc"><small>${svg('star','fill')}Score</small><b>0</b></div><div class="lvl"><small>${svg('bars','fill')}Level</small><b>1</b></div></div>
   <div class="arena">
@@ -5121,7 +5136,7 @@ function brick(){
     <div class="combo dim"><span>Combo ×1</span><div class="meter" role="progressbar" aria-label="Combo" aria-valuemin="0" aria-valuemax="${C.comboCap}"><i></i></div></div>
     <button class="pane icon fs" aria-label="Full screen" aria-pressed="false">${svg('full','on')}${svg('shrink','off')}</button>
     <button class="pane icon pz" aria-label="Pause">${svg('pause')}</button></div>
-   <div class="stage" tabindex="0" aria-label="Brick Breaker arena. Use left and right arrows to move, Space to launch, Escape to pause.">
+   <div class="stage" tabindex="0" aria-label="Brick Breaker arena. Use all four arrow keys to move, Space to launch, Escape to pause.">
     <canvas></canvas><div class="chips" aria-live="polite"></div><div class="over"></div></div>
   </div>
   <div class="acts"><button class="pane ng">${svg('play','fill')}New Game</button><button class="ps" aria-pressed="false">${svg('pause')}Pause</button><button class="pane pu">${svg('bolt','fill')}Power-ups</button></div>
@@ -5306,7 +5321,7 @@ function brick(){
  }
  // ---- actions ----
  function launch(){if(g.state==='ready'){audio();welcome=false;g.launch()}}
- function pause(){if(g.pause()){checkpoint();sync()}}
+ function pause(){if(g.pause()){down=null;keys={};checkpoint();sync()}}
  function resume(){if(g.resume())sync()}
  function togglePause(){g.state==='paused'?resume():pause()}
  function confirmNew(){
@@ -5327,7 +5342,7 @@ function brick(){
    <h3>Bricks</h3><ul>${[['purple','Purple','10 points'],['mint','Mint','20 points'],['gold','Gold','30 points'],['pink','Pink','40 points'],['metal','Metal','3 hits · 50 points'],['explosive','Explosive','100 points, breaks its neighbours'],['steel','Steel','Unbreakable obstacle']]
     .map(([k,n,d])=>`<li><span class="sw" style="--c:${COLORS[k][1]}"></span><span><b>${n}</b> · ${d}</span></li>`).join('')}</ul>
    <p>Combos: each brick you break before the ball touches the paddle again raises the multiplier, up to ×${C.comboCap}.</p>
-   <h3>Controls</h3><p>Touch: drag to move, tap to launch. Mouse: move and click. Keyboard: ← → or A/D to move, Space to launch, Esc to pause.</p>
+   <h3>Controls</h3><p>Touch: drag to move, tap to launch. Mouse: drag and click. Keyboard: arrows or WASD to move, Space to launch, Esc to pause.</p>
    <h3>Your stats</h3><div class="grid2"><div>Games played<b>${S.games}</b></div><div>Bricks destroyed<b>${S.bricks}</b></div><div>Best combo<b>×${S.bestCombo}</b></div>
    <div>Highest level<b>${S.highestLevel}</b></div><div>Best streak<b>${S.bestStreak}</b></div><div>Play time<b>${mins<60?mins+' min':(mins/60).toFixed(1)+' h'}</b></div></div>
    <div class="btns" style="grid-template-columns:1fr"><button class="btn plain close">Close</button></div>`
@@ -5335,37 +5350,48 @@ function brick(){
   dialog.showModal()
  }
  // ---- input ----
- const logicalX=e=>{const r=stage.getBoundingClientRect();return (e.clientX-r.left)*C.W/r.width}
  let down=null
  stage.onpointerdown=e=>{
-  if(e.target.closest('button'))return
-  down={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}
+  if(down||e.target.closest('button')||g.state==='paused')return
+  down={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,t:performance.now(),id:e.pointerId,drag:false}
   try{stage.setPointerCapture(e.pointerId)}catch{}
-  if(g.state!=='paused')g.setPaddle(logicalX(e))
  }
- stage.onpointermove=e=>{if((e.pointerType==='mouse'||down)&&g.state!=='paused')g.setPaddle(logicalX(e))}
+ stage.onpointermove=e=>{
+  const r=stage.getBoundingClientRect()
+  if(!down){
+   if(e.pointerType==='mouse')g.setPaddle((e.clientX-r.left)*C.W/r.width)
+   return
+  }
+  if(e.pointerId!==down.id)return
+  if(Math.hypot(e.clientX-down.startX,e.clientY-down.startY)>=6)down.drag=true
+  if(!down.drag)return
+  g.setPaddle(g.paddle.x+(e.clientX-down.x)*C.W/r.width,g.paddle.y+(e.clientY-down.y)*C.H/r.height)
+  down.x=e.clientX;down.y=e.clientY
+ }
  stage.onpointerup=e=>{
-  if(!down)return
-  const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),quick=performance.now()-down.t<400
+  if(!down||e.pointerId!==down.id)return
+  const tap=!down.drag&&Math.hypot(e.clientX-down.startX,e.clientY-down.startY)<6&&performance.now()-down.t<400
   down=null
-  if(g.state==='ready'&&(e.pointerType==='mouse'||moved<12&&quick)){
+  if(g.state==='ready'&&tap){
    if(e.pointerType==='touch'&&S.full!==false&&!focused())enterFull()
    launch()
   }
  }
- stage.onpointercancel=()=>{down=null}
+ stage.onpointercancel=stage.onlostpointercapture=e=>{if(down?.id===e.pointerId)down=null}
  function onKey(e){
   if(!root.isConnected)return cleanup()
   if(dialog.open||document.querySelector('#gwp-result[open]'))return
   const k=e.key,isDown=e.type==='keydown'
   if(k==='ArrowLeft'||k==='a'||k==='A'){keys.left=isDown;e.preventDefault()}
   else if(k==='ArrowRight'||k==='d'||k==='D'){keys.right=isDown;e.preventDefault()}
+  else if(k==='ArrowUp'||k==='w'||k==='W'){keys.up=isDown;e.preventDefault()}
+  else if(k==='ArrowDown'||k==='s'||k==='S'){keys.down=isDown;e.preventDefault()}
   else if(isDown&&(k===' '||k==='Spacebar')){if(e.target.closest&&e.target.closest('button,select,input'))return;e.preventDefault();if(g.state==='ready')launch()}
   else if(isDown&&(k==='Escape'||k==='p'||k==='P')){e.preventDefault();togglePause()}
  }
  window.addEventListener('keydown',onKey);window.addEventListener('keyup',onKey)
- function onHide(){if(document.hidden){keys={left:false,right:false};if(g.state==='playing')pause();else checkpoint()}last=0}
- function onBlur(){keys={left:false,right:false};if(g.state==='playing')pause()}
+ function onHide(){if(document.hidden){keys={};down=null;if(g.state==='playing')pause();else checkpoint()}last=0}
+ function onBlur(){keys={};down=null;if(g.state==='playing')pause()}
  document.addEventListener('visibilitychange',onHide);window.addEventListener('blur',onBlur);window.addEventListener('pagehide',checkpoint)
  // ---- loop: exactly one requestAnimationFrame chain per screen ----
  let flushAt=0
@@ -5375,7 +5401,11 @@ function brick(){
   const dt=last?Math.min(50,now-last):16;last=now
   if(dialog.open&&g.state==='playing')pause()
   const dir=(keys.right?1:0)-(keys.left?1:0)
-  if(dir&&g.state!=='paused')g.setPaddle(g.paddle.x+dir*440*dt/1000)
+  const vertical=(keys.down?1:0)-(keys.up?1:0)
+  if(dir||vertical){
+   const step=440*dt/1000/Math.hypot(dir,vertical)
+   g.setPaddle(g.paddle.x+dir*step,g.paddle.y+vertical*step)
+  }
   if(g.state==='playing'){S.playMs+=dt;flushAt+=dt}
   if(!(g.state==='done'&&document.querySelector('#gwp-result[open]')))g.step(dt)
   if(g.events.length){const ev=g.events;g.events=[];ev.forEach(handle)}
