@@ -1,7 +1,7 @@
 // Run after installing the Playwright browser(s): node tests/web/climb-browser.test.js
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),path=require('node:path')
 const root=path.join(__dirname,'../../web'),key='gameweplay.ladders.v1',engines=process.env.GWP_CLIMB_BROWSERS==='chromium'?[['Chromium',chromium]]:[['Chromium',chromium],['WebKit',webkit]]
-const mime={'.html':'text/html; charset=utf-8','.png':'image/png','.wav':'audio/wav','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json'}
+const mime={'.html':'text/html; charset=utf-8','.png':'image/png','.webp':'image/webp','.wav':'audio/wav','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json'}
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost'),name=path.resolve(root,decodeURIComponent(u.pathname).replace(/^\/+/, '')+(u.pathname.endsWith('/')?'index.html':''))
  if(!name.startsWith(root+path.sep))return res.writeHead(403).end()
@@ -66,13 +66,14 @@ async function layout(page,label){
  }
 }
 async function runEngine(name,engine,base){
- const browser=await engine.launch({headless:true}),errors=[]
+ const browser=await engine.launch({headless:true,channel:engine===chromium?process.env.PLAYWRIGHT_CHANNEL:undefined}),errors=[]
  try{
   const {page,context}=await createPage(browser,base,errors)
   try{
    await page.waitForFunction(()=>document.querySelector('#climb .jungle')?.naturalWidth>0)
    assert(await page.getByRole('heading',{name:'Snakes & Ladders'}).isVisible())
-   assert(await page.locator('#climb .hero').isVisible())
+   assert(await page.locator('#climb .hero img[src="./climb-setup.webp"]').isVisible())
+   assert(await page.getByRole('button',{name:'Computer',exact:true}).isVisible())
    assert(await page.getByRole('textbox',{name:'Your name'}).isVisible())
    assert.equal(await page.locator('#climb .swatches button').count(),4)
    await page.getByRole('button',{name:'Green pawn',exact:true}).click()
@@ -167,7 +168,10 @@ async function runEngine(name,engine,base){
    const result=page.locator('#climb dialog.climb-result');await result.waitFor()
    assert.equal(await result.locator('h2').textContent(),'Player 4 wins!')
    assert.equal(await result.locator('tbody tr').count(),4)
-   assert(await result.locator('.winner-pawn img').isVisible())
+   const podium=result.locator('.winner-pawn img')
+   await podium.evaluate(img=>img.decode())
+   assert.equal(await podium.getAttribute('src'),'./climb-podium.webp')
+   assert.equal(await podium.getAttribute('alt'),'Gold pawn on square 100')
    assert(await result.locator('.result-art').isVisible())
    assert.equal(await result.locator('details').getAttribute('open'),null)
    await result.locator('summary').click()
@@ -186,11 +190,13 @@ async function runEngine(name,engine,base){
    await page.evaluate(()=>{delete window.MiniPlayApp})
    await result.getByRole('button',{name:'Play again'}).click()
    assert.equal((await saved(page)).players.length,4);assert.equal((await saved(page)).players.every(p=>p.at===0),true)
-   // CPU win and solo human win show distinct correct titles and clear progress.
+   // Old saves use CPU for the computer opponent. Local names must stay intact.
    for(const i of [0,1]){
-    s=state(2,true);s.turn=i;s.players[i].at=99;s.die=1
+    s=state(2,true);s.turn=i;s.players[1].name='CPU';s.players[i].at=99;s.die=1
     await setup(page,s);await result.waitFor()
-    assert.equal(await result.locator('h2').textContent(),i?'Player 2 wins!':'You win!')
+    assert.equal(await result.locator('h2').textContent(),i?'Computer wins!':'You win!')
+    assert.equal(await podium.getAttribute('alt'),(i?'Blue':'Red')+' pawn on square 100')
+    assert.equal(await result.locator('tbody tr:last-child td:first-child').textContent(),'Computer')
     assert.equal(await saved(page),null)
     await result.getByRole('button',{name:'Back to setup'}).click()
     await page.locator('#climb .play').waitFor()

@@ -60,6 +60,8 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   });
   assert(cacheURLs.includes(base+'/'));assert(cacheURLs.includes(base+'/ninja.png'));
   assert(cacheURLs.includes(base+'/snake-game-over.webp'));
+  assert(cacheURLs.includes(base+'/climb-setup.webp'));
+  assert(cacheURLs.includes(base+'/climb-podium.webp'));
   await context.setOffline(true);
   assert(await page.evaluate(async()=>{
    const img=new Image();img.src='./snake-game-over.webp';await img.decode();
