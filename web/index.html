@@ -1765,7 +1765,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .ae-count{border-left:1px solid #a1b6cd;padding-left:clamp(12px,4vw,17px);font-size:clamp(16px,4.65vw,20px);line-height:1.13;font-weight:500;letter-spacing:-.45px;font-variant-numeric:tabular-nums}
 #arrows .ae-count b{font-weight:730}
 #arrows .ae-field{min-height:0;position:relative;overflow:hidden;background:white}
-#arrows canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair;outline-offset:-2px}
+#arrows canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair;outline-offset:-2px}
 #arrows .ae-msg{font-weight:650;line-height:22px;font-size:13px;color:#4b6380;opacity:0}
 #arrows .ae-msg.visible{opacity:1}
 #arrows footer{position:relative;isolation:isolate;display:grid;align-items:stretch;justify-self:center;grid-template-columns:repeat(5,1fr);gap:0;width:min(92%,430px);height:clamp(58px,16.5vw,74px);margin:22px 0 clamp(14px,3.3dvh,26px);padding-inline:2%}
@@ -1866,6 +1866,21 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #arrows footer button{font-size:12px}
  #arrows .ae-badge{font-size:10px}
 }
+/* Same thumb target and glyph on every game, retaining local theme colours. */
+main [id] button.gwp-back[aria-label]{width:44px;height:44px;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;border-radius:50%;box-sizing:border-box}
+main [id] button.gwp-back[aria-label] svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:none}
+#bb:not(.focus) .bar .gwp-back{display:none}
+#bb.focus .bar{grid-template-columns:44px 44px minmax(0,1fr) 44px 44px;gap:4px}
+#bb.focus .combo{min-width:0}
+#bb.focus .combo span{font-size:clamp(11px,3.6vw,16px)}
+#gwp-result[data-game=tic]{width:min(92vw,390px);height:fit-content;max-height:94dvh;border-radius:24px;border:1px solid #ae9cff66}
+#gwp-result[data-game=tic]::backdrop{background:#08071aba;backdrop-filter:blur(4px)}
+#gwp-result[data-game=tic] .gwr-header{padding-block:12px;min-height:52px}
+#gwp-result[data-game=tic] .gwr-content{padding:6px 18px 20px;gap:16px}
+#gwp-result .tic-marks{display:flex;align-items:center;justify-content:center;gap:4px}
+#gwp-result .tic-marks svg{width:min(26vw,14dvh,110px);height:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 10px currentColor)}
+#gwp-result .tic-marks .x{color:#4ff0ff}
+#gwp-result .tic-marks .o{color:#ff4fc8}
 </style><main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -1934,13 +1949,16 @@ function gwpResultIcon(kind){
  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('stroke-linecap','round');svg.setAttribute('aria-hidden','true');
  p.setAttribute('d',GWP_RESULT_ICONS[kind]||GWP_RESULT_ICONS.trophy);svg.append(p);return svg;
 }
-function showGameResult({game,title,stats,primary,onPrimary,onBack,onHeaderBack,color=0}){
+function showGameResult({game,title,stats,primary,onPrimary,onBack,marks,color=0}){
  document.getElementById('gwp-result')?.remove();
  const d=document.createElement('dialog');d.id='gwp-result';d.dataset.game=game;d.dataset.color=String(color);d.setAttribute('aria-labelledby','gwr-title');
  const header=document.createElement('div');header.className='gwr-header';header.textContent=GWP_RESULT_NAMES[game];
- const back=document.createElement('button');back.type='button';back.className='gwr-back';back.setAttribute('aria-label','Back');back.append(gwpResultIcon('back'));header.prepend(back);
+ const back=document.createElement('button');back.type='button';back.className='gwr-back gwp-back';back.setAttribute('aria-label','Back to games');back.innerHTML=backIcon;header.prepend(back);
  let art
- if(game==='snake'){
+ if(game==='tic'){
+  art=document.createElement('div');art.className='tic-marks';art.setAttribute('aria-hidden','true')
+  art.innerHTML=marks
+ }else if(game==='snake'){
   art=document.createElement('div');art.className='gwr-emblem';art.setAttribute('aria-hidden','true')
  }else{
   art=document.createElement('img');art.className='gwr-art';art.alt='';art.draggable=false;art.src=GWP_RESULT_ART[game+(game==='ludo'&&color?color:'')]||GWP_RESULT_ART[game];
@@ -1958,16 +1976,28 @@ function showGameResult({game,title,stats,primary,onPrimary,onBack,onHeaderBack,
  const action=(label,style,fn)=>{const b=document.createElement('button');b.type='button';b.className='gwr-action '+style;b.textContent=label;b.onclick=()=>finish(fn);actions.append(b);return b};
  let finished=false;
  function finish(fn){if(finished)return;finished=true;if(d.open)d.close();d.remove();fn()}
- const goBack=onHeaderBack||onBack;
- back.onclick=()=>finish(goBack);
+ back.onclick=()=>finish(onBack);
  const again=action(primary,'primary-result',onPrimary);action('All games','secondary-result',onBack);
  content.append(heading,metrics,actions);d.append(header,art,content);
- d.addEventListener('cancel',e=>{e.preventDefault();finish(goBack)});
+ d.addEventListener('cancel',e=>{e.preventDefault();finish(onBack)});
  main.append(d);d.showModal();again.focus({preventScroll:true});return d;
 }
 
+const backIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'
+function backButton(classes){
+ return `<button type="button" class="${classes} gwp-back" aria-label="Back to games">${backIcon}</button>`
+}
+let returningHome=false
 function home(){
  if(inApp()){try{MiniPlayApp.exit();return}catch{}}
+ // Consume the game entry, so repeated visits never stack duplicate home pages.
+ if(history.state?.gwpGame && location.hash){
+  if(!returningHome){returningHome=true;history.back()}
+  return
+ }
+ renderHome()
+}
+function renderHome(){
  reset();main.innerHTML='<header><h1 class="gwp-brand gwp-home-brand">'+(/^https?:$/.test(location.protocol)?'<img class="gwp-brand-icon" src="./icons/icon-192.png?v=2" alt="" width="36" height="36">':'')+'<span>Game<span style="color:#b79aff">WePlay</span></span></h1><small>'+games.length+' games</small></header><div data-gwp-install hidden></div><div class=list></div>'
  games.forEach(([name,icon,type],i)=>{
  let b=btn(main.lastChild,'',()=>play(i));b.className='card';b.style.setProperty('--c',icon===arrowLogo?'#234e99':['#424786','#245f51','#8f5228','#793e75','#903e58'][i%5])
@@ -1980,6 +2010,10 @@ function home(){
  window.GameWePlayPWA?.mount()
 }
 function play(i,m=0){
+ if(!inApp() && !location.hash){
+  const slug=Object.keys(gameSlugs).find(key=>gameSlugs[key]===i)
+  history.pushState({gwpGame:slug},'','#'+slug)
+ }
  reset();current=i;mode=m;let [name,,,hint,start]=games[i]
  if(start===ludo||start===merge||start===snake||start===puzzle||start===tic||start===memory||start===mines||start===brick||start===reaction||start===tap||start===snakesAndLadders||start===arrowEscape)return start()
  main.innerHTML='<header><button onclick="home()">‹ Home</button><h2>'+name+'</h2><button onclick="play(current,mode)">Retry</button></header><p>'+hint+'</p><div id=status>Ready</div><div id=area></div><footer></footer>'
@@ -2026,7 +2060,7 @@ function memory(){
  const SIZES=[[4,3],[4,4],[4,5],[6,6]]
  const CHEER=['Great job! Keep matching!','Nice match!','Sharp memory!','Well spotted!','You got it!']
  main.innerHTML=`<div id="mem"><section>
-  <div class="top"><button class="glass home-b">${svg('home','fill')}Home</button>
+  <div class="top">${backButton('glass home-b')}
    <h1>${svg('rays','rays','0 0 44 14')}Memory Match</h1>
    <button class="glass retry">${svg('retry')}Retry</button></div>
   <p class="sub">${svg('dash')}Tap two cards to find matching pairs.${svg('dash')}</p>
@@ -2164,7 +2198,7 @@ function memory(){
     <div class="row">${[['Time',timeL.textContent],['Moves',moves],['Best time',bestL.textContent],['Streak',store.streak]].map(([label,val])=>'<div><small>'+label+'</small><b>'+val+'</b></div>').join('')}</div>
     <button class="again">Play Again</button><button class="plain">All Games</button>`
    dialog.querySelector('.again').onclick=()=>setup(true)
-   dialog.querySelector('.plain').onclick=()=>{cleanup();home()}
+   dialog.querySelector('.plain').onclick=home
    dialog.showModal()
    victory(dialog)
   },580)
@@ -2198,12 +2232,13 @@ function memory(){
   setTimeout(()=>{free.forEach(j=>cards[j].querySelector('.front span').textContent=EMOJI[deck[j]]);box.classList.remove('mix')},260)
   say('Cards shuffled. Stay sharp!','','🔀')
  }
+ leaveGame=cleanup
  function cleanup(){clearInterval(tick);clearTimeout(flipBack);ro.disconnect()}
  document.onvisibilitychange=()=>{
   if(!started||done)return
   if(document.hidden)elapsed+=performance.now()-startAt;else startAt=performance.now()
  }
- find('.home-b').onclick=()=>{cleanup();home()}
+ find('.home-b').onclick=home
  find('.retry').onclick=()=>setup(false)
  find('.ng').onclick=()=>setup(true)
  hintB.onclick=hint
@@ -2240,7 +2275,7 @@ function puzzle(){
  }
  const svg=(d,c)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(c?' class="'+c+'"':'')+'><path d="'+I[d]+'"/></svg>'
  main.innerHTML=`<div id="puzzle"><section>
-  <div class="top"><button class="round" aria-label="Back to games">${svg('back')}</button><button class="round" aria-label="Home">${svg('home')}</button>
+  <div class="top">${backButton('round')}
    <span class="gap"></span><button class="round info" aria-label="How to play">${svg('info')}</button></div>
   <div class="title">${svg('spark','fill spark a')}${svg('spark','fill spark b')}${svg('spark','fill spark c')}
    <h1>${svg('piece','fill')}<span>Number <em>Puzzle</em></span></h1></div>
@@ -2460,11 +2495,11 @@ function puzzle(){
   const d={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,w:0,d:1,s:2,a:3}[e.key]
   if(d!=null){e.preventDefault();slide(d)}
  }
+ leaveGame=cleanup
  function cleanup(){clearInterval(tick);clearTimeout(hintTimer);window.removeEventListener('keydown',onKey);ro.disconnect()}
  window.addEventListener('keydown',onKey)
  document.onvisibilitychange=()=>{if(document.hidden)pause()}
- const [back,homeBtn]=root.querySelectorAll('.top .round')
- back.onclick=homeBtn.onclick=()=>{cleanup();home()}
+ find('.gwp-back').onclick=home
  find('.info').onclick=info
  find('.retry').onclick=newGame
  find('.bulb').onclick=hint
@@ -2510,7 +2545,7 @@ function tic(){
    <div class="coins"><i>$</i><span></span><button aria-label="About coins">${svg('plus')}</button></div></nav>
   <div class="wrap">
    <div class="head">
-    <div class="l"><button class="pill glass home-link">${svg('back')}<span>Home</span></button>
+    <div class="l">${backButton('pill glass home-link')}
      <div class="coins"><i>$</i><span></span><button aria-label="About coins">${svg('plus')}</button></div></div>
     <div class="title">${svg('crown','fill crown')}${svg('x','deco x1')}${svg('o','deco o1')}${svg('x','deco x2')}${svg('o','deco o2')}
      <h1>Tic Tac <em>Toe</em></h1><p class="status" aria-live="polite">Get three in a row to win!</p></div>
@@ -2689,12 +2724,11 @@ function tic(){
   stopMusic()
   if(who==='O'&&cpu()){beep(300,.18,'sawtooth',.03);beep(220,.25,'sawtooth',.03,.15)}
   else if(!who)beep(400,.15,'sine',.04)
-  if(who&&(!cpu()||who==='X')){
-   const result=showGameResult({game:'tic',title:cpu()?'You win!':'Player '+who+' wins!',
-    stats:[['trophy',cpu()?'Wins':who+' wins',cpu()?s.w:sc[who==='X'?0:1]],['games','Games',s.games]],
-    primary:'Play again',onPrimary:startRound,onBack:()=>{cleanup();home()}})
-   music.victory(result)
-  }
+  const title=!who?'Draw':!cpu()?'Player '+who+' wins!':who==='X'?'You win! (X)':'Computer wins (O)'
+  const result=showGameResult({game:'tic',title,marks:who==='X'?markX:who==='O'?markO:markX+markO,
+   stats:[['games',cpu()?'You · X':'Player X',sc[0]],['games',cpu()?'Computer · O':'Player O',sc[1]]],
+   primary:'Play again',onPrimary:startRound,onBack:home})
+  if(who&&(!cpu()||who==='X'))music.victory(result)
  }
  function clearHint(){clearTimeout(hintTimer);cells.forEach(c=>c.classList.remove('hint'))}
  function hint(){
@@ -2750,12 +2784,13 @@ function tic(){
    <table><tr><th>Result</th><th>Coins</th></tr>${LEVELS.map((l,k)=>`<tr><td>Win on ${l}</td><td>+${PRIZE[k]}</td></tr>`).join('')}<tr><td>Draw</td><td>+${DRAW_PRIZE}</td></tr><tr><td>Achievement</td><td>+${BADGE_PRIZE}</td></tr></table>
    <button class="btn" style="margin-top:12px" data-close>Got it</button>`)
  }
+ leaveGame=cleanup
  function cleanup(){clearTimeout(aiTimer);clearTimeout(hintTimer)}
  cells.forEach((c,i)=>c.onclick=()=>{
   if(over){if(performance.now()-overAt>700)startRound();return}
   if(!busy&&!(cpu()&&turn==='O'))place(i)
  })
- all('.home-link').forEach(e=>e.onclick=()=>{cleanup();home()})
+ all('.home-link').forEach(e=>e.onclick=home)
  find('nav .on').onclick=()=>root.scrollTo({top:0,behavior:'smooth'})
  all('.lb').forEach(e=>e.onclick=statsDialog)
  find('.prof').onclick=profileDialog
@@ -2836,7 +2871,7 @@ function reaction(){
   stopMusic()
   clearT();view='menu';run=null;dialog.open&&dialog.close()
   sec.className='menu'
-  sec.innerHTML=`<div class="top"><button class="ic back" aria-label="Back to games">${svg('back')}</button><h1>Reaction <span>Test</span></h1>
+  sec.innerHTML=`<div class="top">${backButton('ic back')}<h1>Reaction <span>Test</span></h1>
    <button class="ic snd" aria-label="${S.sound?'Sound on':'Sound off'}" aria-pressed="${S.sound}">${svg(S.sound?'sound':'mute')}</button></div>
   ${arcadeBest('Best reaction',S.bestRound?S.bestRound+' ms':'—')}
   <button class="hero" aria-label="Start reaction test"><svg viewBox="0 0 140 140" aria-hidden="true">
@@ -2845,7 +2880,7 @@ function reaction(){
   <div class="modes" role="radiogroup" aria-label="Game mode">${Object.entries(MODES).map(([k,m])=>`<button class="mode${k===S.mode?' on':''}" role="radio" aria-checked="${k===S.mode}" data-m="${k}">
    <span class="e">${m.icon}</span><b>${k==='rush'?'Target':k==='daily'?'Daily':m.name}</b></button>`).join('')}</div>
   <button class="go">${svg('play','fill')}Start</button>`
-  sec.querySelector('.back').onclick=goHome
+  sec.querySelector('.back').onclick=home
   sec.querySelector('.snd').onclick=e=>{S.sound=!S.sound;if(!S.sound)stopMusic();save();const b=e.currentTarget;b.innerHTML=svg(S.sound?'sound':'mute');b.setAttribute('aria-pressed',S.sound);b.setAttribute('aria-label',S.sound?'Sound on':'Sound off');tone(660,.08,'triangle',.04)}
   sec.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();sec.querySelectorAll('.mode').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})})
   sec.querySelector('.hero').onclick=sec.querySelector('.go').onclick=()=>{audio();startRun(S.mode)}
@@ -2869,7 +2904,7 @@ function reaction(){
   run={mode,n,i:0,times:[],falses:0,miss:0,dodged:0,mistakes:0,state:'idle',goAt:0,tok:0,rng,paused:false,retry:false,delays:Array.from({length:n},()=>1300+Math.floor(rng()*2700))}
   view='play';sec.className='play '+mode
   const classic=mode==='classic'||daily
-  sec.innerHTML=`<div class="top"><button class="ic back" aria-label="Quit to modes">${svg('back')}</button><h1 class="ttl"></h1><button class="ic pz" aria-label="Pause">${svg('pause')}</button></div>
+  sec.innerHTML=`<div class="top">${backButton('ic back')}<h1 class="ttl"></h1><button class="ic pz" aria-label="Pause">${svg('pause')}</button></div>
    <div class="prog${classic?'':' bar'}" aria-hidden="true">${classic?'<i></i>'.repeat(n):'<i></i>'}</div>
    <div class="stagewrap"><div class="panel" tabindex="0" role="button" aria-label="Reaction panel" aria-live="assertive"></div>
     <div class="pause" hidden><div class="box"><h2>Paused</h2><button class="primary resume">${svg('play','fill')}Resume</button>
@@ -2877,12 +2912,12 @@ function reaction(){
    ${classic?'':'<div class="hud"><div><span></span><b></b></div><div><span></span><b></b></div><div><span></span><b></b></div></div>'}`
   pEl=sec.querySelector('.panel')
   pEl.onpointerdown=e=>{if(e.button>0)return;e.preventDefault();tap(stamp(e),{x:e.clientX,y:e.clientY})}
-  sec.querySelector('.back').onclick=menu
+  sec.querySelector('.back').onclick=home
   sec.querySelector('.pz').onclick=()=>run.paused?resume():pause()
   sec.querySelector('.resume').onclick=resume
   sec.querySelector('.restart').onclick=()=>startRun(mode)
   sec.querySelector('.modes-b').onclick=menu
-  sec.querySelector('.home-b').onclick=goHome
+  sec.querySelector('.home-b').onclick=home
   bars();music.intro(next)
  }
  function panel(cls,html){pEl.className='panel '+cls;pEl.innerHTML=html}
@@ -3045,7 +3080,7 @@ function reaction(){
    :m==='trap'?'Score = average hit + 100 ms per mistake':m==='daily'?`Today's best: ${S.daily.best??'—'} ms · 🔥 Streak ${streakNow()}`:''
   const rows=[[RANKS[0],`&lt; ${L[0]} ms`],[RANKS[1],`${L[0]}–${L[1]}`],[RANKS[2],`${L[1]}–${L[2]}`],[RANKS[3],`&gt; ${L[2]}`]]
   sec.className='results '+m
-  sec.innerHTML=`<div class="top"><button class="ic back" aria-label="Back to modes">${svg('back')}</button><h1>Results</h1><button class="ic again2" aria-label="Play again">${svg('retry')}</button></div>
+  sec.innerHTML=`<div class="top">${backButton('ic back')}<h1>Results</h1><button class="ic again2" aria-label="Play again">${svg('retry')}</button></div>
   <div class="sum">${nb?'<span class="nb">NEW BEST!</span>':''}<div class="rank">${e}</div><h2>${title}</h2>
    <p>${MODES[m].icon} ${MODES[m].name}${score!=null?' · '+(m==='rush'||m==='trap'?'Score ':'Average ')+score+' ms':''}</p><p>${cmp}</p>
    <div class="g2">${g.map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>${line?`<p class="note">${line}</p>`:''}</div>
@@ -3054,7 +3089,7 @@ function reaction(){
   <div class="btns"><button class="primary again">${svg('play','fill')}Play Again</button><button class="plain share">📤 Share</button></div>
   <div class="btns"><button class="plain modes-b">Change Mode</button><button class="plain stats">📊 Stats</button></div>`
   bars()
-  sec.querySelector('.back').onclick=menu;sec.querySelector('.modes-b').onclick=menu
+  sec.querySelector('.back').onclick=home;sec.querySelector('.modes-b').onclick=menu
   sec.querySelector('.again').onclick=sec.querySelector('.again2').onclick=()=>startRun(m)
   sec.querySelector('.stats').onclick=statsDlg
   sec.querySelector('.share').onclick=()=>share(score==null?`I just played ${MODES[m].name} on Reaction Test. Can you beat my reflexes?`
@@ -3088,18 +3123,18 @@ function reaction(){
  function onHide(){if(!root.isConnected)return cleanup();if(document.hidden)pause()}
  function onBlur(){if(!root.isConnected)return cleanup();pause()}
  window.addEventListener('keydown',onKey);document.addEventListener('visibilitychange',onHide);window.addEventListener('blur',onBlur)
+ leaveGame=cleanup
  function cleanup(){
   if(gone)return;gone=true;clearT();clearTimeout(toastT)
   window.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onHide);window.removeEventListener('blur',onBlur)
  }
- function goHome(){cleanup();home()}
  menu()
 }
 function merge(){
  const key='miniplay.2048.v1'
  const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'
  main.innerHTML=`<div id="tiles"><section>
-  <header><button aria-label="Back to games">${icon('M20 12H4m7-7-7 7 7 7')}</button>
+  <header>${backButton('')}
    <h1 aria-label="2048"><span>2</span><span>0</span><span>4</span><span>8</span></h1>
    <button class="sound"></button></header>
   <div class="scores"><div><small>Score</small><strong aria-live="polite"></strong></div><div><small>Best</small><strong></strong></div></div>
@@ -3332,7 +3367,7 @@ function mines(){
   LEVELS.push([side,Math.round(side*side*(.15+i*.0012))])
  }
  main.innerHTML=`<div id="mine"><section>
-  <div class="top"><button class="glass home-b">${svg('back')}Home</button><h1>Minesweeper</h1><button class="glass retry">Retry</button></div>
+  <div class="top">${backButton('glass home-b')}<h1>Minesweeper</h1><button class="glass retry">Retry</button></div>
   <p class="sub">Reveal safe tiles. Use flag mode to mark mines.</p>
   <div class="stats"><div class="glass ml">${bombIcon}<span><small>Mines Left</small><b>0</b></span></div>
    <div class="glass tm">${svg('time')}<span><small>Time</small><b>00:00</b></span></div>
@@ -3572,6 +3607,7 @@ function mines(){
   if(wrong==null)setTimeout(()=>{if(root.isConnected&&tiles[target]===tile&&state==='play'&&!flags.has(target)&&!opened.has(target)){snapshot();reveal(target)}},700)
   setTimeout(()=>tile.classList.remove('hint'),1900)
  }
+ leaveGame=cleanup
  function cleanup(){clearInterval(tick);clearTimeout(winTimer);ro.disconnect()}
  function syncClock(){
   const suspend=document.hidden||dialog.open
@@ -3580,7 +3616,7 @@ function mines(){
   paused=suspend
  }
  document.onvisibilitychange=syncClock
- find('.home-b').onclick=()=>{cleanup();home()}
+ find('.home-b').onclick=home
  find('.retry').onclick=()=>setup(false)
  find('.ng').onclick=()=>setup(true)
  find('.rv').onclick=()=>{flagMode=false;hud();status()}
@@ -3638,14 +3674,14 @@ function tap(){
   stopRun();view='menu';dialog.open&&dialog.close()
   const k=S.mode+'-'+S.diff
   sec.className='menu'
-  sec.innerHTML=`<div class="top"><button class="ic back" aria-label="Back to games">${svg('back')}</button><h1>Tap <span>Challenge</span></h1>
+  sec.innerHTML=`<div class="top">${backButton('ic back')}<h1>Tap <span>Challenge</span></h1>
    <button class="ic snd" aria-label="${S.sound?'Sound on':'Sound off'}" aria-pressed="${S.sound}">${svg(S.sound?'sound':'mute')}</button></div>
   ${arcadeBest('Best score',S.best[k]?fmt(S.best[k]):'—')}
   <button class="hero" aria-label="Start tap challenge"><span></span></button>
   <div class="modes" role="radiogroup" aria-label="Game mode">${Object.entries(MODES).map(([m,o])=>`<button class="mode${m===S.mode?' on':''}" role="radio" aria-checked="${m===S.mode}" data-m="${m}"><span class="e">${o.icon}</span><b>${o.name}</b></button>`).join('')}</div>
   <div class="seg" role="radiogroup" aria-label="Difficulty">${Object.entries(DIFF).map(([d,o])=>`<button role="radio" aria-checked="${d===S.diff}" data-d="${d}">${o.name}</button>`).join('')}</div>
   <button class="go">${svg('play','fill')}Start</button>`
-  sec.querySelector('.back').onclick=goHome
+  sec.querySelector('.back').onclick=home
   sec.querySelector('.snd').onclick=e=>{S.sound=!S.sound;if(!S.sound)stopMusic();save();const b=e.currentTarget;b.innerHTML=svg(S.sound?'sound':'mute');b.setAttribute('aria-pressed',S.sound);b.setAttribute('aria-label',S.sound?'Sound on':'Sound off');tone(660,.08,'triangle',.04)}
   sec.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();menu();sec.querySelector(`.mode[data-m="${S.mode}"]`).focus({preventScroll:true})})
   sec.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.diff=b.dataset.d;save();menu();sec.querySelector(`[data-d="${S.diff}"]`).focus({preventScroll:true})})
@@ -3666,7 +3702,7 @@ function tap(){
   run={mode,diff,timed,score:0,combo:0,maxCombo:0,hits:0,misses:0,bombsHit:0,bombsDodged:0,gold:0,expired:0,lives:3,level:1,
    timeLeft:GAME_MS,elapsed:0,slow:0,targets:[],spawnIn:0,hitMs:[],state:'count',count:3000,paused:false,frenzy:false,lastSec:99}
   view='play';sec.className='play '+mode;cache={}
-  sec.innerHTML=`<div class="top"><button class="ic back" aria-label="Quit to modes">${svg('back')}</button>
+  sec.innerHTML=`<div class="top">${backButton('ic back')}
     <div class="hud"><div>Score<b></b></div><div>${timed?'Time':'Lives'}<b${timed?'':' class="hearts"'}></b></div><div>Combo<b></b></div></div>
     <button class="ic pz" aria-label="Pause">${svg('pause')}</button></div>
    <div class="fieldwrap"><div class="field" aria-label="Target field"><div class="count"></div><div class="banner"></div><div class="chip" hidden></div></div>
@@ -3675,11 +3711,11 @@ function tap(){
   field=sec.querySelector('.field')
   field.onpointerdown=onDown
   ro&&ro.disconnect();ro=new ResizeObserver(()=>{fw=field.clientWidth;fh=field.clientHeight});ro.observe(field);fw=field.clientWidth;fh=field.clientHeight
-  sec.querySelector('.back').onclick=menu
+  sec.querySelector('.back').onclick=home
   sec.querySelector('.pz').onclick=()=>run.paused?resume():pause()
   sec.querySelector('.resume').onclick=resume
   sec.querySelector('.restart').onclick=startRun
-  sec.querySelector('.home-b').onclick=goHome
+  sec.querySelector('.home-b').onclick=home
   hud()
   music.intro(animated=>{
    // The animated opening replaces the countdown. No targets spawn under it.
@@ -3839,14 +3875,14 @@ function tap(){
   const line=nb?(prev==null?'First score saved!':`${fmt(r.score-prev)} more than your best`):`Best: ${fmt(prev??0)}`
   const g=[['Hits',r.hits],['Accuracy',a+'%'],['Max combo','×'+r.maxCombo],['Avg hit speed',r.hitMs.length?avg+' ms':'—'],['Gold targets',r.gold],['Bombs dodged',r.bombsDodged]]
   sec.className='results'
-  sec.innerHTML=`<div class="top"><button class="ic back" aria-label="Back to modes">${svg('back')}</button><h1>${title}</h1><button class="ic again2" aria-label="Play again">${svg('retry')}</button></div>
+  sec.innerHTML=`<div class="top">${backButton('ic back')}<h1>${title}</h1><button class="ic again2" aria-label="Play again">${svg('retry')}</button></div>
   <div class="sum">${nb?'<span class="nb">NEW BEST!</span>':''}<div class="stars" aria-label="${stars} of 3 stars">${[0,1,2].map(i=>`<span class="${i<stars?'on':''}">★</span>`).join('')}</div>
    <h2>${fmt(r.score)}</h2><p>${M.icon} ${M.name} · ${DIFF[r.diff].name}${r.mode==='survival'?' · Level '+r.level:''} · ${line}</p>
    <div class="g2">${g.map(([x,y])=>`<div>${x}<b>${y}</b></div>`).join('')}</div></div>
   <p class="tip">★ ${fmt(M.stars[0])} · ★★ ${fmt(M.stars[1])} · ★★★ ${fmt(M.stars[2])} points</p>
   <div class="btns"><button class="primary again">${svg('play','fill')}Play Again</button><button class="plain share">📤 Share</button></div>
   <div class="btns"><button class="plain modes-b">Change Mode</button><button class="plain stats">📊 Stats</button></div>`
-  sec.querySelector('.back').onclick=sec.querySelector('.modes-b').onclick=menu
+  sec.querySelector('.back').onclick=home;sec.querySelector('.modes-b').onclick=menu
   sec.querySelector('.again').onclick=sec.querySelector('.again2').onclick=startRun
   sec.querySelector('.stats').onclick=statsDlg
   sec.querySelector('.share').onclick=()=>share(`🎯 I scored ${fmt(r.score)} in Tap Challenge (${M.name}, ${DIFF[r.diff].name})${stars?' '+'⭐'.repeat(stars):''}! Can you beat me?`)
@@ -3880,11 +3916,11 @@ function tap(){
  function onHide(){if(!root.isConnected)return cleanup();if(document.hidden)pause()}
  function onBlur(){if(!root.isConnected)return cleanup();pause()}
  window.addEventListener('keydown',onKey);document.addEventListener('visibilitychange',onHide);window.addEventListener('blur',onBlur)
+ leaveGame=cleanup
  function cleanup(){
   if(gone)return;gone=true;stopRun();clearTimeout(toastT)
   window.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onHide);window.removeEventListener('blur',onBlur)
  }
- function goHome(){cleanup();home()}
  menu()
 }
 function canvas(size){let c=document.createElement('canvas');c.width=c.height=size;area.append(c);return c.getContext('2d')}
@@ -3920,7 +3956,7 @@ function snake(){
  function store(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch{}}
 
  main.innerHTML=`<div id="snake" tabindex="-1" data-state="menu"><section>
-<header><button class="icon back" aria-label="Back to games">${svg(ICON.back)}</button><h1>Snake<b>3D</b></h1>
+<header>${backButton('icon back')}<h1>Snake<b>3D</b></h1>
 <div class="hud"><div class="pill"><i>🍎</i><div><small>Score</small><strong class="score" aria-live="polite">0</strong></div></div>
 <div class="pill time"><i>⏱️</i><div><small>Time</small><strong>60</strong></div></div>
 <div class="pill"><i>🏆</i><div><small>Best</small><strong class="best">0</strong></div></div></div>
@@ -4165,7 +4201,7 @@ function snake(){
   store();bestEl.textContent=cfg.best[cfg.mode]
   const title=isBest?'New high score!':kind==='time'?"Time's up!":kind==='win'?'Board cleared!':'Game over'
   const result=showGameResult({game:'snake',title,stats:[['trophy','Score',score],['bars','Best',cfg.best[cfg.mode]]],
-   primary:'Play again',onPrimary:()=>{ready();setState('ready')},onBack:()=>{cleanup();home()},onHeaderBack:toMenu})
+   primary:'Play again',onPrimary:()=>{ready();setState('ready')},onBack:home})
   result.dataset.theme=cfg.theme
   const emblem=result.querySelector('.gwr-emblem')
   if(isBest)emblem.classList.add('record')
@@ -4714,13 +4750,14 @@ function snake(){
  root.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{cfg.skin=+b.dataset.skin;dropCache();store();syncMenu();sfx.click()})
  $('.arrows').onclick=()=>{cfg.pad=!cfg.pad;store();syncMenu()}
  $('.go').onclick=()=>{audio();ready(false);setState('ready')}
- $('.back').onclick=()=>state==='menu'?home():toMenu
+ $('.back').onclick=home
  soundBtn.onclick=()=>{cfg.muted=!cfg.muted;if(cfg.muted)stopMusic();store();showSound();sfx.click()}
  pauseBtn.onclick=()=>state==='pause'?resume():pause()
  const onHide=()=>{if(document.hidden)pause()}
  document.addEventListener('visibilitychange',onHide)
  window.addEventListener('keydown',onKey)
  const ro=new ResizeObserver(fit);ro.observe(stage);ro.observe(root)
+ leaveGame=cleanup
  function cleanup(){cancelAnimationFrame(raf);window.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onHide);ro.disconnect()}
 
  $('.theme').onclick=()=>{cfg.theme=cfg.theme==='light'?'dark':'light';store();showTheme();fit()}
@@ -5049,12 +5086,12 @@ function brick(){
   shield:'A barrier under the paddle saves one falling ball.',laser:'Paddle fires lasers automatically for 10 seconds.',double:'All points count double for 15 seconds, combos included.'}
  const PCOL={multi:'#ffffff',wide:'#55e5c0',slow:'#7ab8ff',life:'#fb618d',fire:'#ff8a3d',shield:'#5ad1ff',laser:'#ff5a6e',double:'#ffc557'}
  main.innerHTML=`<div id="bb"><section>
-  <div class="top"><button class="pane home-b">${svg('home')}Home</button><h1>Brick Breaker</h1><button class="pane retry">${svg('retry')}Retry</button></div>
+  <div class="top">${backButton('pane home-b')}<h1>Brick Breaker</h1><button class="pane retry">${svg('retry')}Retry</button></div>
   <p class="sub">${fine?'Click to launch. Move the mouse or use ← → to steer.':'Tap to launch. Drag to move the paddle.'}</p>
   <div class="hud" aria-live="polite"><div class="lv"><small>${svg('heart','fill')}Lives</small><b>3</b></div>
    <div class="sc"><small>${svg('star','fill')}Score</small><b>0</b></div><div class="lvl"><small>${svg('bars','fill')}Level</small><b>1</b></div></div>
   <div class="arena">
-   <div class="bar"><button class="pane icon snd" aria-label="Sound" aria-pressed="true">${svg('sound','on')}${svg('mute','off')}</button>
+   <div class="bar">${backButton('pane icon')}<button class="pane icon snd" aria-label="Sound" aria-pressed="true">${svg('sound','on')}${svg('mute','off')}</button>
     <div class="combo dim"><span>Combo ×1</span><div class="meter" role="progressbar" aria-label="Combo" aria-valuemin="0" aria-valuemax="${C.comboCap}"><i></i></div></div>
     <button class="pane icon fs" aria-label="Full screen" aria-pressed="false">${svg('full','on')}${svg('shrink','off')}</button>
     <button class="pane icon pz" aria-label="Pause">${svg('pause')}</button></div>
@@ -5201,7 +5238,7 @@ function brick(){
   else over.innerHTML=''
   const r=over.querySelector('.resume');if(r)r.onclick=()=>resume()
   const on=(c,f)=>{const b=over.querySelector(c);if(b)b.onclick=f}
-  on('.m-retry',retry);on('.m-new',confirmNew);on('.m-home',goHome)
+  on('.m-retry',retry);on('.m-new',confirmNew);on('.m-home',home)
   on('.m-full',()=>{focused()?exitFull():enterFull();overlay()})
   const a=over.querySelector('.again');if(a)a.onclick=()=>startRun()
  }
@@ -5227,7 +5264,7 @@ function brick(){
  }
  function levelResult(){
   const next=()=>{g.startLevel(g.level+1,g.score,g.lives,g.streak);checkpoint();sync(true)}
-  const result=showGameResult({game:'brick',title:'Level complete!',stats:[['level','Level',g.level],['trophy','Score',g.score]],primary:'Next level',onPrimary:next,onBack:goHome})
+  const result=showGameResult({game:'brick',title:'Level complete!',stats:[['level','Level',g.level],['trophy','Score',g.score]],primary:'Next level',onPrimary:next,onBack:home})
   music.victory(result)
  }
  function gameOver(){
@@ -5343,7 +5380,7 @@ function brick(){
  document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs)
  fsBtn.onclick=()=>focused()?exitFull():enterFull()
  function retry(){dialog.open&&dialog.close();welcome=false;g.retry();checkpoint();sync(true)}
- function goHome(){cleanup();home()}
+ leaveGame=cleanup
  function cleanup(){
   if(gone)return;gone=true;cancelAnimationFrame(raf);ro.disconnect()
   document.removeEventListener('fullscreenchange',onFs);document.removeEventListener('webkitfullscreenchange',onFs)
@@ -5353,7 +5390,7 @@ function brick(){
   if(g.state==='playing')g.pause()
   checkpoint()
  }
- find('.home-b').onclick=goHome
+ root.querySelectorAll('.gwp-back').forEach(b=>b.onclick=home)
  find('.retry').onclick=retry
  find('.ng').onclick=confirmNew
  pzBtn.onclick=pzTop.onclick=togglePause
@@ -6554,7 +6591,7 @@ function winEffect(game,result){
  }else if(game==='brick'||game==='tic'){
   for(let i=0;i<20;i++){
    const a=i*Math.PI/10,x=w*.5,y=h*.26,dx=Math.cos(a)*w*.43,dy=Math.sin(a)*h*.19,c=colors[i%5]
-   const mark=game==='tic'?(i%2?'×':'○'):''
+   const mark=game==='tic'?'✦':''
    const style=game==='brick'?'width:25px;height:12px;border-radius:3px;background:'+c+';box-shadow:inset 0 -3px #0003':
     'font-size:30px;color:'+(i%2?'#ff699d':'#57ddff')+';text-shadow:0 0 10px '+c
    const spin=game==='brick'?330:90
@@ -6972,15 +7009,15 @@ function snakesAndLadders(){
  for(const k of range(4))if(!colors.includes(k))colors.push(k)
  const find=s=>main.querySelector('#climb '+s)
  const soundButton='<button class="icon sound"></button>'
- function layout(style,body,back){
+ function layout(style,body){
   reset()
   const lobby=style==='lobby'
   main.innerHTML=`<div id="climb"><div class="shell ${style}"><header>
-    <button class="icon back" aria-label="Back">${icon('back')}</button>
+    ${backButton('icon back')}
     <h1 class="${lobby?'lobby':'match'}-title">${lobby?'Snakes <br><span>&amp;</span> Ladders':'Snakes &amp; Ladders'}</h1>${soundButton}
     ${lobby?'':`<button class="icon pause" aria-label="Pause">${icon('pause')}</button><div class="players"></div>`}
    </header>${body}</div><dialog aria-labelledby="climbTitle"></dialog></div>`
-  find('.back').onclick=back
+  find('.back').onclick=home
   const sound=find('.sound')
   function showMute(){
    sound.innerHTML=icon(muted?'mute':'sound')
@@ -7021,7 +7058,7 @@ function snakesAndLadders(){
    <div class="row modes" role="group" aria-label="Game mode"><button>${icon('monitor')} Computer</button><button>${icon('people')} Pass &amp; Play</button></div>
    <div class="choices"></div>
    <button class="primary play">${icon('play')} Play</button>
-   <button class="rules">${icon('help')} How to play</button></div>`,home)
+   <button class="rules">${icon('help')} How to play</button></div>`)
   const modes=find('.modes').children,choices=find('.choices')
   if(saved){
    find('.shell').classList.add('saved')
@@ -7092,7 +7129,7 @@ function snakesAndLadders(){
     <div class="turn"><bdi></bdi></div>
     <button class="pad" aria-label="Roll die" title="Tap to roll the die" disabled><canvas aria-hidden="true"></canvas></button>
     <div class="hint" role="status"></div>
-   </div>`,pause)
+   </div>`)
   const track=find('.track'),hint=find('.hint'),pad=find('.pad'),cube=pad.firstChild,box=find('dialog')
   const routes=climbBoardRoutes();let head=()=>{},fx=null
   try{head=drawLadderBoard(find('.surface'),routes).head}catch{fallbackClimbBoard(track,routes)}
@@ -7104,6 +7141,7 @@ function snakesAndLadders(){
   const observer=new MutationObserver(()=>{if(!track.isConnected)dispose()})
   observer.observe(main,{childList:true})
   window.addEventListener('pagehide',persist)
+  leaveGame=()=>{persist();dispose()}
   function dispose(){if(disposed)return;disposed=true;observer.disconnect();window.removeEventListener('pagehide',persist)}
   function save(){
    if(!active()||over)return
@@ -7274,7 +7312,7 @@ function snakesAndLadders(){
    links.append('•')
    btn(links,'All games',home)
    result.append(links)
-   result.oncancel=e=>{e.preventDefault();snakesAndLadders()}
+   result.oncancel=e=>{e.preventDefault();home()}
    const body=result.querySelector('tbody')
    for(const p of a){
     const row=body.insertRow();row.style.cssText=paint(p.color)
@@ -7380,7 +7418,7 @@ function ludo(match){
   return typeof name==='string'?name.trim().replace(/\s+/g,' ').slice(0,nameLimit):''
  }):[]
  const boardArt=ludoBoard(colors,ring,safe,starts)
- const header=`<div class="tools"><button class="icon back" aria-label="Back">${icon('back')}</button>${logo}<button class="icon audio"></button></div>`
+ const header=`<div class="tools">${backButton('icon back')}${logo}<button class="icon audio"></button></div>`
  main.innerHTML=`<div id="ludo"><section class="table">${header}</section><dialog aria-labelledby="sheet-title"></dialog></div>`
  const root=main.firstElementChild,find=s=>root.querySelector(s)
  const table=find('.table'),sheet=find('dialog'),audio=find('.audio')
@@ -7543,7 +7581,8 @@ function ludo(match){
   btn(sheet,'Resume',()=>{unlock();sheet.close()}).className='gold'
   btn(sheet,stored?'Save & exit':'Leave match',()=>play(0)).className='option'
  }
- find('.pause').onclick=find('.back').onclick=pause
+ find('.pause').onclick=pause
+ find('.back').onclick=home
  document.onvisibilitychange=()=>{if(document.hidden&&phase!=='won')pause()}
  find('.help').onclick=()=>{
   sheetTitle('How to play')
@@ -7904,7 +7943,7 @@ function ludo(match){
   const elapsed=matchStarted==null?null:Math.max(0,Math.floor((Date.now()-matchStarted)/1000));
   const elapsedText=elapsed==null?'—':String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0')
   const result=showGameResult({game:'ludo',color,title:winner+' wins!',stats:[['pawn','Pieces home',pieces[turn].filter(n=>n===56).length+'/4'],['time','Match time',elapsedText]],
-   primary:'Play again',onPrimary:()=>openMatch({mode,difficulty,first,playerNames}),onBack:home,onHeaderBack:()=>play(0)})
+   primary:'Play again',onPrimary:()=>openMatch({mode,difficulty,first,playerNames}),onBack:home})
   if(!bot())music.victory(result)
  }
 
@@ -8026,12 +8065,18 @@ function arrowBoard(level){
  paths.forEach((path,id)=>{for(const p of path)cells[p]=id+1})
  return {width,height,pitch,paths,difficulty,shape,cells,remaining:count}
 }
-function arrowBlocker({paths,cells,pitch},id){
+// Trace from the tip to the first occupied cell or the board boundary.
+// The preview and move validation must always agree, including after removals.
+function arrowRay({paths,cells,pitch},id){
  const path=paths[id],step=path[0]-path[1]
- for(let q=path[0]+step;q>0&&q<cells.length&&q%pitch&&q%pitch!==pitch-1;q+=step){
-  if(cells[q])return cells[q]-1
+ let distance=1
+ for(let q=path[0]+step;q>=pitch&&q<cells.length-pitch&&q%pitch&&q%pitch!==pitch-1;q+=step,distance++){
+  if(cells[q])return {block:cells[q]-1,distance}
  }
- return -1
+ return {block:-1,distance:distance-.5}
+}
+function arrowBlocker(board,id){
+ return arrowRay(board,id).block
 }
 function arrowRemove(board,id){
  const path=board.paths[id]
@@ -8059,7 +8104,7 @@ function arrowEscape(){
    <path d="M0 107C207 103 266 10 390 0V130H0Z" fill="#d7edff"/>
    <path d="M0 125C182 107 298 30 390 27V130H0Z" fill="#9acdf4"/>
   </svg>
-  <header><button class="circle back" aria-label="All games">${icon('down')}</button>
+  <header>${backButton('circle back')}
    <div class="ae-title"><h1>${arrowLogo}Arrow Escape</h1>
     <button class="levels" aria-label="Choose level" aria-haspopup="dialog"><span></span>${icon('down')}</button>
    </div>
@@ -8077,7 +8122,7 @@ function arrowEscape(){
    </svg>
    <div class="ae-count"><span><b></b> left</span></div>
   </div>
-  <div class="ae-field"><canvas tabindex="0" aria-label="Arrow puzzle. Tap a clear arrow to remove it. Use plus and minus to zoom, arrow keys to move, Enter to select."></canvas></div>
+  <div class="ae-field"><canvas tabindex="0" aria-label="Arrow puzzle. Tap a clear arrow to remove it. Hold an arrow to preview its path. Use plus and minus to zoom, arrow keys to move, Enter to select."></canvas></div>
   <div class="ae-msg" role="status"></div>
   <footer aria-label="Puzzle controls">
    <svg class="ae-dock" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
@@ -8092,6 +8137,8 @@ function arrowEscape(){
  </div><dialog aria-labelledby="aeDialogTitle"></dialog></div>`
  const root=main.firstChild,find=s=>root.querySelector(s),canvas=find('canvas'),ctx=canvas.getContext('2d'),box=find('dialog')
  const msg=find('.ae-msg'),sound=find('.sound'),tips=find('.hint'),pointers=new Map()
+ const holdMs=400
+ let holdTimer,preview=null
  let board,run,art,fx,frame=0,dragged=false,focus=null,messageTimer
  let w=0,h=0,unit=1,min=1,max=1,x0=0,y0=0,ratio=1,stretch=1
  const cap=(x,a,b)=>Math.max(a,Math.min(x,b))
@@ -8106,7 +8153,7 @@ function arrowEscape(){
  }
  function tell(text){
   clearTimeout(messageTimer)
-  msg.textContent=text||(unit<10?'Tap to zoom in':run.hint!=null?'Follow the blue arrow':'Tap a clear arrow')
+  msg.textContent=text||(unit<10?'Tap to zoom in':run.hint!=null?'Follow the blue arrow':'Tap to move · Hold to preview')
   msg.classList.add('visible')
   messageTimer=setTimeout(()=>msg.classList.remove('visible'),1800)
  }
@@ -8121,7 +8168,7 @@ function arrowEscape(){
  }
  function start(level,fresh=false){
   if(box.open){box.close();box.replaceChildren()}
-  pointers.clear();fx=null;focus=null
+  cancelGesture();fx=null;focus=null
   canvas.setAttribute('aria-busy','false')
   board=arrowBoard(level)
   state.level=level
@@ -8169,6 +8216,7 @@ function arrowEscape(){
   const wide=getComputedStyle(canvas).getPropertyValue('--wide-board')
   const scaleX=wide?cap(width/height*.65,1,1.23):1
   if(!width||!height||(!reset&&width/scaleX===w&&height===h&&stretch===scaleX))return
+  cancelGesture()
   const cx=(w/2-x0)/unit,cy=(h/2-y0)/unit,zoom=reset?1:unit/min
   // Use the wider desktop grid for both drawing and hit testing.
   stretch=scaleX;w=width/stretch;h=height;ratio=Math.min(devicePixelRatio||1,3)
@@ -8179,6 +8227,7 @@ function arrowEscape(){
   position(w/2-unit*cx,h/2-unit*cy);tell()
  }
  function zoom(scale,x=w/2,y=h/2,tx=x,ty=y){
+  if(pointers.size<2)cancelGesture()
   const a=(x-x0)/unit,b=(y-y0)/unit
   unit=cap(scale,min,max)
   position(tx-a*unit,ty-b*unit);tell()
@@ -8199,6 +8248,29 @@ function arrowEscape(){
   }
   ctx.stroke()
  }
+ function drawPreview(){
+  const {id,block,distance}=preview
+  const {pts,dx,dy}=art[id], [x,y]=pts[0]
+  const color=block<0?'#008665':'#d41e40'
+  ctx.save()
+  ctx.strokeStyle=ctx.fillStyle=color
+  ctx.translate(x,y);ctx.rotate(Math.atan2(dy,dx))
+  // Leave the blocker visible. On a short path the tip itself shows direction.
+  const end=block<0?distance:distance-.2
+  ctx.lineWidth=.12
+  if(end>.5){
+   ctx.setLineDash([.23,.21])
+   ctx.beginPath();ctx.moveTo(.48,0);ctx.lineTo(end,0);ctx.stroke()
+   ctx.setLineDash([])
+  }
+  ctx.beginPath()
+  for(let t=end;t>1;t-=1.65){
+   ctx.moveTo(t-.2,-.18);ctx.lineTo(t,0);ctx.lineTo(t-.2,.18)
+  }
+  if(block>=0){ctx.moveTo(end,-.25);ctx.lineTo(end,.25)}
+  ctx.stroke()
+  ctx.restore()
+ }
  function draw(now){
   frame=0
   if(!root.isConnected)return
@@ -8212,6 +8284,19 @@ function arrowEscape(){
   for(let id=0;id<art.length;id++){
    const a=art[id]
    if(!board.cells[board.paths[id][0]]||x0+(a.right+1)*unit<0||x0+a.left*unit>w||y0+(a.bottom+1)*unit<0||y0+a.top*unit>h)continue
+   if(preview){
+    const selected=id===preview.id,blocker=id===preview.block
+    ctx.save()
+    if(selected||blocker){
+     const color=preview.block<0?'#008665':'#d41e40'
+     ctx.strokeStyle=ctx.fillStyle=selected?color:'#f0525e'
+     ctx.lineWidth=selected ? .3 : .24
+     if(selected){ctx.shadowColor=color+'88';ctx.shadowBlur=ratio*5}
+    }else ctx.globalAlpha=.24
+    ctx.stroke(a.line);ctx.fill(a.tip)
+    ctx.restore()
+    continue
+   }
    const bad=fx?.block>=0&&fx.id===id,highlight=run.hint===id
    if(highlight||bad){
     ctx.save()
@@ -8222,6 +8307,7 @@ function arrowEscape(){
    ctx.stroke(a.line);ctx.fill(a.tip)
    if(highlight||bad)ctx.restore()
   }
+  if(preview)drawPreview()
   if(focus!=null){
    const [x,y]=art[focus].pts[0]
    ctx.strokeStyle='#3159fb';ctx.lineWidth=.1;ctx.beginPath();ctx.arc(x,y,.48,0,Math.PI*2);ctx.stroke()
@@ -8295,6 +8381,7 @@ function arrowEscape(){
  }
  tips.onclick=()=>{
   if(fx||box.open)return
+  cancelGesture()
   unlock()
   if(run.hint==null){
    if(!run.hints)return
@@ -8309,12 +8396,39 @@ function arrowEscape(){
  // A touch dialog can restore visible focus to the board when it closes.
  root.onpointerdown=e=>root.classList.toggle('ae-touch',e.pointerType==='touch'||e.pointerType==='pen')
  root.onkeydown=()=>root.classList.remove('ae-touch')
+ function clearHold(){
+  clearTimeout(holdTimer)
+  if(!preview)return
+  preview=null
+  msg.classList.remove('visible')
+  msg.textContent=''
+  paint()
+ }
+ function cancelGesture(){
+  pointers.clear()
+  clearHold()
+ }
+ canvas.oncontextmenu=e=>e.preventDefault()
  canvas.onpointerdown=e=>{
   if(e.button!==0||box.open)return
   const p=local(e);focus=null
+  p.started=e.timeStamp
+  clearHold()
   canvas.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId,p)
-  dragged=pointers.size>1
+  dragged=pointers.size>1||!!fx
+  if(!dragged){
+   const id=pointAt(p.x,p.y)
+   if(id>=0)holdTimer=setTimeout(()=>{
+    if(pointers.get(e.pointerId)!==p||dragged||fx||box.open||!root.isConnected)return
+    preview={id,...arrowRay(board,id)}
+    clearTimeout(messageTimer)
+    const {dx,dy}=art[id]
+    msg.textContent=(dx>0?'→':dx<0?'←':dy>0?'↓':'↑')+(preview.block<0?' Clear':' Blocked')
+    msg.classList.add('visible')
+    paint()
+   },holdMs)
+  }
   paint()
  }
  canvas.onpointermove=e=>{
@@ -8322,6 +8436,7 @@ function arrowEscape(){
   if(!prev)return
   const p=local(e),dx=p.x-prev.x,dy=p.y-prev.y
   if(!dragged&&Math.hypot(dx,dy)<6)return
+  clearHold()
   dragged=true
   pointers.set(e.pointerId,p)
   if(pointers.size===1)position(x0+dx,y0+dy)
@@ -8331,11 +8446,15 @@ function arrowEscape(){
    zoom(unit*distance(p)/distance(prev),(prev.x+other.x)/2,(prev.y+other.y)/2,(p.x+other.x)/2,(p.y+other.y)/2)
   }
  }
- canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(pointers.delete(e.pointerId))dragged=true}
+ canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(pointers.delete(e.pointerId)){clearHold();dragged=true}}
  canvas.onpointerup=e=>{
   const prev=pointers.get(e.pointerId)
+  if(!prev)return
   pointers.delete(e.pointerId)
-  if(!prev||dragged||pointers.size||fx||box.open)return
+  // A delayed timer must never turn a long hold into a move.
+  const held=!!preview||e.timeStamp-prev.started>=holdMs
+  clearHold()
+  if(held||dragged||pointers.size||fx||box.open)return
   const {x,y}=local(e)
   if(Math.hypot(x-prev.x,y-prev.y)>=6)return
   if(unit<10){zoom(19,x,y,w/2,h/2);return}
@@ -8351,6 +8470,7 @@ function arrowEscape(){
  find('.minus').onclick=()=>zoom(unit/1.5)
  canvas.onkeydown=e=>{
   if(box.open||fx||!board.remaining||!run.lives)return
+  if(pointers.size)return
   if(e.key==='+'||e.key==='=')zoom(unit*1.5)
   else if(e.key==='-')zoom(unit/1.5)
   else if(e.key==='0')zoom(min)
@@ -8364,7 +8484,7 @@ function arrowEscape(){
   e.preventDefault()
  }
  function modal(title,copy,buttons,cancel=()=>box.close()){
-  pointers.clear()
+  cancelGesture()
   box.classList.remove('ae-win')
   box.innerHTML='<h2 id="aeDialogTitle"></h2>'
   box.firstChild.textContent=title
@@ -8471,10 +8591,27 @@ function arrowEscape(){
  const observer=new ResizeObserver(()=>resize())
  observer.observe(canvas)
  document.onvisibilitychange=()=>{if(document.hidden)pause()}
- leaveGame=()=>{observer.disconnect();cancelAnimationFrame(frame);clearTimeout(messageTimer);if(box.open)box.close()}
+ window.addEventListener('blur',cancelGesture)
+ leaveGame=()=>{window.removeEventListener('blur',cancelGesture);cancelGesture();observer.disconnect();cancelAnimationFrame(frame);clearTimeout(messageTimer);if(box.open)box.close()}
 }
 const gameSlugs={ludo:0,snake:1,'2048':2,'memory-match':3,'brick-breaker':4,'tic-tac-toe':5,minesweeper:6,'reaction-test':7,'number-puzzle':8,'tap-challenge':9,'snakes-and-ladders':10,'arrow-escape':11}
-function routeHash(){const s=decodeURIComponent(location.hash.replace(/^#/,'')).toLowerCase();if(Object.prototype.hasOwnProperty.call(gameSlugs,s))play(gameSlugs[s]);else home()}
-window.addEventListener('hashchange',routeHash)
+function routeHash(){
+ returningHome=false
+ let slug
+ try{slug=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch{}
+ if(!Object.prototype.hasOwnProperty.call(gameSlugs,slug)){
+  if(location.hash&&!inApp())history.replaceState(null,'',location.href.split('#')[0])
+  return renderHome()
+ }
+ if(!inApp() && history.state?.gwpGame!==slug){
+  // A fresh deep link has no catalogue entry. Seed one exactly once, including on mobile.
+  const target=location.href
+  history.replaceState(null,'',location.href.split('#')[0])
+  history.pushState({gwpGame:slug},'',target)
+ }
+ play(gameSlugs[slug])
+}
+// Traversal also triggers hashchange. Handle only popstate to avoid launching twice.
+window.addEventListener('popstate',routeHash)
 routeHash()
 </script></html>
