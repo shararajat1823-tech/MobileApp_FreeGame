@@ -52,9 +52,20 @@ button:active{filter:brightness(1.35)}button:disabled{opacity:.6}
 .card b{display:block;font-size:36px;margin-bottom:12px}.card:first-child{grid-column:span 2;background:linear-gradient(120deg,#7443f7,#4430a2);font-size:25px}.card:first-child b{float:right;font-size:58px;transform:rotate(12deg);margin:0 12px}
 .card .ae-logo{display:block;width:46px;height:46px;filter:drop-shadow(0 3px 4px #10143855)}
 @media(max-width:360px){.list .card:not(:first-child){font-size:15px;padding:12px}}
+@media(min-width:760px){
+ body:has(main>.list){max-width:1160px;padding-inline:clamp(22px,4vw,56px)}
+ main>.list{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+ .list .card,.list .card:first-child{grid-column:auto;min-width:0;padding:clamp(14px,1.5vw,22px);font-size:clamp(16px,1.65vw,21px)}
+ .list .card b,.list .card:first-child b{float:none;font-size:42px;line-height:52px;margin:0 0 12px;transform:none}
+ .list .card .ae-logo{width:52px;height:52px}
+ .list .card:is(:hover,:focus-visible){border-color:#c4caff;box-shadow:0 5px 20px #08071c70}
+}
 small{display:block;font-weight:500;margin-top:5px;font-size:13px}
 #area{display:grid;position:relative;gap:4px;margin:14px auto;width:100%;aspect-ratio:1;touch-action:none}
 #area>*{min-width:0;min-height:0;padding:0;touch-action:none;border-radius:9px}
+.game-options{width:min(100%,390px);display:flex;align-items:center;justify-content:center;gap:10px}
+.game-options .game-sound{flex:none;width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%;color:white;background:#ffffff14;border:1px solid #ffffff26}
+#mine .game-options .seg button{min-width:0;padding-inline:3px}
 #status{background:#242441;border-radius:12px;padding:13px;color:#98f7cf;font-weight:bold}
 footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;display:block}
 /* Ludo's table fills only the active game screen. */
@@ -1374,7 +1385,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #mem section{gap:8px;--bw:min(100%,480px,calc(max(230px,100dvh - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * var(--c) / var(--r)))}
  #mem .sub{display:none}
  #mem .msg{min-height:34px;font-size:14px;padding:0 16px}#mem .msg .em{font-size:17px}
- #mem .board{order:1}#mem .acts{order:2}#mem .size{order:3}#mem .foot{order:4}
+ #mem .board{order:1}#mem .acts{order:2}#mem .game-options{order:3}#mem .foot{order:4}
  #mine section{gap:8px;--bw:min(100%,470px,max(260px,100dvh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
  #mine .sub{display:none}
  #mine .seg.mode{min-height:0;padding:4px}#mine .seg.mode button{min-height:40px}
@@ -1385,7 +1396,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #puzzle .title{margin-top:-56px;height:46px;display:flex;align-items:center;pointer-events:none}
  #puzzle .title{transform:translateX(28px)}#puzzle h1{font-size:22px;letter-spacing:-.4px}#puzzle h1 svg,#puzzle .spark{display:none}
  #puzzle .stats div{padding:6px}
- #puzzle .board{order:1}#puzzle .actions{order:2}#puzzle .size{order:3}
+ #puzzle .board{order:1}#puzzle .actions{order:2}#puzzle .game-options{order:3}
  #mem .acts button{min-width:0}#ttt .vs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#ttt .side{min-width:0}
  #ttt .side>span{min-width:0}#puzzle .actions button{min-width:0;padding:0 6px}
 @media (max-width:350px){#puzzle .actions button{font-size:15px;gap:5px}#puzzle .actions .go{font-size:17px}#ttt .side .av{width:36px;height:36px}}
@@ -1655,6 +1666,60 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 @media(max-height:680px){#gwp-result .gwr-header{min-height:48px;font-size:19px}#gwp-result .gwr-content{gap:11px;padding:6px 16px calc(14px + env(safe-area-inset-bottom))}#gwp-result .gwr-title{font-size:27px}#gwp-result .gwr-stat{padding:9px 5px}#gwp-result .gwr-action{min-height:44px;font-size:18px;padding:9px 12px}#gwp-result .gwr-actions{gap:8px}}
 @media(min-width:601px) and (max-height:560px){#gwp-result{max-height:100dvh;height:auto;border-radius:14px}#gwp-result .gwr-art{height:205px;min-height:145px;flex:0 0 auto}}
 
+@media(max-width:430px){
+ :is(#mem,#mine) .top .home-b{font-size:0;padding:0;gap:0;width:44px;justify-content:center;min-height:44px}
+ :is(#mem,#mine) .top .retry{font-size:14px;padding-inline:9px;min-height:44px}
+ :is(#mem,#mine) .top h1{font-size:clamp(18px,5.7vw,24px)}
+ #puzzle .top button[aria-label="Home"]{display:none}
+ #puzzle .title{transform:none}
+}
+@media(max-width:360px){
+ #mem .acts button,#mine .acts button{font-size:13px;gap:4px}
+ #mine .note{padding:4px 10px;font-size:13px}
+}
+/* Wide screens keep the play area centered, with the settings and scores in rows. */
+@media(min-width:760px) and (min-height:600px){
+ :is(#mem,#mine,#puzzle) section{
+  display:grid;max-width:1020px;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;gap:10px 22px;
+  grid-template-areas:"head head" "stats options" "status status" "play play" "actions foot"
+ }
+ :is(#mem,#mine,#puzzle) .top{grid-area:head}
+ :is(#mem,#mine,#puzzle) .stats{grid-area:stats}
+ :is(#mem,#mine,#puzzle) .game-options{grid-area:options}
+ :is(#mem,#mine,#puzzle) .board{grid-area:play}
+ :is(#mem,#mine) .acts{grid-area:actions}
+ :is(#mem,#mine) .foot{grid-area:foot}
+ #mem .msg,#mine .note{grid-area:status}
+ #mem section{--bw:min(100%,620px,calc(max(260px,100dvh - 305px) * var(--c) / var(--r)))}
+ #mine section{--bw:min(630px,max(280px,100dvh - 320px))}
+ #mine .diff{grid-area:status;grid-column:2}
+ #mine .note{grid-column:1}
+ #puzzle section{--w:min(620px,100dvh - 250px);grid-template-areas:"head head" "stats options" "play play" "actions actions"}
+ #puzzle .stats{width:100%}
+ #puzzle .title{grid-area:head;margin:0;transform:none}
+ #puzzle h1{font-size:32px}
+ #puzzle .actions{grid-area:actions;width:min(100%,var(--w))}
+ #puzzle .board{padding:16px}
+ :is(#mem,#mine) .top h1{font-size:32px}
+ :is(#mem,#mine) .acts button{font-size:clamp(14px,1.6vw,18px);gap:5px}
+ :is(#mem,#mine) .foot>div{gap:5px}
+ #tiles section{width:min(100%,620px,100dvh - 276px);gap:14px}
+ #snake:not([data-state=menu]) section{max-width:min(85vw,73dvh)}
+ #rx section,#tc section{max-width:min(90vw,840px)}
+ #rx .modes{display:grid;grid-template-columns:repeat(2,1fr)}
+ #tc .fieldwrap{max-height:760px}
+ #ludo .table.lobby{max-width:650px}
+ #ludo.match .table{max-width:1040px;--board:min(720px,100dvh - var(--space) - 294px)}
+ #ludo.match .table>.tools,#ludo.match .table>.pad{width:100%}
+ #ludo.match .table>.seats{width:min(100%,var(--play-width) + 100px)}
+}
+@media(min-width:760px) and (min-height:681px){
+ #climb .lobby{max-width:640px}
+ #climb .match{max-width:1040px}
+ #climb .match .players{width:min(100%,740px);justify-self:center;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+ #climb .match .board{width:min(100%,71dvh);justify-self:center}
+ #climb .match .actions{width:min(100%,680px);justify-self:center}
+}
 /* Arrow Escape */
 #arrows{position:fixed;inset:0;z-index:1;background:#ecf4fc;color:#152c50;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;-webkit-text-size-adjust:100%;font-family:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif}
 #arrows .ae-shell{position:relative;isolation:isolate;background:white;margin:auto;width:min(100%,max(520px,80dvh));height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template-rows:auto auto minmax(0,1fr) 22px auto}
@@ -1748,7 +1813,32 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #arrows .ae-stats{padding-block:2px 4px}
  #arrows footer{height:58px;margin-block:18px 10px}
 }
-@media(min-aspect-ratio:4/3) and (max-height:650px){
+@media(min-width:760px) and (min-height:520px){
+ #arrows .ae-shell{width:100%;--wide-board:1}
+ #arrows .ae-field{background:transparent}
+ #arrows .ae-corner{width:18%;height:17%}
+ #arrows .ae-waves{height:clamp(120px,19dvh,215px)}
+ #arrows header{grid-template-columns:48px 1fr auto 1fr 48px;padding:clamp(6px,1.6dvh,20px) 2% 0}
+ #arrows .ae-title{display:contents}
+ #arrows h1{grid-area:1/2;justify-self:start;gap:.8em;padding-left:1em;font-size:clamp(11px,1.45vw,21px);letter-spacing:.25em}
+ #arrows .ae-logo{width:2.55em;height:2.55em}
+ #arrows .circle{width:48px;height:48px}
+ #arrows .circle::before{inset:2px}
+ #arrows .circle svg{width:23px;height:23px}
+ #arrows .ae-switches{grid-area:1/4/2/6;gap:12px}
+ #arrows .levels{grid-area:1/3;margin:0;gap:.32em;font-size:clamp(26px,min(3.5vw,5.1dvh),46px)}
+ #arrows .ae-stats{gap:1.3em;padding:clamp(2px,.8dvh,10px) 0 4px}
+ #arrows .ae-stats .ae-lives{width:clamp(78px,9vw,120px)}
+ #arrows .ae-count{padding-left:20px;font-size:clamp(20px,2vw,30px)}
+ #arrows footer{width:clamp(420px,44vw,590px);height:clamp(64px,min(10.5dvh,7.6vw),92px);padding-inline:12px;margin:18px 0 clamp(15px,3.3dvh,38px)}
+ #arrows footer button{font-size:clamp(14px,1.36vw,19px);padding-bottom:8px}
+ #arrows footer button>svg{margin-bottom:3px}
+ #arrows .ae-disc{top:-23%;height:76%}
+ #arrows .ae-badge{font-size:clamp(11px,1.04vw,15px)}
+ #arrows button:not(:disabled):hover{color:#165ef2}
+ #arrows .ae-primary:not(:disabled):hover{background:#154cca;color:white}
+}
+@media(min-aspect-ratio:4/3) and (max-height:650px) and (max-width:759px),(min-aspect-ratio:4/3) and (max-height:519px){
  #arrows .ae-shell{width:min(100%,1050px);grid-template-columns:minmax(0,1fr) min(51%,380px);grid-template-rows:auto auto auto auto;align-content:center}
  #arrows .ae-field{grid-area:1/1/5/2;height:calc(100dvh - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
  #arrows .ae-corner{display:none}
@@ -1765,25 +1855,30 @@ const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const arrowLogo=`<svg class="ae-logo" viewBox="0 0 104 104" aria-hidden="true">
  <defs>
-  <radialGradient id="ae-sapphire" cx=".24" cy=".02" r="1.05">
-   <stop stop-color="#348bff"/><stop offset=".45" stop-color="#1251db"/><stop offset="1" stop-color="#071571"/>
-  </radialGradient>
-  <linearGradient id="ae-bevel" x2=".32" y2="1">
-   <stop stop-color="#abebff"/><stop offset=".48" stop-color="#428dff"/><stop offset="1" stop-color="#2446c2"/>
+  <linearGradient id="ae-tile" x2=".3" y2="1">
+   <stop stop-color="#264993"/><stop offset=".5" stop-color="#102967"/><stop offset="1" stop-color="#07153c"/>
   </linearGradient>
-  <linearGradient id="ae-cyan" x1="0" y1="1" x2=".85" y2=".1">
-   <stop stop-color="#00d1ff"/><stop offset=".7" stop-color="#38fffb"/><stop offset="1" stop-color="#b9ffff"/>
+  <linearGradient id="ae-rim" x2="0" y2="1">
+   <stop stop-color="#7491da"/><stop offset=".54" stop-color="#1a3672"/><stop offset="1" stop-color="#040d2e"/>
   </linearGradient>
-  <g id="ae-maze">
-   <path d="M48 35L27 80H14L43 17H56L62 30M38 56H65L76 80H89L76 51M33 68H58L64 81" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-   <path d="M52 26L52 41L39 35ZM72 42L86 52L73 58Z" fill="currentColor"/>
-  </g>
+  <linearGradient id="ae-orange" x1=".18" y1=".9" x2=".86" y2=".08">
+   <stop stop-color="#fc7300"/><stop offset=".65" stop-color="#ff8e00"/><stop offset="1" stop-color="#ffb223"/>
+  </linearGradient>
+  <path id="ae-route" d="M48 75V48Q48 45 51 45H66Q69 45 69 42V30L82 17"/>
+  <path id="ae-walls" d="M11 44H23V19H55V32H37V57H19V78H66V57H86V42M86 57V78H78"/>
+  <path id="ae-head" d="M71 10Q70 8 73 8L97 2Q101 1 100 5L94 30Q93 33 91 31Z"/>
  </defs>
- <rect x="1" y="2" width="102" height="102" rx="25" fill="#050f54"/>
- <rect x="2" y="1" width="100" height="98" rx="24" fill="url(#ae-sapphire)" stroke="url(#ae-bevel)" stroke-width="2"/>
- <use href="#ae-maze" color="#09298c" y="3"/>
- <use href="#ae-maze" color="white"/>
- <path d="M50 46L79 17L68 16L95 8L87 35L86 24L64 46Z" fill="url(#ae-cyan)"/>
+ <rect x="2" y="3" width="100" height="99" rx="26" fill="url(#ae-tile)" stroke="url(#ae-rim)" stroke-width="2"/>
+ <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <use href="#ae-route" stroke="#b44001" stroke-width="11" y="2"/>
+  <use href="#ae-route" stroke="url(#ae-orange)" stroke-width="10"/>
+  <use href="#ae-walls" stroke="#020b2b" stroke-width="12" y="4" style="filter:blur(2px)"/>
+  <use href="#ae-walls" stroke="#adb8d9" stroke-width="10" y="1.6"/>
+  <use href="#ae-walls" stroke="#ebeffe" stroke-width="10"/>
+  <use href="#ae-walls" stroke="#fff" stroke-width="7" y="-.6"/>
+ </g>
+ <use href="#ae-head" fill="#bd4d03" y="2"/>
+ <use href="#ae-head" fill="url(#ae-orange)"/>
 </svg>`
 const games=[
 ['Ludo','🎲','Strategy','Roll a six to enter. Tap a highlighted piece. Get all four home with exact rolls.',ludo],
@@ -1914,7 +2009,7 @@ function memory(){
    <div class="glass p">${svg('cards')}<span><small>Pairs Left</small><b>0</b></span></div></div>
   <div class="msg" aria-live="polite"><span class="em">⭐</span><span class="tx"></span></div>
   <div class="board"><div class="cards" role="grid" aria-label="Memory cards"></div></div>
-  <label class="size"><select aria-label="Board size">${SIZES.map(([c,r],k)=>`<option value="${k}">${c} × ${r}</option>`).join('')}</select>${svg('chev')}</label>
+  <div class="game-options"><label class="size"><select aria-label="Board size">${SIZES.map(([c,r],k)=>`<option value="${k}">${c} × ${r}</option>`).join('')}</select>${svg('chev')}</label></div>
   <div class="acts"><button class="ng">${svg('plus')}New Game</button><button class="ht">${svg('bulb')}Hint<em></em></button><button class="sh">${svg('shuffle')}Shuffle</button></div>
   <div class="foot glass"><div class="wr">${svg('trophy','fill')}<span><small>Win Rate</small><b>--</b></span></div>
    <div class="bt">${svg('crown','fill')}<span><small>Best Time</small><b>--</b></span></div>
@@ -1928,9 +2023,10 @@ function memory(){
  const num=v=>Number.isSafeInteger(v)&&v>=0?v:0
  let store={};try{store=JSON.parse(localStorage[key]||'{}')}catch{}
  if(!store||typeof store!=='object')store={}
- store={size:[0,1,2,3].includes(store.size)?store.size:1,games:num(store.games),wins:num(store.wins),streak:num(store.streak),bestStreak:num(store.bestStreak),
+ store={muted:store.muted===true,size:[0,1,2,3].includes(store.size)?store.size:1,games:num(store.games),wins:num(store.wins),streak:num(store.streak),bestStreak:num(store.bestStreak),
   pending:store.pending===true,best:store.best&&typeof store.best==='object'?store.best:{}}
  const save=()=>{try{localStorage[key]=JSON.stringify(store)}catch{}}
+ const {note,victory}=puzzleSounds(root,store,save)
  const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.min(99,Math.floor(s/60))).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
  let cols,rows,deck,cards,open,matched,moves,hints,combo,started,done,elapsed,startAt,tick,flipBack,busyUntil=0
  const now=()=>elapsed+(started&&!done&&!document.hidden?performance.now()-startAt:0)
@@ -1996,16 +2092,18 @@ function memory(){
   if(open.includes(i))return
   if(!started)begin()
   open.push(i);render(i)
-  if(open.length<2)return
+  if(open.length<2){note(510,.08,685);return}
   moves++
   const [a,b]=open
   if(deck[a]===deck[b]){
    open=[];matched++;combo++
    ;[a,b].forEach(j=>{cards[j].classList.add('done','just');render(j);setTimeout(()=>cards[j].classList.remove('just'),900)})
    if(matched===deck.length/2)return win()
+   note(660,.12);note(988,.17,988,.085)
    say(combo>=3?'On fire! '+combo+' matches in a row!':combo===2?'Two in a row! Keep going!':pick(CHEER),'',combo>=3?'🔥':'⭐')
   }else{
    combo=0
+   note(390,.15,265)
    ;[a,b].forEach(j=>cards[j].classList.add('miss'))
    say(pick(['Not a match. Try again!','Close! Remember those two.','Keep looking!']),'bad','🤔')
    flipBack=setTimeout(closeMiss,900)
@@ -2014,6 +2112,7 @@ function memory(){
  }
  function win(){
   done=true;elapsed=now();clearInterval(tick)
+  victory()
   appResult({score:Math.max(0,deck.length/2*100-12*(moves-deck.length/2)),won:true,ms:elapsed,diff:deck.length<=12?0:deck.length<=20?1:2})
   const old=bestFor(),newBest=!old||elapsed<old.time,pairs=deck.length/2
   store.best[sizeKey()]={time:old?Math.min(old.time,elapsed):elapsed,moves:old&&Number.isFinite(old.moves)?Math.min(old.moves,moves):moves}
@@ -2044,6 +2143,7 @@ function memory(){
   }
   hints--;if(!started)begin()
   busyUntil=performance.now()+1100
+  note(740,.15,960)
   pair.forEach(j=>cards[j].classList.add('peek'))
   setTimeout(()=>pair.forEach(j=>cards[j].classList.remove('peek')),1100)
   say(open.length===1?'Peek! That is the partner of your card.':'Peek! Remember these two.','','💡')
@@ -2056,6 +2156,7 @@ function memory(){
   if(free.length<2)return
   const vals=shuffle(free.map(j=>deck[j]));free.forEach((j,k)=>deck[j]=vals[k])
   busyUntil=performance.now()+520
+  note(490,.15,320)
   box.classList.remove('mix');void box.offsetWidth;box.classList.add('mix')
   setTimeout(()=>{free.forEach(j=>cards[j].querySelector('.front span').textContent=EMOJI[deck[j]]);box.classList.remove('mix')},260)
   say('Cards shuffled. Stay sharp!','','🔀')
@@ -2101,7 +2202,7 @@ function puzzle(){
    <div>${svg('trophy')}<span><small>Best</small><b>--</b></span></div></div>
   <div class="board"><div class="grid" role="group" aria-label="Number puzzle board"></div>
    <div class="veil">Paused<small>Press Resume to continue</small></div></div>
-  <label class="size"><select aria-label="Board size"><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option></select>${svg('chev')}</label>
+  <div class="game-options"><label class="size"><select aria-label="Board size"><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option></select>${svg('chev')}</label></div>
   <div class="actions"><button class="retry">${svg('retry')}Retry</button><button class="go"></button><button class="bulb">${svg('bulb')}Hint</button></div>
   <dialog></dialog>
  </section></div>`
@@ -2116,6 +2217,7 @@ function puzzle(){
  let n=[3,4,5].includes(store.size)?store.size:3
  let a,tiles,hole,adj,moves=0,elapsed=0,startAt=0,state,tick,hintTimer,path,seen
  const save=()=>{try{localStorage[key]=JSON.stringify(store)}catch{}}
+ const {note,victory}=puzzleSounds(root,store,save)
  const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.min(99,Math.floor(s/60))).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
  const now=()=>elapsed+(state==='playing'?performance.now()-startAt:0)
  const bestOf=()=>{const b=store.best[n];return b&&Number.isFinite(b.time)&&Number.isFinite(b.moves)?b:null}
@@ -2175,6 +2277,7 @@ function puzzle(){
   if(state==='ready')setState('playing')
   clearHint();draw();showStats()
   if(solved())win()
+  else note(475,.075,340)
  }
  function slide(dir){ // direction the tile travels: 0 up, 1 right, 2 down, 3 left
   const z=a.indexOf(0)
@@ -2182,6 +2285,7 @@ function puzzle(){
  }
  function win(){
   elapsed=now();setState('won');board.classList.add('won')
+  victory()
   appResult({score:moves,won:true,ms:elapsed,diff:n<=3?0:n===4?1:2})
   const old=bestOf(),newBest=!old||elapsed<old.time
   store.best[n]={time:old?Math.min(old.time,elapsed):elapsed,moves:old?Math.min(old.moves,moves):moves};save()
@@ -2269,6 +2373,7 @@ function puzzle(){
  function clearHint(){clearTimeout(hintTimer);tiles&&tiles.forEach(t=>t&&t.classList.remove('hint'))}
  function hint(){
   if(state==='won'||state==='paused')return
+  note(740,.15,960)
   clearHint()
   const i=nextMove();if(i<0)return
   const t=tiles[a[i]];void t.offsetWidth;t.classList.add('hint')
@@ -2403,21 +2508,13 @@ function tic(){
  let coins=0;try{coins=num(+localStorage[coinKey]||0)}catch{}
  const save=()=>{try{localStorage[key]=JSON.stringify(store);localStorage[coinKey]=coins}catch{}}
  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
- let b,turn,over,busy,aiTimer,hintTimer,tipTimer,tipAt=rand(TIPS.length),ac
+ let b,turn,over,busy,aiTimer,hintTimer,tipTimer,tipAt=rand(TIPS.length)
  const cpu=()=>store.mode==='cpu'
  const other=p=>p==='X'?'O':'X'
  const winLine=p=>lines.find(l=>l.every(i=>b[i]===p))
  const free=()=>range(9).filter(i=>!b[i])
  const fmtCoins=n=>n.toLocaleString('en-US')
- function beep(f,d=.09,type='sine',v=.05,delay=0){
-  if(!store.sound)return
-  try{
-   ac=ac||new(window.AudioContext||window.webkitAudioContext)()
-   const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain()
-   o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d)
-   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)
-  }catch{}
- }
+ const {tone:beep}=gameTones(()=>store.sound,.09)
  // Negamax: the score for the player about to move.
  function nega(p,depth){
   if(winLine(other(p)))return depth-10
@@ -2662,12 +2759,11 @@ function reaction(){
  main.innerHTML=`<div id="rx"><section></section><dialog aria-labelledby="rx-dlg"></dialog><div class="toast" role="status" aria-live="polite"></div></div>`
  const root=main.firstChild,sec=root.querySelector('section'),dialog=root.querySelector('dialog'),toastEl=root.querySelector('.toast')
  area=sec
- let view='menu',run=null,gone=false,ac=null,pEl=null,toastT=0
+ let view='menu',run=null,gone=false,pEl=null,toastT=0
  const T=[]
  const wait=(fn,ms)=>{T.push(setTimeout(()=>{if(gone)return;if(!root.isConnected)return cleanup();fn()},ms))}
  const clearT=()=>{T.forEach(clearTimeout);T.length=0}
- function audio(){if(!S.sound)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{ac=null}return ac}
- function tone(f,d=.08,type='sine',v=.05,delay=0){const a=audio();if(!a)return;try{const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.03)}catch{}}
+ const {audio,tone}=gameTones(()=>S.sound)
  const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch{}}
  function toast(s){toastEl.textContent=s;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),2600)}
  // A tap's own timestamp is more accurate than reading the clock in the handler.
@@ -2935,7 +3031,6 @@ function reaction(){
  function cleanup(){
   if(gone)return;gone=true;clearT();clearTimeout(toastT)
   window.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onHide);window.removeEventListener('blur',onBlur)
-  try{ac&&ac.close()}catch{}
  }
  function goHome(){cleanup();home()}
  menu()
@@ -2961,6 +3056,7 @@ function merge(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const palette=['#d5e6ff','#a7eddc','#ffe19a','#ffb995','#ff98aa','#d6b9ff','#95dafe','#82e0be','#ffcb71','#ff9976','#ffe34e']
  let cells,score,prev,muted=false
+ const {tone:slideTone}=gameTones(()=>!muted)
  function valid(state){
   return state&&Number.isSafeInteger(state.score)&&state.score>=0&&Array.isArray(state.cells)&&
    state.cells.length===16&&state.cells.some(Boolean)&&state.cells.every(n=>n===0||
@@ -3004,8 +3100,8 @@ function merge(){
  function chime(value,win=false){
   if(muted)return
   try{
-   const ctx=merge.audio??=new (window.AudioContext||window.webkitAudioContext)()
-   if(ctx.state!=='running')ctx.resume().catch(()=>{})
+   const ctx=gameAudio()
+   if(!ctx)return
    const now=ctx.currentTime
    const click=ctx.createBufferSource()
    click.buffer=merge.click??=woodenClick(ctx)
@@ -3121,7 +3217,8 @@ function merge(){
   cells=next;score+=points
   const fresh=spawn()
   save()
-  if(points){
+  if(!points)slideTone(355,.08,'triangle',.1,0,215)
+  else{
    chime(Math.max(...merged.map(i=>cells[i])),win)
    if(!reduced){
     const gain=document.createElement('b')
@@ -3192,7 +3289,7 @@ function mines(){
   <div class="stats"><div class="glass ml">${bombIcon.replace('class="fill"','class="fill"')}<span><small>Mines Left</small><b>0</b></span></div>
    <div class="glass tm">${svg('time')}<span><small>Time</small><b>00:00</b></span></div>
    <div class="glass bs">${svg('trophy','fill')}<span><small>Best</small><b>--</b></span></div></div>
-  <div class="seg mode glass" style="--n:2" role="group" aria-label="Tap action"><button class="rv">${svg('eye')}Reveal</button><button class="fl">${svg('flagF','fill')}Flag</button></div>
+  <div class="game-options"><div class="seg mode glass" style="--n:2" role="group" aria-label="Tap action"><button class="rv">${svg('eye')}Reveal</button><button class="fl">${svg('flagF','fill')}Flag</button></div></div>
   <div class="seg diff" style="--n:3" role="group" aria-label="Difficulty">${LEVELS.map((l,k)=>`<button data-k="${k}">${l[0]}</button>`).join('')}</div>
   <div class="note info" aria-live="polite"><span class="ic"></span><span class="tx"></span></div>
   <div class="board"><div class="grid" role="grid" aria-label="Minefield"></div></div>
@@ -3209,9 +3306,10 @@ function mines(){
  const num=v=>Number.isSafeInteger(v)&&v>=0?v:0
  let store={};try{store=JSON.parse(localStorage[key]||'{}')}catch{}
  if(!store||typeof store!=='object')store={}
- store={level:[0,1,2].includes(store.level)?store.level:1,games:num(store.games),wins:num(store.wins),streak:num(store.streak),
+ store={muted:store.muted===true,level:[0,1,2].includes(store.level)?store.level:1,games:num(store.games),wins:num(store.wins),streak:num(store.streak),
   pending:store.pending===true,best:Array.isArray(store.best)?[0,1,2].map(k=>Number.isFinite(store.best[k])?store.best[k]:null):[null,null,null]}
  const save=()=>{try{localStorage[key]=JSON.stringify(store)}catch{}}
+ const {note:ping,victory}=puzzleSounds(root,store,save)
  const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.min(99,Math.floor(s/60))).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
  let n,N,count,mines_,opened,flags,state,flagMode=false,tiles,near,elapsed,startAt,tick,history,hints,counted
  const now=()=>elapsed+(state==='play'&&!document.hidden?performance.now()-startAt:0)
@@ -3301,6 +3399,7 @@ function mines(){
   if(hit>=0)return lose(hit)
   draw(fresh,origin);hud()
   if(opened.size===N-count)return win()
+  if(fresh.size)ping(395,.1,fresh.size>1?770:525)
   status()
  }
  function act(i){
@@ -3318,6 +3417,7 @@ function mines(){
   if(state==='ready'&&!mines_){say('Reveal a tile first, then flag the mines.','info','👆');return}
   snapshot()
   if(flags.has(i))flags.delete(i);else flags.add(i)
+  ping(700,.1,flags.has(i)?940:455)
   draw(new Set([i]));hud();status()
   try{navigator.vibrate&&navigator.vibrate(12)}catch{}
  }
@@ -3335,6 +3435,7 @@ function mines(){
  }
  function lose(hit){
   lostAt=hit;elapsed=now();state='lost';clearInterval(tick)
+  ping(245,.36,68)
   appResult({score:0,won:false,ms:elapsed,diff:store.level})
   store.streak=0;store.pending=false;save()
   draw();hud();board.classList.remove('lost');void board.offsetWidth;board.classList.add('lost')
@@ -3343,6 +3444,7 @@ function mines(){
  }
  function win(){
   elapsed=now();state='won';clearInterval(tick)
+  victory()
   appResult({score:Math.max(1,(store.level+1)*1000-Math.round(elapsed/1000)),won:true,ms:elapsed,diff:store.level})
   mines_.forEach(j=>flags.add(j))
   const old=store.best[store.level],newBest=old==null||elapsed<old
@@ -3437,9 +3539,8 @@ function tap(){
  main.innerHTML=`<div id="tc"><section></section><dialog aria-labelledby="tc-dlg"></dialog><div class="toast" role="status" aria-live="polite"></div></div>`
  const root=main.firstChild,sec=root.querySelector('section'),dialog=root.querySelector('dialog'),toastEl=root.querySelector('.toast')
  area=sec
- let view='menu',run=null,gone=false,ac=null,raf=0,last=0,toastT=0,field=null,fw=300,fh=400,ro=null,cache={}
- function audio(){if(!S.sound)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{ac=null}return ac}
- function tone(f,d=.08,type='sine',v=.05,delay=0,to){const a=audio();if(!a)return;try{const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.03)}catch{}}
+ let view='menu',run=null,gone=false,raf=0,last=0,toastT=0,field=null,fw=300,fh=400,ro=null,cache={}
+ const {audio,tone}=gameTones(()=>S.sound)
  const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch{}}
  function toast(s){toastEl.textContent=s;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),2600)}
 
@@ -3693,7 +3794,6 @@ function tap(){
  function cleanup(){
   if(gone)return;gone=true;stopRun();clearTimeout(toastT)
   window.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onHide);window.removeEventListener('blur',onBlur)
-  try{ac&&ac.close()}catch{}
  }
  function goHome(){cleanup();home()}
  menu()
@@ -4042,10 +4142,7 @@ function snake(){
   soundBtn.innerHTML=svg('M11 4 5 9H2v6h3l6 5Z '+(cfg.muted?'M16 9l6 6m0-6-6 6':'M15 8q4 4 0 8M18 5q7 7 0 14'))
  }
 
- function audio(){
-  if(cfg.muted)return null
-  try{const a=snake.audio??=new (window.AudioContext||window.webkitAudioContext)();if(a.state!=='running')a.resume().catch(()=>{});return a}catch{return null}
- }
+ const audio=()=>cfg.muted?null:gameAudio()
  function tone(a,f,to,dur,type,vol,at=0){
   const t=a.currentTime+at,o=a.createOscillator(),v=a.createGain()
   o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+dur*.85)
@@ -4833,13 +4930,8 @@ function brick(){
   int(sn.entryScore)!=null&&int(sn.entryLives,1,C.maxLives)&&int(sn.entryStreak)!=null&&Array.isArray(sn.hp))S.snap=sn
  const save=()=>{try{localStorage[key]=JSON.stringify(S)}catch{}}
  const g=brickEngine()
- let raf=0,last=0,keys={left:false,right:false},particles=[],floats=[],confetti=[],trail=new Map,shake=0,ac=null,hudCache={},gone=false,welcome=false
- function audio(){if(!S.sound)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{ac=null}return ac}
- function tone(f,d=.07,type='square',v=.035,delay=0,slide=0){
-  const a=audio();if(!a)return
-  try{const t=a.currentTime+delay,o=a.createOscillator(),gn=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d)
-   gn.gain.setValueAtTime(v,t);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn).connect(a.destination);o.start(t);o.stop(t+d+.02)}catch{}
- }
+ let raf=0,last=0,keys={left:false,right:false},particles=[],floats=[],confetti=[],trail=new Map,shake=0,hudCache={},gone=false,welcome=false
+ const {audio,tone}=gameTones(()=>S.sound,.07,'square',.035)
  function checkpoint(){
   if(['over'].includes(g.state)){S.snap=null}
   else if(g.state==='done'){
@@ -5324,13 +5416,60 @@ function boardIcon(id){
  }
  return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[id]}"/></svg>`
 }
+// Share one browser audio context across games. Schedule effects on its clock
+// even while resume() is pending so the first tap is audible when it starts.
+let gameContext
+function gameAudio(){
+ const Engine=window.AudioContext||window.webkitAudioContext
+ if(!Engine||document.hidden)return null
+ try{
+  if(!gameContext||gameContext.state==='closed')gameContext=new Engine()
+  if(gameContext.state!=='running')gameContext.resume().catch(()=>{})
+  return gameContext
+ }catch{return null}
+}
+function wakeAudio(e){
+ if(gameContext?.state==='running'||document.hidden)return
+ if(gameContext||e.currentTarget===main&&e.isTrusted)gameAudio()
+}
+for(const action of ['pointerup','touchend','keydown','click'])main.addEventListener(action,wakeAudio,{capture:true,passive:true})
+window.addEventListener('pageshow',wakeAudio)
+document.addEventListener('visibilitychange',wakeAudio)
+
+function gameTones(enabled,duration=.08,wave='sine',volume=.05){
+ const audio=()=>enabled()?gameAudio():null
+ function tone(f,d=duration,type=wave,v=volume,delay=0,slide=0){
+  const ctx=audio()
+  if(!ctx)return
+  try{
+   const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain()
+   o.type=type;o.frequency.setValueAtTime(f,t)
+   if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d)
+   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d)
+   o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d+.03)
+  }catch{}
+ }
+ return {audio,tone}
+}
+function puzzleSounds(root,prefs,save){
+ const {note}=boardSounds(()=>prefs.muted,false)
+ const button=btn(root.querySelector('.game-options'),'',()=>{
+  prefs.muted=!prefs.muted;save();refresh();note(660)
+ })
+ button.className='game-sound'
+ function refresh(){
+  button.innerHTML=boardIcon(prefs.muted?'mute':'sound')
+  button.setAttribute('aria-label',prefs.muted?'Turn sound on':'Mute sound')
+ }
+ refresh()
+ return {note,victory:()=>[523,659,784,1047].forEach((hz,i)=>note(hz,.24,hz,i*.09))}
+}
 function boardSounds(isMuted,dice=true){
  function unlock(){
   if(isMuted())return
   try{
-   const ctx=boardSounds.audio||(boardSounds.audio=new (window.AudioContext||window.webkitAudioContext)())
-   if(ctx.state!=='running')ctx.resume().catch(()=>{})
-   if(!dice)return
+   const ctx=gameAudio()
+   if(!ctx||!dice)return
    if(location.protocol==='file:'){
     boardSounds.wav??=new Audio('./ludo-dice.wav')
     return
@@ -5345,32 +5484,37 @@ function boardSounds(isMuted,dice=true){
     .catch(()=>{boardSounds.rollLoad=null})
   }catch{}
  }
- function note(hz,duration=.09,endHz=hz){
-  const ctx=boardSounds.audio
-  if(isMuted()||!ctx||ctx.state!=='running')return
-  const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime
-  osc.type='triangle';osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(endHz,t+duration)
-  gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(.13,t+.006)
-  gain.gain.exponentialRampToValueAtTime(.001,t+duration)
-  osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+duration)
+ function note(hz,duration=.09,endHz=hz,delay=0){
+  if(isMuted())return
+  const ctx=gameAudio()
+  if(!ctx)return
+  try{
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+delay
+   osc.type='triangle';osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(endHz,t+duration)
+   gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(.13,t+.006)
+   gain.gain.exponentialRampToValueAtTime(.001,t+duration)
+   osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+duration)
+  }catch{}
  }
  function playDiceSound(){
-  const ctx=boardSounds.audio
   if(isMuted())return
+  const ctx=gameAudio()
+  if(!ctx)return
   if(boardSounds.wav){
    boardSounds.wav.currentTime=0
    boardSounds.wav.play().catch(()=>{})
    return
   }
-  if(ctx?.state!=='running'||!boardSounds.rollSound)return
+  if(!boardSounds.rollSound){note(480,.06,160);note(540,.08,200,.075);return}
   const source=ctx.createBufferSource()
   source.buffer=boardSounds.rollSound
   source.connect(ctx.destination)
   source.start()
  }
  function hiss(){
-  const ctx=boardSounds.audio
-  if(isMuted()||ctx?.state!=='running')return
+  if(isMuted())return
+  const ctx=gameAudio()
+  if(!ctx)return
   const buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.68),ctx.sampleRate),data=buf.getChannelData(0)
   for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/data.length)
   const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),vol=ctx.createGain()
@@ -5667,6 +5811,7 @@ function snakesAndLadders(){
  const pawn=k=>{try{return ludoPawn(palette[k][1])}catch{return '<span class="climb-pawn-fallback" aria-hidden="true">♟</span>'}}
  const icon=boardIcon
  let muted=false
+ try{muted=localStorage.getItem(key+'.muted')==='true'}catch{}
  const sounds=boardSounds(()=>muted)
  // Sound must never prevent a legal turn from completing.
  const safeSound=name=>(...args)=>{try{sounds[name](...args)}catch{}}
@@ -5694,7 +5839,10 @@ function snakesAndLadders(){
    sound.setAttribute('aria-label',muted?'Turn sound on':'Mute sound')
   }
   showMute()
-  sound.onclick=()=>{muted=!muted;showMute();unlock();note(720)}
+  sound.onclick=()=>{
+   muted=!muted;showMute();unlock();note(720)
+   try{localStorage.setItem(key+'.muted',muted)}catch{}
+  }
  }
  function panel(title,content,buttons,onClose){
   const box=find('dialog')
@@ -6776,7 +6924,7 @@ function arrowEscape(){
  const root=main.firstChild,find=s=>root.querySelector(s),canvas=find('canvas'),ctx=canvas.getContext('2d'),box=find('dialog')
  const msg=find('.ae-msg'),sound=find('.sound'),tips=find('.hint'),pointers=new Map()
  let board,run,art,fx,frame=0,dragged=false,focus=null,messageTimer
- let w=0,h=0,unit=1,min=1,max=1,x0=0,y0=0,ratio=1
+ let w=0,h=0,unit=1,min=1,max=1,x0=0,y0=0,ratio=1,stretch=1
  const cap=(x,a,b)=>Math.max(a,Math.min(x,b))
  const unlocked=()=>Math.min(100,state.cleared+1)
  function persist(){
@@ -6848,13 +6996,15 @@ function arrowEscape(){
  }
  function resize(reset=false){
   const width=canvas.clientWidth,height=canvas.clientHeight
-  if(!width||!height||(!reset&&width===w&&height===h))return
+  const wide=getComputedStyle(canvas).getPropertyValue('--wide-board')
+  const scaleX=wide?cap(width/height*.65,1,1.23):1
+  if(!width||!height||(!reset&&width/scaleX===w&&height===h&&stretch===scaleX))return
   const cx=(w/2-x0)/unit,cy=(h/2-y0)/unit,zoom=reset?1:unit/min
-  w=width;h=height;ratio=Math.min(devicePixelRatio||1,3)
-  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
-  // Leave extra space around large arrows without shrinking dense boards.
+  // Use the wider desktop grid for both drawing and hit testing.
+  stretch=scaleX;w=width/stretch;h=height;ratio=Math.min(devicePixelRatio||1,3)
+  canvas.width=Math.round(width*ratio);canvas.height=Math.round(h*ratio)
   const fit=Math.min((w-22)/board.width,(h-18)/board.height)
-  min=Math.min(fit,Math.max(14,fit*.84))
+  min=wide?fit:Math.min(fit,Math.max(14,fit*.84))
   max=Math.max(min*2,46);unit=Math.min(min*zoom,max)
   position(w/2-unit*cx,h/2-unit*cy);tell()
  }
@@ -6882,7 +7032,7 @@ function arrowEscape(){
  function draw(now){
   frame=0
   if(!root.isConnected)return
-  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h)
+  ctx.setTransform(ratio*stretch,0,0,ratio,0,0);ctx.clearRect(0,0,w,h)
   ctx.translate(x0,y0);ctx.scale(unit,unit)
   ctx.lineJoin=ctx.lineCap='round'
   ctx.lineWidth=unit<5?.25:.22
@@ -6984,7 +7134,7 @@ function arrowEscape(){
  }
  function local(e){
   const r=canvas.getBoundingClientRect()
-  return {x:e.clientX-r.left,y:e.clientY-r.top}
+  return {x:(e.clientX-r.left)/stretch,y:e.clientY-r.top}
  }
  // A touch dialog can restore visible focus to the board when it closes.
  root.onpointerdown=e=>root.classList.toggle('ae-touch',e.pointerType==='touch'||e.pointerType==='pen')

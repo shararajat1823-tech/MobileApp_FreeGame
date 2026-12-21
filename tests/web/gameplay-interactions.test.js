@@ -1,5 +1,5 @@
 // Real gameplay smoke tests. Existing result tests cover Tic Tac Toe and Ludo wins.
-const {chromium}=require('playwright'),fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict')
+const {chromium,webkit}=require('playwright'),fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict')
 const root=path.join(__dirname,'../../web'),mime={'.html':'text/html; charset=utf-8','.png':'image/png','.wav':'audio/wav','.js':'text/javascript','.css':'text/css'}
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost'),name=path.resolve(root,u.pathname.replace(/^\/+/, '')+(u.pathname.endsWith('/')?'index.html':''))
@@ -8,8 +8,39 @@ const server=http.createServer((req,res)=>{
 })
 ;(async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port
- const browser=await chromium.launch({headless:true,channel:process.env.PLAYWRIGHT_CHANNEL}),ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
+ const channel=process.env.PLAYWRIGHT_CHANNEL
+ const browser=channel==='webkit'?await webkit.launch():await chromium.launch({channel})
+ const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort())
+ // Measure the first real signal sent to the output in each game, even on a muted CI computer.
+ await page.addInitScript(()=>{
+  window.outputs=new Map()
+  window.audible=new Set()
+  if(!window.AudioNode)return
+  const connect=AudioNode.prototype.connect
+  AudioNode.prototype.connect=function(target,...args){
+   const result=connect.call(this,target,...args)
+   const id=document.querySelector('main>div[id]')?.id
+   if(id&&target===this.context.destination&&!outputs.has(id)){
+    const meter=this.context.createAnalyser(),samples=new Float32Array(4096)
+    meter.fftSize=samples.length
+    connect.call(this,meter)
+    outputs.set(id,this.context)
+    const until=performance.now()+1800
+    function check(){
+     meter.getFloatTimeDomainData(samples)
+     if(samples.some(x=>Math.abs(x)>.0001))audible.add(id)
+     else if(performance.now()<until)requestAnimationFrame(check)
+    }
+    requestAnimationFrame(check)
+   }
+   return result
+  }
+ })
+ // Windows Playwright WebKit has no Web Audio API. Exercise its silent fallback separately.
+ const webAudio=await page.evaluate(()=>!!(window.AudioContext||window.webkitAudioContext))
+ if(channel!=='webkit')assert(webAudio,'Web Audio must be enabled for the audio tests')
+ const hear=id=>webAudio&&page.waitForFunction(id=>audible.has(id),id,{timeout:3000})
  try{
   await page.goto(url)
   // Arrow Escape: hit the body of an arrow and check that saves reflect actual play.
@@ -20,17 +51,28 @@ const server=http.createServer((req,res)=>{
   assert.match(await snakeCard.innerText(),/Snake\b/)
   assert.equal((await arrowCard.boundingBox()).y,(await snakeCard.boundingBox()).y)
   assert(await arrowCard.locator('svg.ae-logo').isVisible())
+  const columns=()=>page.locator('main>.list').evaluate(list=>getComputedStyle(list).gridTemplateColumns.split(' ').length)
+  assert.equal(await columns(),2)
+  await page.setViewportSize({width:1280,height:800})
+  assert.equal(await columns(),4)
   await arrowCard.tap()
   const arrow=page.locator('#arrows')
   assert(await arrow.locator('h1 .ae-logo').isVisible())
   assert.deepEqual(await arrow.locator('footer button').evaluateAll(buttons=>buttons.map(b=>b.className)),['restart','fit','hint','minus','plus'])
-  for(const [width,height] of [[320,568],[568,320],[390,844]]){
+  for(const [width,height] of [[1280,800],[768,1024],[320,568],[568,320],[390,844]]){
    await page.setViewportSize({width,height})
    const fits=await arrow.locator('header button, footer button').evaluateAll(buttons=>buttons.every(b=>{
     const r=b.getBoundingClientRect()
     return r.width>=44&&r.height>=44&&r.top>=0&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight
    }))
    assert(fits,'Arrow controls fit '+width+'x'+height)
+   if(width>=760){
+    const title=await arrow.locator('h1').boundingBox(),level=await arrow.locator('.levels').boundingBox()
+    const board=await arrow.locator('canvas').boundingBox(),dock=await arrow.locator('footer').boundingBox()
+    assert(title.x+title.width<level.x&&Math.abs(level.x+level.width/2-width/2)<1)
+    assert.equal(board.width,width)
+    assert(dock.y>=board.y+board.height&&Math.abs(dock.x+dock.width/2-width/2)<1)
+   }
   }
   await arrow.locator('.plus').tap()
   assert(await arrow.locator('.minus').isEnabled())
@@ -59,7 +101,10 @@ const server=http.createServer((req,res)=>{
    await page.touchscreen.tap(x,y)
    await arrow.locator('canvas[aria-busy=false]').waitFor({timeout:3000})
   }
-  await arrow.locator('.hint').tap();await arrow.locator('.hint').tap()
+  if(webAudio)await page.evaluate(()=>gameContext.suspend())
+  await arrow.locator('.hint').tap()
+  await hear('arrows')
+  await arrow.locator('.hint').tap()
   assert.equal(await boardFraction(),initial,'Revealing a hint keeps the opening board at its fitted scale')
   assert.equal((await arrowState()).runs[1].hints,2,'Revealing the same hint costs only one')
   await tapArrow(0)
@@ -88,6 +133,14 @@ const server=http.createServer((req,res)=>{
   await arrow.getByText('Next level').tap({timeout:3000})
   assert.equal((await arrowState()).level,2)
   assert.equal((await arrowState()).cleared,1)
+  await page.setViewportSize({width:1280,height:800})
+  await page.waitForFunction(()=>{
+   const c=document.querySelector('#arrows canvas')
+   return c.width===innerWidth*devicePixelRatio&&c.getContext('2d').getTransform().a>1
+  },null,{timeout:3000})
+  await tapArrow(0,2)
+  assert.deepEqual((await arrowState()).runs[2].removed,[0],'Wide board hit testing matches the drawn arrow')
+  await page.setViewportSize({width:390,height:844})
   // Open the final board as a returning player. A tap at overview scale only zooms.
   await page.evaluate(k=>{localStorage.setItem(k,JSON.stringify({level:100,cleared:99}));play(11)},arrowKey)
   await arrow.locator('canvas').tap()
@@ -133,12 +186,19 @@ const server=http.createServer((req,res)=>{
   await page.waitForFunction(()=>JSON.parse(localStorage['miniplay.2048.v1']).score===4)
   await page.getByRole('button',{name:'Undo'}).click()
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage['miniplay.2048.v1']).cells),[2,2,...Array(14).fill(0)])
+  assert.equal(await page.evaluate(()=>outputs.has('tiles')),false)
+  await page.locator('#tiles .sound').click()
+  await hear('tiles')
   console.log('2048 merge and undo passed')
   // Memory match, use a real pair and verify displayed metrics.
   await open(3,'#mem .cards');const cards=page.locator('#mem .mc'),count=await cards.count()
   const pair=await cards.evaluateAll(es=>{const f=es[0].querySelector('.front').textContent;return [0,es.findIndex((e,i)=>i>0&&e.querySelector('.front').textContent===f)]})
   assert(pair[1]>0);await cards.nth(pair[0]).click();await cards.nth(pair[1]).click()
   assert.equal(await page.locator('#mem .m b').textContent(),'1');assert.equal(await page.locator('#mem .p b').textContent(),String(count/2-1))
+  await hear('mem')
+  await page.locator('#mem .game-sound').click()
+  await open(3,'#mem .cards')
+  assert.equal(await page.locator('#mem .game-sound').getAttribute('aria-label'),'Turn sound on')
   console.log('Memory matching passed')
   // Number puzzle: move one adjacent tile and pause.
   await open(8,'#puzzle .grid')
@@ -205,6 +265,14 @@ const server=http.createServer((req,res)=>{
   // Brick Breaker real launch and pause.
   await open(4,'#bb .stage');await page.locator('#bb .stage').focus();await page.keyboard.press('Space');await page.keyboard.press('Escape');await page.locator('#bb .over .resume').waitFor({timeout:5000})
   console.log('Brick Breaker launch and pause passed')
+  await hear('bb')
+  await open(5,'#ttt .board')
+  await page.locator('#ttt .cell').first().click()
+  await hear('ttt')
+  await open(10,'#climb .play')
+  await page.locator('#climb .play').tap()
+  await page.locator('#climb .pad').tap()
+  await hear('climb')
   // Ludo real roll and legal piece movement, not just winner state.
   await page.evaluate(()=>localStorage.setItem('ludo.match.v1',JSON.stringify({mode:1,first:0,difficulty:1,playerNames:[],pieces:[[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:0,sixes:0,die:0,pending:-1,startedAt:Date.now()})))
   await open(0,'#ludo .resume');await page.getByRole('button',{name:'Resume',exact:true}).click();await page.evaluate(()=>{Math.random=()=>.99});await page.locator('#ludo .die').click()
@@ -212,6 +280,11 @@ const server=http.createServer((req,res)=>{
   const choices=page.locator('#ludo .pawn.choice');if(await choices.count())await choices.first().click()
   await page.waitForFunction(()=>JSON.parse(localStorage['ludo.match.v1']).pieces[0].some(x=>x>=0),null,{timeout:6000})
   console.log('Ludo six-roll and pawn entry passed')
+  if(webAudio){
+   assert.deepEqual(await page.evaluate(()=>[...audible].sort()),['bb','climb','ludo','mem','mine','puzzle','rx','snake','tc','tiles','ttt'])
+   assert.equal(await page.evaluate(()=>new Set(outputs.values()).size),1)
+   console.log('All 12 games produced audio, including the first hint after suspension')
+  }else console.log('No Web Audio in this browser build. Checked gameplay only.')
   assert.deepEqual(errors,[])
   console.log('All gameplay interaction checks passed')
  }finally{await ctx.close();await browser.close()}
