@@ -68,6 +68,32 @@ const server=http.createServer((req,res)=>{
     assert.equal(await back.count(),0,label+' no Back on catalogue')
    }
   }
+  await nav.evaluate(()=>play(5))
+  for(const [width,height] of [[320,568],[360,640],[375,667],[390,844],[430,932],[568,320],[667,375],[844,390],[768,1024]]){
+   await nav.setViewportSize({width,height})
+   const layout=await nav.locator('#ttt').evaluate(root=>{
+    const errors=[]
+    if(root.scrollHeight>root.clientHeight+1||root.scrollWidth>root.clientWidth+1)errors.push(['overflow',root.scrollWidth,root.scrollHeight])
+    const boxes=[]
+    for(const sel of ['.head','.vs','.board','.acts','.pick']){
+     const r=root.querySelector(sel).getBoundingClientRect()
+     if(r.top< -1||r.left< -1||r.bottom>innerHeight+1||r.right>innerWidth+1||r.height<40)errors.push([sel,r.toJSON()])
+     if(sel==='.board'&&(Math.abs(r.width-r.height)>1||r.width<190))errors.push(['board',r.toJSON()])
+     for(const [name,b] of boxes)if(r.left<b.right-1&&r.right>b.left+1&&r.top<b.bottom-1&&r.bottom>b.top+1)errors.push([sel,'overlap',name])
+     boxes.push([sel,r])
+    }
+    for(const btn of root.querySelectorAll('.cell,.acts button,.pick select,.head .sq')){
+     const r=btn.getBoundingClientRect()
+     if(!btn.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))errors.push(['blocked',btn.className])
+    }
+    return errors
+   })
+   assert.deepEqual(layout,[],width+'x'+height+' '+JSON.stringify(layout))
+  }
+  await nav.locator('#ttt .head .lb').tap()
+  assert.equal(await nav.locator('#ttt dialog[open] .mobile-awards .badge:visible').count(),3)
+  await nav.locator('#ttt dialog [data-close]').tap()
+  console.log('Tic Tac Toe fits nine mobile viewports with controls and achievements accessible')
   await nav.close()
   console.log('Fixed Back passed on 12 games in three phone viewports')
   await page.goto(url)
