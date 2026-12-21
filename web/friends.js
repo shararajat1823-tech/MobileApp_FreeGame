@@ -1,0 +1,380 @@
+// Loaded only when a player chooses an online game. PeerJS handles WebRTC signaling.
+const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+const token=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>alphabet[v%32]).join('')
+const clean=name=>typeof name==='string'?name.replace(/[<>\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,16):''
+const validCode=code=>code.length===12&&[...code].every(c=>alphabet.includes(c))
+let loading
+function loadPeer(){
+ if(!loading)loading=new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'
+  script.crossOrigin='anonymous'
+  script.integrity='sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu'
+  script.onload=()=>resolve(window.Peer)
+  script.onerror=()=>{loading=null;script.remove();reject(Error('Connection service unavailable'))}
+  document.head.append(script)
+ })
+ return loading
+}
+
+export function openRoom({page,slug,title,code,home,start,pawns,exit}){
+ const limit=slug==='tic-tac-toe'?2:4
+ let peer,link,host,roomID,attempt=0,name='',closed=false,playing=false,finished=false,waiting=false
+ let prompt,seq,grant,queue,request,history=[],members=[],heartbeat,deadline,retry,notice
+ const key=token(24),again=new Set()
+ const net={seat:0,names:[],round:0,score:[0,0],turn,send,info,again:rematch,finish(){
+  finished=true;prompt=null;hideNotice()
+ }}
+ const one=s=>page.querySelector(s)
+ const shareURL=()=>location.origin+location.pathname+'#'+slug+'/room/'+code
+ const delay=(fn,ms)=>{clearTimeout(deadline);deadline=setTimeout(fn,ms)}
+ const fail=message=>{
+  if(closed)return
+  const showResult=finished&&!notice
+  close()
+  if(showResult)return
+  if(playing)return popup(message,'All games',home)
+  entry(message)
+ }
+ function close(){
+  if(closed)return
+  closed=true
+  clearTimeout(deadline);clearInterval(heartbeat);clearTimeout(retry)
+  hideNotice()
+  if(host)broadcast({t:'end'})
+  else write(link,{t:'leave'})
+  const retiring=peer
+  peer=null;link=null;members=[]
+  // Let the final leave message reach the other players before closing WebRTC.
+  if(retiring)setTimeout(()=>retiring.destroy(),150)
+ }
+ function hideNotice(){
+  notice?.remove()
+  notice=null
+ }
+ function popup(text,label,action){
+  hideNotice()
+  notice=document.createElement('dialog')
+  notice.className='friends-notice'
+  const heading=document.createElement('h2')
+  heading.textContent=text
+  const button=document.createElement('button')
+  button.textContent=label;button.onclick=action
+  notice.append(heading,button)
+  notice.oncancel=e=>{e.preventDefault();action()}
+  document.querySelector('main').append(notice);notice.showModal()
+  return notice
+ }
+ function info(){
+  const d=popup('Playing with friends','Continue',hideNotice)
+  const who=document.createElement('p')
+  who.textContent='You’re '+net.names[net.seat]+(host?' · Host':'')+'. The game stays live.'
+  d.firstChild.after(who)
+  const leave=document.createElement('button')
+  leave.className='secondary';leave.textContent=host?'End game for everyone':'Leave game'
+  leave.onclick=home;d.append(leave)
+ }
+ function entry(error=''){
+  page.innerHTML=`<section><div class="game"></div><div class="people" aria-hidden="true"><i></i><i></i><i></i></div>
+   <h1>Play with friends</h1><p>${limit===2?'2 players':'2–4 players'} · Separate devices</p>
+   <form><label>Your name<input maxlength="16" placeholder="Enter your name" autocomplete="nickname" required></label>
+   <div class="tabs"><button type="button" class="create">Create room</button><button type="button" class="join">Join room</button></div>
+   <label class="code-field">Room code<input maxlength="16" autocapitalize="characters" spellcheck="false" placeholder="XXXX XXXX XXXX"></label>
+   <button class="submit"></button></form>
+   <p class="message" role="status"></p><button class="secondary return">Back to game</button></section>`
+  one('.game').textContent=title
+  if(pawns){
+   const art=one('.people')
+   art.className='pawns';art.innerHTML=pawns(4).join('')
+  }
+  const field=one('input'),target=one('.code-field input'),submit=one('.submit')
+  field.value=name
+  target.value=code
+  const select=create=>{
+   host=create
+   one('.create').setAttribute('aria-pressed',host)
+   one('.join').setAttribute('aria-pressed',!host)
+   one('.code-field').hidden=host
+   target.required=!host
+   submit.textContent=host?'Create private room':'Join room'
+   one('.message').textContent=host?'Share the invite and keep this tab open.':'Use the code from your friend’s invite.'
+  }
+  select(!code)
+  if(error)one('.message').textContent=error
+  one('.create').onclick=()=>select(true)
+  one('.join').onclick=()=>select(false)
+  one('.return').onclick=exit
+  one('form').onsubmit=e=>{
+   e.preventDefault()
+   name=clean(field.value)
+   if(!name){field.focus();one('.message').textContent='Enter a name.';return}
+   code=host?token(12):target.value.replace(/[\s-]/g,'').toUpperCase()
+   if(!validCode(code)){target.focus();one('.message').textContent='Check the 12 characters in the code.';return}
+   if(!navigator.onLine){one('.message').textContent='Connect to the internet to play.';return}
+   closed=false
+   one('form').hidden=true
+   one('.message').textContent=host?'Creating your room…':'Connecting to your friend…'
+   connect()
+  }
+ }
+ function lobby(){
+  page.innerHTML=`<section><div class="game"></div><h1>Private room</h1>
+   <p>Room code</p><strong class="code"></strong>
+   <div class="share"><button class="invite">Share invite</button><button class="secondary copy">Copy link</button></div>
+   <div class="roster"></div><p class="message" role="status"></p>
+   <button class="begin">Start game</button><button class="secondary return">Leave room</button></section>`
+  one('.game').textContent=title
+  one('.code').textContent=code.match(/.{4}/g).join(' ')
+  one('.return').onclick=exit
+  one('.share').hidden=!host
+  one('.begin').hidden=!host
+  one('.begin').onclick=()=>{if(host&&members.length>1&&!playing)begin()}
+  const copy=async()=>{
+   try{
+    await navigator.clipboard.writeText(shareURL())
+    one('.copy').textContent='Copied!'
+   }catch{
+    if(!page.isConnected)return
+    const input=document.createElement('input')
+    input.value=shareURL();input.readOnly=true
+    one('.share').replaceWith(input);input.select()
+   }
+  }
+  one('.copy').onclick=copy
+  one('.invite').onclick=async()=>{
+   if(!navigator.share)return copy()
+   try{await navigator.share({title,text:'Join me for '+title+' on GameWePlay',url:shareURL()})}
+   catch(e){if(e.name!=='AbortError')copy()}
+  }
+ }
+ function list(names,seat){
+  net.names=names;net.seat=seat
+  const roster=one('.roster'),icons=pawns?.(Math.max(2,names.length))
+  roster.replaceChildren()
+  names.forEach((n,i)=>{
+   const row=document.createElement('div'),badge=document.createElement('i'),label=document.createElement('bdi'),tag=document.createElement('small')
+   badge.textContent=slug==='tic-tac-toe'?'XO'[i]:i+1
+   label.textContent=n;tag.textContent=[i===0?'Host':'',i===seat?'You':''].filter(Boolean).join(' · ')
+   row.append(badge,label,tag);roster.append(row)
+   if(icons)badge.outerHTML=icons[i]
+  })
+  one('.begin').disabled=names.length<2
+  one('.message').textContent=!host?'Waiting for the host to start…':names.length===1?'Keep this tab open while friends join.':names.length+' of '+limit+' players ready'
+ }
+ function update(){
+  const names=members.map(m=>m.name)
+  list(names,0)
+  members.forEach((m,i)=>{if(i)write(m.conn,{t:'lobby',names,seat:i})})
+ }
+ // Only the host accepts moves. Engines offer the current seat and legal choices
+ // when their animations finish. A null choices list means a request to roll.
+ function begin(){
+  if(host)broadcast({t:'start',round:net.round+1})
+  net.round++;seq=0;grant=-1;queue=[];history=[];prompt=null;request=null
+  playing=true;finished=false;waiting=false;again.clear();hideNotice()
+  start(net)
+ }
+ function turn(seat,choices,apply){
+  if(closed||finished)return
+  prompt={seat,choices,apply}
+  if(host)broadcast({t:'ready',round:net.round,seq})
+  else flush()
+ }
+ function send(value=null){
+  if(closed||!prompt||prompt.seat!==net.seat||request||waiting)return
+  if(host)commit(0,value)
+  else{request={t:'input',seq,round:net.round,value};flush()}
+ }
+ function commit(seat,value){
+  if(!prompt||prompt.seat!==seat||waiting)return
+  if(prompt.choices===null){
+   if(value!==null)return
+   value=Math.floor(Math.random()*6)+1
+  }else if(!prompt.choices.includes(value))return
+  const step={t:'step',round:net.round,seq,value}
+  history.push(step);broadcast(step)
+  apply(value)
+ }
+ function apply(value){
+  const action=prompt.apply
+  prompt=null;request=null;seq++
+  action(value)
+ }
+ function flush(){
+  if(!prompt||closed||waiting)return
+  if(queue.length){
+   const {value}=queue.shift()
+   if(prompt.choices===null?!(Number.isInteger(value)&&value>=1&&value<=6):!prompt.choices.includes(value))
+    return fail('The boards are out of sync.')
+   apply(value)
+  }else if(request&&grant===seq){
+   write(link,request)
+   grant=-1
+  }
+ }
+ function rematch(){
+  if(closed||!finished)return home()
+  popup('Waiting for a rematch…','All games',home)
+  if(host)vote(0)
+  else write(link,{t:'again',round:net.round})
+ }
+ function vote(i){
+  again.add(i)
+  if(again.size===members.length&&finished&&!waiting)begin()
+ }
+ function write(conn,data){
+  if(conn?.open)try{conn.send(data)}catch{/* The connection monitor handles retries. */}
+ }
+ function broadcast(data){for(const m of members)write(m.conn,data)}
+ function disconnected(){
+  if(waiting||closed)return
+  waiting=true
+  if(!finished)popup('Reconnecting players…','Leave game',home)
+  delay(()=>fail('A player disconnected.'),75000)
+ }
+ function resume(){
+  clearTimeout(deadline)
+  if(waiting){
+   waiting=false;hideNotice()
+   if(!host)flush()
+  }
+ }
+ function lost(conn){
+  if(closed||conn.lost)return
+  conn.lost=true
+  if(host){
+   const i=members.findIndex(m=>m.conn===conn)
+   if(i<1)return
+   if(!playing){members.splice(i,1);update();return}
+   members[i].conn=null
+   disconnected();broadcast({t:'pause'})
+  }else if(link===conn){
+   if(!playing)return fail('Room unavailable. Check the code and ask the host to keep the room open.')
+   disconnected();rejoin()
+  }
+ }
+ function admit(conn,msg){
+  if(msg.t!=='join'||msg.slug!==slug||msg.code!==code||!clean(msg.name)||typeof msg.key!=='string'||!/^[A-Z2-9]{24}$/.test(msg.key))return conn.close()
+  if(playing){
+   const i=members.findIndex(m=>m.key===msg.key)
+   if(i<1||msg.round!==net.round||!Number.isInteger(msg.next)||msg.next<0||msg.next>seq)return write(conn,{t:'reject'})
+   const old=members[i].conn
+   members[i].conn=conn;old?.close()
+   for(const step of history.slice(msg.next))write(conn,step)
+   if(prompt)write(conn,{t:'ready',round:net.round,seq})
+   if(members.slice(1).every(m=>m.conn?.open)){
+    resume();broadcast({t:'resume'})
+    if(prompt)broadcast({t:'ready',round:net.round,seq})
+   }
+   return
+  }
+  if(members.length>=limit||members.some(m=>m.key===msg.key))return write(conn,{t:'reject'})
+  members.push({conn,name:clean(msg.name),key:msg.key})
+  update()
+ }
+ function receiveHost(conn,msg){
+  const seat=members.findIndex(m=>m.conn===conn)
+  if(seat<1)return admit(conn,msg)
+  if(msg.t==='leave'){
+   if(playing)return fail('A player left the room.')
+   lost(conn);conn.close();return
+  }
+  if(!playing||msg.round!==net.round)return
+  if(msg.t==='input'&&msg.seq===seq)commit(seat,msg.value)
+  if(msg.t==='again')vote(seat)
+ }
+ function receiveGuest(msg){
+  if(msg.t==='reject')return fail('This room is full or the game has started.')
+  if(msg.t==='end')return fail('The host closed the room.')
+  if(msg.t==='lobby'&&!playing){
+   const a=msg.names
+   if(!Array.isArray(a)||a.length<2||a.length>limit||!a.every(n=>clean(n)&&clean(n)===n)||
+      !Number.isInteger(msg.seat)||msg.seat<1||msg.seat>=a.length)return fail('Invalid room.')
+   if(!net.seat){clearTimeout(deadline);lobby()}
+   list(a,msg.seat)
+  }
+  if(msg.t==='start'&&net.seat&&(!playing||finished)&&msg.round===net.round+1)return begin()
+  if(!playing)return
+  if(msg.t==='pause')return disconnected()
+  if(msg.t==='resume')return resume()
+  if(msg.round!==net.round)return
+  if(msg.t==='ready'&&Number.isInteger(msg.seq)){grant=msg.seq;flush()}
+  if(msg.t==='step'&&msg.seq===seq+queue.length){
+   if(queue.length>=128)return fail('The boards are out of sync.')
+   queue.push(msg);flush()
+  }
+ }
+ function track(conn){
+  conn.seen=Date.now()
+  const auth=setTimeout(()=>{
+   if(host&&!members.some(m=>m.conn===conn))conn.close()
+   else if(!host&&link===conn&&!conn.open){conn.close();lost(conn)}
+  },18000)
+  conn.on('data',msg=>{
+   if(closed||conn.lost||!msg||typeof msg.t!=='string'||(!host&&conn!==link))return
+   conn.seen=Date.now()
+   if(msg.t==='ping')return
+   if(host)receiveHost(conn,msg)
+   else receiveGuest(msg)
+  })
+  const ended=()=>{clearTimeout(auth);lost(conn)}
+  conn.on('close',ended)
+  conn.on('error',ended)
+ }
+ function dial(){
+  if(closed||!peer?.open)return
+  const conn=peer.connect(roomID,{reliable:true,serialization:'json'})
+  if(!conn)return fail('Could not connect to the room.')
+  link=conn;track(conn)
+  conn.on('open',()=>{
+   if(!closed&&link===conn)write(conn,{t:'join',code,slug,key,name,round:net.round,next:playing?seq+queue.length:0})
+  })
+ }
+ function rejoin(){
+  clearTimeout(retry)
+  retry=setTimeout(()=>{if(!closed&&waiting&&peer?.open)dial()},2100)
+ }
+ async function connect(){
+  const generation=++attempt
+  net.seat=0
+  delay(()=>fail('Connection timed out. Check the room code or try another network.'),25000)
+  try{
+   // The signaling service only needs a routing ID. Verify the private code on the channel.
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(slug+'-'+code))
+   const id='gwp1-'+Array.from(new Uint8Array(digest).slice(0,16),v=>v.toString(16).padStart(2,'0')).join('')
+   const Peer=await loadPeer()
+   if(closed||generation!==attempt)return
+   roomID=id
+   const client=peer=new Peer(host?id:undefined,{secure:true})
+   client.on('connection',conn=>{
+    if(peer!==client||!host)return conn.close()
+    track(conn)
+   })
+   client.on('open',()=>{
+    if(peer!==client||closed)return
+    if(host){
+     if(!members.length){clearTimeout(deadline);members=[{name}];lobby();update()}
+    }else if(!link?.open)dial()
+   })
+   client.on('disconnected',()=>{
+    if(!closed&&peer===client&&!client.destroyed)try{client.reconnect()}catch{}
+   })
+   client.on('error',e=>{
+    if(closed||peer!==client)return
+    if(e.type==='peer-unavailable'&&playing&&!host)return rejoin()
+    if(playing&&!client.destroyed)return
+    fail(e.type==='peer-unavailable'?'Room not found. Check the code and game.':'Could not reach the room service. Try again.')
+   })
+   heartbeat=setInterval(()=>{
+    if(peer?.disconnected&&!peer.destroyed)try{peer.reconnect()}catch{}
+    const links=host?members.slice(1).map(m=>m.conn):[link]
+    for(const conn of links)if(conn?.open){
+     if(Date.now()-conn.seen>45000){lost(conn);conn.close()}
+     else write(conn,{t:'ping'})
+    }
+   },5000)
+  }catch{if(generation===attempt)fail('Could not connect. Check your network and try again.')}
+ }
+ entry()
+ return {close}
+}

@@ -1,5 +1,10 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8">
+<script>
+// Keep the invite out of analytics, requests and the permanent game URL.
+let roomInvite=/^#(ludo|snakes-and-ladders|tic-tac-toe)\/room(?:\/([A-Z2-9]{12}))?$/i.exec(location.hash)
+if(roomInvite)history.replaceState(null,'','#'+roomInvite[1].toLowerCase())
+</script>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KH39BDXJ5D"></script>
 <script>
@@ -1904,6 +1909,87 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #gwp-result .tic-marks svg{width:min(26vw,14dvh,110px);height:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 10px currentColor)}
 #gwp-result .tic-marks .x{color:#4ff0ff}
 #gwp-result .tic-marks .o{color:#ff4fc8}
+#friends{position:fixed;inset:0;overflow:auto;display:flex;color:#162548;background:#eef3fc;
+ padding:calc(70px + env(safe-area-inset-top)) 15px calc(24px + env(safe-area-inset-bottom))}
+#friends section,.friends-notice{width:min(100%,394px);margin:auto;border-radius:26px;background:white;border:1px solid #dfe7f5;
+ padding:clamp(19px,6vw,30px);box-shadow:0 14px 38px #29498517;color:#162548}
+#friends .game{color:#4348d7;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+#friends h1{font:800 clamp(23px,6.6vw,29px) system-ui;letter-spacing:-.9px;margin:12px 0 4px}
+#friends p,.friends-notice p{font-size:14px;line-height:1.45;min-height:0;color:#586987;margin:4px 0 18px}
+#friends .message{margin:14px 0 4px}
+#friends [hidden]{display:none!important}
+#friends label{display:block;text-align:left;font-weight:700;font-size:14px;margin:16px 0}
+#friends input{width:100%;font:600 16px system-ui;padding:13px 15px;border-radius:13px;display:block;margin-top:8px;
+ background:#f9fbff;border:1px solid #cbd6ea;color:inherit;user-select:text;-webkit-user-select:text}
+#friends input:focus{outline:2px solid #5257d7}
+#friends button,.friends-notice button{font-size:15px;background:#4646da;min-height:46px;width:100%;color:white}
+#friends button:disabled{opacity:1;background:#e0e6f5;color:#697994}
+#friends .tabs,#friends .share{display:flex;gap:6px;margin:14px 0}
+#friends .tabs{background:#ebf0fb;border-radius:16px;padding:4px}
+#friends .tabs button{background:transparent;color:#536381;min-height:42px;padding:6px;border-radius:13px}
+#friends .tabs [aria-pressed=true]{background:white;box-shadow:0 2px 6px #1427531a;color:#3939c6}
+#friends .secondary,.friends-notice .secondary{color:#474ac1;background:transparent}
+#friends .share .secondary{background:#ebefff}
+#friends .return{margin-bottom:-10px}
+#friends .code{display:block;background:#f0f4ff;color:#2f378d;border-radius:14px;padding:14px 4px;
+ font:750 clamp(18px,5.5vw,23px) ui-monospace,monospace;user-select:all;-webkit-user-select:all}
+#friends .roster>div{display:flex;align-items:center;gap:10px;padding:9px 0;font-weight:700;border-bottom:1px solid #e7ebf5}
+#friends .roster small{font-size:12px;color:#5b668b;margin-left:auto}
+#friends .roster bdi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#friends i{display:grid;place-items:center;flex:none;background:#fae5ee;color:#c12c56;font:bold 18px system-ui;
+ width:36px;height:36px;border-radius:50%}
+#friends .roster>div:nth-child(2) i,#friends .people i:nth-child(2){background:#deeaff;color:#3265de}
+#friends .roster>div:nth-child(3) i,#friends .people i:nth-child(3){background:#d9f6ec;color:#098364}
+#friends .roster>div:nth-child(4) i{background:#fff0cd;color:#9a5300}
+#friends .people{display:flex;justify-content:center;margin:24px auto 16px}
+#friends .people i{margin:0 -5px;width:51px;height:51px;position:relative;border:3px solid white;overflow:hidden;box-shadow:0 4px 12px #19366216}
+#friends .people i:nth-child(2){transform:translateY(-5px) scale(1.16);z-index:1}
+#friends .people i:before,#friends .people i:after{content:"";background:currentColor;width:15px;height:15px;border-radius:50%;position:absolute;top:9px}
+#friends .people i:after{width:34px;height:27px;top:26px}
+#friends .pawns{display:flex;align-items:end;justify-content:center;gap:2px;margin:18px auto}
+#friends .pawns img{height:43px;filter:drop-shadow(0 3px 2px #1f31682e)}
+#friends .pawns img:nth-child(2),#friends .pawns img:nth-child(3){height:56px}
+#friends .roster img{height:36px;width:36px;object-fit:contain}
+.friends-notice{max-width:min(90vw,350px);text-align:center}
+.friends-notice h2{margin:0 0 16px}
+.friends-notice::backdrop{background:#0e193368;backdrop-filter:blur(4px)}
+#ludo .friends,#climb .friends{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid #c7d6fb;background:#eff4ff;color:#274bbe;border-radius:15px;font-size:15px;font-weight:750}
+#ludo .friends svg,#climb .friends svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
+#climb .launch{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+#climb .launch .play{width:100%;min-width:0}
+#ludo .launch{display:grid;grid-template-columns:1fr 1.28fr;gap:8px}
+#ludo .launch .start{margin:0}
+#ludo .launch button,#climb .launch button{padding-inline:5px;white-space:nowrap;font-size:clamp(13px,3.7vw,16px);gap:5px}
+@media(max-width:355px){#ludo .launch svg,#climb .launch .friends svg{display:none}}
+#ttt.online :is(.left,.pick,.lb,.prof,.coins,.set,.rt,.new){display:none!important}
+#ttt.online .acts{grid-template-columns:1fr 1fr;max-width:380px}
+#ttt .room-info{display:none}
+#ttt.online .room-info{display:flex}
+#ttt .friends-mini{display:none}
+@media(max-width:1060px){
+ #ttt .friends-mini{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:15px;background:#5841b4;color:white;font-size:14px;padding:0 10px;border:1px solid #aa95fa85}
+ #ttt .friends-mini svg{width:20px;height:20px}
+ #ttt.online .head{grid-template-areas:"l t r";grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;padding-top:8px}
+ #ttt.online .title{padding-inline:0}
+ #ttt.online .mid{--w:min(100%,max(260px,100dvh - 260px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+}
+@media(max-width:410px){
+ #ttt .head:has(.friends-mini) :is(.l,.r,.coins){gap:4px}
+ #ttt .head .l .coins{font-size:14px;padding-inline:4px}
+ #ttt .head .l .coins span{max-width:36px;overflow:hidden;text-overflow:ellipsis}
+ #ttt .friends-mini{padding-inline:7px}
+ #ttt .acts .new{white-space:nowrap;font-size:16px}
+}
+@media(max-width:365px){
+ #ttt .friends-mini svg,#ttt .acts .new svg,#ttt .head:has(.friends-mini) .coins i{display:none}
+ #ttt.online h1{font-size:25px}
+}
+@media(max-height:690px){
+ #friends .people,#friends .pawns{display:none}
+ #friends section{padding-block:16px}
+ #friends .tabs,#friends label{margin-block:10px}
+}
+@media(min-width:1061px){#ttt.online .wrap{grid-template-areas:"head" "mid";grid-template-columns:1fr;max-width:700px;margin:auto}#ttt.online .right{display:none}}
 </style></head><body>
 <button type="button" id="game-back" class="gwp-back" aria-label="Back to games" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <main></main><script>
@@ -2038,6 +2124,38 @@ function renderHome(){
  cards[gameSlugs.snake].before(cards[gameSlugs['arrow-escape']])
  cards[gameSlugs.snake].after(cards[gameSlugs['snakes-and-ladders']])
  window.GameWePlayPWA?.mount()
+}
+const friendsAvailable=()=>!inApp()&&/^https?:$/.test(location.protocol)
+async function friends(code=''){
+ if(!friendsAvailable())return
+ const id=current,slug=Object.keys(gameSlugs).find(k=>gameSlugs[k]===id)
+ reset()
+ const page=document.createElement('div')
+ page.id='friends'
+ page.textContent='Opening Play with Friends…'
+ main.replaceChildren(page)
+ let room,cleanup
+ const leave=()=>{room?.close();cleanup?.()}
+ leaveGame=leave
+ function start(net){
+  stopMusic()
+  cleanup?.()
+  leaveGame=null
+  if(id===0)ludo({mode:net.names.length-1,first:0,difficulty:1,playerNames:net.names},net)
+  else if(id===10)snakesAndLadders(net)
+  else tic(net)
+  cleanup=leaveGame
+  leaveGame=leave
+ }
+ try{
+  const {openRoom}=await import('./friends.js')
+  if(!page.isConnected)return
+  const pawns=id===0?count=>ludoColors(count,0).map(ludoPawn):null
+  room=openRoom({page,slug,title:games[id][0],code,home,start,pawns,exit:()=>play(id)})
+ }catch{
+  page.textContent='Could not open rooms. Check your connection. '
+  btn(page,'Try again',()=>friends(code))
+ }
 }
 function play(i,m=0){
  gameBack.hidden=false
@@ -2543,7 +2661,7 @@ function puzzle(){
  sel.onchange=()=>{n=+sel.value;store.size=n;save();newGame()}
  newGame()
 }
-function tic(){
+function tic(net){
  const key='miniplay.tictactoe.v1',coinKey='miniplay.coins'
  const I={
   pad:'M7 6.5h10a4.5 4.5 0 0 1 4.4 5.4l-1 5a2.4 2.4 0 0 1-4.2 1L14.5 16h-5l-1.7 1.9a2.4 2.4 0 0 1-4.2-1l-1-5A4.5 4.5 0 0 1 7 6.5zM8 9.8v3.6M6.2 11.6h3.6M15.6 10.6h.01M17.6 12.6h.01',
@@ -2624,7 +2742,19 @@ function tic(){
  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
  let b,turn,over,busy,aiTimer,hintTimer
  const hints=hintCounter(find('.hb'))
+ if(net){
+  root.classList.add('online')
+  store.mode='duo';store.score.duo=net.score
+  btn(find('.acts'),'Room',net.info).className='room-info'
+ }else if(friendsAvailable()){
+  const online=btn(find('.modes'),'Play with friends',()=>friends())
+  online.className='opt friends';online.insertAdjacentHTML('afterbegin',svg('people'))
+  const mini=btn(find('.head .r'),'Friends',()=>friends())
+  mini.className='friends-mini';mini.setAttribute('aria-label','Play with friends')
+  mini.insertAdjacentHTML('afterbegin',svg('people'))
+ }
  const cpu=()=>store.mode==='cpu'
+ const mine=()=>!net||net.seat===(turn==='X'?0:1)
  const other=p=>p==='X'?'O':'X'
  const winLine=p=>lines.find(l=>l.every(i=>b[i]===p))
  const free=()=>range(9).filter(i=>!b[i])
@@ -2656,7 +2786,7 @@ function tic(){
   if(block!=null&&Math.random()<.3)return block
   return pick(free())
  }
- const names=()=>cpu()?[store.name,'Computer']:['Player X','Player O']
+ const names=()=>net?net.names:cpu()?[store.name,'Computer']:['Player X','Player O']
  function badges(){
   const s=store.stats
   return [['Win 10 Games','crown',Math.min(s.w,10),10],['Win 3 in a Row','bolt',Math.min(s.best,3),3],['Play 50 Games','star',Math.min(s.games,50),50]]
@@ -2687,20 +2817,22 @@ function tic(){
  }
  function say(t){status.textContent=t}
  function turnText(){
-  if(cpu())say(turn==='X'?'Your turn: place an X':'Computer is thinking…')
+  if(net)say(mine()?'Your turn · '+turn:names()[1-net.seat]+'’s turn · '+turn)
+  else if(cpu())say(turn==='X'?'Your turn: place an X':'Computer is thinking…')
   else say('Player '+turn+"'s turn")
  }
  function draw(){
-  hints.block(over||busy||cpu()&&turn==='O')
+  hints.block(over||busy||!mine()||cpu()&&turn==='O')
   cells.forEach((c,i)=>{
    const m=b[i]
    if(c.dataset.m!==m){c.innerHTML=m==='X'?markX:m==='O'?markO:'';c.dataset.m=m}
-   c.disabled=busy||!!m&&!over
+   c.disabled=busy||!mine()||!!m&&!over
    c.setAttribute('aria-label','Square '+(i+1)+(m?', '+m:', empty'))
   })
   renderSide()
  }
  function starter(){
+  if(net)return net.round%2?'X':'O'
   if(!cpu())return store.round%2?'O':'X'
   return store.first==='you'?'X':store.first==='cpu'?'O':store.round%2?'O':'X'
  }
@@ -2710,8 +2842,9 @@ function tic(){
   b=Array(9).fill('');over=false;busy=false;turn=starter()
   cellBox.classList.remove('done');cells.forEach(c=>c.classList.remove('win'));find('.line')&&find('.line').remove()
   renderPanels();draw();turnText()
-  music.intro(()=>{if(cpu()&&turn==='O')queueAi()})
+  music.intro(()=>{if(net)onlineTurn();else if(cpu()&&turn==='O')queueAi()})
  }
+ function onlineTurn(){net.turn(turn==='X'?0:1,free(),place)}
  function queueAi(){
   busy=true;draw();turnText()
   aiTimer=setTimeout(()=>{
@@ -2725,6 +2858,7 @@ function tic(){
   const w=winLine(turn)
   if(w||!free().length)return end(w?turn:null,w)
   turn=other(turn);draw()
+  if(net)onlineTurn()
   if(cpu()&&turn==='O')queueAi();else turnText()
  }
  let overAt=0
@@ -2745,7 +2879,9 @@ function tic(){
   const unlocked=badges().filter(x=>x[2]>=x[3]),fresh=unlocked.length-before
   if(fresh>0){gain+=BADGE_PRIZE*fresh;toast('🏆 Achievement unlocked: '+unlocked.slice(-fresh).map(x=>x[0]).join(', ')+' (+'+BADGE_PRIZE*fresh+' coins)')}
   if(gain){coins+=gain;all('.coins').forEach(c=>{const p=document.createElement('b');p.className='pop';p.textContent='+'+gain;c.append(p);setTimeout(()=>p.remove(),1300)})}
-  store.round++;save();renderPanels();renderSide()
+  if(net)net.finish()
+  else{store.round++;save()}
+  renderPanels();renderSide()
   if(line){
    line.forEach(i=>cells[i].classList.add('win'))
    const at=i=>[16.1+(i%3)*33.9,16.1+Math.floor(i/3)*33.9],[x1,y1]=at(line[0]),[x2,y2]=at(line[2]),dx=(x2-x1)*.16,dy=(y2-y1)*.16
@@ -2755,10 +2891,10 @@ function tic(){
   stopMusic()
   if(who==='O'&&cpu()){beep(300,.18,'sawtooth',.03);beep(220,.25,'sawtooth',.03,.15)}
   else if(!who)beep(400,.15,'sine',.04)
-  const title=!who?'Draw':!cpu()?'Player '+who+' wins!':who==='X'?'You win! (X)':'Computer wins (O)'
+  const title=!who?'Draw':net?names()[who==='X'?0:1]+' wins!':!cpu()?'Player '+who+' wins!':who==='X'?'You win! (X)':'Computer wins (O)'
   const result=showGameResult({game:'tic',title,marks:who==='X'?markX:who==='O'?markO:markX+markO,
-   stats:[['games',cpu()?'You · X':'Player X',sc[0]],['games',cpu()?'Computer · O':'Player O',sc[1]]],
-   primary:'Play again',onPrimary:startRound,onBack:home})
+   stats:[['games',net?names()[0]+' · X':cpu()?'You · X':'Player X',sc[0]],['games',net?names()[1]+' · O':cpu()?'Computer · O':'Player O',sc[1]]],
+   primary:'Play again',onPrimary:net?net.again:startRound,onBack:home})
   if(who&&(!cpu()||who==='X'))music.victory(result)
  }
  function clearHint(){clearTimeout(hintTimer);cells.forEach(c=>c.classList.remove('hint'))}
@@ -2818,6 +2954,7 @@ function tic(){
  leaveGame=cleanup
  function cleanup(){clearTimeout(aiTimer);clearTimeout(hintTimer)}
  cells.forEach((c,i)=>c.onclick=()=>{
+  if(net)return net.send(i)
   if(over){if(performance.now()-overAt>700)startRound();return}
   if(!busy&&!(cpu()&&turn==='O'))place(i)
  })
@@ -7042,7 +7179,7 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
  }
  return {routes,head}
 }
-function snakesAndLadders(){
+function snakesAndLadders(net){
  const key='gameweplay.ladders.v1',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const palette=[
   ['Red',0,'#e62f55','#ffe3eb'],['Blue',3,'#2259e4','#dfebff'],
@@ -7059,7 +7196,7 @@ function snakesAndLadders(){
  const safeSound=name=>(...args)=>{try{sounds[name](...args)}catch{}}
  const unlock=safeSound('unlock'),note=safeSound('note'),hiss=safeSound('hiss'),playDiceSound=safeSound('playDiceSound')
  const read=()=>{try{return climbReadSave(JSON.parse(localStorage.getItem(key)))}catch{return null}}
- const saved=read()
+ const saved=net?null:read()
  let solo=saved?.cpu??true,count=saved?.players.length||2
  const names=range(4).map(i=>saved?.cpu&&i?'':saved?.players[i]?.name||'')
  const colors=saved?.players.map(p=>p.color)||[]
@@ -7067,7 +7204,7 @@ function snakesAndLadders(){
  const find=s=>main.querySelector('#climb '+s)
  const soundButton='<button class="icon sound"></button>'
  function layout(style,body){
-  reset()
+  if(!net)reset()
   const lobby=style==='lobby'
   main.innerHTML=`<div id="climb"><div class="shell ${style}"><header>
     <span class="gwp-back-slot" aria-hidden="true"></span>
@@ -7116,6 +7253,12 @@ function snakesAndLadders(){
    <button class="primary play">${icon('play')} Play</button>
    <button class="rules">${icon('help')} How to play</button></div>`)
   const modes=find('.modes').children,choices=find('.choices')
+  if(friendsAvailable()){
+   const launch=document.createElement('div'),play=find('.play')
+   launch.className='launch';play.before(launch);launch.append(play)
+   const online=btn(launch,'Play with friends',()=>friends())
+   online.className='friends';online.insertAdjacentHTML('afterbegin',icon('people'))
+  }
   if(saved){
    find('.shell').classList.add('saved')
    find('.resume span').innerHTML=saved.players.map(p=>pawn(p.color)).join('')
@@ -7204,6 +7347,7 @@ function snakesAndLadders(){
    if(!active()||over)return
    const now=performance.now()
    if(since!==null){s.ms+=now-since;since=now}
+   if(net)return
    try{
     // A newer match may have replaced this one before teardown.
     if(lastSaved!==null&&localStorage.getItem(key)!==lastSaved)return
@@ -7225,9 +7369,10 @@ function snakesAndLadders(){
    box.className='pause-menu'
    box.querySelectorAll('bdi').forEach((name,i)=>name.textContent=a[i].name)
   }
-  find('.pause').onclick=pause
+  find('.pause').onclick=net?net.info:pause
+  if(net)find('.pause').setAttribute('aria-label','Room details')
   // Rules remain available from the pause menu and setup, without a separate help icon.
-  document.onvisibilitychange=()=>{if(document.hidden&&active()&&!over){persist();pause()}}
+  if(!net)document.onvisibilitychange=()=>{if(document.hidden&&active()&&!over){persist();pause()}}
   const pieces=a.map((p,i)=>{
    const seat=document.createElement('div')
     seat.className=s.cpu&&i?'player computer':'player';seat.style.cssText=paint(p.color)
@@ -7354,7 +7499,8 @@ function snakesAndLadders(){
   function win(){
    if(!active()||over)return
    over=true;busy=false;pad.disabled=true;document.onvisibilitychange=null;dispose()
-   try{localStorage.removeItem(key)}catch{}
+   if(net)net.finish()
+   else try{localStorage.removeItem(key)}catch{}
    appResult({score:a[0].at,won:s.cpu?s.turn===0:null,ms:s.ms})
    const sec=Math.floor(s.ms/1000),time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')
    const winner=a[s.turn],color=palette[winner.color][0]
@@ -7367,13 +7513,15 @@ function snakesAndLadders(){
      </div>
      <details class="result-details"><summary>Match details ${icon('down')}</summary><table>
       <thead><tr><th>Player</th><th>Rolls</th><th>Climbs</th><th>Bites</th></tr></thead><tbody></tbody>
-     </table></details>`,[['Play again',fresh,'restart']])
+     </table></details>`,[['Play again',net?net.again:fresh,'restart']])
    result.classList.add('climb-result')
    addDialogBack(result)
    const links=document.createElement('div')
    links.className='result-links'
-   btn(links,'Setup',snakesAndLadders).setAttribute('aria-label','Back to setup')
-   links.append('•')
+   if(!net){
+    btn(links,'Setup',snakesAndLadders).setAttribute('aria-label','Back to setup')
+    links.append('•')
+   }
    btn(links,'All games',home)
    result.append(links)
    result.oncancel=e=>{e.preventDefault();home()}
@@ -7394,12 +7542,14 @@ function snakesAndLadders(){
    }else{
     const left=100-a[s.turn].at
     hint.textContent=extra?'Roll again':left<=6?'Exact roll to win':'Tap to roll'
-    pad.setAttribute('aria-label','Roll die');pad.disabled=false
+    pad.setAttribute('aria-label','Roll die');pad.disabled=!!net&&net.seat!==s.turn
+    if(pad.disabled)hint.textContent='Waiting for roll'
+    net?.turn(s.turn,null,n=>roll(false,n))
    }
   }
-  async function roll(pending=false){
+  async function roll(pending=false,value){
    if(!active()||busy||over||box.open)return
-   if(!pending){if(s.die)return;s.die=rand(6)+1;save()}
+   if(!pending){if(s.die)return;s.die=net?value:rand(6)+1;save()}
    if(!s.die)return
    busy=true;pad.disabled=true
    const i=s.turn,p=a[i],n=s.die,start=p.at,expectedRolls=p.rolls,move=climbOutcome(start,n),target=move.target
@@ -7436,16 +7586,23 @@ function snakesAndLadders(){
    if(committed.won){win();return}
    ready(committed.extra)
   }
-  pad.onclick=()=>{unlock();roll()}
+  pad.onclick=()=>{unlock();net?net.send():roll()}
   sync();save()
   if(s.die)roll(true)
-  else {showDie(5);ready()}
-  if(freshGame)music.intro(resume,{color:palette[a[0].color][1]})
+  else {showDie(5);if(!net)ready()}
+  if(freshGame)music.intro(()=>{resume();if(net)ready()},{color:palette[a[0].color][1]})
  }
- lobby()
+ if(net){
+  solo=false;count=net.names.length
+  net.names.forEach((name,i)=>names[i]=name)
+  fresh()
+ }else lobby()
 }
 
-function ludo(match){
+function ludoColors(count,first){
+ return range(count).map(t=>(first+t*(count===2?2:1))%4)
+}
+function ludo(match,net){
  const ring=[81,66,51,36,21,6,7,8,23,38,53,68,83,99,100,101,102,103,104,119,134,133,132,131,130,129,143,158,173,188,203,218,217,216,201,186,171,156,141,125,124,123,122,121,120,105,90,91,92,93,94,95]
  const starts=[47,8,21,34],index=(k,v)=>(starts[k]+v)%ring.length
  const safe=starts.concat(starts.map((_,k)=>index(k,8)))
@@ -7474,7 +7631,7 @@ function ludo(match){
  const saved=match?null:readMatch(),config=match||saved||{mode:0,first:0,difficulty:1}
  let {mode,first,difficulty}=config
  const modeName=()=>mode?(mode+1)+' players':levels[difficulty]+' Computer'
- const playerColors=()=>range(Math.max(2,mode+1)).map(t=>(first+t*(mode<2?2:1))%4)
+ const playerColors=()=>ludoColors(Math.max(2,mode+1),first)
  const nameLimit=20
  // Names follow seats, even when the starting colour changes. Old saves have no names.
  const playerNames=mode?playerColors().map((_,i)=>{
@@ -7584,6 +7741,12 @@ function ludo(match){
   })
   startButton.className='gold start'
   startButton.insertAdjacentHTML('afterbegin',icon('play'))
+  if(friendsAvailable()){
+   const launch=document.createElement('div')
+   launch.className='launch';settings.append(launch);launch.append(startButton)
+   const online=btn(launch,'Play with friends',()=>friends())
+   online.className='friends';online.insertAdjacentHTML('afterbegin',icon('people'))
+  }
  }
 
  try{muted=localStorage.ludoMuted==='true'}catch{}
@@ -7601,7 +7764,7 @@ function ludo(match){
  // Keep pending bot actions and rolls paused behind the modal.
  function wait(fn,time){
   later(()=>{
-   if(sheet.open)sheet.addEventListener('close',()=>{if(root.isConnected)fn()},{once:true})
+   if(!net&&sheet.open)sheet.addEventListener('close',()=>{if(root.isConnected)fn()},{once:true})
    else fn()
   },time)
  }
@@ -7611,12 +7774,15 @@ function ludo(match){
  const players=playerColors()
  const pieces=match.pieces||players.map(()=>[-1,-1,-1,-1])
  const bot=()=>!mode&&turn===1,label=t=>mode?playerNames[t]||names[players[t]]:t?'Computer':'You'
+ const mine=()=>!net||net.seat===turn
+ const personal=()=>net?mine():!mode&&!bot()
  let {turn=0,die=0,sixes=0,pending=-1}=match,legal=[],phase='ready',message
  let matchStarted=Number.isFinite(match.startedAt)&&match.startedAt>0&&match.startedAt<=Date.now()?match.startedAt:match.pieces?null:Date.now()
  const playerEvent=text=>({name:label(turn),text})
  let stored=false
  // Save the roll before animating. A reload replays any pending move from its original position.
  function save(){
+  if(net)return
   try{
    localStorage.setItem(key,JSON.stringify({mode,first,difficulty,playerNames,pieces,turn,sixes,die,pending,startedAt:matchStarted}))
    stored=true
@@ -7644,8 +7810,9 @@ function ludo(match){
   btn(sheet,'Resume',()=>{unlock();sheet.close()}).className='gold'
   btn(sheet,stored?'Save & exit':'Leave match',()=>play(0)).className='option'
  }
- find('.pause').onclick=pause
- document.onvisibilitychange=()=>{if(document.hidden&&phase!=='won')pause()}
+ find('.pause').onclick=net?net.info:pause
+ if(net)find('.pause').setAttribute('aria-label','Room details')
+ else document.onvisibilitychange=()=>{if(document.hidden&&phase!=='won')pause()}
  find('.help').onclick=()=>{
   sheetTitle('How to play')
   sheet.insertAdjacentHTML('beforeend',`<p>Tap the glowing die beside your name. Roll a 6 to enter. If only one pawn can move, it moves automatically. Otherwise, tap a glowing pawn to choose. A dashed outline marks a single possible destination.</p>
@@ -7659,12 +7826,13 @@ function ludo(match){
   seat.className='seat'+(k===1||k===2?' right':'')
   seat.style.setProperty('--hue',colors[k][1])
   seat.innerHTML=ludoAvatar(k,!mode&&t===1)+'<div><b dir="auto"></b><div class="progress"><i></i><i></i><i></i><i></i></div></div>'
-  seat.querySelector('b').textContent=label(t)
+  seat.querySelector('b').textContent=net&&net.seat===t?'You':label(t)
+  if(net)seat.title=label(t)+' · '+names[k]
   const row=find(k<2?'.top':'.bottom')
   if(k===3||k===0)row.prepend(seat);else row.append(seat)
   return {seat,progress:seat.querySelector('.progress')}
  })
- const dice=btn(seats[turn].seat,'',()=>{if(!bot())roll()})
+ const dice=btn(seats[turn].seat,'',()=>{if(net){unlock();net.send()}else if(!bot())roll()})
  dice.className='die';dice.innerHTML='<canvas aria-hidden="true"></canvas>'
  const cube=dice.firstChild
  if(!players.includes(0))find('.top').style.justifyContent='flex-end'
@@ -7685,7 +7853,7 @@ function ludo(match){
   b.style.left=x/6+'%';b.style.top=y/6+'%'
  }
  const pawns=players.map((k,t)=>range(4).map(i=>{
-  const b=btn(board,'',()=>{if(turn===t&&!bot())move(i)})
+  const b=btn(board,'',()=>{if(turn===t&&!bot())net?net.send(i):move(i)})
   b.innerHTML=ludoPawn(k)+'<span></span>'
   return b
  }))
@@ -7703,7 +7871,7 @@ function ludo(match){
  }
  // One visible pawn per colour per cell, with a count for friendly stacks.
  function draw(moving=-1){
-  const stacks=new Map(),ready=phase==='ready'&&!bot()
+  const stacks=new Map(),ready=phase==='ready'&&!bot()&&mine()
   if(dice.parentNode!==seats[turn].seat)seats[turn].seat.append(dice)
   dice.disabled=!ready
   dice.setAttribute('aria-label',label(turn)+(ready?' · Roll dice':die?' rolled a '+die:' · Die'))
@@ -7725,7 +7893,7 @@ function ludo(match){
   })
   for(const group of stacks.values()){
    Array.from(group.values()).forEach(({t,i,v,pos,count},j)=>{
-    const k=players[t],b=pawns[t][i],can=phase==='choose'&&!bot()&&t===turn&&legal.includes(i)
+    const k=players[t],b=pawns[t][i],can=phase==='choose'&&!bot()&&mine()&&t===turn&&legal.includes(i)
     b.disabled=!can;b.className='pawn'+(v<0?' yard':'')+(v===56?' finished':'')+(can?' choice':'')
     b.style.display='flex'
     b.style.transform='translate(-50%,-50%)'
@@ -7740,12 +7908,12 @@ function ludo(match){
     b.lastChild.textContent=count>1?count:''
    })
   }
-  const title=message||(mode||bot()?playerEvent('’s turn'):{text:'Your turn'})
+  const title=message||(personal()?{text:'Your turn'}:playerEvent('’s turn'))
   status.style.setProperty('--hue',colors[players[turn]][1])
   status.querySelector('bdi').textContent=title.name||''
   status.querySelector('span').textContent=title.text
   status.lastChild.textContent=ready?(pieces[turn].every(v=>v<0)?'Tap the die · 6 to enter':'Tap the die to roll')
-   :phase==='choose'?'Tap a glowing pawn':title.hint||''
+   :phase==='choose'?(mine()?'Tap a glowing pawn':'Choosing a pawn…'):net&&phase==='ready'?'Waiting for their roll':title.hint||''
  }
  function burst(pos,n){
   if(reduced)return
@@ -7811,8 +7979,9 @@ function ludo(match){
   sixes=extra&&die===6?sixes+1:0
   if(!extra)turn=(turn+1)%players.length
   legal=[];die=0;pending=-1;phase='ready'
-  message=extra?(mode||bot()?playerEvent(' rolls again'):{text:'Roll again!'}):null
+  message=extra?(personal()?{text:'Roll again!'}:playerEvent(' rolls again')):null
   save();draw()
+  net?.turn(turn,null,roll)
   if(bot())wait(roll,530)
  }
  function resolveRoll(){
@@ -7823,20 +7992,23 @@ function ludo(match){
   phase=!legal.length||bot()||committed||automatic?'waiting':'choose'
   message=forfeit?{text:'Three sixes',hint:'Turn lost'}:playerEvent(' rolled a '+die)
   if(!legal.length&&!forfeit)message.hint='No move'
-  if(automatic&&!bot())message.hint='Moving your only available pawn'
+  if(automatic&&!bot())message.hint=mine()?'Moving your only available pawn':'Moving the only available pawn'
   draw()
   if(!legal.length)wait(()=>advance(false),760)
   else if(committed||automatic||bot()){
    const choice=committed?pending:automatic?legal[0]:cpuMove()
    wait(()=>move(choice,true),340)
   }
-  else markLanding()
+  else{
+   if(mine())markLanding()
+   net?.turn(turn,legal,move)
+  }
  }
- function roll(){
-  if(phase!=='ready'||sheet.open)return
+ function roll(value){
+  if(phase!=='ready'||(!net&&sheet.open))return
   if(!bot())unlock()
   phase='rolling';message=mode||bot()?playerEvent(' rolling…'):{text:'Rolling…'}
-  die=rand(6)+1;save();draw()
+  die=net?value:rand(6)+1;save();draw()
   playDiceSound()
   ludoDie(cube,die,!reduced,()=>wait(resolveRoll,reduced?0:210))
  }
@@ -7970,7 +8142,7 @@ function ludo(match){
  }
 
  function move(i,auto=false){
-  if(phase!==(auto?'waiting':'choose')||!legal.includes(i)||sheet.open)return
+  if(phase!==(auto?'waiting':'choose')||!legal.includes(i)||(!net&&sheet.open))return
   if(!auto)unlock()
   const k=players[turn],a=pieces[turn],from=a[i],v=destination(i)
   board.querySelector('.landing')?.remove()
@@ -8000,20 +8172,21 @@ function ludo(match){
  function victory(){
   appResult({score:1,won:mode?null:turn===0})
   phase='won';message=playerEvent(mode||bot()?' wins!':' win!');draw()
-  try{localStorage.removeItem(key)}catch{}
+  if(net)net.finish()
+  else try{localStorage.removeItem(key)}catch{}
   const color=players[turn],winner=mode&&playerNames[turn]?playerNames[turn]:names[color];
   const elapsed=matchStarted==null?null:Math.max(0,Math.floor((Date.now()-matchStarted)/1000));
   const elapsedText=elapsed==null?'—':String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0')
   const result=showGameResult({game:'ludo',color,title:winner+' wins!',stats:[['pawn','Pieces home',pieces[turn].filter(n=>n===56).length+'/4'],['time','Match time',elapsedText]],
-   primary:'Play again',onPrimary:()=>openMatch({mode,difficulty,first,playerNames}),onBack:home})
-  if(!bot())music.victory(result)
+   primary:'Play again',onPrimary:net?net.again:()=>openMatch({mode,difficulty,first,playerNames}),onBack:home})
+  if(!bot()&&mine())music.victory(result)
  }
 
  save()
  if(die){ludoDie(cube,die);resolveRoll()}
  else{
   draw()
-  const startTurn=()=>{if(bot())wait(roll,530)}
+  const startTurn=()=>{net?.turn(turn,null,roll);if(bot())wait(roll,530)}
   if(match.pieces)startTurn()
   else music.intro(()=>{matchStarted=Date.now();save();startTurn()},{players})
  }
@@ -8670,6 +8843,12 @@ function routeHash(){
   const target=location.href
   history.replaceState(null,'',location.href.split('#')[0])
   history.pushState({gwpGame:slug},'',target)
+ }
+ if(typeof roomInvite!=='undefined'&&roomInvite&&slug===roomInvite[1].toLowerCase()&&friendsAvailable()){
+  const code=(roomInvite[2]||'').toUpperCase()
+  roomInvite=null
+  current=gameSlugs[slug];gameBack.hidden=false
+  return friends(code)
  }
  play(gameSlugs[slug])
 }
