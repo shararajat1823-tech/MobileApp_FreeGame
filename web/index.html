@@ -5299,7 +5299,7 @@ function brick(){
    case'laser':tone(1400,.03,'square',.012);break
    case'lifelost':tone(300,.25,'sawtooth',.04,0,90);stage.classList.remove('hurt');void stage.offsetWidth;stage.classList.add('hurt');shake=300;checkpoint();break
    case'cleared':S.bestStreak=Math.max(S.bestStreak,g.streak);checkpoint();levelResult();break
-   case'level':trail.clear();if(!welcome)music.intro();checkpoint();break
+   case'level':trail.clear();music.intro();checkpoint();break
    case'over':stopMusic();tone(200,.35,'sawtooth',.05,0,60);S.bestStreak=Math.max(S.bestStreak,g.streak);checkpoint();setTimeout(()=>{if(!gone&&g.state==='over')gameOver()},900);break
   }
  }
