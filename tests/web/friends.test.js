@@ -18,6 +18,11 @@ const errors=[]
    return file.startsWith(root+path.sep)&&fs.existsSync(file)?r.fulfill({path:file}):r.abort()
   })
   await p.addInitScript(()=>{
+   // Observe the real PeerJS instance so tests can interrupt signaling only.
+   let Peer
+   Object.defineProperty(window,'Peer',{configurable:true,get:()=>Peer,set:ctor=>{
+    Peer=class extends ctor{constructor(...args){super(...args);window.roomPeer=this}}
+   }})
    // Close a guest channel once to check that the same seat can reconnect.
    const create=RTCPeerConnection.prototype.createDataChannel
    RTCPeerConnection.prototype.createDataChannel=function(...args){
@@ -60,10 +65,52 @@ const errors=[]
  }
  async function leave(pages){
   await pages[0].locator('#game-back').click()
+  await pages[0].locator('.end-room').click()
   await pages[0].locator('main .list').waitFor()
+  await pages[1].getByText('The host closed the room.').waitFor()
   for(const p of pages)await p.context().close()
  }
+ async function ludoRecovery(){
+  const host=await player(site+'#ludo/room')
+  await submit(host,'Alex')
+  const code=await host.locator('.code').innerText()
+  await host.locator('.invite').click()
+  const guest=await player(await host.evaluate(()=>window.invite))
+  // Neither a failed offer nor a signaling interruption should destroy the host.
+  await host.evaluate(()=>roomPeer.emit('error',{type:'webrtc'}))
+  assert.equal(await host.locator('.code').innerText(),code)
+  await host.context().setOffline(true)
+  await host.evaluate(()=>roomPeer.disconnect())
+  await host.locator('.message').filter({hasText:'Reconnecting'}).waitFor()
+  await submit(guest,'Rae')
+  await guest.waitForFunction(()=>window.lastChannel)
+  await guest.evaluate(()=>roomPeer.emit('error',{type:'peer-unavailable'}))
+  await guest.locator('.message').filter({hasText:'Waiting for the host'}).waitFor()
+  await host.context().setOffline(false)
+  await host.locator('.begin:enabled').waitFor()
+  await guest.locator('.roster div').nth(1).waitFor()
+  await guest.evaluate(()=>lastChannel.close())
+  await guest.locator('.message').filter({hasText:'Trying to join again'}).waitFor()
+  await guest.locator('.message').filter({hasText:'Connected'}).waitFor()
+  assert.equal(await host.locator('.roster div').count(),2)
+  for(const back of [()=>host.locator('.return').click(),()=>host.goBack(),()=>host.locator('#game-back').click()]){
+   await back()
+   await host.getByRole('button',{name:'Stay in Room'}).click()
+   assert.equal(await host.locator('.code').innerText(),code)
+   assert(await host.locator('.begin').isEnabled())
+   assert.equal(await guest.locator('.code').innerText(),code)
+  }
+  await host.locator('.return').click()
+  await host.locator('.end-room').click()
+  await host.locator('#ludo .friends').waitFor()
+  await guest.getByText('The host closed the room.').waitFor()
+  assert.equal(await guest.locator('.join').getAttribute('aria-pressed'),'true')
+  assert.equal(await guest.locator('.code-field input').inputValue(),code.replaceAll(' ',''))
+  for(const p of [host,guest])await p.context().close()
+  console.log('Ludo: host recovery, guest retries, same invite, in-app and browser Back passed')
+ }
  try{
+  await ludoRecovery()
   const pair=await room('tic-tac-toe',2),[a,b]=pair
   const cell=(p,i)=>p.locator('.cell').nth(i)
   await cell(b,0).waitFor()
@@ -89,6 +136,8 @@ const errors=[]
   }
   await roll(ludo[0],6,'#ludo .die')
   for(const p of ludo)await p.locator('#ludo .turn').getByText('rolled a 6',{exact:false}).waitFor()
+  await ludo[0].locator('#game-back').click()
+  await ludo[0].getByRole('button',{name:'Stay in Room'}).click()
   for(const p of ludo.slice(1))assert.equal(await p.locator('#ludo .pawn:enabled').count(),0)
   await ludo[0].locator('.pawn:enabled').first().click()
   await roll(ludo[0],2,'#ludo .die')

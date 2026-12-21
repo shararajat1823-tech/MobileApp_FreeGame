@@ -1952,6 +1952,8 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #friends .roster img{height:36px;width:36px;object-fit:contain}
 .friends-notice{max-width:min(90vw,350px);text-align:center}
 .friends-notice h2{margin:0 0 16px}
+.friends-notice .end-room{margin-top:9px;background:#ffedf0;color:#ae2143}
+.friends-notice .end-room:focus-visible{outline:2px solid #ae2143}
 .friends-notice::backdrop{background:#0e193368;backdrop-filter:blur(4px)}
 #ludo .friends,#climb .friends{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid #c7d6fb;background:#eff4ff;color:#274bbe;border-radius:15px;font-size:15px;font-weight:750}
 #ludo .friends svg,#climb .friends svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
@@ -2102,9 +2104,10 @@ function addDialogBack(dialog,action=home){
  back.onclick=action
  dialog.append(back)
 }
-let returningHome=false
+let returningHome=false,activeRoom
 function home(){
  if(inApp()){try{MiniPlayApp.exit();return}catch{}}
+ if(activeRoom?.confirmExit(home))return
  // Consume the game entry, so repeated visits never stack duplicate home pages.
  if(history.state?.gwpGame && location.hash){
   if(!returningHome){returningHome=true;history.back()}
@@ -2134,8 +2137,8 @@ async function friends(code=''){
  page.id='friends'
  page.textContent='Opening Play with Friends…'
  main.replaceChildren(page)
- let room,cleanup
- const leave=()=>{room?.close();cleanup?.()}
+ let cleanup
+ const leave=()=>{activeRoom?.close();activeRoom=null;cleanup?.()}
  leaveGame=leave
  function start(net){
   stopMusic()
@@ -2151,7 +2154,7 @@ async function friends(code=''){
   const {openRoom}=await import('./friends.js')
   if(!page.isConnected)return
   const pawns=id===0?count=>ludoColors(count,0).map(ludoPawn):null
-  room=openRoom({page,slug,title:games[id][0],code,home,start,pawns,exit:()=>play(id)})
+  activeRoom=openRoom({page,slug,title:games[id][0],code,home,start,pawns,exit:()=>play(id)})
  }catch{
   page.textContent='Could not open rooms. Check your connection. '
   btn(page,'Try again',()=>friends(code))
@@ -8832,6 +8835,13 @@ function arrowEscape(){
 const gameSlugs={ludo:0,snake:1,'2048':2,'memory-match':3,'brick-breaker':4,'tic-tac-toe':5,minesweeper:6,'reaction-test':7,'number-puzzle':8,'tap-challenge':9,'snakes-and-ladders':10,'arrow-escape':11}
 function routeHash(){
  returningHome=false
+ // Browser Back already traversed to the catalogue. Restore the game entry
+ // before asking so Stay keeps the live board and the next Back still works.
+ if(!location.hash&&activeRoom?.confirmExit(home)){
+  const slug=activeRoom.slug
+  history.pushState({gwpGame:slug},'','#'+slug)
+  return
+ }
  let slug
  try{slug=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch{}
  if(!Object.prototype.hasOwnProperty.call(gameSlugs,slug)){

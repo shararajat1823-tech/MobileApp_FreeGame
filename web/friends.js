@@ -21,6 +21,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
  const limit=slug==='tic-tac-toe'?2:4
  let peer,link,host,roomID,attempt=0,name='',closed=false,playing=false,finished=false,waiting=false
  let prompt,seq,grant,queue,request,history=[],members=[],heartbeat,deadline,retry,notice
+ let confirmation,Peer,signalTimer,signalFailures=0,dialAttempts=0
  const key=token(24),again=new Set()
  const net={seat:0,names:[],round:0,score:[0,0],turn,send,info,again:rematch,finish(){
   finished=true;prompt=null;hideNotice()
@@ -39,7 +40,12 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
  function close(){
   if(closed)return
   closed=true
-  clearTimeout(deadline);clearInterval(heartbeat);clearTimeout(retry)
+  clearTimeout(deadline);clearInterval(heartbeat);clearTimeout(retry);clearTimeout(signalTimer)
+  retry=signalTimer=null
+  window.removeEventListener('online',wake)
+  document.removeEventListener('visibilitychange',wake)
+  window.removeEventListener('beforeunload',protectRoom)
+  confirmation?.remove();confirmation=null
   hideNotice()
   if(host)broadcast({t:'end'})
   else write(link,{t:'leave'})
@@ -47,6 +53,26 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   peer=null;link=null;members=[]
   // Let the final leave message reach the other players before closing WebRTC.
   if(retiring)setTimeout(()=>retiring.destroy(),150)
+ }
+ function hosting(){return host&&!closed&&members.length>0&&!finished}
+ function protectRoom(event){
+  if(hosting()){event.preventDefault();event.returnValue=true}
+ }
+ function confirmExit(action){
+  if(!hosting())return false
+  if(confirmation)return true
+  const d=confirmation=document.createElement('dialog')
+  d.className='friends-notice'
+  d.setAttribute('aria-labelledby','leave-title');d.setAttribute('aria-describedby','leave-detail')
+  d.innerHTML=`<h2 id="leave-title">Leave the room?</h2>
+   <p id="leave-detail">You’re the host. Leaving will end ${playing?'the game':'this room'} for everyone. Your friends will need a new invitation to play again.</p>
+   <button autofocus>Stay in Room</button><button class="end-room">Leave Room</button>`
+  const stay=()=>{d.close();d.remove();confirmation=null}
+  d.querySelector('button').onclick=stay
+  d.oncancel=e=>{e.preventDefault();stay()}
+  d.querySelector('.end-room').onclick=()=>{close();action()}
+  document.querySelector('main').append(d);d.showModal()
+  return true
  }
  function hideNotice(){
   notice?.remove()
@@ -72,7 +98,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   d.firstChild.after(who)
   const leave=document.createElement('button')
   leave.className='secondary';leave.textContent=host?'End game for everyone':'Leave game'
-  leave.onclick=home;d.append(leave)
+  leave.onclick=()=>{hideNotice();home()};d.append(leave)
  }
  function entry(error=''){
   page.innerHTML=`<section><div class="game"></div><div class="people" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -99,7 +125,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    submit.textContent=host?'Create private room':'Join room'
    one('.message').textContent=host?'Share the invite and keep this tab open.':'Use the code from your friend’s invite.'
   }
-  select(!code)
+  select(host??!code)
   if(error)one('.message').textContent=error
   one('.create').onclick=()=>select(true)
   one('.join').onclick=()=>select(false)
@@ -125,10 +151,10 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    <button class="begin">Start game</button><button class="secondary return">Leave room</button></section>`
   one('.game').textContent=title
   one('.code').textContent=code.match(/.{4}/g).join(' ')
-  one('.return').onclick=exit
+  one('.return').onclick=()=>{if(!confirmExit(exit))exit()}
   one('.share').hidden=!host
   one('.begin').hidden=!host
-  one('.begin').onclick=()=>{if(host&&members.length>1&&!playing)begin()}
+  one('.begin').onclick=()=>{if(host&&members.length>1&&!playing&&!confirmation)begin()}
   const copy=async()=>{
    try{
     await navigator.clipboard.writeText(shareURL())
@@ -159,7 +185,14 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    if(icons)badge.outerHTML=icons[i]
   })
   one('.begin').disabled=names.length<2
-  one('.message').textContent=!host?'Waiting for the host to start…':names.length===1?'Keep this tab open while friends join.':names.length+' of '+limit+' players ready'
+  lobbyStatus()
+ }
+ function lobbyStatus(){
+  if(closed||playing||!one('.roster'))return
+  const count=net.names.length
+  one('.message').textContent=!host?'Connected · Waiting for the host to start…':
+   !peer?.open?'Reconnecting your room… Keep this tab open.':
+   count===1?'Room ready · Keep this tab open while friends join.':count+' of '+limit+' players ready'
  }
  function update(){
   const names=members.map(m=>m.name)
@@ -239,7 +272,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    if(!host)flush()
   }
  }
- function lost(conn){
+ function lost(conn,reason){
   if(closed||conn.lost)return
   conn.lost=true
   if(host){
@@ -249,8 +282,10 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    members[i].conn=null
    disconnected();broadcast({t:'pause'})
   }else if(link===conn){
-   if(!playing)return fail('Room unavailable. Check the code and ask the host to keep the room open.')
-   disconnected();rejoin()
+   link=null
+   if(playing)disconnected()
+   else if(conn.accepted)joinDeadline()
+   rejoin(reason)
   }
  }
  function admit(conn,msg){
@@ -268,8 +303,15 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    }
    return
   }
-  if(members.length>=limit||members.some(m=>m.key===msg.key))return write(conn,{t:'reject'})
-  members.push({conn,name:clean(msg.name),key:msg.key})
+  // A phone can reopen its channel before the host sees the old channel close.
+  const previous=members.find(m=>m.key===msg.key)
+  if(previous){
+   const old=previous.conn
+   previous.conn=conn;old.close()
+  }else{
+   if(members.length>=limit)return write(conn,{t:'reject'})
+   members.push({conn,name:clean(msg.name),key:msg.key})
+  }
   update()
  }
  function receiveHost(conn,msg){
@@ -290,13 +332,14 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    const a=msg.names
    if(!Array.isArray(a)||a.length<2||a.length>limit||!a.every(n=>clean(n)&&clean(n)===n)||
       !Number.isInteger(msg.seat)||msg.seat<1||msg.seat>=a.length)return fail('Invalid room.')
-   if(!net.seat){clearTimeout(deadline);lobby()}
+   clearTimeout(deadline);dialAttempts=0;link.accepted=true
+   if(!net.seat)lobby()
    list(a,msg.seat)
   }
   if(msg.t==='start'&&net.seat&&(!playing||finished)&&msg.round===net.round+1)return begin()
   if(!playing)return
   if(msg.t==='pause')return disconnected()
-  if(msg.t==='resume')return resume()
+  if(msg.t==='resume'){link.accepted=true;dialAttempts=0;return resume()}
   if(msg.round!==net.round)return
   if(msg.t==='ready'&&Number.isInteger(msg.seq)){grant=msg.seq;flush()}
   if(msg.t==='step'&&msg.seq===seq+queue.length){
@@ -308,8 +351,8 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   conn.seen=Date.now()
   const auth=setTimeout(()=>{
    if(host&&!members.some(m=>m.conn===conn))conn.close()
-   else if(!host&&link===conn&&!conn.open){conn.close();lost(conn)}
-  },18000)
+   else if(!host&&link===conn&&!conn.accepted){lost(conn);conn.close()}
+  },13000)
   conn.on('data',msg=>{
    if(closed||conn.lost||!msg||typeof msg.t!=='string'||(!host&&conn!==link))return
    conn.seen=Date.now()
@@ -322,51 +365,126 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   conn.on('error',ended)
  }
  function dial(){
-  if(closed||!peer?.open)return
-  const conn=peer.connect(roomID,{reliable:true,serialization:'json'})
-  if(!conn)return fail('Could not connect to the room.')
+  if(closed||host||link||!peer?.open)return
+  clearTimeout(retry);retry=null
+  dialAttempts++
+  let conn
+  try{conn=peer.connect(roomID,{reliable:true,serialization:'json'})}catch{}
+  if(!conn)return rejoin()
   link=conn;track(conn)
   conn.on('open',()=>{
-   if(!closed&&link===conn)write(conn,{t:'join',code,slug,key,name,round:net.round,next:playing?seq+queue.length:0})
+   if(closed||link!==conn)return conn.close()
+   write(conn,{t:'join',code,slug,key,name,round:net.round,next:playing?seq+queue.length:0})
   })
  }
- function rejoin(){
-  clearTimeout(retry)
-  retry=setTimeout(()=>{if(!closed&&waiting&&peer?.open)dial()},2100)
+ function joinDeadline(){
+  delay(()=>fail(!navigator.onLine?'You’re offline. Reconnect and try again.':
+   'Couldn’t connect. Ask the host to reopen the room screen and check the code. If it’s still open, try switching Wi-Fi or mobile data.'),45000)
+ }
+ function rejoin(reason){
+  if(closed||host||retry)return
+  if(!playing)one('.message').textContent=reason==='peer-unavailable'?
+   'Waiting for the host… Ask them to keep the room open.':'Connection interrupted. Trying to join again…'
+  retry=setTimeout(()=>{retry=null;dial()},Math.min(5000,1000*Math.max(1,dialAttempts)))
+ }
+ function wake(){
+  if(closed||document.hidden)return
+  // Mobile browsers suspend timers while a player switches to a sharing app.
+  for(const conn of (host?members.slice(1).map(m=>m.conn):[link])){
+   if(conn?.open){conn.seen=Date.now();write(conn,{t:'ping'})}
+  }
+  if(!peer?.open)recoverSignal()
+  else if(!host&&!link)dial()
+ }
+ // A signaling outage need not interrupt an established WebRTC game. Keep the
+ // same host ID, invite, roster and live channels when the socket reconnects.
+ function recoverSignal(){
+  if(closed||signalTimer)return
+  if(!playing&&!(link?.accepted)){
+   one('.message').textContent=host&&members.length?'Reconnecting your room… Your code stays the same.':'Reconnecting to the room service…'
+  }
+  signalTimer=setTimeout(()=>{
+   signalTimer=null
+   if(closed||peer?.open)return
+   if(!navigator.onLine)return recoverSignal()
+   if(!peer||peer.destroyed)return openPeer()
+   if(peer.disconnected){
+    try{peer.reconnect()}catch{return recoverSignal()}
+   }
+   watchSignal(peer)
+  },Math.min(6000,1000*++signalFailures))
+ }
+ function watchSignal(client){
+  clearTimeout(signalTimer)
+  signalTimer=setTimeout(()=>{
+   signalTimer=null
+   if(closed||peer!==client||client.open)return
+   if(!client.destroyed&&!client.disconnected){
+    if(members.length||link?.open)client.disconnect()
+    else client.destroy()
+   }
+   recoverSignal()
+  },10000)
+ }
+ function openPeer(){
+  let client
+  // Generate guest IDs locally so joining needs no extra ID lookup.
+  try{client=peer=new Peer(host?roomID:'gwp-guest-'+token(24),{secure:true})}
+  catch{return recoverSignal()}
+  const config=client.options.config
+  client.options.config={...config,iceServers:[...config.iceServers,
+   {urls:['stun:stun.cloudflare.com:3478','stun:stun.cloudflare.com:443']}]}
+  watchSignal(client)
+  client.on('connection',conn=>{
+   if(peer!==client||!host)return conn.close()
+   track(conn)
+  })
+  client.on('open',()=>{
+   if(peer!==client||closed)return
+   clearTimeout(signalTimer);signalTimer=null;signalFailures=0
+   if(host){
+    if(!members.length){
+     clearTimeout(deadline);members=[{name}];lobby();update()
+     window.addEventListener('beforeunload',protectRoom)
+    }else lobbyStatus()
+   }else if(!link)dial()
+  })
+  const retrySignal=()=>{
+   if(closed||peer!==client)return
+   clearTimeout(signalTimer);signalTimer=null;recoverSignal()
+  }
+  client.on('disconnected',retrySignal)
+  client.on('close',retrySignal)
+  client.on('error',e=>{
+   if(closed||peer!==client)return
+   if(e.type==='browser-incompatible')return fail('This browser can’t connect. Open the invite in Safari or Chrome.')
+   if(e.type==='peer-unavailable'||e.type==='webrtc'){
+    // A single guest failing to connect must never close the host's room.
+    if(!host&&link&&!link.accepted){
+     const conn=link;lost(conn,e.type);conn.close()
+    }
+    return
+   }
+   if(!client.open)retrySignal()
+  })
  }
  async function connect(){
   const generation=++attempt
-  net.seat=0
-  delay(()=>fail('Connection timed out. Check the room code or try another network.'),25000)
+  net.seat=0;signalFailures=dialAttempts=0
+  if(host)delay(()=>fail('Couldn’t create a room. Check your network and try again.'),35000)
+  else joinDeadline()
   try{
    // The signaling service only needs a routing ID. Verify the private code on the channel.
    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(slug+'-'+code))
-   const id='gwp1-'+Array.from(new Uint8Array(digest).slice(0,16),v=>v.toString(16).padStart(2,'0')).join('')
-   const Peer=await loadPeer()
+   const library=await loadPeer()
    if(closed||generation!==attempt)return
-   roomID=id
-   const client=peer=new Peer(host?id:undefined,{secure:true})
-   client.on('connection',conn=>{
-    if(peer!==client||!host)return conn.close()
-    track(conn)
-   })
-   client.on('open',()=>{
-    if(peer!==client||closed)return
-    if(host){
-     if(!members.length){clearTimeout(deadline);members=[{name}];lobby();update()}
-    }else if(!link?.open)dial()
-   })
-   client.on('disconnected',()=>{
-    if(!closed&&peer===client&&!client.destroyed)try{client.reconnect()}catch{}
-   })
-   client.on('error',e=>{
-    if(closed||peer!==client)return
-    if(e.type==='peer-unavailable'&&playing&&!host)return rejoin()
-    if(playing&&!client.destroyed)return
-    fail(e.type==='peer-unavailable'?'Room not found. Check the code and game.':'Could not reach the room service. Try again.')
-   })
+   Peer=library
+   roomID='gwp1-'+Array.from(new Uint8Array(digest).slice(0,16),v=>v.toString(16).padStart(2,'0')).join('')
+   window.addEventListener('online',wake)
+   document.addEventListener('visibilitychange',wake)
+   openPeer()
    heartbeat=setInterval(()=>{
-    if(peer?.disconnected&&!peer.destroyed)try{peer.reconnect()}catch{}
+    if(document.hidden)return
     const links=host?members.slice(1).map(m=>m.conn):[link]
     for(const conn of links)if(conn?.open){
      if(Date.now()-conn.seen>45000){lost(conn);conn.close()}
@@ -376,5 +494,5 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   }catch{if(generation===attempt)fail('Could not connect. Check your network and try again.')}
  }
  entry()
- return {close}
+ return {close,slug,confirmExit}
 }
