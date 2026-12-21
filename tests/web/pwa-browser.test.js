@@ -59,14 +59,10 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    return (await (await caches.open(key)).keys()).map(r=>r.url);
   });
   assert(cacheURLs.includes(base+'/'));assert(cacheURLs.includes(base+'/ninja.png'));
-  assert(cacheURLs.includes(base+'/snake-game-over.webp'));
+  assert(!cacheURLs.includes(base+'/snake-game-over.webp'));
   assert(cacheURLs.includes(base+'/climb-setup.webp'));
   assert(cacheURLs.includes(base+'/climb-podium.webp'));
   await context.setOffline(true);
-  assert(await page.evaluate(async()=>{
-   const img=new Image();img.src='./snake-game-over.webp';await img.decode();
-   return img.naturalWidth>=1080 && img.naturalHeight>=1080;
-  }));
   await page.reload({waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'Install app'}).waitFor();
   await page.waitForFunction(()=>document.querySelector('.gwp-brand-icon')?.naturalWidth===192);
@@ -74,6 +70,14 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   for(const slug of slugs){
    await page.goto(base+'/#'+slug);
    await page.waitForFunction(()=>!document.querySelector('main .list')&&document.querySelector('main')?.innerText.trim().length>3);
+   if(slug==='snake'){
+    await page.locator('#snake .go').tap();
+    await page.locator('#gwp-intro button').tap();
+    await page.locator('#snake .stage').tap();
+    await page.locator('#gwp-result .gwr-emblem canvas').waitFor({timeout:6000});
+    assert.equal(await page.locator('#gwp-result img').count(),0);
+    await page.locator('#gwp-result .secondary-result').tap();
+   }
    if(slug==='arrow-escape'){
     await page.locator('#arrows .hint').tap();
     await page.reload({waitUntil:'domcontentloaded'});

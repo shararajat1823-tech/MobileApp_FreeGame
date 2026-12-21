@@ -231,9 +231,42 @@ const server=http.createServer((req,res)=>{
   await open(3,'#mem .cards')
   assert.equal(await page.locator('#mem .game-sound').getAttribute('aria-label'),'Turn sound on')
   if(webAudio)assert.equal(await page.evaluate(()=>tracks.filter(t=>t.id==='mem').length),1)
-  console.log('Memory matching passed')
+  // Starting with a legacy zero record must not make a real win impossible to improve.
+  await page.evaluate(()=>{localStorage['miniplay.memory.v1']=JSON.stringify({size:1,muted:true,best:{'4x4':{time:0,moves:0}}})})
+  await open(3,'#mem .cards')
+  assert.equal(await page.locator('#mem .foot b').nth(1).textContent(),'--')
+  await cards.first().click()
+  await page.waitForFunction(()=>document.querySelector('#mem .t b').textContent!=='00:00',null,{timeout:2500})
+  await cards.evaluateAll(es=>{
+   const fruit=e=>e.querySelector('.front').textContent
+   const first=es.shift()
+   es.splice(es.findIndex(e=>fruit(e)===fruit(first)),1)[0].click()
+   es.sort((a,b)=>fruit(a).localeCompare(fruit(b))).forEach(e=>e.click())
+  })
+  await page.locator('#mem dialog[open]').waitFor({timeout:2500})
+  const stats=await page.locator('#mem dialog .row b').allTextContents()
+  assert.deepEqual(stats,[stats[0],'8',stats[0],'1'])
+  assert.notEqual(stats[0],'00:00')
+  assert(await page.evaluate(()=>JSON.parse(localStorage['miniplay.memory.v1']).best['4x4'].time>=1000))
+  await page.locator('#mem .again').click()
+  assert.equal(await page.locator('#mem .t b').textContent(),'00:00')
+  console.log('Memory matching, clock, best time and replay passed')
+  const checkHints=async(selector,highlight,reset)=>{
+   const control=page.locator(selector),badge=control.locator('.hint-count')
+   for(let i=3;i>0;i--){
+    assert.equal(await badge.textContent(),String(i))
+    await control.click()
+    assert.equal(await page.locator(highlight).count(),1)
+   }
+   assert.equal(await badge.textContent(),'0')
+   assert(await control.isDisabled())
+   await page.locator(reset).click()
+   assert.equal(await badge.textContent(),'3')
+   assert(await control.isEnabled())
+  }
   // Number puzzle: move one adjacent tile and pause.
   await open(8,'#puzzle .grid')
+  await checkHints('#puzzle .bulb','#puzzle .tile.hint','#puzzle .retry')
   const tile=await page.locator('#puzzle .tile').evaluateAll(es=>{const h=document.querySelector('#puzzle .hole'),x=Number(h.style.getPropertyValue('--x')),y=Number(h.style.getPropertyValue('--y'));return es.findIndex(e=>Math.abs(Number(e.style.getPropertyValue('--x'))-x)+Math.abs(Number(e.style.getPropertyValue('--y'))-y)===1)})
   assert(tile>=0);await page.locator('#puzzle .tile').nth(tile).click();assert.equal(await page.locator('#puzzle .stats b').nth(1).textContent(),'1')
   await page.getByRole('button',{name:'Pause',exact:true}).click();assert(await page.locator('#puzzle .board.paused').isVisible())
@@ -241,13 +274,36 @@ const server=http.createServer((req,res)=>{
   console.log('Number Puzzle movement and pause passed')
   // Minesweeper first click guaranteed safe, flag and undo.
   await open(6,'#mine .grid')
-  await page.locator('#mine .t').first().click();assert(await page.locator('#mine .t.o').count()>0);assert.equal(await page.locator('#mine dialog[open]').count(),0)
+  assert.equal(await page.locator('#mine .t').count(),25)
+  await page.locator('#mine .levels').click()
+  const levels=page.locator('#mine .level-grid button')
+  assert.equal(await levels.count(),100)
+  assert(await levels.nth(1).isDisabled())
+  await page.locator('#mine .picker .plain').click()
+  // A fixed shuffle puts mines on 12 and 21, leaving safe cells after the opening flood.
+  await page.evaluate(()=>{
+   const saved=Math.random
+   try{Math.random=()=>.23;document.querySelector('#mine .t').click()}finally{Math.random=saved}
+  })
+  assert(await page.locator('#mine .t.o').count()>0);assert.equal(await page.locator('#mine dialog[open]').count(),0)
   const before=Number(await page.locator('#mine .ml b').textContent())
   await page.locator('#mine .fl').click();await page.locator('#mine .t:not(.o)').first().click()
   assert.equal(Number(await page.locator('#mine .ml b').textContent()),before-1)
   await page.getByRole('button',{name:'Undo'}).click();assert.equal(Number(await page.locator('#mine .ml b').textContent()),before)
   await intro('mine')
-  console.log('Minesweeper safe start, flag and undo passed')
+  await page.locator('#mine .rv').click()
+  await page.locator('#mine .t').evaluateAll(tiles=>tiles.forEach((t,i)=>{if(i!==12&&i!==21&&!t.classList.contains('o'))t.click()}))
+  await page.locator('#mine dialog .again').click({timeout:3000})
+  assert.equal(await page.locator('#mine .t').count(),36)
+  assert.equal(await page.locator('#mine .ml b').textContent(),'3')
+  await open(6,'#mine .grid')
+  assert.equal(await page.locator('#mine .t').count(),36)
+  await page.locator('#mine .levels').click()
+  assert(await levels.nth(1).isEnabled())
+  assert(await levels.nth(2).isDisabled())
+  await levels.first().click()
+  assert.equal(await page.locator('#mine .t').count(),25)
+  console.log('Minesweeper safe start, flag, undo, level unlock, persistence and replay passed')
   // Reaction detection: early tap rejected, then a valid green tap recorded.
   await open(7,'#rx .go');await page.locator('#rx .go').click();await page.locator('#rx .panel.wait').click();await page.locator('#rx .panel.early').waitFor()
   await page.waitForTimeout(400);await page.locator('#rx .panel.early').click();await page.locator('#rx .panel.go').click({timeout:7000});await page.locator('#rx .panel.res .num').waitFor()
@@ -310,6 +366,8 @@ const server=http.createServer((req,res)=>{
   console.log('Brick Breaker launch and pause passed')
   await hear('bb')
   await open(5,'#ttt .board')
+  assert.equal(await page.locator('#ttt .tips').count(),0)
+  await checkHints('#ttt .hb','#ttt .cell.hint','#ttt .new')
   await page.locator('#ttt .cell').first().click()
   await hear('ttt')
   await intro('ttt')
@@ -354,7 +412,25 @@ const server=http.createServer((req,res)=>{
    if(webAudio)await page.waitForFunction(()=>tracks.length>0,null,{timeout:2000})
    if(name==='reaction')assert.equal(await page.locator('#rx .panel.wait,#rx .panel.go').count(),0)
    if(name==='tap')assert.equal(await page.locator('#tc .tg').count(),0)
-   if(name==='ludo'){
+   if(name==='snake'){
+    assert.equal(await opening.locator('canvas').count(),0,'The intro should use the real board')
+    const camera=page.locator('#snake .camera')
+    await page.waitForTimeout(420)
+    assert.match(await camera.getAttribute('style'),/scale\(/)
+    const frame=()=>camera.locator('.game').evaluate(c=>{
+     const preview=document.createElement('canvas')
+     preview.width=60;preview.height=120
+     preview.getContext('2d').drawImage(c,0,0,60,120)
+     return preview.toDataURL()
+    })
+    const first=await frame()
+    await page.waitForTimeout(250)
+    assert(first!==await frame(),'Selected snake moves during the intro')
+    await opening.waitFor({state:'detached',timeout:4000})
+    assert.equal(await camera.getAttribute('style'),null)
+    assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready')
+    assert.equal(await page.locator('#snake .score').textContent(),'0')
+   }else if(name==='ludo'){
     const art=opening.locator('canvas')
     const frame=()=>art.evaluate(c=>c.toDataURL())
     const first=await frame()
