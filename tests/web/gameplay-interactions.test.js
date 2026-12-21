@@ -50,6 +50,26 @@ const server=http.createServer((req,res)=>{
  const intro=id=>webAudio&&page.waitForFunction(id=>tracks.some(t=>t.id===id&&t.seconds>=2.3&&t.seconds<=3),id,{timeout:4000})
  const hear=id=>webAudio&&page.waitForFunction(id=>audible.has(id),id,{timeout:3000})
  try{
+  // Check viewport anchoring independent of each game's header and internal scroll.
+  const nav=await browser.newPage({hasTouch:true,isMobile:true,reducedMotion:'reduce',serviceWorkers:'block'})
+  await nav.route('https://**/*',r=>r.abort())
+  await nav.goto(url)
+  for(const [width,height] of [[390,844],[844,390],[320,568]]){
+   await nav.setViewportSize({width,height})
+   for(let id=0;id<12;id++){
+    await nav.evaluate(i=>play(i),id)
+    const label='game '+id+' '+width+'x'+height
+    const back=nav.locator('.gwp-back:visible')
+    assert.equal(await back.count(),1,label)
+    assert.deepEqual(await back.boundingBox(),{x:12,y:10,width:44,height:44},label)
+    assert(await back.evaluate(b=>document.elementFromPoint(34,32)?.closest('button')===b),label)
+    await back.tap()
+    await nav.locator('main .list').waitFor({timeout:2500})
+    assert.equal(await back.count(),0,label+' no Back on catalogue')
+   }
+  }
+  await nav.close()
+  console.log('Fixed Back passed on 12 games in three phone viewports')
   await page.goto(url)
   // Arrow Escape: hit the body of an arrow and check that saves reflect actual play.
   const arrowKey='gameweplay.arrow-escape.v1',arrowState=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),arrowKey)
@@ -172,7 +192,8 @@ const server=http.createServer((req,res)=>{
   await arrow.getByText('Resume').tap()
   await arrow.locator('.hint').tap()
   assert.equal(await arrow.locator('.ae-msg').textContent(),'Follow the blue arrow')
-  await arrow.locator('.back').tap()
+  await page.locator('#game-back').tap()
+  await page.locator('main .list').waitFor()
   // Finish the final saved board with one life and motion enabled.
   await page.emulateMedia({reducedMotion:'no-preference'})
   await page.setViewportSize({width:568,height:320})
@@ -459,6 +480,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#mem .retry').click()
   await opening.waitFor()
   await page.evaluate(()=>home())
+  await page.locator('main .list').waitFor()
   assert.equal(await opening.count(),0,'Leaving during replay removes the intro')
   console.log('All 12 animated intros, music, timers, skip, replay, mute and reduced motion passed')
   assert.deepEqual(errors,[])
