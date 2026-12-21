@@ -1,4 +1,4 @@
-<!doctype html><html lang="en">
+<!doctype html><html lang="en"><head>
 <meta charset="utf-8">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KH39BDXJ5D"></script>
@@ -1649,11 +1649,10 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #gwp-result[data-game=brick]{--result-bg:#10223c;--result-btn-top:#8cf5d5;--result-btn-bottom:#42c9a3;--result-btn-ink:#092b29;background:radial-gradient(ellipse at 80% 100%,#6532a33d,transparent 37%),linear-gradient(#152347,#11233b 65%,#102638)}
 #gwp-result[data-game=snake]{--result-bg:#0b211a;--result-panel:#16372d;--result-border:#315c4a;--result-btn-top:#84ebae;--result-btn-bottom:#65d99a;--result-btn-ink:#062519}
 #gwp-result[data-game=snake][data-theme=light]{--result-bg:#f0f7f2;--result-panel:white;--result-border:#c9e4d4;--result-btn-top:#0e704e;--result-btn-bottom:#0a553b;--result-btn-ink:white;--result-ink:#103f30;--result-label:#436756}
-#gwp-result[data-game=snake] :is(.gwr-header,.gwr-back){color:var(--result-ink)}
+#gwp-result[data-game=snake] .gwr-header{color:var(--result-ink)}
 #gwp-result[data-game=snake]{width:min(88vw,356px);height:fit-content;max-height:95dvh;border:1px solid var(--result-border);border-radius:27px;box-shadow:0 18px 58px #04221655}
 #gwp-result[data-game=snake]::backdrop{background:#061e183b;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #gwp-result[data-game=snake] .gwr-header{min-height:50px;font-size:16px;padding-block:12px;color:var(--result-label)}
-#gwp-result[data-game=snake] .gwr-back{top:3px;transform:none}
 #gwp-result[data-game=snake] .gwr-emblem{position:relative;margin:0 auto;width:78px;height:78px;flex:none;background:var(--result-panel);border-radius:50%;box-shadow:inset 0 0 0 1px var(--result-border)}
 #gwp-result[data-game=snake] .record:after{content:'🏆';position:absolute;right:-9px;bottom:-4px;font-size:32px;filter:drop-shadow(0 3px 3px #7c521633)}
 #gwp-result[data-game=snake] canvas{width:100%;filter:drop-shadow(0 3px 2px #07281640)}
@@ -1665,8 +1664,6 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #gwp-result[data-game=tic]{--result-btn-top:#8b77ff;--result-btn-bottom:#5431c7;background:radial-gradient(ellipse at 65% 100%,#6332b351,transparent 40%),linear-gradient(#1a2049,#192241 67%,#26204e)}
 #gwp-result *{box-sizing:border-box;animation:none!important;transition:none!important}
 #gwp-result .gwr-header{position:relative;flex:none;min-height:62px;padding:calc(12px + env(safe-area-inset-top)) 52px 10px;color:white;display:grid;place-items:center;font-size:21px;font-weight:750;line-height:1.2}
-#gwp-result .gwr-back{position:absolute;left:13px;top:50%;transform:translateY(-50%);display:grid;place-items:center;background:transparent;color:white;min-width:44px;min-height:44px;border:0;box-shadow:none;padding:0;border-radius:12px}
-#gwp-result .gwr-back svg{width:25px;height:25px}
 #gwp-result .gwr-art{display:block;width:100%;flex:1 1 auto;min-height:150px;min-width:0;object-fit:cover;object-position:center 54%;overflow:hidden}
 #gwp-result .gwr-content{flex:none;padding:7px 19px calc(25px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:20px}
 #gwp-result .gwr-title{margin:0;color:var(--result-ink);font-family:inherit;font-size:clamp(26px,7.5vw,37px);font-weight:800;line-height:1.12;letter-spacing:-.6px;overflow-wrap:anywhere;text-shadow:0 2px 8px #00000016}
@@ -1686,7 +1683,6 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 @media(min-width:601px) and (max-height:560px){#gwp-result{max-height:100dvh;height:auto;border-radius:14px}#gwp-result .gwr-art{height:205px;min-height:145px;flex:0 0 auto}}
 
 @media(max-width:430px){
- :is(#mem,#mine) .top .home-b{font-size:0;padding:0;gap:0;width:44px;justify-content:center;min-height:44px}
  :is(#mem,#mine) .top .retry{font-size:14px;padding-inline:9px;min-height:44px}
  :is(#mem,#mine) .top h1{font-size:clamp(18px,5.7vw,24px)}
  #puzzle .top button[aria-label="Home"]{display:none}
@@ -1757,7 +1753,6 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .circle{position:relative;width:44px;height:44px;padding:0;background:transparent}
 #arrows .circle::before{content:"";position:absolute;inset:6px;border-radius:50%;background:white;box-shadow:0 2px 7px #31598338,0 1px 2px #94bce642}
 #arrows .circle svg{position:relative;width:19px;height:19px}
-#arrows .back svg{transform:rotate(90deg);stroke-width:3.3}
 #arrows .ae-stats{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,17px);padding:5px 4px 9px}
 #arrows .ae-lives{width:clamp(62px,17vw,75px);height:auto}
 #arrows .ae-lives use{fill:url(#ae-coral)}
@@ -1866,13 +1861,41 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #arrows footer button{font-size:12px}
  #arrows .ae-badge{font-size:10px}
 }
-/* Same thumb target and glyph on every game, retaining local theme colours. */
-main [id] button.gwp-back[aria-label]{width:44px;height:44px;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;border-radius:50%;box-sizing:border-box}
-main [id] button.gwp-back[aria-label] svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:none}
-#bb:not(.focus) .bar .gwp-back{display:none}
-#bb.focus .bar{grid-template-columns:44px 44px minmax(0,1fr) 44px 44px;gap:4px}
-#bb.focus .combo{min-width:0}
-#bb.focus .combo span{font-size:clamp(11px,3.6vw,16px)}
+/* One viewport anchor. The game headers reserve room without positioning the button. */
+.gwp-back-slot{display:block;width:44px;height:44px;flex:none;pointer-events:none}
+:is(body,dialog,#gwp-intro)>button.gwp-back[aria-label]{
+ position:fixed;z-index:1001;inset:auto;top:calc(env(safe-area-inset-top,0px) + 10px);
+ left:calc(env(safe-area-inset-left,0px) + 12px);transform:none;margin:0;padding:0;
+ width:44px;height:44px;min-width:44px;min-height:44px;box-sizing:border-box;
+ display:grid;place-items:center;border-radius:50%;background:#fff;color:#172443;
+ border:1px solid #dce3f0;box-shadow:0 2px 7px #10204125;touch-action:manipulation
+}
+:is(body,dialog,#gwp-intro)>button.gwp-back[aria-label] svg{
+ display:block;position:static;width:24px;height:24px;fill:none;stroke:currentColor;
+ stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:none
+}
+body>#game-back[hidden]{display:none!important}
+body:has(main dialog[open])>#game-back{display:none!important}
+button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
+#ttt nav{padding-left:calc(70px + env(safe-area-inset-left))}
+@media(min-width:1061px){#ttt .head .gwp-back-slot{display:none}}
+#snake header{padding-left:12px}
+#bb.focus .hud{min-height:50px;padding-left:52px}
+#bb.focus .hud>div{min-width:0;gap:4px}
+@media(max-width:450px){
+ #bb.focus .hud>div{flex-direction:column;gap:1px}
+ #bb.focus .hud small{font-size:11px;gap:2px}
+ #bb.focus .hud small svg{width:13px;height:13px}
+ #bb.focus .hud b{font-size:16px}
+}
+#climb .result-head{padding-inline:52px}
+@media(min-aspect-ratio:4/3) and (max-height:680px){
+ #climb .match{padding-left:calc(env(safe-area-inset-left) + 60px)}
+ #climb .match .board{max-width:100%}
+}
+@media(min-aspect-ratio:4/3) and (max-height:650px) and (max-width:759px),(min-aspect-ratio:4/3) and (max-height:519px){
+ #arrows .ae-field{margin-left:60px}
+}
 #gwp-result[data-game=tic]{width:min(92vw,390px);height:fit-content;max-height:94dvh;border-radius:24px;border:1px solid #ae9cff66}
 #gwp-result[data-game=tic]::backdrop{background:#08071aba;backdrop-filter:blur(4px)}
 #gwp-result[data-game=tic] .gwr-header{padding-block:12px;min-height:52px}
@@ -1881,7 +1904,9 @@ main [id] button.gwp-back[aria-label] svg{display:block;width:24px;height:24px;f
 #gwp-result .tic-marks svg{width:min(26vw,14dvh,110px);height:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 10px currentColor)}
 #gwp-result .tic-marks .x{color:#4ff0ff}
 #gwp-result .tic-marks .o{color:#ff4fc8}
-</style><main></main><script>
+</style></head><body>
+<button type="button" id="game-back" class="gwp-back" aria-label="Back to games" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const arrowLogo=`<svg class="ae-logo" viewBox="0 0 104 104" aria-hidden="true">
@@ -1953,7 +1978,6 @@ function showGameResult({game,title,stats,primary,onPrimary,onBack,marks,color=0
  document.getElementById('gwp-result')?.remove();
  const d=document.createElement('dialog');d.id='gwp-result';d.dataset.game=game;d.dataset.color=String(color);d.setAttribute('aria-labelledby','gwr-title');
  const header=document.createElement('div');header.className='gwr-header';header.textContent=GWP_RESULT_NAMES[game];
- const back=document.createElement('button');back.type='button';back.className='gwr-back gwp-back';back.setAttribute('aria-label','Back to games');back.innerHTML=backIcon;header.prepend(back);
  let art
  if(game==='tic'){
   art=document.createElement('div');art.className='tic-marks';art.setAttribute('aria-hidden','true')
@@ -1976,16 +2000,21 @@ function showGameResult({game,title,stats,primary,onPrimary,onBack,marks,color=0
  const action=(label,style,fn)=>{const b=document.createElement('button');b.type='button';b.className='gwr-action '+style;b.textContent=label;b.onclick=()=>finish(fn);actions.append(b);return b};
  let finished=false;
  function finish(fn){if(finished)return;finished=true;if(d.open)d.close();d.remove();fn()}
- back.onclick=()=>finish(onBack);
  const again=action(primary,'primary-result',onPrimary);action('All games','secondary-result',onBack);
  content.append(heading,metrics,actions);d.append(header,art,content);
  d.addEventListener('cancel',e=>{e.preventDefault();finish(onBack)});
- main.append(d);d.showModal();again.focus({preventScroll:true});return d;
+ addDialogBack(d,()=>finish(onBack));main.append(d);d.showModal();again.focus({preventScroll:true});return d;
 }
 
-const backIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'
-function backButton(classes){
- return `<button type="button" class="${classes} gwp-back" aria-label="Back to games">${backIcon}</button>`
+const gameBack=document.querySelector('#game-back')
+gameBack.onclick=home
+// A modal makes the rest of the page inert. Use the same control inside its top layer.
+function addDialogBack(dialog,action=home){
+ const back=gameBack.cloneNode(true)
+ back.removeAttribute('id')
+ back.hidden=false
+ back.onclick=action
+ dialog.append(back)
 }
 let returningHome=false
 function home(){
@@ -1998,6 +2027,7 @@ function home(){
  renderHome()
 }
 function renderHome(){
+ gameBack.hidden=true
  reset();main.innerHTML='<header><h1 class="gwp-brand gwp-home-brand">'+(/^https?:$/.test(location.protocol)?'<img class="gwp-brand-icon" src="./icons/icon-192.png?v=2" alt="" width="36" height="36">':'')+'<span>Game<span style="color:#b79aff">WePlay</span></span></h1><small>'+games.length+' games</small></header><div data-gwp-install hidden></div><div class=list></div>'
  games.forEach(([name,icon,type],i)=>{
  let b=btn(main.lastChild,'',()=>play(i));b.className='card';b.style.setProperty('--c',icon===arrowLogo?'#234e99':['#424786','#245f51','#8f5228','#793e75','#903e58'][i%5])
@@ -2010,13 +2040,14 @@ function renderHome(){
  window.GameWePlayPWA?.mount()
 }
 function play(i,m=0){
+ gameBack.hidden=false
  if(!inApp() && !location.hash){
   const slug=Object.keys(gameSlugs).find(key=>gameSlugs[key]===i)
   history.pushState({gwpGame:slug},'','#'+slug)
  }
  reset();current=i;mode=m;let [name,,,hint,start]=games[i]
  if(start===ludo||start===merge||start===snake||start===puzzle||start===tic||start===memory||start===mines||start===brick||start===reaction||start===tap||start===snakesAndLadders||start===arrowEscape)return start()
- main.innerHTML='<header><button onclick="home()">‹ Home</button><h2>'+name+'</h2><button onclick="play(current,mode)">Retry</button></header><p>'+hint+'</p><div id=status>Ready</div><div id=area></div><footer></footer>'
+ main.innerHTML='<header><span class="gwp-back-slot" aria-hidden="true"></span><h2>'+name+'</h2><button onclick="play(current,mode)">Retry</button></header><p>'+hint+'</p><div id=status>Ready</div><div id=area></div><footer></footer>'
  area=document.querySelector('#area');statusBar=document.querySelector('#status');foot=document.querySelector('footer');start()
 }
 function say(s){statusBar.textContent=s}
@@ -2060,7 +2091,7 @@ function memory(){
  const SIZES=[[4,3],[4,4],[4,5],[6,6]]
  const CHEER=['Great job! Keep matching!','Nice match!','Sharp memory!','Well spotted!','You got it!']
  main.innerHTML=`<div id="mem"><section>
-  <div class="top">${backButton('glass home-b')}
+  <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span>
    <h1>${svg('rays','rays','0 0 44 14')}Memory Match</h1>
    <button class="glass retry">${svg('retry')}Retry</button></div>
   <p class="sub">${svg('dash')}Tap two cards to find matching pairs.${svg('dash')}</p>
@@ -2199,6 +2230,7 @@ function memory(){
     <button class="again">Play Again</button><button class="plain">All Games</button>`
    dialog.querySelector('.again').onclick=()=>setup(true)
    dialog.querySelector('.plain').onclick=home
+   addDialogBack(dialog)
    dialog.showModal()
    victory(dialog)
   },580)
@@ -2238,7 +2270,6 @@ function memory(){
   if(!started||done)return
   if(document.hidden)elapsed+=performance.now()-startAt;else startAt=performance.now()
  }
- find('.home-b').onclick=home
  find('.retry').onclick=()=>setup(false)
  find('.ng').onclick=()=>setup(true)
  hintB.onclick=hint
@@ -2275,7 +2306,7 @@ function puzzle(){
  }
  const svg=(d,c)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(c?' class="'+c+'"':'')+'><path d="'+I[d]+'"/></svg>'
  main.innerHTML=`<div id="puzzle"><section>
-  <div class="top">${backButton('round')}
+  <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span>
    <span class="gap"></span><button class="round info" aria-label="How to play">${svg('info')}</button></div>
   <div class="title">${svg('spark','fill spark a')}${svg('spark','fill spark b')}${svg('spark','fill spark c')}
    <h1>${svg('piece','fill')}<span>Number <em>Puzzle</em></span></h1></div>
@@ -2383,6 +2414,7 @@ function puzzle(){
     <div class="row"><div><small>Time</small><b>${fmt(elapsed)}</b></div><div><small>Moves</small><b>${moves}</b></div></div>
     <p>Best on ${n} × ${n}: ${fmt(b.time)} · ${b.moves} moves</p><button class="again">Play again</button><button class="plain">Close</button>`
    dialog.querySelector('.again').onclick=newGame;dialog.querySelector('.plain').onclick=()=>dialog.close()
+   addDialogBack(dialog)
    dialog.showModal()
    victory(dialog)
   },n*n*40+450)
@@ -2499,7 +2531,6 @@ function puzzle(){
  function cleanup(){clearInterval(tick);clearTimeout(hintTimer);window.removeEventListener('keydown',onKey);ro.disconnect()}
  window.addEventListener('keydown',onKey)
  document.onvisibilitychange=()=>{if(document.hidden)pause()}
- find('.gwp-back').onclick=home
  find('.info').onclick=info
  find('.retry').onclick=newGame
  find('.bulb').onclick=hint
@@ -2545,7 +2576,7 @@ function tic(){
    <div class="coins"><i>$</i><span></span><button aria-label="About coins">${svg('plus')}</button></div></nav>
   <div class="wrap">
    <div class="head">
-    <div class="l">${backButton('pill glass home-link')}
+    <div class="l"><span class="gwp-back-slot" aria-hidden="true"></span>
      <div class="coins"><i>$</i><span></span><button aria-label="About coins">${svg('plus')}</button></div></div>
     <div class="title">${svg('crown','fill crown')}${svg('x','deco x1')}${svg('o','deco o1')}${svg('x','deco x2')}${svg('o','deco o2')}
      <h1>Tic Tac <em>Toe</em></h1><p class="status" aria-live="polite">Get three in a row to win!</p></div>
@@ -2871,7 +2902,7 @@ function reaction(){
   stopMusic()
   clearT();view='menu';run=null;dialog.open&&dialog.close()
   sec.className='menu'
-  sec.innerHTML=`<div class="top">${backButton('ic back')}<h1>Reaction <span>Test</span></h1>
+  sec.innerHTML=`<div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1>Reaction <span>Test</span></h1>
    <button class="ic snd" aria-label="${S.sound?'Sound on':'Sound off'}" aria-pressed="${S.sound}">${svg(S.sound?'sound':'mute')}</button></div>
   ${arcadeBest('Best reaction',S.bestRound?S.bestRound+' ms':'—')}
   <button class="hero" aria-label="Start reaction test"><svg viewBox="0 0 140 140" aria-hidden="true">
@@ -2880,7 +2911,6 @@ function reaction(){
   <div class="modes" role="radiogroup" aria-label="Game mode">${Object.entries(MODES).map(([k,m])=>`<button class="mode${k===S.mode?' on':''}" role="radio" aria-checked="${k===S.mode}" data-m="${k}">
    <span class="e">${m.icon}</span><b>${k==='rush'?'Target':k==='daily'?'Daily':m.name}</b></button>`).join('')}</div>
   <button class="go">${svg('play','fill')}Start</button>`
-  sec.querySelector('.back').onclick=home
   sec.querySelector('.snd').onclick=e=>{S.sound=!S.sound;if(!S.sound)stopMusic();save();const b=e.currentTarget;b.innerHTML=svg(S.sound?'sound':'mute');b.setAttribute('aria-pressed',S.sound);b.setAttribute('aria-label',S.sound?'Sound on':'Sound off');tone(660,.08,'triangle',.04)}
   sec.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();sec.querySelectorAll('.mode').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})})
   sec.querySelector('.hero').onclick=sec.querySelector('.go').onclick=()=>{audio();startRun(S.mode)}
@@ -2904,7 +2934,7 @@ function reaction(){
   run={mode,n,i:0,times:[],falses:0,miss:0,dodged:0,mistakes:0,state:'idle',goAt:0,tok:0,rng,paused:false,retry:false,delays:Array.from({length:n},()=>1300+Math.floor(rng()*2700))}
   view='play';sec.className='play '+mode
   const classic=mode==='classic'||daily
-  sec.innerHTML=`<div class="top">${backButton('ic back')}<h1 class="ttl"></h1><button class="ic pz" aria-label="Pause">${svg('pause')}</button></div>
+  sec.innerHTML=`<div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1 class="ttl"></h1><button class="ic pz" aria-label="Pause">${svg('pause')}</button></div>
    <div class="prog${classic?'':' bar'}" aria-hidden="true">${classic?'<i></i>'.repeat(n):'<i></i>'}</div>
    <div class="stagewrap"><div class="panel" tabindex="0" role="button" aria-label="Reaction panel" aria-live="assertive"></div>
     <div class="pause" hidden><div class="box"><h2>Paused</h2><button class="primary resume">${svg('play','fill')}Resume</button>
@@ -2912,7 +2942,6 @@ function reaction(){
    ${classic?'':'<div class="hud"><div><span></span><b></b></div><div><span></span><b></b></div><div><span></span><b></b></div></div>'}`
   pEl=sec.querySelector('.panel')
   pEl.onpointerdown=e=>{if(e.button>0)return;e.preventDefault();tap(stamp(e),{x:e.clientX,y:e.clientY})}
-  sec.querySelector('.back').onclick=home
   sec.querySelector('.pz').onclick=()=>run.paused?resume():pause()
   sec.querySelector('.resume').onclick=resume
   sec.querySelector('.restart').onclick=()=>startRun(mode)
@@ -3080,7 +3109,7 @@ function reaction(){
    :m==='trap'?'Score = average hit + 100 ms per mistake':m==='daily'?`Today's best: ${S.daily.best??'—'} ms · 🔥 Streak ${streakNow()}`:''
   const rows=[[RANKS[0],`&lt; ${L[0]} ms`],[RANKS[1],`${L[0]}–${L[1]}`],[RANKS[2],`${L[1]}–${L[2]}`],[RANKS[3],`&gt; ${L[2]}`]]
   sec.className='results '+m
-  sec.innerHTML=`<div class="top">${backButton('ic back')}<h1>Results</h1><button class="ic again2" aria-label="Play again">${svg('retry')}</button></div>
+  sec.innerHTML=`<div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1>Results</h1><button class="ic again2" aria-label="Play again">${svg('retry')}</button></div>
   <div class="sum">${nb?'<span class="nb">NEW BEST!</span>':''}<div class="rank">${e}</div><h2>${title}</h2>
    <p>${MODES[m].icon} ${MODES[m].name}${score!=null?' · '+(m==='rush'||m==='trap'?'Score ':'Average ')+score+' ms':''}</p><p>${cmp}</p>
    <div class="g2">${g.map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>${line?`<p class="note">${line}</p>`:''}</div>
@@ -3089,7 +3118,7 @@ function reaction(){
   <div class="btns"><button class="primary again">${svg('play','fill')}Play Again</button><button class="plain share">📤 Share</button></div>
   <div class="btns"><button class="plain modes-b">Change Mode</button><button class="plain stats">📊 Stats</button></div>`
   bars()
-  sec.querySelector('.back').onclick=home;sec.querySelector('.modes-b').onclick=menu
+  sec.querySelector('.modes-b').onclick=menu
   sec.querySelector('.again').onclick=sec.querySelector('.again2').onclick=()=>startRun(m)
   sec.querySelector('.stats').onclick=statsDlg
   sec.querySelector('.share').onclick=()=>share(score==null?`I just played ${MODES[m].name} on Reaction Test. Can you beat my reflexes?`
@@ -3134,7 +3163,7 @@ function merge(){
  const key='miniplay.2048.v1'
  const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'
  main.innerHTML=`<div id="tiles"><section>
-  <header>${backButton('')}
+  <header><span class="gwp-back-slot" aria-hidden="true"></span>
    <h1 aria-label="2048"><span>2</span><span>0</span><span>4</span><span>8</span></h1>
    <button class="sound"></button></header>
   <div class="scores"><div><small>Score</small><strong aria-live="polite"></strong></div><div><small>Best</small><strong></strong></div></div>
@@ -3262,6 +3291,7 @@ function merge(){
     dialog.querySelector('button').click()
    }
   }
+  if(!restart)addDialogBack(dialog)
   dialog.showModal()
   if(won)music.victory(dialog)
   else if(!restart)stopMusic()
@@ -3318,7 +3348,6 @@ function merge(){
   })
   later(settle,115)
  }
- find('header button').onclick=home
  sound.onclick=()=>{muted=!muted;if(muted)stopMusic();showSound();save();chime(8)}
  undo.onclick=()=>{if(!sliding)restore()}
  find('footer .primary').onclick=()=>{if(!sliding)promptGame('restart')}
@@ -3367,7 +3396,7 @@ function mines(){
   LEVELS.push([side,Math.round(side*side*(.15+i*.0012))])
  }
  main.innerHTML=`<div id="mine"><section>
-  <div class="top">${backButton('glass home-b')}<h1>Minesweeper</h1><button class="glass retry">Retry</button></div>
+  <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1>Minesweeper</h1><button class="glass retry">Retry</button></div>
   <p class="sub">Reveal safe tiles. Use flag mode to mark mines.</p>
   <div class="stats"><div class="glass ml">${bombIcon}<span><small>Mines Left</small><b>0</b></span></div>
    <div class="glass tm">${svg('time')}<span><small>Time</small><b>00:00</b></span></div>
@@ -3576,6 +3605,7 @@ function mines(){
     <button class="again">${store.level+1<LEVELS.length?'Next Level':'Choose Level'}</button><button class="plain">Replay Level</button>`
    dialog.querySelector('.again').onclick=()=>{dialog.close();if(store.level+1<LEVELS.length)choose(store.level+1);else levelPicker()}
    dialog.querySelector('.plain').onclick=()=>setup(true)
+   addDialogBack(dialog)
    dialog.showModal()
    victory(dialog)
   },900)
@@ -3616,7 +3646,6 @@ function mines(){
   paused=suspend
  }
  document.onvisibilitychange=syncClock
- find('.home-b').onclick=home
  find('.retry').onclick=()=>setup(false)
  find('.ng').onclick=()=>setup(true)
  find('.rv').onclick=()=>{flagMode=false;hud();status()}
@@ -3674,14 +3703,13 @@ function tap(){
   stopRun();view='menu';dialog.open&&dialog.close()
   const k=S.mode+'-'+S.diff
   sec.className='menu'
-  sec.innerHTML=`<div class="top">${backButton('ic back')}<h1>Tap <span>Challenge</span></h1>
+  sec.innerHTML=`<div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1>Tap <span>Challenge</span></h1>
    <button class="ic snd" aria-label="${S.sound?'Sound on':'Sound off'}" aria-pressed="${S.sound}">${svg(S.sound?'sound':'mute')}</button></div>
   ${arcadeBest('Best score',S.best[k]?fmt(S.best[k]):'—')}
   <button class="hero" aria-label="Start tap challenge"><span></span></button>
   <div class="modes" role="radiogroup" aria-label="Game mode">${Object.entries(MODES).map(([m,o])=>`<button class="mode${m===S.mode?' on':''}" role="radio" aria-checked="${m===S.mode}" data-m="${m}"><span class="e">${o.icon}</span><b>${o.name}</b></button>`).join('')}</div>
   <div class="seg" role="radiogroup" aria-label="Difficulty">${Object.entries(DIFF).map(([d,o])=>`<button role="radio" aria-checked="${d===S.diff}" data-d="${d}">${o.name}</button>`).join('')}</div>
   <button class="go">${svg('play','fill')}Start</button>`
-  sec.querySelector('.back').onclick=home
   sec.querySelector('.snd').onclick=e=>{S.sound=!S.sound;if(!S.sound)stopMusic();save();const b=e.currentTarget;b.innerHTML=svg(S.sound?'sound':'mute');b.setAttribute('aria-pressed',S.sound);b.setAttribute('aria-label',S.sound?'Sound on':'Sound off');tone(660,.08,'triangle',.04)}
   sec.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();menu();sec.querySelector(`.mode[data-m="${S.mode}"]`).focus({preventScroll:true})})
   sec.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.diff=b.dataset.d;save();menu();sec.querySelector(`[data-d="${S.diff}"]`).focus({preventScroll:true})})
@@ -3702,7 +3730,7 @@ function tap(){
   run={mode,diff,timed,score:0,combo:0,maxCombo:0,hits:0,misses:0,bombsHit:0,bombsDodged:0,gold:0,expired:0,lives:3,level:1,
    timeLeft:GAME_MS,elapsed:0,slow:0,targets:[],spawnIn:0,hitMs:[],state:'count',count:3000,paused:false,frenzy:false,lastSec:99}
   view='play';sec.className='play '+mode;cache={}
-  sec.innerHTML=`<div class="top">${backButton('ic back')}
+  sec.innerHTML=`<div class="top"><span class="gwp-back-slot" aria-hidden="true"></span>
     <div class="hud"><div>Score<b></b></div><div>${timed?'Time':'Lives'}<b${timed?'':' class="hearts"'}></b></div><div>Combo<b></b></div></div>
     <button class="ic pz" aria-label="Pause">${svg('pause')}</button></div>
    <div class="fieldwrap"><div class="field" aria-label="Target field"><div class="count"></div><div class="banner"></div><div class="chip" hidden></div></div>
@@ -3711,7 +3739,6 @@ function tap(){
   field=sec.querySelector('.field')
   field.onpointerdown=onDown
   ro&&ro.disconnect();ro=new ResizeObserver(()=>{fw=field.clientWidth;fh=field.clientHeight});ro.observe(field);fw=field.clientWidth;fh=field.clientHeight
-  sec.querySelector('.back').onclick=home
   sec.querySelector('.pz').onclick=()=>run.paused?resume():pause()
   sec.querySelector('.resume').onclick=resume
   sec.querySelector('.restart').onclick=startRun
@@ -3875,14 +3902,14 @@ function tap(){
   const line=nb?(prev==null?'First score saved!':`${fmt(r.score-prev)} more than your best`):`Best: ${fmt(prev??0)}`
   const g=[['Hits',r.hits],['Accuracy',a+'%'],['Max combo','×'+r.maxCombo],['Avg hit speed',r.hitMs.length?avg+' ms':'—'],['Gold targets',r.gold],['Bombs dodged',r.bombsDodged]]
   sec.className='results'
-  sec.innerHTML=`<div class="top">${backButton('ic back')}<h1>${title}</h1><button class="ic again2" aria-label="Play again">${svg('retry')}</button></div>
+  sec.innerHTML=`<div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1>${title}</h1><button class="ic again2" aria-label="Play again">${svg('retry')}</button></div>
   <div class="sum">${nb?'<span class="nb">NEW BEST!</span>':''}<div class="stars" aria-label="${stars} of 3 stars">${[0,1,2].map(i=>`<span class="${i<stars?'on':''}">★</span>`).join('')}</div>
    <h2>${fmt(r.score)}</h2><p>${M.icon} ${M.name} · ${DIFF[r.diff].name}${r.mode==='survival'?' · Level '+r.level:''} · ${line}</p>
    <div class="g2">${g.map(([x,y])=>`<div>${x}<b>${y}</b></div>`).join('')}</div></div>
   <p class="tip">★ ${fmt(M.stars[0])} · ★★ ${fmt(M.stars[1])} · ★★★ ${fmt(M.stars[2])} points</p>
   <div class="btns"><button class="primary again">${svg('play','fill')}Play Again</button><button class="plain share">📤 Share</button></div>
   <div class="btns"><button class="plain modes-b">Change Mode</button><button class="plain stats">📊 Stats</button></div>`
-  sec.querySelector('.back').onclick=home;sec.querySelector('.modes-b').onclick=menu
+  sec.querySelector('.modes-b').onclick=menu
   sec.querySelector('.again').onclick=sec.querySelector('.again2').onclick=startRun
   sec.querySelector('.stats').onclick=statsDlg
   sec.querySelector('.share').onclick=()=>share(`🎯 I scored ${fmt(r.score)} in Tap Challenge (${M.name}, ${DIFF[r.diff].name})${stars?' '+'⭐'.repeat(stars):''}! Can you beat me?`)
@@ -3956,7 +3983,7 @@ function snake(){
  function store(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch{}}
 
  main.innerHTML=`<div id="snake" tabindex="-1" data-state="menu"><section>
-<header>${backButton('icon back')}<h1>Snake<b>3D</b></h1>
+<header><span class="gwp-back-slot" aria-hidden="true"></span><h1>Snake<b>3D</b></h1>
 <div class="hud"><div class="pill"><i>🍎</i><div><small>Score</small><strong class="score" aria-live="polite">0</strong></div></div>
 <div class="pill time"><i>⏱️</i><div><small>Time</small><strong>60</strong></div></div>
 <div class="pill"><i>🏆</i><div><small>Best</small><strong class="best">0</strong></div></div></div>
@@ -4750,7 +4777,6 @@ function snake(){
  root.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{cfg.skin=+b.dataset.skin;dropCache();store();syncMenu();sfx.click()})
  $('.arrows').onclick=()=>{cfg.pad=!cfg.pad;store();syncMenu()}
  $('.go').onclick=()=>{audio();ready(false);setState('ready')}
- $('.back').onclick=home
  soundBtn.onclick=()=>{cfg.muted=!cfg.muted;if(cfg.muted)stopMusic();store();showSound();sfx.click()}
  pauseBtn.onclick=()=>state==='pause'?resume():pause()
  const onHide=()=>{if(document.hidden)pause()}
@@ -5086,12 +5112,12 @@ function brick(){
   shield:'A barrier under the paddle saves one falling ball.',laser:'Paddle fires lasers automatically for 10 seconds.',double:'All points count double for 15 seconds, combos included.'}
  const PCOL={multi:'#ffffff',wide:'#55e5c0',slow:'#7ab8ff',life:'#fb618d',fire:'#ff8a3d',shield:'#5ad1ff',laser:'#ff5a6e',double:'#ffc557'}
  main.innerHTML=`<div id="bb"><section>
-  <div class="top">${backButton('pane home-b')}<h1>Brick Breaker</h1><button class="pane retry">${svg('retry')}Retry</button></div>
+  <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1>Brick Breaker</h1><button class="pane retry">${svg('retry')}Retry</button></div>
   <p class="sub">${fine?'Click to launch. Move the mouse or use ← → to steer.':'Tap to launch. Drag to move the paddle.'}</p>
   <div class="hud" aria-live="polite"><div class="lv"><small>${svg('heart','fill')}Lives</small><b>3</b></div>
    <div class="sc"><small>${svg('star','fill')}Score</small><b>0</b></div><div class="lvl"><small>${svg('bars','fill')}Level</small><b>1</b></div></div>
   <div class="arena">
-   <div class="bar">${backButton('pane icon')}<button class="pane icon snd" aria-label="Sound" aria-pressed="true">${svg('sound','on')}${svg('mute','off')}</button>
+   <div class="bar"><button class="pane icon snd" aria-label="Sound" aria-pressed="true">${svg('sound','on')}${svg('mute','off')}</button>
     <div class="combo dim"><span>Combo ×1</span><div class="meter" role="progressbar" aria-label="Combo" aria-valuemin="0" aria-valuemax="${C.comboCap}"><i></i></div></div>
     <button class="pane icon fs" aria-label="Full screen" aria-pressed="false">${svg('full','on')}${svg('shrink','off')}</button>
     <button class="pane icon pz" aria-label="Pause">${svg('pause')}</button></div>
@@ -5275,6 +5301,7 @@ function brick(){
    <div class="btns"><button class="btn again">Play Again</button><button class="btn plain close">Close</button></div>`
   dialog.querySelector('.again').onclick=()=>{dialog.close();startRun()}
   dialog.querySelector('.close').onclick=()=>dialog.close()
+  addDialogBack(dialog)
   dialog.showModal()
  }
  // ---- actions ----
@@ -5390,7 +5417,6 @@ function brick(){
   if(g.state==='playing')g.pause()
   checkpoint()
  }
- root.querySelectorAll('.gwp-back').forEach(b=>b.onclick=home)
  find('.retry').onclick=retry
  find('.ng').onclick=confirmNew
  pzBtn.onclick=pzTop.onclick=togglePause
@@ -6003,6 +6029,7 @@ function gameOpening(id,score,settings,finish){
    draw=introArtwork(dialog,canvas,g,id,score,title,settings)
   }
   draw(0)
+  addDialogBack(dialog)
   main.append(dialog)
   dialog.showModal()
  }catch{scene?.close();dialog.remove();return}
@@ -7013,11 +7040,10 @@ function snakesAndLadders(){
   reset()
   const lobby=style==='lobby'
   main.innerHTML=`<div id="climb"><div class="shell ${style}"><header>
-    ${backButton('icon back')}
+    <span class="gwp-back-slot" aria-hidden="true"></span>
     <h1 class="${lobby?'lobby':'match'}-title">${lobby?'Snakes <br><span>&amp;</span> Ladders':'Snakes &amp; Ladders'}</h1>${soundButton}
     ${lobby?'':`<button class="icon pause" aria-label="Pause">${icon('pause')}</button><div class="players"></div>`}
    </header>${body}</div><dialog aria-labelledby="climbTitle"></dialog></div>`
-  find('.back').onclick=home
   const sound=find('.sound')
   function showMute(){
    sound.innerHTML=icon(muted?'mute':'sound')
@@ -7306,6 +7332,7 @@ function snakesAndLadders(){
       <thead><tr><th>Player</th><th>Rolls</th><th>Climbs</th><th>Bites</th></tr></thead><tbody></tbody>
      </table></details>`,[['Play again',fresh,'restart']])
    result.classList.add('climb-result')
+   addDialogBack(result)
    const links=document.createElement('div')
    links.className='result-links'
    btn(links,'Setup',snakesAndLadders).setAttribute('aria-label','Back to setup')
@@ -7418,7 +7445,7 @@ function ludo(match){
   return typeof name==='string'?name.trim().replace(/\s+/g,' ').slice(0,nameLimit):''
  }):[]
  const boardArt=ludoBoard(colors,ring,safe,starts)
- const header=`<div class="tools">${backButton('icon back')}${logo}<button class="icon audio"></button></div>`
+ const header=`<div class="tools"><span class="gwp-back-slot" aria-hidden="true"></span>${logo}<button class="icon audio"></button></div>`
  main.innerHTML=`<div id="ludo"><section class="table">${header}</section><dialog aria-labelledby="sheet-title"></dialog></div>`
  const root=main.firstElementChild,find=s=>root.querySelector(s)
  const table=find('.table'),sheet=find('dialog'),audio=find('.audio')
@@ -7429,7 +7456,6 @@ function ludo(match){
  }
  function openMatch(state){unlock();reset();ludo(state)}
  function setup(){
-  find('.back').onclick=home
   table.classList.add('lobby')
   table.insertAdjacentHTML('beforeend',`<div class="display" aria-hidden="true">
    <div class="frame">${boardArt}${range(4).map(ludoPawn).join('')}</div><canvas></canvas>
@@ -7582,7 +7608,6 @@ function ludo(match){
   btn(sheet,stored?'Save & exit':'Leave match',()=>play(0)).className='option'
  }
  find('.pause').onclick=pause
- find('.back').onclick=home
  document.onvisibilitychange=()=>{if(document.hidden&&phase!=='won')pause()}
  find('.help').onclick=()=>{
   sheetTitle('How to play')
@@ -8104,7 +8129,7 @@ function arrowEscape(){
    <path d="M0 107C207 103 266 10 390 0V130H0Z" fill="#d7edff"/>
    <path d="M0 125C182 107 298 30 390 27V130H0Z" fill="#9acdf4"/>
   </svg>
-  <header>${backButton('circle back')}
+  <header><span class="gwp-back-slot" aria-hidden="true"></span>
    <div class="ae-title"><h1>${arrowLogo}Arrow Escape</h1>
     <button class="levels" aria-label="Choose level" aria-haspopup="dialog"><span></span>${icon('down')}</button>
    </div>
@@ -8536,6 +8561,7 @@ function arrowEscape(){
   const copy=!won?board.remaining+' arrows left. Try again with three hearts.':run.removed.length+' arrows cleared'
   const actions=won&&level<100?[['Next level',next],['Play again',again]]:[[won?'Play again':'Try again',again]]
   modal(title,copy,[...actions,['Choose level',levels],['All games',home]],levels)
+  addDialogBack(box)
   if(!won){stopMusic();return}
   box.classList.add('ae-win')
   const hearts=find('.ae-lives').cloneNode(true)
@@ -8583,7 +8609,6 @@ function arrowEscape(){
  }
  find('.restart').onclick=()=>{if(!fx)restart()}
  find('.levels').onclick=()=>{if(!fx)levels()}
- find('.back').onclick=home
  find('.pause').onclick=pause
  sound.onclick=()=>{state.muted=!state.muted;if(state.muted)stopMusic();showSound();persist();unlock();note(650)}
  showSound()
@@ -8614,4 +8639,4 @@ function routeHash(){
 // Traversal also triggers hashchange. Handle only popstate to avoid launching twice.
 window.addEventListener('popstate',routeHash)
 routeHash()
-</script></html>
+</script></body></html>
