@@ -1877,6 +1877,63 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 body>#game-back[hidden]{display:none!important}
 body:has(main dialog[open])>#game-back{display:none!important}
 button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
+/* Size the board from the actual space left by the mobile controls. */
+#ttt .arena{display:contents}
+#ttt .mobile-awards{display:none}
+@media(max-width:1060px){
+ #ttt .right{display:none}
+ #ttt .mobile-awards{display:block;margin:12px 0;text-align:center}
+ #ttt .mobile-awards h3{margin:8px}
+ #ttt .wrap{height:100%;height:100dvh;grid-template-areas:"head" "mid";grid-template-rows:auto minmax(0,1fr);
+  gap:clamp(6px,1.6dvh,18px);padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+ #ttt .head{align-items:center;gap:6px}
+ #ttt .head .l{gap:8px}
+ #ttt .title{padding:0}
+ #ttt .title p{margin:3px 0 0;line-height:1.3}
+ #ttt .crown,#ttt .deco{display:none}
+ #ttt h1{font-size:clamp(24px,4dvh,36px)}
+ #ttt .mid{align-self:stretch;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;
+  grid-template-areas:"scores" "arena" "actions" "mode";gap:inherit;justify-items:center}
+ #ttt .vs{grid-area:scores;gap:7px}
+ #ttt .side{padding:7px 10px;gap:8px;border-radius:16px}
+ #ttt .side .av{width:36px;height:36px}
+ #ttt .side .av svg{width:21px;height:21px}
+ #ttt .side small{font-size:14px;gap:3px}
+ #ttt .side .cr{width:16px;height:15px}
+ #ttt .side b{font-size:22px}
+ #ttt .vs>b{font-size:17px}
+ #ttt .arena{grid-area:arena;display:grid;place-items:center;width:100%;height:100%;container-type:size;grid-template:100% / 100%}
+ #ttt .board{width:100cqmin;height:100cqmin;padding:4cqmin;border-radius:min(26px,9cqmin)}
+ #ttt .cell{border-radius:min(16px,5cqmin)}
+ #ttt .acts{grid-area:actions;gap:7px;grid-template-columns:1fr 1.55fr 1fr}
+ #ttt .acts button,#ttt .acts .new{min-height:clamp(44px,6.3dvh,56px);gap:5px;padding:0 4px;font-size:clamp(14px,4vw,18px);white-space:nowrap}
+ #ttt .acts button svg,#ttt .acts .new svg{width:18px;height:18px}
+ #ttt .pick{grid-area:mode}
+ #ttt .pick select{min-height:44px;min-width:0;width:min(100%,280px);font-size:16px;padding:0 38px 0 44px}
+ #ttt .pick .ic{left:14px;width:20px}
+ #ttt .pick .dn{right:14px}
+}
+@media(max-width:370px),(orientation:landscape) and (max-width:1060px){
+ #ttt .side{padding:5px 6px;gap:5px}
+ #ttt .side small{font-size:12px}
+ #ttt .side .av{width:29px;height:29px}
+ #ttt .side .cr{position:absolute;right:5px;bottom:6px}
+ #ttt .acts button,#ttt .acts .new{font-size:14px;gap:4px}
+ #ttt .coins{gap:5px;font-size:14px}
+}
+@media(orientation:landscape) and (min-width:500px) and (max-width:1060px){
+ #ttt .wrap{max-width:none;grid-template-areas:"head arena" "scores arena" "actions arena" "mode arena";
+  grid-template-columns:minmax(260px,1fr) minmax(0,1.15fr);grid-template-rows:repeat(4,auto);
+  align-content:center;justify-items:center;gap:clamp(6px,2dvh,16px) 14px}
+ #ttt .mid{display:contents}
+ #ttt .head{width:100%}
+ #ttt .arena{height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));align-self:center}
+ #ttt .vs,#ttt .acts,#ttt .pick{align-self:center}
+ #ttt .head .l{padding-left:52px}
+ #ttt .head .gwp-back-slot{display:none}
+ #ttt .acts button svg{display:none}
+ #ttt .pick select{font-size:14px}
+}
 #ttt nav{padding-left:calc(70px + env(safe-area-inset-left))}
 @media(min-width:1061px){#ttt .head .gwp-back-slot{display:none}}
 #snake header{padding-left:12px}
@@ -2592,7 +2649,7 @@ function tic(){
    <section class="mid">
     <div class="vs"><div class="side glass x"><span class="av"></span><span><small></small><b>0</b></span></div><b>VS</b>
      <div class="side glass o"><span class="av"></span><span><small></small><b>0</b></span></div></div>
-    <div class="board"><div class="cells" role="grid" aria-label="Tic Tac Toe board">${'<button class="cell"></button>'.repeat(9)}</div></div>
+    <div class="arena"><div class="board"><div class="cells" role="grid" aria-label="Tic Tac Toe board">${'<button class="cell"></button>'.repeat(9)}</div></div></div>
     <label class="pick">${svg('monitor','ic')}<select aria-label="Opponent">
      <option value="cpu0">Computer · Easy</option><option value="cpu1">Computer · Medium</option><option value="cpu2">Computer · Hard</option>
      <option value="duo">2 Players (Same Device)</option></select>${svg('chev','dn')}</label>
@@ -2780,6 +2837,7 @@ function tic(){
   modal(`<h2>🏆 Leaderboard</h2><p>Your record against the computer.</p>
    <table><tr><th>Level</th><th>Wins</th><th>Losses</th><th>Draws</th></tr>${s.by.map((a,k)=>row(LEVELS[k],a)).join('')}${row('<b>Total</b>',[s.w,s.l,s.d])}</table>
    <p>Games played: <b>${s.games}</b> · Win streak: <b>${s.streak}</b> · Best streak: <b>${s.best}</b><br>Coins: <b>${fmtCoins(coins)}</b></p>
+   <section class="mobile-awards"><h3>Achievements</h3>${find('.right .badges').outerHTML}${find('.right .unl').outerHTML}</section>
    <div class="row"><button class="btn warn rs">Reset score</button><button class="btn warn ra">Reset all stats</button></div>
    <button class="btn" style="margin-top:10px" data-close>Close</button>`,()=>{
    dialog.querySelector('.rs').onclick=()=>{store.score={cpu:[0,0],duo:[0,0]};save();dialog.close();startRound();toast('Score reset to 0 – 0')}
