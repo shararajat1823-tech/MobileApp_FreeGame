@@ -72,11 +72,15 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    await page.waitForFunction(()=>!document.querySelector('main .list')&&document.querySelector('main')?.innerText.trim().length>3);
    if(slug==='snake'){
     await page.locator('#snake .go').tap();
-    await page.locator('#gwp-intro button').tap();
+    const backBox={x:12,y:10,width:44,height:44};
+    assert.deepEqual(await page.locator('#gwp-intro .gwp-back').boundingBox(),backBox);
+    await page.locator('#gwp-intro').getByRole('button',{name:'Skip',exact:true}).tap();
     await page.locator('#snake .stage').tap();
     await page.locator('#gwp-result .gwr-emblem canvas').waitFor({timeout:6000});
     assert.equal(await page.locator('#gwp-result img').count(),0);
+    assert.deepEqual(await page.locator('#gwp-result .gwp-back').boundingBox(),backBox);
     await page.locator('#gwp-result .secondary-result').tap();
+    await page.locator('main .list').waitFor();
    }
    if(slug==='arrow-escape'){
     await page.locator('#arrows .hint').tap();
