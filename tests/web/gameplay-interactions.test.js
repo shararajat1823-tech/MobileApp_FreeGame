@@ -497,6 +497,38 @@ const server=http.createServer((req,res)=>{
    if(name==='reaction')await page.locator('#rx .panel.wait').waitFor({timeout:1000})
    if(name==='tap')await page.locator('#tc .tg').first().waitFor({timeout:1200})
   }
+  // Reopen the same saved board. Skip once and allow the muted replay to finish.
+  const savedBoard=await page.evaluate(()=>{
+   const engine=brickEngine()
+   engine.newRun()
+   const snap=engine.snapshot()
+   snap.hp[0]=0;snap.score=10;snap.lives=2
+   localStorage['miniplay.brick.v1']=JSON.stringify({snap})
+   return snap
+  })
+  for(const muted of [false,true]){
+   await page.evaluate(muted=>{
+    const save=JSON.parse(localStorage['miniplay.brick.v1'])
+    save.sound=!muted
+    localStorage['miniplay.brick.v1']=JSON.stringify(save)
+    play(4)
+   },muted)
+   await opening.waitFor({timeout:2500})
+   assert.equal(await opening.getAttribute('data-game'),'brick')
+   const canvas=opening.locator('canvas')
+   const picture=()=>canvas.evaluate(c=>c.toDataURL())
+   const before=await picture()
+   await page.waitForFunction(prev=>document.querySelector('#gwp-intro canvas')?.toDataURL()!==prev,before,{polling:120,timeout:2000})
+   const skip=opening.getByRole('button',{name:'Skip',exact:true})
+   assert(await skip.isVisible())
+   if(!muted)await skip.tap()
+   await opening.waitFor({state:'detached',timeout:5000})
+   assert.match(await page.locator('#bb .over').innerText(),/Level 1 · Score 10 · 2 lives/)
+   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage['miniplay.brick.v1']).snap),savedBoard)
+   await page.locator('#game-back').tap()
+   await page.locator('main .list').waitFor()
+  }
+  console.log('Saved Brick Breaker intro, Skip, muted playback and board preservation passed')
   await page.evaluate(()=>{
    tracks.length=0
    localStorage['miniplay.memory.v1']=JSON.stringify({muted:true})
