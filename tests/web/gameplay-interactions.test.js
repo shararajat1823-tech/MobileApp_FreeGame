@@ -73,6 +73,8 @@ const server=http.createServer((req,res)=>{
   await checkOrder()
   await arrowCard.tap()
   await intro('arrows')
+  const opening=page.locator('#gwp-intro[open]')
+  assert.equal(await opening.count(),0,'Reduced motion keeps the intro tune without adding a wait')
   const arrow=page.locator('#arrows')
   assert(await arrow.locator('h1 .ae-logo').isVisible())
   assert.deepEqual(await arrow.locator('footer button').evaluateAll(buttons=>buttons.map(b=>b.className)),['restart','fit','hint','minus','plus'])
@@ -179,6 +181,11 @@ const server=http.createServer((req,res)=>{
    localStorage.setItem(k,JSON.stringify({level:100,cleared:99,runs:{100:{removed,lives:1,hints:0}}}))
   },arrowKey)
   await arrowCard.tap()
+  await opening.waitFor()
+  await page.keyboard.press('ArrowRight')
+  assert.equal((await arrowState()).runs[100].removed.length,999)
+  await opening.getByRole('button',{name:'Skip'}).press('Enter')
+  assert.equal(await opening.count(),0)
   await arrow.locator('canvas').press('ArrowRight')
   await arrow.locator('canvas').press('Enter')
   await prize.waitFor({timeout:3000})
@@ -329,6 +336,55 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.evaluate(()=>new Set(outputs.values()).size),1)
    console.log('All 12 games produced audio, including the first hint after suspension')
   }else console.log('No Web Audio in this browser build. Checked gameplay only.')
+  // Each opener runs over its real game. Only the intro should accept input.
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await page.reload() // Restore random shuffling after the forced six in Ludo.
+  const starts=[
+   [0,'ludo','#ludo .start'],[1,'snake','#snake .go'],[2,'tiles'],[3,'memory'],
+   [4,'brick'],[5,'tic'],[6,'mines'],[7,'reaction','#rx .go'],[8,'puzzle'],
+   [9,'tap','#tc .go'],[10,'climb','#climb .play'],[11,'arrow']
+  ]
+  for(const [i,name,start] of starts){
+   await page.evaluate(i=>{localStorage.clear();tracks.length=0;play(i)},i)
+   if(start)await page.locator(start).tap()
+   await opening.waitFor({timeout:2000})
+   assert.equal(await opening.getAttribute('data-game'),name)
+   const skip=opening.getByRole('button',{name:'Skip'})
+   assert(await skip.isVisible())
+   if(webAudio)await page.waitForFunction(()=>tracks.length>0,null,{timeout:2000})
+   if(name==='reaction')assert.equal(await page.locator('#rx .panel.wait,#rx .panel.go').count(),0)
+   if(name==='tap')assert.equal(await page.locator('#tc .tg').count(),0)
+   if(name==='ludo'){
+    const art=opening.locator('canvas')
+    const frame=()=>art.evaluate(c=>c.toDataURL())
+    const first=await frame()
+    await page.waitForTimeout(400)
+    assert(first!==await frame(),'Ludo moves during the tune')
+    await opening.waitFor({state:'detached',timeout:4000})
+    if(webAudio)await page.waitForFunction(()=>tracks[0].ended)
+    assert.equal(JSON.parse(await page.evaluate(()=>localStorage['ludo.match.v1'])).die,0)
+   }else{
+    await skip.tap()
+    assert.equal(await opening.count(),0)
+    if(webAudio)await page.waitForFunction(()=>tracks[0].ended,null,{timeout:1200})
+   }
+   if(name==='reaction')await page.locator('#rx .panel.wait').waitFor({timeout:1000})
+   if(name==='tap')await page.locator('#tc .tg').first().waitFor({timeout:1200})
+  }
+  await page.evaluate(()=>{
+   tracks.length=0
+   localStorage['miniplay.memory.v1']=JSON.stringify({muted:true})
+   play(3)
+  })
+  await opening.waitFor()
+  await page.waitForTimeout(350)
+  assert.equal(await page.evaluate(()=>tracks.length),0,'Muted intro still shows the animation')
+  await opening.getByRole('button',{name:'Skip'}).tap()
+  await page.locator('#mem .retry').click()
+  await opening.waitFor()
+  await page.evaluate(()=>home())
+  assert.equal(await opening.count(),0,'Leaving during replay removes the intro')
+  console.log('All 12 animated intros, music, timers, skip, replay, mute and reduced motion passed')
   assert.deepEqual(errors,[])
   console.log('All gameplay interaction checks passed')
  }finally{await ctx.close();await browser.close()}
