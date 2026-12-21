@@ -15,17 +15,19 @@ function mount(hash=''){
     back(){assert(pos>0,'Unexpected exit');location.href=stack[--pos].url;pop()},
     forward(){location.href=stack[++pos].url;pop()}
   }
+  const back={hidden:true,cloneNode:()=>({removeAttribute(){}})}
   const context=vm.createContext({
     history,location,localStorage:{},performance,clearTimeout,
     setTimeout:f=>{context.pending=f;return 1},
-    document:{querySelector:()=>({addEventListener(){}}),addEventListener(){}},
+    document:{querySelector:q=>q==="#game-back"?back:({addEventListener(){}}),addEventListener(){}},
     window:{addEventListener(name,fn){if(name==='popstate')pop=fn}}
   })
   const run=js=>vm.runInContext(js,context)
   // Substitute visual game renderers, keeping the real navigation and teardown.
-  run(source.replace('place(aiChoice())','place(choice)').trim().replace(/routeHash\(\)$/, `
+  run(source.replace('place(aiChoice())','place(choice)')
+    .replace(/ reset\(\);main\.innerHTML='<header><h1 class="gwp-brand[\s\S]*?window\.GameWePlayPWA\?\.mount\(\)/, " reset();screen='home'")
+    .trim().replace(/routeHash\(\)$/, `
     let screen, disposed=0
-    renderHome=()=>{reset();screen='home'}
     games.forEach((game,id)=>game[4]=()=>{screen=id;leaveGame=()=>disposed++})
     routeHash()
   `))
@@ -34,6 +36,11 @@ function mount(hash=''){
 const {run,history,stack,location,base}=mount()
 const entries=Object.entries(run('gameSlugs'))
 assert.equal(entries.length,12)
+assert.equal((html.match(/id="game-back"/g)||[]).length,1)
+assert.match(html,/body>#game-back\[hidden\]\{display:none!important\}/)
+assert.match(html,/button\.gwp-back\[aria-label\]\{\s*position:fixed;[^}]+safe-area-inset-top[^}]+safe-area-inset-left[^}]+width:44px;height:44px/)
+const back=run('gameBack')
+assert(back.hidden)
 for(const [slug,id] of entries){
   const before=run('disposed')
   run('play('+id+')')
@@ -43,7 +50,15 @@ for(const [slug,id] of entries){
   assert.equal(run('disposed'),before+1)
   history.forward()
   assert.equal(run('screen'),id)
-  run('home()')
+  assert.equal(back,run('gameBack'))
+  assert(!back.hidden)
+  back.onclick()
+  assert(back.hidden)
+  run('play('+id+')')
+  const modalBack=run('(()=>{let control;addDialogBack({append:b=>control=b});return control})()')
+  assert(!modalBack.hidden)
+  modalBack.onclick()
+  assert(back.hidden)
   assert.equal(location.href,base)
   assert.equal(stack.length,2)
   const deep=mount('#'+slug)
