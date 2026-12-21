@@ -18,11 +18,26 @@ const server=http.createServer((req,res)=>{
  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:'block'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('https://**/*',r=>r.abort());
+ await page.addInitScript(()=>{
+  window.winTracks=[];
+  const start=AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start=function(...args){
+   const value=start.apply(this,args);
+   if(this.buffer.sampleRate===32000&&this.buffer.duration>=1.8&&this.buffer.duration<=2){
+    const samples=this.buffer.getChannelData(0);
+    if(samples.some(s=>Math.abs(s)>.1))winTracks.push(this.buffer.duration);
+   }
+   return value;
+  };
+ });
  const u='http://127.0.0.1:'+server.address().port;
  const open=async slug=>{await page.goto(u+'/#'+slug);await page.waitForTimeout(250)};
  const result=page.locator('#gwp-result');
  const verify=async(name,title,stats)=>{
   await result.waitFor({state:'visible'});
+  const effect=result.locator('.win-fx');
+  assert.equal(await effect.getAttribute('data-game'),name);
+  assert(await effect.evaluate(el=>el.getAttribute('aria-hidden')==='true'&&getComputedStyle(el).pointerEvents==='none'&&el.getAnimations({subtree:true}).length>0));
   assert.equal(await result.locator('h2').textContent(),title);
   assert.deepEqual(await result.locator('dd').allTextContents(),stats);
   assert.equal(await result.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>300}),true);
@@ -34,12 +49,14 @@ const server=http.createServer((req,res)=>{
  await page.reload();
  await page.evaluate(()=>window.__snakeEnd(240));
  await verify('snake','New high score!',['240','210']);
+ await page.waitForFunction(()=>winTracks.length===1);
  assert.equal(await result.getAttribute('data-theme'),'light');
  assert(await result.locator('img').evaluate(i=>Math.min(i.naturalWidth,i.naturalHeight)>=1080));
  await result.getByRole('button',{name:'Play again'}).click();
  assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready');
  await page.locator('#snake .theme').click();
  await page.evaluate(()=>window.__snakeEnd(100));
+ assert.equal(await result.locator('.win-fx').count(),0,'No celebration after a loss');
  assert.equal(await result.getAttribute('data-theme'),'dark');
  assert.equal(await result.locator('h2').textContent(),'Game over');
  await result.getByRole('button',{name:'Back',exact:true}).click();
@@ -48,6 +65,8 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>window.__brickEnd());
  await verify('brick','Level complete!',['8','15,600']);
  await page.waitForTimeout(2100);
+ assert.equal(await result.locator('.win-fx').count(),0,'Celebration removed after 2 seconds');
+ assert.deepEqual(await page.evaluate(()=>winTracks),[1.9,1.8]);
  assert.deepEqual(await page.evaluate(()=>window.__brickState()),{state:'done',level:8,score:15600});
  const snap=await page.evaluate(()=>JSON.parse(localStorage['miniplay.brick.v1']).snap);
  assert.equal(snap.level,9);
@@ -59,6 +78,7 @@ const server=http.createServer((req,res)=>{
  for(const i of [0,3,1,4,2])await page.locator('#ttt .cell').nth(i).click();
  // In local play, the on-screen score is specific to the winning X player.
  await verify('tic','Player X wins!',['5','8']);
+ assert.deepEqual(await page.evaluate(()=>winTracks),[],'Muted local win still animates without music');
  await result.getByRole('button',{name:'Play again'}).click();
  assert.equal(await page.locator('#ttt .cell[data-m="X"]').count(),0);
  await page.goto(u+'/#ludo');
@@ -70,6 +90,19 @@ const server=http.createServer((req,res)=>{
  await result.getByRole('button',{name:'All games'}).click();
  await page.locator('.list').waitFor();
  assert.equal(await result.count(),0);
+ // A real winning merge with reduced motion should play music and leave Keep playing usable.
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.evaluate(()=>{
+  winTracks.length=0;
+  localStorage['miniplay.2048.v1']=JSON.stringify({cells:[1024,1024,...Array(14).fill(0)],score:0,prev:null});
+  play(2);
+ });
+ await page.locator('#tiles').press('ArrowLeft');
+ await page.waitForFunction(()=>winTracks.length===1);
+ assert.equal(await page.locator('.win-fx').count(),0);
+ await page.getByRole('button',{name:'Keep playing'}).click();
+ assert.equal(await page.locator('dialog[open]').count(),0);
+ await page.evaluate(()=>home());
  // Check same exact layouts down to a small phone.
  await page.setViewportSize({width:320,height:568});
  for(const game of ['ludo','brick','snake','tic']){

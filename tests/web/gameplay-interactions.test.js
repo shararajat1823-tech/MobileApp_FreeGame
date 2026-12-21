@@ -16,12 +16,19 @@ const server=http.createServer((req,res)=>{
  await page.addInitScript(()=>{
   window.outputs=new Map()
   window.audible=new Set()
+  window.tracks=[]
   if(!window.AudioNode)return
   const connect=AudioNode.prototype.connect
   AudioNode.prototype.connect=function(target,...args){
    const result=connect.call(this,target,...args)
    const id=document.querySelector('main>div[id]')?.id
-   if(id&&target===this.context.destination&&!outputs.has(id)){
+   // Keep the original effects test independent of the new music.
+   if(id&&target===this.context.destination&&this.buffer?.sampleRate===32000&&this.buffer.duration>=1.8){
+    const samples=this.buffer.getChannelData(0)
+    const track={id,seconds:this.buffer.duration,signature:samples.slice(4000,4016).join(','),ended:false}
+    tracks.push(track)
+    this.addEventListener('ended',()=>track.ended=true)
+   }else if(id&&target===this.context.destination&&!outputs.has(id)){
     const meter=this.context.createAnalyser(),samples=new Float32Array(4096)
     meter.fftSize=samples.length
     connect.call(this,meter)
@@ -40,6 +47,7 @@ const server=http.createServer((req,res)=>{
  // Windows Playwright WebKit has no Web Audio API. Exercise its silent fallback separately.
  const webAudio=await page.evaluate(()=>!!(window.AudioContext||window.webkitAudioContext))
  if(channel!=='webkit')assert(webAudio,'Web Audio must be enabled for the audio tests')
+ const intro=id=>webAudio&&page.waitForFunction(id=>tracks.some(t=>t.id===id&&t.seconds>=2.3&&t.seconds<=3),id,{timeout:4000})
  const hear=id=>webAudio&&page.waitForFunction(id=>audible.has(id),id,{timeout:3000})
  try{
   await page.goto(url)
@@ -52,10 +60,19 @@ const server=http.createServer((req,res)=>{
   assert.equal((await arrowCard.boundingBox()).y,(await snakeCard.boundingBox()).y)
   assert(await arrowCard.locator('svg.ae-logo').isVisible())
   const columns=()=>page.locator('main>.list').evaluate(list=>getComputedStyle(list).gridTemplateColumns.split(' ').length)
+  const checkOrder=async()=>{
+   assert.match(await menu.nth(3).innerText(),/Snakes & Ladders/)
+   assert.match(await menu.nth(4).innerText(),/2048/)
+   const [climb,tiles]=await Promise.all([menu.nth(3).boundingBox(),menu.nth(4).boundingBox()])
+   assert(climb.x<tiles.x&&climb.y===tiles.y,'Snakes & Ladders sits beside 2048')
+  }
+  await checkOrder()
   assert.equal(await columns(),2)
   await page.setViewportSize({width:1280,height:800})
   assert.equal(await columns(),4)
+  await checkOrder()
   await arrowCard.tap()
+  await intro('arrows')
   const arrow=page.locator('#arrows')
   assert(await arrow.locator('h1 .ae-logo').isVisible())
   assert.deepEqual(await arrow.locator('footer button').evaluateAll(buttons=>buttons.map(b=>b.className)),['restart','fit','hint','minus','plus'])
@@ -128,6 +145,7 @@ const server=http.createServer((req,res)=>{
   await prize.waitFor({timeout:3000})
   assert.equal(await arrow.locator('dialog .ae-lives use:not(.lost)').count(),3)
   assert.equal(await prize.evaluate(el=>el.getAnimations({subtree:true}).length),0,'Reduced motion uses a still trophy')
+  if(webAudio)await page.waitForFunction(()=>tracks.some(t=>t.id==='arrows'&&t.seconds===2))
   await arrow.getByRole('button',{name:'Choose level',exact:true}).tap()
   await arrow.getByText('Back to game').tap()
   await arrow.getByText('Next level').tap({timeout:3000})
@@ -189,6 +207,10 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.evaluate(()=>outputs.has('tiles')),false)
   await page.locator('#tiles .sound').click()
   await hear('tiles')
+  if(webAudio)assert.equal(await page.evaluate(()=>tracks.length),0,'Saved mute silences the intro')
+  await page.locator('#tiles footer .primary').click()
+  await page.locator('#tiles dialog .primary').click()
+  await intro('tiles')
   console.log('2048 merge and undo passed')
   // Memory match, use a real pair and verify displayed metrics.
   await open(3,'#mem .cards');const cards=page.locator('#mem .mc'),count=await cards.count()
@@ -196,15 +218,19 @@ const server=http.createServer((req,res)=>{
   assert(pair[1]>0);await cards.nth(pair[0]).click();await cards.nth(pair[1]).click()
   assert.equal(await page.locator('#mem .m b').textContent(),'1');assert.equal(await page.locator('#mem .p b').textContent(),String(count/2-1))
   await hear('mem')
+  await intro('mem')
   await page.locator('#mem .game-sound').click()
+  if(webAudio)await page.waitForFunction(()=>tracks.at(-1).ended,null,{timeout:1200})
   await open(3,'#mem .cards')
   assert.equal(await page.locator('#mem .game-sound').getAttribute('aria-label'),'Turn sound on')
+  if(webAudio)assert.equal(await page.evaluate(()=>tracks.filter(t=>t.id==='mem').length),1)
   console.log('Memory matching passed')
   // Number puzzle: move one adjacent tile and pause.
   await open(8,'#puzzle .grid')
   const tile=await page.locator('#puzzle .tile').evaluateAll(es=>{const h=document.querySelector('#puzzle .hole'),x=Number(h.style.getPropertyValue('--x')),y=Number(h.style.getPropertyValue('--y'));return es.findIndex(e=>Math.abs(Number(e.style.getPropertyValue('--x'))-x)+Math.abs(Number(e.style.getPropertyValue('--y'))-y)===1)})
   assert(tile>=0);await page.locator('#puzzle .tile').nth(tile).click();assert.equal(await page.locator('#puzzle .stats b').nth(1).textContent(),'1')
   await page.getByRole('button',{name:'Pause',exact:true}).click();assert(await page.locator('#puzzle .board.paused').isVisible())
+  await intro('puzzle')
   console.log('Number Puzzle movement and pause passed')
   // Minesweeper first click guaranteed safe, flag and undo.
   await open(6,'#mine .grid')
@@ -213,14 +239,17 @@ const server=http.createServer((req,res)=>{
   await page.locator('#mine .fl').click();await page.locator('#mine .t:not(.o)').first().click()
   assert.equal(Number(await page.locator('#mine .ml b').textContent()),before-1)
   await page.getByRole('button',{name:'Undo'}).click();assert.equal(Number(await page.locator('#mine .ml b').textContent()),before)
+  await intro('mine')
   console.log('Minesweeper safe start, flag and undo passed')
   // Reaction detection: early tap rejected, then a valid green tap recorded.
   await open(7,'#rx .go');await page.locator('#rx .go').click();await page.locator('#rx .panel.wait').click();await page.locator('#rx .panel.early').waitFor()
   await page.waitForTimeout(400);await page.locator('#rx .panel.early').click();await page.locator('#rx .panel.go').click({timeout:7000});await page.locator('#rx .panel.res .num').waitFor()
+  await intro('rx')
   console.log('Reaction Test false start and valid response passed')
   // Tap Challenge: wait for first real target, tap and verify hit feedback.
   await open(9,'#tc .go');await page.locator('#tc .go').click();const target=page.locator('#tc .tg.red:not(.gone)').first();await target.waitFor({timeout:6500});await target.click({force:true});await page.waitForFunction(()=>document.querySelector('#tc .hud b')?.textContent==='10')
   await page.getByRole('button',{name:'Pause',exact:true}).click()
+  await intro('tc')
   console.log('Tap Challenge target hit and pause passed')
   // Check a complete shuffled set in the reduced-motion preview and the first bite in play.
   await open(1,'#snake .go')
@@ -242,8 +271,13 @@ const server=http.createServer((req,res)=>{
   await snake.locator('.go').click()
   const first=await fruit()
   await snake.focus();await page.keyboard.press('ArrowRight')
-  await page.waitForFunction(()=>document.querySelector('#snake .score')?.textContent==='10',null,{timeout:5000})
-  await page.locator('#snake .pause').click();assert.equal(await page.locator('#snake').getAttribute('data-state'),'pause')
+  // Pause on the first bite before a randomly adjacent second fruit can be eaten.
+  await page.waitForFunction(()=>{
+   if(document.querySelector('#snake .score')?.textContent!=='10')return false
+   document.querySelector('#snake .pause').click()
+   return true
+  },null,{timeout:5000})
+  assert.equal(await snake.getAttribute('data-state'),'pause')
   assert.notEqual(await fruit(),first)
   await theme.click()
   assert.equal(await lightTile(),bright)
@@ -261,18 +295,25 @@ const server=http.createServer((req,res)=>{
   await page.waitForFunction(()=>document.querySelector('#snake').dataset.state==='play')
   await page.locator('#snake .pause').click()
   assert.equal(JSON.parse(await page.evaluate(()=>localStorage['miniplay.snake.v1'])).pad,true)
+  await intro('snake')
   console.log('Snake 3D full-screen launch, seven fruits, themes, pause and optional arrow pad passed')
   // Brick Breaker real launch and pause.
   await open(4,'#bb .stage');await page.locator('#bb .stage').focus();await page.keyboard.press('Space');await page.keyboard.press('Escape');await page.locator('#bb .over .resume').waitFor({timeout:5000})
+  await intro('bb')
   console.log('Brick Breaker launch and pause passed')
   await hear('bb')
   await open(5,'#ttt .board')
   await page.locator('#ttt .cell').first().click()
   await hear('ttt')
+  await intro('ttt')
   await open(10,'#climb .play')
   await page.locator('#climb .play').tap()
   await page.locator('#climb .pad').tap()
   await hear('climb')
+  await intro('climb')
+  await open(0,'#ludo .start')
+  await page.locator('#ludo .start').click()
+  await intro('ludo')
   // Ludo real roll and legal piece movement, not just winner state.
   await page.evaluate(()=>localStorage.setItem('ludo.match.v1',JSON.stringify({mode:1,first:0,difficulty:1,playerNames:[],pieces:[[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:0,sixes:0,die:0,pending:-1,startedAt:Date.now()})))
   await open(0,'#ludo .resume');await page.getByRole('button',{name:'Resume',exact:true}).click();await page.evaluate(()=>{Math.random=()=>.99});await page.locator('#ludo .die').click()
@@ -281,6 +322,9 @@ const server=http.createServer((req,res)=>{
   await page.waitForFunction(()=>JSON.parse(localStorage['ludo.match.v1']).pieces[0].some(x=>x>=0),null,{timeout:6000})
   console.log('Ludo six-roll and pawn entry passed')
   if(webAudio){
+   const intros=await page.evaluate(()=>tracks.filter(t=>t.seconds>=2.3))
+   assert.equal(new Set(intros.map(t=>t.signature)).size,11,'Each game since the Arrow Escape reload has a distinct intro')
+   assert.equal(intros.filter(t=>t.id==='ludo').length,1,'Resuming Ludo does not restart the intro')
    assert.deepEqual(await page.evaluate(()=>[...audible].sort()),['bb','climb','ludo','mem','mine','puzzle','rx','snake','tc','tiles','ttt'])
    assert.equal(await page.evaluate(()=>new Set(outputs.values()).size),1)
    console.log('All 12 games produced audio, including the first hint after suspension')
