@@ -382,7 +382,36 @@ const server=http.createServer((req,res)=>{
   await intro('snake')
   console.log('Snake 3D full-screen launch, seven fruits, themes, pause and optional arrow pad passed')
   // Brick Breaker real launch and pause.
-  await open(4,'#bb .stage');await page.locator('#bb .stage').focus();await page.keyboard.press('Space');await page.keyboard.press('Escape');await page.locator('#bb .over .resume').waitFor({timeout:5000})
+  await page.evaluate(()=>{
+   const engine=brickEngine
+   brickEngine=(...args)=>(window.paddleGame=engine(...args))
+  })
+  await open(4,'#bb .stage')
+  const pathXY=await page.locator('#bb .stage').evaluate(stage=>{
+   const game=window.paddleGame,r=stage.getBoundingClientRect(),out=[]
+   function touch(type,x,y){
+    stage.dispatchEvent(new PointerEvent(type,{pointerType:'touch',pointerId:8,clientX:r.left+x*r.width/360,clientY:r.top+y*r.height/480,bubbles:true}))
+    const p=game.paddle,b=game.balls[0]
+    out.push([Math.round(p.x),Math.round(p.y),b.x===p.x&&b.y===p.y-8,game.state])
+   }
+   touch('pointerdown',180,400)
+   touch('pointermove',180,300)
+   touch('pointermove',100,300)
+   touch('pointermove',100,350)
+   touch('pointermove',200,350)
+   touch('pointerup',200,350)
+   return out
+  })
+  assert.deepEqual(pathXY,[[180,440],[180,340],[100,340],[100,390],[200,390],[200,390]].map(([x,y])=>[x,y,true,'ready']))
+  await page.locator('#bb .stage').focus()
+  await page.keyboard.down('ArrowUp')
+  await page.waitForFunction(()=>paddleGame.paddle.y<380,null,{timeout:3000})
+  await page.keyboard.up('ArrowUp')
+  await page.keyboard.down('s')
+  await page.waitForFunction(()=>paddleGame.paddle.y>=390,null,{timeout:3000})
+  await page.keyboard.up('s')
+  console.log('Four-direction touch, ball alignment and vertical keys passed')
+  await page.keyboard.press('Space');await page.keyboard.press('Escape');await page.locator('#bb .over .resume').waitFor({timeout:5000})
   await intro('bb')
   console.log('Brick Breaker launch and pause passed')
   await hear('bb')
