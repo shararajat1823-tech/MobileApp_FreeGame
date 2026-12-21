@@ -22,6 +22,7 @@ const server=http.createServer((req,res)=>{
   assert(await arrowCard.locator('svg.ae-logo').isVisible())
   await arrowCard.tap()
   const arrow=page.locator('#arrows')
+  assert(await arrow.locator('h1 .ae-logo').isVisible())
   assert.deepEqual(await arrow.locator('footer button').evaluateAll(buttons=>buttons.map(b=>b.className)),['restart','fit','hint','minus','plus'])
   for(const [width,height] of [[320,568],[568,320],[390,844]]){
    await page.setViewportSize({width,height})
@@ -35,19 +36,31 @@ const server=http.createServer((req,res)=>{
   assert(await arrow.locator('.minus').isEnabled())
   await arrow.locator('.minus').tap()
   assert(await arrow.locator('.minus').isDisabled())
+  const boardFraction=()=>arrow.locator('canvas').evaluate(async c=>{
+   await new Promise(requestAnimationFrame)
+   return c.getContext('2d').getTransform().a*arrowBoard(1).width/c.width
+  })
+  const initial=await boardFraction()
+  assert(initial>.75&&initial<.85,'Level 1 leaves breathing room on a phone')
+  await arrow.locator('.plus').tap()
+  assert(await boardFraction()>initial)
+  await arrow.locator('.fit').tap()
+  assert.equal(await boardFraction(),initial)
   await arrow.locator('.levels').tap()
   assert.equal(await arrow.locator('.ae-picker button:disabled').count(),99)
   await arrow.getByText('Back to game').tap()
   const tapArrow=async(id,level=1)=>{
-   const {x,y}=await page.evaluate(({level,id})=>{
-    const b=arrowBoard(level),p=b.paths[id][1],r=document.querySelector('#arrows canvas').getBoundingClientRect()
-    const unit=Math.min((r.width-22)/b.width,(r.height-18)/b.height)
-    return {x:r.x+r.width/2+(p%b.pitch-.5-b.width/2)*unit,y:r.y+r.height/2+(Math.floor(p/b.pitch)-.5-b.height/2)*unit}
+   const {x,y}=await page.evaluate(async({level,id})=>{
+    await new Promise(requestAnimationFrame)
+    const b=arrowBoard(level),p=b.paths[id][1],c=document.querySelector('#arrows canvas'),r=c.getBoundingClientRect()
+    const at=new DOMPoint(p%b.pitch-.5,Math.floor(p/b.pitch)-.5).matrixTransform(c.getContext('2d').getTransform())
+    return {x:r.x+at.x*r.width/c.width,y:r.y+at.y*r.height/c.height}
    },{id,level})
    await page.touchscreen.tap(x,y)
    await arrow.locator('canvas[aria-busy=false]').waitFor({timeout:3000})
   }
   await arrow.locator('.hint').tap();await arrow.locator('.hint').tap()
+  assert.equal(await boardFraction(),initial,'Revealing a hint keeps the opening board at its fitted scale')
   assert.equal((await arrowState()).runs[1].hints,2,'Revealing the same hint costs only one')
   await tapArrow(0)
   assert.deepEqual((await arrowState()).runs[1].removed,[0])
