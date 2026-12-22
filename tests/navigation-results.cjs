@@ -105,3 +105,17 @@ for(const mode of ['duo','cpu']){
   }
 }
 console.log('Tic Tac Toe: both modes passed X win, O win, draw, scores, celebration and replay')
+
+const openingRoll=mount().run('ludoRoll')
+for(const misses of [0,1]){
+  assert.equal(openingRoll(misses,()=>0),1)
+  assert.equal(openingRoll(misses,()=>.999),5)
+}
+for(const misses of [2,3,4]){
+  const threshold=1/(6-misses)
+  assert.equal(openingRoll(misses,()=>threshold-.001),6)
+  assert(openingRoll(misses,()=>threshold)<6)
+}
+assert.equal(openingRoll(5,()=>.999),6)
+for(let i=0;i<6;i++)assert.equal(openingRoll(-1,()=>i/6),i+1)
+console.log('Ludo opening six on attempts 3 to 6 and ordinary subsequent rolls passed')

@@ -2,9 +2,15 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{test}=require('node:test')
 const html=fs.readFileSync(process.argv[2]||path.join(__dirname,'../../web/index.html'),'utf8')
 const source=html.slice(html.indexOf('// CLIMB-ENGINE-START'),html.indexOf('// CLIMB-ENGINE-END'))
-const {climbOutcome,climbCommit,climbReadSave,climbBoardRoutes,ladderPosition}=new Function(source+';return {climbOutcome,climbCommit,climbReadSave,climbBoardRoutes,ladderPosition}')()
+const {climbDie,climbOutcome,climbCommit,climbReadSave,climbBoardRoutes,ladderPosition}=new Function(source+';return {climbDie,climbOutcome,climbCommit,climbReadSave,climbBoardRoutes,ladderPosition}')()
 const ladders=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95]],snakes=[[96,77],[92,51],[79,59],[55,26],[53,34],[48,13],[42,21],[24,4],[99,43]],expected=new Map([...ladders,...snakes])
 const mk=(n=2,cpu=false)=>({cpu,turn:0,die:0,ms:0,players:Array.from({length:n},(_,i)=>({name:'Player '+(i+1),color:i,at:0,up:0,down:0,rolls:0}))})
+test('only snake rolls get a 40% chance of one extra draw before display',()=>{
+ for(const [values,expectedRoll] of [[[0,.399,.5],4],[[0,.4],1],[[0,.1,0],1],[[.5],4]]){
+  assert.equal(climbDie(23,()=>values.shift()),expectedRoll)
+  assert.equal(values.length,0)
+ }
+})
 test('all 600 valid square/die combinations obey exact finish, routes, overshoot and bonus rules',()=>{
  for(let start=0;start<100;start++)for(let roll=1;roll<=6;roll++){
   const target=start+roll,at=target>100?start:(expected.get(target)??target),m=climbOutcome(start,roll)

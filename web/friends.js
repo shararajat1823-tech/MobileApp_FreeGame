@@ -197,9 +197,9 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   playing=true;finished=false;waiting=false;again.clear();hideNotice()
   start(net)
  }
- function turn(seat,choices,apply){
+ function turn(seat,choices,apply,rollDie){
   if(closed||finished)return
-  prompt={seat,choices,apply}
+  prompt={seat,choices,apply,rollDie}
   if(host)broadcast({t:'ready',round:net.round,seq})
   else flush()
  }
@@ -212,7 +212,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   if(!prompt||prompt.seat!==seat||waiting)return
   if(prompt.choices===null){
    if(value!==null)return
-   value=Math.floor(Math.random()*6)+1
+   value=prompt.rollDie()
   }else if(!prompt.choices.includes(value))return
   const step={t:'step',round:net.round,seq,value}
   history.push(step);broadcast(step)

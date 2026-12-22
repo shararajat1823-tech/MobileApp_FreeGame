@@ -40,8 +40,10 @@ const server=http.createServer((req,res)=>{
    await host.getByRole('button',{name:'Start game'}).click()
    if(slug==='ludo'){
     await Promise.all([host,guest].map(p=>p.locator('#ludo .board').waitFor({timeout:15000})))
-    await host.evaluate(()=>{Math.random=()=>.999})
-    await host.locator('#ludo .die').click()
+    // Both players miss twice. A third-roll six is generated only by the host.
+    await host.evaluate(()=>{Math.random=()=>0})
+    for(const p of [host,guest,host,guest,host])await p.locator('#ludo .die:enabled').click()
+    assert(await guest.locator('#ludo .die').isDisabled())
     await host.locator('#ludo .pawn.choice').first().waitFor({timeout:15000})
     await guest.getByText('Choosing a pawn…',{exact:true}).waitFor({timeout:15000})
     await host.locator('#ludo .pawn.choice').first().click()

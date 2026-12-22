@@ -91,6 +91,10 @@ abstract class CopyWebGames : DefaultTask() {
 val copyWebGames = tasks.register<CopyWebGames>("copyWebGames") {
     webFiles.from(
         rootProject.file("web/index.html"),
+        rootProject.file("web/nunito-latin.woff2"),
+        rootProject.file("web/nunito-latin-800.woff2"),
+        rootProject.file("web/nunito-latin-900.woff2"),
+        rootProject.file("web/nunito-OFL.txt"),
         rootProject.file("web/ludo-dice.wav"),
         rootProject.file("web/ninja.png"),
         rootProject.file("web/climb-setup.webp"),

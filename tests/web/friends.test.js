@@ -131,6 +131,10 @@ const errors=[]
    await pages[0].evaluate(n=>{Math.random=()=>(n-.5)/6},value)
    await die.click()
   }
+  // Force the sixth attempt for each player, then exercise normal play.
+  for(let attempt=1;attempt<=5;attempt++){
+   for(let i=0;i<ludo.length;i++)await roll(ludo,i,6,'#ludo .die')
+  }
   await roll(ludo,0,6,'#ludo .die')
   for(const p of ludo)await p.locator('#ludo .turn').getByText('rolled a 6',{exact:false}).waitFor()
   await ludo[0].locator('#game-back').click()
@@ -138,8 +142,7 @@ const errors=[]
   for(const p of ludo.slice(1))assert.equal(await p.locator('#ludo .pawn:enabled').count(),0)
   await ludo[0].locator('.pawn:enabled').first().click()
   await roll(ludo,0,2,'#ludo .die')
-  await roll(ludo,1,3,'#ludo .die')
-  await ludo[2].locator('#ludo .die:enabled').waitFor()
+  await ludo[1].locator('#ludo .die:enabled').waitFor()
   for(const p of ludo){
    await p.locator('#ludo [aria-label="Red pawn 1 at step 2"]').waitFor()
    assert.equal(await p.evaluate(()=>localStorage.getItem('ludo.match.v1')),null)
@@ -153,21 +156,39 @@ const errors=[]
    for(const p of pages)await p.evaluate(()=>{
     localStorage.setItem('ludo.match.v1','existing local game')
     const original=ludo
-    ludo=(match,net)=>original({...match,pieces:[[48,56,56,56],[24,-1,-1,-1]]},net)
+    ludo=(match,net)=>original({...match,pieces:[[48,56,56,56],[24,56,56,56]]},net)
    })
   })
   await roll(duel,0,2,'#ludo .die')
   await duel[1].locator('.capture-scene').waitFor()
   await roll(duel,0,6,'#ludo .die')
+  await duel[1].locator('#ludo .die:enabled').waitFor()
   for(const p of duel){
-   assert.equal(await p.locator('#gwr-title').innerText(),'Alex wins!')
-   assert.equal(await p.locator('#ludo .finished').count(),4)
-   assert.equal(await p.locator('#ludo .yard').count(),4)
+   assert.equal(await p.locator('#gwr-title').count(),0)
+   assert.equal(await p.locator('#ludo .finished').count(),7)
+   assert.equal(await p.locator('#ludo .yard').count(),1)
    assert.equal(await p.evaluate(()=>localStorage.getItem('ludo.match.v1')),'existing local game')
   }
-  for(const p of duel)await p.locator('.secondary-result').click()
-  for(const p of duel)await p.context().close()
+  await leave(duel)
   console.log('Ludo: capture, extra turn, animation queue, finish and existing save passed')
+  const race=await room('ludo',4,async pages=>{
+   for(const p of pages)await p.evaluate(()=>{
+    const original=ludo
+    ludo=(match,net)=>original({...match,turn:2,pieces:Array.from({length:4},()=>[56,56,56,55])},net)
+   })
+  })
+  for(const i of [2,3,0,1])await roll(race,i,1,'#ludo .die')
+  for(const p of race){
+   await p.locator('#gwr-title').waitFor()
+   assert.equal(await p.locator('#gwr-title').innerText(),'Sam wins!')
+   assert.equal(await p.locator('#ludo .turn bdi').textContent(),'Sam')
+   const names=await p.locator('.standings bdi').allTextContents()
+   assert.deepEqual(names.map(n=>n.replace(' (you)','')),['Sam','Lee','Alex','Rae'])
+  }
+  for(const p of race)await p.locator('.primary-result').click()
+  await race[2].locator('#ludo .die:enabled').waitFor()
+  await leave(race)
+  console.log('Ludo: final order and rematch synced on four devices')
   const climb=await room('snakes-and-ladders',4)
   const rolls=[1,3,4,5]
   for(const [seat,value] of rolls.entries()){
