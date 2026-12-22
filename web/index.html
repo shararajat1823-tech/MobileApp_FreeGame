@@ -1764,6 +1764,29 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .ae-lives .lost{fill:#dce4ed}
 #arrows .ae-count{border-left:1px solid #a1b6cd;padding-left:clamp(12px,4vw,17px);font-size:clamp(16px,4.65vw,20px);line-height:1.13;font-weight:500;letter-spacing:-.45px;font-variant-numeric:tabular-nums}
 #arrows .ae-count b{font-weight:730}
+#arrows button.ae-streak{background:#fff0da;color:#914610;font-size:13px;min-height:32px;min-width:44px;padding:5px 10px;gap:4px;border-radius:12px;font-variant-numeric:tabular-nums}
+#arrows .ae-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 20px;text-align:center}
+#arrows .ae-week div{display:grid;gap:7px;justify-items:center;color:#687b93}
+#arrows .ae-week small{font-size:11px;font-weight:700}
+#arrows .ae-week span{display:grid;place-items:center;width:30px;height:30px;max-width:100%;background:#e9eff7;border-radius:10px;font-weight:800}
+#arrows .ae-week .done span{background:#e88a26;color:#fff}
+#arrows .ae-week .today span{outline:2px solid #e88a26;outline-offset:2px}
+#arrows .ae-settings{display:grid;gap:12px;margin:16px 0}
+#arrows .ae-settings label{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#edf5ff;border-radius:12px;font-weight:600}
+#arrows .ae-settings input{accent-color:#2864de;width:22px;height:22px}
+#arrows .ae-win-streak{display:inline-block;white-space:nowrap;font-size:11px;font-weight:750;color:#914610;background:#fff0da;padding:4px 7px;border-radius:8px}
+#arrows .ae-win p{flex-wrap:wrap}
+#arrows.ae-dark{background:#111b2a;color:#e6eefb}
+#arrows.ae-dark :is(.ae-shell,.ae-field,dialog){background:#18283c}
+#arrows.ae-dark :is(.ae-corner,.ae-waves){opacity:.14}
+#arrows.ae-dark .circle::before,#arrows.ae-dark .ae-disc{background:#293e58;color:#b6d1ff;border-color:#46627e}
+#arrows.ae-dark .ae-dock path{fill:#293e58}
+#arrows.ae-dark :is(dialog p,.ae-msg,.ae-week div){color:#bbcee7}
+#arrows.ae-dark :is(dialog button,.ae-settings label,.ae-week span){background:#31475e;color:#e6eefb}
+#arrows.ae-dark .ae-prize{background:radial-gradient(ellipse at 50% 85%,#263d55,#18283c)}
+#arrows.ae-dark .ae-prize::before{background:#18283c}
+#arrows.ae-dark button.ae-primary{background:#2864de;color:white}
+#arrows.ae-dark .ae-week .done span{background:#e88a26;color:white}
 #arrows .ae-field{min-height:0;position:relative;overflow:hidden;background:white}
 #arrows canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair;outline-offset:-2px}
 #arrows .ae-msg{font-weight:650;line-height:22px;font-size:13px;color:#4b6380;opacity:0}
@@ -1801,6 +1824,9 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .ae-prize i{position:absolute;top:71%;left:50%;width:7px;height:12px;border-radius:2px;animation:ae-fall 1.55s both}
 #arrows .ae-prize i:nth-child(3n){height:7px;border-radius:50%}
 #arrows .ae-prize.celebrate svg{animation:ae-lift 2s both}
+#arrows .ae-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#arrows .ae-confetti i{position:absolute;top:-14px;left:var(--left);height:9px;width:5px;border-radius:1px;background:var(--color);animation:ae-shower 1.75s ease-in both;animation-delay:var(--delay)}
+@keyframes ae-shower{0%{transform:translate(0,-12px) rotate(0);opacity:1}70%{opacity:.9}100%{transform:translate(var(--drift),min(80dvh,460px)) rotate(580deg);opacity:0}}
 @keyframes ae-lift{
  0%{transform:translateY(36%) scale(.38) rotate(-14deg);opacity:0}
  22%{transform:translateY(-4%) scale(1.04) rotate(6deg);opacity:1}
@@ -8327,12 +8353,25 @@ function arrowHint(board){
  return board.paths.findIndex((path,id)=>board.cells[path[0]]&&arrowBlocker(board,id)===-1)
 }
 // ARROW-ENGINE-END
+// Calendar-day streaks use the player's local date, not elapsed 24-hour periods.
+function arrowDay(date=new Date()){
+ return Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000)
+}
+function arrowStreak(days,today=arrowDay()){
+ const completed=new Set(days)
+ let day=completed.has(today)?today:today-1,count=0
+ while(completed.has(day)){count++;day--}
+ return count
+}
 function arrowEscape(){
  const key='gameweplay.arrow-escape.v1',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  let saved
  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
  const cleared=Number.isInteger(saved?.cleared)&&saved.cleared>=0&&saved.cleared<=100?saved.cleared:0
  const state={cleared,muted:saved?.muted===true,runs:saved?.runs&&typeof saved.runs==='object'&&!Array.isArray(saved.runs)?saved.runs:{}}
+ state.days=Array.isArray(saved?.days)?[...new Set(saved.days.filter(d=>Number.isInteger(d)&&d>=0&&d<=arrowDay()))].sort((a,b)=>b-a):[]
+ state.dark=saved?.dark===true
+ state.vibrate=saved?.vibrate!==false
  const {unlock,note}=boardSounds(()=>state.muted,false)
  const music=gameMusic('arrow',()=>!state.muted)
  const icon=boardIcon
@@ -8359,6 +8398,7 @@ function arrowEscape(){
     <use href="#ae-heart"/><use href="#ae-heart" x="28"/><use href="#ae-heart" x="56"/>
    </svg>
    <div class="ae-count"><span><b></b> left</span></div>
+   <button class="ae-streak" aria-label="Daily streak"><span aria-hidden="true">🔥</span><b>0</b></button>
   </div>
   <div class="ae-field"><canvas tabindex="0" aria-label="Arrow puzzle. Tap a clear arrow to remove it. Hold an arrow to preview its path. Use plus and minus to zoom, arrow keys to move, Enter to select."></canvas></div>
   <div class="ae-msg" role="status"></div>
@@ -8376,7 +8416,7 @@ function arrowEscape(){
  const root=main.firstChild,find=s=>root.querySelector(s),canvas=find('canvas'),ctx=canvas.getContext('2d'),box=find('dialog')
  const msg=find('.ae-msg'),sound=find('.sound'),tips=find('.hint'),pointers=new Map()
  const holdMs=400
- let holdTimer,preview=null
+ let holdTimer,preview=null,lastBlocked=null
  let board,run,art,fx,frame=0,dragged=false,focus=null,messageTimer
  let w=0,h=0,unit=1,min=1,max=1,x0=0,y0=0,ratio=1,stretch=1
  const cap=(x,a,b)=>Math.max(a,Math.min(x,b))
@@ -8400,13 +8440,14 @@ function arrowEscape(){
   lives.setAttribute('aria-label',run.lives+(run.lives===1?' life left':' lives left'))
   lives.querySelectorAll('use').forEach((heart,i)=>heart.classList.toggle('lost',i>=run.lives))
   find('.ae-count b').textContent=board.remaining
+  updateStreak()
   find('.ae-badge').textContent=run.hints
   tips.setAttribute('aria-label','Hint, '+run.hints+' left')
   tips.disabled=!run.hints&&run.hint==null
  }
  function start(level,fresh=false){
   if(box.open){box.close();box.replaceChildren()}
-  cancelGesture();fx=null;focus=null
+  cancelGesture();fx=null;focus=null;lastBlocked=null
   canvas.setAttribute('aria-busy','false')
   board=arrowBoard(level)
   state.level=level
@@ -8489,7 +8530,7 @@ function arrowEscape(){
  function drawPreview(){
   const {id,block,distance}=preview
   const {pts,dx,dy}=art[id], [x,y]=pts[0]
-  const color=block<0?'#008665':'#d41e40'
+  const color=block<0?'#2566da':'#d41e40'
   ctx.save()
   ctx.strokeStyle=ctx.fillStyle=color
   ctx.translate(x,y);ctx.rotate(Math.atan2(dy,dx))
@@ -8517,7 +8558,25 @@ function arrowEscape(){
   ctx.lineJoin=ctx.lineCap='round'
   ctx.lineWidth=unit<5?.25:.22
   const elapsed=fx?cap((now-fx.start)/fx.duration,0,1):0
-  const ink='#080a10'
+  const ink=state.dark?'#e0e9ff':'#18293e'
+  // Cleared cells leave a quiet dotted footprint, without changing hit testing.
+  ctx.fillStyle=state.dark?'#45546c':'#dce5ed'
+  const dots=new Path2D()
+  for(const id of run.removed)for(const [x,y] of art[id].pts){
+   if(x0+x*unit<0||x0+x*unit>w||y0+y*unit<0||y0+y*unit>h)continue
+   dots.moveTo(x+.085,y);dots.arc(x,y,.085,0,Math.PI*2)
+  }
+  ctx.fill(dots)
+  if(fx&&!reduced){
+   const a=art[fx.id], [x,y]=a.pts[0], blocked=fx.block>=0
+   const edge=a.dx?(a.dx>0?(w-x0)/unit-x:x+x0/unit):(a.dy>0?(h-y0)/unit-y:y+y0/unit)
+   const distance=blocked?Math.min(edge,fx.distance-.35):edge
+   ctx.save()
+   ctx.strokeStyle=blocked?'#f07189':state.dark?'#708bb0':'#b9cce9'
+   ctx.globalAlpha=blocked?.75:.7;ctx.lineWidth=.13
+   if(distance>.45){ctx.beginPath();ctx.moveTo(x+a.dx*.45,y+a.dy*.45);ctx.lineTo(x+a.dx*distance,y+a.dy*distance);ctx.stroke()}
+   ctx.restore()
+  }
   ctx.strokeStyle=ctx.fillStyle=ink
   for(let id=0;id<art.length;id++){
    const a=art[id]
@@ -8526,7 +8585,7 @@ function arrowEscape(){
     const selected=id===preview.id,blocker=id===preview.block
     ctx.save()
     if(selected||blocker){
-     const color=preview.block<0?'#008665':'#d41e40'
+     const color=preview.block<0?'#2566da':'#d41e40'
      ctx.strokeStyle=ctx.fillStyle=selected?color:'#f0525e'
      ctx.lineWidth=selected ? .3 : .24
      if(selected){ctx.shadowColor=color+'88';ctx.shadowBlur=ratio*5}
@@ -8535,12 +8594,12 @@ function arrowEscape(){
     ctx.restore()
     continue
    }
-   const bad=fx?.block>=0&&fx.id===id,highlight=run.hint===id
+   const bad=lastBlocked===id,highlight=run.hint===id
    if(highlight||bad){
     ctx.save()
     ctx.strokeStyle=ctx.fillStyle=bad?'#e62946':'#145aff'
     ctx.lineWidth=.29
-    if(bad&&!reduced){const d=.18*Math.sin(elapsed*Math.PI*3);ctx.translate(a.dx*d,a.dy*d)}
+    if(bad&&fx?.id===id&&!reduced){const d=Math.min(.65,fx.distance*.35)*Math.sin(elapsed*Math.PI);ctx.translate(a.dx*d,a.dy*d)}
    }
    ctx.stroke(a.line);ctx.fill(a.tip)
    if(highlight||bad)ctx.restore()
@@ -8553,7 +8612,7 @@ function arrowEscape(){
   if(fx){
    if(fx.block<0&&!reduced){
     const a=art[fx.id]
-    ctx.strokeStyle=ctx.fillStyle='#099c80';ctx.beginPath()
+    ctx.strokeStyle=ctx.fillStyle=state.dark?'#82acff':'#2566da';ctx.lineWidth=.26;ctx.beginPath()
     const [x,y]=a.pts[0]
     const edge=a.dx?(a.dx>0?(w-x0)/unit-x:x+x0/unit):(a.dy>0?(h-y0)/unit-y:y+y0/unit)
     moving(a,elapsed*elapsed*(a.pts.length+Math.max(0,edge)))
@@ -8586,10 +8645,12 @@ function arrowEscape(){
  function attempt(id){
   if(id<0||fx||box.open||!board.cells[board.paths[id][0]])return
   unlock()
-  const block=arrowBlocker(board,id),level=state.level
+  const {block,distance}=arrowRay(board,id),level=state.level
+  lastBlocked=block>=0?id:null
   focus=null
   if(block>=0){
    run.lives--;note(215,.16,110)
+   if(state.vibrate&&navigator.vibrate)navigator.vibrate(45)
    tell('Blocked! One life lost')
    if(!run.lives)delete state.runs[level]
   }else{
@@ -8599,6 +8660,8 @@ function arrowEscape(){
    if(!board.remaining){
     delete state.runs[level]
     state.cleared=Math.max(state.cleared,level)
+    const today=arrowDay()
+    if(!state.days.includes(today))state.days=[today,...state.days].sort((a,b)=>b-a)
     if(level>Number(records[current]||0)){
      records[current]=level
      try{localStorage.miniPlay=JSON.stringify(records)}catch{}
@@ -8608,7 +8671,7 @@ function arrowEscape(){
   }
   persist();update()
   canvas.setAttribute('aria-busy','true')
-  fx={id,block,start:performance.now(),duration:block>=0?390:reduced?50:310}
+  fx={id,block,distance,start:performance.now(),duration:reduced?50:block>=0?420:360}
   paint()
  }
  function center(id){
@@ -8735,6 +8798,40 @@ function arrowEscape(){
   if(!box.open)box.showModal()
   box.scrollTop=0
  }
+ function updateStreak(){
+  const n=arrowStreak(state.days)
+  const button=find('.ae-streak')
+  button.querySelector('b').textContent=n
+  button.setAttribute('aria-label','Daily streak, '+n+' '+(n===1?'day':'days'))
+ }
+ function streak(){
+  if(fx||box.open)return
+  const n=arrowStreak(state.days),today=arrowDay(),weekday=(new Date().getDay()+6)%7,start=today-weekday
+  modal(n+'-day streak',state.days.includes(today)?'Today is complete. Come back tomorrow to keep it going.':'Clear a level today to build your streak.',[['Back to puzzle',()=>box.close()]])
+  const week=document.createElement('div')
+  week.className='ae-week'
+  for(let i=0;i<7;i++){
+   const day=start+i,done=state.days.includes(day),cell=document.createElement('div')
+   cell.className=done?'done':''
+   if(day===today)cell.classList.add('today')
+   cell.innerHTML='<small>'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+'</small><span aria-label="'+(done?'Completed':'Not completed')+'">'+(done?'✓':'·')+'</span>'
+   week.appendChild(cell)
+  }
+  box.insertBefore(week,box.lastChild)
+ }
+ function settings(){
+  const back=()=>{box.close();pause()}
+  modal('Puzzle settings','Changes apply only to Arrow Escape.',[['Back',back]],back)
+  const options=document.createElement('div');options.className='ae-settings'
+  for(const [label,prop] of [['Dark board','dark'],['Vibration on mistakes','vibrate']]){
+   const row=document.createElement('label'),input=document.createElement('input')
+   input.type='checkbox';input.checked=state[prop]
+   if(prop==='vibrate'&&!navigator.vibrate){input.disabled=true;row.title='Not supported on this device'}
+   input.onchange=()=>{state[prop]=input.checked;root.classList.toggle('ae-dark',state.dark);persist();paint()}
+   row.append(label,input);options.append(row)
+  }
+  box.insertBefore(options,box.lastChild)
+ }
  function levels(){
   const back=()=>board.remaining&&run.lives?box.close():result()
   modal('Choose level',state.cleared+' of 100 complete',[['Back to game',back]],back)
@@ -8765,7 +8862,7 @@ function arrowEscape(){
  function pause(){
   if(!board.remaining||!run.lives||box.open)return
   modal('Game paused','Level '+state.level+' · '+board.remaining+' arrows left',[
-   ['Resume',()=>box.close()],['Choose level',levels],['Restart level',restart],['All games',home]])
+   ['Resume',()=>box.close()],['Choose level',levels],['Restart level',restart],['Puzzle settings',settings],['All games',home]])
  }
  function result(celebrate=false){
   const won=!board.remaining,level=state.level
@@ -8780,6 +8877,7 @@ function arrowEscape(){
   const hearts=find('.ae-lives').cloneNode(true)
   hearts.querySelector('defs').remove()
   box.querySelector('p').append(hearts)
+  const streakBadge=document.createElement('span');streakBadge.className='ae-win-streak';streakBadge.textContent='🔥 '+arrowStreak(state.days)+' day streak';box.querySelector('p').append(streakBadge)
   if(level<100)box.querySelector('.ae-primary').insertAdjacentHTML('beforeend',icon('down'))
   const prize=document.createElement('div')
   prize.className='ae-prize'
@@ -8812,6 +8910,15 @@ function arrowEscape(){
   music.victory(box)
   if(reduced)return
   prize.classList.add('celebrate')
+  const shower=document.createElement('div')
+  shower.className='ae-confetti';shower.setAttribute('aria-hidden','true')
+  box.append(shower)
+  const confettiColors=['#2166db','#f2ac3d','#38b5b2','#8e7ce7']
+  for(let i=0;i<30;i++){
+   const piece=document.createElement('i')
+   piece.style.cssText='--left:'+rand(100)+'%;--drift:'+(rand(100)-50)+'px;--delay:'+rand(300)+'ms;--color:'+confettiColors[i%confettiColors.length]
+   shower.append(piece)
+  }
   const colors=['#1965ef','#fd5266','#7554ed','#ffb51f','#14baa0']
   const {clientWidth,clientHeight}=prize
   for(let i=0;i<44;i++){
@@ -8823,12 +8930,14 @@ function arrowEscape(){
  find('.restart').onclick=()=>{if(!fx)restart()}
  find('.levels').onclick=()=>{if(!fx)levels()}
  find('.pause').onclick=pause
+ find('.ae-streak').onclick=streak
+ root.classList.toggle('ae-dark',state.dark)
  sound.onclick=()=>{state.muted=!state.muted;if(state.muted)stopMusic();showSound();persist();unlock();note(650)}
  showSound()
  start(Number.isInteger(saved?.level)&&saved.level>=1&&saved.level<=unlocked()?saved.level:unlocked())
  const observer=new ResizeObserver(()=>resize())
  observer.observe(canvas)
- document.onvisibilitychange=()=>{if(document.hidden)pause()}
+ document.onvisibilitychange=()=>{if(document.hidden)pause();else updateStreak()}
  window.addEventListener('blur',cancelGesture)
  leaveGame=()=>{window.removeEventListener('blur',cancelGesture);cancelGesture();observer.disconnect();cancelAnimationFrame(frame);clearTimeout(messageTimer);if(box.open)box.close()}
 }
