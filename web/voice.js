@@ -320,7 +320,8 @@ export function createVoice({send,duck=()=>{}}){
   if(talking)startCapture()
  }
  function signal(p,data){
-  const message={...data,v:id,s:p.session}
+  // w names the receiver, so a handshake never reaches the wrong friend while seats change.
+  const message={...data,v:id,w:p.vid,s:p.session}
   if(JSON.stringify(message).length<3900)send([p.seat],message)
   else if(data.k==='sdp')failed(p)
  }
@@ -574,7 +575,9 @@ export function createVoice({send,duck=()=>{}}){
  function decorate(roster){
   ;[...roster.children].forEach((row,s)=>{
    row.dataset.seat=s
-   const p=bySeat(s)
+   // Seats move up when someone leaves, so a row may hold another friend's button.
+   const p=bySeat(s),old=row.querySelector('.gwp-mute')
+   if(old&&old.dataset.voice!==p?.vid)old.remove()
    if(p&&!row.querySelector('.gwp-mute'))row.append(muteButton(p))
   })
   refresh();glow()
@@ -626,7 +629,7 @@ export function createVoice({send,duck=()=>{}}){
   receive(from,msg){
    if(closed||!msg||typeof msg.k!=='string')return
    if(msg.k==='sdp'||msg.k==='ice'){
-    if(!validVoiceId(msg.v))return
+    if(!validVoiceId(msg.v)||msg.w!==id)return
     const p=pairs.get(msg.v)
     if(p){if(p.seat===from)signalled(p,msg)}
     else if(early.size<8){

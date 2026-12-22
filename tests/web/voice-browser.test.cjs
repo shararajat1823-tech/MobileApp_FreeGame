@@ -205,9 +205,13 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms))
 
   // ---- Snakes & Ladders: no WebRTC, so voice uses the Firebase backup ----
   {
-   const {contexts,pages}=await room('snakes-and-ladders',['Asha','Ravi'],false)
-   const [asha,ravi]=pages
-   for(const p of pages)await p.waitForFunction(()=>document.querySelector('#friends .roster .gwp-mute')?.title==='Backup')
+   const {contexts,pages:all}=await room('snakes-and-ladders',['Asha','Zoe','Ravi'],false)
+   const [asha,zoe,ravi]=all,pages=[asha,ravi]
+   for(const p of all)await p.waitForFunction(()=>[...document.querySelectorAll('#friends .roster .gwp-mute')].every(b=>b.title==='Backup'))
+   // Zoe leaves the lobby, so Ravi moves up to seat 2 and voice follows him there.
+   await zoe.getByRole('button',{name:'Leave room'}).click()
+   for(const p of pages)await p.waitForFunction(()=>document.querySelectorAll('#friends .roster>div').length===2&&
+    document.querySelectorAll('#friends .roster .gwp-mute').length===1)
    // A blocked microphone explains what to do.
    await ravi.evaluate(()=>{navigator.mediaDevices.getUserMedia=()=>Promise.reject(new DOMException('Denied','NotAllowedError'))})
    await press(ravi);await lift(ravi)
