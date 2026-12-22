@@ -92,6 +92,31 @@ const server=http.createServer((req,res)=>{
   assert.equal(await columns(),4)
   await checkOrder()
   await arrowCard.tap()
+  const playArrow=page.locator('#arrows .ae-play')
+  assert.equal(await playArrow.innerText(),'Play')
+  assert.equal(await page.locator('#arrows .ae-brand b').textContent(),'Level 1')
+  await page.locator('#arrows .ae-browse').tap()
+  assert.equal(await page.locator('#arrows .ae-picker button:disabled').count(),99)
+  await page.locator('#arrows dialog>button').tap()
+  await page.locator('#arrows .ae-config').tap()
+  const options=page.locator('#arrows .ae-settings')
+  await options.getByLabel('Sounds').uncheck()
+  await options.getByLabel('Native refresh rate').uncheck()
+  await options.locator('button').tap()
+  const language=page.locator('#arrows .ae-languages button')
+  assert.equal(await language.count(),10)
+  await language.filter({hasText:'Español'}).tap()
+  assert.equal(await options.getByLabel('Sonidos').isChecked(),false)
+  await page.reload()
+  assert.equal(await playArrow.innerText(),'Jugar')
+  assert.equal((await arrowState()).nativeRate,false)
+  await page.locator('#arrows .ae-config').tap()
+  await options.locator('button').tap()
+  await language.filter({hasText:'English'}).tap()
+  await options.getByLabel('Sounds').check()
+  await options.getByLabel('Native refresh rate').check()
+  await page.locator('#arrows dialog>button').tap()
+  await playArrow.tap()
   await intro('arrows')
   const opening=page.locator('#gwp-intro[open]')
   assert.equal(await opening.count(),0,'Reduced motion keeps the intro tune without adding a wait')
@@ -132,13 +157,14 @@ const server=http.createServer((req,res)=>{
   await arrow.locator('.levels').tap()
   assert.equal(await arrow.locator('.ae-picker button:disabled').count(),99)
   await arrow.getByText('Back to game').tap()
-  const tapArrow=async(id,level=1)=>{
-   const {x,y}=await page.evaluate(async({level,id})=>{
+  const arrowPoint=(id,level=1)=>page.evaluate(async({level,id})=>{
     await new Promise(requestAnimationFrame)
     const b=arrowBoard(level),p=b.paths[id][1],c=document.querySelector('#arrows canvas'),r=c.getBoundingClientRect()
     const at=new DOMPoint(p%b.pitch-.5,Math.floor(p/b.pitch)-.5).matrixTransform(c.getContext('2d').getTransform())
     return {x:r.x+at.x*r.width/c.width,y:r.y+at.y*r.height/c.height}
-   },{id,level})
+  },{id,level})
+  const tapArrow=async(id,level)=>{
+   const {x,y}=await arrowPoint(id,level)
    await page.touchscreen.tap(x,y)
    await arrow.locator('canvas[aria-busy=false]').waitFor({timeout:3000})
   }
@@ -152,11 +178,27 @@ const server=http.createServer((req,res)=>{
   assert.deepEqual((await arrowState()).runs[1].removed,[0])
   assert.equal(await arrow.locator('.ae-progress').getAttribute('aria-valuenow'),'3')
   await page.goto(url+'/#arrow-escape');await page.reload()
+  assert.equal(await playArrow.innerText(),'Resume')
+  await playArrow.tap()
+  await arrow.locator('.pause').tap()
+  await arrow.getByRole('button',{name:'Home',exact:true}).tap()
+  assert(await playArrow.isVisible())
+  await playArrow.tap()
   assert.equal(await arrow.locator('.ae-count span').textContent(),'29 left')
   const blocked=await page.evaluate(()=>{
    const b=arrowBoard(1);arrowRemove(b,0)
    return b.paths.findIndex((p,id)=>id>0&&arrowBlocker(b,id)>=0)
   })
+  // A long press previews either path without committing a move.
+  for(const [id,label] of [[blocked,'Blocked'],[1,'Clear']]){
+   const {x,y}=await arrowPoint(id)
+   await page.mouse.move(x,y)
+   await page.mouse.down()
+   await arrow.locator('.ae-msg.visible').filter({hasText:label}).waitFor({timeout:2500})
+   await page.mouse.up()
+   assert.equal((await arrowState()).runs[1].lives,3)
+   assert.deepEqual((await arrowState()).runs[1].removed,[0])
+  }
   for(let lives=2;lives>=0;lives--){
    await tapArrow(blocked)
    assert.equal(await arrow.locator('.ae-lives').getAttribute('aria-label'),lives===1?'1 life left':lives+' lives left')
@@ -191,13 +233,14 @@ const server=http.createServer((req,res)=>{
   await page.setViewportSize({width:390,height:844})
   // Open the final board as a returning player. A tap at overview scale only zooms.
   await page.evaluate(k=>{localStorage.setItem(k,JSON.stringify({level:100,cleared:99}));play(11)},arrowKey)
+  await playArrow.tap()
   await arrow.locator('canvas').tap()
   assert(await arrow.locator('.minus').isEnabled())
   assert.equal((await arrowState()).runs[100].lives,3)
   await arrow.locator('.fit').tap()
   await arrow.locator('.pause').tap()
-  assert.deepEqual(await arrow.locator('dialog button').allTextContents(),['Resume','Choose level','Restart level','Puzzle settings','All games'])
-  await arrow.getByText('Puzzle settings').tap()
+  assert.deepEqual(await arrow.locator('dialog button').allTextContents(),['Resume','Choose level','Restart level','Settings','Home','All games'])
+  await arrow.locator('dialog').getByText('Settings').tap()
   await arrow.getByLabel('Dark board').check()
   assert(await arrow.evaluate(el=>el.classList.contains('ae-dark')))
   assert.equal((await arrowState()).dark,true)
@@ -216,6 +259,7 @@ const server=http.createServer((req,res)=>{
    localStorage.setItem(k,JSON.stringify({level:100,cleared:99,runs:{100:{removed,lives:1,hints:0}}}))
   },arrowKey)
   await arrowCard.tap()
+  await playArrow.tap()
   await opening.waitFor()
   await page.keyboard.press('ArrowRight')
   assert.equal((await arrowState()).runs[100].removed.length,999)
@@ -491,7 +535,7 @@ const server=http.createServer((req,res)=>{
   const starts=[
    [0,'ludo','#ludo .start'],[1,'snake','#snake .go'],[2,'tiles'],[3,'memory'],
    [4,'brick'],[5,'tic'],[6,'mines'],[7,'reaction','#rx .go'],[8,'puzzle'],
-   [9,'tap','#tc .go'],[10,'climb','#climb .play'],[11,'arrow']
+   [9,'tap','#tc .go'],[10,'climb','#climb .play'],[11,'arrow','#arrows .ae-play']
   ]
   for(const [i,name,start] of starts){
    await page.evaluate(i=>{localStorage.clear();tracks.length=0;play(i)},i)

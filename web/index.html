@@ -1775,17 +1775,15 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .ae-lives use{fill:url(#ae-coral)}
 #arrows .ae-lives .lost{fill:#dce4ed}
 #arrows .ae-count{border-left:1px solid #a1b6cd;padding-left:clamp(12px,4vw,17px);font-size:clamp(16px,4.65vw,20px);line-height:1.13;font-weight:500;letter-spacing:-.45px;font-variant-numeric:tabular-nums}
-#arrows .ae-count b{font-weight:730}
 #arrows button.ae-streak{background:#fff0da;color:#914610;font-size:13px;min-height:32px;min-width:44px;padding:5px 10px;gap:4px;border-radius:12px;font-variant-numeric:tabular-nums}
 #arrows .ae-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 20px;text-align:center}
 #arrows .ae-week div{display:grid;gap:7px;justify-items:center;color:#687b93}
-#arrows .ae-week small{font-size:11px;font-weight:700}
+#arrows .ae-week small{font-size:clamp(9px,2.7vw,11px);font-weight:700}
 #arrows .ae-week span{display:grid;place-items:center;width:30px;height:30px;max-width:100%;background:#e9eff7;border-radius:10px;font-weight:800}
 #arrows .ae-week .done span{background:#e88a26;color:#fff}
 #arrows .ae-week .today span{outline:2px solid #e88a26;outline-offset:2px}
 #arrows .ae-settings{display:grid;gap:12px;margin:16px 0}
 #arrows .ae-settings label{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#edf5ff;border-radius:12px;font-weight:600}
-#arrows .ae-settings input{accent-color:#2864de;width:22px;height:22px}
 #arrows .ae-win-streak{display:inline-block;white-space:nowrap;font-size:11px;font-weight:750;color:#914610;background:#fff0da;padding:4px 7px;border-radius:8px}
 #arrows .ae-win p{flex-wrap:wrap}
 #arrows.ae-dark{background:#111b2a;color:#e6eefb}
@@ -1916,7 +1914,6 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .ae-lives use{fill:#ff4e67}
 #arrows .ae-lives .lost{fill:var(--ae-surface)}
 #arrows .ae-count{font-size:14px;border:0;padding:0;color:var(--ae-muted);letter-spacing:0;font-weight:500}
-#arrows .ae-count b{color:var(--ae-ink);font-weight:700}
 #arrows button.ae-streak,#arrows .ae-win-streak{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--ae-surface);color:var(--ae-ink);font-size:14px;font-weight:850;padding:5px 10px;border-radius:20px}
 #arrows :is(.ae-streak,.ae-win-streak) svg{height:19px;width:18px;stroke:none}
 #arrows .ae-win p{flex-wrap:wrap;row-gap:6px}
@@ -1941,7 +1938,46 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .ae-prize svg{filter:none;max-height:118px}
 #arrows .ae-win .ae-lives{border:0;padding:0;width:62px}
 #arrows .ae-settings label,#arrows.ae-dark .ae-settings label{background:var(--ae-surface)}
-#arrows .ae-settings input{accent-color:#5061e9}
+#arrows .ae-home,#arrows.ae-menu .ae-shell{display:none}
+#arrows.ae-menu .ae-home{height:100%;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;overflow:auto;padding-top:max(10px,env(safe-area-inset-top))}
+#arrows .ae-home .ae-streak{font-size:18px;padding:6px 17px}
+#arrows .ae-home .ae-streak svg{width:22px;height:25px}
+#arrows .ae-brand{display:grid;justify-items:center;align-content:center;padding:18px 0}
+#arrows .ae-brand svg{width:clamp(86px,19dvh,164px);margin-bottom:clamp(14px,3vh,28px)}
+#arrows .ae-brand h2{font-size:clamp(34px,10vw,52px);font-weight:900;letter-spacing:-.05em;line-height:1.12;margin:0}
+#arrows .ae-brand h2 span,#arrows .ae-brand b{color:var(--ae-accent)}
+#arrows .ae-brand b{margin-top:8px;font-size:clamp(20px,5.4vw,26px)}
+#arrows button.ae-play{width:min(72%,300px);background:#5365ef;color:#fff;box-shadow:0 5px 0 #354ac6,0 9px 18px #455ce024;font-size:22px;font-weight:850;min-height:58px;border-radius:32px;gap:12px;margin-bottom:clamp(28px,9dvh,94px)}
+#arrows .ae-play svg{width:18px;fill:currentColor}
+#arrows .ae-home nav{display:flex;justify-content:center;gap:4px;padding:10px 8px max(10px,env(safe-area-inset-bottom));width:100%;background:var(--ae-surface)}
+#arrows .ae-home nav button{overflow-wrap:anywhere;flex-direction:column;gap:5px;padding:6px 0;width:min(31%,156px);background:none;font-size:14px}
+#arrows .ae-home nav svg{stroke-width:2}
+#arrows .ae-home nav button:active{color:var(--ae-accent);background:var(--ae-paper);border-radius:18px}
+#arrows .ae-settings{gap:5px;background:var(--ae-surface);border-radius:16px;padding:6px}
+#arrows .ae-settings :is(label,button){overflow-wrap:anywhere;font-weight:700;font-size:15px;gap:8px;min-height:48px;justify-content:space-between;text-align:left;padding:8px 10px}
+#arrows .ae-settings input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;background:#777fa0;border-radius:20px;padding:3px;cursor:pointer;margin:0}
+#arrows .ae-settings input:before{content:"";display:block;background:white;border-radius:50%;width:20px;height:20px;box-shadow:0 1px 3px #25327438}
+#arrows .ae-settings input:checked{background:#5061e9}
+#arrows .ae-settings input:checked:before{transform:translateX(18px)}
+#arrows .ae-settings input:disabled{opacity:.45}
+#arrows .ae-settings button span{color:var(--ae-accent);text-align:right}
+#arrows .ae-languages{overflow:auto;max-height:55dvh;overscroll-behavior:contain}
+#arrows .ae-languages button{background:transparent;justify-content:space-between;width:100%;border-radius:0;border-bottom:1px solid var(--ae-surface)}
+#arrows .ae-languages button[aria-pressed=true]{color:var(--ae-accent);font-weight:850}
+#arrows .ae-languages button[aria-pressed=true]:after{content:'✓';background:#5061e9;color:white;border-radius:50%;padding:4px;width:22px;height:22px}
+#arrows:not([lang=en]) .levels{font-size:clamp(14px,4vw,21px)}
+#arrows:not([lang=en]) footer button{font-size:clamp(9px,2.8vw,11px)}
+@media(max-height:480px) and (orientation:landscape){
+ #arrows.ae-menu .ae-home{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;align-items:center}
+ #arrows .ae-home .ae-streak,#arrows .ae-home nav{grid-column:1/-1}
+ #arrows .ae-brand{padding:6px}
+ #arrows .ae-brand svg{width:64px;margin-bottom:6px}
+ #arrows .ae-brand h2{font-size:28px}
+ #arrows .ae-brand b{font-size:17px;margin-top:4px}
+ #arrows button.ae-play{margin:0;min-height:46px;font-size:18px}
+ #arrows .ae-home nav{padding:5px 8px max(5px,env(safe-area-inset-bottom))}
+ #arrows .ae-home nav button{flex-direction:row}
+}
 #arrows .ae-picker button[aria-current=true]{background:#5061e9;color:white}
 #arrows .ae-week .done span{background:#5061e9;color:white}
 #arrows .ae-week .today span{outline-color:#5061e9}
@@ -5875,6 +5911,8 @@ function ludoAvatar(k,cpu){
 
 function boardIcon(id){
  const icons={
+  home:'M3 11 12 3 21 11V21H15V14H9V21H3Z',
+  grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
   down:'M5 9l7 7 7-7',
   fit:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
   plus:'M5 12h14M12 5v14',
@@ -8500,6 +8538,77 @@ function arrowStreak(days,today=arrowDay()){
  while(completed.has(day)){count++;day--}
  return count
 }
+// Arrow Escape language options and translations follow the same column order.
+const arrowLanguages={en:'English',de:'Deutsch',fr:'Français',it:'Italiano',ja:'日本語',ko:'한국어','pt-BR':'Português (Brasil)',ru:'Русский',es:'Español',tr:'Türkçe'}
+const arrowLabels={
+ "Home":["Startseite","Accueil","Home","ホーム","홈","Início","Главная","Inicio","Ana sayfa"],
+ "Ultimate":["Ultimativ","Ultime","Supremo","究極","궁극","Supremo","Высший","Supremo","Nihai"],
+ "Native refresh rate":["Native Bildrate","Fréquence native","Frequenza nativa","標準リフレッシュレート","기본 주사율","Taxa de atualização nativa","Частота экрана","Frecuencia nativa","Doğal yenileme hızı"],
+ "Play":["Spielen","Jouer","Gioca","プレイ","시작","Jogar","Играть","Jugar","Oyna"],
+ "Resume":["Weiter","Reprendre","Riprendi","再開","계속","Continuar","Продолжить","Continuar","Devam et"],
+ "All games":["Alle Spiele","Tous les jeux","Tutti i giochi","全ゲーム","모든 게임","Todos os jogos","Все игры","Todos los juegos","Tüm oyunlar"],
+ "Levels":["Level","Niveaux","Livelli","レベル","레벨","Fases","Уровни","Niveles","Bölümler"],
+ "Settings":["Optionen","Réglages","Impostazioni","設定","설정","Ajustes","Настройки","Ajustes","Ayarlar"],
+ "Language":["Sprache","Langue","Lingua","言語","언어","Idioma","Язык","Idioma","Dil"],
+ "Sounds":["Ton","Sons","Suoni","サウンド","소리","Sons","Звук","Sonidos","Sesler"],
+ "Dark board":["Dunkler Modus","Mode sombre","Tema scuro","ダークモード","다크 모드","Modo escuro","Тёмная тема","Modo oscuro","Koyu mod"],
+ "Vibration on mistakes":["Bei Fehlern vibrieren","Vibrer en cas d’erreur","Vibrazione su errore","ミス時の振動","실수 시 진동","Vibrar ao errar","Вибрация при ошибке","Vibrar al fallar","Hatada titreşim"],
+ "Unavailable":["Nicht verfügbar","Indisponible","Non disponibile","利用不可","사용 불가","Indisponível","Недоступно","No disponible","Kullanılamıyor"],
+ "Back":["Zurück","Retour","Indietro","戻る","뒤로","Voltar","Назад","Volver","Geri"],
+ "Back to game":["Zurück zum Spiel","Retour au jeu","Torna al gioco","ゲームに戻る","게임으로","Voltar ao jogo","Вернуться в игру","Volver al juego","Oyuna dön"],
+ "Back to puzzle":["Zurück zum Rätsel","Retour au puzzle","Torna al puzzle","パズルに戻る","퍼즐로","Voltar ao puzzle","К головоломке","Volver al puzle","Bulmacaya dön"],
+ "Level #":["Level #","Niveau #","Livello #","レベル #","레벨 #","Fase #","Уровень #","Nivel #","Bölüm #"],
+ "Choose level":["Level wählen","Choisir un niveau","Scegli livello","レベル選択","레벨 선택","Escolher fase","Выбор уровня","Elegir nivel","Bölüm seç"],
+ "# of 100 complete":["# von 100 geschafft","# sur 100 terminés","# su 100 completati","100 中 # クリア","100개 중 #개 완료","# de 100 concluídas","Пройдено # из 100","# de 100 completados","100 bölümden # tanesi bitti"],
+ "Completed":["Geschafft","Terminé","Completato","クリア済み","완료","Concluído","Пройдено","Completado","Tamamlandı"],
+ "Not completed":["Offen","À faire","Da completare","未クリア","미완료","Pendente","Не пройдено","Pendiente","Tamamlanmadı"],
+ "Locked":["Gesperrt","Verrouillé","Bloccato","ロック中","잠김","Bloqueada","Закрыто","Bloqueado","Kilitli"],
+ "Medium":["Mittel","Moyen","Medio","普通","보통","Médio","Средний","Medio","Orta"],
+ "Hard":["Schwer","Difficile","Difficile","難しい","어려움","Difícil","Сложный","Difícil","Zor"],
+ "Expert":["Experte","Expert","Esperto","上級","전문가","Especialista","Эксперт","Experto","Uzman"],
+ "Extreme":["Extrem","Extrême","Estremo","超難関","극한","Extremo","Экстрим","Extremo","Aşırı zor"],
+ "Nightmare":["Albtraum","Cauchemar","Incubo","悪夢","악몽","Pesadelo","Кошмар","Pesadilla","Kâbus"],
+ "Legendary":["Legendär","Légendaire","Leggendario","伝説","전설","Lendário","Легендарный","Legendario","Efsanevi"],
+ "Restart":["Neustart","Rejouer","Riprova","やり直す","다시","Reiniciar","Заново","Reiniciar","Yenile"],
+ "Fit":["Anpassen","Ajuster","Adatta","全体","맞춤","Ajustar","Вписать","Ajustar","Sığdır"],
+ "Hint":["Tipp","Indice","Aiuto","ヒント","힌트","Dica","Подсказка","Pista","İpucu"],
+ "Out":["Kleiner","Réduire","Riduci","縮小","축소","Reduzir","Меньше","Alejar","Uzak"],
+ "In":["Größer","Agrandir","Ingrandisci","拡大","확대","Ampliar","Больше","Acercar","Yakın"],
+ "# left":["# übrig","Reste #","Restano #","残り #","#개 남음","Faltam #","Осталось #","Quedan #","Kalan #"],
+ "# lives left":["# Leben übrig","# vies restantes","# vite rimaste","残り # ライフ","남은 생명 #개","# vidas restantes","Осталось жизней #","Quedan # vidas","# can kaldı"],
+ "1 life left":["1 Leben übrig","1 vie restante","1 vita rimasta","残り 1 ライフ","남은 생명 1개","1 vida restante","Осталась 1 жизнь","Queda 1 vida","1 can kaldı"],
+ "#-day streak":["Serie · # Tage","Série · # j","Serie · # g","# 日連続","#일 연속","Sequência · # d","Серия · # дн.","Racha · # d","Seri · # gün"],
+ "Today is complete. Come back tomorrow to keep it going.":["Heute geschafft. Mach morgen weiter!","C’est fait pour aujourd’hui. À demain !","Fatto per oggi. Torna domani!","今日は達成しました。また明日！","오늘 완료했어요. 내일도 도전하세요!","Concluído hoje. Volte amanhã!","На сегодня всё. Возвращайтесь завтра!","¡Hoy lo lograste! Vuelve mañana.","Bugün tamam. Yarın yine oyna!"],
+ "Clear a level today to build your streak.":["Schließe heute ein Level für deine Serie ab.","Termine un niveau aujourd’hui pour ta série.","Completa un livello oggi per la tua serie.","今日もクリアして記録を伸ばそう。","오늘 레벨을 완료해 연속 기록을 이어 가세요.","Conclua uma fase hoje para manter a sequência.","Пройдите уровень сегодня для серии.","Completa un nivel hoy para mantener la racha.","Seri için bugün bir bölüm bitir."],
+ "Tap to move · Hold to preview":["Tippen zum Ziehen · Halten für Vorschau","Touchez pour jouer · Maintenez pour voir","Tocca per muovere · Tieni per vedere","タップで移動 · 長押しで確認","탭하여 이동 · 길게 눌러 미리 보기","Toque para mover · Segure para ver","Нажмите для хода · Удерживайте для просмотра","Toca para mover · Mantén para ver","Dokun ve ilerle · Önizleme için basılı tut"],
+ "Tap to zoom in":["Zum Vergrößern tippen","Touchez pour agrandir","Tocca per ingrandire","タップして拡大","탭하여 확대","Toque para ampliar","Нажмите для увеличения","Toca para ampliar","Yaklaştırmak için dokun"],
+ "Follow the highlighted arrow":["Folge dem markierten Pfeil","Suivez la flèche en surbrillance","Segui la freccia evidenziata","光る矢印をタップ","강조된 화살표를 따라가세요","Siga a seta destacada","Следуйте за выделенной стрелкой","Sigue la flecha resaltada","Vurgulanan oku takip et"],
+ "Blocked! One life lost":["Blockiert! Ein Leben verloren","Bloqué ! Une vie perdue","Bloccato! Una vita persa","進めません！ライフ −1","막혔어요! 생명 −1","Bloqueado! Menos uma vida","Путь закрыт! −1 жизнь","¡Bloqueado! Pierdes una vida","Yol kapalı! Bir can kaybettin"],
+ "Clear":["Frei","Libre","Libero","通行可","통과","Livre","Свободно","Libre","Açık"],
+ "Blocked":["Blockiert","Bloqué","Bloccato","通行不可","막힘","Bloqueado","Закрыто","Bloqueado","Kapalı"],
+ "Pause":["Pause","Pause","Pausa","一時停止","일시 정지","Pausar","Пауза","Pausa","Duraklat"],
+ "Game paused":["Spiel pausiert","Jeu en pause","Partita in pausa","一時停止中","일시 정지","Jogo pausado","Игра приостановлена","Juego en pausa","Oyun duraklatıldı"],
+ "Restart level":["Level neu starten","Rejouer le niveau","Ricomincia livello","レベルをやり直す","레벨 다시 시작","Reiniciar fase","Начать заново","Reiniciar nivel","Yeniden başla"],
+ "Restart level #?":["Level # neu starten?","Recommencer le niveau # ?","Ricominciare il livello #?","レベル # をやり直す？","레벨 # 다시 시작할까요?","Reiniciar fase #?","Начать уровень # заново?","¿Reiniciar nivel #?","Bölüm # yeniden başlasın mı?"],
+ "This resets the arrows, lives and hints for this level.":["Pfeile, Leben und Tipps werden zurückgesetzt.","Les flèches, vies et indices seront réinitialisés.","Frecce, vite e aiuti saranno ripristinati.","矢印、ライフ、ヒントがリセットされます。","화살표, 생명, 힌트가 초기화됩니다.","As setas, vidas e dicas serão redefinidas.","Стрелки, жизни и подсказки сбросятся.","Se restablecen las flechas, vidas y pistas.","Oklar, canlar ve ipuçları sıfırlanır."],
+ "Cancel":["Abbrechen","Annuler","Annulla","キャンセル","취소","Cancelar","Отмена","Cancelar","İptal"],
+ "Out of lives":["Keine Leben mehr","Plus de vies","Vite esaurite","ライフがなくなりました","생명 소진","Sem vidas","Жизни закончились","Sin vidas","Can kalmadı"],
+ "All 100 levels complete!":["Alle 100 Level geschafft!","100 niveaux terminés !","100 livelli completati!","全100レベルクリア！","100개 레벨 모두 완료!","100 fases concluídas!","Все 100 уровней пройдены!","¡100 niveles completados!","100 bölüm tamamlandı!"],
+ "Level # complete!":["Level # geschafft!","Niveau # terminé !","Livello # completato!","レベル # クリア！","레벨 # 완료!","Fase # concluída!","Уровень # пройден!","¡Nivel # completado!","Bölüm # tamamlandı!"],
+ "# arrows cleared":["# Pfeile entfernt","# flèches retirées","# frecce rimosse","矢印 # 本を消去","화살표 #개 제거","# setas removidas","Убрано стрелок #","# flechas eliminadas","# ok temizlendi"],
+ "Next level":["Nächstes Level","Niveau suivant","Livello successivo","次のレベル","다음 레벨","Próxima fase","Далее","Siguiente nivel","Sonraki bölüm"],
+ "Play again":["Nochmal","Rejouer","Rigioca","もう一度","다시 하기","Jogar de novo","Ещё раз","Jugar de nuevo","Tekrar oyna"],
+ "Try again":["Erneut versuchen","Réessayer","Riprova","再挑戦","다시 시도","Tentar de novo","Попробовать снова","Reintentar","Tekrar dene"],
+ "Spectacular!":["Fantastisch!","Magnifique !","Spettacolare!","すばらしい！","멋져요!","Espetacular!","Прекрасно!","¡Espectacular!","Harika!"],
+ "Mute sound":["Ton aus","Couper le son","Disattiva audio","消音","소리 끄기","Desativar som","Выключить звук","Silenciar","Sesi kapat"],
+ "Turn sound on":["Ton an","Activer le son","Attiva audio","音をオン","소리 켜기","Ativar som","Включить звук","Activar sonido","Sesi aç"],
+ "Level progress":["Spielfortschritt","Progression","Progressi","進捗","진행도","Progresso","Прогресс","Progreso","İlerleme"]
+}
+function arrowText(lang,key,n){
+ const i=Object.keys(arrowLanguages).indexOf(lang)-1
+ const label=i<0?key:arrowLabels[key]?.[i]??key
+ return n===undefined?label:label.replace('#',n)
+}
 function arrowEscape(){
  const key='gameweplay.arrow-escape.v1',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  let saved
@@ -8507,12 +8616,29 @@ function arrowEscape(){
  const cleared=Number.isInteger(saved?.cleared)&&saved.cleared>=0&&saved.cleared<=100?saved.cleared:0
  const state={cleared,muted:saved?.muted===true,runs:saved?.runs&&typeof saved.runs==='object'&&!Array.isArray(saved.runs)?saved.runs:{}}
  state.days=Array.isArray(saved?.days)?[...new Set(saved.days.filter(d=>Number.isInteger(d)&&d>=0&&d<=arrowDay()))].sort((a,b)=>b-a):[]
+ state.lang=Object.hasOwn(arrowLanguages,saved?.lang)?saved.lang:'en'
+ const t=(key,n)=>arrowText(state.lang,key,n)
  state.dark=saved?.dark===true
  state.vibrate=saved?.vibrate!==false
+ state.nativeRate=saved?.nativeRate!==false
  const {unlock,note}=boardSounds(()=>state.muted,false)
  const music=gameMusic('arrow',()=>!state.muted)
  const icon=boardIcon
- main.innerHTML=`<div id="arrows"><div class="ae-shell">
+ main.innerHTML=`<div id="arrows" class="ae-menu"><section class="ae-home">
+  <div class="ae-brand">
+   <svg viewBox="0 0 148 134" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path d="M31 67V35Q31 27 39 27H79M70 18L79 27 70 36M95 27H111Q119 27 119 35V98Q119 106 111 106H67M76 97L67 106 76 115"/>
+    <path d="M31 83V100Q31 106 37 106H50V60Q50 52 58 52H88" stroke="var(--ae-accent)"/>
+    <path d="M79 43 88 52 79 61M68 78H92Q99 78 99 71V12M90 21 99 12 108 21" stroke="var(--ae-accent)"/>
+    <path d="M16 50H4M128 65H142M141 65L135 59M141 65L135 71M50 119V130" opacity=".24" stroke-width="4"/>
+   </svg>
+   <h2>Arrow <span>Escape</span></h2><b></b>
+  </div>
+  <button class="ae-play">${icon('play')}<span></span></button>
+  <nav><button class="ae-current">${icon('home')}<span></span></button>
+   <button class="ae-browse">${icon('grid')}<span></span></button>
+   <button class="ae-config">${icon('setup')}<span></span></button></nav>
+ </section><div class="ae-shell">
   <header><span class="gwp-back-slot" aria-hidden="true"></span>
    <div class="ae-title"><h1>${arrowLogo}Arrow Escape</h1>
     <button class="levels" aria-label="Choose level" aria-haspopup="dialog"><span></span>${icon('down')}</button>
@@ -8529,7 +8655,7 @@ function arrowEscape(){
     </defs>
     <use href="#ae-heart"/><use href="#ae-heart" x="28"/><use href="#ae-heart" x="56"/>
    </svg>
-   <div class="ae-count"><span><b></b> left</span></div>
+   <div class="ae-count"><span></span></div>
    <button class="ae-streak" aria-label="Daily streak"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M11 1c3 8-8 8-8 16a9 9 0 0018 0c0-3-1-7-4-10 0 3-1 4-2 4 1-3 0-7-4-10" fill="#ff861d"/><path d="M12 13c0 4-5 4-4 8 1 4 8 4 8-1 0-2-2-5-4-7" fill="#ffdb6c"/></svg><b>0</b></button>
    <div class="ae-progress" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>
   </div>
@@ -8552,36 +8678,38 @@ function arrowEscape(){
  const cap=(x,a,b)=>Math.max(a,Math.min(x,b))
  const unlocked=()=>Math.min(100,state.cleared+1)
  function persist(){
-  const level=!board.remaining&&state.level<100?state.level+1:state.level
+  const level=board&&!board.remaining&&state.level<100?state.level+1:state.level
   try{localStorage.setItem(key,JSON.stringify({...state,level}))}catch{}
  }
  function showSound(){
   sound.innerHTML=icon(state.muted?'mute':'sound')
-  sound.setAttribute('aria-label',state.muted?'Turn sound on':'Mute sound')
+  sound.setAttribute('aria-label',t(state.muted?'Turn sound on':'Mute sound'))
  }
  function tell(text){
   clearTimeout(messageTimer)
-  msg.textContent=text||(unit<10?'Tap to zoom in':run.hint!=null?'Follow the highlighted arrow':'Tap to move · Hold to preview')
+  msg.textContent=t(text||(unit<10?'Tap to zoom in':run.hint!=null?'Follow the highlighted arrow':'Tap to move · Hold to preview'))
   msg.classList.add('visible')
   messageTimer=setTimeout(()=>msg.classList.remove('visible'),1800)
  }
  function update(){
   const lives=find('.ae-lives')
-  lives.setAttribute('aria-label',run.lives+(run.lives===1?' life left':' lives left'))
+  lives.setAttribute('aria-label',t(run.lives===1?'1 life left':'# lives left',run.lives))
   lives.querySelectorAll('use').forEach((heart,i)=>heart.classList.toggle('lost',i>=run.lives))
-  find('.ae-count b').textContent=board.remaining
+  find('.ae-count span').textContent=t('# left',board.remaining)
   const progress=Math.round(100*(1-board.remaining/board.paths.length))
   find('.ae-progress').setAttribute('aria-valuenow',progress)
   find('.ae-progress span').style.width=progress+'%'
   updateStreak()
   find('.ae-badge').textContent=run.hints
-  tips.setAttribute('aria-label','Hint, '+run.hints+' left')
+  tips.setAttribute('aria-label',t('Hint')+', '+t('# left',run.hints))
   tips.disabled=!run.hints&&run.hint==null
  }
  function start(level,fresh=false){
   if(box.open){box.close();box.replaceChildren()}
   cancelGesture();fx=null;focus=null;lastBlocked=null
   canvas.setAttribute('aria-busy','false')
+  root.classList.remove('ae-menu')
+  find('.ae-progress').before(streakButton)
   board=arrowBoard(level)
   state.level=level
   const old=state.runs[level]
@@ -8592,8 +8720,6 @@ function arrowEscape(){
    if(Number.isInteger(old.hint)&&board.cells[board.paths[old.hint]?.[0]]&&arrowBlocker(board,old.hint)<0)run.hint=old.hint
   }
   state.runs[level]=run;persist()
-  find('.levels span').textContent='Level '+level
-  find('.levels').setAttribute('aria-label','Choose level, Level '+level+', '+board.difficulty)
   art=board.paths.map(points=>{
    const pts=points.map(p=>[p%board.pitch-.5,Math.floor(p/board.pitch)-.5])
    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),dx=xs[0]-xs[1],dy=ys[0]-ys[1]
@@ -8605,7 +8731,7 @@ function arrowEscape(){
    tip.arc(tailX,tailY,.095,0,Math.PI*2)
    return {pts,dx,dy,line,tip,left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)}
   })
-  update();resize(true)
+  labelControls();resize(true)
   if(run.hint!=null)center(run.hint)
   if(board.remaining)music.intro()
  }
@@ -8624,6 +8750,7 @@ function arrowEscape(){
   paint()
  }
  function resize(reset=false){
+  if(atMenu())return
   const width=canvas.clientWidth,height=canvas.clientHeight
   const wide=getComputedStyle(canvas).getPropertyValue('--wide-board')
   const scaleX=wide?cap(width/height*.65,1,1.23):1
@@ -8661,26 +8788,13 @@ function arrowEscape(){
   ctx.stroke()
  }
  function drawPreview(){
-  const {id,block,distance}=preview
+  const {id,block}=preview
   const {pts,dx,dy}=art[id], [x,y]=pts[0]
-  const color=block<0?'#536bff':'#fc4559'
   ctx.save()
-  ctx.strokeStyle=ctx.fillStyle=color
-  ctx.translate(x,y);ctx.rotate(Math.atan2(dy,dx))
-  // Leave the blocker visible. On a short path the tip itself shows direction.
-  const end=block<0?distance:distance-.2
-  ctx.lineWidth=.12
-  if(end>.5){
-   ctx.setLineDash([.23,.21])
-   ctx.beginPath();ctx.moveTo(.48,0);ctx.lineTo(end,0);ctx.stroke()
-   ctx.setLineDash([])
-  }
-  ctx.beginPath()
-  for(let t=end;t>1;t-=1.65){
-   ctx.moveTo(t-.2,-.18);ctx.lineTo(t,0);ctx.lineTo(t-.2,.18)
-  }
-  if(block>=0){ctx.moveTo(end,-.25);ctx.lineTo(end,.25)}
-  ctx.stroke()
+  ctx.strokeStyle=block<0?(state.dark?'#a1b1ff':'#758afa'):'#fc4559'
+  ctx.globalAlpha=.52;ctx.lineWidth=.17
+  const end=edgeDistance(art[id])
+  ctx.beginPath();ctx.moveTo(x+dx*.34,y+dy*.34);ctx.lineTo(x+dx*end,y+dy*end);ctx.stroke()
   ctx.restore()
  }
  function edgeDistance(a){
@@ -8694,7 +8808,12 @@ function arrowEscape(){
  }
  function draw(now){
   frame=0
-  if(!root.isConnected)return
+  if(!root.isConnected||atMenu())return
+  // Keep input responsive while optionally capping flight animation at 30 fps.
+  if(fx&&!reduced&&!state.nativeRate){
+   if(now-fx.last<32&&now-fx.start<fx.duration){paint();return}
+   fx.last=now
+  }
   ctx.setTransform(ratio*stretch,0,0,ratio,0,0);ctx.clearRect(0,0,w,h)
   ctx.translate(x0,y0);ctx.scale(unit,unit)
   ctx.lineJoin=ctx.lineCap='round'
@@ -8715,7 +8834,7 @@ function arrowEscape(){
   if(fx&&!reduced){
    const a=art[fx.id], [x,y]=a.pts[0], blocked=fx.block>=0
    const edge=edgeDistance(a)
-   const distance=blocked?Math.min(edge,fx.distance-.35):edge
+   const distance=edge
    ctx.save()
    ctx.strokeStyle=blocked?'#ff4d61':state.dark?'#9baaff':'#96a5ff'
    ctx.globalAlpha=(blocked?.65:.42)*Math.min(1,elapsed*8)*Math.min(1,(1-elapsed)*4);ctx.lineWidth=.075
@@ -8730,16 +8849,16 @@ function arrowEscape(){
     const selected=id===preview.id,blocker=id===preview.block
     ctx.save()
     if(selected||blocker){
-     const color=preview.block<0?'#536bff':'#fc4559'
+     const color=state.dark?'#a1b1ff':'#536bff'
      ctx.strokeStyle=ctx.fillStyle=selected?color:'#f0525e'
      ctx.lineWidth=selected ? .3 : .24
      if(selected){ctx.shadowColor=color+'88';ctx.shadowBlur=ratio*5}
-    }else ctx.globalAlpha=.24
+    }else if(lastBlocked===id)ctx.strokeStyle=ctx.fillStyle='#fc4559'
     ctx.stroke(a.line);ctx.fill(a.tip)
     ctx.restore()
     continue
    }
-   const bad=lastBlocked===id,highlight=run.hint===id
+   const highlight=run.hint===id,bad=lastBlocked===id&&!highlight&&arrowBlocker(board,id)>=0
    if(highlight||bad){
     ctx.save()
     ctx.strokeStyle=ctx.fillStyle=bad?'#fc4559':state.dark?'#a1b1ff':'#536bff'
@@ -8792,7 +8911,8 @@ function arrowEscape(){
   if(id<0||fx||box.open||!board.cells[board.paths[id][0]])return
   unlock()
   const {block,distance}=arrowRay(board,id),level=state.level
-  lastBlocked=block>=0?id:null
+  if(block>=0)lastBlocked=id
+  else if(id===lastBlocked)lastBlocked=null
   focus=null
   if(block>=0){
    run.lives--;note(215,.16,110)
@@ -8818,7 +8938,7 @@ function arrowEscape(){
   }
   persist();update()
   canvas.setAttribute('aria-busy','true')
-  fx={id,block,distance,start:performance.now(),duration:reduced?50:block>=0?470:cap(250+(art[id].pts.length+edgeDistance(art[id]))*8,330,620)}
+  fx={id,block,distance,start:performance.now(),last:0,duration:reduced?50:block>=0?470:cap(250+(art[id].pts.length+edgeDistance(art[id]))*8,330,620)}
   paint()
  }
  function center(id){
@@ -8872,7 +8992,7 @@ function arrowEscape(){
     preview={id,...arrowRay(board,id)}
     clearTimeout(messageTimer)
     const {dx,dy}=art[id]
-    msg.textContent=(dx>0?'→':dx<0?'←':dy>0?'↓':'↑')+(preview.block<0?' Clear':' Blocked')
+    msg.textContent=(dx>0?'→':dx<0?'←':dy>0?'↓':'↑')+' '+t(preview.block<0?'Clear':'Blocked')
     msg.classList.add('visible')
     paint()
    },holdMs)
@@ -8949,39 +9069,94 @@ function arrowEscape(){
   const n=arrowStreak(state.days)
   const button=find('.ae-streak')
   button.querySelector('b').textContent=n
-  button.setAttribute('aria-label','Daily streak, '+n+' '+(n===1?'day':'days'))
+  button.setAttribute('aria-label',t('#-day streak',n))
  }
  function streak(){
   if(fx||box.open)return
   const n=arrowStreak(state.days),today=arrowDay(),weekday=(new Date().getDay()+6)%7,start=today-weekday
-  modal(n+'-day streak',state.days.includes(today)?'Today is complete. Come back tomorrow to keep it going.':'Clear a level today to build your streak.',[['Back to puzzle',()=>box.close()]])
+  modal(t('#-day streak',n),t(state.days.includes(today)?'Today is complete. Come back tomorrow to keep it going.':'Clear a level today to build your streak.'),[[t(atMenu()?'Back':'Back to puzzle'),()=>box.close()]])
+  const weekdayName=new Intl.DateTimeFormat(state.lang,{weekday:'short',timeZone:'UTC'})
   const week=document.createElement('div')
   week.className='ae-week'
   for(let i=0;i<7;i++){
    const day=start+i,done=state.days.includes(day),cell=document.createElement('div')
    cell.className=done?'done':''
    if(day===today)cell.classList.add('today')
-   cell.innerHTML='<small>'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+'</small><span aria-label="'+(done?'Completed':'Not completed')+'">'+(done?'✓':'·')+'</span>'
+   cell.innerHTML='<small>'+weekdayName.format(new Date(day*86400000))+'</small><span aria-label="'+t(done?'Completed':'Not completed')+'">'+(done?'✓':'·')+'</span>'
    week.appendChild(cell)
   }
   box.insertBefore(week,box.lastChild)
  }
+ const menu=find('.ae-home'),streakButton=find('.ae-streak')
+ const atMenu=()=>root.classList.contains('ae-menu')
+ function labelControls(){
+  root.lang=state.lang
+  for(const [selector,label] of [['.ae-current','All games'],['.ae-browse','Levels'],['.ae-config','Settings']]){
+   find(selector+' span').textContent=t(label)
+  }
+  for(const [selector,label] of [['.restart','Restart'],['.fit','Fit'],['.hint','Hint'],['.minus','Out'],['.plus','In']]){
+   find(selector).lastChild.textContent=t(label)
+  }
+  find('.pause').setAttribute('aria-label',t('Pause'))
+  find('.fit').setAttribute('aria-label',t('Fit board'))
+  find('.minus').setAttribute('aria-label',t('Zoom out'))
+  find('.plus').setAttribute('aria-label',t('Zoom in'))
+  find('.ae-progress').setAttribute('aria-label',t('Level progress'))
+  canvas.setAttribute('aria-label',t('Tap to move · Hold to preview'))
+  const level=t('Level #',state.level)
+  find('.ae-brand b').textContent=level
+  find('.levels span').textContent=level
+  find('.levels').setAttribute('aria-label',t('Choose level')+', '+level)
+  const savedRun=state.runs[state.level]
+  find('.ae-play span').textContent=t(savedRun&&(savedRun.removed?.length||savedRun.lives<3||savedRun.hints<3)?'Resume':'Play')
+  showSound()
+  if(atMenu())updateStreak()
+  else{update();tell()}
+ }
+ function showMenu(){
+  stopMusic();cancelGesture()
+  if(box.open)box.close()
+  root.classList.add('ae-menu')
+  menu.prepend(streakButton)
+  labelControls()
+ }
+ function chooseLanguage(){
+  modal(t('Language'),null,[[t('Back'),settings]],settings)
+  const list=document.createElement('div')
+  list.className='ae-languages'
+  for(const [code,name] of Object.entries(arrowLanguages)){
+   const b=btn(list,name,()=>{
+    state.lang=code;persist();labelControls();settings()
+   })
+   b.lang=code;b.setAttribute('aria-pressed',String(code===state.lang))
+  }
+  box.insertBefore(list,box.lastChild)
+  list.querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest'})
+ }
  function settings(){
-  const back=()=>{box.close();pause()}
-  modal('Puzzle settings','Changes apply only to Arrow Escape.',[['Back',back]],back)
+  const back=()=>{box.close();if(!atMenu())pause()}
+  modal(t('Settings'),null,[[t('Back'),back]],back)
   const options=document.createElement('div');options.className='ae-settings'
-  for(const [label,prop] of [['Dark board','dark'],['Vibration on mistakes','vibrate']]){
+  const language=btn(options,t('Language'),chooseLanguage)
+  const currentName=document.createElement('span')
+  currentName.textContent=arrowLanguages[state.lang]+' ›'
+  language.append(currentName)
+  for(const [label,prop] of [['Sounds','muted'],['Vibration on mistakes','vibrate'],['Dark board','dark'],['Native refresh rate','nativeRate']]){
    const row=document.createElement('label'),input=document.createElement('input')
-   input.type='checkbox';input.checked=state[prop]
-   if(prop==='vibrate'&&!navigator.vibrate){input.disabled=true;row.title='Not supported on this device'}
-   input.onchange=()=>{state[prop]=input.checked;root.classList.toggle('ae-dark',state.dark);persist();paint()}
-   row.append(label,input);options.append(row)
+   input.type='checkbox';input.checked=prop==='muted'?!state.muted:state[prop]
+   if(prop==='vibrate'&&!navigator.vibrate){input.disabled=true;row.title=t('Unavailable')}
+   input.onchange=()=>{
+    if(prop==='muted')return toggleSound()
+    state[prop]=input.checked;root.classList.toggle('ae-dark',state.dark);persist()
+    if(!atMenu())paint()
+   }
+   row.append(t(label),input);options.append(row)
   }
   box.insertBefore(options,box.lastChild)
  }
  function levels(){
-  const back=()=>board.remaining&&run.lives?box.close():result()
-  modal('Choose level',state.cleared+' of 100 complete',[['Back to game',back]],back)
+  const back=()=>atMenu()||board.remaining&&run.lives?box.close():result()
+  modal(t('Choose level'),t('# of 100 complete',state.cleared),[[t(atMenu()?'Back':'Back to game'),back]],back)
   const grid=document.createElement('div')
   grid.className='ae-picker'
   let tier=''
@@ -8990,11 +9165,11 @@ function arrowEscape(){
    if(tier!==spec.difficulty){
     tier=spec.difficulty
     const heading=document.createElement('strong')
-    heading.textContent=tier;grid.append(heading)
+    heading.textContent=t(tier);grid.append(heading)
    }
    const done=level<=state.cleared
    const b=btn(grid,level,()=>start(level))
-   b.setAttribute('aria-label','Level '+level+(done?', complete':level>unlocked()?', locked':''))
+   b.setAttribute('aria-label',t('Level #',level)+(done?', '+t('Completed'):level>unlocked()?', '+t('Locked'):''))
    b.disabled=level>unlocked()
    b.classList.toggle('done',done)
    if(level===state.level)b.setAttribute('aria-current','true')
@@ -9004,20 +9179,20 @@ function arrowEscape(){
   grid.scrollTop=active.offsetTop-grid.offsetTop-58
  }
  function restart(){
-  modal('Restart level '+state.level+'?','This resets the arrows, lives and hints for this level.',[['Restart level',()=>start(state.level,true)],['Cancel',()=>box.close()]])
+  modal(t('Restart level #?',state.level),t('This resets the arrows, lives and hints for this level.'),[[t('Restart level'),()=>start(state.level,true)],[t('Cancel'),()=>box.close()]])
  }
  function pause(){
-  if(!board.remaining||!run.lives||box.open)return
-  modal('Game paused','Level '+state.level+' · '+board.remaining+' arrows left',[
-   ['Resume',()=>box.close()],['Choose level',levels],['Restart level',restart],['Puzzle settings',settings],['All games',home]])
+  if(atMenu()||!board.remaining||!run.lives||box.open)return
+  modal(t('Game paused'),t('Level #',state.level)+' · '+t('# left',board.remaining),[
+   [t('Resume'),()=>box.close()],[t('Choose level'),levels],[t('Restart level'),restart],[t('Settings'),settings],[t('Home'),showMenu],[t('All games'),home]])
  }
  function result(celebrate=false){
   const won=!board.remaining,level=state.level
   const again=()=>start(level,true),next=()=>start(level+1)
-  const title=!won?'Out of lives':level===100?'All 100 levels complete!':'Level '+level+' complete!'
-  const copy=!won?board.remaining+' arrows left. Try again with three hearts.':run.removed.length+' arrows cleared'
-  const actions=won&&level<100?[['Next level',next],['Play again',again]]:[[won?'Play again':'Try again',again]]
-  modal(title,copy,[...actions,['Choose level',levels],['All games',home]],levels)
+  const title=!won?t('Out of lives'):level===100?t('All 100 levels complete!'):t('Level # complete!',level)
+  const copy=won?t('# arrows cleared',run.removed.length):t('# left',board.remaining)+' · '+t('Try again')
+  const actions=won&&level<100?[[t('Next level'),next],[t('Play again'),again]]:[[t(won?'Play again':'Try again'),again]]
+  modal(title,copy,[...actions,[t('Choose level'),levels],[t('All games'),home]],levels)
   addDialogBack(box)
   if(!won){stopMusic();return}
   box.classList.add('ae-win')
@@ -9026,7 +9201,7 @@ function arrowEscape(){
   box.querySelector('p').append(hearts)
   const streakBadge=document.createElement('span')
   streakBadge.className='ae-win-streak'
-  streakBadge.append(find('.ae-streak svg').cloneNode(true),arrowStreak(state.days)+' day streak')
+  streakBadge.append(find('.ae-streak svg').cloneNode(true),t('#-day streak',arrowStreak(state.days)))
   box.querySelector('p').append(streakBadge)
   if(level<100)box.querySelector('.ae-primary').insertAdjacentHTML('beforeend',icon('down'))
   const prize=document.createElement('div')
@@ -9048,7 +9223,7 @@ function arrowEscape(){
   shower.className='ae-confetti';shower.setAttribute('aria-hidden','true')
   box.append(shower)
   const cheer=document.createElement('strong')
-  cheer.textContent=['Spectacular!','Brilliant!','Beautifully done!','Excellent!','Amazing!'][(level-1)%5]
+  cheer.textContent=state.lang==='en'?['Spectacular!','Brilliant!','Beautifully done!','Excellent!','Amazing!'][(level-1)%5]:t('Spectacular!')
   shower.append(cheer)
   const colors=['#283bdf','#697af9','#a3afff',state.dark?'#edf0ff':'#171e42','#c7cbe1']
   for(let i=0;i<94;i++){
@@ -9063,9 +9238,18 @@ function arrowEscape(){
  find('.pause').onclick=pause
  find('.ae-streak').onclick=streak
  root.classList.toggle('ae-dark',state.dark)
- sound.onclick=()=>{state.muted=!state.muted;if(state.muted)stopMusic();showSound();persist();unlock();note(650)}
- showSound()
- start(Number.isInteger(saved?.level)&&saved.level>=1&&saved.level<=unlocked()?saved.level:unlocked())
+ function toggleSound(){
+  state.muted=!state.muted
+  if(state.muted)stopMusic()
+  showSound();persist();unlock();note(650)
+ }
+ sound.onclick=toggleSound
+ state.level=Number.isInteger(saved?.level)&&saved.level>=1&&saved.level<=unlocked()?saved.level:unlocked()
+ find('.ae-play').onclick=()=>start(state.level)
+ find('.ae-config').onclick=settings
+ find('.ae-browse').onclick=levels
+ find('.ae-current').onclick=home
+ showMenu()
  const observer=new ResizeObserver(()=>resize())
  observer.observe(canvas)
  document.onvisibilitychange=()=>{if(document.hidden)pause();else updateStreak()}

@@ -83,8 +83,10 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
     await page.locator('main .list').waitFor();
    }
    if(slug==='arrow-escape'){
+    await page.locator('#arrows .ae-play').tap();
     await page.locator('#arrows .hint').tap();
     await page.reload({waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'Resume',exact:true}).tap();
     assert.equal(await page.locator('#arrows .ae-badge').textContent(),'2');
     assert.equal(await page.locator('#arrows .ae-count span').textContent(),'30 left');
    }

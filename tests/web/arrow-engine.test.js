@@ -2,6 +2,26 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
 const fs=require('node:fs'),path=require('node:path')
 const html=fs.readFileSync(path.join(__dirname,'../../web/index.html'),'utf8')
+const calendarSource=html.slice(html.indexOf('function arrowDay('),html.indexOf('function arrowEscape()'))
+const {arrowStreak,arrowLanguages,arrowLabels,arrowText}=new Function(calendarSource+';return {arrowStreak,arrowLanguages,arrowLabels,arrowText}')()
+test('playing again today preserves the daily streak and skipping a day breaks it',()=>{
+ assert.equal(arrowStreak([7,8,9,10,10],10),4)
+ assert.equal(arrowStreak([7,8,9,10],11),4)
+ assert.equal(arrowStreak([7,8,9,10],12),0)
+ assert.equal(arrowStreak([7,8,9,10,12],12),1)
+})
+test('each Arrow Escape language has labels and keeps level and progress numbers',()=>{
+ const languages=Object.keys(arrowLanguages)
+ assert.equal(languages.length,10)
+ for(const [key,labels] of Object.entries(arrowLabels)){
+  assert.equal(labels.length,languages.length-1,key)
+  for(const code of languages){
+   const label=arrowText(code,key,37)
+   assert(label.trim())
+   assert.equal(label.includes('37'),key.includes('#'),code+' '+key)
+  }
+ }
+})
 const source=html.slice(html.indexOf('// ARROW-ENGINE-START'),html.indexOf('// ARROW-ENGINE-END'))
 const {arrowBoard,arrowBlocker,arrowRemove,arrowHint}=new Function(source+';return {arrowBoard,arrowBlocker,arrowRemove,arrowHint}')()
 
