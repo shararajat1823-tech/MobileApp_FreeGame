@@ -1,0 +1,42 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "gwpLudoRooms": {
+      "$room": {
+        ".read": "auth != null && data.child('owner').val() === auth.uid",
+        ".write": "auth != null && $room.matches(/^gwp1-[0-9a-f]{32}$/) && ((!data.exists() && newData.child('owner').val() === auth.uid && !newData.child('links').exists()) || (data.child('owner').val() === auth.uid && (!newData.exists() || newData.child('owner').val() === auth.uid)))",
+        ".validate": "newData.hasChildren(['owner'])",
+        "owner": {
+          ".read": "auth != null",
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "links": {
+          "$guest": {
+            ".read": "auth != null && auth.uid === $guest",
+            "$connection": {
+              ".write": "auth != null && auth.uid === $guest && (!newData.exists() || (root.child('gwpLudoRooms').child($room).child('owner').exists() && root.child('gwpLudoRooms').child($room).child('owner').val() !== auth.uid && !data.exists() && newData.hasChildren(['created']) && !newData.child('ack').exists() && !newData.child('g2h').exists() && !newData.child('h2g').exists()))",
+              ".validate": "newData.hasChildren(['created'])",
+              "created": { ".validate": "newData.isNumber()" },
+              "ack": { ".validate": "newData.val() === true" },
+              "g2h": {
+                "$message": {
+                  ".write": "auth != null && auth.uid === $guest && !data.exists() && newData.exists() && data.parent().parent().child('created').exists()",
+                  ".validate": "newData.isString() && newData.val().length <= 4096"
+                }
+              },
+              "h2g": {
+                "$message": {
+                  ".write": "auth != null && auth.uid === $guest && data.exists() && !newData.exists()",
+                  ".validate": "newData.isString() && newData.val().length <= 4096"
+                }
+              },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

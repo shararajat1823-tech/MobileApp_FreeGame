@@ -19,6 +19,8 @@ jobs:
           node-version: 22
       - name: Check manifest, cache, and install integration
         run: node --test tests/web/pwa-contract.test.js
+      - name: Run Firebase multiplayer transport tests
+        run: node --test tests/web/firebase-peer.test.mjs
       - name: Run existing Brick Breaker regression
         run: node tests/web/brick-engine.test.js
       - name: Exhaustive Snakes and Ladders rules and saved-state regression

@@ -1,4 +1,4 @@
-// Loaded only when a player chooses an online game. PeerJS handles WebRTC signaling.
+// Loaded only when a player chooses an online game. Ludo uses Firebase; other games use PeerJS.
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const token=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>alphabet[v%32]).join('')
 const clean=name=>typeof name==='string'?name.replace(/[<>\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,16):''
@@ -51,7 +51,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   else write(link,{t:'leave'})
   const retiring=peer
   peer=null;link=null;members=[]
-  // Let the final leave message reach the other players before closing WebRTC.
+  // Let the final leave message reach the other players before closing the transport.
   if(retiring)setTimeout(()=>retiring.destroy(),150)
  }
  function hosting(){return host&&!closed&&members.length>0&&!finished}
@@ -431,8 +431,9 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   // Generate guest IDs locally so joining needs no extra ID lookup.
   try{client=peer=new Peer(host?roomID:'gwp-guest-'+token(24),{secure:true})}
   catch{return recoverSignal()}
-  const config=client.options.config
-  client.options.config={...config,iceServers:[...config.iceServers,
+  // Only the existing WebRTC transport needs ICE configuration.
+  const config=client.options?.config
+  if(config)client.options.config={...config,iceServers:[...config.iceServers,
    {urls:['stun:stun.cloudflare.com:3478','stun:stun.cloudflare.com:443']}]}
   watchSignal(client)
   client.on('connection',conn=>{
@@ -476,7 +477,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   try{
    // The signaling service only needs a routing ID. Verify the private code on the channel.
    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(slug+'-'+code))
-   const library=await loadPeer()
+   const library=slug==='ludo'?await (await import('./firebase-peer.js')).loadFirebasePeer():await loadPeer()
    if(closed||generation!==attempt)return
    Peer=library
    roomID='gwp1-'+Array.from(new Uint8Array(digest).slice(0,16),v=>v.toString(16).padStart(2,'0')).join('')
