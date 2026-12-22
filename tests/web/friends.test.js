@@ -1,5 +1,5 @@
 // Explicit network smoke test. Run with Playwright and node tests/web/friends.test.js.
-// Each player has isolated browser storage and uses the real signaling service.
+// Each player has isolated browser storage and uses the real Firebase service.
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const root=path.resolve(__dirname,'../../web')
@@ -18,16 +18,6 @@ const errors=[]
    return file.startsWith(root+path.sep)&&fs.existsSync(file)?r.fulfill({path:file}):r.abort()
   })
   await p.addInitScript(()=>{
-   // Observe the real PeerJS instance so tests can interrupt signaling only.
-   let Peer
-   Object.defineProperty(window,'Peer',{configurable:true,get:()=>Peer,set:ctor=>{
-    Peer=class extends ctor{constructor(...args){super(...args);window.roomPeer=this}}
-   }})
-   // Close a guest channel once to check that the same seat can reconnect.
-   const create=RTCPeerConnection.prototype.createDataChannel
-   RTCPeerConnection.prototype.createDataChannel=function(...args){
-    return window.lastChannel=create.apply(this,args)
-   }
    Object.defineProperty(navigator,'share',{value:async({url})=>{window.invite=url}})
   })
   await p.goto(url)
@@ -70,28 +60,34 @@ const errors=[]
   await pages[1].getByText('The host closed the room.').waitFor()
   for(const p of pages)await p.context().close()
  }
- async function ludoRecovery(){
-  const host=await player(site+'#ludo/room')
+ async function online(page,enabled){
+  await page.evaluate(async enabled=>{
+   const url=performance.getEntriesByType('resource').find(e=>e.name.endsWith('/firebase-database.js')).name
+   const {getApps}=await import(new URL('firebase-app.js',url).href)
+   const {getDatabase,goOffline,goOnline}=await import(url)
+   const db=getDatabase(getApps().find(app=>app.name==='gwp-ludo'))
+   if(enabled)goOnline(db)
+   else goOffline(db)
+  },enabled)
+ }
+ async function roomRecovery(slug){
+  const host=await player(site+'#'+slug+'/room')
   await submit(host,'Alex')
   const code=await host.locator('.code').innerText()
   await host.locator('.invite').click()
   const guest=await player(await host.evaluate(()=>window.invite))
-  // Neither a failed offer nor a signaling interruption should destroy the host.
-  await host.evaluate(()=>roomPeer.emit('error',{type:'webrtc'}))
-  assert.equal(await host.locator('.code').innerText(),code)
-  await host.context().setOffline(true)
-  await host.evaluate(()=>roomPeer.disconnect())
+  await online(host,false)
   await host.locator('.message').filter({hasText:'Reconnecting'}).waitFor()
   await submit(guest,'Rae')
-  await guest.waitForFunction(()=>window.lastChannel)
-  await guest.evaluate(()=>roomPeer.emit('error',{type:'peer-unavailable'}))
   await guest.locator('.message').filter({hasText:'Waiting for the host'}).waitFor()
-  await host.context().setOffline(false)
+  await online(host,true)
   await host.locator('.begin:enabled').waitFor()
   await guest.locator('.roster div').nth(1).waitFor()
-  await guest.evaluate(()=>lastChannel.close())
-  await guest.locator('.message').filter({hasText:'Trying to join again'}).waitFor()
+  await online(guest,false)
+  await guest.locator('.message').filter({hasText:/Trying to join again|Reconnecting/}).waitFor()
+  await online(guest,true)
   await guest.locator('.message').filter({hasText:'Connected'}).waitFor()
+  await host.locator('.begin:enabled').waitFor()
   assert.equal(await host.locator('.roster div').count(),2)
   for(const back of [()=>host.locator('.return').click(),()=>host.goBack(),()=>host.locator('#game-back').click()]){
    await back()
@@ -102,46 +98,47 @@ const errors=[]
   }
   await host.locator('.return').click()
   await host.locator('.end-room').click()
-  await host.locator('#ludo .friends').waitFor()
+  await host.locator('main .friends').waitFor()
   await guest.getByText('The host closed the room.').waitFor()
   assert.equal(await guest.locator('.join').getAttribute('aria-pressed'),'true')
   assert.equal(await guest.locator('.code-field input').inputValue(),code.replaceAll(' ',''))
   for(const p of [host,guest])await p.context().close()
-  console.log('Ludo: host recovery, guest retries, same invite, in-app and browser Back passed')
+  console.log(slug,'host recovery, guest retries, same invite, in-app and browser Back passed')
  }
  try{
-  await ludoRecovery()
-  const pair=await room('tic-tac-toe',2),[a,b]=pair
-  const cell=(p,i)=>p.locator('.cell').nth(i)
-  await cell(b,0).waitFor()
-  assert(await cell(b,0).isDisabled())
-  await cell(a,0).click()
-  await b.locator('.cell[data-m=X]').waitFor()
-  await b.evaluate(()=>lastChannel.close())
-  await b.locator('.friends-notice').waitFor()
-  await b.locator('.friends-notice').waitFor({state:'detached'})
-  for(const [p,i] of [[b,3],[a,1],[b,4],[a,2]])await cell(p,i).click()
-  for(const p of pair)assert.equal(await p.locator('#gwr-title').innerText(),'Alex wins!')
-  await a.locator('.primary-result').click()
-  await b.locator('.primary-result').click()
-  await cell(b,8).click()
-  await a.locator('.cell[data-m=O]').waitFor()
-  assert(await cell(b,1).isDisabled())
-  await leave(pair)
-  console.log('Tic Tac Toe: seat ownership, reconnect, win, rematch and alternate starter passed')
-  const ludo=await room('ludo',4)
-  const roll=async(p,value,button)=>{
-   await p.evaluate(n=>{Math.random=()=>(n-.5)/6},value)
-   await p.locator(button+':enabled').click()
+  for(const desktop of [false,true]){
+   const p=await player(site+'#tic-tac-toe'+(desktop?'':'/room/ABCDABCDABCD'),desktop)
+   await p.locator('#ttt .cell').first().waitFor()
+   assert.equal(await p.evaluate(()=>location.hash),'#tic-tac-toe')
+   await p.evaluate(()=>friends())
+   assert.equal(await p.locator('#friends,.friends-mini,#ttt .friends,#ttt .room-info').count(),0)
+   assert.equal(await p.locator('#ttt .cell').count(),9)
+   assert.equal(await p.locator('#ttt .pick option').count(),4)
+   if(desktop)await p.locator('#ttt [data-mode=duo]').click()
+   else await p.locator('#ttt .pick select').selectOption('duo')
+   for(const i of [0,1])await p.locator('#ttt .cell').nth(i).click()
+   for(const mark of ['X','O'])assert.equal(await p.locator('#ttt .cell[data-m='+mark+']').count(),1)
+   assert(!await p.evaluate(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('friends.js'))))
+   await p.context().close()
   }
-  await roll(ludo[0],6,'#ludo .die')
+  console.log('Tic Tac Toe: local modes, retired invitations and no online lobby passed')
+  for(const slug of ['ludo','snakes-and-ladders'])await roomRecovery(slug)
+  const ludo=await room('ludo',4)
+  const roll=async(pages,seat,value,button)=>{
+   // Let the host process the previous guest's request before changing its die.
+   const die=pages[seat].locator(button+':enabled')
+   await die.waitFor()
+   await pages[0].evaluate(n=>{Math.random=()=>(n-.5)/6},value)
+   await die.click()
+  }
+  await roll(ludo,0,6,'#ludo .die')
   for(const p of ludo)await p.locator('#ludo .turn').getByText('rolled a 6',{exact:false}).waitFor()
   await ludo[0].locator('#game-back').click()
   await ludo[0].getByRole('button',{name:'Stay in Room'}).click()
   for(const p of ludo.slice(1))assert.equal(await p.locator('#ludo .pawn:enabled').count(),0)
   await ludo[0].locator('.pawn:enabled').first().click()
-  await roll(ludo[0],2,'#ludo .die')
-  await roll(ludo[1],3,'#ludo .die')
+  await roll(ludo,0,2,'#ludo .die')
+  await roll(ludo,1,3,'#ludo .die')
   await ludo[2].locator('#ludo .die:enabled').waitFor()
   for(const p of ludo){
    await p.locator('#ludo [aria-label="Red pawn 1 at step 2"]').waitFor()
@@ -159,9 +156,9 @@ const errors=[]
     ludo=(match,net)=>original({...match,pieces:[[48,56,56,56],[24,-1,-1,-1]]},net)
    })
   })
-  await roll(duel[0],2,'#ludo .die')
+  await roll(duel,0,2,'#ludo .die')
   await duel[1].locator('.capture-scene').waitFor()
-  await roll(duel[0],6,'#ludo .die')
+  await roll(duel,0,6,'#ludo .die')
   for(const p of duel){
    assert.equal(await p.locator('#gwr-title').innerText(),'Alex wins!')
    assert.equal(await p.locator('#ludo .finished').count(),4)
@@ -171,13 +168,24 @@ const errors=[]
   for(const p of duel)await p.locator('.secondary-result').click()
   for(const p of duel)await p.context().close()
   console.log('Ludo: capture, extra turn, animation queue, finish and existing save passed')
-  const climb=await room('snakes-and-ladders',2)
-  await roll(climb[0],1,'#climb .pad')
-  await roll(climb[1],3,'#climb .pad')
+  const climb=await room('snakes-and-ladders',4)
+  const rolls=[1,3,4,5]
+  for(const [seat,value] of rolls.entries()){
+   await roll(climb,seat,value,'#climb .pad')
+   if(seat===0){
+    await climb[1].locator('#climb .pad:enabled').waitFor()
+    await online(climb[1],false)
+    await climb[1].locator('.friends-notice').waitFor()
+    await online(climb[1],true)
+    await climb[1].locator('.friends-notice').waitFor({state:'detached'})
+   }
+  }
   await climb[0].locator('#climb .pad:enabled').waitFor()
-  const pos=p=>p.locator('#climb .position').allTextContents()
-  assert.deepEqual(await pos(climb[0]),await pos(climb[1]))
-  for(const p of climb)assert.equal(await p.evaluate(()=>localStorage.getItem('gameweplay.ladders.v1')),null)
+  for(const p of climb){
+   await p.locator('#climb .player.active').filter({hasText:'Alex'}).waitFor()
+   assert.deepEqual(await p.locator('#climb .position').allTextContents(),rolls.map(String))
+   assert.equal(await p.evaluate(()=>localStorage.getItem('gameweplay.ladders.v1')),null)
+  }
   await leave(climb)
   assert.deepEqual(errors,[])
   console.log('Snakes & Ladders: shared positions, turns and isolated saves passed')

@@ -2,8 +2,10 @@
 <meta charset="utf-8">
 <script>
 // Keep the invite out of analytics, requests and the permanent game URL.
-let roomInvite=/^#(ludo|snakes-and-ladders|tic-tac-toe)\/room(?:\/([A-Z2-9]{12}))?$/i.exec(location.hash)
+let roomInvite=/^#(ludo|snakes-and-ladders)\/room(?:\/([A-Z2-9]{12}))?$/i.exec(location.hash)
 if(roomInvite)history.replaceState(null,'','#'+roomInvite[1].toLowerCase())
+// Retired Tic Tac Toe invitations open the local game without the old code.
+else if(/^#tic-tac-toe\/room(?:\/|$)/i.test(location.hash))history.replaceState(null,'','#tic-tac-toe')
 </script>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KH39BDXJ5D"></script>
@@ -2049,35 +2051,19 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #ludo .launch .start{margin:0}
 #ludo .launch button,#climb .launch button{padding-inline:5px;white-space:nowrap;font-size:clamp(13px,3.7vw,16px);gap:5px}
 @media(max-width:355px){#ludo .launch svg,#climb .launch .friends svg{display:none}}
-#ttt.online :is(.left,.pick,.lb,.prof,.coins,.set,.rt,.new){display:none!important}
-#ttt.online .acts{grid-template-columns:1fr 1fr;max-width:380px}
-#ttt .room-info{display:none}
-#ttt.online .room-info{display:flex}
-#ttt .friends-mini{display:none}
-@media(max-width:1060px){
- #ttt .friends-mini{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:15px;background:#5841b4;color:white;font-size:14px;padding:0 10px;border:1px solid #aa95fa85}
- #ttt .friends-mini svg{width:20px;height:20px}
- #ttt.online .head{grid-template-areas:"l t r";grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;padding-top:8px}
- #ttt.online .title{padding-inline:0}
- #ttt.online .mid{--w:min(100%,max(260px,100dvh - 260px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
-}
 @media(max-width:410px){
- #ttt .head:has(.friends-mini) :is(.l,.r,.coins){gap:4px}
  #ttt .head .l .coins{font-size:14px;padding-inline:4px}
  #ttt .head .l .coins span{max-width:36px;overflow:hidden;text-overflow:ellipsis}
- #ttt .friends-mini{padding-inline:7px}
  #ttt .acts .new{white-space:nowrap;font-size:16px}
 }
 @media(max-width:365px){
- #ttt .friends-mini svg,#ttt .acts .new svg,#ttt .head:has(.friends-mini) .coins i{display:none}
- #ttt.online h1{font-size:25px}
+ #ttt .acts .new svg{display:none}
 }
 @media(max-height:690px){
  #friends .people,#friends .pawns{display:none}
  #friends section{padding-block:16px}
  #friends .tabs,#friends label{margin-block:10px}
 }
-@media(min-width:1061px){#ttt.online .wrap{grid-template-areas:"head" "mid";grid-template-columns:1fr;max-width:700px;margin:auto}#ttt.online .right{display:none}}
 </style></head><body>
 <button type="button" id="game-back" class="gwp-back" aria-label="Back to games" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <main></main><script>
@@ -2216,7 +2202,7 @@ function renderHome(){
 }
 const friendsAvailable=()=>!inApp()&&/^https?:$/.test(location.protocol)
 async function friends(code=''){
- if(!friendsAvailable())return
+ if(!friendsAvailable()||![gameSlugs.ludo,gameSlugs['snakes-and-ladders']].includes(current))return
  const id=current,slug=Object.keys(gameSlugs).find(k=>gameSlugs[k]===id)
  reset()
  const page=document.createElement('div')
@@ -2231,8 +2217,7 @@ async function friends(code=''){
   cleanup?.()
   leaveGame=null
   if(id===0)ludo({mode:net.names.length-1,first:0,difficulty:1,playerNames:net.names},net)
-  else if(id===10)snakesAndLadders(net)
-  else tic(net)
+  else snakesAndLadders(net)
   cleanup=leaveGame
   leaveGame=leave
  }
@@ -2750,7 +2735,7 @@ function puzzle(){
  sel.onchange=()=>{n=+sel.value;store.size=n;save();newGame()}
  newGame()
 }
-function tic(net){
+function tic(){
  const key='miniplay.tictactoe.v1',coinKey='miniplay.coins'
  const I={
   pad:'M7 6.5h10a4.5 4.5 0 0 1 4.4 5.4l-1 5a2.4 2.4 0 0 1-4.2 1L14.5 16h-5l-1.7 1.9a2.4 2.4 0 0 1-4.2-1l-1-5A4.5 4.5 0 0 1 7 6.5zM8 9.8v3.6M6.2 11.6h3.6M15.6 10.6h.01M17.6 12.6h.01',
@@ -2831,19 +2816,7 @@ function tic(net){
  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
  let b,turn,over,busy,aiTimer,hintTimer
  const hints=hintCounter(find('.hb'))
- if(net){
-  root.classList.add('online')
-  store.mode='duo';store.score.duo=net.score
-  btn(find('.acts'),'Room',net.info).className='room-info'
- }else if(friendsAvailable()){
-  const online=btn(find('.modes'),'Play with friends',()=>friends())
-  online.className='opt friends';online.insertAdjacentHTML('afterbegin',svg('people'))
-  const mini=btn(find('.head .r'),'Friends',()=>friends())
-  mini.className='friends-mini';mini.setAttribute('aria-label','Play with friends')
-  mini.insertAdjacentHTML('afterbegin',svg('people'))
- }
  const cpu=()=>store.mode==='cpu'
- const mine=()=>!net||net.seat===(turn==='X'?0:1)
  const other=p=>p==='X'?'O':'X'
  const winLine=p=>lines.find(l=>l.every(i=>b[i]===p))
  const free=()=>range(9).filter(i=>!b[i])
@@ -2875,7 +2848,7 @@ function tic(net){
   if(block!=null&&Math.random()<.3)return block
   return pick(free())
  }
- const names=()=>net?net.names:cpu()?[store.name,'Computer']:['Player X','Player O']
+ const names=()=>cpu()?[store.name,'Computer']:['Player X','Player O']
  function badges(){
   const s=store.stats
   return [['Win 10 Games','crown',Math.min(s.w,10),10],['Win 3 in a Row','bolt',Math.min(s.best,3),3],['Play 50 Games','star',Math.min(s.games,50),50]]
@@ -2906,22 +2879,20 @@ function tic(net){
  }
  function say(t){status.textContent=t}
  function turnText(){
-  if(net)say(mine()?'Your turn · '+turn:names()[1-net.seat]+'’s turn · '+turn)
-  else if(cpu())say(turn==='X'?'Your turn: place an X':'Computer is thinking…')
+  if(cpu())say(turn==='X'?'Your turn: place an X':'Computer is thinking…')
   else say('Player '+turn+"'s turn")
  }
  function draw(){
-  hints.block(over||busy||!mine()||cpu()&&turn==='O')
+  hints.block(over||busy||cpu()&&turn==='O')
   cells.forEach((c,i)=>{
    const m=b[i]
    if(c.dataset.m!==m){c.innerHTML=m==='X'?markX:m==='O'?markO:'';c.dataset.m=m}
-   c.disabled=busy||!mine()||!!m&&!over
+   c.disabled=busy||!!m&&!over
    c.setAttribute('aria-label','Square '+(i+1)+(m?', '+m:', empty'))
   })
   renderSide()
  }
  function starter(){
-  if(net)return net.round%2?'X':'O'
   if(!cpu())return store.round%2?'O':'X'
   return store.first==='you'?'X':store.first==='cpu'?'O':store.round%2?'O':'X'
  }
@@ -2931,9 +2902,8 @@ function tic(net){
   b=Array(9).fill('');over=false;busy=false;turn=starter()
   cellBox.classList.remove('done');cells.forEach(c=>c.classList.remove('win'));find('.line')&&find('.line').remove()
   renderPanels();draw();turnText()
-  music.intro(()=>{if(net)onlineTurn();else if(cpu()&&turn==='O')queueAi()})
+  music.intro(()=>{if(cpu()&&turn==='O')queueAi()})
  }
- function onlineTurn(){net.turn(turn==='X'?0:1,free(),place)}
  function queueAi(){
   busy=true;draw();turnText()
   aiTimer=setTimeout(()=>{
@@ -2947,7 +2917,6 @@ function tic(net){
   const w=winLine(turn)
   if(w||!free().length)return end(w?turn:null,w)
   turn=other(turn);draw()
-  if(net)onlineTurn()
   if(cpu()&&turn==='O')queueAi();else turnText()
  }
  let overAt=0
@@ -2968,8 +2937,7 @@ function tic(net){
   const unlocked=badges().filter(x=>x[2]>=x[3]),fresh=unlocked.length-before
   if(fresh>0){gain+=BADGE_PRIZE*fresh;toast('🏆 Achievement unlocked: '+unlocked.slice(-fresh).map(x=>x[0]).join(', ')+' (+'+BADGE_PRIZE*fresh+' coins)')}
   if(gain){coins+=gain;all('.coins').forEach(c=>{const p=document.createElement('b');p.className='pop';p.textContent='+'+gain;c.append(p);setTimeout(()=>p.remove(),1300)})}
-  if(net)net.finish()
-  else{store.round++;save()}
+  store.round++;save()
   renderPanels();renderSide()
   if(line){
    line.forEach(i=>cells[i].classList.add('win'))
@@ -2980,10 +2948,10 @@ function tic(net){
   stopMusic()
   if(who==='O'&&cpu()){beep(300,.18,'sawtooth',.03);beep(220,.25,'sawtooth',.03,.15)}
   else if(!who)beep(400,.15,'sine',.04)
-  const title=!who?'Draw':net?names()[who==='X'?0:1]+' wins!':!cpu()?'Player '+who+' wins!':who==='X'?'You win! (X)':'Computer wins (O)'
+  const title=!who?'Draw':!cpu()?'Player '+who+' wins!':who==='X'?'You win! (X)':'Computer wins (O)'
   const result=showGameResult({game:'tic',title,marks:who==='X'?markX:who==='O'?markO:markX+markO,
-   stats:[['games',net?names()[0]+' · X':cpu()?'You · X':'Player X',sc[0]],['games',net?names()[1]+' · O':cpu()?'Computer · O':'Player O',sc[1]]],
-   primary:'Play again',onPrimary:net?net.again:startRound,onBack:home})
+   stats:[['games',cpu()?'You · X':'Player X',sc[0]],['games',cpu()?'Computer · O':'Player O',sc[1]]],
+   primary:'Play again',onPrimary:startRound,onBack:home})
   if(who&&(!cpu()||who==='X'))music.victory(result)
  }
  function clearHint(){clearTimeout(hintTimer);cells.forEach(c=>c.classList.remove('hint'))}
@@ -3043,7 +3011,6 @@ function tic(net){
  leaveGame=cleanup
  function cleanup(){clearTimeout(aiTimer);clearTimeout(hintTimer)}
  cells.forEach((c,i)=>c.onclick=()=>{
-  if(net)return net.send(i)
   if(over){if(performance.now()-overAt>700)startRound();return}
   if(!busy&&!(cpu()&&turn==='O'))place(i)
  })

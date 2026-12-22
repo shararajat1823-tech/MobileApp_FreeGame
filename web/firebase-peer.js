@@ -1,5 +1,5 @@
 // Firebase transport for the existing host-authoritative friends protocol.
-// Only Ludo uses this adapter; other games retain their existing transport.
+// Both games keep the original Ludo database path. Room IDs include the game slug.
 const SDK='https://www.gstatic.com/firebasejs/12.7.0/'
 const config={
  apiKey:'AIzaSyAFy3y6ONjoIpZQswNguWZj6dmT_g1miKU',
@@ -133,7 +133,7 @@ export function makeFirebasePeer(sdk,db,uid){
      // Register cleanup before publishing the channel, alongside the owner lookup.
      const [owner]=await Promise.all([get(child(room,'owner')),onDisconnect(path).remove()])
      if(c.closed)return
-     if(!owner.exists()){c.error(Error('Host not available'));return}
+     if(!owner.exists()){c.error(Object.assign(Error('Host not available'),{code:'room-unavailable'}));return}
      await set(child(path,'created'),Date.now())
      if(c.closed){await remove(path);return}
      // Firebase queues messages until the host attaches. The lobby response
