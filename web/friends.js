@@ -19,6 +19,8 @@ function loadPeer(){
 
 export function openRoom({page,slug,title,code,home,start,pawns,exit}){
  const limit=slug==='tic-tac-toe'?2:4
+ const firebase=slug==='ludo',joinLimit=firebase?10000:45000
+ if(firebase)import('./firebase-peer.js').then(m=>m.preloadFirebase()).catch(()=>{})
  let peer,link,host,roomID,attempt=0,name='',closed=false,playing=false,finished=false,waiting=false
  let prompt,seq,grant,queue,request,history=[],members=[],heartbeat,deadline,retry,notice
  let confirmation,Peer,signalTimer,signalFailures=0,dialAttempts=0
@@ -352,7 +354,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   const auth=setTimeout(()=>{
    if(host&&!members.some(m=>m.conn===conn))conn.close()
    else if(!host&&link===conn&&!conn.accepted){lost(conn);conn.close()}
-  },13000)
+  },firebase&&!playing?4000:13000)
   conn.on('data',msg=>{
    if(closed||conn.lost||!msg||typeof msg.t!=='string'||(!host&&conn!==link))return
    conn.seen=Date.now()
@@ -374,18 +376,21 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   link=conn;track(conn)
   conn.on('open',()=>{
    if(closed||link!==conn)return conn.close()
+   if(firebase&&!playing)one('.message').textContent='Waiting for the host to respond…'
    write(conn,{t:'join',code,slug,key,name,round:net.round,next:playing?seq+queue.length:0})
   })
  }
  function joinDeadline(){
   delay(()=>fail(!navigator.onLine?'You’re offline. Reconnect and try again.':
-   'Couldn’t connect. Ask the host to reopen the room screen and check the code. If it’s still open, try switching Wi-Fi or mobile data.'),45000)
+   firebase?'Couldn’t join in 10 seconds. Check the code and make sure the host has the room open, then try again.':
+   'Couldn’t connect. Ask the host to reopen the room screen and check the code. If it’s still open, try switching Wi-Fi or mobile data.'),joinLimit)
  }
  function rejoin(reason){
   if(closed||host||retry)return
   if(!playing)one('.message').textContent=reason==='peer-unavailable'?
    'Waiting for the host… Ask them to keep the room open.':'Connection interrupted. Trying to join again…'
-  retry=setTimeout(()=>{retry=null;dial()},Math.min(5000,1000*Math.max(1,dialAttempts)))
+  const backoff=firebase&&!playing?Math.min(2000,500*Math.max(1,dialAttempts)):Math.min(5000,1000*Math.max(1,dialAttempts))
+  retry=setTimeout(()=>{retry=null;dial()},backoff)
  }
  function wake(){
   if(closed||document.hidden)return
@@ -472,12 +477,13 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
  async function connect(){
   const generation=++attempt
   net.seat=0;signalFailures=dialAttempts=0
-  if(host)delay(()=>fail('Couldn’t create a room. Check your network and try again.'),35000)
+  if(host)delay(()=>fail('Couldn’t create a room. Check your network and try again.'),firebase?joinLimit:35000)
   else joinDeadline()
   try{
-   // The signaling service only needs a routing ID. Verify the private code on the channel.
-   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(slug+'-'+code))
-   const library=slug==='ludo'?await (await import('./firebase-peer.js')).loadFirebasePeer():await loadPeer()
+   const [digest,library]=await Promise.all([
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode(slug+'-'+code)),
+    firebase?import('./firebase-peer.js').then(m=>m.loadFirebasePeer()):loadPeer()
+   ])
    if(closed||generation!==attempt)return
    Peer=library
    roomID='gwp1-'+Array.from(new Uint8Array(digest).slice(0,16),v=>v.toString(16).padStart(2,'0')).join('')

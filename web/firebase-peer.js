@@ -8,12 +8,17 @@ const config={
  projectId:'gameweplay-631fd',
  appId:'1:350738997583:web:02a2f1c81c9052f530253a'
 }
-let loading
+let modules,loading
+// Start downloads while the player enters their name. Sign in only on submit.
+export function preloadFirebase(){
+ modules??=Promise.all([
+  import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-database.js')
+ ]).catch(e=>{modules=null;throw e})
+ return modules
+}
 export function loadFirebasePeer(){
  if(!loading)loading=(async()=>{
-  const [appSDK,authSDK,dbSDK]=await Promise.all([
-   import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-database.js')
-  ])
+  const [appSDK,authSDK,dbSDK]=await preloadFirebase()
   const existing=appSDK.getApps().find(a=>a.name==='gwp-ludo')
   const app=existing||appSDK.initializeApp(config,'gwp-ludo')
   // A separate identity per tab lets guests on the same device test together,
@@ -125,15 +130,16 @@ export function makeFirebasePeer(sdk,db,uid){
    const c=new Channel(this,path,false);this.channels.add(c)
    ;(async()=>{
     try{
-     const owner=await get(child(room,'owner'))
+     // Register cleanup before publishing the channel, alongside the owner lookup.
+     const [owner]=await Promise.all([get(child(room,'owner')),onDisconnect(path).remove()])
      if(c.closed)return
      if(!owner.exists()){c.error(Error('Host not available'));return}
      await set(child(path,'created'),Date.now())
      if(c.closed){await remove(path);return}
-     await onDisconnect(path).remove()
-     if(c.closed)return
+     // Firebase queues messages until the host attaches. The lobby response
+     // confirms admission, so guests don't need a separate ack round trip.
      c.attach()
-     c.subs.push(onValue(child(path,'ack'),s=>{if(s.val()===true)c.ready()},e=>c.error(e)))
+     c.ready()
     }catch(e){c.error(e)}
    })()
    return c
