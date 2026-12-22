@@ -128,6 +128,12 @@ const errors=[]
    // Let the host process the previous guest's request before changing its die.
    const die=pages[seat].locator(button+':enabled')
    await die.waitFor()
+   if(button==='#ludo .die'){
+    const p=pages[seat]
+    assert.equal(await p.locator('#ludo .die').count(),1)
+    const tint=await p.locator('#ludo .pad .die canvas').getAttribute('data-tint')
+    assert.equal(tint,await p.locator('#ludo .seat.active').evaluate(el=>el.style.getPropertyValue('--hue')))
+   }
    await pages[0].evaluate(n=>{Math.random=()=>(n-.5)/6},value)
    await die.click()
   }

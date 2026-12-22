@@ -467,9 +467,10 @@ const server=http.createServer((req,res)=>{
   // Ludo real roll and legal piece movement, not just winner state.
   await page.evaluate(()=>localStorage.setItem('ludo.match.v1',JSON.stringify({mode:1,first:0,difficulty:1,playerNames:[],pieces:[[-1,-1,-1,-1],[-1,-1,-1,-1]],misses:[5,0],turn:0,sixes:0,die:0,pending:-1,startedAt:Date.now()})))
   await open(0,'#ludo .resume');await page.getByRole('button',{name:'Resume',exact:true}).click();await page.evaluate(()=>{Math.random=()=>.99})
-  const die=page.locator('#ludo .board .die')
-  const [center,face]=await Promise.all([page.locator('#ludo .board').boundingBox(),die.boundingBox()])
-  for(const [axis,size] of [['x','width'],['y','height']])assert(Math.abs(center[axis]+center[size]/2-face[axis]-face[size]/2)<1)
+  const die=page.locator('#ludo .pad .die')
+  assert.equal(await page.locator('#ludo .die').count(),1)
+  const [board,face]=await Promise.all([page.locator('#ludo .board').boundingBox(),die.boundingBox()])
+  assert(face.y>=board.y+board.height,'Shared die stays below the board')
   assert.equal(await die.locator('canvas').getAttribute('data-color'),'0')
   await die.click()
   await page.waitForFunction(()=>!!document.querySelector('#ludo .pawn.choice')||JSON.parse(localStorage['ludo.match.v1']).pieces[0].some(x=>x>=0))

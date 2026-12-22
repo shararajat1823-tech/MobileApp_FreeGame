@@ -158,11 +158,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  animation:ringPulse 1s infinite alternate
 }
 #ludo .pawn.yard.choice:before{inset:-2%;box-shadow:0 0 0 2px var(--gold),0 0 0 3px white,0 0 0 5px #ffb916,0 0 12px 5px #ffc63299}
-#ludo .board .die{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:2;margin:0;width:14%;height:14%;min-height:0;overflow:visible}
-#ludo .board .die:active{transform:translate(-50%,-50%) scale(.94)}
-#ludo .board .die canvas{width:100%;height:100%;filter:drop-shadow(0 0 1px white) drop-shadow(0 2px 2px #07132a70)}
-#ludo .board .die:before{inset:9%;background:#fff;box-shadow:0 0 0 2px white,0 0 11px var(--hue)}
-#ludo.race .seat{max-width:49%;min-width:0}
+#ludo.race .seats .seat{max-width:49%;min-width:min(108px,49%)}
 #ludo.race .seat.active{border-color:var(--hue);box-shadow:0 0 0 3px color-mix(in srgb,var(--hue) 18%,transparent),var(--float)}
 #ludo.race .seat.active .portrait{border-color:var(--hue)}
 #ludo .seat.placed{opacity:1}
@@ -239,6 +235,25 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .turn small:empty{display:none}
 #ludo .pad{margin-top:clamp(0px,1.5dvh,14px)}
 #ludo .pad .icon{width:50px;height:50px}
+/* One shared control below the play area, independent of the four player seats. */
+#ludo.match.race .table{--board:min(100%,720px,100dvh - var(--space) - 360px)}
+#ludo.race .table>.tools{margin-bottom:0}
+#ludo.race .pad{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;margin-top:0}
+#ludo.race .pad .help{justify-self:end}
+#ludo.race .pad .die{grid-area:1/2;width:72px;height:72px;margin:0}
+#ludo.race .pad .die:before{inset:10%;background:white;box-shadow:0 0 0 2px var(--hue),0 0 12px var(--hue)}
+#ludo.race .turn{grid-area:2/1/3/-1;min-height:40px;padding:0;background:transparent;box-shadow:none;text-align:center}
+@media(max-height:720px){
+ #ludo.match.race{--chip:52px}
+ #ludo.match.race .table{--board:min(100%,100dvh - var(--space) - 298px)}
+ #ludo.race .pad .die{width:60px;height:60px}
+ #ludo.race .turn{min-height:36px}
+}
+@media(max-height:640px){
+ #ludo.match.race .table{--board:min(100%,100dvh - var(--space) - 280px)}
+ #ludo.race .turn{min-height:20px}
+ #ludo.race .turn small{display:none}
+}
 #ludo .gold{gap:9px;min-height:54px;flex:1;color:#462c08;font-size:20px;font-weight:800;border-radius:17px;background:var(--gold);box-shadow:inset 0 2px #ffdf79,0 4px #df9c1c,0 8px 14px #da971d30}
 #ludo dialog{width:min(90vw,375px);background:white;border:0;border-radius:26px;color:var(--ink);padding:20px;box-shadow:0 18px 80px #19274740;overflow:auto}
 #ludo dialog::backdrop{background:#1320418c;backdrop-filter:blur(4px)}
@@ -7927,7 +7942,7 @@ function ludo(match,net){
  else document.onvisibilitychange=()=>{if(document.hidden&&phase!=='won')pause()}
  find('.help').onclick=()=>{
   sheetTitle('How to play')
-  sheet.insertAdjacentHTML('beforeend',`<p>Tap the glowing die${mode?' in the center':' beside your name'}. Your first 6 comes on roll 3, 4, 5 or 6. Roll a 6 to enter. If only one pawn can move, it moves automatically. Otherwise, tap a glowing pawn to choose. A dashed outline marks a single possible destination.</p>
+  sheet.insertAdjacentHTML('beforeend',`<p>Tap the glowing die${mode?' below the board when it matches your colour':' beside your name'}. Your first 6 comes on roll 3, 4, 5 or 6. Roll a 6 to enter. If only one pawn can move, it moves automatically. Otherwise, tap a glowing pawn to choose. A dashed outline marks a single possible destination.</p>
   <p>Follow the track clockwise. Land on a rival to send them back. Stars protect everyone.</p>
   <p>Rolling a 6, capturing or reaching home earns another roll. Three sixes in a row lose the turn.</p>
   <p>Bring all four pawns to the crown with exact rolls to win.${mode?' Play continues until everyone has finished.':''}</p>`)
@@ -7944,7 +7959,7 @@ function ludo(match,net){
   if(k===3||k===0)row.prepend(seat);else row.append(seat)
   return {seat,placeLabel:seat.querySelector('.place-label'),progress:seat.querySelector('.progress')}
  })
- const dice=btn(mode?board:seats[turn].seat,'',()=>{if(net){unlock();net.send()}else if(!bot())roll()})
+ const dice=btn(mode?find('.pad'):seats[turn].seat,'',()=>{if(net){unlock();net.send()}else if(!bot())roll()})
  dice.className='die';dice.innerHTML='<canvas aria-hidden="true"></canvas>'
  const cube=dice.firstChild
  if(!players.includes(0))find('.top').style.justifyContent='flex-end'
@@ -7955,7 +7970,7 @@ function ludo(match,net){
   if(v<0)return [74+(k===1||k===2?360:0)+i%2*92,74+(k>=2?360:0)+(i>>1)*92]
   if(v<51){const p=ring[index(k,v)];return [p%15*40+20,Math.floor(p/15)*40+20]}
   if(v===56){
-   const inward=mode?50:i%2===0?50:30,side=mode?(i-1.5)*21:i<2?-14:14
+   const inward=i%2===0?50:30,side=i<2?-14:14
    return [300+[-inward,-side,inward,side][k],300+[side,-inward,-side,inward][k]]
   }
   const r=(56-v)*40+40
@@ -7971,7 +7986,7 @@ function ludo(match,net){
  }))
  // Extend the touch target into nearby empty space without covering adjacent pawns.
  board.onclick=e=>{
-  if(phase!=='choose'||e.target.closest('.pawn,.landing,.die'))return
+  if(phase!=='choose'||e.target.closest('.pawn,.landing'))return
   let nearest,limit=24
   for(const b of board.querySelectorAll('.pawn')){
    const r=b.getBoundingClientRect()
