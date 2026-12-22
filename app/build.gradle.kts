@@ -5,6 +5,10 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// CI builds the `test` branch with -Pminiplay.channel=test. That APK is "MiniPlay TEST"
+// (com.miniplay.app.test), so it installs next to the live app instead of replacing it.
+val testChannel = providers.gradleProperty("miniplay.channel").orNull == "test"
+
 android {
     namespace = "com.miniplay.app"
     compileSdk = 35
@@ -22,7 +26,8 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
+            applicationIdSuffix = if (testChannel) ".test" else ".debug"
+            if (testChannel) versionNameSuffix = "-test"
             isMinifyEnabled = false
         }
         release {
@@ -59,6 +64,11 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+    }
+
+    if (testChannel) {
+        // Renames the test APK to "MiniPlay TEST" (overrides app_name).
+        sourceSets.getByName("debug").res.srcDir("channels/test/res")
     }
 
     testOptions {

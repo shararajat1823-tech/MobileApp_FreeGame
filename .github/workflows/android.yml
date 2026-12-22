@@ -35,10 +35,15 @@ jobs:
             "platforms;android-35" "build-tools;35.0.0" "platform-tools" >/dev/null
 
       - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        env:
+          # The `test` branch builds the "MiniPlay TEST" app, which installs next to the live one.
+          CHANNEL: ${{ github.ref == 'refs/heads/test' && '-Pminiplay.channel=test' || '' }}
+        run: ./gradlew :app:assembleDebug --stacktrace $CHANNEL
 
       - name: Run unit tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
+        env:
+          CHANNEL: ${{ github.ref == 'refs/heads/test' && '-Pminiplay.channel=test' || '' }}
+        run: ./gradlew :app:testDebugUnitTest --stacktrace $CHANNEL
 
       - name: Upload debug APK (build artifact)
         if: always()
@@ -62,5 +67,21 @@ jobs:
           gh release create latest-debug "$APK" \
             --title "MiniPlay — latest debug APK" \
             --notes "Auto-built debug APK from ${{ github.sha }}. Install on Android (allow installs from unknown sources)." \
+            --prerelease \
+            --target "${{ github.sha }}"
+
+      # The `test` branch's APK has its own stable link, so it never replaces the live one:
+      # https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/test-debug/MiniPlay-TEST.apk
+      - name: Publish APK to test-debug release
+        if: success() && github.ref == 'refs/heads/test'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(find app/build/outputs/apk/debug -name "*.apk" | head -1)
+          cp "$APK" MiniPlay-TEST.apk
+          gh release delete test-debug --yes --cleanup-tag 2>/dev/null || true
+          gh release create test-debug MiniPlay-TEST.apk \
+            --title "MiniPlay TEST — latest test APK" \
+            --notes "Test build from the test branch (${{ github.sha }}). Installs as a separate app, MiniPlay TEST, next to the live MiniPlay app." \
             --prerelease \
             --target "${{ github.sha }}"

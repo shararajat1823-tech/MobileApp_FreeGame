@@ -1,0 +1,24 @@
+name: Test website
+
+# A push to `test` rebuilds https://gameweplay.com/test/. The site is published by
+# "MiniPlay web" running on the live branch, the branch allowed to publish GitHub
+# Pages; it always includes the newest `test` copy.
+on:
+  push:
+    branches: [test]
+    paths:
+      - web/**
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild gameweplay.com with the new /test/ copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref claude/gracious-pasteur-veq1g5

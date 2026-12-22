@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the test APK (built from the `test` branch) uses this, so it's easy to tell apart. -->
+<resources>
+    <string name="app_name">MiniPlay TEST</string>
+</resources>

@@ -1,10 +1,14 @@
 name: MiniPlay web
 
+# Publishes https://gameweplay.com from the live branch, with the `test` branch's
+# copy at https://gameweplay.com/test/. A push to `test` starts this workflow
+# through test-site.yml, because only the live branch may publish GitHub Pages.
 on:
   push:
     branches: [claude/gracious-pasteur-veq1g5]
     paths:
       - web/**
+      - tools/build-site.mjs
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -24,16 +28,31 @@ jobs:
       contents: read
       pages: read
     steps:
-      - uses: actions/checkout@v6
+      - name: Check out the live website
+        uses: actions/checkout@v6
         with:
+          ref: claude/gracious-pasteur-veq1g5
+          path: live
+          persist-credentials: false
+      - name: Check out the test website
+        id: test
+        continue-on-error: true
+        uses: actions/checkout@v6
+        with:
+          ref: test
+          path: test
           persist-credentials: false
       - uses: actions/configure-pages@v5
-      - name: Stage the standalone game
-        run: mkdir -p public && cp -a web/. public/
-      - name: Version the offline cache for this release
-        run: sed -i "s/__GAMEWEPLAY_RELEASE__/$GITHUB_SHA/g" public/sw.js
-      - name: Set custom domain
-        run: echo 'gameweplay.com' > public/CNAME
+      - name: Stage the live site and the /test/ copy
+        env:
+          HAS_TEST: ${{ steps.test.outcome == 'success' }}
+        run: |
+          LIVE_SHA=$(git -C live rev-parse HEAD)
+          if [ "$HAS_TEST" = true ]; then
+            node live/tools/build-site.mjs live/web "$LIVE_SHA" public test/web "$(git -C test rev-parse HEAD)"
+          else
+            node live/tools/build-site.mjs live/web "$LIVE_SHA" public
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

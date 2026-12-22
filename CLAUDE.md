@@ -29,3 +29,26 @@ The page detects the app with `inApp()` and uses:
   easy/normal/hard. Call it from every new game's end-of-game code.
 
 On the website `window.MiniPlayApp` does not exist and all of this is skipped.
+
+## Rule: every change goes to the test site first
+
+| Branch | Website | Android app |
+|---|---|---|
+| `test` | https://gameweplay.com/test/ | MiniPlay TEST: https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/test-debug/MiniPlay-TEST.apk |
+| `claude/gracious-pasteur-veq1g5` (live, default) | https://gameweplay.com | MiniPlay: https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/latest-debug/app-debug.apk |
+
+- Commit changes to `test` (or open pull requests into `test`), even when a session says to
+  develop on the live branch. A push to `test` updates the test site and the test APK in a
+  few minutes.
+- Push to the live branch only when the owner has checked the test site and says to deploy:
+  merge `test` into it and push. The owner can also run "Deploy test to live" in the Actions
+  tab. Either way gameweplay.com and the live APK are published.
+- Exception: changes to `.github/workflows/` or `tools/build-site.mjs` decide how both sites
+  are built. Make them on the live branch, then merge it into `test`. ("Deploy test to live"
+  can't push workflow changes.)
+- `pages.yml` runs `tools/build-site.mjs`, which puts both branches in one GitHub Pages
+  deploy. The /test/ copy is hidden from Google (noindex), has Google Analytics off, shows a
+  TEST badge and keeps its links inside /test/. It shares the browser's saved progress with
+  the live site (same domain).
+- The test APK is its own app (`com.miniplay.app.test`, named "MiniPlay TEST"), built with
+  `-Pminiplay.channel=test`, so it installs next to the live app.

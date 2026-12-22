@@ -1,0 +1,41 @@
+name: Deploy test to live
+
+# Run this from the Actions tab once the test site (https://gameweplay.com/test/) and the
+# MiniPlay TEST app have been checked. It merges `test` into the live branch, then publishes
+# https://gameweplay.com and the live APK.
+# GitHub doesn't let this workflow push changes to .github/workflows: those are merged by git.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: claude/gracious-pasteur-veq1g5
+          fetch-depth: 0
+      - name: Merge test into live
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin test
+          git merge --no-edit -m "Deploy test to live" origin/test
+          git push origin HEAD:claude/gracious-pasteur-veq1g5
+          echo "Live is now $(git rev-parse --short HEAD): $(git log -1 --format=%s)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the website and the live APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref claude/gracious-pasteur-veq1g5
+          gh workflow run android.yml --repo "$GITHUB_REPOSITORY" --ref claude/gracious-pasteur-veq1g5
+      - name: Keep test level with live
+        run: git push origin HEAD:test || echo "test has newer changes; it stays as it is."
