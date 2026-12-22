@@ -52,3 +52,14 @@ On the website `window.MiniPlayApp` does not exist and all of this is skipped.
   the live site (same domain).
 - The test APK is its own app (`com.miniplay.app.test`, named "MiniPlay TEST"), built with
   `-Pminiplay.channel=test`, so it installs next to the live app.
+
+## Voice chat in Play with friends (website only)
+
+- `web/voice.js` adds hold-to-talk voice to friend rooms (Ludo, Snakes & Ladders). Friends talk
+  directly over WebRTC (Google's free STUN server). If a direct link fails, a walkie-talkie backup
+  sends compressed audio in the room's Firebase messages, limited per player per game.
+- All voice traffic is `{t:'v'}` room messages, handled in `web/friends.js` before the game
+  protocol. Older pages ignore them, and the Firebase rules need no change (each message is a
+  string of at most 4096 characters).
+- Tests: `node --test tests/web/voice-codec.test.mjs` and `node tests/web/voice-browser.test.cjs`
+  (fake microphones and the in-memory Firebase in `tests/web/support/fake-firebase.cjs`).

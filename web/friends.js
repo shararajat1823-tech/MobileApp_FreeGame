@@ -1,17 +1,20 @@
 // Loaded only when a player chooses Play with friends.
 import {preloadFirebase,loadFirebasePeer} from './firebase-peer.js'
+// Voice chat is optional: rooms work the same if it can't load.
+const voiceModule=import('./voice.js').catch(()=>null)
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const token=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>alphabet[v%32]).join('')
 const clean=name=>typeof name==='string'?name.replace(/[<>\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,16):''
 const validCode=code=>code.length===12&&[...code].every(c=>alphabet.includes(c))
+const validVoiceId=id=>typeof id==='string'&&/^[A-Z2-9]{10}$/.test(id)
 
-export function openRoom({page,slug,title,code,home,start,pawns,exit}){
+export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  if(slug!=='ludo'&&slug!=='snakes-and-ladders')throw Error('Unsupported game')
  const limit=4,joinLimit=10000
  preloadFirebase().catch(()=>{})
  let peer,link,host,roomID,attempt=0,name='',closed=false,playing=false,finished=false,waiting=false
  let prompt,seq,grant,queue,request,history=[],members=[],heartbeat,deadline,retry,notice
- let confirmation,FirebasePeer,signalTimer,signalFailures=0,dialAttempts=0
+ let confirmation,FirebasePeer,signalTimer,signalFailures=0,dialAttempts=0,voice,voiceLoading=false
  const key=token(24),again=new Set()
  const net={seat:0,names:[],round:0,turn,send,info,again:rematch,finish(){
   finished=true;prompt=null;hideNotice()
@@ -29,6 +32,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
  }
  function close(){
   if(closed)return
+  voice?.close();voice=null
   closed=true
   clearTimeout(deadline);clearInterval(heartbeat);clearTimeout(retry);clearTimeout(signalTimer)
   retry=signalTimer=null
@@ -86,13 +90,14 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   const who=document.createElement('p')
   who.textContent='You’re '+net.names[net.seat]+(host?' · Host':'')+'. The game stays live.'
   d.firstChild.after(who)
+  voice?.settings(d)
   const leave=document.createElement('button')
   leave.className='secondary';leave.textContent=host?'End game for everyone':'Leave game'
   leave.onclick=()=>{hideNotice();home()};d.append(leave)
  }
  function entry(error=''){
   page.innerHTML=`<section><div class="game"></div><div class="people" aria-hidden="true"><i></i><i></i><i></i></div>
-   <h1>Play with friends</h1><p>2–4 players · Separate devices</p>
+   <h1>Play with friends</h1><p>2–4 players · Separate devices · Voice chat</p>
    <form><label>Your name<input maxlength="16" placeholder="Enter your name" autocomplete="nickname" required></label>
    <div class="tabs"><button type="button" class="create">Create room</button><button type="button" class="join">Join room</button></div>
    <label class="code-field">Room code<input maxlength="16" autocapitalize="characters" spellcheck="false" placeholder="XXXX XXXX XXXX"></label>
@@ -137,7 +142,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   page.innerHTML=`<section><div class="game"></div><h1>Private room</h1>
    <p>Room code</p><strong class="code"></strong>
    <div class="share"><button class="invite">Share invite</button><button class="secondary copy">Copy link</button></div>
-   <div class="roster"></div><p class="message" role="status"></p>
+   <div class="roster"></div><div class="voice"></div><p class="message" role="status"></p>
    <button class="begin">Start game</button><button class="secondary return">Leave room</button></section>`
   one('.game').textContent=title
   one('.code').textContent=code.match(/.{4}/g).join(' ')
@@ -175,6 +180,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    if(icons)badge.outerHTML=icons[i]
   })
   one('.begin').disabled=names.length<2
+  if(voice)voice.decorate(roster)
   lobbyStatus()
  }
  function lobbyStatus(){
@@ -188,6 +194,61 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   const names=members.map(m=>m.name)
   list(names,0)
   members.forEach((m,i)=>{if(i)write(m.conn,{t:'lobby',names,seat:i})})
+  shareVoice()
+ }
+ // Voice chat: each player has a voice ID. The host tells everyone whose ID is in which
+ // seat, and passes voice messages between guests. Older versions ignore {t:'v'}.
+ function startVoice(){
+  if(voice||voiceLoading||closed)return
+  voiceLoading=true
+  voiceModule.then(module=>{
+   voiceLoading=false
+   if(!module||voice||closed)return
+   try{voice=module.createVoice({send:sendVoice,duck})}catch{return}
+   if(host){
+    if(members[0])members[0].vid=voice.id
+    shareVoice()
+   }else if(link?.accepted)write(link,{t:'v',k:'hi',v:voice.id})
+  })
+ }
+ function sendVoice(seats,data){
+  if(closed)return
+  const message={...data,t:'v'}
+  if(host){for(const s of seats)if(s>0)write(members[s]?.conn,message)}
+  else if(link?.accepted){
+   if(seats.length!==1||seats[0]!==0)message.to=seats
+   write(link,message)
+  }
+ }
+ function shareVoice(){
+  if(!host||!voice)return
+  const ids=members.map(m=>m.vid||'')
+  voice.roster(ids,0,members.map(m=>m.name))
+  members.forEach((m,i)=>{if(i)write(m.conn,{t:'v',k:'roster',ids})})
+ }
+ function voiceFromGuest(conn,msg){
+  const from=members.findIndex(m=>m.conn===conn)
+  if(from<1||typeof msg.k!=='string')return
+  if(msg.k==='hi'){
+   if(validVoiceId(msg.v)&&!members.some(m=>m.vid===msg.v)){members[from].vid=msg.v;shareVoice()}
+   return
+  }
+  if(!voice)return
+  const out={...msg,f:from}
+  delete out.to
+  for(const to of new Set(Array.isArray(msg.to)?msg.to.slice(0,limit):[0])){
+   if(!Number.isInteger(to)||to===from||to<0||to>=members.length)continue
+   if(to===0)voice.receive(from,out)
+   else write(members[to].conn,out)
+  }
+ }
+ function voiceFromHost(msg){
+  if(!voice||typeof msg.k!=='string')return
+  if(msg.k==='roster'){
+   if(Array.isArray(msg.ids)&&msg.ids.length<=limit&&net.seat)voice.roster(msg.ids,net.seat,net.names)
+   return
+  }
+  voice.receive(Number.isInteger(msg.f)?msg.f:0,msg)
  }
  // Only the host accepts moves. Engines offer the current seat and legal choices
  // when their animations finish. A null choices list means a request to roll.
@@ -195,7 +256,9 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
   if(host)broadcast({t:'start',round:net.round+1})
   net.round++;seq=0;grant=-1;queue=[];history=[];prompt=null;request=null
   playing=true;finished=false;waiting=false;again.clear();hideNotice()
+  voice?.newGame()
   start(net)
+  voice?.mount()
  }
  function turn(seat,choices,apply,rollDie){
   if(closed||finished)return
@@ -325,6 +388,8 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    clearTimeout(deadline);dialAttempts=0;link.accepted=true
    if(!net.seat)lobby()
    list(a,msg.seat)
+   if(voice)write(link,{t:'v',k:'hi',v:voice.id})
+   else startVoice()
   }
   if(msg.t==='start'&&net.seat&&(!playing||finished)&&msg.round===net.round+1)return begin()
   if(!playing)return
@@ -347,6 +412,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    if(closed||conn.lost||!msg||typeof msg.t!=='string'||(!host&&conn!==link))return
    conn.seen=Date.now()
    if(msg.t==='ping')return
+   if(msg.t==='v')return host?voiceFromGuest(conn,msg):voiceFromHost(msg)
    if(host)receiveHost(conn,msg)
    else receiveGuest(msg)
   })
@@ -432,7 +498,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit}){
    clearTimeout(signalTimer);signalTimer=null;signalFailures=0
    if(host){
     if(!members.length){
-     clearTimeout(deadline);members=[{name}];lobby();update()
+     clearTimeout(deadline);members=[{name,vid:voice?.id}];lobby();update();startVoice()
      window.addEventListener('beforeunload',protectRoom)
     }else lobbyStatus()
    }else if(!link)dial()

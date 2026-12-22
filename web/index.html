@@ -2302,7 +2302,7 @@ async function friends(code=''){
   const {openRoom}=await import('./friends.js')
   if(!page.isConnected)return
   const pawns=id===0?count=>ludoColors(count,0).map(ludoPawn):null
-  activeRoom=openRoom({page,slug,title:games[id][0],code,home,start,pawns,exit:()=>play(id)})
+  activeRoom=openRoom({page,slug,title:games[id][0],code,home,start,pawns,exit:()=>play(id),duck:duckGameSounds})
  }catch{
   page.textContent='Could not open rooms. Check your connection. '
   btn(page,'Try again',()=>friends(code))
@@ -5948,6 +5948,21 @@ function gameAudio(){
   return gameContext
  }catch{return null}
 }
+// Voice chat lowers game sounds while a friend talks. Game sounds connect to
+// ctx.destination, so the first call routes that through one volume control.
+let gameVolume
+function duckGameSounds(on){
+ const ctx=gameAudio()
+ if(!ctx)return
+ try{
+  if(gameVolume?.context!==ctx){
+   const speakers=ctx.destination
+   gameVolume=ctx.createGain();gameVolume.connect(speakers)
+   Object.defineProperty(ctx,'destination',{value:gameVolume,configurable:true})
+  }
+  gameVolume.gain.setTargetAtTime(on?.3:1,ctx.currentTime,.08)
+ }catch{}
+}
 function wakeAudio(e){
  if(gameContext?.state==='running'||document.hidden)return
  if(gameContext||e.currentTarget===main&&e.isTrusted)gameAudio()
@@ -7521,7 +7536,7 @@ function snakesAndLadders(net){
   if(!net)document.onvisibilitychange=()=>{if(document.hidden&&active()&&!over){persist();pause()}}
   const pieces=a.map((p,i)=>{
    const seat=document.createElement('div')
-    seat.className=s.cpu&&i?'player computer':'player';seat.style.cssText=paint(p.color)
+    seat.className=s.cpu&&i?'player computer':'player';seat.style.cssText=paint(p.color);seat.dataset.seat=i
    seat.innerHTML=`<div class="token">${pawn(p.color)}</div><bdi></bdi><span class="position"></span>`
    seat.children[1].textContent=p.name;seats.append(seat)
    const piece=document.createElement('div')
@@ -7989,6 +8004,7 @@ function ludo(match,net){
  const seats=players.map((k,t)=>{
   const seat=document.createElement('div')
   seat.className='seat'+(k===1||k===2?' right':'')
+  seat.dataset.seat=t
   seat.style.setProperty('--hue',colors[k][1])
   seat.innerHTML=ludoAvatar(k,!mode&&t===1)+'<div><b dir="auto"></b><div class="place-label"></div><div class="progress"><i></i><i></i><i></i><i></i></div></div>'
   seat.querySelector('b').textContent=net&&net.seat===t?'You':label(t)
