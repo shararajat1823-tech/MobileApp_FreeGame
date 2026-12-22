@@ -30,6 +30,9 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.58.2
           npx playwright install --with-deps chromium webkit
+      - name: Verify real Firebase Ludo game across independent browser contexts
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: node tests/web/ludo-firebase-browser.test.cjs
       - name: Validate installation and offline gameplay in Chromium
         if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: node tests/web/pwa-browser.test.js
