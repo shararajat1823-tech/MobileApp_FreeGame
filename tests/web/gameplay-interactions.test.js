@@ -97,6 +97,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(await opening.count(),0,'Reduced motion keeps the intro tune without adding a wait')
   const arrow=page.locator('#arrows')
   assert(await arrow.locator('h1 .ae-logo').isVisible())
+  assert.equal(await arrow.locator('.ae-corner,.ae-waves,.ae-dock').count(),0,'Decorative chrome is removed')
+  assert.equal(await arrow.locator('.ae-progress').getAttribute('aria-valuenow'),'0')
   assert.deepEqual(await arrow.locator('footer button').evaluateAll(buttons=>buttons.map(b=>b.className)),['restart','fit','hint','minus','plus'])
   for(const [width,height] of [[1280,800],[768,1024],[320,568],[568,320],[390,844]]){
    await page.setViewportSize({width,height})
@@ -148,6 +150,7 @@ const server=http.createServer((req,res)=>{
   assert.equal((await arrowState()).runs[1].hints,2,'Revealing the same hint costs only one')
   await tapArrow(0)
   assert.deepEqual((await arrowState()).runs[1].removed,[0])
+  assert.equal(await arrow.locator('.ae-progress').getAttribute('aria-valuenow'),'3')
   await page.goto(url+'/#arrow-escape');await page.reload()
   assert.equal(await arrow.locator('.ae-count span').textContent(),'29 left')
   const blocked=await page.evaluate(()=>{
@@ -202,7 +205,7 @@ const server=http.createServer((req,res)=>{
   await arrow.getByRole('button',{name:'Back',exact:true}).tap()
   await arrow.getByText('Resume').tap()
   await arrow.locator('.hint').tap()
-  assert.equal(await arrow.locator('.ae-msg').textContent(),'Follow the blue arrow')
+  assert.equal(await arrow.locator('.ae-msg').textContent(),'Follow the highlighted arrow')
   await page.locator('#game-back').tap()
   await page.locator('main .list').waitFor()
   // Finish the final saved board with one life and motion enabled.
