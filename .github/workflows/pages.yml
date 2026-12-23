@@ -1,4 +1,4 @@
-name: MiniPlay web
+name: GameWePlay web
 
 # Publishes https://gameweplay.com from the live branch, with the `test` branch's
 # copy at https://gameweplay.com/test/. A push to `test` starts this workflow

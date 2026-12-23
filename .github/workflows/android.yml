@@ -36,7 +36,7 @@ jobs:
 
       - name: Build debug APK
         env:
-          # The `test` branch builds the "MiniPlay TEST" app, which installs next to the live one.
+          # The `test` branch builds the "GameWePlay TEST" app, which installs next to the live one.
           CHANNEL: ${{ github.ref == 'refs/heads/test' && '-Pminiplay.channel=test' || '' }}
         run: ./gradlew :app:assembleDebug --stacktrace $CHANNEL
 
@@ -49,7 +49,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: MiniPlay-debug-apk
+          name: GameWePlay-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: warn
 
@@ -65,23 +65,23 @@ jobs:
           # Recreate the release so the download URL stays constant.
           gh release delete latest-debug --yes --cleanup-tag 2>/dev/null || true
           gh release create latest-debug "$APK" \
-            --title "MiniPlay — latest debug APK" \
+            --title "GameWePlay — latest debug APK" \
             --notes "Auto-built debug APK from ${{ github.sha }}. Install on Android (allow installs from unknown sources)." \
             --prerelease \
             --target "${{ github.sha }}"
 
       # The `test` branch's APK has its own stable link, so it never replaces the live one:
-      # https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/test-debug/MiniPlay-TEST.apk
+      # https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/test-debug/GameWePlay-TEST.apk
       - name: Publish APK to test-debug release
         if: success() && github.ref == 'refs/heads/test'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           APK=$(find app/build/outputs/apk/debug -name "*.apk" | head -1)
-          cp "$APK" MiniPlay-TEST.apk
+          cp "$APK" GameWePlay-TEST.apk
           gh release delete test-debug --yes --cleanup-tag 2>/dev/null || true
-          gh release create test-debug MiniPlay-TEST.apk \
-            --title "MiniPlay TEST — latest test APK" \
-            --notes "Test build from the test branch (${{ github.sha }}). Installs as a separate app, MiniPlay TEST, next to the live MiniPlay app." \
+          gh release create test-debug GameWePlay-TEST.apk \
+            --title "GameWePlay TEST — latest test APK" \
+            --notes "Test build from the test branch (${{ github.sha }}). Installs as a separate app, GameWePlay TEST, next to the live GameWePlay app." \
             --prerelease \
             --target "${{ github.sha }}"

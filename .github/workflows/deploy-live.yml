@@ -1,7 +1,7 @@
 name: Deploy test to live
 
 # Run this from the Actions tab once the test site (https://gameweplay.com/test/) and the
-# MiniPlay TEST app have been checked. It merges `test` into the live branch, then publishes
+# GameWePlay TEST app have been checked. It merges `test` into the live branch, then publishes
 # https://gameweplay.com and the live APK.
 # GitHub doesn't let this workflow push changes to .github/workflows: those are merged by git.
 on:

@@ -1,7 +1,7 @@
 name: Test website
 
 # A push to `test` rebuilds https://gameweplay.com/test/. The site is published by
-# "MiniPlay web" running on the live branch, the branch allowed to publish GitHub
+# "GameWePlay web" running on the live branch, the branch allowed to publish GitHub
 # Pages; it always includes the newest `test` copy.
 on:
   push:
