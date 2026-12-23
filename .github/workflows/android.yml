@@ -1,8 +1,11 @@
 name: Android CI
 
 # Builds an installable debug APK and runs the unit tests on every push.
-# The debug APK is auto-signed with the standard debug key, so it can be
-# side-loaded onto any device straight from the uploaded artifact.
+# Every APK published from the live and test branches is signed with the same
+# GameWePlay key, so a new build installs over the old one and players keep their
+# progress. The key is in the repo, encrypted (app/signing/gameweplay.p12.enc);
+# the GWP_SIGNING_PASSWORD secret unlocks it. Never sign a published APK with
+# another key: phones would refuse the update.
 
 on:
   push:
@@ -11,6 +14,10 @@ on:
 
 permissions:
   contents: write # needed to publish the APK to a Release
+
+env:
+  # SHA-256 of the GameWePlay signing certificate. Every published APK must have it.
+  GWP_CERT_SHA256: 99574b1a7c67d48db9aca76cb1c15aea6163c3254919e02846b546ef60bc10eb
 
 jobs:
   build:
@@ -34,11 +41,41 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-35" "build-tools;35.0.0" "platform-tools" >/dev/null
 
+      - name: Unlock the GameWePlay signing key
+        env:
+          GWP_SIGNING_PASSWORD: ${{ secrets.GWP_SIGNING_PASSWORD }}
+          PUBLISHES: ${{ github.ref == 'refs/heads/claude/gracious-pasteur-veq1g5' || github.ref == 'refs/heads/test' }}
+        run: |
+          if [ -z "$GWP_SIGNING_PASSWORD" ]; then
+            if [ "$PUBLISHES" = true ]; then
+              echo "::error::The GWP_SIGNING_PASSWORD secret is missing, so this APK can't be signed with the GameWePlay key. Add it in the repo's Settings > Secrets and variables > Actions, then re-run this workflow."
+              exit 1
+            fi
+            echo "::warning::No GWP_SIGNING_PASSWORD secret here: this APK is signed with a throwaway debug key and isn't published."
+            exit 0
+          fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+            -in app/signing/gameweplay.p12.enc -out "$RUNNER_TEMP/gameweplay.p12" -pass env:GWP_SIGNING_PASSWORD
+          echo "GWP_KEYSTORE=$RUNNER_TEMP/gameweplay.p12" >> "$GITHUB_ENV"
+
       - name: Build debug APK
         env:
           # The `test` branch builds the "GameWePlay TEST" app, which installs next to the live one.
           CHANNEL: ${{ github.ref == 'refs/heads/test' && '-Pminiplay.channel=test' || '' }}
+          # app/build.gradle.kts signs with the key in GWP_KEYSTORE when this is set.
+          GWP_SIGNING_PASSWORD: ${{ secrets.GWP_SIGNING_PASSWORD }}
         run: ./gradlew :app:assembleDebug --stacktrace $CHANNEL
+
+      - name: Check the APK is signed with the GameWePlay key
+        if: env.GWP_KEYSTORE != ''
+        run: |
+          APK=$(find app/build/outputs/apk/debug -name "*.apk" | head -1)
+          CERTS=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK")
+          echo "$CERTS"
+          grep -q "certificate SHA-256 digest: $GWP_CERT_SHA256" <<<"$CERTS" || {
+            echo "::error::$APK is not signed with the GameWePlay key, so phones would refuse it as an update."
+            exit 1
+          }
 
       - name: Run unit tests
         env:
