@@ -61,6 +61,7 @@
     mount();
     try {
       await registration.update();
+      registration.waiting?.postMessage({type:'GWP_ACTIVATE_UPDATE'});
     } catch {
       checkFailed = true;
     } finally {
@@ -75,6 +76,7 @@
     const isUpdate = hasControlledPage || !!serviceWorkers?.controller;
     const stateChanged = () => {
       if (worker.state === 'redundant') checkFailed = true;
+      if (isUpdate && worker.state === 'installed') worker.postMessage({type:'GWP_ACTIVATE_UPDATE'});
       if (isUpdate && worker.state === 'activated') updateReady = true;
       mount();
     };
@@ -91,6 +93,7 @@
       });
       registration.addEventListener('updatefound', watchInstall);
       watchInstall();
+      registration.waiting?.postMessage({type:'GWP_ACTIVATE_UPDATE'});
       if (navigator.serviceWorker.controller && !registration.installing) checkForUpdate(true);
     } catch {
       checkFailed = true;
