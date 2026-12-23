@@ -1,4 +1,4 @@
-# MiniPlay release shrink rules.
+# GameWePlay release shrink rules.
 #
 # The app has no reflection-based serialisation and no network layer, so the
 # default Android optimise rules cover almost everything. The entries below

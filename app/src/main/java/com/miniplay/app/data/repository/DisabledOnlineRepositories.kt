@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 
 /**
- * v1 no-op implementations of the online contracts. MiniPlay ships fully offline,
+ * v1 no-op implementations of the online contracts. GameWePlay ships fully offline,
  * so each of these reports "disabled" and does nothing. When a backend is added,
  * these are the only classes that change — games and UI already code to the
  * interfaces.

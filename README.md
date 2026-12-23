@@ -1,8 +1,8 @@
-# 🎮 MiniPlay — All Games in One App
+# 🎮 GameWePlay — All Games in One App
 
 **Play. Challenge. Repeat.**
 
-MiniPlay is a modern, offline-first casual gaming hub for Android: seven polished
+GameWePlay is a modern, offline-first casual gaming hub for Android: seven polished
 mini-games behind one beautiful Material 3 dashboard, built to a production bar
 with Clean Architecture, a centralized design system, and a game abstraction that
 makes adding the eighth game a one-file change.

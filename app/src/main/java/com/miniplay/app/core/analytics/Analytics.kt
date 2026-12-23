@@ -5,7 +5,7 @@ import com.miniplay.app.BuildConfig
 
 /**
  * Local analytics abstraction. v1 only logs to Logcat in debug builds — nothing
- * leaves the device (MiniPlay is offline). A real sink (Firebase, etc.) can
+ * leaves the device (GameWePlay is offline). A real sink (Firebase, etc.) can
  * replace [LogcatAnalytics] behind this interface later.
  */
 interface Analytics {

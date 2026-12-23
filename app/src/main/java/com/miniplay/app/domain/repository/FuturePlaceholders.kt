@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * Forward-looking contracts for online features. They are intentionally defined
- * but NOT wired into the app in v1 — MiniPlay is fully offline. No-op
+ * but NOT wired into the app in v1 — GameWePlay is fully offline. No-op
  * implementations live in `data.repository.DisabledOnlineRepositories`, so the
  * day a backend arrives it can be swapped in behind these same interfaces
  * without touching the games or the UI.

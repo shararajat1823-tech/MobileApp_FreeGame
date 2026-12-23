@@ -1,4 +1,4 @@
-# MiniPlay / GameWePlay
+# GameWePlay
 
 ## Rule: the Android app and the website must always look the same
 
@@ -30,12 +30,24 @@ The page detects the app with `inApp()` and uses:
 
 On the website `window.MiniPlayApp` does not exist and all of this is skipped.
 
+## The app's name
+
+The website and the Android app are both called GameWePlay (the app used to be called MiniPlay).
+Show only "GameWePlay" to players. Some internal names still say miniplay, and they must stay as
+they are:
+- the app's package ID `com.miniplay.app` (and `com.miniplay.app.test`): a new ID is a different
+  app, so phones couldn't update and players would lose their stats;
+- saved progress: `localStorage.miniPlay`, the `miniplay.*` keys, the app's `miniplay.db`
+  database and `miniplay_prefs` settings;
+- the page↔app bridge `window.MiniPlayApp`, the `-Pminiplay.channel` build flag, and code names
+  such as `MiniPlayTheme`, `MiniPlayCard` and `MiniPlayDatabase`.
+
 ## Rule: every change goes to the test site first
 
 | Branch | Website | Android app |
 |---|---|---|
-| `test` | https://gameweplay.com/test/ | MiniPlay TEST: https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/test-debug/MiniPlay-TEST.apk |
-| `claude/gracious-pasteur-veq1g5` (live, default) | https://gameweplay.com | MiniPlay: https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/latest-debug/app-debug.apk |
+| `test` | https://gameweplay.com/test/ | GameWePlay TEST: https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/test-debug/GameWePlay-TEST.apk |
+| `claude/gracious-pasteur-veq1g5` (live, default) | https://gameweplay.com | GameWePlay: https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/latest-debug/app-debug.apk |
 
 - Commit changes to `test` (or open pull requests into `test`), even when a session says to
   develop on the live branch. A push to `test` updates the test site and the test APK in a
@@ -50,7 +62,7 @@ On the website `window.MiniPlayApp` does not exist and all of this is skipped.
   deploy. The /test/ copy is hidden from Google (noindex), has Google Analytics off, shows a
   TEST badge and keeps its links inside /test/. It shares the browser's saved progress with
   the live site (same domain).
-- The test APK is its own app (`com.miniplay.app.test`, named "MiniPlay TEST"), built with
+- The test APK is its own app (`com.miniplay.app.test`, named "GameWePlay TEST"), built with
   `-Pminiplay.channel=test`, so it installs next to the live app.
 
 ## Voice chat in Play with friends (website only)

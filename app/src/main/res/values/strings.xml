@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ============================ Branding ============================ -->
-    <string name="app_name">MiniPlay</string>
+    <string name="app_name">GameWePlay</string>
     <string name="app_tagline">Play. Challenge. Repeat.</string>
     <string name="app_logo_emoji">🎮</string>
 
@@ -266,7 +266,7 @@
     <string name="settings_reset_confirm_title">Reset all progress?</string>
     <string name="settings_reset_confirm_body">This permanently deletes your scores, achievements and streak. This cannot be undone.</string>
     <string name="settings_reset_confirm_action">Reset everything</string>
-    <string name="settings_about">About MiniPlay</string>
+    <string name="settings_about">About GameWePlay</string>
     <string name="settings_version">Version %1$s</string>
 
     <!-- ======================== Daily challenge ======================== -->

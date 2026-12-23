@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!--
-      MiniPlay is fully offline: no INTERNET permission is requested.
+      GameWePlay is fully offline: no INTERNET permission is requested.
       VIBRATE backs the HapticManager; it is a normal permission and needs no
       runtime request.
     -->

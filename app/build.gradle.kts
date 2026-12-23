@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// CI builds the `test` branch with -Pminiplay.channel=test. That APK is "MiniPlay TEST"
+// CI builds the `test` branch with -Pminiplay.channel=test. That APK is "GameWePlay TEST"
 // (com.miniplay.app.test), so it installs next to the live app instead of replacing it.
 val testChannel = providers.gradleProperty("miniplay.channel").orNull == "test"
 
@@ -67,7 +67,7 @@ android {
     }
 
     if (testChannel) {
-        // Renames the test APK to "MiniPlay TEST" (overrides app_name).
+        // Renames the test APK to "GameWePlay TEST" (overrides app_name).
         sourceSets.getByName("debug").res.srcDir("channels/test/res")
     }
 

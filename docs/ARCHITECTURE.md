@@ -1,6 +1,6 @@
 # Architecture
 
-MiniPlay follows **Clean Architecture + MVVM**, with a strict dependency rule:
+GameWePlay follows **Clean Architecture + MVVM**, with a strict dependency rule:
 `presentation → domain ← data`. The `domain` layer is pure Kotlin and never
 depends on Android, Compose, Room or DataStore.
 

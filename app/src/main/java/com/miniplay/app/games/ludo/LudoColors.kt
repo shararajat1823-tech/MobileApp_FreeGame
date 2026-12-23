@@ -3,7 +3,7 @@ package com.miniplay.app.games.ludo
 import androidx.compose.ui.graphics.Color
 
 /**
- * Ludo palette, matched to the standalone web MiniPlay Ludo: a light indigo/gold
+ * Ludo palette, matched to the standalone web GameWePlay Ludo: a light indigo/gold
  * theme with the web's four player hues and a raised navy board frame.
  */
 object LudoColors {

@@ -2226,7 +2226,7 @@ let leaveGame
 function reset(){stopMusic();leaveGame?.();leaveGame=null;timers.forEach(clearTimeout);timers=[];document.onvisibilitychange=null;ended=false}
 function later(fn,t){timers.push(setTimeout(()=>{if(!ended)fn()},t))}
 function btn(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(parent!==area||!ended)action()};parent.append(b);return b}
-/* Android app bridge: when the page runs inside the MiniPlay app, home goes back to the app and results are saved there. */
+/* Android app bridge: when the page runs inside the GameWePlay app, home goes back to the app and results are saved there. */
 const inApp=()=>!!window.MiniPlayApp
 function appResult(o){try{if(inApp())MiniPlayApp.result(JSON.stringify(Object.assign({game:current},o)))}catch{}}
 // The game illustrations are deliberately static and contain no score or button text.

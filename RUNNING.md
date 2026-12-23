@@ -1,4 +1,4 @@
-# Running & Testing MiniPlay
+# Running & Testing GameWePlay
 
 Two ways to see the app: **on a phone** (fastest, no PC setup) or **on a PC**
 (Android Studio — needed if you want to edit, debug, or run without a phone).
@@ -15,7 +15,7 @@ stable link:
 1. Open that link in your phone's browser → it downloads `app-debug.apk`.
 2. Tap the downloaded file to install. If Android warns about "unknown
    sources", allow it for your browser/Files app, then install.
-3. Open **MiniPlay** and play. Installing a newer build over the top keeps
+3. Open **GameWePlay** and play. Installing a newer build over the top keeps
    your saved scores and stats.
 
 This is the best way to judge touch controls, animation smoothness and feel.
