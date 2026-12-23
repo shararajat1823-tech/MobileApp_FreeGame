@@ -371,6 +371,10 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  function receiveHost(conn,msg){
   const seat=members.findIndex(m=>m.conn===conn)
   if(seat<1)return admit(conn,msg)
+  // A retried request must only resend this seat's lobby, never add another player.
+  if(!playing&&msg.t==='join'&&msg.key===members[seat].key){
+   return write(conn,{t:'lobby',names:members.map(m=>m.name),seat})
+  }
   if(msg.t==='leave'){
    if(playing)return fail('A player left the room.')
    lost(conn);conn.close();return
@@ -386,7 +390,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
    const a=msg.names
    if(!Array.isArray(a)||a.length<2||a.length>limit||!a.every(n=>clean(n)&&clean(n)===n)||
       !Number.isInteger(msg.seat)||msg.seat<1||msg.seat>=a.length)return fail('Invalid room.')
-   clearTimeout(deadline);dialAttempts=0;link.accepted=true
+   clearTimeout(deadline);clearTimeout(link.retryJoin);dialAttempts=0;link.accepted=true
    if(!net.seat)lobby()
    list(a,msg.seat)
    if(voice)write(link,{t:'v',k:'hi',v:voice.id})
@@ -419,7 +423,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
    if(host)receiveHost(conn,msg)
    else receiveGuest(msg)
   })
-  const ended=e=>{clearTimeout(auth);lost(conn,e?.code)}
+  const ended=e=>{clearTimeout(auth);clearTimeout(conn.retryJoin);lost(conn,e?.code)}
   conn.on('close',ended)
   conn.on('error',ended)
  }
@@ -435,7 +439,12 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
    if(closed||link!==conn)return conn.close()
    sawRoom=true;missingRoom=false
    if(!playing)one('.message').textContent='Room found. Waiting for the host to respond…'
-   write(conn,{t:'join',code,slug,key,name,round:net.round,next:playing?seq+queue.length:0})
+   const join={t:'join',code,slug,key,name,round:net.round,next:playing?seq+queue.length:0}
+   write(conn,join)
+   // Retry once on the same channel, keeping its place in the host's queue.
+   if(!playing)conn.retryJoin=setTimeout(()=>{
+    if(!closed&&link===conn&&!conn.accepted&&!playing)write(conn,join)
+   },3500)
   })
  }
  function joinDeadline(){

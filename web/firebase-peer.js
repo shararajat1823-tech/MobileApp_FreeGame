@@ -24,13 +24,8 @@ export function loadFirebasePeer(){
   // A separate identity per tab lets guests on the same device test together,
   // and retains the same identity throughout a network reconnection.
   const auth=existing?authSDK.getAuth(app):authSDK.initializeAuth(app,{persistence:authSDK.inMemoryPersistence})
-  // Start opening the database during sign-in, only after the player submits.
-  const db=dbSDK.getDatabase(app)
-  const stop=dbSDK.onValue(dbSDK.ref(db,'.info/connected'),()=>{})
-  try{
-   const user=auth.currentUser||(await authSDK.signInAnonymously(auth)).user
-   return makeFirebasePeer(dbSDK,db,user.uid)
-  }finally{stop()}
+  const user=auth.currentUser||(await authSDK.signInAnonymously(auth)).user
+  return makeFirebasePeer(dbSDK,dbSDK.getDatabase(app),user.uid)
  })().catch(e=>{loading=null;throw e})
  return loading
 }

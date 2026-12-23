@@ -42,7 +42,11 @@ const server=http.createServer((req,res)=>{
    await guest.locator('#friends input').first().fill('Test Guest')
    const joinAt=Date.now()
    await guest.locator('#friends .submit').click()
-   await guest.locator('#friends .roster').waitFor({timeout:10000})
+   try{await guest.locator('#friends .roster').waitFor({timeout:10000})}
+   catch(e){
+    for(const p of [host,guest])console.log(slug,'lobby status:',await p.locator('#friends .message').allTextContents())
+    throw e
+   }
    console.log('Guest joined in',Date.now()-joinAt,'ms')
    await host.getByText('Test Guest',{exact:true}).waitFor({timeout:15000})
    if(slug==='ludo'){
