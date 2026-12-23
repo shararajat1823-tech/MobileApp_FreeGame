@@ -99,3 +99,17 @@ The owner wants players to use the web app for now: the website installed with "
   string of at most 4096 characters).
 - Tests: `node --test tests/web/voice-codec.test.mjs` and `node tests/web/voice-browser.test.cjs`
   (fake microphones and the in-memory Firebase in `tests/web/support/fake-firebase.cjs`).
+
+## Ludo turn clock and the end of a match
+
+- Each Ludo turn has 30 seconds to roll and 30 more to choose a pawn (`turnTime` in
+  `web/index.html`), then the turn passes to the next player. A ring around the player's face
+  counts down. The pause and help sheets stop the clock; in a friend room it stops while a
+  player reconnects.
+- In a friend room only the host's clock passes a turn: `net.pass()` in `web/friends.js` sends a
+  step with the value `net.PASS` (-1), so every board passes the same turn. Guests can't send it.
+- A Ludo match ends when only one player is still racing. That player takes the last place.
+- Every dice game (Ludo, Snakes & Ladders) shows the die first with the player's name under it,
+  and the die takes the colour of the player whose turn it is.
+- Test: `node tests/web/ludo-turns-browser.test.cjs` (the in-memory Firebase, with a 3 second
+  clock). The CI checks of the clock and the ending are in `tests/web/gameplay-interactions.test.js`.

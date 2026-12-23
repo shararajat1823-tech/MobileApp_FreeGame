@@ -7,6 +7,8 @@ const token=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>alphabet[
 const clean=name=>typeof name==='string'?name.replace(/[<>\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,16):''
 const validCode=code=>code.length===12&&[...code].every(c=>alphabet.includes(c))
 const validVoiceId=id=>typeof id==='string'&&/^[A-Z2-9]{10}$/.test(id)
+// A step with this value means the player ran out of time and the turn passes.
+const PASS=-1
 
 export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  if(slug!=='ludo'&&slug!=='snakes-and-ladders')throw Error('Unsupported game')
@@ -17,7 +19,8 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  let prompt,seq,grant,queue,request,history=[],members=[],heartbeat,deadline,retry,notice
  let confirmation,FirebasePeer,signalTimer,signalFailures=0,dialAttempts=0,voice,voiceLoading=false
  const key=token(24),again=new Set()
- const net={seat:0,names:[],round:0,turn,send,info,again:rematch,finish(){
+ // held: the room is waiting for a player to reconnect, so nobody can play.
+ const net={seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting,info,again:rematch,finish(){
   finished=true;prompt=null;hideNotice()
  }}
  const one=s=>page.querySelector(s)
@@ -282,6 +285,15 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
   history.push(step);broadcast(step)
   apply(value)
  }
+ // Only the host's clock ends a turn, so every board passes the same turn.
+ // Returns false while the room can't take a step, so the game can try again.
+ function pass(){
+  if(!host||closed||finished||waiting||!prompt)return false
+  const step={t:'step',round:net.round,seq,value:PASS}
+  history.push(step);broadcast(step)
+  apply(PASS)
+  return true
+ }
  function apply(value){
   const action=prompt.apply
   prompt=null;request=null;seq++
@@ -291,7 +303,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
   if(!prompt||closed||waiting)return
   if(queue.length){
    const {value}=queue.shift()
-   if(prompt.choices===null?!(Number.isInteger(value)&&value>=1&&value<=6):!prompt.choices.includes(value))
+   if(value!==PASS&&(prompt.choices===null?!(Number.isInteger(value)&&value>=1&&value<=6):!prompt.choices.includes(value)))
     return fail('The boards are out of sync.')
    apply(value)
   }else if(request&&grant===seq){

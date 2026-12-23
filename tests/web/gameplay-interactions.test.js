@@ -597,6 +597,10 @@ const server=http.createServer((req,res)=>{
   await open(10,'#climb .play')
   await intro('climb')
   await page.locator('#climb .play').tap()
+  // The die comes first, in the colour of the player whose turn it is, and their name follows it.
+  const [climbDie,climbName]=await Promise.all([page.locator('#climb .pad').boundingBox(),page.locator('#climb .turn').boundingBox()])
+  assert(climbName.y>=climbDie.y+climbDie.height-1,'Snakes & Ladders shows the die before the name')
+  assert.equal(await page.locator('#climb .pad canvas').getAttribute('data-color'),'0')
   await page.locator('#climb .pad').tap()
   await hear('climb')
   await open(0,'#ludo .start')
@@ -605,7 +609,12 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#ludo .top .seat b').textContent(),'Computer')
   assert.equal(await page.locator('#ludo .bottom .seat b').textContent(),'You')
   const surface=await page.locator('#ludo .board').boundingBox()
-  assert((await page.locator('#ludo .bottom .die').boundingBox()).y>=surface.y+surface.height)
+  // Against the Computer too, one die sits below the board in the player's colour, and the name follows it.
+  assert.equal(await page.locator('#ludo .die').count(),1)
+  const [cpuDie,cpuName]=await Promise.all([page.locator('#ludo .pad .die').boundingBox(),page.locator('#ludo .turn b').boundingBox()])
+  assert(cpuDie.y>=surface.y+surface.height)
+  assert(cpuName.y>=cpuDie.y+cpuDie.height-1,'Ludo shows the die before the name')
+  assert.equal(await page.locator('#ludo .pad .die canvas').getAttribute('data-color'),'3')
   const human=await page.locator('#ludo .yard[aria-label^="Blue"]').all()
   assert.equal(human.length,4)
   for(const pawn of human)assert((await pawn.boundingBox()).y>surface.y+surface.height/2)
@@ -627,6 +636,50 @@ const server=http.createServer((req,res)=>{
   const choices=page.locator('#ludo .pawn.choice');if(await choices.count())await choices.first().click()
   await page.waitForFunction(()=>JSON.parse(localStorage['ludo.match.v1']).pieces[0].some(x=>x>=0),null,{timeout:6000})
   console.log('Ludo six-roll and pawn entry passed')
+  // Ludo turn clock: 30 seconds to roll. The pause sheet stops it. Then the turn passes.
+  {
+   const timed=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
+   const p=await timed.newPage();p.on('pageerror',e=>errors.push(e.message));await p.route('https://**/*',r=>r.abort())
+   await p.clock.install()
+   await p.goto(url+'/#ludo')
+   await p.locator('#ludo .start').click()
+   await p.locator('#ludo .pad .die:enabled').waitFor()
+   assert.equal(await p.locator('#ludo .seat.timed b').textContent(),'You')
+   await p.clock.fastForward(15000)
+   await p.locator('#ludo .pause').click()
+   await p.clock.fastForward(60000)
+   await p.getByRole('button',{name:'Resume',exact:true}).click()
+   assert.equal(await p.locator('#ludo .turn .left').textContent(),'','15 seconds are left after the pause')
+   await p.clock.fastForward(5500)
+   await p.locator('#ludo .seat.hurry').waitFor()
+   assert.match(await p.locator('#ludo .turn .left').textContent(),/^(9|10)s$/)
+   await p.clock.fastForward(10000)
+   await p.locator('#ludo .turn').getByText('Time’s up!').waitFor()
+   assert.equal(await p.locator('#ludo .turn small').textContent(),'Turn passed')
+   await p.locator('#ludo .seat.active b',{hasText:'Computer'}).waitFor()
+   assert.equal(await p.locator('#ludo .pad .die canvas').getAttribute('data-color'),'1','The die turns green for the Computer')
+   assert.equal(await p.locator('#ludo .seat.timed').count(),0,'The Computer has no clock')
+   console.log('Ludo turn clock, pause and pass passed')
+   // When only one player is still racing, the match ends with everyone's places.
+   // Leave the Computer match first, so it can't save over the new one.
+   await p.evaluate(()=>{location.hash=''})
+   await p.locator('main .list').waitFor()
+   await p.evaluate(()=>{
+    localStorage.setItem('ludo.match.v1',JSON.stringify({mode:2,first:3,difficulty:1,playerNames:['Ann','Ben','Cy'],pieces:[[56,56,56,55],[56,56,56,55],[2,-1,-1,-1]],misses:[-1,-1,-1],turn:0,sixes:0,die:0,pending:-1,startedAt:Date.now()}))
+    location.hash='#ludo'
+   })
+   await p.getByRole('button',{name:'Resume',exact:true}).click()
+   for(const name of ['Ann','Ben']){
+    await p.locator('#ludo .seat.active b',{hasText:name}).waitFor()
+    await p.evaluate(()=>{Math.random=()=>0})
+    await p.locator('#ludo .pad .die:enabled').click()
+   }
+   await p.locator('#gwr-title').waitFor()
+   assert.equal(await p.locator('#gwr-title').innerText(),'Ann wins!')
+   assert.deepEqual(await p.locator('.standings bdi').allTextContents(),['Ann','Ben','Cy'])
+   await timed.close()
+   console.log('Ludo ends when only one player is left')
+  }
   if(webAudio){
    const intros=await page.evaluate(()=>tracks.filter(t=>t.seconds>=2.3))
    assert.equal(new Set(intros.map(t=>t.signature)).size,11,'Each game since the Arrow Escape reload has a distinct intro')

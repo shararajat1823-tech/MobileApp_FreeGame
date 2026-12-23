@@ -122,6 +122,21 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .seat .portrait{padding:2px;border:3px solid var(--hue);background:#fff;background:color-mix(in srgb,var(--hue) 24%,white)}
 #ludo .active .portrait{border-color:var(--indigo);animation:turnRing 1.8s ease-in-out infinite}
 @keyframes turnRing{50%{box-shadow:0 0 0 3px #4f46e529}}
+/* Turn clock: the ring around the face of the player whose turn it is runs down over 30 seconds. */
+@property --time{syntax:'<number>';inherits:true;initial-value:1}
+#ludo .clock{position:relative;display:grid;flex:none;border-radius:50%}
+#ludo .timed .clock:after{
+ content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:conic-gradient(var(--ring,var(--hue)) calc(var(--time,1) * 360deg),#dde2ec 0);
+ -webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 calc(100% - 3.5px));
+ mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 calc(100% - 3.5px));
+ transition:--time .25s linear
+}
+#ludo .hurry{--ring:#e0304b}
+#ludo .hurry .clock:after{animation:clockHurry .5s ease-in-out infinite alternate}
+@keyframes clockHurry{to{opacity:.45}}
+#ludo .turn .left{margin-left:7px;color:#d42a45;font-style:normal;font-variant-numeric:tabular-nums}
+#ludo .turn .left:empty{display:none}
 #ludo .seat>div{min-width:0}
 #ludo .seat b,#ludo .turn bdi,#ludo .resume small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ludo .seat b{font-size:14px;line-height:1.25}
@@ -417,7 +432,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #ludo .display{display:block;align-self:stretch;grid-row:2/span 2}
 }
 @supports not (height:1cqh){#ludo .display{display:none}}
-@media(prefers-reduced-motion:reduce){#ludo *,#ludo *:before{animation:none!important;transition:none!important}#ludo .spark{display:none}}
+@media(prefers-reduced-motion:reduce){#ludo *,#ludo *:before,#ludo *:after{animation:none!important;transition:none!important}#ludo .spark{display:none}}
 /* 2048 */
 #tiles{
  position:fixed;inset:0;overflow:auto;background:#f8f9ff;color:#22294d;
@@ -1516,12 +1531,15 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #climb .onboard img{height:100%;width:100%;filter:drop-shadow(1px 3px 2px #20264049)}
 #climb .dazed::after{content:'× ×';color:white;position:absolute;inset:5% 0 auto;font:bold 9px Arial;text-shadow:0 1px 2px #331220}
 #climb .dazed::before{content:'✦ ★ ✦';position:absolute;bottom:95%;left:-60%;width:220%;font-size:11px;color:#ffda24;text-shadow:0 1px 2px #a45500}
-#climb .actions{--die:clamp(54px,8.55dvh,72px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:calc(var(--die) + 23px);text-align:center;font:700 clamp(13px,4.1vw,16px)/1.15 Arial,sans-serif;letter-spacing:-.35px}
-#climb .turn{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 9px}
+/* The die comes first, centred, with the player's name and the hint below it. */
+#climb .actions{--die:clamp(54px,8.55dvh,72px);display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:var(--die) auto;align-items:center;align-content:center;column-gap:10px;row-gap:6px;min-height:calc(var(--die) + 23px);padding-bottom:8px;text-align:center;font:700 clamp(13px,4.1vw,16px)/1.15 Arial,sans-serif;letter-spacing:-.35px}
+#climb .turn{grid-area:2/2;display:flex;align-items:center;justify-content:flex-end;gap:8px}
 #climb .turn::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--pale)}
 #climb .turn bdi{min-width:0;overflow-wrap:anywhere}
-#climb .hint{color:#6654bd;padding:0 5px}
-#climb .pad{width:var(--die);height:var(--die);padding:1px;border:1px solid #dcd4fa;border-radius:32%;background:#f2efff;box-shadow:0 4px 0 #e4ddfb,0 6px 15px #5247911a}
+#climb .hint{grid-area:2/3;justify-self:start;color:#6654bd;text-align:left}
+#climb .hint:empty{display:none}
+#climb .pad{grid-area:1/2/2/4;justify-self:center;width:var(--die);height:var(--die);padding:1px;border:1px solid #dcd4fa;border-radius:32%;background:#f2efff;box-shadow:0 4px 0 #e4ddfb,0 6px 15px #5247911a}
+#climb .pad{border-color:color-mix(in srgb,var(--c) 30%,white);background:var(--pale);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 20%,white),0 6px 15px #5247911a}
 #climb .pad:disabled{filter:saturate(.7);box-shadow:inset 0 1px white;cursor:wait}
 #climb .pad canvas{width:100%;height:100%;pointer-events:none}
 #climb .climb-fallback{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
@@ -1535,7 +1553,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #climb .players{row-gap:3px}
  #climb .many .player{height:24px;font-size:13px}
  #climb .many .player .token{--h:21px;width:16px}
- #climb .actions{height:calc(var(--die) + 14px);font-size:14px}
+ #climb .actions{--die:clamp(46px,7.6dvh,64px);min-height:calc(var(--die) + 19px);row-gap:2px;padding-bottom:3px;font-size:13px}
 }
 @media(min-aspect-ratio:4/3) and (max-height:680px){
  #climb .match{max-width:920px;grid-template-columns:minmax(0,1fr) min(41%,320px);grid-template-rows:auto auto;align-content:center;align-items:center;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
@@ -1545,7 +1563,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #climb .match .sound{grid-column:3}
  #climb .match .players{gap:4px;padding:0}
  #climb .match .player{font-size:12px;gap:4px;padding:0 4px}
- #climb .match .actions{grid-area:2/2;align-self:start;grid-template-columns:1fr auto 1fr;font-size:13px}
+ #climb .match .actions{grid-area:2/2;align-self:start;font-size:13px}
 }
 /* Consistent dialogs, pause/resume and static match results. */
 #climb dialog{position:fixed;width:min(92%,410px);max-height:calc(100dvh - 24px);padding:20px;border:1px solid #e5e7ef;border-radius:23px;color:var(--ink);background:#fff;text-align:center;box-shadow:0 20px 85px #14213b38;overflow:auto;margin:auto}
@@ -7584,8 +7602,8 @@ function snakesAndLadders(net){
     <canvas class="fx" width="1000" height="${climbHeight}"></canvas>
    </div></div>
    <div class="actions">
-    <div class="turn"><bdi></bdi></div>
     <button class="pad" aria-label="Roll die" title="Tap to roll the die" disabled><canvas aria-hidden="true"></canvas></button>
+    <div class="turn"><bdi></bdi></div>
     <div class="hint" role="status"></div>
    </div>`)
   const track=find('.track'),hint=find('.hint'),pad=find('.pad'),cube=pad.firstChild,box=find('dialog')
@@ -7662,9 +7680,11 @@ function snakesAndLadders(net){
     if(group.length===1)place(i,x,y)
     else place(i,x-28+j%2*48,y+(group.length>2?Math.floor(j/2)*57-30:0),group.length>2?.5:.6)
    })
-   const p=a[s.turn]
-   turn.style.cssText=paint(p.color)
+   const p=a[s.turn],k=palette[p.color][1]
+   turn.style.cssText=pad.style.cssText=paint(p.color)
    turn.lastChild.textContent=s.cpu&&!s.turn?'Your turn':p.name+'’s turn'
+   // As in Ludo, the die takes the colour of the player whose turn it is.
+   cube.dataset.tint=ludoHues[k];cube.dataset.color=k
   }
   // A roll remains pending until travel ends. Visual failures are skipped,
   // and detached matches resolve without writing over a newer match.
@@ -7794,6 +7814,8 @@ function snakesAndLadders(net){
   async function ready(extra=false){
    if(!active()||over)return
    sync();busy=false
+   // Show the last roll in the new player's colour.
+   if(!cube.hidden)try{ludoDie(cube,+pad.dataset.value||5)}catch{}
    if(computer()){
     pad.disabled=true
     hint.textContent='Computer is rolling…'
@@ -7873,6 +7895,8 @@ function ludoRoll(misses,random=Math.random){
 // Player 1 is always Blue (colour 3). The others follow clockwise; with two players they sit opposite.
 // Older saves name another starting colour. They resume in this order, which plays the same.
 const ludoFirst=3
+// Each Ludo colour's die: red, green, yellow and blue. Snakes & Ladders uses them too.
+const ludoHues=['#E74A6C','#23B26D','#F5B921','#2F6FE4']
 function ludoColors(count){
  return range(count).map(t=>(ludoFirst+t*(count===2?2:1))%4)
 }
@@ -8052,14 +8076,14 @@ function ludo(match,net){
   // The opening plays as the game opens, over the lobby.
   return music.intro(null,{players:playerColors()})
  }
- root.classList.add('match')
- root.classList.toggle('race',!!mode)
+ root.classList.add('match','race')
  const players=playerColors()
  const pieces=match.pieces||players.map(()=>[-1,-1,-1,-1])
  const order=match.order||[],rank=['1st','2nd','3rd','4th']
  const misses=match.misses||pieces.map((row,t)=>row.some(v=>v>=0)||match.turn===t&&match.die===6?-1:0)
  const nextDie=()=>ludoRoll(misses[turn])
- const offerRoll=()=>net?.turn(turn,null,roll,nextDie)
+ // A room sends PASS when the player's time ran out. Every board then passes the same turn.
+ const offerRoll=()=>{net?.turn(turn,null,v=>v===net.PASS?timeUp():roll(v),nextDie);startClock()}
  const bot=()=>!mode&&turn===1,label=t=>mode?playerNames[t]||names[players[t]]:t?'Computer':'You'
  const mine=()=>!net||net.seat===turn
  const personal=()=>net?mine():!mode&&!bot()
@@ -8080,10 +8104,10 @@ function ludo(match,net){
   <div class="seats bottom"></div>
   <div class="pad">
    <button class="icon pause" aria-label="Pause">${icon('pause')}</button>
-   <div class="turn" role="status" aria-atomic="true"><b><bdi></bdi><span></span></b><small></small></div>
+   <div class="turn" role="status" aria-atomic="true"><b><bdi></bdi><span></span><i class="left" aria-hidden="true"></i></b><small></small></div>
    <button class="icon help" aria-label="How to play">${icon('help')}</button>
   </div>`)
- const board=find('.board'),status=find('.turn')
+ const board=find('.board'),status=find('.turn'),secondsLeft=status.querySelector('.left')
  const captureMs=2000
  const ninja=new Image()
  if(!reduced)ninja.src='./ninja.png'
@@ -8102,10 +8126,11 @@ function ludo(match,net){
  else document.onvisibilitychange=()=>{if(document.hidden&&phase!=='won')pause()}
  find('.help').onclick=()=>{
   sheetTitle('How to play')
-  sheet.insertAdjacentHTML('beforeend',`<p>Tap the glowing die${mode?' below the board when it matches your colour':' beside your name'}. Your first 6 comes on roll 3, 4, 5 or 6. Roll a 6 to enter. If only one pawn can move, it moves automatically. Otherwise, tap a glowing pawn to choose. A dashed outline marks a single possible destination.</p>
+  sheet.insertAdjacentHTML('beforeend',`<p>Tap the glowing die below the board${mode?' when it matches your colour':''}. Your first 6 comes on roll 3, 4, 5 or 6. Roll a 6 to enter. If only one pawn can move, it moves automatically. Otherwise, tap a glowing pawn to choose. A dashed outline marks a single possible destination.</p>
   <p>Follow the track clockwise. Land on a rival to send them back. Stars protect everyone.</p>
   <p>Rolling a 6, capturing or reaching home earns another roll. Three sixes in a row lose the turn.</p>
-  <p>Bring all four pawns to the crown with exact rolls to win.${mode?' Play continues until everyone has finished.':''}</p>`)
+  <p>You have 30 seconds to roll, and 30 more to choose a pawn. Then the turn passes to the next player.</p>
+  <p>Bring all four pawns to the crown with exact rolls to win.${mode?' The match ends when only one player is still racing.':''}</p>`)
   btn(sheet,'Got it',()=>sheet.close()).className='gold'
  }
  const seats=players.map((k,t)=>{
@@ -8113,14 +8138,14 @@ function ludo(match,net){
   seat.className='seat'+(k===1||k===2?' right':'')
   seat.dataset.seat=t
   seat.style.setProperty('--hue',colors[k][1])
-  seat.innerHTML=ludoAvatar(k,!mode&&t===1)+'<div><b dir="auto"></b><div class="place-label"></div><div class="progress"><i></i><i></i><i></i><i></i></div></div>'
+  seat.innerHTML='<span class="clock">'+ludoAvatar(k,!mode&&t===1)+'</span><div><b dir="auto"></b><div class="place-label"></div><div class="progress"><i></i><i></i><i></i><i></i></div></div>'
   seat.querySelector('b').textContent=net&&net.seat===t?'You':label(t)
   if(net)seat.title=label(t)+' · '+names[k]
   const row=find(k<2?'.top':'.bottom')
   if(k===3||k===0)row.prepend(seat);else row.append(seat)
   return {seat,placeLabel:seat.querySelector('.place-label'),progress:seat.querySelector('.progress')}
  })
- const dice=btn(mode?find('.pad'):seats[turn].seat,'',()=>{if(net){unlock();net.send()}else if(!bot())roll()})
+ const dice=btn(find('.pad'),'',()=>{if(net){unlock();net.send()}else if(!bot())roll()})
  dice.className='die';dice.innerHTML='<canvas aria-hidden="true"></canvas>'
  const cube=dice.firstChild
  if(!players.includes(0))find('.top').style.justifyContent='flex-end'
@@ -8162,11 +8187,10 @@ function ludo(match,net){
  // Fan out pawns sharing a square. Every pawn keeps its own move handler.
  function draw(moving=-1){
   const stacks=new Map(),ready=phase==='ready'&&!bot()&&mine()
-  if(mode){
-   cube.dataset.tint=colors[players[turn]][1]
-   cube.dataset.color=players[turn]
-   dice.style.setProperty('--hue',cube.dataset.tint)
-  }else if(dice.parentNode!==seats[turn].seat)seats[turn].seat.append(dice)
+  // The die always takes the home colour of the player whose turn it is.
+  cube.dataset.tint=colors[players[turn]][1]
+  cube.dataset.color=players[turn]
+  dice.style.setProperty('--hue',cube.dataset.tint)
   dice.disabled=!ready
   dice.setAttribute('aria-label',label(turn)+(ready?' · Roll dice':die?' rolled a '+die:' · Die'))
   if(phase==='ready')ludoDie(cube,5)
@@ -8298,11 +8322,59 @@ function ludo(match,net){
   }
   else{
    if(mine())markLanding()
-   net?.turn(turn,legal,move)
+   net?.turn(turn,legal,v=>v===net.PASS?timeUp():move(v))
+   startClock()
   }
+ }
+ // Each player has 30 seconds to roll, then 30 to choose a pawn. The ring around
+ // their face runs down, and in a room only the host's clock passes the turn.
+ const turnTime=30000
+ let clockLeft=0,clockAt=0,clockTimer=0
+ function startClock(){
+  stopClock()
+  if(bot()||phase!=='ready'&&phase!=='choose')return
+  clockLeft=turnTime;clockAt=performance.now()
+  seats[turn].seat.classList.add('timed')
+  tickClock()
+ }
+ function stopClock(){
+  clearTimeout(clockTimer);clockTimer=0
+  for(const {seat} of seats){seat.classList.remove('timed','hurry');seat.style.removeProperty('--time')}
+  secondsLeft.textContent=''
+ }
+ function tickClock(){
+  if(!root.isConnected)return clearTimeout(clockTimer)
+  const now=performance.now()
+  // The pause and help sheets stop the clock in games on this device, and in a room
+  // it stops while a player reconnects, since nobody can play then.
+  if(!(net?net.held?.():sheet.open))clockLeft-=now-clockAt
+  clockAt=now
+  const seat=seats[turn].seat,hurry=clockLeft<=10000
+  seat.style.setProperty('--time',Math.max(0,clockLeft/turnTime).toFixed(4))
+  seat.classList.toggle('hurry',hurry)
+  secondsLeft.textContent=hurry&&clockLeft>0?Math.ceil(clockLeft/1000)+'s':''
+  if(clockLeft<=0)return expire()
+  clockTimer=setTimeout(tickClock,Math.min(250,clockLeft))
+ }
+ function expire(){
+  clockTimer=0
+  if(!net)return timeUp()
+  // A guest waits for the host's pass. The host retries while a player reconnects.
+  if(net.seat===0&&net.pass&&!net.pass())clockTimer=setTimeout(expire,1000)
+ }
+ function timeUp(){
+  stopClock()
+  if(phase!=='ready'&&phase!=='choose')return
+  board.querySelector('.landing')?.remove()
+  phase='waiting';legal=[]
+  message=personal()?{text:'Time’s up!',hint:'Turn passed'}:{...playerEvent(' ran out of time'),hint:'Turn passed'}
+  draw()
+  note(392,.2,262)
+  wait(()=>advance(false),900)
  }
  function roll(value){
   if(phase!=='ready'||(!net&&sheet.open))return
+  stopClock()
   if(!bot())unlock()
   phase='rolling';message=mode||bot()?playerEvent(' rolling…'):{text:'Rolling…'}
   die=net?value:nextDie()
@@ -8442,6 +8514,7 @@ function ludo(match,net){
 
  function move(i,auto=false){
   if(phase!==(auto?'waiting':'choose')||!legal.includes(i)||(!net&&sheet.open))return
+  stopClock()
   if(!auto)unlock()
   const k=players[turn],a=pieces[turn],from=a[i],v=destination(i)
   board.querySelector('.landing')?.remove()
@@ -8480,11 +8553,14 @@ function ludo(match,net){
   note(660);later(()=>note(830),110);later(()=>note(990),225)
   wait(()=>{
    ribbon.remove()
-   if(order.length===players.length)victory()
-   else advance(false)
+   if(order.length<players.length-1)return advance(false)
+   // Only one player is left racing. They take the last place and the match ends.
+   for(const t of range(players.length))if(!order.includes(t))order.push(t)
+   victory()
   },reduced?450:1600)
  }
  function victory(){
+  stopClock()
   appResult({score:1,won:mode?null:turn===0})
   if(mode)turn=order[0]
   phase='won';message=playerEvent(mode||bot()?' wins!':' win!');draw()

@@ -183,7 +183,8 @@ const errors=[]
     ludo=(match,net)=>original({...match,turn:2,pieces:Array.from({length:4},()=>[56,56,56,55])},net)
    })
   })
-  for(const i of [2,3,0,1])await roll(race,i,1,'#ludo .die')
+  // Once three players are home, the last one doesn't play on alone: the match ends.
+  for(const i of [2,3,0])await roll(race,i,1,'#ludo .die')
   for(const p of race){
    await p.locator('#gwr-title').waitFor()
    assert.equal(await p.locator('#gwr-title').innerText(),'Sam wins!')

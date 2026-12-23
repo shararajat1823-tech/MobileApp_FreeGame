@@ -101,6 +101,8 @@ async function runEngine(name,engine,base){
    await page.locator('#climb .pad').evaluate(b=>{b.click();b.click();b.click()})
    await completed(page,0,1,3,1)
    assert.equal((await saved(page)).players[0].rolls,1)
+   // The die now takes the second player's colour (Red, Blue, Green, Gold → Ludo colours 0, 3, 1, 2).
+   assert.equal(await page.locator('#climb .pad canvas').getAttribute('data-color'),String([0,3,1,2][fresh.players[1].color]))
    await page.locator('#climb .pause').click()
    assert.deepEqual(await page.locator('.standing bdi').allTextContents(),fresh.players.map(p=>p.name))
    assert.equal(await page.locator('.standing b,.meter').count(),0,'pause menu has no score counters')
