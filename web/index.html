@@ -743,7 +743,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ttt .pick select option{color:#14103a}
 #ttt .pick svg{position:absolute;pointer-events:none}
 #ttt .pick .ic{left:4px;width:20px;height:20px}#ttt .pick .dn{right:6px;width:16px;height:16px}
-#ttt .acts{width:var(--w);display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:9px}
+#ttt .acts{width:var(--w);display:grid;grid-template-columns:1.65fr 1fr;gap:9px}
 #ttt .acts button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:15px;font-size:15px;font-weight:800;padding:0 5px;white-space:nowrap;background:#ffffff0d;border:1px solid #ffffff22}
 #ttt .acts .new{background:#6952ee;border-color:#9380ff;box-shadow:0 5px 16px #3022a855}
 #ttt .acts svg{width:18px;height:18px}
@@ -790,8 +790,8 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ttt button:focus-visible,#ttt select:focus-visible{outline:2px solid #c9a8ff;outline-offset:2px}
 @media (max-width:1060px){
  #ttt nav,#ttt .left,#ttt .right{display:none}
- #ttt .wrap{--space:clamp(9px,2dvh,18px);max-width:540px;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "mid";gap:var(--space);padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
- #ttt .mid{--w:min(100%,max(220px,100dvh - 255px - 5 * var(--space) - env(safe-area-inset-top) - env(safe-area-inset-bottom)));gap:var(--space);padding-top:clamp(0px,calc(20dvh - 19vw - 60px),56px)}
+ #ttt .wrap{min-height:100dvh;grid-template-rows:auto 1fr;--space:clamp(9px,2dvh,18px);max-width:540px;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "mid";gap:var(--space);padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+ #ttt .mid{--w:min(100%,max(220px,100dvh - 255px - 5 * var(--space) - env(safe-area-inset-top) - env(safe-area-inset-bottom)));gap:var(--space);justify-content:center}
  #ttt .board{order:1;padding:calc(var(--w) * .04)}
  #ttt .acts{order:2}
  #ttt .pick{display:flex;order:3}
@@ -847,7 +847,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #mem .msg.pop{animation:memPop .35s ease-out}
 @keyframes memPop{from{transform:scale(.92);opacity:.6}}
 #mem .msg .em{font-size:20px}
-#mem .board{width:var(--bw);aspect-ratio:var(--c)/var(--r);padding:min(4%,18px);border-radius:28px;position:relative;
+#mem .board{width:var(--bw);aspect-ratio:var(--c)/var(--r);padding:min(2.5%,12px);border-radius:28px;position:relative;
  background:linear-gradient(160deg,#ffffff0d,#ffffff04);border:2px solid #9b7bff99;
  box-shadow:0 0 0 1px #ffffff0d inset,0 0 26px #7b4dff66,0 0 60px #5a3dff33,0 20px 44px #0008}
 #mem .cards{display:grid;width:100%;height:100%;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-template-rows:repeat(var(--r),minmax(0,1fr));gap:var(--gap,3.2%)}
@@ -937,7 +937,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #mine .glass{background:linear-gradient(160deg,#ffffff11,#ffffff05);border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff14,0 8px 22px #0005}
 #mine .top{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
 #mine .top button{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 18px 0 14px;border-radius:16px;font-size:17px;font-weight:750}
-#mine .top .retry{padding:0 18px}
+#mine .top .records{padding:0 18px}
 #mine h1{margin:0;font-size:clamp(24px,7vw,38px);font-weight:850;letter-spacing:-.6px;white-space:nowrap;min-width:0}
 #mine .sub{margin:-2px 0 0;min-height:0;color:#c9c4e8;font-size:15px}
 #mine .stats,#mine .foot,#mine .acts{width:min(100%,480px)}
@@ -1020,7 +1020,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #mine dialog button.plain{background:#ffffff14;border:1px solid #ffffff22}
 #mine button:focus-visible{outline:2px solid #c9a8ff;outline-offset:2px}
 @media (max-width:420px){
- #mine .top button{min-height:42px;font-size:15px;padding:0 13px 0 10px}#mine .top .retry{padding:0 14px}
+ #mine .top button{min-height:42px;font-size:15px;padding:0 13px 0 10px}#mine .top .records{padding:0 14px}
  #mine .stats{gap:7px}#mine .stats>div{gap:7px;padding:8px 4px}#mine .stats svg{width:24px;height:24px}#mine .stats b,#mine .foot b{font-size:19px}#mine small{font-size:11.5px}
  #mine .seg button{font-size:16px;min-height:42px}
  #mine .note{font-size:15px;min-height:40px}
@@ -1135,7 +1135,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 /* Full-screen focus mode: only the HUD and the arena, sized to fill the screen. */
 #bb.focus{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 #bb.focus .top,#bb.focus .sub,#bb.focus .acts,#bb.focus .foot{display:none}
-#bb.focus section{display:flex;width:100%;max-width:none;gap:6px;
+#bb.focus section{margin:0 auto;align-items:center;display:flex;width:100%;max-width:none;gap:6px;
  --sw:min(100vw - 34px,720px,max(240px,(100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .75))}
 #bb.focus .hud{width:calc(var(--sw) + 22px);max-width:100%;gap:6px}
 #bb.focus .hud>div{display:flex;justify-content:center;align-items:center;gap:8px;padding:4px;border-radius:12px}
@@ -1196,7 +1196,8 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #rx .panel .big{font-size:clamp(38px,12vw,52px);font-weight:900;line-height:1.05}
 #rx .panel .huge{font-size:clamp(60px,19vw,84px);position:relative}
 #rx .panel small{display:block;font-size:15px;opacity:.9;margin-top:8px;line-height:1.35}
-#rx .panel.wait{background:radial-gradient(circle at 50% 45%,#ff6f8f,#b3214a 72%);border-color:transparent}
+#rx .panel.wait{background:radial-gradient(circle at 50% 45%,#b91b48,#781333 72%);border-color:transparent;color:white}
+#rx .panel.wait small{opacity:1;color:white}
 #rx .panel.go{background:radial-gradient(circle at 50% 45%,#7dffd9,#16a57c 72%);border-color:transparent;color:#03251b}
 #rx .panel.early{background:radial-gradient(circle at 50% 45%,#ffd27a,#c27a12 75%);color:#2a1800;border-color:transparent}
 #rx .ring{position:absolute;width:min(66%,260px);aspect-ratio:1;border-radius:50%;border:3px solid #ffffffaa;animation:rxRing .8s ease-out infinite}
@@ -1397,11 +1398,13 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 /* The board comes first: play buttons sit right under it, settings and stats below them. */
  #mem section{gap:8px;--bw:min(100%,480px,calc(max(230px,100dvh - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * var(--c) / var(--r)))}
  #mem .sub{display:none}
- #mem .msg{min-height:34px;font-size:14px;padding:0 16px}#mem .msg .em{font-size:17px}
+ #mem .msg{position:fixed;top:calc(64px + env(safe-area-inset-top));z-index:6;pointer-events:none;max-width:94%;min-height:34px;font-size:14px;padding:0 16px;opacity:0}
+ #mem .msg.pop{animation:memNotice 1.4s both}
+ @keyframes memNotice{10%,75%{opacity:1}100%{opacity:0}}#mem .msg .em{font-size:17px}
  #mem .board{order:1}#mem .acts{order:2}#mem .game-options{order:3}#mem .foot{order:4}
  #mine section{gap:8px;--bw:min(100%,470px,max(260px,100dvh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
  #mine .sub{display:none}
- #mine .seg.mode{min-height:0;padding:4px}#mine .seg.mode button{min-height:40px}
+ #mine .seg.mode{min-height:0;padding:4px}#mine .seg.mode button{min-height:48px}
  #mine .note{min-height:34px;font-size:14px;line-height:1.2}#mine .note .ic{font-size:17px}
  #mine .board{order:1}#mine .acts{order:2}#mine .foot{order:4}
  #puzzle section{gap:10px;--w:min(100%,430px,max(250px,100dvh - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
@@ -1717,7 +1720,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 @media(min-width:601px) and (max-height:560px){#gwp-result{max-height:100dvh;height:auto;border-radius:14px}#gwp-result .gwr-art{height:205px;min-height:145px;flex:0 0 auto}}
 
 @media(max-width:430px){
- :is(#mem,#mine) .top .retry{font-size:14px;padding-inline:9px;min-height:44px}
+ :is(#mem,#mine) .top .records{font-size:14px;padding-inline:9px;min-height:44px}
  :is(#mem,#mine) .top h1{font-size:clamp(18px,5.7vw,24px)}
  #puzzle .top button[aria-label="Home"]{display:none}
  #puzzle .title{transform:none}
@@ -1792,7 +1795,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .ae-lives use{fill:url(#ae-coral)}
 #arrows .ae-lives .lost{fill:#dce4ed}
 #arrows .ae-count{border-left:1px solid #a1b6cd;padding-left:clamp(12px,4vw,17px);font-size:clamp(16px,4.65vw,20px);line-height:1.13;font-weight:500;letter-spacing:-.45px;font-variant-numeric:tabular-nums}
-#arrows button.ae-streak{background:#fff0da;color:#914610;font-size:13px;min-height:32px;min-width:44px;padding:5px 10px;gap:4px;border-radius:12px;font-variant-numeric:tabular-nums}
+#arrows button.ae-streak{background:#fff0da;color:#914610;font-size:13px;min-height:48px;min-width:48px;padding:5px 10px;gap:4px;border-radius:12px;font-variant-numeric:tabular-nums}
 #arrows .ae-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 20px;text-align:center}
 #arrows .ae-week div{display:grid;gap:7px;justify-items:center;color:#687b93}
 #arrows .ae-week small{font-size:clamp(9px,2.7vw,11px);font-weight:700}
@@ -2054,7 +2057,7 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #ttt nav{padding-left:calc(70px + env(safe-area-inset-left))}
 @media(min-width:1061px){#ttt .head .gwp-back-slot{display:none}}
 #snake header{padding-left:12px}
-#bb.focus .hud{min-height:50px;padding-left:52px}
+#bb.focus .hud{min-height:50px;padding-inline:52px}
 #bb.focus .hud>div{min-width:0;gap:4px}
 @media(max-width:450px){
  #bb.focus .hud>div{flex-direction:column;gap:1px}
@@ -2411,6 +2414,15 @@ function clockLabel(ms,finished=false){
  const s=Math.max(finished&&ms>0?1:0,Math.floor(ms/1000))
  return String(Math.min(99,Math.floor(s/60))).padStart(2,'0')+':'+String(s%60).padStart(2,'0')
 }
+function boardMenu(root,replay){
+ const sheet=document.createElement('dialog')
+ sheet.innerHTML='<h2>Statistics</h2><button class="retry">Replay same board</button><button class="plain">Close</button>'
+ sheet.querySelector('h2').after(root.querySelector('.foot'))
+ root.querySelector('section').append(sheet)
+ root.querySelector('.records').onclick=()=>sheet.showModal()
+ sheet.querySelector('.retry').onclick=()=>{sheet.close();replay()}
+ sheet.querySelector('.plain').onclick=()=>sheet.close()
+}
 function memory(){
  const key='miniplay.memory.v1'
  const I={
@@ -2435,7 +2447,7 @@ function memory(){
  main.innerHTML=`<div id="mem"><section>
   <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span>
    <h1>${svg('rays','rays','0 0 44 14')}Memory Match</h1>
-   <button class="glass retry">${svg('retry')}Retry</button></div>
+   <button class="glass records" aria-haspopup="dialog" aria-label="Statistics and replay">Stats</button></div>
   <p class="sub">${svg('dash')}Tap two cards to find matching pairs.${svg('dash')}</p>
   <div class="stats"><div class="glass m">${svg('feet','fill')}<span><small>Moves</small><b>0</b></span></div>
    <div class="glass t">${svg('time')}<span><small>Time</small><b>00:00</b></span></div>
@@ -2485,7 +2497,7 @@ function memory(){
  const ro=new ResizeObserver(()=>{if(cols){const w=box.clientWidth/cols;box.style.setProperty('--fs',Math.round(w*.52)+'px');box.style.setProperty('--rad',Math.max(8,Math.round(w*.16))+'px')}})
  ro.observe(box)
  function build(){
-  box.style.setProperty('--gap',cols>4?'2.4%':'3.2%')
+  box.style.setProperty('--gap',cols>4?'1.6%':'2.2%')
   cards=deck.map((v,i)=>{
    const b=document.createElement('button');b.className='mc';b.setAttribute('aria-label','Hidden card')
    b.innerHTML='<span class="in"><span class="face back">'+svg('back')+'</span><span class="face front"><span>'+EMOJI[v]+'</span></span></span>'
@@ -2498,7 +2510,7 @@ function memory(){
   ;[cols,rows]=SIZES[store.size]
   if(newDeck||!deck||deck.length!==cols*rows){const ids=shuffle(range(EMOJI.length)).slice(0,cols*rows/2);deck=shuffle(ids.concat(ids))}
   open=[];matched=0;moves=0;hints=cols*rows>20?5:3;combo=0;started=false;done=false;elapsed=0;busyUntil=0
-  layout();build();showStats();say('Tap any card to begin!','','👆')
+  layout();build();showStats();msg.className='msg';find('.msg .tx').textContent=''
   intro()
  }
  function begin(){
@@ -2612,7 +2624,7 @@ function memory(){
   if(!started||done)return
   if(document.hidden)elapsed+=performance.now()-startAt;else startAt=performance.now()
  }
- find('.retry').onclick=()=>setup(false)
+ boardMenu(root,()=>setup(false))
  find('.ng').onclick=()=>setup(true)
  hintB.onclick=hint
  find('.sh').onclick=reshuffle
@@ -2937,7 +2949,7 @@ function tic(){
     <label class="pick">${svg('monitor','ic')}<select aria-label="Opponent">
      <option value="cpu0">Computer · Easy</option><option value="cpu1">Computer · Medium</option><option value="cpu2">Computer · Hard</option>
      <option value="duo">2 Players (Same Device)</option></select>${svg('chev','dn')}</label>
-    <div class="acts"><button class="rt">${svg('retry')}Retry</button><button class="new">${svg('play','fill')}New Game</button><button class="hb">${svg('bulb')}Hint</button></div>
+    <div class="acts"><button class="new">${svg('play','fill')}New Game</button><button class="hb">${svg('bulb')}Hint</button></div>
    </section>
    <aside class="right">
     <div class="panel glass"><h3>${svg('trophy')}Game Stats</h3>
@@ -3190,7 +3202,7 @@ function tic(){
  all('[data-mode]').forEach(e=>e.onclick=()=>{if(store.mode!==e.dataset.mode){store.mode=e.dataset.mode;save();startRound()}})
  all('[data-diff]').forEach(e=>e.onclick=()=>{if(store.diff!==+e.dataset.diff){store.diff=+e.dataset.diff;save();startRound()}})
  sel.onchange=()=>{const v=sel.value;store.mode=v==='duo'?'duo':'cpu';if(v!=='duo')store.diff=+v[3];save();startRound()}
- find('.rt').onclick=startRound
+
  find('.new').onclick=()=>{if(!over&&b.some(Boolean))store.round++;startRound()}
  find('.hb').onclick=hint
  startRound()
@@ -3758,7 +3770,7 @@ function mines(){
   LEVELS.push([side,Math.round(side*side*(.15+i*.0012))])
  }
  main.innerHTML=`<div id="mine"><section>
-  <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1>Minesweeper</h1><button class="glass retry">Retry</button></div>
+  <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1>Minesweeper</h1><button class="glass records" aria-haspopup="dialog" aria-label="Statistics and replay">Stats</button></div>
   <p class="sub">Reveal safe tiles. Use flag mode to mark mines.</p>
   <div class="stats"><div class="glass ml">${bombIcon}<span><small>Mines Left</small><b>0</b></span></div>
    <div class="glass tm">${svg('time')}<span><small>Time</small><b>00:00</b></span></div>
@@ -4008,7 +4020,7 @@ function mines(){
   paused=suspend
  }
  document.onvisibilitychange=syncClock
- find('.retry').onclick=()=>setup(false)
+ boardMenu(root,()=>setup(false))
  find('.ng').onclick=()=>setup(true)
  find('.rv').onclick=()=>{flagMode=false;hud();status()}
  find('.fl').onclick=()=>{flagMode=true;hud();status()}
@@ -7274,7 +7286,7 @@ function fallbackClimbBoard(track,paths){
   climbLadderSegments(paths.get(from),(x,y,u,v)=>{d+='M'+x+' '+y+'L'+u+' '+v})
   return `<path d="${d}" stroke="#985113" stroke-linecap="round" stroke-width="6"/>`
  }),...CLIMB_SNAKES.map(([from,to,bends,ink,base])=>{const a=ladderPosition(from),b=ladderPosition(to),d='M'+a.x+' '+a.y+' '+bends+' '+b.x+' '+b.y;return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="25" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${base}" stroke-width="18" stroke-linecap="round"/><ellipse cx="${a.x}" cy="${a.y}" rx="23" ry="18" fill="${base}" stroke="${ink}" stroke-width="4"/><circle cx="${a.x-7}" cy="${a.y-5}" r="4" fill="white"/><circle cx="${a.x+7}" cy="${a.y-5}" r="4" fill="white"/>`})].join('')
- const labels=Array.from({length:100},(_,i)=>{const n=i+1,{x,y}=climbLabel(n);return `<text x="${x}" y="${y}" fill="#183451" font-size="32" font-family="Arial,sans-serif" font-weight="bold" stroke="${climbTile(n)}" stroke-width="3" paint-order="stroke">${n}</text>`}).join('')
+ const labels=Array.from({length:100},(_,i)=>{const n=i+1,{x,y}=climbLabel(n);return `<text x="${x}" y="${y}" fill="#183451" font-size="32" font-family="Arial,sans-serif" font-weight="bold" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${n}</text>`}).join('')
  const first=track.querySelector('.surface');first.hidden=true;
  track.insertAdjacentHTML('afterbegin',`<svg class="surface climb-fallback" viewBox="0 0 1000 ${climbHeight}" preserveAspectRatio="none" role="img" aria-label="Snakes and ladders board, squares 1 to 100">${tiles}${routes}${labels}</svg>`)
 }
@@ -7418,10 +7430,10 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
   Object.assign(route,skin)
   viper(route)
  }
- g.font='700 32px Arial,sans-serif';g.fillStyle='#21334b'
+ g.font='700 32px Arial,sans-serif';g.fillStyle='#183451';g.strokeStyle='#fff';g.lineJoin='round';g.lineWidth=7
  for(let n=1;n<=100;n++){
   const {x,y}=climbLabel(n)
-  g.fillText(n,x,y)
+  g.strokeText?.(n,x,y);g.fillText(n,x,y)
  }
  return {routes,head}
 }
@@ -8136,11 +8148,13 @@ function ludo(match,net){
  // Extend the touch target into nearby empty space without covering adjacent pawns.
  board.onclick=e=>{
   if(phase!=='choose'||e.target.closest('.pawn,.landing'))return
-  let nearest,limit=24
-  for(const b of board.querySelectorAll('.pawn')){
+  let nearest,limit=Infinity
+  for(const b of board.querySelectorAll('.pawn:enabled')){
    const r=b.getBoundingClientRect()
    if(!r.width)continue
-   const d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
+   const dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2
+   if(Math.max(Math.abs(dx),Math.abs(dy))>24)continue
+   const d=Math.hypot(dx,dy)
    if(d<limit){nearest=b;limit=d}
   }
   if(nearest&&!nearest.disabled)nearest.click()
@@ -9264,7 +9278,7 @@ function arrowEscape(){
   for(const [selector,label] of [['.ae-current','All games'],['.ae-browse','Levels'],['.ae-config','Settings']]){
    find(selector+' span').textContent=t(label)
   }
-  for(const [selector,label] of [['.restart','Restart'],['.fit','Fit'],['.hint','Hint'],['.minus','Out'],['.plus','In']]){
+  for(const [selector,label] of [['.restart','Restart'],['.fit','Fit'],['.hint','Hint'],['.minus','Zoom out'],['.plus','Zoom in']]){
    find(selector).lastChild.textContent=t(label)
   }
   find('.pause').setAttribute('aria-label',t('Pause'))

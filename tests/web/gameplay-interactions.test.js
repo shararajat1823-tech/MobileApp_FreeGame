@@ -115,6 +115,42 @@ const server=http.createServer((req,res)=>{
   assert.equal(await nav.locator('#ttt .line,.tic-recap').count(),0)
   console.log('All eight Tic Tac Toe lines, result previews, replay and draw passed')
   await nav.close()
+  const devices=require('playwright').devices
+  for(const [name,profile] of channel==='webkit'?[['iPhone',devices['iPhone 13']]]:[['Android',devices['Pixel 5']],['Desktop',{viewport:{width:1440,height:900}}]]){
+   const screen=await browser.newPage({...profile,reducedMotion:'reduce',serviceWorkers:'block'})
+   screen.setDefaultTimeout(6000)
+   screen.on('pageerror',e=>errors.push(e.message))
+   await screen.route('https://**/*',r=>r.abort())
+   await screen.goto(url,{waitUntil:'domcontentloaded'})
+   const games=['ludo','snake','tiles','mem','bb','ttt','mine','rx','puzzle','tc','climb','arrows']
+   for(const [id,game] of games.entries()){
+    await screen.evaluate(i=>play(i),id)
+    const view=screen.locator('#'+game)
+    await view.waitFor()
+    if(game==='mem'||game==='mine'){
+     await view.locator('.records').click()
+     await view.locator('dialog[open] .plain').click()
+     assert.equal(await view.locator('.foot:visible').count(),0)
+    }
+    if(game==='mine')for(const button of await view.locator('.mode button').all())assert((await button.boundingBox()).height>=48)
+    if(game==='ttt')assert.equal(await view.locator('.acts button').count(),2)
+    if(game==='bb'){
+     if(!profile.hasTouch)await view.locator('.fs').click()
+     const score=await view.locator('.hud>div').nth(1).boundingBox()
+     assert(Math.abs(score.x+score.width/2-screen.viewportSize().width/2)<2,name+' score '+JSON.stringify(score))
+     if(profile.hasTouch)assert(score.y<20)
+    }
+    if(game==='arrows'){
+     assert((await view.locator('.ae-streak').boundingBox()).height>=48)
+     await view.locator('.ae-play').click()
+     assert.deepEqual(await view.locator('.minus,.plus').allTextContents(),['Zoom out','Zoom in'])
+    }
+    await screen.locator('.gwp-back:visible').click()
+    await screen.locator('main .list').waitFor()
+   }
+   console.log(name+' passed all 12 game screens and Stage 1 layout checks')
+   await screen.close()
+  }
   console.log('Fixed Back passed on 12 games in three phone viewports')
   await page.goto(url)
   // Arrow Escape: hit the body of an arrow and check that saves reflect actual play.
@@ -725,6 +761,7 @@ const server=http.createServer((req,res)=>{
   await page.waitForTimeout(350)
   assert.equal(await page.evaluate(()=>tracks.length),0,'Muted intro still shows the animation')
   await opening.getByRole('button',{name:'Skip'}).tap()
+  await page.locator('#mem .records').click()
   await page.locator('#mem .retry').click()
   await opening.waitFor()
   await page.evaluate(()=>home())
