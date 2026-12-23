@@ -88,7 +88,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
     await page.reload({waitUntil:'domcontentloaded'});
     await page.getByRole('button',{name:'Resume',exact:true}).tap();
     assert.equal(await page.locator('#arrows .ae-badge').textContent(),'2');
-    assert.equal(await page.locator('#arrows .ae-count span').textContent(),'30 left');
+    assert.equal(await page.locator('#arrows .ae-count span').textContent(),'6 left');
    }
    if(slug==='snakes-and-ladders'){
     await page.waitForFunction(()=>document.querySelector('#climb .jungle')?.naturalWidth>0);
