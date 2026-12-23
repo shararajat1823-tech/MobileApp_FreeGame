@@ -2294,7 +2294,7 @@ const gameAnalytics=(()=>{
  const complete=o=>{if(!active||active.game!==slug())return;const game=active.game,duration_ms=Math.round(performance.now()-active.at);active=null;
   emit('game_complete',{game,duration_ms,outcome:o.won===true?'win':o.won===false?'loss':'finished',...(Number.isFinite(o.score)?{score:o.score}:{}),...(Number.isFinite(o.diff)?{difficulty:o.diff}:{})});
  };
- return {emit,start,end,complete,open:()=>{const game=slug();if(game)emit('game_open',{game})}};
+ return {emit,start,end,complete,ensure:(resumed=false)=>{if(!active)start(resumed)},open:()=>{const game=slug();if(game)emit('game_open',{game})}};
 })();
 window.addEventListener('pagehide',e=>{if(!e.persisted)gameAnalytics.end('page_exit')});
 function reset(){gameAnalytics.end('navigation');stopMusic();leaveGame?.();leaveGame=null;timers.forEach(clearTimeout);timers=[];document.onvisibilitychange=null;ended=false}
@@ -3812,6 +3812,7 @@ function merge(){
  let saved
  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
  if(valid(saved)){
+  gameAnalytics.start(true);
   cells=saved.cells;score=saved.score;muted=saved.muted===true
   prev=valid(saved.prev)?saved.prev:null
   save();draw()
@@ -5633,7 +5634,7 @@ function brick(){
   if(records[current]==null||S.best>records[current]){records[current]=S.best;try{localStorage.miniPlay=JSON.stringify(records)}catch{}}
   save()
  }
- function startRun(){S.games++;g.newRun();welcome=false;checkpoint();sync(true)}
+ function startRun(){gameAnalytics.end('restart');S.games++;g.newRun();welcome=false;checkpoint();sync(true)}
  if(S.snap){g.restore(S.snap);welcome=true}else startRun()
  // ---- rendering ----
  function fit(){
@@ -5780,7 +5781,7 @@ function brick(){
   dialog.showModal()
  }
  // ---- actions ----
- function launch(){if(g.state==='ready'){gameAnalytics.start();audio();welcome=false;g.launch()}}
+ function launch(){if(g.state==='ready'){gameAnalytics.ensure(welcome);audio();welcome=false;g.launch()}}
  function pause(){if(g.pause()){down=null;keys={};checkpoint();sync()}}
  function resume(){if(g.resume())sync()}
  function togglePause(){g.state==='paused'?resume():pause()}
@@ -7709,7 +7710,7 @@ function snakesAndLadders(net){
   match({players,cpu:solo,turn:0,ms:0,die:0},true)
  }
  function match(s,freshGame=false){
-  gameAnalytics.start();
+  gameAnalytics.start(!freshGame&&!net);
   const a=s.players
   layout('match'+(a.length>2?' many':''),`<div class="board"><div class="track">
     <canvas class="surface" width="1500" height="${climbHeight*1.5}" aria-label="Race from 1 to 100 with ${CLIMB_SNAKES.length} snakes and ${CLIMB_LADDERS.length} ladders"></canvas>
@@ -8267,7 +8268,7 @@ function ludo(match,net){
   // The opening plays as the game opens, over the lobby.
   return music.intro(null,{players:playerColors()})
  }
- gameAnalytics.start();
+ gameAnalytics.start(!net&&Array.isArray(match.pieces));
  root.classList.add('match','race')
  // In Pass & play the die moves to the seat of the player whose turn it is, beside their name.
  // Against the Computer and with friends it stays below the board.
