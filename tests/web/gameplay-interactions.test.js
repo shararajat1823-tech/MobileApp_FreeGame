@@ -133,6 +133,8 @@ const server=http.createServer((req,res)=>{
      await view.locator('dialog[open] .plain').click()
      assert.equal(await view.locator('.foot:visible').count(),0)
     }
+    if(game==='mem')for(const control of await view.locator('.top button:visible,.size select:visible').all())assert((await control.boundingBox()).height>=44,name+' Memory controls')
+    if(game==='rx')for(const control of await view.locator('.seg button:visible').all())assert((await control.boundingBox()).height>=44,name+' Reaction controls')
     if(game==='mine')for(const button of await view.locator('.mode button').all())assert((await button.boundingBox()).height>=48)
     if(game==='ttt')assert.equal(await view.locator('.acts button').count(),2)
     if(game==='bb'){
