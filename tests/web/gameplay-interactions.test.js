@@ -51,6 +51,29 @@ const server=http.createServer((req,res)=>{
  const intro=id=>webAudio&&page.waitForFunction(id=>tracks.some(t=>t.id===id&&t.seconds>=2.3&&t.seconds<=3),id,{timeout:4000})
  const hear=id=>webAudio&&page.waitForFunction(id=>audible.has(id),id,{timeout:3000})
  try{
+  // Analytics must remain local in test and must not duplicate terminal events.
+  const analyticsPage=await browser.newPage({serviceWorkers:'block'})
+  await analyticsPage.route('https://**/*',r=>r.abort())
+  await analyticsPage.goto(url)
+  const analytics=await analyticsPage.evaluate(()=>{
+   current=gameSlugs['tic-tac-toe']
+   window.gwpTestEvents=[]
+   gameAnalytics.start()
+   gameAnalytics.complete({won:true,score:1})
+   gameAnalytics.complete({won:true,score:1})
+   gameAnalytics.start()
+   gameAnalytics.end('navigation')
+   gameAnalytics.end('navigation')
+   gameAnalytics.start(true)
+   gameAnalytics.complete({won:false})
+   return {events:window.gwpTestEvents,remote:[...document.scripts].some(s=>s.src.includes('googletagmanager.com'))}
+  })
+  assert.deepEqual(analytics.events.map(e=>e.name),['game_start','game_complete','game_replay','game_start','game_exit','game_resume','game_complete'])
+  assert.equal(analytics.events[1].outcome,'win')
+  assert.equal(analytics.events[6].outcome,'loss')
+  assert.equal(analytics.remote,false)
+  await analyticsPage.close()
+  console.log('Analytics lifecycle, deduplication and test isolation passed')
   // Check viewport anchoring independent of each game's header and internal scroll.
   const nav=await browser.newPage({hasTouch:true,isMobile:true,reducedMotion:'reduce',serviceWorkers:'block'})
   await nav.route('https://**/*',r=>r.abort())
