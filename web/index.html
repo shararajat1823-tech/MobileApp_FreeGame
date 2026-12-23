@@ -2814,7 +2814,7 @@ function puzzle(){
   if(i===z||!row&&!col)return
   const step=row?Math.sign(i-z):Math.sign(i-z)*n
   while(z!==i){a[z]=a[z+step];a[z+step]=0;z+=step;moves++;remember()}
-  if(state==='ready')setState('playing')
+  if(state==='ready'){gameAnalytics.start();setState('playing')}
   clearHint();draw();showStats()
   if(solved())win()
   else note(475,.075,340)
@@ -3518,6 +3518,7 @@ function reaction(){
   const r=run,m=r.mode,t=r.times,avg=t.length?Math.round(mean(t)):null
   const score=avg==null?null:m==='rush'?avg+100*r.miss+50*r.mistakes:m==='trap'?avg+100*r.mistakes:avg
   if(score!=null)appResult({score,won:true,diff:1})
+  else gameAnalytics.complete({won:false})
   const prev=S.hist[m].slice()
   S.games++;S.plays[m]++
   let nb=false
@@ -5774,7 +5775,7 @@ function brick(){
   dialog.showModal()
  }
  // ---- actions ----
- function launch(){if(g.state==='ready'){audio();welcome=false;g.launch()}}
+ function launch(){if(g.state==='ready'){gameAnalytics.start();audio();welcome=false;g.launch()}}
  function pause(){if(g.pause()){down=null;keys={};checkpoint();sync()}}
  function resume(){if(g.resume())sync()}
  function togglePause(){g.state==='paused'?resume():pause()}
@@ -7703,6 +7704,7 @@ function snakesAndLadders(net){
   match({players,cpu:solo,turn:0,ms:0,die:0},true)
  }
  function match(s,freshGame=false){
+  gameAnalytics.start();
   const a=s.players
   layout('match'+(a.length>2?' many':''),`<div class="board"><div class="track">
     <canvas class="surface" width="1500" height="${climbHeight*1.5}" aria-label="Race from 1 to 100 with ${CLIMB_SNAKES.length} snakes and ${CLIMB_LADDERS.length} ladders"></canvas>
@@ -8260,6 +8262,7 @@ function ludo(match,net){
   // The opening plays as the game opens, over the lobby.
   return music.intro(null,{players:playerColors()})
  }
+ gameAnalytics.start();
  root.classList.add('match','race')
  // In Pass & play the die moves to the seat of the player whose turn it is, beside their name.
  // Against the Computer and with friends it stays below the board.
@@ -9395,7 +9398,7 @@ function arrowEscape(){
    if(state.vibrate&&navigator.vibrate)navigator.vibrate(45)
    if(!reduced)find('.ae-lives').animate([{transform:'scale(1)'},{transform:'scale(.86)'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'})
    tell('Blocked! One life lost')
-   if(!run.lives)delete state.runs[level]
+   if(!run.lives){delete state.runs[level];gameAnalytics.complete({won:false,score:level})}
   }else{
    arrowRemove(board,id);run.removed.push(id)
    if(run.hint===id)run.hint=null
