@@ -108,7 +108,7 @@ const server=http.createServer((req,res)=>{
   await page.goto(url)
   // Arrow Escape: hit the body of an arrow and check that saves reflect actual play.
   const arrowKey='gameweplay.arrow-escape.v1',arrowState=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),arrowKey)
-  const menu=page.locator('main .list .card'),arrowCard=menu.nth(3),snakeCard=menu.nth(4)
+  const menu=page.locator('main .list .card'),arrowCard=menu.nth(1),snakeCard=menu.nth(2)
   assert.match(await menu.first().innerText(),/Ludo/)
   assert.match(await arrowCard.innerText(),/Arrow Escape/)
   assert.match(await snakeCard.innerText(),/Snake\b/)
@@ -116,14 +116,22 @@ const server=http.createServer((req,res)=>{
   assert(await arrowCard.locator('svg.ae-logo').isVisible())
   const columns=()=>page.locator('main>.list').evaluate(list=>getComputedStyle(list).gridTemplateColumns.split(' ').length)
   const checkOrder=async()=>{
-   assert.match(await menu.nth(1).innerText(),/Number Puzzle/)
-   assert.match(await menu.nth(2).innerText(),/Memory Match/)
-   const [puzzle,memory]=await Promise.all([menu.nth(1).boundingBox(),menu.nth(2).boundingBox()])
-   assert(puzzle.x<memory.x&&puzzle.y===memory.y,'Number Puzzle sits beside Memory Match')
-   assert.match(await menu.nth(5).innerText(),/Snakes & Ladders/)
-   assert.match(await menu.nth(6).innerText(),/2048/)
-   const [climb,tiles]=await Promise.all([menu.nth(5).boundingBox(),menu.nth(6).boundingBox()])
+   assert.match(await menu.nth(3).innerText(),/Snakes & Ladders/)
+   assert.match(await menu.nth(4).innerText(),/2048/)
+   const [climb,tiles]=await Promise.all([menu.nth(3).boundingBox(),menu.nth(4).boundingBox()])
    assert(climb.x<tiles.x&&climb.y===tiles.y,'Snakes & Ladders sits beside 2048')
+   assert.match(await menu.nth(5).innerText(),/Number Puzzle/)
+   assert.match(await menu.nth(6).innerText(),/Memory Match/)
+   const [puzzle,memory]=await Promise.all([menu.nth(5).boundingBox(),menu.nth(6).boundingBox()])
+   assert(puzzle.x<memory.x&&puzzle.y===memory.y,'Number Puzzle sits beside Memory Match')
+   assert(puzzle.y>=climb.y+climb.height,'Number Puzzle and Memory Match sit below Snakes & Ladders and 2048')
+   // Every row is full: the cards end flush with the grid's right edge.
+   const right=await page.locator('main>.list').evaluate(list=>{
+    const edge=list.getBoundingClientRect().right,rows={}
+    for(const card of list.children){const b=card.getBoundingClientRect();rows[Math.round(b.top)]=Math.max(rows[Math.round(b.top)]||0,b.right)}
+    return Object.entries(rows).sort((a,b)=>a[0]-b[0]).slice(0,-1).every(([,r])=>Math.abs(r-edge)<2)
+   })
+   assert(right,'Home rows have no gaps')
   }
   await checkOrder()
   assert.equal(await columns(),2)

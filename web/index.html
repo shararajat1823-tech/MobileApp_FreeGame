@@ -63,7 +63,7 @@ button:active{filter:brightness(1.35)}button:disabled{opacity:.6}
  body:has(main>.list){max-width:1160px;padding-inline:clamp(22px,4vw,56px)}
  main>.list{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
  .list .card,.list .card:first-child{min-width:0;padding:clamp(14px,1.5vw,22px);font-size:clamp(16px,1.65vw,21px)}
- .list .card:is(:nth-child(8),:nth-child(11),:nth-child(12)){grid-column:span 2}
+ .list .card:is(:nth-child(4),:nth-child(5),:nth-child(8)){grid-column:span 2}
  .list .card b,.list .card:first-child b{float:none;font-size:42px;line-height:52px;margin:0 0 12px;transform:none}
  .list .card .ae-logo{width:52px;height:52px}
  .list .card:is(:hover,:focus-visible){border-color:#c4caff;box-shadow:0 5px 20px #08071c70}
@@ -2342,8 +2342,10 @@ function renderHome(){
  })
  // Reorder the cards without changing the game IDs used by saved scores and links.
  const cards=[...main.lastChild.children]
- cards[gameSlugs.snake].before(cards[gameSlugs['number-puzzle']],cards[gameSlugs['memory-match']],cards[gameSlugs['arrow-escape']])
+ cards[gameSlugs.snake].before(cards[gameSlugs['arrow-escape']])
  cards[gameSlugs.snake].after(cards[gameSlugs['snakes-and-ladders']])
+ // Number Puzzle and Memory Match follow the Snakes & Ladders and 2048 row.
+ cards[gameSlugs['2048']].after(cards[gameSlugs['number-puzzle']],cards[gameSlugs['memory-match']])
  window.GameWePlayPWA?.mount()
 }
 const friendsAvailable=()=>!inApp()&&/^https?:$/.test(location.protocol)
