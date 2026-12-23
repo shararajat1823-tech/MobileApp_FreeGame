@@ -10,7 +10,8 @@ const validVoiceId=id=>typeof id==='string'&&/^[A-Z2-9]{10}$/.test(id)
 
 export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  if(slug!=='ludo'&&slug!=='snakes-and-ladders')throw Error('Unsupported game')
- const limit=4,joinLimit=10000
+ const limit=4,joinLimit=10000,slowJoinLimit=25000
+ let sawRoom=false,missingRoom=false
  preloadFirebase().catch(()=>{})
  let peer,link,host,roomID,attempt=0,name='',closed=false,playing=false,finished=false,waiting=false
  let prompt,seq,grant,queue,request,history=[],members=[],heartbeat,deadline,retry,notice
@@ -188,7 +189,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
   const count=net.names.length
   one('.message').textContent=!host?'Connected · Waiting for the host to start…':
    !peer?.open?'Reconnecting your room… Keep this tab open.':
-   count===1?'Room ready · Keep this tab open while friends join.':count+' of '+limit+' players ready'
+   count===1?'Room ready · After sharing, return here so friends can join.':count+' of '+limit+' players ready'
  }
  function update(){
   const names=members.map(m=>m.name)
@@ -404,10 +405,12 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  }
  function track(conn){
   conn.seen=Date.now()
-  const auth=setTimeout(()=>{
+  // Keep the guest's request queued while the host is in the share sheet.
+  // The overall join deadline covers it. Limit unclaimed host channels separately.
+  const auth=(host||playing)&&setTimeout(()=>{
    if(host&&!members.some(m=>m.conn===conn))conn.close()
    else if(!host&&link===conn&&!conn.accepted){lost(conn);conn.close()}
-  },playing?13000:4000)
+  },playing?13000:joinLimit)
   conn.on('data',msg=>{
    if(closed||conn.lost||!msg||typeof msg.t!=='string'||(!host&&conn!==link))return
    conn.seen=Date.now()
@@ -430,19 +433,28 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
   link=conn;track(conn)
   conn.on('open',()=>{
    if(closed||link!==conn)return conn.close()
-   if(!playing)one('.message').textContent='Waiting for the host to respond…'
+   sawRoom=true;missingRoom=false
+   if(!playing)one('.message').textContent='Room found. Waiting for the host to respond…'
    write(conn,{t:'join',code,slug,key,name,round:net.round,next:playing?seq+queue.length:0})
   })
  }
  function joinDeadline(){
-  delay(()=>fail(!navigator.onLine?'You’re offline. Reconnect and try again.':
-   'Couldn’t join in 10 seconds. Check the code and make sure the host has the room open, then try again.'),joinLimit)
+  delay(()=>{
+   if(!navigator.onLine)return fail('You’re offline. Reconnect and try again.')
+   if(missingRoom&&!sawRoom)return fail('Couldn’t join in 10 seconds. Check the code and make sure the host has the room open, then try again.')
+   one('.message').textContent=sawRoom?'Still waiting. Ask the host to return to the game. We’ll keep trying for 15 seconds.':
+    'The connection is slow. We’ll keep trying for 15 seconds.'
+   delay(()=>fail(!navigator.onLine?'You’re offline. Reconnect and try again.':sawRoom?
+    'The host didn’t respond. Ask them to open the room, then tap Join room.':
+    'Couldn’t reach the room service. Check your connection and tap Join room.'),slowJoinLimit-joinLimit)
+  },joinLimit)
  }
  function rejoin(reason){
   if(closed||host||retry)return
-  if(!playing)one('.message').textContent=reason==='room-unavailable'?
+  missingRoom=reason==='room-unavailable'
+  if(!playing)one('.message').textContent=missingRoom?
    'Waiting for the host… Ask them to keep the room open.':'Connection interrupted. Trying to join again…'
-  const backoff=!playing?Math.min(2000,500*Math.max(1,dialAttempts)):Math.min(5000,1000*Math.max(1,dialAttempts))
+  const backoff=!playing?Math.min(1100,300*Math.max(1,dialAttempts)):Math.min(5000,1000*Math.max(1,dialAttempts))
   retry=setTimeout(()=>{retry=null;dial()},backoff)
  }
  function wake(){
@@ -513,7 +525,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  }
  async function connect(){
   const generation=++attempt
-  net.seat=0;signalFailures=dialAttempts=0
+  net.seat=0;signalFailures=dialAttempts=0;sawRoom=missingRoom=false
   if(host)delay(()=>fail('Couldn’t create a room. Check your network and try again.'),joinLimit)
   else joinDeadline()
   try{

@@ -21,6 +21,14 @@ const server=http.createServer((req,res)=>{
     p.on('pageerror',e=>console.error('Page:',e.message))
     p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('Browser:',m.text())})
    }
+   if(slug==='ludo'){
+    // Hold only the host's receipt of a new channel, like a phone in the share sheet.
+    await host.route('**/firebase-peer.js',async route=>{
+     const response=await route.fetch()
+     const body=(await response.text()).replace('async accept(path){','async accept(path){ await window.hostGate;')
+     await route.fulfill({response,body})
+    })
+   }
    await host.goto(base+'#'+slug)
    await host.getByRole('button',{name:'Play with friends'}).click()
    await host.locator('#friends input').first().fill('Test Host')
@@ -37,6 +45,23 @@ const server=http.createServer((req,res)=>{
    await guest.locator('#friends .roster').waitFor({timeout:10000})
    console.log('Guest joined in',Date.now()-joinAt,'ms')
    await host.getByText('Test Guest',{exact:true}).waitFor({timeout:15000})
+   if(slug==='ludo'){
+    await host.evaluate(()=>{window.hostGate=new Promise(resolve=>{window.resumeHost=resolve})})
+    const late=await browser.newPage({reducedMotion:'reduce',serviceWorkers:'block'})
+    try{
+     await late.goto(base+'#ludo/room/'+code)
+     await late.locator('#friends input').first().fill('Late Guest')
+     await late.locator('#friends .submit').click()
+     await late.getByText(/Room found/).waitFor({timeout:10000})
+     await late.getByText(/Still waiting/).waitFor({timeout:11500})
+     await host.evaluate(()=>window.resumeHost())
+     await late.locator('#friends .roster').waitFor({timeout:9000})
+     assert.equal(await host.getByText('Late Guest',{exact:true}).count(),1)
+     await late.locator('#friends .return').click()
+     await host.getByText('Late Guest',{exact:true}).waitFor({state:'detached',timeout:6000})
+     console.log('Ludo joined after delayed host response without resubmitting')
+    }finally{await late.close()}
+   }
    await host.getByRole('button',{name:'Start game'}).click()
    if(slug==='ludo'){
     await Promise.all([host,guest].map(p=>p.locator('#ludo .board').waitFor({timeout:15000})))

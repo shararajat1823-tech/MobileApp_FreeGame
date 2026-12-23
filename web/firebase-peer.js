@@ -24,8 +24,13 @@ export function loadFirebasePeer(){
   // A separate identity per tab lets guests on the same device test together,
   // and retains the same identity throughout a network reconnection.
   const auth=existing?authSDK.getAuth(app):authSDK.initializeAuth(app,{persistence:authSDK.inMemoryPersistence})
-  const user=auth.currentUser||(await authSDK.signInAnonymously(auth)).user
-  return makeFirebasePeer(dbSDK,dbSDK.getDatabase(app),user.uid)
+  // Start opening the database during sign-in, only after the player submits.
+  const db=dbSDK.getDatabase(app)
+  const stop=dbSDK.onValue(dbSDK.ref(db,'.info/connected'),()=>{})
+  try{
+   const user=auth.currentUser||(await authSDK.signInAnonymously(auth)).user
+   return makeFirebasePeer(dbSDK,db,user.uid)
+  }finally{stop()}
  })().catch(e=>{loading=null;throw e})
  return loading
 }
@@ -134,12 +139,13 @@ export function makeFirebasePeer(sdk,db,uid){
      const [owner]=await Promise.all([get(child(room,'owner')),onDisconnect(path).remove()])
      if(c.closed)return
      if(!owner.exists()){c.error(Object.assign(Error('Host not available'),{code:'room-unavailable'}));return}
-     await set(child(path,'created'),Date.now())
-     if(c.closed){await remove(path);return}
-     // Firebase queues messages until the host attaches. The lobby response
-     // confirms admission, so guests don't need a separate ack round trip.
-     c.attach()
-     c.ready()
+      // Writes from this client are ordered. Queue the join behind creation
+      // without waiting another network round trip. Only a lobby reply admits us.
+      const created=set(child(path,'created'),Date.now())
+      c.attach()
+      c.ready()
+      await created
+      if(c.closed)await remove(path)
     }catch(e){c.error(e)}
    })()
    return c
