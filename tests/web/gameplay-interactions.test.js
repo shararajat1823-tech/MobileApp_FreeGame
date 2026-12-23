@@ -51,6 +51,29 @@ const server=http.createServer((req,res)=>{
  const intro=id=>webAudio&&page.waitForFunction(id=>tracks.some(t=>t.id===id&&t.seconds>=2.3&&t.seconds<=3),id,{timeout:4000})
  const hear=id=>webAudio&&page.waitForFunction(id=>audible.has(id),id,{timeout:3000})
  try{
+  // Analytics must remain local in test and must not duplicate terminal events.
+  const analyticsPage=await browser.newPage({serviceWorkers:'block'})
+  await analyticsPage.route('https://**/*',r=>r.abort())
+  await analyticsPage.goto(url)
+  const analytics=await analyticsPage.evaluate(()=>{
+   current=gameSlugs['tic-tac-toe']
+   window.gwpTestEvents=[]
+   gameAnalytics.start()
+   gameAnalytics.complete({won:true,score:1})
+   gameAnalytics.complete({won:true,score:1})
+   gameAnalytics.start()
+   gameAnalytics.end('navigation')
+   gameAnalytics.end('navigation')
+   gameAnalytics.start(true)
+   gameAnalytics.complete({won:false})
+   return {events:window.gwpTestEvents,remote:[...document.scripts].some(s=>s.src.includes('googletagmanager.com'))}
+  })
+  assert.deepEqual(analytics.events.map(e=>e.name),['game_start','game_complete','game_replay','game_start','game_exit','game_resume','game_complete'])
+  assert.equal(analytics.events[1].outcome,'win')
+  assert.equal(analytics.events[6].outcome,'loss')
+  assert.equal(analytics.remote,false)
+  await analyticsPage.close()
+  console.log('Analytics lifecycle, deduplication and test isolation passed')
   // Check viewport anchoring independent of each game's header and internal scroll.
   const nav=await browser.newPage({hasTouch:true,isMobile:true,reducedMotion:'reduce',serviceWorkers:'block'})
   await nav.route('https://**/*',r=>r.abort())
@@ -383,6 +406,9 @@ const server=http.createServer((req,res)=>{
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.goto(url)
   console.log('Arrow Escape touch controls, hints, resume, retries, unlock and final board passed')
+  await page.evaluate(()=>{window.gwpTestEvents=[]})
+  const seenAnalytics=new Set()
+  const checkAnalytics=async slug=>{const events=await page.evaluate(()=>window.gwpTestEvents||[]);assert(events.some(e=>e.game===slug&&(e.name==='game_start'||e.name==='game_resume')),slug+' real gameplay analytics start');seenAnalytics.add(slug)}
   const open=async(i,selector)=>{await page.evaluate(i=>play(i),i);await page.locator(selector).waitFor()}
   // 2048 merge, points, undo restores exact board and score.
   await page.evaluate(()=>localStorage.setItem('miniplay.2048.v1',JSON.stringify({cells:[2,2,...Array(14).fill(0)],score:0,prev:null,muted:true})))
@@ -397,6 +423,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#tiles footer .primary').click()
   await page.locator('#tiles dialog .primary').click()
   await intro('tiles')
+  await checkAnalytics('2048')
   console.log('2048 merge and undo passed')
   // Memory match, use a real pair and verify displayed metrics.
   await open(3,'#mem .cards');const cards=page.locator('#mem .mc'),count=await cards.count()
@@ -429,6 +456,7 @@ const server=http.createServer((req,res)=>{
   assert(await page.evaluate(()=>JSON.parse(localStorage['miniplay.memory.v1']).best['4x4'].time>=1000))
   await page.locator('#mem .again').click()
   assert.equal(await page.locator('#mem .t b').textContent(),'00:00')
+  await checkAnalytics('memory-match')
   console.log('Memory matching, clock, best time and replay passed')
   const checkHints=async(selector,highlight,reset)=>{
    const control=page.locator(selector),badge=control.locator('.hint-count')
@@ -507,6 +535,7 @@ const server=http.createServer((req,res)=>{
   await open(9,'#tc .go');await page.locator('#tc .go').click();const target=page.locator('#tc .tg.red:not(.gone)').first();await target.waitFor({timeout:6500});await target.click({force:true});await page.waitForFunction(()=>document.querySelector('#tc .hud b')?.textContent==='10')
   await page.getByRole('button',{name:'Pause',exact:true}).click()
   await intro('tc')
+  await checkAnalytics('tap-challenge')
   console.log('Tap Challenge target hit and pause passed')
   // Check a complete shuffled set in the reduced-motion preview and the first bite in play.
   await open(1,'#snake .go')
@@ -553,6 +582,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#snake .pause').click()
   assert.equal(JSON.parse(await page.evaluate(()=>localStorage['miniplay.snake.v1'])).pad,true)
   await intro('snake')
+  await checkAnalytics('snake')
   console.log('Snake 3D full-screen launch, seven fruits, themes, pause and optional arrow pad passed')
   // Brick Breaker real launch and pause.
   await page.evaluate(()=>{
@@ -586,6 +616,7 @@ const server=http.createServer((req,res)=>{
   console.log('Four-direction touch, ball alignment and vertical keys passed')
   await page.keyboard.press('Space');await page.keyboard.press('Escape');await page.locator('#bb .over .resume').waitFor({timeout:5000})
   await intro('bb')
+  await checkAnalytics('brick-breaker')
   console.log('Brick Breaker launch and pause passed')
   await hear('bb')
   await open(5,'#ttt .board')
@@ -597,6 +628,10 @@ const server=http.createServer((req,res)=>{
   await hear('ttt')
   await intro('ttt')
   // With Reduce Motion the opening is just its tune. It plays as the game opens, then Start goes straight in.
+  await checkAnalytics('tic-tac-toe')
+  await checkAnalytics('number-puzzle')
+  await checkAnalytics('minesweeper')
+  await checkAnalytics('reaction-test')
   await open(10,'#climb .play')
   await intro('climb')
   await page.locator('#climb .play').tap()
@@ -606,11 +641,13 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#climb .pad canvas').getAttribute('data-color'),'0')
   await page.locator('#climb .pad').tap()
   await hear('climb')
+  await checkAnalytics('snakes-and-ladders')
   await open(0,'#ludo .start')
   await intro('ludo')
   await page.locator('#ludo .start').click()
   assert.equal(await page.locator('#ludo .top .seat b').textContent(),'Computer')
   assert.equal(await page.locator('#ludo .bottom .seat b').textContent(),'You')
+  await checkAnalytics('ludo')
   const surface=await page.locator('#ludo .board').boundingBox()
   // Against the Computer too, one die sits below the board in the player's colour, and the name follows it.
   assert.equal(await page.locator('#ludo .die').count(),1)
@@ -785,6 +822,8 @@ const server=http.createServer((req,res)=>{
     await page.locator(start).tap()
     assert.equal(await opening.count(),0,'Play must open the puzzle immediately')
     assert(await page.locator('#arrows canvas').isVisible())
+    await checkAnalytics('arrow-escape')
+    assert.equal(seenAnalytics.size,12,'All 12 games emitted actual gameplay starts or resumes')
     if(webAudio){await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>tracks.filter(t=>t.id==='arrows').length),1,'Play does not restart the tune')}
     continue
    }

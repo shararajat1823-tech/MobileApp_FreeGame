@@ -12,7 +12,7 @@ const PASS=-1
 // A step with the value LEFT-seat means that friend left. Every board drops them at the same step.
 const LEFT=-2
 
-export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
+export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,onFailure}){
  if(slug!=='ludo'&&slug!=='snakes-and-ladders')throw Error('Unsupported game')
  const limit=4,joinLimit=10000,slowJoinLimit=25000
  let sawRoom=false,missingRoom=false
@@ -35,6 +35,9 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  const delay=(fn,ms)=>{clearTimeout(deadline);deadline=setTimeout(fn,ms)}
  const fail=message=>{
   if(closed)return
+  // Never send room codes, names or raw transport errors to analytics.
+  const reason=/offline/i.test(message)?'offline':/10 seconds|join|create a room/i.test(message)?'join_failed':/out of sync|invalid room/i.test(message)?'protocol':/lost connection|could not connect/i.test(message)?'connection_lost':null
+  if(reason)try{onFailure?.(reason)}catch{}
   const showResult=finished&&!notice
   close()
   if(showResult)return

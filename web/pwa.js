@@ -32,19 +32,29 @@
   function updateCard(card) {
     const online = navigator.onLine !== false;
     const pending = registration?.installing || registration?.waiting;
-    const status = updateReady ? 'Update available' : !online ? 'Offline' :
+    const ready = updateReady || !!registration?.waiting;
+    const status = ready ? 'Update available' : !online ? 'Offline' :
       checkFailed ? 'Check failed' : pending ? 'Updating…' :
       checking || !registration ? 'Checking…' : 'Up to date';
     card.classList.add('gwp-update');
     card.innerHTML = '<img alt="" width="44" height="44"><div class="gwp-copy"><strong>GameWePlay</strong><small></small></div>';
     card.querySelector('small').textContent = status;
-    if (updateReady || (online && checkFailed)) {
+    if (ready || (online && checkFailed)) {
       const button = document.createElement('button');
-      button.textContent = updateReady ? 'Update App' : 'Retry';
-      button.onclick = () => {
-        if (!updateReady) return registration ? checkForUpdate(true) : register();
+      button.textContent = ready ? 'Update App' : 'Retry';
+      button.onclick = async () => {
+        if (!ready) return registration ? checkForUpdate(true) : register();
         button.disabled = true;
         button.textContent = 'Updating…';
+        if (registration?.waiting) {
+          const activated = new Promise(resolve => {
+            const done = () => { clearTimeout(timer); serviceWorkers.removeEventListener('controllerchange', done); resolve(true); };
+            const timer = setTimeout(() => { serviceWorkers.removeEventListener('controllerchange', done); resolve(false); }, 10000);
+            serviceWorkers.addEventListener('controllerchange', done);
+            registration.waiting?.postMessage({type:'GWP_ACTIVATE_UPDATE'});
+          });
+          if (!await activated) { checkFailed = true; mount(); return; }
+        }
         refreshLatest();
       };
       card.append(button);

@@ -182,7 +182,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    try {
     for(let attempt=0;attempt<5;attempt++){
      await page.evaluate(async()=>{if(!window.__standaloneChanged)await (await navigator.serviceWorker.getRegistration()).update()});
-     try {await page.waitForFunction(()=>window.__standaloneChanged,undefined,{timeout:4000});break;}
+     try {await page.waitForFunction(async()=>window.__standaloneChanged||!!(await navigator.serviceWorker.getRegistration())?.waiting,undefined,{timeout:4000});break;}
      catch(error){if(attempt===4)throw error;}
     }
     await update.waitFor();
