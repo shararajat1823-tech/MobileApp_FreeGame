@@ -11,7 +11,8 @@
   let manual = false;
   let registration = null;
   let lastUpdateCheck = 0;
-  let lastController = null;
+  const serviceWorkers = 'serviceWorker' in navigator && window.isSecureContext ? navigator.serviceWorker : null;
+  let hasControlledPage = !!serviceWorkers?.controller;
   let updateReady = false;
   let checking = false;
   let checkFailed = false;
@@ -71,11 +72,14 @@
   function watchInstall() {
     const worker = registration.installing;
     if (!worker) return;
-    mount();
-    worker.addEventListener('statechange', () => {
+    const isUpdate = hasControlledPage || !!serviceWorkers?.controller;
+    const stateChanged = () => {
       if (worker.state === 'redundant') checkFailed = true;
+      if (isUpdate && worker.state === 'activated') updateReady = true;
       mount();
-    });
+    };
+    worker.addEventListener('statechange', stateChanged);
+    stateChanged();
   }
 
   async function register() {
@@ -95,11 +99,11 @@
   }
 
   function onControllerChange() {
-    const controller = navigator.serviceWorker.controller;
-    const replacingExisting = !!lastController && !!controller && controller !== lastController;
-    lastController = controller;
-    // Keep a running game alive. Only the hub and landing pages have a slot.
-    if (replacingExisting) updateReady = true;
+    if (!serviceWorkers.controller) return;
+    // A controllerchange on an already controlled document is an update.
+    // Do not depend on browser-specific ServiceWorker wrapper identity.
+    if (hasControlledPage) updateReady = true;
+    hasControlledPage = true;
     mount();
   }
   const isInstalled = () => mode.matches || navigator.standalone === true || installedThisSession;
@@ -258,11 +262,11 @@
   else mode.addListener(mount);
   window.GameWePlayPWA = { mount };
 
+  // Listen immediately, even if DOMContentLoaded or registration is delayed.
+  serviceWorkers?.addEventListener('controllerchange', onControllerChange);
   const init = () => {
     mount();
-    if ('serviceWorker' in navigator && window.isSecureContext) {
-      lastController = navigator.serviceWorker.controller;
-      navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
+    if (serviceWorkers) {
       register();
       window.addEventListener('pageshow', () => checkForUpdate());
       window.addEventListener('offline', mount);
