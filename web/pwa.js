@@ -117,39 +117,39 @@
     };
   }
 
-  // One time only: on 23 December 2026 the Android app moved to a fixed signing key, so phones
-  // can't update copies installed before then. Android visitors are asked to reinstall it. Most of
-  // those copies are still called MiniPlay, so the notice names that. It stops by itself on
-  // 1 April 2027; add ?app-notice to the address to preview it on any device.
-  const apkUrl = 'https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/latest-debug/app-debug.apk';
-  const reinstallKey = 'miniplay.reinstall';
-  function wantsReinstallNotice() {
+  // For now the owner wants players on the web app, not the downloaded Android app (APK), which
+  // can't update itself. Android visitors are asked to uninstall that app and install the web app
+  // with the install card below the notice. Most downloaded copies are called MiniPlay, so the
+  // notice names that. It hides once the web app is installed or Done is tapped, and stops by
+  // itself on 1 April 2027. Add ?app-notice to the address to preview it on any device.
+  const oldAppKey = 'miniplay.old-app-notice';
+  function wantsOldAppNotice() {
     if (/[?&]app-notice(?:[=&]|$)/.test(location.search)) return true;
-    if (!/Android/i.test(navigator.userAgent) || Date.now() >= Date.UTC(2027, 3, 1)) return false;
-    try { return !localStorage.getItem(reinstallKey); } catch { return true; }
+    if (!/Android/i.test(navigator.userAgent) || isInstalled() || Date.now() >= Date.UTC(2027, 3, 1)) return false;
+    try { return !localStorage.getItem(oldAppKey); } catch { return true; }
   }
 
-  function showReinstallNotice() {
-    if (!wantsReinstallNotice()) return;
+  function showOldAppNotice() {
+    if (!wantsOldAppNotice()) {
+      document.querySelectorAll('.gwp-old-app').forEach(el => el.remove());
+      return;
+    }
     document.querySelectorAll('[data-gwp-install]').forEach(slot => {
-      if (slot.parentNode.querySelector(':scope > .gwp-reinstall')) return;
+      if (slot.parentNode.querySelector(':scope > .gwp-old-app')) return;
       const note = document.createElement('section');
-      note.className = 'gwp-reinstall';
-      note.setAttribute('aria-label', 'GameWePlay app update');
-      note.innerHTML = '<strong>Have the GameWePlay Android app (APK)? Reinstall it once</strong>' +
-        '<p>Copies installed before 24 December 2026 can\'t be updated. On most phones the old app is called MiniPlay.</p>' +
-        '<ol><li>Uninstall the old app.</li><li>Download and install the new one.</li></ol>' +
-        '<small>Only needed this once: after this, updates install normally. Scores saved in the old app will reset.</small>' +
-        '<div class="gwp-reinstall-actions"><a href="' + apkUrl + '">Download the new app</a><button type="button">Done</button></div>';
-      note.querySelector('a').addEventListener('click', () => {
-        try { window.gtag?.('event', 'app_reinstall_download'); } catch {}
-      });
+      note.className = 'gwp-old-app';
+      note.setAttribute('aria-label', 'Switch to the GameWePlay web app');
+      note.innerHTML = '<strong>Have the downloaded Android app? Switch to the web app</strong>' +
+        '<p>That app (called MiniPlay on most phones) doesn\'t update itself, so it misses new games and fixes. ' +
+        'The web app has every game, works offline and always stays up to date.</p>' +
+        '<ol><li>Uninstall the old app.</li><li>Tap Install app below.</li></ol>' +
+        '<div class="gwp-old-app-foot"><small>Scores saved in the old app don\'t carry over.</small><button type="button">Done</button></div>';
       note.querySelector('button').addEventListener('click', () => {
-        try { localStorage.setItem(reinstallKey, String(Date.now())); } catch {}
-        document.querySelectorAll('.gwp-reinstall').forEach(el => el.remove());
+        try { localStorage.setItem(oldAppKey, String(Date.now())); } catch {}
+        document.querySelectorAll('.gwp-old-app').forEach(el => el.remove());
       });
-      // Above the install card (and an "Update ready" card), so players read it first. The home
-      // page grid stays the last element of main.
+      // Straight above the install card it points to (and above an "Update ready" card). The
+      // home page grid stays the last element of main.
       const update = slot.previousElementSibling?.matches('[data-gwp-update]') ? slot.previousElementSibling : null;
       (update || slot).before(note);
     });
@@ -174,7 +174,7 @@
       slot.replaceChildren(card);
     });
     showUpdateIfReady();
-    showReinstallNotice();
+    showOldAppNotice();
   }
 
   async function install() {

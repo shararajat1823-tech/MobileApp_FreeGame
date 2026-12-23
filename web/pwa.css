@@ -34,27 +34,26 @@
  .gwp-hint ol{font-size:12px;gap:4px}.gwp-hint li+li::before{width:6px;height:6px;margin-right:3px}
 }
 
-/* One-time notice asking Android app users to reinstall the app (see pwa.js). */
-.gwp-reinstall {
+/* Notice asking Android visitors to swap the downloaded app for the web app (see pwa.js). */
+.gwp-old-app {
   display:block; box-sizing:border-box; max-width:720px; margin:8px auto 14px; padding:14px;
   text-align:left; border:1px solid #ffb44f80; border-radius:18px;
   background:linear-gradient(120deg,#3b2812,#1c1a31); color:#fff8ec;
   font:500 14px/1.4 system-ui,sans-serif; letter-spacing:0;
 }
-.gwp-reinstall strong { display:block; font-size:15px; font-weight:750; }
-.gwp-reinstall p { margin:6px 0 0; color:#f4e9d6; }
-.gwp-reinstall ol { margin:8px 0 0; padding-left:22px; color:#fff8ec; font-weight:650; }
-.gwp-reinstall li + li { margin-top:2px; }
-.gwp-reinstall small { display:block; margin-top:8px; color:#dccfb9; font:400 12px/1.4 system-ui,sans-serif; }
-.gwp-reinstall-actions { display:flex; gap:8px; margin-top:12px; }
-.gwp-reinstall-actions a, .gwp-reinstall-actions button {
-  display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:44px;
-  border-radius:12px; padding:10px 14px; font:750 14px/1.3 system-ui,sans-serif; cursor:pointer;
+.gwp-old-app strong { display:block; font-size:15px; font-weight:750; }
+.gwp-old-app p { margin:6px 0 0; color:#f4e9d6; }
+.gwp-old-app ol { margin:8px 0 0; padding-left:22px; font-weight:650; }
+.gwp-old-app li + li { margin-top:2px; }
+.gwp-old-app-foot { display:flex; align-items:center; gap:12px; margin-top:10px; }
+.gwp-old-app-foot small { flex:1; min-width:0; color:#dccfb9; font:400 12px/1.4 system-ui,sans-serif; }
+.gwp-old-app-foot button {
+  flex:none; box-sizing:border-box; min-height:44px; padding:10px 18px; border-radius:12px;
+  border:1px solid #ffffff4d; background:transparent; color:#fff8ec;
+  font:750 14px/1.3 system-ui,sans-serif; cursor:pointer;
 }
-.gwp-reinstall-actions a { flex:1; background:#ffb44f; color:#2b1700; text-decoration:none; }
-.gwp-reinstall-actions button { flex:none; border:1px solid #ffffff4d; background:transparent; color:#fff8ec; }
-.gwp-reinstall-actions :focus-visible { outline:3px solid #fff; outline-offset:3px; }
-@media(max-width:350px){ .gwp-reinstall{padding:12px} .gwp-reinstall-actions a{padding:10px} }
+.gwp-old-app-foot button:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+@media(max-width:350px){ .gwp-old-app{padding:12px} }
 
 /* Consistent brand identity; limited to the website hub and landing-page headers. */
 .gwp-brand {display:inline-flex;align-items:center;gap:9px;min-width:0;white-space:nowrap;line-height:1.2}

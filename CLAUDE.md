@@ -56,6 +56,15 @@ a new build installs over the old one and players keep their progress.
   phones would refuse the update until players uninstall, which wipes their progress.
 - Local builds and other branches use the normal debug key.
 
+## For now, players get the web app, not the APK
+
+The owner wants players to use the web app for now: the website installed with "Install app"
+(Android, computers) or "Add to Home Screen" (iPhone). It works offline and updates itself.
+- The website doesn't link to the APK. Don't add APK download links for players.
+- Until 1 April 2027, `web/pwa.js` asks Android visitors to uninstall the downloaded app and
+  install the web app. It names the old app MiniPlay on purpose, so players can find it.
+- The APKs still build and publish as before. The APK links in the table below are for the owner.
+
 ## Rule: every change goes to the test site first
 
 | Branch | Website | Android app |

@@ -11,5 +11,7 @@ The main ones:
   (see "The app's name" in CLAUDE.md): renaming them breaks app updates or wipes saved progress.
 - Never replace or delete the app's signing key (`app/signing/`, see "The signing key" in
   CLAUDE.md): an APK signed with another key can't update the installed app.
+- For now players are sent to the web app, not the APK: don't add APK download links to the
+  website (see "For now, players get the web app, not the APK" in CLAUDE.md).
 - The Android app shows the website's games. A game's UI and logic live only in
   `web/index.html`; never restyle a game in Kotlin.
