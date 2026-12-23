@@ -109,7 +109,7 @@
 
     <!-- ============================ Arrow Escape ======================== -->
     <string name="arrow_escape_title">Arrow Escape</string>
-    <string name="arrow_escape_desc">Clear a path for every arrow across 100 levels.</string>
+    <string name="arrow_escape_desc">Clear a path for every arrow across 200 levels.</string>
     <string name="arrow_escape_rules">Hold an arrow to preview its path. Tap to send it off the board. A blocked arrow costs a heart. Clear a level each day to build your streak.</string>
 
     <!-- =========================== Number Puzzle ======================== -->
