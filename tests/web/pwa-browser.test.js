@@ -154,7 +154,14 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   assert.equal(await page.evaluate(()=>window.__gameSessionAlive),true,'Returning home must keep the current document');
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.testRelease),'test-release-1');
   const update=page.getByRole('button',{name:'Update App'});
-  await update.waitFor();
+  try { await update.waitFor(); } catch (error) {
+   console.error('Update card diagnostics:', await page.evaluate(()=>({
+    slots:[...document.querySelectorAll('[data-gwp-install]')].map(el=>({hidden:el.hidden,text:el.innerText,html:el.innerHTML})),
+    controlled:!!navigator.serviceWorker.controller,release:document.documentElement.dataset.testRelease,
+    online:navigator.onLine,hash:location.hash
+   })), 'Page errors:',errors);
+   throw error;
+  }
   await page.evaluate(()=>{localStorage.setItem('miniPlay','{"5":42}')});
   await update.click();
   await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-2');
