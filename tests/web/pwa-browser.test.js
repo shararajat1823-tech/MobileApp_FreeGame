@@ -252,6 +252,37 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   await install.click();
   await install.waitFor({state:'hidden'});
   console.log('Native Android prompt, cancellation and installed-state hiding passed');
+
+  // One-time notice (until 1 April 2027) asking Android app users to uninstall the old app and
+  // install the new one. Never on other devices, except with ?app-notice for previewing.
+  const notice=page.locator('.gwp-reinstall');
+  const desktop='Mozilla/5.0 (Windows NT 10.0) Chrome/143.0 Safari/537.36';
+  if(Date.now()<Date.UTC(2027,3,1)){
+   await page.evaluate(()=>localStorage.removeItem('miniplay.reinstall'));
+   await loadAs(android,'/');
+   await notice.waitFor();
+   assert.equal(await notice.getByRole('link',{name:'Download the new app'}).getAttribute('href'),
+    'https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/latest-debug/app-debug.apk');
+   assert.match(await notice.innerText(),/Uninstall the old app/);
+   assert.match(await notice.innerText(),/MiniPlay/);
+   assert(await notice.evaluate(el=>el.scrollWidth<=el.clientWidth&&el.getBoundingClientRect().right<=innerWidth));
+   assert.equal(await page.locator('main').evaluate(m=>m.lastElementChild.className),'list');
+   assert.equal(await page.locator('.list .card').count(),slugs.length);
+   await loadAs(android,'/snake/');
+   await notice.waitFor();
+   await notice.getByRole('button',{name:'Done'}).tap();
+   await notice.waitFor({state:'detached'});
+   await loadAs(android,'/');
+   await install.waitFor(); // The install card and the notice are drawn in the same step.
+   assert.equal(await notice.count(),0);
+   await page.evaluate(()=>localStorage.removeItem('miniplay.reinstall'));
+  }
+  await loadAs(desktop,'/');
+  await install.waitFor();
+  assert.equal(await notice.count(),0);
+  await loadAs(desktop,'/?app-notice');
+  await notice.waitFor();
+  console.log('One-time Android app reinstall notice passed');
   assert.deepEqual(errors,[]);
  }finally{await context.close();}
 })().then(()=>require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'result-screens.test.js')],{stdio:'inherit'})).catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

@@ -117,6 +117,44 @@
     };
   }
 
+  // One time only: on 23 December 2026 the Android app moved to a fixed signing key, so phones
+  // can't update copies installed before then. Android visitors are asked to reinstall it. Most of
+  // those copies are still called MiniPlay, so the notice names that. It stops by itself on
+  // 1 April 2027; add ?app-notice to the address to preview it on any device.
+  const apkUrl = 'https://github.com/shararajat1823-tech/MobileApp_FreeGame/releases/download/latest-debug/app-debug.apk';
+  const reinstallKey = 'miniplay.reinstall';
+  function wantsReinstallNotice() {
+    if (/[?&]app-notice(?:[=&]|$)/.test(location.search)) return true;
+    if (!/Android/i.test(navigator.userAgent) || Date.now() >= Date.UTC(2027, 3, 1)) return false;
+    try { return !localStorage.getItem(reinstallKey); } catch { return true; }
+  }
+
+  function showReinstallNotice() {
+    if (!wantsReinstallNotice()) return;
+    document.querySelectorAll('[data-gwp-install]').forEach(slot => {
+      if (slot.parentNode.querySelector(':scope > .gwp-reinstall')) return;
+      const note = document.createElement('section');
+      note.className = 'gwp-reinstall';
+      note.setAttribute('aria-label', 'GameWePlay app update');
+      note.innerHTML = '<strong>Have the GameWePlay Android app (APK)? Reinstall it once</strong>' +
+        '<p>Copies installed before 24 December 2026 can\'t be updated. On most phones the old app is called MiniPlay.</p>' +
+        '<ol><li>Uninstall the old app.</li><li>Download and install the new one.</li></ol>' +
+        '<small>Only needed this once: after this, updates install normally. Scores saved in the old app will reset.</small>' +
+        '<div class="gwp-reinstall-actions"><a href="' + apkUrl + '">Download the new app</a><button type="button">Done</button></div>';
+      note.querySelector('a').addEventListener('click', () => {
+        try { window.gtag?.('event', 'app_reinstall_download'); } catch {}
+      });
+      note.querySelector('button').addEventListener('click', () => {
+        try { localStorage.setItem(reinstallKey, String(Date.now())); } catch {}
+        document.querySelectorAll('.gwp-reinstall').forEach(el => el.remove());
+      });
+      // Above the install card (and an "Update ready" card), so players read it first. The home
+      // page grid stays the last element of main.
+      const update = slot.previousElementSibling?.matches('[data-gwp-update]') ? slot.previousElementSibling : null;
+      (update || slot).before(note);
+    });
+  }
+
   function mount() {
     // On iPhone and iPad the Share menu is the first step, so show it immediately.
     const hint = manual || (isIOS() && !deferredPrompt && typeof navigator.install !== 'function');
@@ -136,6 +174,7 @@
       slot.replaceChildren(card);
     });
     showUpdateIfReady();
+    showReinstallNotice();
   }
 
   async function install() {
