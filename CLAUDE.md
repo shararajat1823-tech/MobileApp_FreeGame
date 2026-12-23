@@ -35,12 +35,26 @@ On the website `window.MiniPlayApp` does not exist and all of this is skipped.
 The website and the Android app are both called GameWePlay (the app used to be called MiniPlay).
 Show only "GameWePlay" to players. Some internal names still say miniplay, and they must stay as
 they are:
-- the app's package ID `com.miniplay.app` (and `com.miniplay.app.test`): a new ID is a different
-  app, so phones couldn't update and players would lose their stats;
+- the app IDs: the live APK is `com.miniplay.app.debug` and the test APK `com.miniplay.app.test`
+  (both from `applicationId = "com.miniplay.app"`). A new ID is a different app, so phones
+  couldn't update and players would lose their stats;
 - saved progress: `localStorage.miniPlay`, the `miniplay.*` keys, the app's `miniplay.db`
   database and `miniplay_prefs` settings;
 - the page↔app bridge `window.MiniPlayApp`, the `-Pminiplay.channel` build flag, and code names
   such as `MiniPlayTheme`, `MiniPlayCard` and `MiniPlayDatabase`.
+
+## The signing key
+
+Every APK published from the live and test branches is signed with one fixed GameWePlay key, so
+a new build installs over the old one and players keep their progress.
+- The key is in the repo, encrypted: `app/signing/gameweplay.p12.enc`. CI unlocks it with the
+  `GWP_SIGNING_PASSWORD` repository secret (the owner keeps a copy of the password) and
+  `app/build.gradle.kts` signs with it.
+- `android.yml` checks each APK's certificate (`GWP_CERT_SHA256`) before publishing, and a live
+  or test build without the key fails instead of publishing.
+- Never replace, re-encrypt or delete the key, and never publish an APK signed with another key:
+  phones would refuse the update until players uninstall, which wipes their progress.
+- Local builds and other branches use the normal debug key.
 
 ## Rule: every change goes to the test site first
 

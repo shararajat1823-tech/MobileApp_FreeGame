@@ -15,3 +15,4 @@ build/
 *.keystore
 *.jks
 .kotlin/
+*.p12

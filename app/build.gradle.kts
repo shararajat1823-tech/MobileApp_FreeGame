@@ -9,6 +9,12 @@ plugins {
 // (com.miniplay.app.test), so it installs next to the live app instead of replacing it.
 val testChannel = providers.gradleProperty("miniplay.channel").orNull == "test"
 
+// CI signs every published APK with the fixed GameWePlay key, so a new build installs over the
+// old one and players keep their progress. .github/workflows/android.yml unlocks the key
+// (app/signing/) and passes it in here. Builds without it, like local ones, use the usual debug key.
+val signingKeystore = providers.environmentVariable("GWP_KEYSTORE").orNull?.takeIf { it.isNotBlank() }
+val signingPassword = providers.environmentVariable("GWP_SIGNING_PASSWORD").orNull?.takeIf { it.isNotBlank() }
+
 android {
     namespace = "com.miniplay.app"
     compileSdk = 35
@@ -24,6 +30,20 @@ android {
         vectorDrawables.useSupportLibrary = true
     }
 
+    signingConfigs {
+        val keystore = signingKeystore
+        val password = signingPassword
+        if (keystore != null && password != null) {
+            getByName("debug") {
+                storeFile = file(keystore)
+                storeType = "pkcs12"
+                storePassword = password
+                keyAlias = "gameweplay"
+                keyPassword = password
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = if (testChannel) ".test" else ".debug"
@@ -37,8 +57,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            // Debug signing so that `assembleRelease` produces an installable
-            // artifact out of the box; replace with a real keystore before publishing.
+            // Same signing as debug (the GameWePlay key on CI), so `assembleRelease` is installable.
             signingConfig = signingConfigs.getByName("debug")
         }
     }

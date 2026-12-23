@@ -9,5 +9,7 @@ The main ones:
   https://gameweplay.com only after the owner has checked them there and deployed them.
 - The app is called GameWePlay. Internal names that still say miniplay must stay as they are
   (see "The app's name" in CLAUDE.md): renaming them breaks app updates or wipes saved progress.
+- Never replace or delete the app's signing key (`app/signing/`, see "The signing key" in
+  CLAUDE.md): an APK signed with another key can't update the installed app.
 - The Android app shows the website's games. A game's UI and logic live only in
   `web/index.html`; never restyle a game in Kotlin.
