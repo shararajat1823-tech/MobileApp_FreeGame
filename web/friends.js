@@ -9,6 +9,8 @@ const validCode=code=>code.length===12&&[...code].every(c=>alphabet.includes(c))
 const validVoiceId=id=>typeof id==='string'&&/^[A-Z2-9]{10}$/.test(id)
 // A step with this value means the player ran out of time and the turn passes.
 const PASS=-1
+// A step with the value LEFT-seat means that friend left. Every board drops them at the same step.
+const LEFT=-2
 
 export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  if(slug!=='ludo'&&slug!=='snakes-and-ladders')throw Error('Unsupported game')
@@ -16,13 +18,18 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  let sawRoom=false,missingRoom=false
  preloadFirebase().catch(()=>{})
  let peer,link,host,roomID,attempt=0,name='',closed=false,playing=false,finished=false,waiting=false
- let prompt,seq,grant,queue,request,history=[],members=[],heartbeat,deadline,retry,notice
+ let prompt,seq,grant,queue,request,history=[],members=[],leaving=[],linkLost=false,heartbeat,deadline,retry,notice
  let confirmation,FirebasePeer,signalTimer,signalFailures=0,dialAttempts=0,voice,voiceLoading=false
  const key=token(24),again=new Set()
  // held: the room is waiting for a player to reconnect, so nobody can play.
- const net={seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting,info,again:rematch,finish(){
+ // onleave(seat) is set by the game. A friend left: drop them, then offer the turn again.
+ const net={seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting,info,again:rematch,onleave:null,finish(){
   finished=true;prompt=null;hideNotice()
+  // With everyone else gone, there's nobody to play again with.
+  if(host&&present()<2)close()
  }}
+ const present=()=>members.filter(m=>!m.gone).length
+ const leftSeat=value=>{const seat=LEFT-value;return Number.isInteger(seat)&&seat>0&&seat<net.names.length?seat:0}
  const one=s=>page.querySelector(s)
  const shareURL=()=>location.origin+location.pathname+'#'+slug+'/room/'+code
  const delay=(fn,ms)=>{clearTimeout(deadline);deadline=setTimeout(fn,ms)}
@@ -258,7 +265,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  // when their animations finish. A null choices list means a request to roll.
  function begin(){
   if(host)broadcast({t:'start',round:net.round+1})
-  net.round++;seq=0;grant=-1;queue=[];history=[];prompt=null;request=null
+  net.round++;seq=0;grant=-1;queue=[];history=[];leaving=[];prompt=null;request=null
   playing=true;finished=false;waiting=false;again.clear();hideNotice()
   voice?.newGame()
   start(net)
@@ -267,8 +274,10 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
  function turn(seat,choices,apply,rollDie){
   if(closed||finished)return
   prompt={seat,choices,apply,rollDie}
-  if(host)broadcast({t:'ready',round:net.round,seq})
-  else flush()
+  if(!host)return flush()
+  // A friend who left is dropped before anyone plays on.
+  if(leaving.length&&!waiting)return leaveStep()
+  broadcast({t:'ready',round:net.round,seq})
  }
  function send(value=null){
   if(closed||!prompt||prompt.seat!==net.seat||request||waiting)return
@@ -294,16 +303,32 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
   apply(PASS)
   return true
  }
+ // Drops the next friend who left, at the step the game is waiting on.
+ function leaveStep(){
+  if(!host||closed||finished||waiting||!prompt||!leaving.length)return
+  const step={t:'step',round:net.round,seq,value:LEFT-leaving.shift()}
+  history.push(step);broadcast(step)
+  apply(step.value)
+ }
  function apply(value){
-  const action=prompt.apply
+  const action=prompt.apply,seat=leftSeat(value)
   prompt=null;request=null;seq++
+  if(seat){
+   if(seat===net.seat)return fail('The game went on without you.')
+   // After the current step finishes, the game drops the player and offers the turn again.
+   return setTimeout(()=>{
+    if(closed||finished)return
+    if(net.onleave)net.onleave(seat)
+    else fail('A player left the room.')
+   })
+  }
   action(value)
  }
  function flush(){
   if(!prompt||closed||waiting)return
   if(queue.length){
    const {value}=queue.shift()
-   if(value!==PASS&&(prompt.choices===null?!(Number.isInteger(value)&&value>=1&&value<=6):!prompt.choices.includes(value)))
+   if(value!==PASS&&!leftSeat(value)&&(prompt.choices===null?!(Number.isInteger(value)&&value>=1&&value<=6):!prompt.choices.includes(value)))
     return fail('The boards are out of sync.')
    apply(value)
   }else if(request&&grant===seq){
@@ -312,24 +337,39 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
   }
  }
  function rematch(){
-  if(closed||!finished)return home()
+  if(closed||!finished)return exit()
   popup('Waiting for a rematch…','All games',home)
   if(host)vote(0)
   else write(link,{t:'again',round:net.round})
  }
  function vote(i){
   again.add(i)
-  if(again.size===members.length&&finished&&!waiting)begin()
+  checkRematch()
+ }
+ // The rematch starts when everyone still in the room has asked for it.
+ function checkRematch(){
+  if(finished&&!waiting&&members.every((m,j)=>m.gone||again.has(j)))replay()
+ }
+ // A rematch is played by the friends still in the room.
+ function replay(){
+  if(members.some(m=>m.gone)){
+   members=members.filter(m=>!m.gone)
+   update()
+  }
+  begin()
  }
  function write(conn,data){
   if(conn?.open)try{conn.send(data)}catch{/* The connection monitor handles retries. */}
  }
  function broadcast(data){for(const m of members)write(m.conn,data)}
- function disconnected(){
-  if(waiting||closed)return
+ // own: this guest lost the room and gives up after a while. When a friend loses the
+ // connection, the host waits for them and drops them if they don't come back.
+ function disconnected(own){
+  if(closed)return
+  if(own){linkLost=true;delay(()=>fail('Lost connection to the room.'),75000)}
+  if(waiting)return
   waiting=true
   if(!finished)popup('Reconnecting players…','Leave game',home)
-  delay(()=>fail('A player disconnected.'),75000)
  }
  function resume(){
   clearTimeout(deadline)
@@ -338,6 +378,29 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
    if(!host)flush()
   }
  }
+ const everyoneBack=()=>members.slice(1).every(m=>m.gone||m.conn?.open)
+ // The game goes on without a friend who left: every board skips them from the same step.
+ function drop(i){
+  const m=members[i]
+  if(!host||closed||!playing||!m||m.gone||i<1)return
+  m.gone=true;m.vid='';clearTimeout(m.drop)
+  const conn=m.conn;m.conn=null
+  if(conn){conn.lost=true;conn.close()}
+  again.delete(i);shareVoice()
+  if(waiting&&everyoneBack()){resume();broadcast({t:'resume'})}
+  if(!finished){leaving.push(i);return leaveStep()}
+  if(present()<2)return fail('Everyone else left the room.')
+  // The friends still here may all have asked for a rematch already.
+  checkRematch()
+ }
+ // A friend who hasn't come back in time is dropped. While the host itself is
+ // offline it can't tell who left, so it checks again later.
+ function missing(i){
+  const m=members[i]
+  if(closed||!m||m.gone||m.conn?.open)return
+  if(!peer?.open||!navigator.onLine){m.drop=setTimeout(()=>missing(i),15000);return}
+  drop(i)
+ }
  function lost(conn,reason){
   if(closed||conn.lost)return
   conn.lost=true
@@ -345,11 +408,13 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
    const i=members.findIndex(m=>m.conn===conn)
    if(i<1)return
    if(!playing){members.splice(i,1);update();return}
-   members[i].conn=null
-   disconnected();broadcast({t:'pause'})
+   const m=members[i]
+   m.conn=null;clearTimeout(m.drop)
+   m.drop=setTimeout(()=>missing(i),75000)
+   disconnected(false);broadcast({t:'pause'})
   }else if(link===conn){
    link=null
-   if(playing)disconnected()
+   if(playing)disconnected(true)
    else if(conn.accepted)joinDeadline()
    rejoin(reason)
   }
@@ -358,15 +423,18 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
   if(msg.t!=='join'||msg.slug!==slug||msg.code!==code||!clean(msg.name)||typeof msg.key!=='string'||!/^[A-Z2-9]{24}$/.test(msg.key))return conn.close()
   if(playing){
    const i=members.findIndex(m=>m.key===msg.key)
+   if(i>0&&members[i].gone)return write(conn,{t:'reject',left:true})
    if(i<1||msg.round!==net.round||!Number.isInteger(msg.next)||msg.next<0||msg.next>seq)return write(conn,{t:'reject'})
    const old=members[i].conn
-   members[i].conn=conn;old?.close()
+   members[i].conn=conn;clearTimeout(members[i].drop);old?.close()
    for(const step of history.slice(msg.next))write(conn,step)
    if(prompt)write(conn,{t:'ready',round:net.round,seq})
-   if(members.slice(1).every(m=>m.conn?.open)){
+   if(everyoneBack()){
     resume();broadcast({t:'resume'})
-    if(prompt)broadcast({t:'ready',round:net.round,seq})
-   }
+    if(leaving.length)leaveStep()
+    else if(prompt)broadcast({t:'ready',round:net.round,seq})
+    checkRematch()
+   }else write(conn,{t:'pause'})
    return
   }
   // A phone can reopen its channel before the host sees the old channel close.
@@ -388,7 +456,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
    return write(conn,{t:'lobby',names:members.map(m=>m.name),seat})
   }
   if(msg.t==='leave'){
-   if(playing)return fail('A player left the room.')
+   if(playing)return drop(seat)
    lost(conn);conn.close();return
   }
   if(!playing||msg.round!==net.round)return
@@ -396,9 +464,11 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck}){
   if(msg.t==='again')vote(seat)
  }
  function receiveGuest(msg){
-  if(msg.t==='reject')return fail('This room is full or the game has started.')
+  // Any message from the host shows this guest's link works again.
+  if(linkLost){linkLost=false;clearTimeout(deadline)}
+  if(msg.t==='reject')return fail(msg.left?'The game went on without you.':'This room is full or the game has started.')
   if(msg.t==='end')return fail('The host closed the room.')
-  if(msg.t==='lobby'&&!playing){
+  if(msg.t==='lobby'&&(!playing||finished)){
    const a=msg.names
    if(!Array.isArray(a)||a.length<2||a.length>limit||!a.every(n=>clean(n)&&clean(n)===n)||
       !Number.isInteger(msg.seat)||msg.seat<1||msg.seat>=a.length)return fail('Invalid room.')

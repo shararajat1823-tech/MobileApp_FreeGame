@@ -11,6 +11,9 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'t
 const fb=createFakeFirebase(),errors=[]
 // Talking stops by itself after 2 minutes. These pages get 15 seconds, so the test can wait for it.
 const TALK_LIMIT='export const TALK_MS=120000',TEST_LIMIT_MS=15000
+// These checks take longer than a 30 second turn. The pages get a 10 minute turn clock, so no
+// turn passes while friends talk.
+const TURN_TIME='const turnTime=30000'
 const server=http.createServer((req,res)=>{
  if(fb.handle(req,res))return
  const url=new URL(req.url,'http://localhost'),file=path.resolve(root,url.pathname.replace(/^\/+/,'')+(url.pathname.endsWith('/')?'index.html':''))
@@ -21,6 +24,11 @@ const server=http.createServer((req,res)=>{
    const code=data.toString()
    if(!code.includes(TALK_LIMIT))return res.writeHead(500).end('voice.js no longer has '+TALK_LIMIT)
    data=code.replace(TALK_LIMIT,'export const TALK_MS='+TEST_LIMIT_MS)
+  }
+  if(file===path.join(root,'index.html')){
+   const code=data.toString()
+   if(!code.includes(TURN_TIME))return res.writeHead(500).end('index.html no longer has '+TURN_TIME)
+   data=code.replace(TURN_TIME,'const turnTime=600000')
   }
   res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'}).end(data)
  })

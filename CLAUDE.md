@@ -100,16 +100,25 @@ The owner wants players to use the web app for now: the website installed with "
 - Tests: `node --test tests/web/voice-codec.test.mjs` and `node tests/web/voice-browser.test.cjs`
   (fake microphones and the in-memory Firebase in `tests/web/support/fake-firebase.cjs`).
 
-## Ludo turn clock and the end of a match
+## Turn clock, friends leaving and the end of a match (Ludo, Snakes & Ladders)
 
-- Each Ludo turn has 30 seconds to roll and 30 more to choose a pawn (`turnTime` in
-  `web/index.html`), then the turn passes to the next player. A ring around the player's face
-  counts down. The pause and help sheets stop the clock; in a friend room it stops while a
-  player reconnects.
+- Each turn has 30 seconds (`turnTime` in `web/index.html`, shared by both games), then the turn
+  passes to the next player. Ludo gives 30 seconds to roll and 30 more to choose a pawn, and a
+  ring around the player's face counts down. In Snakes & Ladders a line around the player's card
+  counts down. The last 10 seconds show in red. The pause and help sheets stop the clock; in a
+  friend room it stops while a player reconnects. The Computer has no clock.
 - In a friend room only the host's clock passes a turn: `net.pass()` in `web/friends.js` sends a
   step with the value `net.PASS` (-1), so every board passes the same turn. Guests can't send it.
+- A friend who leaves a room during a game (Leave game, or no connection for 75 seconds) is
+  dropped: the host sends a step with the value -2-seat, every board calls the game's
+  `net.onleave(seat)` at that step, and the game goes on without them. Their card says Left,
+  their pawns leave the board and their turns are skipped. A rematch is played by the friends
+  still in the room. If the host leaves, the room closes for everyone, as the host's page runs it.
 - A Ludo match ends when only one player is still racing. That player takes the last place.
-- Every dice game (Ludo, Snakes & Ladders) shows the die first with the player's name under it,
-  and the die takes the colour of the player whose turn it is.
-- Test: `node tests/web/ludo-turns-browser.test.cjs` (the in-memory Firebase, with a 3 second
-  clock). The CI checks of the clock and the ending are in `tests/web/gameplay-interactions.test.js`.
+  When only one player is left in a room, they win and the room closes.
+- Every dice game shows the die first with the player's name under it, and the die takes the
+  colour of the player whose turn it is. In Ludo Pass & play the die sits beside the name of the
+  player whose turn it is instead.
+- Test: `node tests/web/room-turns-browser.test.cjs` (the in-memory Firebase, with a 3 second
+  clock and a 4 second wait for a lost friend). The CI checks of the clocks and the ending are in
+  `tests/web/gameplay-interactions.test.js`.

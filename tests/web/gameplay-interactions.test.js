@@ -28,7 +28,8 @@ const server=http.createServer((req,res)=>{
     const track={id,seconds:this.buffer.duration,signature:samples.slice(4000,4016).join(','),ended:false}
     tracks.push(track)
     this.addEventListener('ended',()=>track.ended=true)
-   }else if(id&&target===this.context.destination&&!outputs.has(id)){
+   // The silent one-sample sound that wakes iPhone audio on a tap isn't a game sound.
+   }else if(id&&target===this.context.destination&&!outputs.has(id)&&this.buffer?.length!==1){
     const meter=this.context.createAnalyser(),samples=new Float32Array(4096)
     meter.fftSize=samples.length
     connect.call(this,meter)
@@ -624,10 +625,12 @@ const server=http.createServer((req,res)=>{
   // Reopening Ludo plays its opening again. Resume must not restart it.
   if(webAudio)await page.waitForFunction(()=>tracks.filter(t=>t.id==='ludo').length===2)
   await page.getByRole('button',{name:'Resume',exact:true}).click();await page.evaluate(()=>{Math.random=()=>.99})
-  const die=page.locator('#ludo .pad .die')
+  // This is Pass & play, so the one die sits beside the name of the player whose turn it is.
+  const die=page.locator('#ludo .seat.active[data-seat="0"] .die')
   assert.equal(await page.locator('#ludo .die').count(),1)
-  const [board,face]=await Promise.all([page.locator('#ludo .board').boundingBox(),die.boundingBox()])
-  assert(face.y>=board.y+board.height,'Shared die stays below the board')
+  assert.equal(await page.locator('#ludo .pad .die').count(),0,'Pass & play has no die below the board')
+  const [seat,face]=await Promise.all([page.locator('#ludo .seat[data-seat="0"]').boundingBox(),die.boundingBox()])
+  assert(face.x>=seat.x&&face.x+face.width<=seat.x+seat.width+1&&face.y>=seat.y-1&&face.y+face.height<=seat.y+seat.height+1,'The die sits in the seat')
   // This save started with Red. Player 1 is always Blue now, and old saves resume that way.
   assert.equal(await die.locator('canvas').getAttribute('data-color'),'3')
   assert.equal(await page.locator('#ludo .seat[data-seat="0"] b').innerText(),'Blue')
@@ -669,16 +672,90 @@ const server=http.createServer((req,res)=>{
     location.hash='#ludo'
    })
    await p.getByRole('button',{name:'Resume',exact:true}).click()
+   // In Pass & play the die sits beside the name of the player whose turn it is.
+   assert.equal(await p.locator('#ludo .pad .die').count(),0)
    for(const name of ['Ann','Ben']){
     await p.locator('#ludo .seat.active b',{hasText:name}).waitFor()
+    assert.equal(await p.locator('#ludo .seat.active .die').count(),1,'The die moves to '+name)
     await p.evaluate(()=>{Math.random=()=>0})
-    await p.locator('#ludo .pad .die:enabled').click()
+    await p.locator('#ludo .seat.active .die:enabled').click()
    }
    await p.locator('#gwr-title').waitFor()
    assert.equal(await p.locator('#gwr-title').innerText(),'Ann wins!')
    assert.deepEqual(await p.locator('.standings bdi').allTextContents(),['Ann','Ben','Cy'])
    await timed.close()
    console.log('Ludo ends when only one player is left')
+  }
+  // Snakes & Ladders has the same clock: 30 seconds to roll, a line around the player's card
+  // that runs down, and red seconds at the end. The pause menu stops it. The Computer has none.
+  {
+   const timed=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
+   const p=await timed.newPage();p.on('pageerror',e=>errors.push(e.message));await p.route('https://**/*',r=>r.abort())
+   await p.clock.install()
+   await p.goto(url+'/#snakes-and-ladders')
+   await p.locator('#climb .play').click()
+   await p.locator('#climb .pad:enabled').waitFor()
+   assert.equal(await p.locator('#climb .player.timed bdi').textContent(),'You')
+   await p.clock.fastForward(15000)
+   await p.locator('#climb .pause').click()
+   await p.clock.fastForward(60000)
+   await p.getByRole('button',{name:'Resume',exact:true}).click()
+   assert.equal(await p.locator('#climb .turn .left').textContent(),'','15 seconds are left after the pause')
+   await p.clock.fastForward(5500)
+   await p.locator('#climb .player.hurry').waitFor()
+   assert.match(await p.locator('#climb .turn .left').textContent(),/^(9|10)s$/)
+   // Watch the Computer's card through its short turn.
+   await p.evaluate(()=>{
+    const card=document.querySelector('#climb .player[data-seat="1"]')
+    window.cpu={active:false,timed:false}
+    new MutationObserver(()=>{cpu.active||=card.classList.contains('active');cpu.timed||=card.classList.contains('timed')})
+     .observe(card,{attributes:true,attributeFilter:['class']})
+   })
+   await p.clock.fastForward(10000)
+   await p.locator('#climb .hint',{hasText:'Time’s up! Turn passed'}).waitFor()
+   // The Computer rolls, and the clock starts again for you.
+   await p.locator('#climb .player.timed bdi',{hasText:'You'}).waitFor({timeout:15000})
+   assert.deepEqual(await p.evaluate(()=>cpu),{active:true,timed:false},'The Computer gets the turn, without a clock')
+   await timed.close()
+   console.log('Snakes & Ladders turn clock, pause and pass passed')
+  }
+  // iPhone Safari can leave a page's sound stuck after the player switches apps: "interrupted"
+  // with resume() never finishing, or "running" with its clock stopped. A later tap replaces it.
+  if(webAudio){
+   const stuck=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
+   const p=await stuck.newPage();p.on('pageerror',e=>errors.push(e.message));await p.route('https://**/*',r=>r.abort())
+   await p.addInitScript(()=>{
+    const Engine=window.AudioContext,made=window.made=[]
+    window.AudioContext=class extends Engine{
+     constructor(...a){super(...a);made.push(this);this.starts=0}
+     get state(){return this.stuck==='interrupted'?'interrupted':super.state}
+     get currentTime(){return this.stuck?(this.frozen??=super.currentTime):super.currentTime}
+     resume(){return this.stuck==='interrupted'?new Promise(()=>{}):super.resume()}
+    }
+    for(const node of ['OscillatorNode','AudioBufferSourceNode']){
+     const start=window[node].prototype.start
+     window[node].prototype.start=function(...a){this.context.starts++;return start.apply(this,a)}
+    }
+   })
+   await p.goto(url+'/#ludo')
+   await p.locator('#ludo .start').tap()
+   await p.locator('#ludo .pad .die:enabled').waitFor()
+   for(const state of ['interrupted','running']){
+    const before=await p.evaluate(s=>{gameContext.stuck=s;return made.indexOf(gameContext)},state)
+    await p.locator('#ludo .turn').tap()
+    assert.equal(await p.evaluate(()=>made.indexOf(gameContext)),before,'One tap gives stuck sound time to recover')
+    await p.waitForTimeout(2200)
+    await p.locator('#ludo .turn').tap()
+    const after=await p.evaluate(()=>({i:made.indexOf(gameContext),state:gameContext.state}))
+    assert(after.i>before,'A later tap replaces '+state+' sound')
+    await p.waitForFunction(()=>gameContext.state==='running')
+   }
+   // The game's sounds now play through the new context.
+   const fresh=await p.evaluate(()=>gameContext.starts)
+   await p.locator('#ludo .pad .die:enabled').tap()
+   await p.waitForFunction(n=>gameContext.starts>n,fresh)
+   await stuck.close()
+   console.log('Stuck iPhone sound is replaced by the next tap')
   }
   if(webAudio){
    const intros=await page.evaluate(()=>tracks.filter(t=>t.seconds>=2.3))

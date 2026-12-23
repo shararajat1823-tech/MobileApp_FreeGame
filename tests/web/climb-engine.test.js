@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{test}=require('node:test')
 const html=fs.readFileSync(process.argv[2]||path.join(__dirname,'../../web/index.html'),'utf8')
 const source=html.slice(html.indexOf('// CLIMB-ENGINE-START'),html.indexOf('// CLIMB-ENGINE-END'))
-const {climbDie,climbOutcome,climbCommit,climbReadSave,climbBoardRoutes,ladderPosition}=new Function(source+';return {climbDie,climbOutcome,climbCommit,climbReadSave,climbBoardRoutes,ladderPosition}')()
+const {climbDie,climbOutcome,climbCommit,climbNext,climbReadSave,climbBoardRoutes,ladderPosition}=new Function(source+';return {climbDie,climbOutcome,climbCommit,climbNext,climbReadSave,climbBoardRoutes,ladderPosition}')()
 const ladders=[[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95]],snakes=[[96,77],[92,51],[79,59],[55,26],[53,34],[48,13],[42,21],[24,4],[99,43]],expected=new Map([...ladders,...snakes])
 const mk=(n=2,cpu=false)=>({cpu,turn:0,die:0,ms:0,players:Array.from({length:n},(_,i)=>({name:'Player '+(i+1),color:i,at:0,up:0,down:0,rolls:0}))})
 test('only snake rolls get a 40% chance of one extra draw before display',()=>{
@@ -78,6 +78,16 @@ test('2/3/4-player rounds and CPU rounds cycle correctly; overshoot passes even 
   s.players[s.turn].at=98;s.die=6;const t=s.turn,m=climbCommit(s,t,6,s.players[t].rolls)
   assert.equal(m.at,98);assert.equal(m.extra,false);assert.equal(s.turn,(t+1)%n)
  }
+})
+test('turns skip friends who left the room, whoever had the turn',()=>{
+ const s=mk(4);s.players[1].left=true;s.players[2].left=true
+ const order=[];for(let i=0;i<4;i++){const t=s.turn;s.die=1;climbCommit(s,t,1,s.players[t].rolls);order.push(s.turn)}
+ assert.deepEqual(order,[3,0,3,0])
+ assert.equal(s.players[1].rolls+s.players[2].rolls,0,'Nobody plays for a friend who left')
+ // The player who left had the turn: it goes to the next player still in the game.
+ assert.equal(climbNext(s,1),3);assert.equal(climbNext(s,2),3);assert.equal(climbNext(s,3),0)
+ // With everyone else gone, the turn stays with the last player.
+ s.players[3].left=true;assert.equal(climbNext(s,0),0)
 })
 test('exact 100 wins for each participant and does not change the winner or award an extra roll',()=>{
  for(let n=2;n<=4;n++)for(let i=0;i<n;i++){

@@ -414,7 +414,8 @@ export function createVoice({send,duck=()=>{}}){
   if(!Engine||closed)return null
   try{
    if(!ctx||ctx.state==='closed')ctx=new Engine()
-   if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+   // iPhone Safari reports "interrupted" after a call or an app switch.
+   if(ctx.state!=='running')ctx.resume().catch(()=>{})
   }catch{ctx=null}
   return ctx
  }
