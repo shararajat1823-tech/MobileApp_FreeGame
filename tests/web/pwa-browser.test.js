@@ -34,7 +34,18 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   await context.route('https://www.googletagmanager.com/**',r=>r.abort());
   const page=context.pages()[0] || await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base);
+  // An optional stylesheet must never hold the game list behind a blank screen.
+  let releaseStyles;
+  const stylesReady=new Promise(resolve=>releaseStyles=resolve);
+  await page.route('**/pwa.css',async route=>{await stylesReady;await route.continue()});
+  const launch=page.goto(base);
+  try{
+   await page.locator('main .card').first().tap({trial:true,timeout:5000});
+   assert.equal(await page.locator('main .card').count(),12);
+   assert.equal(await page.locator('#gwp-launch').count(),0);
+  }finally{releaseStyles()}
+  await launch;
+  await page.unroute('**/pwa.css');
   await page.getByRole('button',{name:'Install app'}).waitFor();
   await page.waitForFunction(()=>document.querySelector('.gwp-brand-icon')?.naturalWidth===192
    &&document.querySelector('.gwp-install img')?.naturalWidth===192);
@@ -133,22 +144,34 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   await page.evaluate(()=>{navigator.serviceWorker.getRegistration().then(r=>r.update());});
   await page.waitForFunction(()=>window.__releaseChanged&&window.__gameSessionAlive);
   assert.equal(await page.locator('main .list').count(),0);
-  assert.equal(await page.getByRole('button',{name:'Update now'}).count(),0);
+  assert.equal(await page.getByRole('button',{name:'Update App'}).count(),0);
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.testRelease),'test-release-1');
   console.log('New worker activated without reloading the active game');
   // Return to hub; refresh safely using the update action.
   await page.goto(base+'/#');
-  await page.getByRole('button',{name:'Update now'}).waitFor();
-  await page.getByRole('button',{name:'Update now'}).click();
+  const update=page.getByRole('button',{name:'Update App'});
+  await update.waitFor();
+  await page.evaluate(()=>{localStorage.setItem('miniPlay','{"5":42}')});
+  await update.click();
   await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-2');
   assert.equal(await page.locator('.list .card').count(),slugs.length);
   await page.waitForFunction(()=>!!window.GameWePlayPWA&&!!navigator.serviceWorker.controller);
-  // An idle foreground home can automatically refresh, without a user action.
+  // Standalone installs share the update slot and stay on the current screen until tapped.
+  await page.evaluate(()=>{
+   Object.defineProperty(navigator,'standalone',{value:true});
+   window.GameWePlayPWA.mount();
+  });
+  await page.locator('.gwp-update').getByText('Up to date').waitFor();
   serverRelease='test-release-3';
-  await page.evaluate(()=>{navigator.serviceWorker.getRegistration().then(r=>r.update());});
+  await page.evaluate(()=>navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>{}));
+  await update.waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.dataset.testRelease),'test-release-2');
+  assert.equal(await page.locator('[data-gwp-install] button').count(),1);
+  await update.tap();
   await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-3');
   assert.equal(await page.locator('.list .card').count(),slugs.length);
-  console.log('Idle hub refreshed automatically to the completed release');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.miniPlay)[5]),42);
+  console.log('Update App installs the complete release in place and preserves scores');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-3');
@@ -254,7 +277,15 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   await page.evaluate(()=>{Object.defineProperty(navigator,'install',{value:async()=>({})})});
   await install.click();
   await install.waitFor({state:'hidden'});
-  console.log('Native Android prompt, cancellation and installed-state hiding passed');
+  // Chromium can report navigator.onLine=true after a service-worker navigation
+  // even with network requests blocked. Exercise the actual offline event as well.
+  await page.locator('.gwp-update').waitFor();
+  await page.evaluate(()=>{
+   Object.defineProperty(navigator,'onLine',{configurable:true,value:false});
+   window.dispatchEvent(new Event('offline'));
+  });
+  await page.locator('.gwp-update').getByText('Offline').waitFor();
+  console.log('Native Android prompt, cancellation and installed offline status passed');
 
   // For now players are sent to the web app, not the APK. Until 1 April 2027 Android visitors are
   // asked to uninstall the downloaded app and install the web app with the install card. Never on

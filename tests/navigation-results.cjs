@@ -17,7 +17,7 @@ function mount(hash=''){
   }
   const back={hidden:true,cloneNode:()=>({removeAttribute(){}})}
   const context=vm.createContext({
-    history,location,localStorage:{},performance,clearTimeout,
+    history,location,localStorage:{},performance,clearTimeout,matchMedia:()=>({matches:false}),
     setTimeout:f=>{context.pending=f;return 1},
     document:{querySelector:q=>q==="#game-back"?back:({addEventListener(){}}),addEventListener(){}},
     window:{addEventListener(name,fn){if(name==='popstate')pop=fn}}
@@ -77,7 +77,7 @@ for(const mode of ['duo','cpu']){
     const t=mount()
     t.context.localStorage['miniplay.tictactoe.v1']=JSON.stringify({mode,first:'you'})
     t.run(`
-      const node=()=>({style:{},dataset:{},isConnected:true,classList:{toggle(){},remove(){},add(){}},
+      const node=()=>({style:{setProperty(){}},dataset:{},isConnected:true,classList:{toggle(){},remove(){},add(){}},
         append(){},setAttribute(){},insertAdjacentHTML(){},querySelector:()=>node()})
       const inputs=range(9).map(node)
       main.firstChild={...node(),querySelector:q=>q==='.line'?null:node(),querySelectorAll:q=>q==='.cell'?inputs:[]}
@@ -94,9 +94,13 @@ for(const mode of ['duo','cpu']){
         t.run('pending()')
       }else t.run('inputs['+cell+'].onclick()')
     }
-    const result=t.run('result')
+    const result=t.run('pending();result')
     assert.equal(result.title,!winner?'Draw':mode==='duo'?'Player '+winner+' wins!':winner==='O'?'Computer wins (O)':'You win! (X)')
-    for(const mark of ['X','O'])assert.equal(result.marks.includes('class="'+mark.toLowerCase()+'"'),!winner||winner===mark)
+    if(winner){
+      assert.match(result.marks,/class="tic-recap"/)
+      assert.equal(result.marks.match(/class="tile win"/g).length,3)
+      assert(result.marks.includes('style="color:'+(winner==='X'?'#4ff0ff':'#ff65cf')+'"'))
+    }else for(const mark of ['x','o'])assert(result.marks.includes('class="'+mark+'"'))
     assert.equal(result.stats[0][2],Number(winner==='X'))
     assert.equal(result.stats[1][2],Number(winner==='O'))
     assert.equal(t.run('victories'),Number(Boolean(winner&&(mode==='duo'||winner==='X'))))

@@ -26,7 +26,7 @@ gtag('config', 'G-KH39BDXJ5D');
 <!-- PWA resources are loaded only on the website, never in the bundled Android file:// game. -->
 <script>
 if (/^https?:$/.test(location.protocol) && !window.MiniPlayApp) {
- for (const [rel,href] of [['manifest','./manifest.webmanifest'],['apple-touch-icon','./icons/apple-touch-icon.png?v=2'],['icon','./icons/favicon.png?v=2'],['stylesheet','./pwa.css']]) {
+ for (const [rel,href] of [['manifest','./manifest.webmanifest'],['apple-touch-icon','./icons/apple-touch-icon.png?v=2'],['icon','./icons/favicon.png?v=2']]) {
   const link=document.createElement('link');link.rel=rel;link.href=href;document.head.append(link)
  }
  const title=document.createElement('meta');title.name='apple-mobile-web-app-title';title.content='GameWePlay';document.head.append(title)
@@ -2171,7 +2171,13 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
  #friends section{padding-block:16px}
  #friends .tabs,#friends label{margin-block:10px}
 }
+#gwp-launch{position:fixed;inset:0;z-index:99999;background:#101024;display:grid;place-content:center;justify-items:center;gap:14px}
+#gwp-launch strong{font-size:26px}
+#gwp-launch span{color:#b79aff}
+#gwp-launch button{padding-inline:32px;background:#7044da;visibility:hidden;animation:showRetry 0s 4s forwards}
+@keyframes showRetry{to{visibility:visible}}
 </style></head><body>
+<div id="gwp-launch"><strong>Game<span>WePlay</span></strong><div role="status">Opening games…</div><button onclick="location.reload()">Retry</button></div>
 <button type="button" id="game-back" class="gwp-back" aria-label="Back to games" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <main></main><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
@@ -6580,11 +6586,21 @@ function introArtwork(dialog,canvas,g,id,score,title,settings){
   })
  }
  function ludo(p,beat){
+  const frame=['#e64665','#19ae72','#f8b624','#326be3']
   const pos=[[0,0],[9,0],[9,9],[0,9]]
   const cell=24
   at(0,0,.89+.11*ease(p/.24),0,()=>{
-   g.save();g.shadowColor='#1c356945';g.shadowBlur=28;g.shadowOffsetY=18;rect(-191,-190,382,384,23,'#142345');g.restore()
-   rect(-191,-193,382,382,23,shade(['#475b86','#1f3157'],-191,-190,191,160))
+   g.save();g.shadowColor='#1c356945';g.shadowBlur=22;g.shadowOffsetY=12
+   rect(-191,-190,382,382,23,'#986324');g.restore()
+   g.save()
+   g.beginPath();outline(-191,-193,382,382,23);g.clip()
+   frame.forEach((color,k)=>{
+    g.fillStyle=color
+    g.fillRect(k===1||k===2?0:-191,k<2?-193:-2,191,191)
+   })
+   rect(-191,-193,382,382,23,shade(['#ffffff70','#ffffff00','#ffffff00','#ffffff00','#35191733'],0,-193,0,189))
+   g.restore()
+   g.beginPath();outline(-189,-191,378,378,21);stroke('#ffdf86',1.5)
    rect(-183,-185,366,366,15,'#f8f9ff')
    g.save();g.translate(-180,-182)
    for(let y=0;y<15;y++)for(let x=0;x<15;x++){
@@ -9464,4 +9480,14 @@ function routeHash(){
 // Traversal also triggers hashchange. Handle only popstate to avoid launching twice.
 window.addEventListener('popstate',routeHash)
 routeHash()
+</script>
+<script>
+if(document.querySelector('main').firstElementChild)document.getElementById('gwp-launch').remove()
+// Load optional install styles only after the catalogue or game has rendered.
+if(/^https?:$/.test(location.protocol)&&!window.MiniPlayApp){
+ const link=document.createElement('link')
+ link.rel='stylesheet';link.href='./pwa.css';link.media='print'
+ link.onload=()=>{link.media='all'}
+ document.head.append(link)
+}
 </script></body></html>

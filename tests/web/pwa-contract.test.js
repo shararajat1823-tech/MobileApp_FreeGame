@@ -58,12 +58,12 @@ function worker(failInstall = false){
   keys:async()=>['gameweplay-pwa:/:old','gameweplay-pwa:/:__GAMEWEPLAY_RELEASE__','unrelated'],
   delete:async name=>deleted.push(name)
  };
- vm.runInNewContext(read('sw.js'),{self,caches,URL,Request,fetch:async(req,opts)=>{
+ vm.runInNewContext(read('sw.js'),{self,caches,URL,Request,Response,AbortController,setTimeout,clearTimeout,fetch:async(req,opts)=>{
   network.push({url:req.url,opts});
   if(offline)throw Error('Offline');
   return {ok:true,url:req.url};
  }});
- return {handlers,added,deleted,actions,network,url,setOffline:()=>{offline=true}};
+ return {handlers,added,deleted,actions,network,caches,url,setOffline:()=>{offline=true}};
 }
 test('service worker precaches all game landing pages and public assets, then removes only its old caches',async()=>{
  const {handlers,added,deleted,actions,url}=worker();
@@ -95,6 +95,29 @@ test('worker handles known public GET paths, never POST, analytics, unknown or r
  assert.equal(fetchEvent('/ludo-dice.wav',{headers:{Range:'bytes=0-99'}}),undefined);
 });
 
+test('unavailable or stalled cache falls back to network and failed launches offer Retry',async()=>{
+ const {handlers,url,caches,network,setOffline}=worker();
+ function navigate(){
+  let result;
+  const request={url,method:'GET',headers:new Headers(),mode:'navigate'};
+  handlers.fetch({request,respondWith:p=>result=p});
+  return result;
+ }
+ for(const open of [
+  async()=>{throw Error('storage unavailable')},
+  async()=>({match:async()=>{throw Error('read failed')}}),
+  ()=>new Promise(()=>{})
+ ]){
+  caches.open=open;
+  assert.equal((await navigate()).url,url);
+ }
+ assert.equal(network.length,3);
+ caches.open=async()=>({match:async()=>undefined});
+ setOffline();
+ const retry=await navigate();
+ assert.equal(retry.status,503);
+ assert.match(await retry.text(),/location.reload\(\).*Retry/);
+});
 test('an incomplete release cannot activate over an existing working version',async()=>{
  const {handlers,actions}=worker(true);
  let promise;handlers.install({waitUntil:p=>promise=p});

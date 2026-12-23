@@ -13,6 +13,8 @@
   let lastUpdateCheck = 0;
   let lastController = null;
   let updateReady = false;
+  let checking = false;
+  let checkFailed = false;
   const updateCheckInterval = 30000;
 
   function refreshLatest() {
@@ -26,43 +28,79 @@
     location.reload();
   }
 
-  function showUpdateIfReady() {
-    if (!updateReady) return;
-    // An active game has no install slot. Wait until the player returns home.
-    document.querySelectorAll('[data-gwp-install]').forEach(slot => {
-      if (slot.previousElementSibling?.matches('[data-gwp-update]')) return;
-      const update = document.createElement('div');
-      update.dataset.gwpUpdate = '';
-      update.className = 'gwp-install gwp-update';
-      update.setAttribute('role','status');
-      update.innerHTML = '<div class="gwp-copy"><strong>Update ready</strong><small>Your games and saved scores stay on this device.</small></div><button type="button">Update now</button>';
-      update.querySelector('button').addEventListener('click', refreshLatest);
-      slot.before(update);
-    });
+  function updateCard(card) {
+    const online = navigator.onLine !== false;
+    const pending = registration?.installing || registration?.waiting;
+    const status = updateReady ? 'Update available' : !online ? 'Offline' :
+      checkFailed ? 'Check failed' : pending ? 'Updating…' :
+      checking || !registration ? 'Checking…' : 'Up to date';
+    card.classList.add('gwp-update');
+    card.innerHTML = '<img alt="" width="44" height="44"><div class="gwp-copy"><strong>GameWePlay</strong><small></small></div>';
+    card.querySelector('small').textContent = status;
+    if (updateReady || (online && checkFailed)) {
+      const button = document.createElement('button');
+      button.textContent = updateReady ? 'Update App' : 'Retry';
+      button.onclick = () => {
+        if (!updateReady) return registration ? checkForUpdate(true) : register();
+        button.disabled = true;
+        button.textContent = 'Updating…';
+        refreshLatest();
+      };
+      card.append(button);
+    }
   }
 
-  function checkForUpdate(force = false) {
-    if (!registration || navigator.onLine === false) return;
+  async function checkForUpdate(force = false) {
+    if (!registration || checking || updateReady || navigator.onLine === false) return;
     const now = Date.now();
     if (!force && now - lastUpdateCheck < updateCheckInterval) return;
     lastUpdateCheck = now;
-    // Do not clear site storage or interfere with a game if offline.
-    registration.update().catch(error => console.debug('GameWePlay update check:',error.message));
+    checking = true;
+    checkFailed = false;
+    mount();
+    try {
+      await registration.update();
+    } catch {
+      checkFailed = true;
+    } finally {
+      checking = false;
+      mount();
+    }
   }
 
-  function canAutoRefresh() {
-    return !!document.querySelector('main .list') && !location.hash &&
-      document.visibilityState === 'visible' && !prompting && !document.querySelector('dialog[open], .gwp-hint details[open]');
+  function watchInstall() {
+    const worker = registration.installing;
+    if (!worker) return;
+    mount();
+    worker.addEventListener('statechange', () => {
+      if (worker.state === 'redundant') checkFailed = true;
+      mount();
+    });
+  }
+
+  async function register() {
+    checkFailed = false;
+    mount();
+    try {
+      registration = await navigator.serviceWorker.register(new URL('sw.js', base), {
+        scope:base.pathname, updateViaCache:'none'
+      });
+      registration.addEventListener('updatefound', watchInstall);
+      watchInstall();
+      if (navigator.serviceWorker.controller && !registration.installing) checkForUpdate(true);
+    } catch {
+      checkFailed = true;
+    }
+    mount();
   }
 
   function onControllerChange() {
     const controller = navigator.serviceWorker.controller;
     const replacingExisting = !!lastController && !!controller && controller !== lastController;
     lastController = controller;
-    if (!replacingExisting) return; // First install is not an update.
-    updateReady = true;
-    if (canAutoRefresh()) refreshLatest(); // Hub only, never reload active gameplay.
-    else showUpdateIfReady();
+    // Keep a running game alive. Only the hub and landing pages have a slot.
+    if (replacingExisting) updateReady = true;
+    mount();
   }
   const isInstalled = () => mode.matches || navigator.standalone === true || installedThisSession;
   const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -159,12 +197,18 @@
     // On iPhone and iPad the Share menu is the first step, so show it immediately.
     const hint = manual || (isIOS() && !deferredPrompt && typeof navigator.install !== 'function');
     document.querySelectorAll('[data-gwp-install]').forEach(slot => {
-      slot.hidden = isInstalled();
-      if (slot.hidden || slot.firstElementChild?.classList.contains('gwp-hint') === hint) return;
+      const status = updateReady || isInstalled();
+      slot.hidden = status && !('serviceWorker' in navigator && window.isSecureContext);
+      if (slot.hidden) return;
+      const existing = slot.firstElementChild;
+      if (!status && existing && !existing.classList.contains('gwp-update') &&
+          existing.classList.contains('gwp-hint') === hint) return;
       slot.setAttribute('aria-live','polite');
       const card = document.createElement('div');
       card.className = 'gwp-install';
-      if (hint) {
+      if (status) {
+        updateCard(card);
+      } else if (hint) {
         showHint(card);
       } else {
         card.innerHTML = '<img alt="" width="44" height="44"><div class="gwp-copy"><strong>GameWePlay app</strong><small>All your games, one tap away.</small></div><button type="button">Install app</button>';
@@ -173,7 +217,6 @@
       card.querySelector('img').src = icon;
       slot.replaceChildren(card);
     });
-    showUpdateIfReady();
     showOldAppNotice();
   }
 
@@ -220,19 +263,13 @@
     if ('serviceWorker' in navigator && window.isSecureContext) {
       lastController = navigator.serviceWorker.controller;
       navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
-      navigator.serviceWorker.register(new URL('sw.js', base), {scope:base.pathname, updateViaCache:'none'})
-        .then(reg => {
-          registration = reg;
-          // Registration itself checks the worker. Recheck existing installs on launch.
-          if (navigator.serviceWorker.controller) checkForUpdate();
-        })
-        .catch(error => console.warn('GameWePlay offline setup unavailable:', error));
+      register();
       window.addEventListener('pageshow', () => checkForUpdate());
-      window.addEventListener('online', () => checkForUpdate(true));
+      window.addEventListener('offline', mount);
+      window.addEventListener('online', () => registration ? checkForUpdate(true) : register());
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') return;
-        if (updateReady && canAutoRefresh()) refreshLatest();
-        else checkForUpdate();
+        checkForUpdate();
       });
     }
   };

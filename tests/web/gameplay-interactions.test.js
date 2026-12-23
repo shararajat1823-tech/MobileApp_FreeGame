@@ -53,7 +53,18 @@ const server=http.createServer((req,res)=>{
   // Check viewport anchoring independent of each game's header and internal scroll.
   const nav=await browser.newPage({hasTouch:true,isMobile:true,reducedMotion:'reduce',serviceWorkers:'block'})
   await nav.route('https://**/*',r=>r.abort())
-  await nav.goto(url)
+  // WebKit may create all the buttons but defer painting them behind a stylesheet.
+  let releaseCSS
+  const pendingCSS=new Promise(resolve=>releaseCSS=resolve)
+  await nav.route('**/pwa.css',async route=>{await pendingCSS;await route.continue()})
+  const launch=nav.goto(url)
+  try{
+   await nav.locator('main .card').first().tap({timeout:5000})
+   await nav.locator('#ludo .start').waitFor({timeout:3000})
+  }finally{releaseCSS()}
+  await launch
+  await nav.locator('#game-back').tap()
+  await nav.locator('main .list').waitFor()
   for(const [width,height] of [[390,844],[844,390],[320,568]]){
    await nav.setViewportSize({width,height})
    for(let id=0;id<12;id++){
@@ -555,6 +566,13 @@ const server=http.createServer((req,res)=>{
   await open(0,'#ludo .start')
   await intro('ludo')
   await page.locator('#ludo .start').click()
+  assert.equal(await page.locator('#ludo .top .seat b').textContent(),'Computer')
+  assert.equal(await page.locator('#ludo .bottom .seat b').textContent(),'You')
+  const surface=await page.locator('#ludo .board').boundingBox()
+  assert((await page.locator('#ludo .bottom .die').boundingBox()).y>=surface.y+surface.height)
+  const human=await page.locator('#ludo .yard[aria-label^="Blue"]').all()
+  assert.equal(human.length,4)
+  for(const pawn of human)assert((await pawn.boundingBox()).y>surface.y+surface.height/2)
   // Ludo real roll and legal piece movement, not just winner state.
   await page.evaluate(()=>localStorage.setItem('ludo.match.v1',JSON.stringify({mode:1,first:0,difficulty:1,playerNames:[],pieces:[[-1,-1,-1,-1],[-1,-1,-1,-1]],misses:[5,0],turn:0,sixes:0,die:0,pending:-1,startedAt:Date.now()})))
   await open(0,'#ludo .resume')
@@ -631,6 +649,14 @@ const server=http.createServer((req,res)=>{
     const first=await frame()
     await page.waitForTimeout(400)
     assert(first!==await frame(),'Ludo moves during the tune')
+    await page.waitForFunction(()=>{
+     const c=document.querySelector('#gwp-intro canvas')
+     if(!c)return false
+     const ctx=c.getContext('2d'),s=c.width/432
+     const pixel=(x,y)=>ctx.getImageData(x*s,y*s,1,1).data
+     const [r,,b]=pixel(30,340),[red,green,blue]=pixel(402,340)
+     return b>r+70 && red>blue+90 && green>blue+55
+    },null,{timeout:1600})
     await opening.waitFor({state:'detached',timeout:4000})
     if(webAudio)await page.waitForFunction(()=>tracks[0].ended)
    }else{

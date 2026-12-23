@@ -64,4 +64,6 @@
 
 /* Updates are only shown on the game hub or informational landing pages. */
 .gwp-update {border-color:#4cb7dd66;background:linear-gradient(120deg,#1e304a,#191932)}
+.gwp-update small {color:#a6ebff;font-weight:650}
 .gwp-update button {background:#8fdaff;color:#10263e}
+.gwp-update button:disabled {cursor:wait;opacity:.8}

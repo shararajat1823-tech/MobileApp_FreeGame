@@ -38,6 +38,38 @@ self.addEventListener('activate', event => {
     await self.clients.claim();
   })());
 });
+// A failed or stalled cache lookup must not block an online launch.
+async function readCache(url) {
+  let timer;
+  try {
+    const lookup = caches.open(cacheName).then(cache => cache.match(url));
+    return await Promise.race([lookup, new Promise(resolve => { timer = setTimeout(resolve, 1800); })]);
+  } catch {
+    return undefined;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadPage(req) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(req, {signal:controller.signal});
+    if (response.ok) return response;
+  } catch {
+    // The page itself cannot render a retry button if navigation failed.
+  } finally {
+    clearTimeout(timer);
+  }
+  return new Response(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>GameWePlay</title><style>body{background:#101024;color:white;text-align:center;font:16px system-ui;margin:30vh 16px}
+    button{background:#7852ec;color:white;padding:14px 36px;border:0;border-radius:14px;font:bold 16px system-ui}</style>
+    <h1>GameWePlay</h1><p>Games couldn’t load. Check your connection and try again.</p>
+    <button onclick="location.reload()">Retry</button></html>`,
+    {status:503, headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
@@ -53,8 +85,7 @@ self.addEventListener('fetch', event => {
   // to reach the network even while an older app shell remains active. Cache
   // only the complete precached release, never private/user or external data.
   event.respondWith((async () => {
-    const cache = await caches.open(cacheName);
-    const cached = await cache.match(cachedURL);
+    const cached = await readCache(cachedURL);
     if (url.href === manifestURL ||
         (iconURLs.has(url.href) && requestedRevision !== null && requestedRevision !== BRAND_REVISION)) {
       try {
@@ -64,6 +95,6 @@ self.addEventListener('fetch', event => {
         if (!cached) throw error;
       }
     }
-    return cached || fetch(req);
+    return cached || (req.mode === 'navigate' ? loadPage(req) : fetch(req));
   })());
 });
