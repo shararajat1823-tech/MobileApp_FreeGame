@@ -45,8 +45,11 @@ const server=http.createServer((req,res)=>{
    assert(await result.locator('.record canvas').evaluate(c=>c.getContext('2d').getImageData(90,90,1,1).data[3]>0));
    assert((await result.boundingBox()).height<500,'The card should leave the board visible');
   }else if(name==='tic'){
-   assert.equal(await result.locator('.tic-marks svg.x').count(),1);
-   assert.equal(await result.locator('.tic-marks svg.o').count(),0);
+   assert.equal(await result.locator('.tic-recap line').count(),1);
+  }else if(name==='brick'){
+   assert.equal(await result.locator('img').count(),0);
+   assert(await result.locator('.bb-cup').isVisible());
+   assert((await result.boundingBox()).height<550,'Trophy and actions fit inside a compact card');
   }else assert(await result.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>300&&i.naturalHeight>400}));
   assert.equal(await result.evaluate(d=>d.scrollHeight<=d.clientHeight+2),true,'screen should fit mobile '+name);
  };
@@ -84,6 +87,10 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>localStorage['miniplay.tictactoe.v1']=JSON.stringify({mode:'duo',round:0,score:{duo:[4,0]},stats:{games:7},sound:false}));
  await page.reload();await page.waitForTimeout(150);
  for(const i of [0,3,1,4,2])await page.locator('#ttt .cell').nth(i).click();
+  assert.equal(await page.locator('#ttt .line line').count(),1);
+  await page.waitForTimeout(820);
+  assert.equal(await result.count(),0,'The board stays visible through the strike animation');
+  assert.equal(await page.locator('#ttt .line line').evaluate(l=>parseFloat(getComputedStyle(l).strokeDashoffset)),0);
  // In local play, the on-screen score is specific to the winning X player.
  await verify('tic','Player X wins!',['5','0']);
  assert.deepEqual(await page.evaluate(()=>winTracks),[],'Muted local win still animates without music');

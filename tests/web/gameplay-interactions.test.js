@@ -68,6 +68,39 @@ const server=http.createServer((req,res)=>{
     assert.equal(await back.count(),0,label+' no Back on catalogue')
    }
   }
+  // Exercise both starting marks, every orientation, and a draw at phone width.
+  await nav.setViewportSize({width:390,height:844})
+  await nav.evaluate(()=>{
+   localStorage['miniplay.tictactoe.v1']=JSON.stringify({mode:'duo',round:0,sound:false})
+   play(5)
+  })
+  const result=nav.locator('#gwp-result')
+  for(const win of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]){
+   const other=[0,1,2,3,4,5].filter(i=>!win.includes(i))
+   const centers=await nav.evaluate(moves=>{
+    const cells=document.querySelectorAll('#ttt .cell')
+    for(const i of moves)cells[i].click()
+    const line=document.querySelector('#ttt .line line')
+    const point=i=>{
+     const r=cells[i].getBoundingClientRect()
+     return new DOMPoint(r.x+r.width/2,r.y+r.height/2).matrixTransform(line.getScreenCTM().inverse())
+    }
+    const x=line.x1.baseVal.value,y=line.y1.baseVal.value,dx=line.x2.baseVal.value-x,dy=line.y2.baseVal.value-y
+    return moves.filter((_,i)=>i%2===0).every(i=>{
+     const c=point(i),t=((c.x-x)*dx+(c.y-y)*dy)/(dx*dx+dy*dy)
+     return t>=0&&t<=1&&Math.hypot(c.x-x-t*dx,c.y-y-t*dy)<.4
+    })
+   },[win[0],other[0],win[1],other[1],win[2]])
+   assert(centers,'Line must pass through '+win)
+   await result.locator('.tic-recap line').waitFor({timeout:3000})
+   await result.locator('.primary-result').click()
+   assert.equal(await nav.locator('#ttt .line').count(),0)
+  }
+  await nav.evaluate(()=>{const cells=document.querySelectorAll('#ttt .cell');for(const i of [0,1,2,4,3,5,7,6,8])cells[i].click()})
+  await result.waitFor({timeout:3000})
+  assert.equal(await result.locator('h2').textContent(),'Draw')
+  assert.equal(await nav.locator('#ttt .line,.tic-recap').count(),0)
+  console.log('All eight Tic Tac Toe lines, result previews, replay and draw passed')
   await nav.close()
   console.log('Fixed Back passed on 12 games in three phone viewports')
   await page.goto(url)
@@ -575,6 +608,12 @@ const server=http.createServer((req,res)=>{
     if(webAudio)await page.waitForFunction(()=>tracks[0].ended)
     assert.equal(JSON.parse(await page.evaluate(()=>localStorage['ludo.match.v1'])).die,0)
    }else{
+    if(name==='tic'||name==='arrow'){
+     const frame=()=>opening.locator('canvas').evaluate(c=>c.toDataURL())
+     const first=await frame()
+     await page.waitForTimeout(430)
+     assert.notEqual(await frame(),first,name+' opening should move')
+    }
     await skip.tap()
     assert.equal(await opening.count(),0)
     if(webAudio)await page.waitForFunction(()=>tracks[0].ended,null,{timeout:1200})
