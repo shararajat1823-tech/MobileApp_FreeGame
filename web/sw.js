@@ -31,6 +31,10 @@ self.addEventListener('install', event => {
     await self.skipWaiting();
   })());
 });
+// A fully installed worker can be prompted again if activation stalls.
+self.addEventListener('message', event => {
+  if (event.data?.type === 'GWP_ACTIVATE_UPDATE') event.waitUntil(self.skipWaiting());
+});
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     await Promise.all((await caches.keys()).filter(name =>
