@@ -173,9 +173,28 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    window.GameWePlayPWA.mount();
   });
   await page.locator('.gwp-update').getByText('Up to date').waitFor();
-  serverRelease='test-release-3';
-  await page.evaluate(()=>navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>{}));
-  await update.waitFor();
+  // An automatic check during navigation can overlap the explicit update.
+   await page.evaluate(()=>{
+    window.__standaloneChanged=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{window.__standaloneChanged=true},{once:true});
+   });
+   serverRelease='test-release-3';
+   try {
+    for(let attempt=0;attempt<5;attempt++){
+     await page.evaluate(async()=>{if(!window.__standaloneChanged)await (await navigator.serviceWorker.getRegistration()).update()});
+     try {await page.waitForFunction(()=>window.__standaloneChanged,undefined,{timeout:4000});break;}
+     catch(error){if(attempt===4)throw error;}
+    }
+    await update.waitFor();
+   } catch(error) {
+    console.error('Standalone update diagnostics:',await page.evaluate(async()=>{
+     const r=await navigator.serviceWorker.getRegistration();
+     return {changed:window.__standaloneChanged,release:document.documentElement.dataset.testRelease,
+      active:r?.active?.state,installing:r?.installing?.state,waiting:r?.waiting?.state,
+      slots:[...document.querySelectorAll('[data-gwp-install]')].map(el=>el.innerText),caches:await caches.keys()};
+    }), 'Page errors:',errors);
+    throw error;
+   }
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.testRelease),'test-release-2');
   assert.equal(await page.locator('[data-gwp-install] button').count(),1);
   await update.tap();
