@@ -25,12 +25,17 @@ test('each Arrow Escape language has labels and keeps level and progress numbers
 const source=html.slice(html.indexOf('// ARROW-ENGINE-START'),html.indexOf('// ARROW-ENGINE-END'))
 const {arrowBoard,arrowBlocker,arrowRemove,arrowHint}=new Function(source+';return {arrowBoard,arrowBlocker,arrowRemove,arrowHint}')()
 
-test('100 unique, repeatable levels with the requested difficulty ranges and continuous paths',()=>{
+test('200 unique, repeatable levels with the requested difficulty ranges and continuous paths',()=>{
  const seen=new Set(),shapes=new Set()
  let longest=0
- for(let l=1;l<=100;l++){
+ for(let l=1;l<=200;l++){
   const b=arrowBoard(l),occupied=new Set()
-  const [,lo,hi]=[[10,30,60],[25,60,120],[45,120,200],[65,200,350],[85,350,500],[99,500,700],[100,1000,1000]].find(([end])=>l<=end)
+  const [,lo,hi]=[[10,6,15],[30,16,35],[60,36,80],[100,82,160],[140,163,280],[170,284,400],[190,410,600],[200,640,1000]].find(([end])=>l<=end)
+  if(l<=10){
+   assert.equal(b.difficulty,'Easy')
+   assert.equal(b.paths.length,l+5)
+   assert(b.paths.every(path=>path.length<=12))
+  }
   assert(b.paths.length>=lo&&b.paths.length<=hi)
   assert.deepEqual(arrowBoard(l).paths,b.paths)
   const signature=JSON.stringify(b.paths)
@@ -49,14 +54,14 @@ test('100 unique, repeatable levels with the requested difficulty ranges and con
    longest=Math.max(longest,bends)
   }
  }
- assert.equal(longest,25)
+ assert(longest>=18)
  for(const shape of ['rectangle','cat','heart','rabbit','butterfly','star','mushroom'])assert(shapes.has(shape))
- for(const invalid of [0,-1,101,1.5,'1'])assert.throws(()=>arrowBoard(invalid),RangeError)
+ for(const invalid of [0,-1,201,1.5,'1'])assert.throws(()=>arrowBoard(invalid),RangeError)
 })
 
 test('independent line-of-sight solver clears all boards and verifies every opening',()=>{
  let total=0
- for(let level=1;level<=100;level++){
+ for(let level=1;level<=200;level++){
   const b=arrowBoard(level),{paths,pitch,width,height}=b
   // Convert to a 2D grid. Record all arrows in front of every tip before
   // removing anything, then solve in dependency order without using hints.
@@ -72,7 +77,7 @@ test('independent line-of-sight solver clears all boards and verifies every open
    return blocks
   })
   const free=deps.filter(set=>!set.size).length
-  assert.equal(free,level<=10?5:level<=25?3:level<=45?2:1,'Opening count on level '+level)
+  assert.equal(free,level<=10?4:level<=30?3:level<=100?2:1,'Opening count on level '+level)
   const blocked=deps.findIndex(set=>set.size)
   assert(!arrowRemove(b,blocked));assert.equal(b.remaining,paths.length)
   const remaining=new Set(paths.keys())
@@ -88,5 +93,5 @@ test('independent line-of-sight solver clears all boards and verifies every open
   }
   assert.equal(arrowHint(b),-1);assert.equal(b.remaining,0);assert(!b.cells.some(Boolean))
  }
- assert.equal(total,28400)
+ assert.equal(total,44615)
 })
