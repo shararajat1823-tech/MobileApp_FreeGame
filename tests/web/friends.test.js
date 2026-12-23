@@ -150,7 +150,7 @@ const errors=[]
   await roll(ludo,0,2,'#ludo .die')
   await ludo[1].locator('#ludo .die:enabled').waitFor()
   for(const p of ludo){
-   await p.locator('#ludo [aria-label="Red pawn 1 at step 2"]').waitFor()
+   await p.locator('#ludo [aria-label="Blue pawn 1 at step 2"]').waitFor()
    assert.equal(await p.evaluate(()=>localStorage.getItem('ludo.match.v1')),null)
   }
   await leave(ludo)

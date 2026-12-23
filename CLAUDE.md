@@ -90,7 +90,8 @@ The owner wants players to use the web app for now: the website installed with "
 
 ## Voice chat in Play with friends (website only)
 
-- `web/voice.js` adds hold-to-talk voice to friend rooms (Ludo, Snakes & Ladders). Friends talk
+- `web/voice.js` adds tap-to-talk voice to friend rooms (Ludo, Snakes & Ladders): one tap starts talking,
+  the next tap stops, and it stops by itself after 2 minutes (`TALK_MS`). Friends talk
   directly over WebRTC (Google's free STUN server). If a direct link fails, a walkie-talkie backup
   sends compressed audio in the room's Firebase messages, limited per player per game.
 - All voice traffic is `{t:'v'}` room messages, handled in `web/friends.js` before the game

@@ -318,12 +318,6 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .setting:first-child button{min-height:58px}
 #ludo .choices .portrait{width:30px;background:#eef0ff}
 #ludo .choices .portrait+.portrait{margin-left:-17px;background:#e0efff}
-#ludo .colours button{min-height:86px;flex-direction:column;gap:4px;font-size:13px}
-#ludo .colours img{height:44px;filter:drop-shadow(0 3px 2px #17224e30)}
-#ludo .colours [aria-pressed=true]:after{
- content:"✓";font:bold 11px/16px system-ui;position:absolute;right:4px;top:4px;
- width:16px;border-radius:50%;color:white;background:var(--indigo)
-}
 #ludo .setting.player-names{display:none}
 #ludo .local .player-names{display:grid}
 #ludo .player-names strong span{float:right;color:#68708b;font-weight:500;font-size:13px}
@@ -354,8 +348,6 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #ludo .local .settings{gap:10px}
  #ludo .local .setting{gap:4px}
  #ludo .local .setting:first-child button{min-height:46px}
- #ludo .local .colours button{min-height:62px;gap:1px}
- #ludo .local .colours img{height:33px}
  #ludo .local .resume{padding-block:4px}
 }
 @media(max-height:740px){
@@ -364,14 +356,11 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #ludo .setting{gap:6px}
  #ludo .setting strong{font-size:15px}
  #ludo .setting:first-child button{min-height:52px}
- #ludo .colours button{min-height:76px}
- #ludo .colours img{height:38px}
  #ludo .start{min-height:50px}
 }
 @media(max-width:365px),(orientation:landscape) and (max-height:550px){
  #ludo .choices{gap:7px}
  #ludo .choices button{gap:4px;font-size:13px}
- #ludo .colours button{font-size:12px}
  #ludo .choices .portrait{width:24px}
  #ludo .choices .portrait+.portrait{margin-left:-13px}
  #ludo .resume{gap:6px;padding:7px}
@@ -383,7 +372,6 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #ludo .settings{gap:11px}
  #ludo .setting{gap:4px}
  #ludo .choices button{min-height:44px}
- #ludo .colours button{min-height:70px}
  #ludo .start{min-height:48px}
 }
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(350deg);opacity:0}}
@@ -413,8 +401,6 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #ludo .local .fields{gap:5px}
  #ludo .lobby .settings .gold{align-self:end;margin-bottom:4px}
  #ludo .setting:first-child button{min-height:44px}
- #ludo .colours img{height:30px}
- #ludo .colours button{min-height:62px}
  #ludo .lobby .resume{padding:3px 10px}
  #ludo .lobby .resume>div{display:flex;align-items:center;gap:8px}
  #ludo .lobby .resume b{flex:none}
@@ -424,8 +410,6 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 }
 @media(orientation:landscape) and (max-height:350px){
  #ludo .local .settings{row-gap:4px}
- #ludo .local .colours button{min-height:54px;gap:0}
- #ludo .local .colours img{height:28px}
 }
 @media(orientation:landscape) and (max-height:550px) and (min-width:800px) and (min-height:340px){
  #ludo .table.lobby{display:grid;max-width:1020px;grid-template-columns:1fr max(540px,65%);align-content:center;gap:10px}
@@ -748,6 +732,8 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ttt .cell.hint{animation:tttHint .5s ease-in-out 5 alternate}
 @keyframes tttHint{to{box-shadow:0 0 0 3px #ffd66b,0 0 26px #ffcc4d;background:linear-gradient(160deg,#4a3d8a,#2a245f)}}
 #ttt .cell.win{background:linear-gradient(160deg,#3b2f9a,#24206a);border-color:#c3b2ff}
+#ttt .cell.win svg{animation:tttWin .5s cubic-bezier(.3,1.6,.5,1) calc(.5s + var(--i,0) * .12s) both}
+@keyframes tttWin{45%{transform:scale(1.28)}}
 #ttt .cells.done .cell:not(.win) svg{opacity:.35}
 #ttt svg.line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
 #ttt .line line{stroke:#fff;stroke-width:1.9;stroke-linecap:round;filter:drop-shadow(0 0 1px currentColor) drop-shadow(0 0 3px currentColor);
@@ -827,7 +813,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #ttt .acts{gap:6px;width:100%}
  #ttt .vs{width:100%}
 }
-@media (prefers-reduced-motion:reduce){#ttt .cell path,#ttt .cell circle,#ttt .line line{animation:none;stroke-dashoffset:0}#ttt .cell.hint{animation:none;outline:3px solid #ffd66b}}
+@media (prefers-reduced-motion:reduce){#ttt .cell path,#ttt .cell circle,#ttt .line line,#ttt .cell.win svg{animation:none;stroke-dashoffset:0}#ttt .cell.hint{animation:none;outline:3px solid #ffd66b}}
 /* Memory Match */
 #mem{
  position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;color:#f2efff;
@@ -2113,7 +2099,17 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #gwp-result .tic-marks :is(.x,.o){width:min(20vw,11dvh,82px);height:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 10px currentColor)}
 #gwp-result .tic-marks .x{color:#4ff0ff}
 #gwp-result .tic-marks .o{color:#ff4fc8}
-#gwp-result .tic-recap{width:clamp(96px,19dvh,148px);height:auto;margin:8px 0;filter:drop-shadow(0 5px 12px #150c3b66)}
+#gwp-result .tic-recap{width:clamp(96px,19dvh,148px);height:auto;margin:8px 0;overflow:visible;filter:drop-shadow(0 5px 12px #150c3b66)}
+#gwp-result .tic-recap .beam{filter:drop-shadow(0 0 2px currentColor)}
+/* Every win: the mini board builds itself, the three winning tiles pop in order, the line draws across them, then they pulse. */
+@media(prefers-reduced-motion:no-preference){
+ #gwp-result .tic-recap .tile{transform-box:fill-box;transform-origin:center;animation:ticTile .3s cubic-bezier(.2,.9,.3,1.15) both!important}
+ #gwp-result .tic-recap .tile.win{animation:ticTile .3s cubic-bezier(.2,.9,.3,1.15) both,ticWin .5s cubic-bezier(.3,1.7,.5,1) calc(.35s + var(--i) * .13s) both,ticPulse .9s ease-in-out 1.5s 2!important}
+ #gwp-result .tic-recap .beam{stroke-dasharray:150;stroke-dashoffset:150;animation:tttDraw .5s cubic-bezier(.22,.7,.24,1) .8s forwards!important}
+}
+@keyframes ticTile{from{opacity:0;transform:scale(.5)}}
+@keyframes ticWin{45%{transform:scale(1.24)}}
+@keyframes ticPulse{50%{transform:scale(1.09)}}
 :is(#ttt,#ludo,#climb,#puzzle,#arrows),#gwp-result:is([data-game=tic],[data-game=ludo]),#friends,.friends-notice{font-family:Nunito,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #climb :is(.lobby,.climb-result),:is(#puzzle,#climb,#ludo,#ttt,#arrows,#friends) :is(button,select,input){font-family:inherit}
 #friends{position:fixed;inset:0;overflow:auto;display:flex;color:#162548;background:#eef3fc;
@@ -2364,7 +2360,7 @@ async function friends(code=''){
   stopMusic()
   cleanup?.()
   leaveGame=null
-  if(id===0)ludo({mode:net.names.length-1,first:0,difficulty:1,playerNames:net.names},net)
+  if(id===0)ludo({mode:net.names.length-1,difficulty:1,playerNames:net.names},net)
   else snakesAndLadders(net)
   cleanup=leaveGame
   leaveGame=leave
@@ -2372,7 +2368,7 @@ async function friends(code=''){
  try{
   const {openRoom}=await import('./friends.js')
   if(!page.isConnected)return
-  const pawns=id===0?count=>ludoColors(count,0).map(ludoPawn):null
+  const pawns=id===0?count=>ludoColors(count).map(ludoPawn):null
   activeRoom=openRoom({page,slug,title:games[id][0],code,home,start,pawns,exit:()=>play(id),duck:duckGameSounds})
  }catch{
   page.textContent='Could not open rooms. Check your connection. '
@@ -3075,11 +3071,12 @@ function tic(){
   const colors={X:'#4ff0ff',O:'#ff65cf'}
   cellBox.insertAdjacentHTML('beforeend',`<svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" style="color:${colors[who]}" aria-hidden="true">${beam}</svg>`)
   const tiles=b.map((m,i)=>{
-   const [cx,cy]=center(i)
+   const [cx,cy]=center(i),k=line.indexOf(i)
    const mark=m==='X'?'<path d="M-6-6 6 6M6-6-6 6"/>':m==='O'?'<circle r="7"/>':''
-   return `<g transform="translate(${cx} ${cy})" stroke="${colors[m]||'none'}" opacity="${line.includes(i)?1:.5}"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#201c50" stroke="none"/>${mark}</g>`
+   // The inner group animates. The outer one places the tile and dims the others.
+   return `<g transform="translate(${cx} ${cy})" stroke="${colors[m]||'none'}" opacity="${k<0?.5:1}"><g class="tile${k<0?'':' win'}" style="--i:${Math.max(k,0)}"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#201c50" stroke="none"/>${mark}</g></g>`
   }).join('')
-  return `<svg class="tic-recap" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">${tiles}${beam}</svg>`
+  return `<svg class="tic-recap" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" style="color:${colors[who]}">${tiles}${beam.replace('<line ','<line class="beam" ')}</svg>`
  }
  function end(who,line){
   over=true;busy=false;draw()
@@ -3100,7 +3097,7 @@ function tic(){
   if(gain){coins+=gain;all('.coins').forEach(c=>{const p=document.createElement('b');p.className='pop';p.textContent='+'+gain;c.append(p);setTimeout(()=>p.remove(),1300)})}
   store.round++;save()
   renderPanels();renderSide()
-  if(line)line.forEach(i=>cells[i].classList.add('win'))
+  if(line)line.forEach((i,k)=>{cells[i].classList.add('win');cells[i].style.setProperty('--i',k)})
   const marks=line?winningPattern(who,line):markX+markO
   cellBox.classList.add('done')
   stopMusic()
@@ -3304,7 +3301,7 @@ function reaction(){
   sec.querySelector('.restart').onclick=()=>startRun(mode)
   sec.querySelector('.modes-b').onclick=menu
   sec.querySelector('.home-b').onclick=home
-  bars();music.intro(next)
+  bars();next()
  }
  function panel(cls,html){pEl.className='panel '+cls;pEl.innerHTML=html}
  function shake(){pEl.classList.remove('bad');void pEl.offsetWidth;pEl.classList.add('bad')}
@@ -3515,6 +3512,8 @@ function reaction(){
   window.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onHide);window.removeEventListener('blur',onBlur)
  }
  menu()
+ // The opening plays as the game opens, over the menu.
+ music.intro()
 }
 function merge(){
  const key='miniplay.2048.v1'
@@ -4101,11 +4100,7 @@ function tap(){
   sec.querySelector('.restart').onclick=startRun
   sec.querySelector('.home-b').onclick=home
   hud()
-  music.intro(animated=>{
-   // The animated opening replaces the countdown. No targets spawn under it.
-   if(animated)run.count=0
-   last=0;raf=requestAnimationFrame(frame)
-  })
+  last=0;raf=requestAnimationFrame(frame)
  }
  function stopRun(){cancelAnimationFrame(raf);raf=0;if(ro){ro.disconnect();ro=null}run=null;field=null}
  const progress=()=>Math.min(1,run.elapsed/GAME_MS)
@@ -4306,6 +4301,8 @@ function tap(){
   window.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onHide);window.removeEventListener('blur',onBlur)
  }
  menu()
+ // The opening plays as the game opens, over the menu.
+ music.intro()
 }
 function canvas(size){let c=document.createElement('canvas');c.width=c.height=size;area.append(c);return c.getContext('2d')}
 function snake(){
@@ -4626,7 +4623,15 @@ function snake(){
  function begin(){if(state!=='ready')return;setState('play');acc=0;tick();prog=0}
  function pause(){if(state==='play')setState('pause')}
  function resume(){if(state==='pause')setState('play')}
- function toMenu(){stopMusic();ready(true);setState('menu');syncMenu();fit()}
+ function toMenu(){stopMusic();showMenu()}
+ function showMenu(){ready(true);setState('menu');syncMenu();fit()}
+ // Opening the game plays the snake's entrance on the real board, then shows the menu.
+ function opening(){
+  ready(false);setState('intro')
+  // The menu brings its own fruit, so this one goes back in the bag: every fruit still shows once per seven.
+  const shown=food.type
+  music.intro(()=>{if(state==='intro'){bag.push(shown);showMenu()}},{scene:snakeEntrance})
+ }
  function setState(s){
   state=s;root.dataset.state=s
   pauseBtn.disabled=s!=='play'&&s!=='pause'
@@ -4640,7 +4645,7 @@ function snake(){
    veil.querySelector('.restart').onclick=()=>{ready();setState('ready')}
    veil.querySelector('.menu').onclick=toMenu
   }else veil.innerHTML=''
-  if(s==='ready'){music.intro(null,{scene:snakeEntrance});fit()}
+  if(s==='ready'||s==='intro')fit()
  }
  function syncMenu(){
   root.classList.toggle('with-pad',cfg.pad)
@@ -5145,7 +5150,7 @@ function snake(){
 
  $('.theme').onclick=()=>{cfg.theme=cfg.theme==='light'?'dark':'light';store();showTheme();fit()}
  showTheme()
- showSound();ready();setState('menu');syncMenu();fit()
+ showSound();opening()
  root.focus({preventScroll:true})
  raf=requestAnimationFrame(frame)
 }
@@ -7056,6 +7061,10 @@ function puzzleSounds(root,prefs,save,game){
  refresh()
  return {note,...gameMusic(game,()=>!prefs.muted)}
 }
+// Pawn moves play notes in the key of their game's intro tune (Ludo in D major, Snakes & Ladders in
+// G major), one scale step higher for each square, so they sound like part of the music.
+const majorScale=[0,2,4,5,7,9,11]
+const scaleHz=(keyHz,step)=>keyHz*2**((12*Math.floor(step/7)+majorScale[(step%7+7)%7])/12)
 function boardSounds(isMuted,dice=true){
  function unlock(){
   if(isMuted())return
@@ -7675,7 +7684,7 @@ function snakesAndLadders(net){
    await animate(1500,t=>{
     const phase=t*r.steps,rung=Math.floor(phase),rise=Math.sin(Math.PI*(phase-rung))
     const x=r.x+(r.u-r.x)*t,y=r.y+(r.v-r.y)*t-10*rise
-    if(rung!==last){last=rung;note(440*2**t,.17)}
+    if(rung!==last){last=rung;note(scaleHz(392,1+Math.round(t*7)),.17)}
     place(s.turn,x,y,1+.09*rise)
     clear()
     if(!fx)return
@@ -7702,7 +7711,7 @@ function snakesAndLadders(net){
     if(t>.64)piece.hidden=true
    })
    if(!active())return
-   clear();note(620,1.42,95)
+   clear();note(587.33,1.42,98)
    await animate(r.ruby?2250:1410,t=>{
     const p=r.curve.getPointAtLength(t*r.len)
     clear()
@@ -7789,7 +7798,7 @@ function snakesAndLadders(net){
      for(let j=start+1;j<=target;j++){
       const from=pawnCenter(Math.max(1,j-1)),to=j===target&&move.route?ladderPosition(j):pawnCenter(j)
       if(j===1)from.x-=46
-      note(340+25*(j-start),.085)
+      note(scaleHz(392,j-start-1),.085) // G4 up to E5
       if(!await animate(155,t=>place(i,from.x+(to.x-from.x)*t,from.y+(to.y-from.y)*t-24*Math.sin(Math.PI*t))))return
      }
      const route=routes.get(target)
@@ -7812,13 +7821,18 @@ function snakesAndLadders(net){
   sync();save()
   if(s.die)roll(true)
   else {showDie(5);if(!net)ready()}
-  if(freshGame)music.intro(()=>{resume();if(net)ready()},{color:palette[a[0].color][1]})
+  if(freshGame&&net)music.intro(()=>{resume();ready()},{color:palette[a[0].color][1]})
+  else if(freshGame)resume()
  }
  if(net){
   solo=false;count=net.names.length
   net.names.forEach((name,i)=>names[i]=name)
   fresh()
- }else lobby()
+ }else{
+  lobby()
+  // The opening plays as the game opens, over the lobby.
+  music.intro(null,{color:palette[colors[0]][1]})
+ }
 }
 
 // Before the first entry, attempts 3–6 are equally likely to give the first six.
@@ -7828,8 +7842,11 @@ function ludoRoll(misses,random=Math.random){
  if(misses>=5||misses>=2&&random()<1/(6-misses))return 6
  return 1+Math.floor(5*random())
 }
-function ludoColors(count,first){
- return range(count).map(t=>(first+t*(count===2?2:1))%4)
+// Player 1 is always Blue (colour 3). The others follow clockwise; with two players they sit opposite.
+// Older saves name another starting colour. They resume in this order, which plays the same.
+const ludoFirst=3
+function ludoColors(count){
+ return range(count).map(t=>(ludoFirst+t*(count===2?2:1))%4)
 }
 function ludo(match,net){
  const ring=[81,66,51,36,21,6,7,8,23,38,53,68,83,99,100,101,102,103,104,119,134,133,132,131,130,129,143,158,173,188,203,218,217,216,201,186,171,156,141,125,124,123,122,121,120,105,90,91,92,93,94,95]
@@ -7864,12 +7881,12 @@ function ludo(match,net){
    }
   }catch{}
  }
- const saved=match?null:readMatch(),config=match||saved||{mode:0,first:0,difficulty:1}
- let {mode,first,difficulty}=config
+ const saved=match?null:readMatch(),config=match||saved||{mode:0,difficulty:1}
+ let {mode,difficulty}=config
  const modeName=()=>mode?(mode+1)+' players':levels[difficulty]+' Computer'
- const playerColors=()=>ludoColors(Math.max(2,mode+1),first)
+ const playerColors=()=>ludoColors(Math.max(2,mode+1))
  const nameLimit=20
- // Names follow seats, even when the starting colour changes. Old saves have no names.
+ // Names follow seats. Old saves have no names.
  const playerNames=mode?playerColors().map((_,i)=>{
   const name=Array.isArray(config.playerNames)&&config.playerNames[i]
   return typeof name==='string'?name.trim().replace(/\s+/g,' ').slice(0,nameLimit):''
@@ -7900,10 +7917,10 @@ function ludo(match,net){
   }
   table.insertAdjacentHTML('beforeend','<section class="settings" aria-label="New game"></section>')
   const settings=find('.settings')
-  function group(title,labels,initial,set,colours=false){
+  function group(title,labels,initial,set){
    const box=document.createElement('div')
    box.className='setting'
-   box.innerHTML=`<strong>${title}</strong><div role="group" aria-label="${title}" class="choices${colours?' colours':''}"></div>`
+   box.innerHTML=`<strong>${title}</strong><div role="group" aria-label="${title}" class="choices"></div>`
    settings.append(box)
    const buttons=labels.map((text,i)=>{
     const b=btn(box.lastChild,'',()=>{set(i);select(i)})
@@ -7918,7 +7935,6 @@ function ludo(match,net){
   })
   const level=group('Difficulty',levels,difficulty,i=>difficulty=i)
   const number=group('Players on this device',['2','3','4'],count-1,i=>{mode=count=i+1;showPreview()})
-  const color=group('Your colour',names.map((name,i)=>ludoPawn(i)+name),first,i=>{first=i;showPreview()},true)
   settings.insertAdjacentHTML('beforeend',`<div class="setting player-names">
    <strong>Player names <span>Optional</span></strong><div class="fields"></div>
   </div>`)
@@ -7936,7 +7952,7 @@ function ludo(match,net){
    const active=playerColors()
    preview.forEach((pawn,k)=>{
     pawn.hidden=!active.includes(k)
-    pawn.classList.toggle('first',k===first)
+    pawn.classList.toggle('first',k===ludoFirst)
    })
    inputs.forEach((input,i)=>{
     const field=input.parentNode,k=active[i]
@@ -7960,13 +7976,11 @@ function ludo(match,net){
    table.classList.toggle('local',!!mode)
    showPreview()
    number.style.display=mode?'grid':'none';level.style.display=mode?'none':'grid'
-   color.firstChild.textContent=mode?'Starting colour':'Your colour'
-   color.lastChild.setAttribute('aria-label',color.firstChild.textContent)
   }
   showOptions()
   function start(){
    const playerNames=mode?inputs.slice(0,mode+1).map(input=>input.value):[]
-   openMatch({mode,first,difficulty,playerNames})
+   openMatch({mode,difficulty,playerNames})
   }
   const startButton=btn(settings,'Start game',()=>{
    if(!saved)return start()
@@ -8005,7 +8019,11 @@ function ludo(match,net){
   },time)
  }
 
- if(!match)return setup()
+ if(!match){
+  setup()
+  // The opening plays as the game opens, over the lobby.
+  return music.intro(null,{players:playerColors()})
+ }
  root.classList.add('match')
  root.classList.toggle('race',!!mode)
  const players=playerColors()
@@ -8025,7 +8043,7 @@ function ludo(match,net){
  function save(){
   if(net)return
   try{
-   localStorage.setItem(key,JSON.stringify({mode,first,difficulty,playerNames,pieces,order,misses,turn,sixes,die,pending,startedAt:matchStarted}))
+   localStorage.setItem(key,JSON.stringify({mode,first:ludoFirst,difficulty,playerNames,pieces,order,misses,turn,sixes,die,pending,startedAt:matchStarted}))
    stored=true
   }catch{stored=false}
  }
@@ -8316,7 +8334,7 @@ function ludo(match,net){
    const ms=reduced?0:(p===-1?180:stepMs)
    pawn.style.transition='left '+ms+'ms '+timing+',top '+ms+'ms '+timing
    place(pawn,point(players[t],p,i))
-   if(!returning)note(365+(p-from)*42,.07)
+   if(!returning)note(scaleHz(293.66,p-from+1),.07) // F#4 up to D5
    wait(()=>{
     if(p!==to)return step(p+direction)
     pawn.style.transition=''
@@ -8459,7 +8477,7 @@ function ludo(match,net){
    stats=[['pawn','Pieces home',pieces[turn].filter(n=>n===56).length+'/4'],['time','Match time',elapsedText]]
   }
   const result=showGameResult({game:'ludo',color,title:winner+' wins!',stats,standings,
-   primary:'Play again',onPrimary:net?net.again:()=>openMatch({mode,difficulty,first,playerNames}),onBack:home})
+   primary:'Play again',onPrimary:net?net.again:()=>openMatch({mode,difficulty,playerNames}),onBack:home})
   if(mode||!bot())music.victory(result)
  }
 
@@ -8469,7 +8487,8 @@ function ludo(match,net){
   draw()
   const startTurn=()=>{offerRoll();if(bot())wait(roll,530)}
   if(match.pieces)startTurn()
-  else music.intro(()=>{matchStarted=Date.now();save();startTurn()},{players})
+  else if(net)music.intro(()=>{matchStarted=Date.now();save();startTurn()},{players})
+  else{matchStarted=Date.now();save();startTurn()}
  }
 }
 // ARROW-ENGINE-START
@@ -8734,6 +8753,8 @@ function arrowEscape(){
  state.nativeRate=saved?.nativeRate!==false
  const {unlock,note}=boardSounds(()=>state.muted,false)
  const music=gameMusic('arrow',()=>!state.muted)
+ // True while the start screen's tune is the one to keep: it played with sound on and wasn't muted since.
+ let menuTune=false
  const icon=boardIcon
  main.innerHTML=`<div id="arrows" class="ae-menu"><section class="ae-home">
   <div class="ae-brand">
@@ -8836,6 +8857,8 @@ function arrowEscape(){
   if(box.open){box.close();box.replaceChildren()}
   cancelGesture();fx=null;focus=null;lastBlocked=null
   canvas.setAttribute('aria-busy','false')
+  const keepTune=atMenu()&&menuTune
+  menuTune=false
   root.classList.remove('ae-menu')
   find('.ae-progress').before(streakButton)
   const old=state.runs[level]
@@ -8862,7 +8885,8 @@ function arrowEscape(){
   })
   labelControls();resize(true)
   if(run.hint!=null)center(run.hint)
-  if(board.remaining)music.intro()
+  // Leaving the start screen keeps its tune. Other level starts play it.
+  if(board.remaining&&!keepTune)music.intro()
  }
  function triangle(p,x,y,dx,dy){
   p.moveTo(x+dx*.35,y+dy*.35)
@@ -9254,6 +9278,9 @@ function arrowEscape(){
   root.classList.add('ae-menu')
   menu.prepend(streakButton)
   labelControls()
+  // The tune plays as the start screen draws its logo.
+  menuTune=!state.muted
+  music.intro()
  }
  function chooseLanguage(){
   modal(t('Language'),null,[[t('Back'),settings]],settings)
@@ -9387,13 +9414,13 @@ function arrowEscape(){
  root.classList.toggle('ae-dark',state.dark)
  function toggleSound(){
   state.muted=!state.muted
-  if(state.muted)stopMusic()
+  if(state.muted){stopMusic();menuTune=false}
   showSound();persist();unlock();note(650)
  }
  sound.onclick=toggleSound
  state.level=Number.isInteger(saved?.level)&&saved.level>=1&&saved.level<=unlocked()?saved.level:unlocked()
  if(saved?.stars===undefined&&cleared===100&&state.level===100&&!hasProgress(state.runs[100]))state.level=101
- find('.ae-play').onclick=()=>start(state.level)
+ find('.ae-play').onclick=()=>{unlock();start(state.level)}
  find('.ae-config').onclick=settings
  find('.ae-browse').onclick=levels
  find('.ae-current').onclick=home

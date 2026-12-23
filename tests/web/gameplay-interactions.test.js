@@ -546,22 +546,28 @@ const server=http.createServer((req,res)=>{
   await page.locator('#ttt .cell').first().click()
   await hear('ttt')
   await intro('ttt')
+  // With Reduce Motion the opening is just its tune. It plays as the game opens, then Start goes straight in.
   await open(10,'#climb .play')
+  await intro('climb')
   await page.locator('#climb .play').tap()
   await page.locator('#climb .pad').tap()
   await hear('climb')
-  await intro('climb')
   await open(0,'#ludo .start')
-  await page.locator('#ludo .start').click()
   await intro('ludo')
+  await page.locator('#ludo .start').click()
   // Ludo real roll and legal piece movement, not just winner state.
   await page.evaluate(()=>localStorage.setItem('ludo.match.v1',JSON.stringify({mode:1,first:0,difficulty:1,playerNames:[],pieces:[[-1,-1,-1,-1],[-1,-1,-1,-1]],misses:[5,0],turn:0,sixes:0,die:0,pending:-1,startedAt:Date.now()})))
-  await open(0,'#ludo .resume');await page.getByRole('button',{name:'Resume',exact:true}).click();await page.evaluate(()=>{Math.random=()=>.99})
+  await open(0,'#ludo .resume')
+  // Reopening Ludo plays its opening again. Resume must not restart it.
+  if(webAudio)await page.waitForFunction(()=>tracks.filter(t=>t.id==='ludo').length===2)
+  await page.getByRole('button',{name:'Resume',exact:true}).click();await page.evaluate(()=>{Math.random=()=>.99})
   const die=page.locator('#ludo .pad .die')
   assert.equal(await page.locator('#ludo .die').count(),1)
   const [board,face]=await Promise.all([page.locator('#ludo .board').boundingBox(),die.boundingBox()])
   assert(face.y>=board.y+board.height,'Shared die stays below the board')
-  assert.equal(await die.locator('canvas').getAttribute('data-color'),'0')
+  // This save started with Red. Player 1 is always Blue now, and old saves resume that way.
+  assert.equal(await die.locator('canvas').getAttribute('data-color'),'3')
+  assert.equal(await page.locator('#ludo .seat[data-seat="0"] b').innerText(),'Blue')
   await die.click()
   await page.waitForFunction(()=>!!document.querySelector('#ludo .pawn.choice')||JSON.parse(localStorage['ludo.match.v1']).pieces[0].some(x=>x>=0))
   const choices=page.locator('#ludo .pawn.choice');if(await choices.count())await choices.first().click()
@@ -570,7 +576,7 @@ const server=http.createServer((req,res)=>{
   if(webAudio){
    const intros=await page.evaluate(()=>tracks.filter(t=>t.seconds>=2.3))
    assert.equal(new Set(intros.map(t=>t.signature)).size,11,'Each game since the Arrow Escape reload has a distinct intro')
-   assert.equal(intros.filter(t=>t.id==='ludo').length,1,'Resuming Ludo does not restart the intro')
+   assert.equal(intros.filter(t=>t.id==='ludo').length,2,'Ludo plays its intro each time it opens, and Resume does not restart it')
    assert.deepEqual(await page.evaluate(()=>[...audible].sort()),['bb','climb','ludo','mem','mine','puzzle','rx','snake','tc','tiles','ttt'])
    assert.equal(await page.evaluate(()=>new Set(outputs.values()).size),1)
    console.log('All 12 games produced audio, including the first hint after suspension')
@@ -583,23 +589,25 @@ const server=http.createServer((req,res)=>{
    [4,'brick'],[5,'tic'],[6,'mines'],[7,'reaction','#rx .go'],[8,'puzzle'],
    [9,'tap','#tc .go'],[10,'climb','#climb .play'],[11,'arrow','#arrows .ae-play']
   ]
+  // Every opener plays as its game opens. Games with a start screen show it afterwards, and Start goes straight in.
   for(const [i,name,start] of starts){
    await page.evaluate(i=>{localStorage.clear();tracks.length=0;play(i)},i)
    if(name==='arrow'){
+    // Its tune plays with the start screen's logo animation, and Play keeps it going.
     assert(await page.locator('#arrows .ae-route').first().evaluate(p=>getComputedStyle(p).animationName==='aeInk'))
+    if(webAudio)await page.waitForFunction(()=>tracks.some(t=>t.id==='arrows'),null,{timeout:2000})
     await page.locator(start).tap()
     assert.equal(await opening.count(),0,'Play must open the puzzle immediately')
     assert(await page.locator('#arrows canvas').isVisible())
+    if(webAudio){await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>tracks.filter(t=>t.id==='arrows').length),1,'Play does not restart the tune')}
     continue
    }
-   if(start)await page.locator(start).tap()
    await opening.waitFor({timeout:2000})
    assert.equal(await opening.getAttribute('data-game'),name)
    const skip=opening.getByRole('button',{name:'Skip'})
    assert(await skip.isVisible())
    if(webAudio)await page.waitForFunction(()=>tracks.length>0,null,{timeout:2000})
-   if(name==='reaction')assert.equal(await page.locator('#rx .panel.wait,#rx .panel.go').count(),0)
-   if(name==='tap')assert.equal(await page.locator('#tc .tg').count(),0)
+   if(start)assert.equal(await page.locator(start).count(),1,name+' start screen sits under the opening')
    if(name==='snake'){
     assert.equal(await opening.locator('canvas').count(),0,'The intro should use the real board')
     const camera=page.locator('#snake .camera')
@@ -616,8 +624,7 @@ const server=http.createServer((req,res)=>{
     assert(first!==await frame(),'Selected snake moves during the intro')
     await opening.waitFor({state:'detached',timeout:4000})
     assert.equal(await camera.getAttribute('style'),null)
-    assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready')
-    assert.equal(await page.locator('#snake .score').textContent(),'0')
+    assert.equal(await page.locator('#snake').getAttribute('data-state'),'menu')
    }else if(name==='ludo'){
     const art=opening.locator('canvas')
     const frame=()=>art.evaluate(c=>c.toDataURL())
@@ -626,7 +633,6 @@ const server=http.createServer((req,res)=>{
     assert(first!==await frame(),'Ludo moves during the tune')
     await opening.waitFor({state:'detached',timeout:4000})
     if(webAudio)await page.waitForFunction(()=>tracks[0].ended)
-    assert.equal(JSON.parse(await page.evaluate(()=>localStorage['ludo.match.v1'])).die,0)
    }else{
     if(name==='tic'){
      const frame=()=>opening.locator('canvas').evaluate(c=>c.toDataURL())
@@ -638,8 +644,19 @@ const server=http.createServer((req,res)=>{
     assert.equal(await opening.count(),0)
     if(webAudio)await page.waitForFunction(()=>tracks[0].ended,null,{timeout:1200})
    }
+   if(!start)continue
+   await page.locator(start).tap()
+   assert.equal(await opening.count(),0,name+': Start goes straight into the game')
+   if(name==='snake'){
+    assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready')
+    assert.equal(await page.locator('#snake .score').textContent(),'0')
+   }
+   if(name==='ludo')await page.waitForFunction(()=>JSON.parse(localStorage['ludo.match.v1']||'{}').die===0)
    if(name==='reaction')await page.locator('#rx .panel.wait').waitFor({timeout:1000})
-   if(name==='tap')await page.locator('#tc .tg').first().waitFor({timeout:1200})
+   // Tap Challenge counts down 3, 2, 1 before the first target.
+   if(name==='tap')await page.locator('#tc .tg').first().waitFor({timeout:5000})
+   if(name==='climb')await page.locator('#climb .track').waitFor({timeout:1000})
+   assert.equal(await opening.count(),0)
   }
   // Reopen the same saved board. Skip once and allow the muted replay to finish.
   const savedBoard=await page.evaluate(()=>{

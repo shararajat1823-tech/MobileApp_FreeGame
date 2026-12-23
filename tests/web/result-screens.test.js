@@ -3,7 +3,7 @@ const base=path.resolve(__dirname,'../../web');
 const raw=fs.readFileSync(path.join(base,'index.html'),'utf8').replace(/\r\n/g,'\n');
 const instrumented=raw
  // Hooks only in test-delivered source: invoke end states from the game's own closures.
- .replace(" showSound();ready();setState('menu');syncMenu();fit()"," window.__snakeEnd=(v)=>{score=v;over('crash')};\n showSound();ready();setState('menu');syncMenu();fit()")
+ .replace(" showSound();opening()"," window.__snakeEnd=(v)=>{score=v;over('crash')};\n showSound();opening()")
  .replace(" fit();sync(true);raf=requestAnimationFrame(frame)"," window.__brickEnd=()=>{g.score=15600;g.level=8;g.streak=2;g.state='done';g.timer=1700;handle({type:'cleared',level:8})};window.__brickState=()=>({state:g.state,level:g.level,score:g.score});\n fit();sync(true);raf=requestAnimationFrame(frame)")
  .replace(" save()\n if(die){ludoDie(cube,die);resolveRoll()}"," window.__ludoEnd=()=>{pieces[turn]=[56,56,56,56];victory()};\n save()\n if(die){ludoDie(cube,die);resolveRoll()}");
 const server=http.createServer((req,res)=>{
@@ -62,7 +62,7 @@ const server=http.createServer((req,res)=>{
  assert.equal(await result.getAttribute('data-theme'),'light');
  await result.getByRole('button',{name:'Play again'}).click();
  assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready');
- await page.locator('#gwp-intro').getByRole('button',{name:'Skip',exact:true}).click();
+ assert.equal(await page.locator('#gwp-intro').count(),0,'Play again starts without the opening');
  await page.locator('#snake .theme').click();
  await page.evaluate(()=>window.__snakeEnd(100));
  assert.equal(await result.locator('.win-fx').count(),0,'No celebration after a loss');
@@ -101,7 +101,7 @@ const server=http.createServer((req,res)=>{
  await page.reload();
  await page.getByRole('button',{name:'Resume',exact:true}).click();
  await page.evaluate(()=>window.__ludoEnd());
- await result.waitFor({state:'visible'}); const ludoTime=await result.locator('dd').nth(1).textContent(); assert(/^06:4[2-6]$/.test(ludoTime)); await verify('ludo','Red wins!',['4/4',ludoTime]);
+ await result.waitFor({state:'visible'}); const ludoTime=await result.locator('dd').nth(1).textContent(); assert(/^06:4[2-6]$/.test(ludoTime)); await verify('ludo','Blue wins!',['4/4',ludoTime]);
  await result.getByRole('button',{name:'All games'}).click();
  await page.locator('.list').waitFor();
  assert.equal(await result.count(),0);
@@ -122,7 +122,7 @@ const server=http.createServer((req,res)=>{
  // Check same exact layouts down to a small phone.
  await page.setViewportSize({width:320,height:568});
  for(const game of ['ludo','brick','snake','tic']){
-  await page.evaluate(g=>showGameResult({game:g,title:g==='ludo'?'Red wins!':g==='brick'?'Level complete!':g==='snake'?'New high score!':'You win!',stats:[['trophy','Score',240],['bars','Previous best',210]],primary:'Play again',onPrimary:()=>{},onBack:()=>{}}),game);
+  await page.evaluate(g=>showGameResult({game:g,title:g==='ludo'?'Blue wins!':g==='brick'?'Level complete!':g==='snake'?'New high score!':'You win!',stats:[['trophy','Score',240],['bars','Previous best',210]],primary:'Play again',onPrimary:()=>{},onBack:()=>{}}),game);
   assert.equal(await result.evaluate(d=>d.scrollWidth<=d.clientWidth+1),true,game+' horizontal overflow');
   assert.equal(await result.evaluate(d=>d.scrollHeight<=d.clientHeight+1),true,game+' vertical overflow');
   await result.getByRole('button',{name:'Play again'}).click();

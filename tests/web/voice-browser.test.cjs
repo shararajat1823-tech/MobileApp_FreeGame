@@ -9,11 +9,21 @@ const {createFakeFirebase}=require('./support/fake-firebase.cjs')
 const root=path.resolve(__dirname,'../../web'),shots=process.env.GWP_VOICE_SHOTS
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.wav':'audio/wav','.webp':'image/webp','.json':'application/json'}
 const fb=createFakeFirebase(),errors=[]
+// Talking stops by itself after 2 minutes. These pages get 15 seconds, so the test can wait for it.
+const TALK_LIMIT='export const TALK_MS=120000',TEST_LIMIT_MS=15000
 const server=http.createServer((req,res)=>{
  if(fb.handle(req,res))return
  const url=new URL(req.url,'http://localhost'),file=path.resolve(root,url.pathname.replace(/^\/+/,'')+(url.pathname.endsWith('/')?'index.html':''))
  if(!file.startsWith(root+path.sep))return res.writeHead(403).end()
- fs.readFile(file,(err,data)=>err?res.writeHead(404).end():res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'}).end(data))
+ fs.readFile(file,(err,data)=>{
+  if(err)return res.writeHead(404).end()
+  if(file===path.join(root,'voice.js')){
+   const code=data.toString()
+   if(!code.includes(TALK_LIMIT))return res.writeHead(500).end('voice.js no longer has '+TALK_LIMIT)
+   data=code.replace(TALK_LIMIT,'export const TALK_MS='+TEST_LIMIT_MS)
+  }
+  res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'}).end(data)
+ })
 })
 
 // The fake microphone: a 440 Hz tone that swells and fades like speech, looped.
@@ -70,12 +80,8 @@ const heard=p=>p.evaluate(async()=>{
  }
  return total
 })
-async function press(p){
- const box=await p.locator('.gwp-mic').boundingBox()
- await p.mouse.move(box.x+box.width/2,box.y+box.height/2)
- await p.mouse.down()
-}
-const lift=p=>p.mouse.up()
+// One tap starts talking and the next tap stops.
+const tap=p=>p.locator('.gwp-mic').click()
 const talking=(p,name)=>p.locator('.gwp-voice-tip.speaker').filter({hasText:name+' is talking'})
 const shot=(p,name)=>shots?p.screenshot({path:path.join(shots,name+'.png')}):null
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
@@ -108,7 +114,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms))
   await host.locator('#friends .code').waitFor()
   // Alone in the room: the mic explains why nobody hears yet.
   await host.locator('#friends .voice .gwp-mic').waitFor()
-  await press(host);await lift(host)
+  await tap(host)
   await host.getByText('Your friends will hear you once they join voice chat.').waitFor()
   const code=(await host.locator('#friends .code').innerText()).replace(/\s/g,'')
   for(const [i,g] of guests.entries()){
@@ -135,7 +141,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms))
    for(const [i,talker] of pages.entries()){
     const name=['Asha','Ravi','Mia'][i],listeners=pages.filter(p=>p!==talker)
     const before=await Promise.all(listeners.map(heard))
-    await press(talker)
+    await tap(talker)
     await talker.locator('.gwp-mic[aria-pressed=true]:not(.waiting)').waitFor()
     for(const p of listeners){
      await talking(p,name).waitFor()
@@ -143,7 +149,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms))
     }
     if(i===1){await shot(asha,'ludo-lobby-listening');await shot(ravi,'ludo-lobby-talking')}
     await wait(1500)
-    await lift(talker)
+    await tap(talker)
     const during=await Promise.all(listeners.map(heard))
     for(const p of listeners)await p.locator('.gwp-voice-tip.speaker').waitFor({state:'hidden',timeout:3000})
     await wait(1500)
@@ -159,16 +165,16 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms))
    // Mia mutes Ravi: she no longer hears him or sees him talking. Asha still does.
    await mia.locator('#friends .roster [data-seat="1"] .gwp-mute').click()
    assert.equal(await mia.locator('#friends .roster [data-seat="1"] .gwp-mute').getAttribute('aria-pressed'),'true')
-   await press(ravi)
+   await tap(ravi)
    await talking(asha,'Ravi').waitFor()
    await wait(600)
    assert.equal(await talking(mia,'Ravi').count(),0)
    assert.equal(await mia.evaluate(()=>[...document.querySelectorAll('audio')].filter(a=>a.muted).length),1)
-   await lift(ravi)
+   await tap(ravi)
    // The game: the mic moves to the bottom row and the talker's seat glows.
    await asha.getByRole('button',{name:'Start game'}).click()
    for(const p of pages)await p.locator('#ludo .pad .gwp-mic').waitFor()
-   await press(ravi)
+   await tap(ravi)
    await asha.locator('#ludo [data-seat="1"].gwp-talking').waitFor()
    await talking(asha,'Ravi').waitFor()
    await wait(800)
@@ -176,7 +182,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms))
    assert.ok(await asha.evaluate(()=>gameVolume.gain.value)<.4)
    await shot(asha,'ludo-game-listening')
    await shot(ravi,'ludo-game-talking')
-   await lift(ravi)
+   await tap(ravi)
    await asha.waitForFunction(()=>!document.querySelector('.gwp-talking')&&gameVolume.gain.value>.9)
    // Room details lists voice chat with each friend's link and a mute button.
    await mia.getByRole('button',{name:'Room details'}).click()
@@ -214,20 +220,20 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms))
     document.querySelectorAll('#friends .roster .gwp-mute').length===1)
    // A blocked microphone explains what to do.
    await ravi.evaluate(()=>{navigator.mediaDevices.getUserMedia=()=>Promise.reject(new DOMException('Denied','NotAllowedError'))})
-   await press(ravi);await lift(ravi)
+   await tap(ravi)
    await ravi.getByText('Microphone blocked. Allow it in your browser settings to talk.').waitFor()
    await ravi.evaluate(()=>{delete navigator.mediaDevices.getUserMedia})
    await asha.getByRole('button',{name:'Start game'}).click()
    for(const p of pages)await p.locator('#climb .actions .gwp-mic').waitFor()
    await shot(asha,'climb-game')
    const sent=()=>fb.stats.byType['v:a']||0
-   await press(asha)
+   await tap(asha)
    await talking(ravi,'Asha').waitFor()
    await ravi.locator('#climb [data-seat="0"].gwp-talking').waitFor()
    await shot(ravi,'climb-listening')
    await shot(asha,'climb-talking')
    await wait(2500)
-   await lift(asha)
+   await tap(asha)
    await ravi.waitForFunction(()=>!document.querySelector('.gwp-talking'),null,{timeout:4000})
    const played=await ravi.evaluate(()=>window.__played)
    const loud=played.filter(b=>b.rms>.05)
@@ -239,24 +245,30 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms))
    await wait(1500)
    assert.equal(sent(),quiet,'Nothing is sent after release')
    // Ravi answers; Asha hears him.
-   await press(ravi)
+   await tap(ravi)
    await talking(asha,'Ravi').waitFor()
    await wait(1500)
-   await lift(ravi)
+   await tap(ravi)
    await asha.waitForFunction(()=>window.__played.filter(b=>b.rms>.05).length>=2)
-   // One press lasts at most 15 seconds, even if the button is held longer.
+   // A mic left on stops by itself at the limit, and nothing more is sent.
    const start=sent()
-   await press(asha)
+   await tap(asha)
    await asha.locator('.gwp-mic[aria-pressed=true]:not(.waiting)').waitFor()
    const pressedAt=Date.now()
-   await asha.locator('.gwp-mic[aria-pressed=false]').waitFor({timeout:17000})
+   await asha.locator('.gwp-mic[aria-pressed=false]').waitFor({timeout:TEST_LIMIT_MS+2000})
    const held=Date.now()-pressedAt
-   await asha.getByText('15 seconds max. Press again to keep talking.').waitFor()
-   await lift(asha)
-   await wait(800)
-   console.log('Press stopped after',held,'ms with',sent()-start,'backup messages')
-   assert.ok(held>14500&&held<16000)
-   assert.ok(sent()-start<=39)
+   await asha.getByText('2 minutes max. Tap again to keep talking.').waitFor()
+   const stopped=sent()
+   await wait(1200)
+   console.log('Talking stopped by itself after',held,'ms with',sent()-start,'backup messages')
+   assert.ok(held>TEST_LIMIT_MS-500&&held<TEST_LIMIT_MS+1000)
+   assert.ok(sent()-start<=Math.ceil(TEST_LIMIT_MS/400)+2)
+   assert.equal(sent(),stopped,'Nothing is sent after talking stops by itself')
+   // Tapping again starts a new talk, and a tap ends it.
+   await tap(asha)
+   await talking(ravi,'Asha').waitFor()
+   await tap(asha)
+   await ravi.waitForFunction(()=>!document.querySelector('.gwp-talking'),null,{timeout:4000})
    // The game still plays alongside voice.
    const die='#climb .pad'
    await asha.evaluate(()=>{Math.random=()=>0})

@@ -1,11 +1,11 @@
-// Voice chat for Play with friends. Players hold the mic button to talk.
+// Voice chat for Play with friends. Players tap the mic button to start talking and tap it again to stop.
 // Each pair of players talks directly (WebRTC, using Google's free STUN server to find a
 // route), so voice costs nothing. Pairs that can't connect directly use a walkie-talkie
 // backup: compressed audio in the room's Firebase messages, with a per-game limit so the
 // free Firebase plan isn't used up. All handshakes and backup audio are {t:'v'} room
 // messages: guests send them to the host, and the host passes on messages between guests.
 const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]
-export const PRESS_MS=15000   // longest single press
+export const TALK_MS=120000   // talking stops by itself after 2 minutes, in case the mic is left on
 export const BACKUP_MS=120000 // backup voice each player may send per game
 const RATE=8000               // backup audio sample rate
 const CHUNK=3200              // backup samples per message (0.4 s)
@@ -73,14 +73,14 @@ const svg=name=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" str
 const V=':is(#friends,#ludo,#climb,.friends-notice,body)'
 const css=`${V} .gwp-voice{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;font-family:Nunito,sans-serif}
 ${V} .gwp-voice .gwp-mic{position:relative;flex:none;width:52px;height:52px;min-height:0;padding:0;margin:0;display:grid;place-items:center;border:0;
- border-radius:50%;color:#4646da;background:#fff;box-shadow:0 3px 0 #dcd8f7,0 6px 14px #4a43a024;cursor:pointer;touch-action:none;-webkit-user-select:none;
+ border-radius:50%;color:#4646da;background:#fff;box-shadow:0 3px 0 #dcd8f7,0 6px 14px #4a43a024;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;
  user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,transform .1s}
 ${V} .gwp-voice .gwp-mic[aria-pressed=true]{color:#fff;background:#16a34a;box-shadow:0 0 0 5px #16a34a33,0 6px 14px #16a34a55;transform:scale(1.06)}
 ${V} .gwp-voice .gwp-mic.waiting{color:#9a9cc4}
 ${V} .gwp-voice .gwp-mic>svg{width:25px;height:25px}
 ${V} .gwp-voice .gwp-mic .ring{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);transform:rotate(-90deg);pointer-events:none}
 ${V} .gwp-voice .gwp-mic .ring circle{fill:none;stroke:#16a34a;stroke-width:3;stroke-dasharray:100;stroke-dashoffset:0;opacity:0}
-${V} .gwp-voice .gwp-mic[aria-pressed=true]:not(.waiting) .ring circle{opacity:1;animation:gwp-press ${PRESS_MS}ms linear forwards}
+${V} .gwp-voice .gwp-mic[aria-pressed=true]:not(.waiting) .ring circle{opacity:1;animation:gwp-press ${TALK_MS}ms linear forwards}
 @keyframes gwp-press{to{stroke-dashoffset:100}}
 ${V} .gwp-voice .gwp-off{position:absolute;right:-4px;bottom:-4px;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;
  background:#e2365f;color:#fff;border:2px solid #fff;pointer-events:none}
@@ -91,12 +91,12 @@ ${V} .gwp-voice-tip{position:absolute;z-index:30;bottom:calc(100% + 10px);right:
 ${V} .gwp-voice-tip[hidden]{display:none}
 ${V} .gwp-voice-tip.talk{background:#16a34a}
 ${V} .gwp-voice-tip.speaker{background:#0f7a3a}
-${V} .gwp-hold{display:none}
+${V} .gwp-mic-hint{display:none}
 #friends .voice{display:flex;justify-content:center;margin:2px 0 10px}
 #friends .gwp-voice{gap:10px;min-width:0}
 #friends .gwp-voice .gwp-mic{width:48px;height:48px}
-#friends .gwp-hold{display:block;font:800 13px/1.3 Nunito,sans-serif;color:#6a7591}
-#friends .gwp-hold[hidden]{display:none}
+#friends .gwp-mic-hint{display:block;font:800 13px/1.3 Nunito,sans-serif;color:#6a7591}
+#friends .gwp-mic-hint[hidden]{display:none}
 #friends .gwp-voice-tip{position:static;min-width:0;max-width:100%}
 /* In games the talker's seat shows who is talking; the label stays for screen readers. */
 ${V} .gwp-voice-tip.quiet{width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -151,27 +151,19 @@ export function createVoice({send,duck=()=>{}}){
  }
  const bar=document.createElement('div')
  bar.className='gwp-voice'
- bar.innerHTML=`<button type="button" class="gwp-mic" aria-label="Hold to talk" aria-pressed="false">${svg('mic')}
+ bar.innerHTML=`<button type="button" class="gwp-mic" aria-label="Tap to talk" aria-pressed="false">${svg('mic')}
   <svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" pathLength="100"/></svg>
   <span class="gwp-off" hidden>${svg('off')}</span></button><div class="gwp-voice-tip" role="status" aria-live="polite" hidden></div>
-  <small class="gwp-hold" aria-hidden="true">Hold to talk</small>`
- const mic=bar.querySelector('.gwp-mic'),tip=bar.querySelector('.gwp-voice-tip'),offBadge=bar.querySelector('.gwp-off'),hold=bar.querySelector('.gwp-hold')
+  <small class="gwp-mic-hint" aria-hidden="true">Tap to talk</small>`
+ const mic=bar.querySelector('.gwp-mic'),tip=bar.querySelector('.gwp-voice-tip'),offBadge=bar.querySelector('.gwp-off'),hint=bar.querySelector('.gwp-mic-hint')
  const speakers=document.createElement('div');speakers.hidden=true;document.body.append(speakers)
 
- // Hold to talk, by touch, mouse or keyboard. The press ends wherever the finger lifts.
- mic.addEventListener('pointerdown',e=>{
-  if(e.button>0)return
-  e.preventDefault()
-  try{mic.setPointerCapture(e.pointerId)}catch{}
-  press()
- })
- for(const type of ['pointerup','pointercancel','lostpointercapture'])mic.addEventListener(type,release)
- mic.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();press()}})
- mic.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')release()})
+ // Tap to start talking and tap again to stop, by touch, mouse or keyboard.
+ mic.addEventListener('click',()=>pressed?release():press())
  mic.addEventListener('contextmenu',e=>e.preventDefault())
+ // Talking also stops when the player leaves the page or the phone locks.
  const hidden=()=>{if(document.hidden)release()}
  document.addEventListener('visibilitychange',hidden)
- window.addEventListener('blur',release)
  // Browsers play sound only after a tap, so every tap retries anything that was blocked.
  const unlock=()=>{
   if(closed||!pairs.size)return
@@ -195,13 +187,13 @@ export function createVoice({send,duck=()=>{}}){
  function paintTip(){
   const now=live()
   let text='',kind=''
-  if(talking){text='Talking… let go to stop';kind='talk'}
+  if(talking){text='Talking… tap to stop';kind='talk'}
   else if(noteText)text=noteText
   else if(now.length){text='🎙️ '+(now.length===1?label(now[0])+' is talking':now.map(label).join(' and ')+' are talking');kind='speaker'}
   if(tip.textContent!==text)tip.textContent=text
   const name='gwp-voice-tip'+(kind?' '+kind:'')+(kind&&!bar.closest('#friends')?' quiet':'')
   if(tip.className!==name)tip.className=name
-  tip.hidden=!text;hold.hidden=!!text
+  tip.hidden=!text;hint.hidden=!!text
  }
 
  // ---- Direct links. The player with the smaller voice ID starts each link. ----
@@ -375,7 +367,7 @@ export function createVoice({send,duck=()=>{}}){
   getMic().then(()=>{
    mic.classList.remove('waiting')
    if(pressed&&!talking)startTalk()
-   else if(!pressed){mic.setAttribute('aria-pressed','false');note('Microphone ready. Hold the button to talk.')}
+   else if(!pressed){mic.setAttribute('aria-pressed','false');note('Microphone ready. Tap the button to talk.')}
   }).catch(e=>{
    pressed=false;mic.classList.remove('waiting');mic.setAttribute('aria-pressed','false')
    if(closed)return
@@ -399,8 +391,8 @@ export function createVoice({send,duck=()=>{}}){
   pressTimer=setTimeout(()=>{
    if(!talking)return
    pressed=false;stopTalk()
-   note('15 seconds max. Press again to keep talking.')
-  },PRESS_MS)
+   note('2 minutes max. Tap again to keep talking.')
+  },TALK_MS)
  }
  function stopTalk(){
   talking=false;clearTimeout(pressTimer)
@@ -490,16 +482,16 @@ export function createVoice({send,duck=()=>{}}){
   const node=c.createBufferSource()
   node.buffer=buffer;node.connect(p.gain)
   const now=c.currentTime
-  // A short buffer smooths out network jitter. Each new press starts fresh.
+  // A short buffer smooths out network jitter. Each time they start talking, it starts fresh.
   if(msg.b!==p.burst||p.playAt<now+.03){p.burst=msg.b;p.playAt=Math.max(p.playAt,now+.25)}
   node.start(p.playAt);p.playAt+=buffer.duration
-  // While the friend holds the button, their talk message keeps the glow on.
+  // While the friend's mic is on, their talk message keeps the glow on.
   if(!p.pressing)talk(p.seat,true,(p.playAt-now)*1000+400)
   else if(!speaking.has(p.seat))talk(p.seat,true)
  }
 
  // ---- Who is talking: a glow on their seat, the label, and quieter game sounds ----
- function talk(s,on,ms=PRESS_MS+1500){
+ function talk(s,on,ms=TALK_MS+1500){
   clearTimeout(speaking.get(s))
   if(on)speaking.set(s,setTimeout(()=>talk(s,false),ms))
   else speaking.delete(s)
@@ -601,7 +593,7 @@ export function createVoice({send,duck=()=>{}}){
   all.type='button';all.className='secondary gwp-mute-all'
   all.onclick=()=>{mutedAll=!mutedAll;apply()}
   const help=document.createElement('p')
-  help.textContent='Hold 🎤 to talk, up to 15 seconds at a time.'+(others().some(p=>p.state!=='direct')?
+  help.textContent='Tap 🎤 to start talking and tap it again to stop. It stops by itself after 2 minutes.'+(others().some(p=>p.state!=='direct')?
    ' Friends on Backup hear you after a short delay, for up to '+BACKUP_MS/60000+' minutes per game.':'')
   box.append(all,help)
   const first=dialog.querySelector(':scope>button')
@@ -661,7 +653,6 @@ export function createVoice({send,duck=()=>{}}){
    observer?.disconnect();cancelAnimationFrame(frame)
    document.removeEventListener('visibilitychange',hidden)
    for(const type of taps)document.removeEventListener(type,unlock,{capture:true})
-   window.removeEventListener('blur',release)
    clearTimeout(noteTimer);clearTimeout(idle);clearTimeout(pressTimer)
    for(const el of document.querySelectorAll('.gwp-talking'))el.classList.remove('gwp-talking')
    document.querySelector('.gwp-has-voice')?.classList.remove('gwp-has-voice')

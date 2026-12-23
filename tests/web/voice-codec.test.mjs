@@ -1,7 +1,7 @@
 // Run with: node --test tests/web/voice-codec.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {encodeAdpcm,decodeAdpcm,validVoiceId} from '../../web/voice.js'
+import {encodeAdpcm,decodeAdpcm,validVoiceId,TALK_MS} from '../../web/voice.js'
 
 const RATE=8000
 const tone=(n,freq,level,start=0)=>Float32Array.from({length:n},(_,i)=>level*Math.sin(2*Math.PI*freq*(start+i)/RATE))
@@ -50,4 +50,9 @@ test('loud and silent input stay in range',()=>{
 test('voice IDs are 10 room-code characters',()=>{
  assert.ok(validVoiceId('ABCDEFGH23'))
  for(const bad of ['abcdefgh23','ABCDEFGH2','ABCDEFGH231','ABCDEFGHI1',null,7])assert.ok(!validVoiceId(bad))
+})
+
+test('a mic left on stops by itself after 2 minutes',()=>{
+ // The browser test shortens this limit, and the stop message names 2 minutes.
+ assert.equal(TALK_MS,120000)
 })

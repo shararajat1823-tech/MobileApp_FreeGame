@@ -71,10 +71,13 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    await page.goto(base+'/#'+slug);
    await page.waitForFunction(()=>!document.querySelector('main .list')&&document.querySelector('main')?.innerText.trim().length>3);
    if(slug==='snake'){
-    await page.locator('#snake .go').tap();
+    // The snake's entrance plays as the game opens, then the menu's Play starts at once.
     const backBox={x:12,y:10,width:44,height:44};
+    await page.locator('#gwp-intro .gwp-back').waitFor();
     assert.deepEqual(await page.locator('#gwp-intro .gwp-back').boundingBox(),backBox);
     await page.locator('#gwp-intro').getByRole('button',{name:'Skip',exact:true}).tap();
+    await page.locator('#snake .go').tap();
+    assert.equal(await page.locator('#gwp-intro').count(),0);
     await page.locator('#snake .stage').tap();
     await page.locator('#gwp-result .gwr-emblem canvas').waitFor({timeout:6000});
     assert.equal(await page.locator('#gwp-result img').count(),0);
