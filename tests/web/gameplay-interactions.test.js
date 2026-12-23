@@ -92,7 +92,9 @@ const server=http.createServer((req,res)=>{
     })
    },[win[0],other[0],win[1],other[1],win[2]])
    assert(centers,'Line must pass through '+win)
-   await result.locator('.tic-recap line').waitFor({timeout:3000})
+   // An SVG line can have zero bounding-box height or width even with a visible stroke.
+   await result.locator('.tic-recap').waitFor({timeout:3000})
+   assert(await result.locator('.tic-recap line').evaluate(el=>getComputedStyle(el).stroke!=='none'&&el.getTotalLength()>75))
    await result.locator('.primary-result').click()
    assert.equal(await nav.locator('#ttt .line').count(),0)
   }
@@ -210,7 +212,8 @@ const server=http.createServer((req,res)=>{
   await tapArrow(0)
   assert.deepEqual((await arrowState()).runs[1].removed,[0])
   assert.equal(await arrow.locator('.ae-progress').getAttribute('aria-valuenow'),'3')
-  await page.goto(url+'/#arrow-escape');await page.reload()
+  // Reload the active game directly, without racing a second hash navigation.
+  await page.reload()
   assert.equal(await playArrow.innerText(),'Resume')
   await playArrow.tap()
   await arrow.locator('.pause').tap()

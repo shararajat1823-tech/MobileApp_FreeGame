@@ -134,12 +134,13 @@ export function makeFirebasePeer(sdk,db,uid){
      const [owner]=await Promise.all([get(child(room,'owner')),onDisconnect(path).remove()])
      if(c.closed)return
      if(!owner.exists()){c.error(Object.assign(Error('Host not available'),{code:'room-unavailable'}));return}
-     await set(child(path,'created'),Date.now())
-     if(c.closed){await remove(path);return}
-     // Firebase queues messages until the host attaches. The lobby response
-     // confirms admission, so guests don't need a separate ack round trip.
-     c.attach()
-     c.ready()
+      // Writes from this client are ordered. Queue the join behind creation
+      // without waiting another network round trip. Only a lobby reply admits us.
+      const created=set(child(path,'created'),Date.now())
+      c.attach()
+      c.ready()
+      await created
+      if(c.closed)await remove(path)
     }catch(e){c.error(e)}
    })()
    return c

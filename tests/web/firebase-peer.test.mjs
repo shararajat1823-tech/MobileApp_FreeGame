@@ -52,7 +52,7 @@ function mock(){
   if(!online){for(const r of disconnects.get(db)||[])await remove(r);disconnects.delete(db)}
   for(const l of listeners)if(l.r.db===db&&l.r.path==='.info/connected')emit(l,l.r)
  }
- return {data,client,network}
+ return {data,client,network,sdk}
 }
 const drain=()=>new Promise(r=>setImmediate(r))
 const id='gwp1-'+'a'.repeat(32)
@@ -97,4 +97,25 @@ test('host reconnect can recreate its room and accept fresh channels',async()=>{
  await m.network(h.db,true);await drain();assert.ok(host.open)
  const second=guest.connect(id);await drain();assert.ok(second.open)
  host.destroy();guest.destroy()
+})
+
+test('a guest can send the join while the channel creation receipt is in flight',async()=>{
+ const m=mock(),h=m.client('host'),host=new h.Peer(id),messages=[]
+ host.on('connection',c=>c.on('data',msg=>messages.push(msg.t)))
+ let release
+ const receipt=new Promise(resolve=>{release=resolve}),write=m.sdk.set
+ m.sdk.set=async(r,v)=>{
+  await write(r,v)
+  if(r.path.endsWith('/created'))await receipt
+ }
+ const g=m.client('guest'),guest=new g.Peer('gwp-guest-pending')
+ await drain()
+ const c=guest.connect(id)
+ c.on('open',()=>c.send({t:'join'}))
+ await drain()
+ assert.deepEqual(messages,['join'])
+ release()
+ await drain()
+ assert.deepEqual(messages,['join'])
+ guest.destroy();host.destroy()
 })
