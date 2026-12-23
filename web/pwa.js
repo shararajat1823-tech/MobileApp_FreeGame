@@ -14,6 +14,7 @@
   const serviceWorkers = 'serviceWorker' in navigator && window.isSecureContext ? navigator.serviceWorker : null;
   let hasControlledPage = !!serviceWorkers?.controller;
   let updateReady = false;
+  let activationRetry = null;
   let checking = false;
   let checkFailed = false;
   const updateCheckInterval = 30000;
@@ -92,6 +93,13 @@
         scope:base.pathname, updateViaCache:'none'
       });
       registration.addEventListener('updatefound', watchInstall);
+      // Some browsers leave a fully cached worker waiting after the first activation request.
+      // Retry the message without fetching or reloading the current game.
+      if (!activationRetry) activationRetry = setInterval(() => {
+        if (registration?.waiting && navigator.serviceWorker.controller) {
+          registration.waiting.postMessage({type:'GWP_ACTIVATE_UPDATE'});
+        }
+      }, 1500);
       watchInstall();
       registration.waiting?.postMessage({type:'GWP_ACTIVATE_UPDATE'});
       if (navigator.serviceWorker.controller && !registration.installing) checkForUpdate(true);
