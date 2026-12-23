@@ -8,12 +8,14 @@ if(roomInvite)history.replaceState(null,'','#'+roomInvite[1].toLowerCase())
 else if(/^#tic-tac-toe\/room(?:\/|$)/i.test(location.hash))history.replaceState(null,'','#tic-tac-toe')
 </script>
 <!-- Google Analytics (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KH39BDXJ5D"></script>
+
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-KH39BDXJ5D');
+if(location.protocol==='https:'&&location.hostname==='gameweplay.com'&&!/^\/test(?:\/|$)/.test(location.pathname)){
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id=G-KH39BDXJ5D';document.head.append(tag);
+ gtag('js', new Date());gtag('config','G-KH39BDXJ5D',{allow_google_signals:false,allow_ad_personalization_signals:false});
+}
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2280,7 +2282,7 @@ const gameAnalytics=(()=>{
  const emit=(name,params={})=>{
   try{
    if(!/^https?:$/.test(location.protocol)||window.MiniPlayApp)return;
-   if(location.hostname!=='gameweplay.com'||location.pathname.startsWith('/test/')){
+   if(location.hostname!=='gameweplay.com'||/^\/test(?:\/|$)/.test(location.pathname)){
     const events=window.gwpTestEvents||(window.gwpTestEvents=[]);
     events.push({name,...params});if(events.length>200)events.shift();
    }else if(typeof gtag==='function')gtag('event',name,params);
@@ -2288,7 +2290,7 @@ const gameAnalytics=(()=>{
  };
  const slug=()=>Object.keys(gameSlugs).find(k=>gameSlugs[k]===current);
  const end=(reason)=>{if(!active)return;emit('game_exit',{game:active.game,reason,duration_ms:Math.round(performance.now()-active.at)});active=null};
- const start=()=>{const game=slug();if(!game)return;end('restart');if(last===game)emit('game_replay',{game});last=game;active={game,at:performance.now()};emit('game_start',{game})};
+ const start=(resumed=false)=>{const game=slug();if(!game)return;end('restart');if(!resumed&&last===game)emit('game_replay',{game});last=game;active={game,at:performance.now()};emit(resumed?'game_resume':'game_start',{game})};
  const complete=o=>{if(!active||active.game!==slug())return;const game=active.game,duration_ms=Math.round(performance.now()-active.at);active=null;
   emit('game_complete',{game,duration_ms,outcome:o.won===true?'win':o.won===false?'loss':'finished',...(Number.isFinite(o.score)?{score:o.score}:{}),...(Number.isFinite(o.diff)?{difficulty:o.diff}:{})});
  };
@@ -2445,7 +2447,7 @@ async function friends(code=''){
   const {openRoom}=await import('./friends.js')
   if(!page.isConnected)return
   const pawns=id===0?count=>ludoColors(count).map(ludoPawn):null
-  activeRoom=openRoom({page,slug,title:games[id][0],code,home,start,pawns,exit:()=>play(id),duck:duckGameSounds})
+  activeRoom=openRoom({page,slug,title:games[id][0],code,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
  }catch{
   gameAnalytics.emit('multiplayer_failure',{game:slug,reason:'room_module'});
   page.textContent='Could not open rooms. Check your connection. '
@@ -2574,6 +2576,7 @@ function memory(){
   box.replaceChildren(...cards)
  }
  function setup(newDeck){
+  gameAnalytics.end('restart');
   clearTimeout(flipBack);clearInterval(tick);dialog.open&&dialog.close()
   ;[cols,rows]=SIZES[store.size]
   if(newDeck||!deck||deck.length!==cols*rows){const ids=shuffle(range(EMOJI.length)).slice(0,cols*rows/2);deck=shuffle(ids.concat(ids))}
@@ -2780,6 +2783,7 @@ function puzzle(){
   else{seen.set(s,path.length);path.push(s)}
  }
  function newGame(){
+  gameAnalytics.end('restart');
   clearHint();board.classList.remove('won');dialog.open&&dialog.close()
   plan=null
   const size=n*n
@@ -3924,6 +3928,7 @@ function mines(){
  }
  dialog.onclose=()=>{if(!dialog.open)dialog.classList.remove('picker');syncClock()}
  function setup(fresh){
+  gameAnalytics.end('restart');
   clearInterval(tick);dialog.open&&dialog.close()
   clearTimeout(winTimer);flagMode=false;paused=false
   ;[n,count]=LEVELS[store.level];N=n*n
@@ -4716,7 +4721,7 @@ function snake(){
  function begin(){if(state!=='ready')return;gameAnalytics.start();setState('play');acc=0;tick();prog=0}
  function pause(){if(state==='play')setState('pause')}
  function resume(){if(state==='pause')setState('play')}
- function toMenu(){stopMusic();showMenu()}
+ function toMenu(){gameAnalytics.end('menu');stopMusic();showMenu()}
  function showMenu(){ready(true);setState('menu');syncMenu();fit()}
  // Opening the game plays the snake's entrance on the real board, then shows the menu.
  function opening(){
@@ -9179,7 +9184,7 @@ function arrowEscape(){
   tips.disabled=!run.hints&&run.hint==null
  }
  function start(level,fresh=false){
-  gameAnalytics.start();
+  gameAnalytics.start(!fresh&&!!state.runs[level]?.removed?.length);
   if(box.open){box.close();box.replaceChildren()}
   cancelGesture();fx=null;focus=null;lastBlocked=null
   canvas.setAttribute('aria-busy','false')
@@ -9599,6 +9604,7 @@ function arrowEscape(){
   else{update();tell()}
  }
  function showMenu(){
+  gameAnalytics.end('menu');
   stopMusic();cancelGesture()
   if(box.open)box.close()
   root.classList.add('ae-menu')
@@ -9791,6 +9797,11 @@ function routeHash(){
 window.addEventListener('popstate',routeHash)
 routeHash()
 gameAnalytics.emit('app_ready',{duration_ms:Math.round(performance.now())})
+// One active-day event per browser per UTC day; GA4 cohorts calculate retention.
+try{
+ const day=new Date().toISOString().slice(0,10),key='gwp.analytics.activeDay.v1';
+ if(localStorage.getItem(key)!==day){localStorage.setItem(key,day);gameAnalytics.emit('player_active_day')}
+}catch{}
 </script>
 <script>
 if(document.querySelector('main').firstElementChild)document.getElementById('gwp-launch').remove()
