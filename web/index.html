@@ -1626,16 +1626,16 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #snake[data-state=menu] :is(.hud,.pause,.pad),#snake:not([data-state=menu]) .setup,#snake:not(.with-pad) .pad,#snake:not([data-state=menu],.with-pad) .dock,#snake .pill[hidden]{display:none}
 
 /* Settings: one row per topic. */
-#snake .setup{display:grid;gap:10px}
+#snake .setup{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 #snake .modes button{flex-direction:column;gap:3px;min-height:58px}
 #snake .about{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;font-size:14px}
 #snake .about b{display:flex;align-items:center;gap:5px;color:var(--gwp-ink)}
 #snake .about svg{width:16px;height:16px;color:var(--gwp-gold)}
 #snake .skins{display:flex;justify-content:space-between}
-#snake .skins button{position:relative;width:48px;height:46px;padding:0;background:none}
-#snake .skins button::before{content:"";position:absolute;inset:6px 7px;border-radius:50%;box-shadow:inset 0 -3px 5px #0004,0 2px 4px var(--gwp-shade);
+#snake .skins button{position:relative;flex:0 1 48px;min-width:44px;height:46px;padding:0;background:none}
+#snake .skins button::before{content:"";position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -3px 5px #0004,0 2px 4px var(--gwp-shade);
  background:radial-gradient(circle at 34% 26%,#ffffffb0,#fff0 42%),repeating-linear-gradient(45deg,#0002 0 1.5px,#0000 1.5px 6px),repeating-linear-gradient(-45deg,#0002 0 1.5px,#0000 1.5px 6px),var(--c)}
-#snake .skins .on::after{content:"";position:absolute;inset:1px 2px;border:3px solid var(--gwp-text);border-radius:50%}
+#snake .skins .on::after{content:"";position:absolute;inset:0;margin:auto;width:44px;height:44px;box-sizing:border-box;border:3px solid var(--gwp-text);border-radius:50%}
 #snake .setup .gwp-row{grid-template-columns:auto 1fr;grid-auto-flow:row}
 #snake .arrows{min-height:54px;padding-inline:14px}
 #snake .arrows[aria-pressed=true]{color:var(--gwp-text);box-shadow:inset 0 0 0 2px var(--gwp-text)}
@@ -1681,8 +1681,8 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
  #snake .pad .r{grid-area:2/3}
 }
 @media(min-width:900px) and (min-height:521px){#snake:not([data-state=menu]) .stage{width:min(100cqw,78.6cqh)}}
-@media(orientation:landscape) and (max-height:520px){#snake .gwp-shell{grid-template-columns:minmax(0,1fr) minmax(0,min(350px,52%))}#snake .setup{gap:8px}#snake .modes button{flex-direction:row;min-height:44px}#snake .modes svg{display:none}#snake .arrows{min-height:48px}}
-@media(orientation:landscape) and (max-height:350px){#snake{padding-block:6px}#snake .gwp-shell{row-gap:4px}#snake .setup{gap:4px}#snake .gwp-seg{padding:1px}#snake .about{font-size:12px}#snake .setup .gwp-btn{min-height:44px}#snake h1{font-size:20px}#snake .paused{padding:14px}#snake :is(.paused .gwp-row,.hint) svg{display:none}}
+@media(orientation:landscape) and (max-height:520px){#snake .gwp-shell{grid-template-columns:minmax(0,1fr) minmax(0,min(350px,max(52%,264px)))}#snake .setup{gap:8px}#snake .modes button{flex-direction:row;min-height:44px}#snake .modes svg{display:none}#snake .arrows{min-height:48px}}
+@media(orientation:landscape) and (max-height:350px){#snake{padding-block:6px}#snake .gwp-shell{row-gap:4px}#snake .setup{gap:4px}#snake .gwp-seg{padding:1px}#snake .speeds button{gap:3px;padding-inline:2px}#snake .about{font-size:12px}#snake .setup .gwp-btn{min-height:44px}#snake h1{font-size:20px}#snake .paused{padding:14px}#snake :is(.paused .gwp-row,.hint) svg{display:none}}
 /* The snake's portrait on the result card, with a medal for a new record. */
 #gwp-result[data-game=snake] .gwr-emblem{width:auto;aspect-ratio:1;height:clamp(80px,15dvh,124px)}
 #gwp-result[data-game=snake] .gwr-emblem.record::after{content:none}
@@ -1789,6 +1789,7 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 @keyframes bbBump{40%{transform:scale(1.22)}}
 @keyframes bbHurt{to{opacity:0}}
 @keyframes bbFloat{50%{transform:translateY(-4px)}}
+@media(max-height:430px){#gwp-result[data-game=brick] .gwr-stat{padding-inline:3px}#gwp-result[data-game=brick] dt{gap:4px;font-size:12px;white-space:nowrap}}
 
 /* === Arrow Escape === */
 /* Arrow Escape: ink on paper. The start screen is a stack of sheets, a level is one full page with fine arrows, and indigo is the only accent. */
@@ -5600,7 +5601,7 @@ function brick(){
     <div class="combo"><span>Combo <b>×1</b></span><div class="meter" role="progressbar" aria-label="Combo" aria-valuemin="0" aria-valuemax="${C.comboCap}">${'<i></i>'.repeat(C.comboCap)}</div></div>
     <button class="gwp-icon fs" aria-label="Full screen" aria-pressed="false">${boardIcon('fit','gwp-i off')}<svg class="gwp-i on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></svg></button></div>
    <div class="stage" tabindex="0" role="application" aria-label="Brick Breaker arena. Use all four arrow keys to move, Space to launch, Escape to pause.">
-    <canvas></canvas><div class="chips" aria-live="polite"></div><div class="over"></div></div>
+    <canvas role="img" aria-label="Brick Breaker field"></canvas><div class="chips" aria-live="polite"></div><div class="over"></div></div>
   </div></div>
   <div class="gwp-controls acts"><div class="gwp-row"><button class="gwp-btn pu">${gwpIcon('bolt')}Power-ups</button><button class="gwp-btn retry">${gwpIcon('restart')}Retry level</button></div><button class="gwp-btn primary ng">${gwpIcon('play')}New game</button></div>
   <div class="gwp-stats foot">${statTile('','crown','Best score',0)}${statTile('','flame','Streak',0)}</div>
