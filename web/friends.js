@@ -131,7 +131,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
   heading.textContent=text;heading.id='notice-title';notice.setAttribute('aria-labelledby',heading.id)
   more.textContent=detail;more.className='detail'
   const button=document.createElement('button')
-  button.className='gwp-btn primary'
+  button.className='gwp-btn '+(action===quit?'end-room':'primary')
   button.textContent=label;button.onclick=action
   notice.append(heading,more,button)
   notice.oncancel=e=>{e.preventDefault();action()}
@@ -146,7 +146,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
   leave.onclick=()=>{hideNotice();quit()};d.append(leave)
  }
  const screen=(heading,body)=>{
-  page.innerHTML=`<div class="gwp-shell"><header class="gwp-head"><span class="gwp-back-slot" aria-hidden="true"></span><h1>${heading}</h1><span class="game"></span></header>${body}</div>`
+  page.innerHTML=`<div class="gwp-shell"><header class="gwp-head"><span class="gwp-back-slot" aria-hidden="true"></span><div><h1>${heading}</h1><p class="game"></p></div></header>${body}</div>`
   one('.game').textContent=title
  }
  function say(text,tone=''){
@@ -156,17 +156,13 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
   if(line.textContent!==text)line.textContent=text
  }
  function entry(error=''){
-  screen('Play with friends',`<section><div class="people" aria-hidden="true"><i></i><i></i><i></i></div>
+  screen('Play with friends',`<div class="scroll"><section><div class="pawns" aria-hidden="true">${pawns(4).join('')}</div>
    <p>2–4 players · Separate devices · Voice chat</p>
    <form><div class="gwp-seg"><button type="button" class="create">Create room</button><button type="button" class="join">Join room</button></div>
    <label>Your name<input maxlength="16" placeholder="Enter your name" autocomplete="nickname" required></label>
    <label class="code-field">Room code<input autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX XXXX XXXX"></label>
    <button class="submit gwp-btn primary"></button></form>
-   <p class="message" role="status"></p><button class="gwp-btn return">Back to game</button></section>`)
-  if(pawns){
-   const art=one('.people')
-   art.className='pawns';art.innerHTML=pawns(4).join('')
-  }
+   <p class="message" role="status"></p><button class="gwp-btn return">Back to game</button></section></div>`)
   const field=one('input'),target=one('.code-field input'),submit=one('.submit')
   const spaced=text=>(text.match(/.{1,4}/g)||[]).join(' ')
   field.value=name||(profileName!=='Player'?clean(profileName):'')
@@ -219,13 +215,13 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
  }
  function lobby(){
   delete page.dataset.busy
-  screen('Private room',`<div class="sides"><section class="invite-card"><h2>Room code</h2>
+  screen('Private room',`<div class="scroll sides"><section class="code-card"><h2>Room code</h2>
    <button class="code" aria-label="Copy the room code"><span></span>${icon('copy')}</button><p class="hint" role="status">Tap the code to copy it</p>
    <div class="share"><button class="gwp-btn invite">${icon('share')}Share invite</button><button class="gwp-btn copy">${icon('copy')}<span>Copy link</span></button></div></section>
-   <section><h2>Players <small class="count"></small></h2><div class="roster"></div><div class="voice"></div>
-   <p class="message" role="status"></p>
+   <section><h2>Players <small class="count"></small></h2><div class="roster"></div><div class="voice"></div></section>
+   <div class="actions"><p class="message" role="status"></p>
    <button class="gwp-btn primary begin">${icon('play')}Start game</button><button class="gwp-btn primary ready" aria-pressed="false"></button>
-   <button class="gwp-btn return">Leave room</button></section></div>`)
+   <button class="gwp-btn return">Leave room</button></div></div>`)
   one('.code span').textContent=code.match(/.{4}/g).join(' ')
   one('.return').onclick=()=>{if(!confirmExit(exit))exit()}
   one('.begin').hidden=!host
@@ -255,7 +251,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
  const quiet=conn=>!conn?.open||Date.now()-conn.seen>AWAY_MS
  // Rows stay in place while only their status changes, so nothing flickers or loses focus.
  function showRoster(){
-  const roster=one('.roster'),{names,seat}=net,icons=pawns?.(Math.max(2,names.length))
+  const roster=one('.roster'),{names,seat}=net,icons=pawns(Math.max(2,names.length))
   if(!roster)return
   roster.setAttribute('aria-label','Connected players')
   while(roster.children.length>names.length)roster.lastChild.remove()
@@ -263,17 +259,16 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
    let row=roster.children[i]
    if(!row){
     row=document.createElement('div')
-    row.innerHTML=(icons?.[i]||`<i>${i+1}</i>`)+'<bdi></bdi><small></small><em></em>'
+    row.innerHTML=icons[i]+'<bdi></bdi><small></small>'
     roster.append(row)
-   }else if(icons&&row.icon!==icons[i])row.firstChild.outerHTML=icons[i]
-   row.icon=icons?.[i]
+   }else if(row.icon!==icons[i])row.firstChild.outerHTML=icons[i]
+   row.icon=icons[i]
    const away=i===seat?false:!host&&i===0?quiet(link):!!status.away?.[i]
    const ready=i===seat&&!host?iAmReady:!!status.ready?.[i]
    row.dataset.state=away?'away':i===0||ready?'ready':'waiting'
    row.querySelector('bdi').textContent=n
-   row.querySelector('small').textContent=[i===0?'Host':'',i===seat?'You':''].filter(Boolean).join(' · ')
    // An older page can't say it is ready, so it only shows as connected.
-   row.querySelector('em').textContent=away?'Away':i===0?'':ready?'Ready':status.ready?'Not ready':'Connected'
+   row.querySelector('small').textContent=[i===seat?'You':'',i===0?'Host':'',away?'Away':i===0?'':ready?'Ready':status.ready?'Not ready':'Connected'].filter(Boolean).join(' · ')
   })
   one('.count').textContent=names.length+' of '+limit
   one('.share').hidden=names.length>=limit

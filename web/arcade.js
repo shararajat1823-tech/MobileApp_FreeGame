@@ -46,6 +46,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  const number=n=>n.toLocaleString('en-US')
  const amount=(i,n)=>units[i]==='levels'?'Level '+number(n):number(n)+' '+units[i]
  const record=i=>amount(i,records[i]).replace(' points','')
+ const top=i=>(units[i]==='levels'?'':'Best ')+record(i)
  const plural=(n,word)=>number(n)+' '+word+(n===1?'':'s')
  // The daily challenge changes at midnight UTC.
  const left=()=>{const m=Math.max(1,Math.ceil(((day+1)*86400000-Date.now())/60000));return m<60?m+' min':Math.floor(m/60)+' h'}
@@ -122,7 +123,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   const i=+b.dataset.game
   const [name,,type]=games[i]
   const logo=i===11?b.querySelector('svg'):null
-  b.innerHTML=`${cover(i)}<span class="ax-title">${name}</span><span class="ax-caption">${type}${Number.isFinite(records[i])?' · Best '+record(i):''}</span><span class="ax-card-note">${titles[i]}</span><span class="ax-play">${svg('play')}</span>`
+  b.innerHTML=`${cover(i)}<span class="ax-title">${name}</span><span class="ax-caption">${type}${Number.isFinite(records[i])?' · '+top(i):''}</span><span class="ax-card-note">${titles[i]}</span><span class="ax-play">${svg('play')}</span>`
   if(logo)b.append(logo)
   b.title=titles[i]+' Play now'
   b.setAttribute('aria-label',name+' · '+titles[i]+' Play now')
@@ -183,7 +184,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  rail('Continue playing',[...resume.keys()],i=>resume.get(i),get('.ax-resume'))
  // No game appears in two rows.
  const again=recent.filter(i=>!resume.has(i)).slice(0,3)
- rail('Recently played',again,i=>Number.isFinite(records[i])?'Best '+record(i):games[i][2])
+ rail('Recently played',again,i=>Number.isFinite(records[i])?top(i):games[i][2])
  const favourites=rank.map(r=>r.i).filter(i=>!resume.has(i)&&!again.includes(i)).slice(0,3)
  rail('Your most played',favourites,i=>plural(rounds[i].played,'game')+' completed')
  const recommended=games.map((_,i)=>i).filter(i=>!resume.has(i)&&!again.includes(i)&&!favourites.includes(i)).sort((a,b)=>Number(games[b][2]===games[rank[0]?.i]?.[2])-Number(games[a][2]===games[rank[0]?.i]?.[2])||rounds[a].played-rounds[b].played)

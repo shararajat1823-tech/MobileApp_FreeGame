@@ -96,6 +96,7 @@ ${V} .gwp-mic-hint{display:none}
 #friends .gwp-mute-all{width:auto;flex:none;min-height:44px;font-size:14px}
 #friends .gwp-voice{gap:10px;min-width:0}
 #friends .gwp-voice .gwp-mic{width:48px;height:48px}
+#friends .gwp-voice .gwp-mic:not([aria-pressed=true]){background:var(--gwp-raised);color:var(--gwp-text);box-shadow:0 2px 0 var(--gwp-shade)}
 #friends .gwp-mic-hint{display:block;font:800 14px/1.3 Nunito,sans-serif;color:var(--gwp-muted)}
 #friends .gwp-mic-hint[hidden]{display:none}
 #friends .gwp-voice-tip{position:static;min-width:0;max-width:100%}
@@ -598,7 +599,7 @@ export function createVoice({send,duck=()=>{}}){
    box.append(row)
   })
   const help=document.createElement('p')
-  help.textContent='Tap 🎤 to start talking and tap it again to stop. It stops by itself after 2 minutes.'+(others().some(p=>p.state!=='direct')?
+  help.textContent='Tap the microphone to start talking, and tap it again to stop. It stops by itself after 2 minutes.'+(others().some(p=>p.state!=='direct')?
    ' Friends on Backup hear you after a short delay, for up to '+BACKUP_MS/60000+' minutes per game.':'')
   box.append(muteAllButton(),help)
   const first=dialog.querySelector(':scope>button')

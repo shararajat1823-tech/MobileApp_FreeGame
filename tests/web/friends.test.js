@@ -101,7 +101,7 @@ const errors=[]
   await host.locator('main .friends').waitFor()
   await guest.getByText('The host closed the room.').waitFor()
   assert.equal(await guest.locator('.join').getAttribute('aria-pressed'),'true')
-  assert.equal(await guest.locator('.code-field input').inputValue(),code.replaceAll(' ',''))
+  assert.equal(await guest.locator('.code-field input').inputValue(),code)
   for(const p of [host,guest])await p.context().close()
   console.log(slug,'host recovery, guest retries, same invite, in-app and browser Back passed')
  }
