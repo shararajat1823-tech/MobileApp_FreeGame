@@ -1,7 +1,13 @@
 'use strict'
 // Browser-only hub. The game engine owns navigation and reports completed rounds.
-function mountArcade({root,games,profile,play,room,records,savedMatch,local}){
- const get=s=>root.querySelector(s), all=s=>root.querySelectorAll(s)
+/**
+ * @typedef {{played:number,wins:number,losses:number}} Round
+ * @typedef {{i:number,at:number,place:number,size:number,outcome:string}} MatchEntry
+ * @typedef {{rounds:Round[],history:MatchEntry[],recent:number[],day:number,quest:number,bonus:number,lastDay:number}} HubStats
+ * @param {{root:HTMLElement,games:[string,unknown,string,...unknown[]][],profile:HubStats,play:(id:number)=>void,room:(id:number)=>void,records:Record<number,number>,savedMatch:(save:unknown)=>unknown,local:boolean,refresh:()=>void}} options
+ */
+function mountArcade({root,games,profile,play,room,records,savedMatch,local,refresh}){
+ const get=s=>/** @type {HTMLElement} */(root.querySelector(s)), all=s=>/** @type {NodeListOf<HTMLElement>} */(root.querySelectorAll(s))
  const key=local?'gwp.test.arcade.':'gwp.arcade.'
  const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(key+k))??f}catch{return f}}
  const write=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v))}catch{}}
@@ -26,6 +32,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local}){
  const wins=rounds.reduce((n,r)=>n+r.wins,0)
  const xp=total*10+wins*15+bonus, level=1+Math.floor(xp/100)
  const earned=profile.lastDay===day
+ /** @type {[string,number,number][]} */
  const badges=[['First finish',total,1],['Explorer',rounds.filter(r=>r.played).length,5],['Hat trick',wins,3],['Regular',total,25],['All-rounder',rounds.filter(r=>r.played).length,games.length],['Daily hero',bonus/30,5]]
  const cover=i=>`<span aria-hidden="true" class="ax-cover" style="--x:${i%3*50}%;--y:${Math.floor(i/3)*100/3}%"></span>`
  const nav=[['home','Discover'],['games','Games'],['people','Friends'],['cup','Progress'],['user','Profile']]
@@ -49,6 +56,19 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local}){
  <section class="ax-resume"></section>
  <section class="ax-heading"><h2>All games</h2><button class="ax-daily">${svg('bolt')}${earned?'Daily complete':'Daily challenge'} ${svg('next')}</button></section>
  <div class="ax-filters" role="group" aria-label="Filter games"></div><div class="ax-empty" role="status" hidden>No games found. Try another name or category.</div>`)
+ const previous=read('badges',null)
+ const earnedNames=badges.filter(([,n,max])=>n>=max).map(([name])=>name)
+ if(Array.isArray(previous)){
+  const newBadges=earnedNames.filter(name=>!previous.includes(name))
+  if(newBadges.length){
+   const notice=document.createElement('div')
+   notice.className='ax-unlock';notice.setAttribute('role','status')
+   notice.innerHTML=svg('cup')+' Unlocked · '+newBadges.join(' & ')
+   header.after(notice)
+   setTimeout(()=>notice.remove(),5200)
+  }
+ }
+ write('badges',earnedNames)
  const theme=get('.ax-theme')
  function applyTheme(v){
   document.documentElement.dataset.hubTheme=v
@@ -76,17 +96,17 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local}){
  for(const b of all('[data-feature]'))b.onclick=()=>feature(+b.dataset.feature)
  get('.ax-primary').onclick=()=>play(featured)
  get('.ax-friend').onclick=()=>room(featured)
- const cards=[...list.children]
+ const cards=[...all('.list .card')]
  for(const b of cards){
   const i=+b.dataset.game
   const [name,,type]=games[i]
   const icon=i===11?b.querySelector('svg'):null
-  b.innerHTML=`${cover(i)}<span class="ax-title">${name}</span><span class="ax-caption">${type}${Number.isFinite(records[i])?' · Best '+records[i]:''}</span><span class="ax-play">${svg('play')}</span>`
+  b.innerHTML=`${cover(i)}<span class="ax-title">${name}</span><span class="ax-caption">${type}${Number.isFinite(records[i])?' · Best '+records[i]:''}</span><span class="ax-card-note">${titles[i]}</span><span class="ax-play">${svg('play')}</span>`
   if(icon)b.append(icon)
   b.title=titles[i]+' Play now'
   b.setAttribute('aria-label',name+' · '+titles[i]+' Play now')
  }
- const input=get('.ax-find input')
+ const input=/** @type {HTMLInputElement} */(get('.ax-find input'))
  let category='All'
  const filters=get('.ax-filters')
  const groups=['All','Board','Puzzle','Arcade','Strategy','Reflex','Memory']
@@ -99,14 +119,14 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local}){
    b.hidden=!((category==='All'||category===type)&&title.toLowerCase().includes(search))
    if(!b.hidden)found++
   }
-  for(const b of filters.children)b.setAttribute('aria-pressed',String(category===b.textContent))
+  for(const b of all('.ax-filters button'))b.setAttribute('aria-pressed',String(category===b.textContent))
   list.classList.toggle('ax-filtered',category!=='All'||!!search)
   get('.ax-empty').hidden=found>0
   get('.ax-heading h2').textContent=search?found+' results':category==='All'?'All games':category+' games'
   get('.ax-hero').hidden=!!search
   for(const e of all('.ax-rail,.ax-resume'))e.hidden=!!search||category!=='All'
  }
- for(const b of filters.children)b.onclick=()=>{category=b.textContent;filter()}
+ for(const b of all('.ax-filters button'))b.onclick=()=>{category=b.textContent;filter()}
  input.oninput=filter
  input.onkeydown=e=>{if(e.key==='Enter'&&cards.filter(b=>!b.hidden).length===1)cards.find(b=>!b.hidden).click()}
  const saved=[]
@@ -174,8 +194,12 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local}){
   history.forEach(r=>add(d,`<div class="ax-line"><span>${games[r.i][0]}<small>${new Date(r.at).toLocaleDateString()}</small></span><strong>${r.outcome}${r.place?' · #'+r.place:''}</strong></div>`))
   d.showModal()
  }
- get('.ax-daily').onclick=progress
- const actions={home:()=>{input.value='';category='All';filter();window.scrollTo(0,0)},games:()=>get('.ax-heading').scrollIntoView(),people:social,cup:progress,user:()=>card.click()}
+ // A long-lived installed tab can cross midnight while the hub is open.
+ get('.ax-daily').onclick=()=>{
+  if(Math.floor(Date.now()/86400000)!==day){refresh();return}
+  progress()
+ }
+ const actions={home:()=>{input.value='';category='All';filter();window.scrollTo(0,0)},games:()=>get('.ax-heading').scrollIntoView({block:'start'}),people:social,cup:progress,user:()=>card.click()}
  for(const b of all('[data-view]'))b.onclick=()=>actions[b.dataset.view]()
  const observer=new IntersectionObserver(entries=>{
   for(const entry of entries){

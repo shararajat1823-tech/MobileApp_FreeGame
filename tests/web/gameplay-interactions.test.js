@@ -6,39 +6,11 @@ const server=http.createServer((req,res)=>{
  if(!name.startsWith(root+path.sep))return res.writeHead(403).end()
  fs.readFile(name,(err,bytes)=>err?res.writeHead(404).end():res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream'}).end(bytes))
 })
-async function captureArcade(browser,url){
- for(const [width,height] of [[390,844],[820,1060],[1440,960]]){
-  const view=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'})
-  await view.route('https://**/*',r=>r.abort())
-  await view.goto(url)
-  await view.evaluate(()=>document.fonts.ready)
-  const jpg=await view.screenshot({type:'jpeg',quality:69})
-  for(const chunk of jpg.toString('base64').match(/.{1,3000}/g))console.log('VIEW'+width+' '+chunk)
-  console.log('Viewport',width,await view.evaluate(()=>document.documentElement.scrollWidth))
-  assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth),width)
-  await view.getByRole('searchbox').fill('2048')
-  assert.equal(await view.locator('.list .card:visible').count(),1)
-  await view.getByRole('searchbox').fill('')
-  await view.locator('.ax-filters button').filter({hasText:'Puzzle'}).click()
-  assert.equal(await view.locator('.list .card:visible').count(),4)
-  await view.getByRole('button',{name:'Use light theme'}).click()
-  await view.locator('[data-view="cup"]').click()
-  await view.getByRole('heading',{name:'Achievements'}).waitFor({timeout:3000})
-  await view.getByRole('button',{name:'Close',exact:true}).click()
-  await view.locator('[data-view="people"]').click()
-  assert.equal(await view.locator('.ax-panel .ax-mini').count(),2)
-  await view.getByRole('button',{name:'Close',exact:true}).click()
-  await view.reload()
-  await view.getByRole('button',{name:'Use dark theme'}).waitFor({timeout:3000})
-  assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth),width)
-  await view.close()
- }
-}
 ;(async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port
  const channel=process.env.PLAYWRIGHT_CHANNEL
  const browser=channel==='webkit'?await webkit.launch():await chromium.launch({channel})
- await captureArcade(browser,url)
+ await require('./arcade.test.cjs')(browser,url)
  const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort())
  // Measure the first real signal sent to the output in each game, even on a muted CI computer.

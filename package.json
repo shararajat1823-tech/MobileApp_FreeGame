@@ -1,0 +1,12 @@
+{
+  "name": "gameweplay-web",
+  "private": true,
+  "scripts": {
+    "lint": "eslint web/arcade.js web/friends.js tests/web/arcade.test.cjs",
+    "typecheck": "tsc --noEmit --allowJs --checkJs --skipLibCheck --target es2022 --lib dom,dom.iterable,es2022 web/arcade.js"
+  },
+  "devDependencies": {
+    "eslint": "9.39.1",
+    "typescript": "5.9.3"
+  }
+}
