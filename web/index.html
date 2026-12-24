@@ -9366,6 +9366,11 @@ function arrowEscape(){
  function paint(){
   if(!frame)frame=requestAnimationFrame(draw)
  }
+ function footprint(points){
+  const path=new Path2D()
+  for(const [x,y] of points){path.moveTo(x+.06,y);path.arc(x,y,.06,0,Math.PI*2)}
+  return path
+ }
  function moving(a,offset){
   const {pts,dx,dy}=a,x=pts[0][0]+dx*offset,y=pts[0][1]+dy*offset
   triangle(ctx,x,y,dx,dy);ctx.fill()
@@ -9416,15 +9421,14 @@ function arrowEscape(){
   const elapsed=fx?cap((now-fx.start)/fx.duration,0,1):0
   // Cleared cells leave a quiet dotted footprint, without changing hit testing.
   ctx.fillStyle=ink.quiet;ctx.globalAlpha=.34
-  const dots=new Path2D()
-  for(const id of run.removed)for(let j=0;j<art[id].pts.length;j++){
-   const [x,y]=art[id].pts[j]
+  // One small path per arrow: WebKit needs seconds for a single path with thousands of dots.
+  for(const id of run.removed){
+   const a=art[id]
+   if(x0+(a.right+1)*unit<0||x0+a.left*unit>w||y0+(a.bottom+1)*unit<0||y0+a.top*unit>h)continue
    // The tail reveals dots as it moves, not before it has left the cell.
-   if(fx?.id===id&&!reduced&&j<art[id].pts.length-1-flightDistance(art[id],elapsed))continue
-   if(x0+x*unit<0||x0+x*unit>w||y0+y*unit<0||y0+y*unit>h)continue
-   dots.moveTo(x+.06,y);dots.arc(x,y,.06,0,Math.PI*2)
+   ctx.fill(fx?.id===id&&!reduced?footprint(a.pts.slice(Math.max(0,Math.ceil(a.pts.length-1-flightDistance(a,elapsed))))):a.dots??=footprint(a.pts))
   }
-  ctx.fill(dots);ctx.globalAlpha=1
+  ctx.globalAlpha=1
   if(fx&&!reduced){
    const a=art[fx.id], [x,y]=a.pts[0], blocked=fx.block>=0
    const distance=edgeDistance(a)
