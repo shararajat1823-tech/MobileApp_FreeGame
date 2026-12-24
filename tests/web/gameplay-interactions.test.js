@@ -6,10 +6,24 @@ const server=http.createServer((req,res)=>{
  if(!name.startsWith(root+path.sep))return res.writeHead(403).end()
  fs.readFile(name,(err,bytes)=>err?res.writeHead(404).end():res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream'}).end(bytes))
 })
+async function captureArcade(browser,url){
+ for(const [width,height] of [[390,844],[820,1060],[1440,960]]){
+  const view=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'})
+  await view.route('https://**/*',r=>r.abort())
+  await view.goto(url)
+  await view.evaluate(()=>document.fonts.ready)
+  const jpg=await view.screenshot({type:'jpeg',quality:69})
+  for(const chunk of jpg.toString('base64').match(/.{1,3000}/g))console.log('VIEW'+width+' '+chunk)
+  console.log('Viewport',width,await view.evaluate(()=>document.documentElement.scrollWidth))
+  await view.close()
+ }
+}
+console.log("Inventory",require("node:child_process").execFileSync("git",["ls-files"],{encoding:"utf8"}).split("\n").join(" "))
 ;(async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port
  const channel=process.env.PLAYWRIGHT_CHANNEL
  const browser=channel==='webkit'?await webkit.launch():await chromium.launch({channel})
+ await captureArcade(browser,url)
  const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort())
  // Measure the first real signal sent to the output in each game, even on a muted CI computer.
