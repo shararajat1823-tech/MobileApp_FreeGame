@@ -853,11 +853,11 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 /* === Minesweeper === */
 /* Minesweeper: blue enamel keys on a sheet of paper. --u is 1% of a square's width. */
 #mine .board{--tray:#355aa3;--tray2:#1f3a78;--lip:#101f47;--rim:#8fb2f2;--well:#0b1530;--paper:#1a2744;--rule:#2d3f66;
- position:relative;width:min(100cqw,100cqh - 9px,640px);aspect-ratio:1;margin-bottom:9px;padding:2.7%;border-radius:6%;
+ position:relative;width:min(100cqw,100cqh - 9px,640px);aspect-ratio:1;margin-bottom:9px;border-radius:6%;
  background:linear-gradient(var(--tray),var(--tray2));box-shadow:inset 0 2px 0 var(--rim),inset 0 -3px 6px var(--lip),0 9px 0 var(--lip),0 26px 36px -14px var(--gwp-shade)}
 [data-hub-theme=light] #mine .board{--tray:#7ea6ec;--tray2:#4f7ccd;--lip:#2d5099;--rim:#d3e3ff;--well:#2c4f96;--paper:#f6f9fe;--rule:#ccd9ec}
 #mine .board::before{content:"";position:absolute;inset:1.9%;border-radius:4.4%;background:var(--well);box-shadow:inset 0 4px 10px #020a1c8c}
-#mine .grid{position:relative;display:grid;width:100%;height:100%;grid-template:repeat(var(--n),minmax(0,1fr))/repeat(var(--n),minmax(0,1fr));gap:calc(7%/var(--n));container-type:size}
+#mine .grid{position:absolute;inset:2.7%;display:grid;grid-template:repeat(var(--n),minmax(0,1fr))/repeat(var(--n),minmax(0,1fr));gap:calc(7%/var(--n));container-type:size}
 #mine .t{--u:calc(1cqw/var(--n));position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;border-radius:calc(17*var(--u));color:var(--c);
  font:900 calc(62*var(--u))/1 var(--gwp-font);letter-spacing:-.03em;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 #mine .t:not(.o),#mine .t.new::after{background:linear-gradient(var(--top),var(--low));
