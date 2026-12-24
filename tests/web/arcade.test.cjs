@@ -20,6 +20,52 @@ module.exports=async function verifyArcade(browser,url){
   assert(fs.existsSync(path.join(out,'output/test/covers.webp')))
  }finally{fs.rmSync(out,{recursive:true,force:true})}
  await captureArcade(browser,url)
+ await verifyProgress(browser,url)
+}
+// Rows, records, streaks and the way back all come from what this browser saved.
+async function verifyProgress(browser,url){
+ const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'})
+ await page.route('https://**/*',r=>r.abort())
+ await page.goto(url)
+ await page.evaluate(()=>{
+  const day=Math.floor(Date.now()/86400000)
+  localStorage['gwp.test.player.v1']=JSON.stringify({name:'Asha',playDay:day-1,days:4,bestDays:4,recent:[10,0,2,5],
+   history:[{i:10,at:Date.now(),outcome:'Loss',place:0,size:3}],
+   rounds:games.map((_,i)=>({played:i===5?6:1,wins:i===5?6:0,losses:0,run:i===5?6:0,best:i===5?6:0}))})
+  localStorage.miniPlay=JSON.stringify({2:12840,7:212,11:9})
+  localStorage['ludo.match.v1']=JSON.stringify({pieces:[[56,56,4,-1],[-1,-1,-1,-1]]})
+  localStorage['miniplay.2048.v1']=JSON.stringify({cells:Array(16).fill(0),score:0})
+ })
+ await page.reload()
+ const rows=page.locator('.ax-rail .ax-mini'),names=(await rows.allInnerTexts()).map(t=>t.split('\n')[0])
+ assert.equal(new Set(names).size,names.length,'No game appears in two rows')
+ assert.equal(await page.locator('.ax-resume .ax-mini').count(),1,'An untouched 2048 board is not a saved game')
+ assert.match(await page.locator('.ax-resume').innerText(),/Ludo\s+2 pawns home/)
+ assert.match(await page.locator('.card[data-game="7"]').innerText(),/212 ms/)
+ await page.locator('[data-view="cup"]').click()
+ const panel=page.locator('.ax-panel')
+ assert.match(await panel.innerText(),/2048\s+12,840 points/)
+ assert.match(await panel.innerText(),/Arrow Escape\s+Level 9/)
+ assert.equal(await panel.locator('.ax-awards [data-earned=true]').filter({hasText:'On a roll'}).count(),1)
+ await panel.getByRole('button',{name:'Close',exact:true}).click()
+ await page.locator('.ax-together').click()
+ assert.match(await panel.innerText(),/Loss · 3 players/,'A lost room match is listed too')
+ await panel.getByRole('button',{name:'Close',exact:true}).click()
+ // Finishing a game today makes the streak five days. Leaving the game leads back to the same card.
+ const title=await page.title(),card=page.locator('.card[data-game="9"]')
+ await card.scrollIntoViewIfNeeded()
+ const at=await page.evaluate(()=>scrollY)
+ assert(at>300)
+ await card.click()
+ assert.equal(await page.title(),'Tap Challenge · GameWePlay')
+ await page.evaluate(()=>{gameAnalytics.start();appResult({score:70,won:null});home()})
+ await page.locator('.ax-header').waitFor()
+ assert.equal(await page.title(),title)
+ await page.waitForFunction(at=>Math.abs(scrollY-at)<3&&document.activeElement.dataset.game==='9',at,{timeout:3000})
+ const saved=await page.evaluate(()=>JSON.parse(localStorage['gwp.test.player.v1']))
+ assert.deepEqual([saved.days,saved.bestDays,saved.history[0].score,saved.rounds[5].best],[5,5,70,6])
+ await page.close()
+ console.log('Hub rows, records, streaks and the way back passed')
 }
 async function captureArcade(browser,url){
  for(const [width,height] of [[390,844],[820,1060],[1440,960],[320,640],[844,390]]){
