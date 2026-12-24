@@ -56,6 +56,10 @@ if(location.protocol==='https:'&&location.hostname==='gameweplay.com'&&!/^\/test
 <meta name="author" content="GameWePlay">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#101024">
+<script>
+// The hub's large picture is added by script, so ask for it early. A link straight to a game doesn't need it.
+if(!location.hash&&!window.MiniPlayApp){const link=document.createElement('link');link.rel='preload';link.as='image';link.href='./banner.webp';link.fetchPriority='high';document.head.append(link)}
+</script>
 <!-- PWA resources are loaded only on the website, never in the bundled Android file:// game. -->
 <script>
 if (/^https?:$/.test(location.protocol) && !window.MiniPlayApp) {
@@ -2286,7 +2290,7 @@ const arrowLogo=`<svg class="ae-logo" viewBox="0 0 104 104" aria-hidden="true">
  <use href="#ae-head" fill="url(#ae-orange)"/>
 </svg>`
 const games=[
-['Ludo','🎲','Strategy','Roll a six to enter. Tap a highlighted piece. Get all four home with exact rolls.',ludo],
+['Ludo','🎲','Board','Roll a six to enter. Tap a highlighted piece. Get all four home with exact rolls.',ludo],
 ['Snake','🐍','Arcade','Swipe or use arrows to eat fruit. Avoid your tail and the edges.',snake],
 ['2048','🔢','Puzzle','Swipe to merge equal numbers and reach 2048.',merge],
 ['Memory Match','🧠','Memory','Tap two cards to find matching pairs.',memory],
@@ -2300,7 +2304,8 @@ const games=[
 ['Arrow Escape',arrowLogo,'Puzzle','Free the arrows in 200 levels.',arrowEscape]]
 let area,statusBar,foot,timers=[],current,ended,mode=0,records={}
 try{records=JSON.parse(localStorage.miniPlay||'{}')}catch{}
-let leaveGame,openingShown=false
+let leaveGame,openingShown=false,hubScroll=0
+const siteTitle=document.title
 // Stage 2: bounded, anonymous event payloads; test events stay local.
 const localAnalytics=location.hostname!=='gameweplay.com'||/^\/test(?:\/|$)/.test(location.pathname);
 const gameAnalytics=(()=>{
@@ -2447,11 +2452,13 @@ const playerProfile=(()=>{
    icon:icons.includes(data?.icon)?data.icon:icons[0],
    day:Math.floor(Date.now()/86400000),quest:Math.floor(Date.now()/86400000)%games.length,
    lastDay:count(data?.lastDay),bonus:count(data?.bonus),
+   // Days in a row with a finished game. A missed day ends the streak.
+   playDay:count(data?.playDay),days:count(data?.playDay)>=Math.floor(Date.now()/86400000)-1?count(data?.days):0,bestDays:count(data?.bestDays),
    recent:Array.isArray(data?.recent)?data.recent.filter(i=>Number.isInteger(i)&&games[i]).slice(0,6):[],
    history:Array.isArray(data?.history)?data.history.filter(r=>Number.isInteger(r?.i)&&games[r.i]&&Number.isSafeInteger(r.at)&&['Win','Loss','Finished'].includes(r.outcome)&&Number.isInteger(r.place)&&Number.isInteger(r.size)).slice(0,30):[],
    rounds:games.map((_,i)=>{
     const row=data?.rounds?.[i],played=count(row?.played)
-    return {played,wins:Math.min(played,count(row?.wins)),losses:Math.min(played,count(row?.losses))}
+    return {played,wins:Math.min(played,count(row?.wins)),losses:Math.min(played,count(row?.losses)),run:Math.min(played,count(row?.run)),best:Math.min(played,count(row?.best))}
    })}
  }
  function save(data){
@@ -2464,9 +2471,10 @@ const playerProfile=(()=>{
   if(!row)return
   row.played++
   const won=result.roomSize?result.roomPlace===1:result.won
-  if(won===true)row.wins++
-  if(won===false)row.losses++
-  data.history.unshift({i,at:Date.now(),outcome:won===true?'Win':won===false?'Loss':'Finished',place:result.roomPlace||0,size:result.roomSize||0})
+  if(won===true){row.wins++;row.best=Math.max(row.best,++row.run)}
+  if(won===false){row.losses++;row.run=0}
+  if(data.playDay!==data.day){data.days++;data.playDay=data.day;data.bestDays=Math.max(data.bestDays,data.days)}
+  data.history.unshift({i,at:Date.now(),outcome:won===true?'Win':won===false?'Loss':'Finished',place:result.roomPlace||0,size:result.roomSize||0,...(result.score>1?{score:Math.round(result.score)}:{})})
   data.history.length=Math.min(30,data.history.length)
   if(data.quest===i&&data.lastDay!==data.day){data.lastDay=data.day;data.bonus+=30}
   save(data)
@@ -2490,10 +2498,12 @@ const playerProfile=(()=>{
    const data=read(),panel=document.createElement('dialog')
    panel.className='player-panel'
    panel.setAttribute('aria-labelledby','player-title')
-   panel.innerHTML='<form><header><h2 id="player-title">Player profile</h2><button type="button" aria-label="Close profile">✕</button></header><label>Player name<input maxlength="24" required autocomplete="off" dir="auto"></label><fieldset><legend>Choose an avatar</legend></fieldset><small></small><button class="player-save">Save profile</button></form><h3>Game progress</h3><table><thead><tr><th>Game</th><th>Played</th><th>Wins</th><th>Lost</th><th>Best</th></tr></thead><tbody></tbody></table><small>Only completed rounds count. Wins count when a game reports a win. Earlier best scores are kept.</small>'
+   panel.innerHTML='<form><header><h2 id="player-title">Player profile</h2><button type="button" aria-label="Close profile">'+boardIcon('close')+'</button></header><dl class="ax-numbers"></dl><label>Player name<input maxlength="24" required autocomplete="off" dir="auto"></label><fieldset><legend>Choose an avatar</legend></fieldset><small></small><button class="player-save">Save profile</button></form><h3>Game progress</h3><table><thead><tr><th>Game</th><th>Played</th><th>Wins</th><th>Lost</th><th>Best</th></tr></thead><tbody></tbody></table><small>Only completed rounds count. Wins count when a game reports a win. Earlier best scores are kept.</small>'
    const form=panel.querySelector('form'),input=form.querySelector('input')
    input.value=data.name
    form.querySelector('small').textContent=temporary?'Storage unavailable · session only':'Saved in this browser · shared across all games'
+   const sum=k=>data.rounds.reduce((n,r)=>n+r[k],0),played=sum('played'),wins=sum('wins'),decided=wins+sum('losses')
+   form.querySelector('dl').innerHTML=[['Completed',played],['Wins',wins],['Win rate',decided?Math.round(wins/decided*100)+'%':'–'],['Day streak',data.days]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
    let selected=data.icon
    icons.forEach((icon,i)=>{
     const option=document.createElement('button')
@@ -2508,7 +2518,7 @@ const playerProfile=(()=>{
    })
    games.forEach(([title],i)=>{
     const row=panel.querySelector('tbody').insertRow(),stats=data.rounds[i]
-    for(const value of [title,stats.played,stats.wins,stats.losses,Number.isFinite(records[i])?records[i]:'—'])row.insertCell().textContent=value
+    for(const value of [title,stats.played,stats.wins,stats.losses,Number.isFinite(records[i])?records[i].toLocaleString('en-US'):'—'])row.insertCell().textContent=value
    })
    form.querySelector('header button').onclick=()=>panel.close()
    form.onsubmit=e=>{
@@ -2541,7 +2551,8 @@ function home(){
 }
 function renderHome(){
  gameBack.hidden=true
- delete main.dataset.game
+ const last=main.dataset.game
+ delete main.dataset.game;document.title=siteTitle
  reset();main.innerHTML='<header><h1 class="gwp-brand gwp-home-brand">'+(/^https?:$/.test(location.protocol)?'<img class="gwp-brand-icon" src="./icons/icon-192.png?v=2" alt="" width="36" height="36">':'')+'<span>Game<span style="color:#b79aff">WePlay</span></span></h1><small>'+games.length+' games</small></header><button class="player-card" aria-label="Open player profile"><b></b><span><strong dir="auto"></strong><small></small></span><em>Profile ›</em></button><div data-gwp-install hidden></div><div class=list></div>'
  playerProfile.mount()
  games.forEach(([name,icon,type],i)=>{
@@ -2555,12 +2566,17 @@ function renderHome(){
  // Number Puzzle and Memory Match follow the Snakes & Ladders and 2048 row.
  cards[gameSlugs['2048']].after(cards[gameSlugs['number-puzzle']],cards[gameSlugs['memory-match']])
  if(typeof mountArcade==='function'&&!inApp()){
-  leaveGame=mountArcade({root:main,games,refresh:renderHome,profile:playerProfile.read(),play,records,local:localAnalytics,prefs:gwpPrefs,savedMatch:climbReadSave,
+  leaveGame=mountArcade({root:main,games,refresh:renderHome,profile:playerProfile.read(),play,records,local:localAnalytics,prefs:gwpPrefs,icon:boardIcon,savedMatch:climbReadSave,
    room:i=>{
     const slug=Object.keys(gameSlugs).find(k=>gameSlugs[k]===i)
     if(!location.hash)history.pushState({gwpGame:slug},'','#'+slug)
     current=i;gameBack.hidden=false;gameAnalytics.open();friends()
    }})
+ }
+ // Coming back from a game leads to the same place in the list.
+ if(last){
+  window.scrollTo(0,hubScroll)
+  main.querySelector('.card[data-game="'+gameSlugs[last]+'"]').focus({preventScroll:true})
  }
  window.GameWePlayPWA?.mount()
 }
@@ -2597,7 +2613,11 @@ async function friends(code=''){
  }
 }
 // The palette in arcade.css follows this name, for the game and for every dialog it opens.
-function markGame(){main.dataset.game=Object.keys(gameSlugs).find(k=>gameSlugs[k]===current)}
+function markGame(){
+ if(!main.dataset.game)hubScroll=window.scrollY
+ main.dataset.game=Object.keys(gameSlugs).find(k=>gameSlugs[k]===current)
+ document.title=games[current][0]+' · GameWePlay'
+}
 function play(i,m=0){
  gameBack.hidden=false
  if(!inApp() && !location.hash){
