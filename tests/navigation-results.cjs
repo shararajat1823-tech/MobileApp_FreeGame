@@ -101,7 +101,7 @@ for(const mode of ['duo','cpu']){
     if(winner){
       assert.match(result.marks,/class="tic-recap"/)
       assert.equal(result.marks.match(/class="tile win"/g).length,3)
-      assert(result.marks.includes('style="color:'+(winner==='X'?'#4ff0ff':'#ff65cf')+'"'))
+      assert(result.marks.includes('style="color:'+(winner==='X'?'#e2f6ff':'#ffe6ea')+'"'))
     }else for(const mark of ['x','o'])assert(result.marks.includes('class="'+mark+'"'))
     assert.equal(result.stats[0][2],Number(winner==='X'))
     assert.equal(result.stats[1][2],Number(winner==='O'))
