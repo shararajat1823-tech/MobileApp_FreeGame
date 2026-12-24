@@ -164,7 +164,6 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 @font-face{font-family:Nunito;src:url('./nunito-latin.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Nunito;src:url('./nunito-latin-800.woff2') format('woff2');font-weight:800;font-display:swap}
 @font-face{font-family:Nunito;src:url('./nunito-latin-900.woff2') format('woff2');font-weight:900;font-display:swap}
-@keyframes tttDraw{to{stroke-dashoffset:0}}
 @keyframes showRetry{to{visibility:visible}}
 
 /* === Ludo === */
@@ -1127,193 +1126,78 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 @keyframes mineHint{to{box-shadow:0 0 0 3px #ffd45a,0 0 18px #ffcc4d;background:linear-gradient(160deg,#6a5a2a,#4a3f1e)}}
 @keyframes mineShake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 
+/* === Statistics sheets === */
+/* Tables and achievements of Tic Tac Toe, Reaction Test and Tap Challenge. */
+.gwp-table{width:100%;border-collapse:collapse;font-size:15px}
+.gwp-table :is(th,td){padding:9px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--gwp-line);font-weight:800}
+.gwp-table :is(th,td):first-child{text-align:left;white-space:normal}
+.gwp-table th{font-size:13px;color:var(--gwp-muted)}
+.gwp-awards{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none;text-align:left}
+.gwp-awards li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;line-height:1.25}
+.gwp-awards i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gwp-raised);color:var(--gwp-muted)}
+.gwp-awards .on i{background:#ffd25e;color:#3a2600;box-shadow:inset 0 -3px 0 #d99a1d}
+.gwp-awards b{font-weight:800}
+.gwp-awards small{font-size:13px}
+
 /* === Tic Tac Toe === */
-#ttt .hb{position:relative}
-#ttt .hint-count{position:absolute;right:-2px;top:-5px;display:grid;place-items:center;min-width:21px;height:21px;border-radius:50%;font:800 13px system-ui;color:#38230c;background:#ffdb76;box-shadow:0 2px 7px #0d081988}
-#ttt .hb:disabled{opacity:.5;cursor:default}
-#ttt{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;color:#f2efff;text-align:center;
- font-family:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;
- background:radial-gradient(60% 40% at 50% 0%,#2b2080 0%,transparent 70%),
-  radial-gradient(50% 35% at 0% 100%,#5a1fa8aa 0%,transparent 70%),radial-gradient(45% 35% at 100% 15%,#1d3a9b66 0%,transparent 70%),
-  linear-gradient(#0d0b31,#080720 60%,#0a0828);}
-#ttt::before{content:"";position:fixed;left:-10%;right:-10%;bottom:-30vh;height:60vh;border-radius:50%;pointer-events:none;
- border-top:2px solid #8b5cff33;box-shadow:0 -10px 60px #7b3cff22}
-#ttt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#ttt svg.fill{fill:currentColor;stroke:none}
-#ttt button,#ttt select,#ttt input{font-family:inherit;color:inherit}
-#ttt .glass{background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff14,0 10px 30px #0005;border-radius:22px}
-#ttt nav{position:relative;display:flex;align-items:center;gap:18px;padding:12px 26px;border-bottom:1px solid #ffffff12;background:#0b0a2b99;backdrop-filter:blur(8px)}
-#ttt nav .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;background:none;padding:0;min-height:0;letter-spacing:-.4px}
-#ttt nav .logo svg{width:40px;height:40px;color:#a173ff}
-#ttt nav .links{flex:1;display:flex;justify-content:center;gap:8px}
-#ttt nav .links button{display:flex;align-items:center;gap:8px;background:none;min-height:44px;padding:0 16px;border-radius:99px;font-size:16px;font-weight:650;color:#d9d3f5}
-#ttt nav .links .on{background:linear-gradient(135deg,#5b3fd8,#3b2a9e);border:1px solid #8f73ff;color:#fff;box-shadow:0 0 18px #6a4cff66}
-#ttt .coins{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 8px;border-radius:99px;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;
- background:#ffffff0d;border:1px solid #ffffff1f;position:relative}
-#ttt .coins i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;color:#7a4b00;font-weight:900;
- background:radial-gradient(circle at 35% 30%,#ffe89a,#f7b52b 60%,#c97f0a);box-shadow:0 0 10px #ffbf3a66}
-#ttt .coins button{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;background:#7b52ff;display:grid;place-items:center}
-#ttt .coins button svg{width:16px;height:16px;stroke-width:3}
-#ttt .coins .pop{position:absolute;right:40px;top:-6px;color:#ffd45a;font-weight:900;pointer-events:none;animation:tttPop 1.2s ease-out forwards}
-#ttt .wrap{position:relative;max-width:1200px;margin:auto;display:grid;gap:18px 26px;padding:16px 16px calc(20px + env(safe-area-inset-bottom));
- grid-template-columns:270px minmax(0,1fr) 270px;grid-template-areas:"head head head" "left mid right";align-items:start}
-#ttt .head{grid-area:head;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-#ttt .head .l{display:flex;align-items:center}
-#ttt .head .r{display:flex;gap:4px;justify-self:end}
-#ttt .sq{width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;border-radius:14px;background:transparent;border:0;box-shadow:none;color:#d1caf9}
-#ttt .sq:hover{background:#ffffff12}
-#ttt .title{position:relative}
-#ttt h1{margin:0;font-size:clamp(20px,4vw,34px);font-weight:950;letter-spacing:-.8px;line-height:1.15}
-#ttt h1 em{font-style:normal;color:#b9a1ff}
-#ttt .status{margin:0;font-size:15px;line-height:1.4;color:#ded9ff;font-weight:700;min-height:0}
-#ttt .left{grid-area:left;display:grid;gap:18px}
-#ttt .right{grid-area:right;display:grid;gap:18px}
-#ttt .panel{padding:16px 14px;text-align:left}
-#ttt .panel h3{display:flex;align-items:center;gap:12px;margin:2px 4px 14px;font-size:20px;font-weight:800}
-#ttt .panel h3 svg{width:28px;height:28px;color:#c9b8ff}
-#ttt .opt{width:100%;display:flex;align-items:center;gap:14px;min-height:52px;padding:0 14px;margin-top:10px;border-radius:14px;font-size:17px;font-weight:600;
- background:#ffffff0a;border:1px solid #ffffff14;text-align:left}
-#ttt .opt small{display:inline;margin:0;font-size:12px;color:inherit;opacity:.8}
-#ttt .opt .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;background:#3ccf73;display:none;place-items:center}
-#ttt .opt .ok svg{width:14px;height:14px;stroke-width:3.4;color:#fff}
-#ttt .opt.on{background:linear-gradient(135deg,#7a4dff,#5a33e0);border-color:#a98bff;box-shadow:0 0 18px #7b4dff66}
-#ttt .opt.on .ok{display:grid}
-#ttt .diff .opt.on{background:linear-gradient(135deg,#3a3380,#2a2566);border-color:#8f80ff}
-#ttt .diff.off{opacity:.45;pointer-events:none}
-#ttt .mid{--w:min(100%,510px,max(260px,100dvh - 405px));grid-area:mid;display:flex;flex-direction:column;align-items:center;gap:16px}
-#ttt .vs{width:var(--w);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
-#ttt .vs>b{font-size:11px;letter-spacing:1px;font-weight:900;color:#9896bf}
-#ttt .side{--mark:#52e8ff;display:flex;align-items:center;gap:8px;padding:8px 12px;text-align:left;border-radius:16px;min-width:0;background:#ffffff06;box-shadow:none;transition:background .22s,border-color .22s}
-#ttt .side.o{--mark:#ff72d6}
-#ttt .side .av{width:29px;height:29px;display:grid;place-items:center;flex:none;color:var(--mark)}
-#ttt .side .av svg{width:100%;height:100%;stroke-width:3}
-#ttt .side>span+span{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0;gap:5px}
-#ttt .side small{display:block;margin:0;font-size:15px;color:#eeeaff;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ttt .side b{font-size:23px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
-#ttt .side.turn{border-color:var(--mark);background:color-mix(in srgb,var(--mark) 10%,#101133)}
-#ttt .side.turn b{color:var(--mark)}
-#ttt .side.think .av{animation:tttThink .8s ease-in-out infinite alternate}
-#ttt .board{position:relative;width:var(--w);aspect-ratio:1;min-height:0;flex:none;padding:4%;border-radius:34px;
- background:linear-gradient(160deg,#1c1a55cc,#100e38cc);border:2px solid #7d6bff;
- box-shadow:0 0 0 1px #ffffff10 inset,0 0 26px #6f5cff88,0 0 70px #5a3dff44,0 24px 50px #0008}
-#ttt .cells{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3.2%;width:100%;aspect-ratio:1}
-#ttt .cell{min-height:0;padding:0;border-radius:18px;position:relative;display:grid;place-items:center;
- background:linear-gradient(160deg,#2a2870,#1a184d);border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff17,inset 0 -8px 16px #0003,0 6px 14px #0005}
-#ttt .cell:not(:disabled):hover{background:linear-gradient(160deg,#33318a,#1e1c5c)}
-#ttt .cell:disabled{opacity:1;cursor:default}
-#ttt .cell svg{width:58%;height:58%;stroke-width:3.4}
-#ttt .cell .x{color:#4ff0ff;filter:drop-shadow(0 0 6px #22d8ff) drop-shadow(0 0 14px #1fb8ff99)}
-#ttt .cell .o{color:#ff4fc8;filter:drop-shadow(0 0 6px #ff3dbb) drop-shadow(0 0 14px #ff2fa899)}
-#ttt .cell path,#ttt .cell circle{stroke-dasharray:100;stroke-dashoffset:100;animation:tttDraw .32s ease-out forwards}
-#ttt .cell path+path{animation-delay:.12s}
-#ttt .cell.hint{animation:tttHint .5s ease-in-out 5 alternate}
-#ttt .cell.win{background:linear-gradient(160deg,#3b2f9a,#24206a);border-color:#c3b2ff}
-#ttt .cell.win svg{animation:tttWin .5s cubic-bezier(.3,1.6,.5,1) calc(.5s + var(--i,0) * .12s) both}
-#ttt .cells.done .cell:not(.win) svg{opacity:.35}
-#ttt svg.line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
-#ttt .line line{stroke:#fff;stroke-width:1.9;stroke-linecap:round;filter:drop-shadow(0 0 1px currentColor) drop-shadow(0 0 3px currentColor);
- stroke-dasharray:150;stroke-dashoffset:150;animation:tttDraw .46s cubic-bezier(.22,.7,.24,1) .25s forwards}
-#ttt .pick{position:relative;display:none;align-items:center;width:fit-content;max-width:100%}
-#ttt .pick select{appearance:none;-webkit-appearance:none;height:44px;min-width:210px;padding:0 32px;border:0;background:none;font-size:15px;color:#d9d4fb;font-weight:700;text-align:center;text-align-last:center}
-#ttt .pick select option{color:#14103a}
-#ttt .pick svg{position:absolute;pointer-events:none}
-#ttt .pick .ic{left:4px;width:20px;height:20px}
-#ttt .pick .dn{right:6px;width:16px;height:16px}
-#ttt .acts{width:var(--w);display:grid;grid-template-columns:1.65fr 1fr;gap:9px}
-#ttt .acts button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:15px;font-size:15px;font-weight:800;padding:0 5px;white-space:nowrap;background:#ffffff0d;border:1px solid #ffffff22}
-#ttt .acts .new{background:#6952ee;border-color:#9380ff;box-shadow:0 5px 16px #3022a855}
-#ttt .acts svg{width:18px;height:18px}
-#ttt .acts .hb svg{color:#ffd45a}
-#ttt .stat{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;margin-top:10px;border-radius:14px;font-size:17px;font-weight:650;border:1px solid #ffffff14}
-#ttt .stat b{margin-left:auto;font-size:24px;font-variant-numeric:tabular-nums}
-#ttt .stat svg{width:26px;height:26px}
-#ttt .stat.w{background:linear-gradient(90deg,#3a3570,#262450)}
-#ttt .stat.w svg{color:#ffc93c}
-#ttt .stat.l{background:linear-gradient(90deg,#5a2346,#352040)}
-#ttt .stat.l svg{color:#ff4f6b}
-#ttt .stat.d{background:linear-gradient(90deg,#26336e,#212a55)}
-#ttt .stat.d svg{color:#5aa8ff}
-#ttt .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
-#ttt .badge{display:grid;justify-items:center;gap:6px;font-size:13px;color:#d8d2f3;line-height:1.25}
-#ttt .badge .hex{width:58px;height:64px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
- background:linear-gradient(160deg,#4a4766,#2a2840);color:#8c88aa;position:relative}
-#ttt .badge .hex::after{content:"";position:absolute;inset:4px;clip-path:inherit;background:#1d1b38;z-index:0}
-#ttt .badge .hex svg{position:relative;z-index:1;width:28px;height:28px}
-#ttt .badge.on .hex{background:linear-gradient(160deg,#ffe07a,#e39a18)}
-#ttt .badge.on .hex::after{background:linear-gradient(160deg,#5a3d12,#3a2408)}
-#ttt .badge.on .hex svg{color:#ffd24a;filter:drop-shadow(0 0 6px #ffb52e)}
-#ttt .badge.on.b2 .hex{background:linear-gradient(160deg,#a99bff,#5f4bd8)}
-#ttt .badge.on.b2 .hex::after{background:linear-gradient(160deg,#3b3190,#241d66)}
-#ttt .badge.on.b2 .hex svg{color:#8fc2ff;filter:drop-shadow(0 0 6px #5aa0ff)}
-#ttt .badge small{margin:0;font-size:11px;color:#9f98c6}
-#ttt .bar{height:12px;border-radius:99px;background:#ffffff12;margin:16px 6px 10px;overflow:hidden}
-#ttt .bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b15cff,#5aa8ff);box-shadow:0 0 12px #8b5cff;transition:width .5s}
-#ttt .unl{text-align:center;color:#c9c2ee;font-size:15px;margin:0}
-#ttt .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:5;padding:12px 20px;border-radius:16px;font-weight:750;
- background:linear-gradient(135deg,#3a2a8f,#241d66);border:1px solid #ffc93c88;box-shadow:0 0 24px #ffb02e55,0 12px 30px #000a;animation:tttIn2 .3s ease-out;max-width:calc(100vw - 32px)}
-#ttt dialog{width:min(92vw,420px);border:1px solid #8b6bff66;border-radius:26px;padding:22px;color:#f2efff;text-align:left;
- background:linear-gradient(160deg,#241a66,#130f3d);box-shadow:0 0 40px #6d4cff55,0 24px 60px #000a}
-#ttt dialog::backdrop{background:#05031acc;backdrop-filter:blur(4px)}
-#ttt dialog h2{margin:0 0 12px;font-size:24px;text-align:center}
-#ttt dialog p{min-height:0;margin:8px 0;color:#c9c2ee;line-height:1.5}
-#ttt dialog table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0}
-#ttt dialog th,#ttt dialog td{padding:9px 6px;text-align:center;border-bottom:1px solid #ffffff14}
-#ttt dialog th:first-child,#ttt dialog td:first-child{text-align:left}
-#ttt dialog th{color:#a9a1d6;font-size:13px;font-weight:650}
-#ttt dialog label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font-weight:650}
-#ttt dialog select,#ttt dialog input{min-height:44px;border-radius:12px;padding:0 12px;background:#ffffff12;border:1px solid #ffffff26;font-size:16px;max-width:60%}
-#ttt dialog select option{color:#14103a}
-#ttt dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-#ttt dialog .btn{width:100%;min-height:48px;border-radius:14px;border:0;font-size:16px;font-weight:750;background:linear-gradient(135deg,#a64dff,#6a5cff)}
-#ttt dialog .btn.plain{background:#ffffff14;border:1px solid #ffffff22}
-#ttt dialog .btn.warn{background:#ff4f6b26;border:1px solid #ff4f6b66;color:#ffb3bf}
-#ttt button:focus-visible,#ttt select:focus-visible{outline:2px solid #c9a8ff;outline-offset:2px}
-@media (max-width:1060px){
- #ttt nav,#ttt .left,#ttt .right{display:none}
- #ttt .wrap{min-height:100dvh;grid-template-rows:auto 1fr;--space:clamp(9px,2dvh,18px);max-width:540px;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "mid";gap:var(--space);padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
- #ttt .mid{--w:min(100%,max(220px,100dvh - 255px - 5 * var(--space) - env(safe-area-inset-top) - env(safe-area-inset-bottom)));gap:var(--space);justify-content:center}
- #ttt .board{order:1;padding:calc(var(--w) * .04)}
- #ttt .acts{order:2}
- #ttt .pick{display:flex;order:3}
- #ttt .head{grid-template-columns:1fr auto 1fr}
- #ttt .head .r{gap:0}
- #ttt .head .sq{width:40px}
- #ttt .head .sq svg{width:20px;height:20px}
- #ttt h1{font-size:clamp(19px,5.8vw,27px)}
- #ttt .vs{gap:7px}
- #ttt .side{padding:9px 8px;gap:5px}
- #ttt .side small{font-size:clamp(12px,3.55vw,16px)}
- #ttt .side .av{width:24px;height:24px}
- #ttt .side b{font-size:20px}
- #ttt .cell{border-radius:14px}
- #ttt .board{border-radius:26px}
+/* Enamel pieces on an indigo slate. The slate keeps its own colours in both themes. */
+#ttt .side{position:relative;justify-content:flex-start;gap:10px;padding:8px 14px 8px 9px;background:none;transition:background .2s}
+#ttt .side.o{flex-direction:row-reverse;padding:8px 9px 8px 14px;text-align:right}
+#ttt .side svg{width:38px;height:38px;flex:none}
+#ttt .side small{flex:1;min-width:0;font-size:15px;color:var(--gwp-ink);overflow:hidden;text-overflow:ellipsis}
+#ttt .side b{font-size:28px}
+#ttt .side.turn{background:var(--gwp-raised);box-shadow:inset 0 0 0 2px var(--gwp-text)}
+/* The notch points at the sentence that says whose turn it is. */
+#ttt .side.turn::after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;translate:-50% 0;rotate:45deg;background:var(--gwp-raised);border:2px solid var(--gwp-text);border-width:0 2px 2px 0}
+#ttt .side.think svg{animation:tttThink .5s ease-in-out infinite alternate}
+#ttt .status{font:800 16px/1.3 var(--gwp-font);color:var(--gwp-ink);min-height:1.3em}
+#ttt .board{position:relative;width:min(100cqw,100cqh - 14px,560px);aspect-ratio:1;margin-bottom:8px;padding:min(4.4cqw,22px);border-radius:min(8cqw,36px);
+ background:linear-gradient(165deg,#5a62b2,#3d4590);box-shadow:inset 0 2px 0 #8b93d8,0 8px 0 #242a63,0 26px 36px -14px var(--gwp-shade)}
+#ttt .cells{position:relative;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:4%;height:100%}
+#ttt .cell{display:grid;place-items:center;min-height:0;padding:0;border-radius:min(4.6cqw,22px);background:linear-gradient(#1a1f55,#262c6c);box-shadow:inset 0 4px 7px #0b0e33,0 1.5px 0 #7c85e0}
+#ttt .cell:active{filter:none}
+#ttt .cell[aria-disabled=true]{cursor:default}
+@media(hover:hover){#ttt .cell[aria-disabled=false]:hover{background:linear-gradient(#262c70,#333a86)}}
+#ttt .cell svg{width:100%;height:100%;overflow:visible}
+#ttt .cell.win{background:linear-gradient(#39409a,#4d55b8);box-shadow:inset 0 0 0 3px #ffe08a,0 1.5px 0 #7c85e0}
+#ttt .cells.done .cell:not(.win) svg{opacity:.38}
+#ttt .cell.hint{box-shadow:inset 0 0 0 4px #ffd25e,0 1.5px 0 #7c85e0}
+#ttt .line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+:is(#ttt .line,.tic-recap) line{stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:150;filter:drop-shadow(0 .8px .5px #0b0e33);animation:tttDraw .4s var(--gwp-ease) .25s forwards}
+#ttt .acts{grid-template-columns:1fr 1.7fr}
+#ttt .pick [data-play=duo]::before{content:"";position:absolute;left:-3px;top:12px;bottom:12px;width:2px;border-radius:1px;background:var(--gwp-line)}
+#ttt .pick button{position:relative}
+#ttt .field{display:grid;gap:8px;margin-top:16px;text-align:left;font-weight:800}
+#ttt .field input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--gwp-line);border-radius:var(--gwp-r-m);background:var(--gwp-raised);font:800 16px var(--gwp-font);user-select:text;-webkit-user-select:text}
+#ttt .field p{font-size:14px}
+#ttt .tiles{margin-bottom:8px}
+#ttt .earn{margin:14px 0;font-size:14px;text-align:left}
+@media(min-width:900px) and (min-height:521px){
+ #ttt .side svg{width:44px;height:44px}
+ #ttt .vs>.side{flex-direction:column;padding:14px 8px}
+ #ttt .side small{flex:none;max-width:100%}
 }
-@media (max-width:365px),(max-height:620px){
- #ttt .acts button{font-size:13px;min-height:44px;gap:3px}
- #ttt .acts .new svg{display:none}
- #ttt .acts{gap:6px;width:100%}
- #ttt .vs{width:100%}
+@media(max-height:600px){#ttt .side svg{width:32px;height:32px}#ttt .side b{font-size:24px}#ttt .vs>.side{padding-block:4px}}
+@media(max-width:350px){#ttt .pick button{font-size:13px;padding-inline:2px}#ttt .vs>.side{gap:6px;padding-inline:7px}#ttt .side svg{width:26px;height:26px}#ttt .side small{font-size:13px}}
+#gwp-result .tic-marks{display:flex;align-items:center;justify-content:center;gap:6px;height:auto}
+#gwp-result .tic-marks>svg{width:min(20vw,11dvh,82px);height:auto}
+#gwp-result .tic-marks>.tic-recap{width:clamp(96px,19dvh,150px);max-width:none;margin:8px 0;animation:none}
+@media(prefers-reduced-motion:no-preference){
+ #ttt .cell svg{animation:tttDrop .3s var(--gwp-ease)}
+ #ttt .cell.win svg{animation:tttLift .36s calc(.5s + var(--i)*.1s) var(--gwp-spring) both}
+ #ttt .cell.hint{animation:tttHint .5s ease-in-out infinite alternate}
+ /* The small board of the result builds itself, then the winning pieces hop in order. */
+ .tic-recap .tile{transform-box:fill-box;transform-origin:center;animation:tttTile .3s var(--gwp-ease) both}
+ .tic-recap .tile.win{animation:tttTile .3s var(--gwp-ease) both,tttHop .5s calc(.35s + var(--i)*.13s) var(--gwp-spring) both}
+ .tic-recap line{animation-delay:.8s}
 }
-@media (prefers-reduced-motion:reduce){
- #ttt .cell path,#ttt .cell circle,#ttt .line line,#ttt .cell.win svg{animation:none;stroke-dashoffset:0}
- #ttt .cell.hint{animation:none;outline:3px solid #ffd66b}
-}
-#ttt nav{padding-left:calc(70px + env(safe-area-inset-left))}
-@media(min-width:1061px){#ttt .head .gwp-back-slot{display:none}}
-#ttt{font-family:Nunito,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-#ttt :is(button,select,input){font-family:inherit}
-#ttt{background:radial-gradient(ellipse at 25% 12%,#152d63,transparent 62%),radial-gradient(ellipse at 88% 96%,#401845,transparent 47%),#080e21}
-#ttt .board{background:linear-gradient(130deg,#325781,#442962);box-shadow:0 14px 42px #0005,inset 0 1px #fff4}
-@media(prefers-reduced-motion:no-preference){#ttt button:not(:disabled):active{filter:brightness(.91)}}
-#ttt .cell .x{color:#69e5ff;filter:drop-shadow(0 0 5px #33d3fa8c)}
-#ttt .cell .o{color:#ff8eb0;filter:drop-shadow(0 0 5px #f253aa8c)}
-#ttt .cell:not(.win){background:linear-gradient(150deg,#142949,#121b36)}
-#ttt button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
-@keyframes tttPop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-26px)}}
-@keyframes tttThink{to{opacity:.4}}
-@keyframes tttHint{to{box-shadow:0 0 0 3px #ffd66b,0 0 26px #ffcc4d;background:linear-gradient(160deg,#4a3d8a,#2a245f)}}
-@keyframes tttWin{45%{transform:scale(1.28)}}
-@keyframes tttIn2{from{opacity:0;transform:translate(-50%,-12px)}}
+@keyframes tttDraw{to{stroke-dashoffset:0}}
+@keyframes tttDrop{from{opacity:0;transform:translateY(-30%) scale(1.3)}62%{opacity:1;transform:translateY(2%) scale(.92)}}
+@keyframes tttLift{to{transform:translateY(-3%) scale(1.1)}}
+@keyframes tttHint{to{background-color:#6a5a1e;box-shadow:inset 0 0 0 7px #ffd25e,0 1.5px 0 #7c85e0}}
+@keyframes tttThink{to{transform:translateY(-4px)}}
+@keyframes tttTile{from{opacity:0;transform:scale(.5)}}
+@keyframes tttHop{45%{transform:scale(1.2)}}
 
 /* === Reaction Test === */
 #rx{--page:#101126;--cardc:#1c1d42;--card2:#24254A;--txt:#F8FAFF;--mut:#B9BBD7;--acc:#8B6DF5;--mint:#55E5C0;--pink:#FB618D;--gold:#FFC557;--sky:#5AB8FF;
@@ -2231,26 +2115,10 @@ body:has(#arrows.ae-dark) #game-back{background:#242d51;color:#eff2ff}
 #gwp-result .standings strong{min-width:32px;font-size:15px}
 #gwp-result .standings bdi{overflow-wrap:anywhere}
 #gwp-result .standings img{width:21px;height:auto;flex:none}
-#gwp-result .gwr-mark.tic-marks{display:flex;align-items:center;justify-content:center;gap:4px;height:auto}
-#gwp-result .gwr-mark .tic-recap{animation:none;max-width:none}
 #gwp-result .gwr-emblem{position:relative;width:88px;height:88px;margin:0 auto;border-radius:50%;background:var(--gwp-raised);box-shadow:inset 0 0 0 1px var(--gwp-line)}
 #gwp-result .gwr-emblem canvas{width:100%;filter:drop-shadow(0 3px 2px #07281640)}
 #gwp-result .gwr-emblem.record:after{content:'🏆';position:absolute;right:-9px;bottom:-4px;font-size:32px;filter:drop-shadow(0 3px 3px #7c521633)}
 @media(prefers-reduced-motion:no-preference){#gwp-result .bb-sparks{transform-origin:50% 55%;animation:gwpPrize .5s .3s var(--gwp-spring) both}}
-#gwp-result .tic-marks :is(.x,.o){width:min(20vw,11dvh,82px);height:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 10px currentColor)}
-#gwp-result .tic-marks .x{color:#4ff0ff}
-#gwp-result .tic-marks .o{color:#ff4fc8}
-#gwp-result .tic-recap{width:clamp(96px,19dvh,148px);height:auto;margin:8px 0;overflow:visible;filter:drop-shadow(0 5px 12px #150c3b66)}
-#gwp-result .tic-recap .beam{filter:drop-shadow(0 0 2px currentColor)}
-/* Every win: the mini board builds itself, the three winning tiles pop in order, the line draws across them, then they pulse. */
-@media(prefers-reduced-motion:no-preference){
- #gwp-result .tic-recap .tile{transform-box:fill-box;transform-origin:center;animation:ticTile .3s cubic-bezier(.2,.9,.3,1.15) both}
- #gwp-result .tic-recap .tile.win{animation:ticTile .3s cubic-bezier(.2,.9,.3,1.15) both,ticWin .5s cubic-bezier(.3,1.7,.5,1) calc(.35s + var(--i) * .13s) both,ticPulse .9s ease-in-out 1.5s 2}
- #gwp-result .tic-recap .beam{stroke-dasharray:150;stroke-dashoffset:150;animation:tttDraw .5s cubic-bezier(.22,.7,.24,1) .8s forwards}
-}
-@keyframes ticTile{from{opacity:0;transform:scale(.5)}}
-@keyframes ticWin{45%{transform:scale(1.24)}}
-@keyframes ticPulse{50%{transform:scale(1.09)}}
 </style>
 <link rel="stylesheet" href="./arcade.css"></head><body>
 <div id="gwp-launch"><strong>Game<span>WePlay</span></strong><div role="status">Opening games…</div><button onclick="location.reload()">Retry</button></div>
@@ -3084,68 +2952,33 @@ function puzzle(){
 }
 function tic(){
  const key='miniplay.tictactoe.v1',coinKey='miniplay.coins'
- const I={
-  pad:'M7 6.5h10a4.5 4.5 0 0 1 4.4 5.4l-1 5a2.4 2.4 0 0 1-4.2 1L14.5 16h-5l-1.7 1.9a2.4 2.4 0 0 1-4.2-1l-1-5A4.5 4.5 0 0 1 7 6.5zM8 9.8v3.6M6.2 11.6h3.6M15.6 10.6h.01M17.6 12.6h.01',
-  play:'M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z',
-  grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
-  trophy:'M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 6h-3a3 3 0 0 0 3.4 4.2M16.5 6h3a3 3 0 0 1-3.4 4.2M12 14v3.5M8 20.5h8M9.5 17.5h5v3h-5z',
-  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0',
-  plus:'M12 5v14M5 12h14',back:'M15 5l-7 7 7 7',bars:'M4.5 14.5h3.4V20H4.5zM10.3 4h3.4v16h-3.4zM16.1 9.5h3.4V20h-3.4z',
-  gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
-  crown:'M3 8.5l4.6 3.8L12 5l4.4 7.3L21 8.5 19.2 19H4.8z',
-  monitor:'M3 4.5h18v11.5H3zM8 20h8M12 16v4',
-  people:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.2a3.5 3.5 0 0 1 0 6.6M18 14a6.5 6.5 0 0 1 3.5 6',
-  phone:'M7 3h10v18H7zM11 18h2',check:'M5 12.5l4.5 4.5L19 7',x:'M6 6l12 12M18 6 6 18',
-  draw:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 10h8M8 14h8',
-  medal:'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.5 7 21l5-3 5 3-1.5-7.5',
-  bolt:'M13 2 4 14h7l-1 8 9-12h-7z',star:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z',
-  robot:'M7 9h10a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3zM12 5v4M9.5 14.5v.01M14.5 14.5v.01M2 13.5v2.5M22 13.5v2.5',
-  retry:'M4 10a8 8 0 1 1 1.2 6M4 4v6h6',
-  bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z',
-  chev:'M6 9l6 6 6-6',o:'M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14z'
- }
- const svg=(d,c)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(c?' class="'+c+'"':'')+'><path d="'+I[d]+'"/></svg>'
- const markX='<svg viewBox="0 0 24 24" class="x" aria-hidden="true"><path pathLength="100" d="M6 6l12 12"/><path pathLength="100" d="M18 6 6 18"/></svg>'
- const markO='<svg viewBox="0 0 24 24" class="o" aria-hidden="true"><circle pathLength="100" cx="12" cy="12" r="7.2"/></svg>'
+ const mark=id=>`<svg class="${id}" viewBox="0 0 100 100" aria-hidden="true"><use href="#ttt-${id}"/></svg>`
+ const MARK={X:mark('x'),O:mark('o')}
+ // One enamel piece: its shadow on the slate, the lower edge, the face and the gloss.
+ const enamel=(id,shape,gloss,top,bottom,edge)=>`<linearGradient id="ttt-${id}-face" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="14" y2="82"><stop stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>
+  <symbol id="ttt-${id}" viewBox="0 0 100 100" fill="none" stroke-width="21" stroke-linecap="round" stroke-linejoin="round">
+   <g stroke="#0a0d30" opacity=".4" transform="translate(0 12)">${shape}</g><g stroke="${edge}" transform="translate(0 6)">${shape}</g>
+   <g stroke="url(#ttt-${id}-face)">${shape}</g><path d="${gloss}" stroke="#fff" stroke-width="4.500" opacity=".7"/></symbol>`
  const LEVELS=['Easy','Medium','Hard'],PRIZE=[5,10,20],DRAW_PRIZE=2,BADGE_PRIZE=50
- main.innerHTML=`<div id="ttt">
-  <nav><button class="logo home-link">${svg('pad')}<span>GameWePlay</span></button>
-   <div class="links"><button class="on">${svg('play','fill')}Play</button><button class="home-link">${svg('grid')}Games</button>
-    <button class="lb">${svg('trophy')}Leaderboard</button><button class="prof">${svg('user')}Profile</button></div>
-   <div class="coins"><i>$</i><span></span><button aria-label="About coins">${svg('plus')}</button></div></nav>
-  <div class="wrap">
-   <div class="head">
-    <div class="l"><span class="gwp-back-slot" aria-hidden="true"></span></div>
-    <div class="title"><h1>Tic Tac <em>Toe</em></h1></div>
-    <div class="r"><button class="sq glass lb" aria-label="Stats and leaderboard">${svg('bars','fill')}</button><button class="sq glass set" aria-label="Settings">${svg('gear')}</button></div>
-   </div>
-   <aside class="left">
-    <div class="panel glass modes"><h3>${svg('pad')}Game Mode</h3>
-     <button class="opt" data-mode="cpu">${svg('monitor')}Vs Computer<span class="ok">${svg('check')}</span></button>
-     <button class="opt" data-mode="duo">${svg('phone')}<span>2 Players <small>(Same Device)</small></span><span class="ok">${svg('check')}</span></button></div>
-    <div class="panel glass diff"><h3>${svg('bars','fill')}Difficulty</h3>
-     ${LEVELS.map((l,i)=>`<button class="opt" data-diff="${i}">${l}<span class="ok">${svg('check')}</span></button>`).join('')}</div>
-   </aside>
-   <section class="mid">
-    <div class="vs"><div class="side glass x"><span class="av"></span><span><small></small><b>0</b></span></div><b>VS</b>
-     <div class="side glass o"><span class="av"></span><span><small></small><b>0</b></span></div></div>
-    <p class="status" aria-live="polite"></p>
-    <div class="board"><div class="cells" role="grid" aria-label="Tic Tac Toe board">${'<button class="cell"></button>'.repeat(9)}</div></div>
-    <label class="pick">${svg('monitor','ic')}<select aria-label="Opponent">
-     <option value="cpu0">Computer · Easy</option><option value="cpu1">Computer · Medium</option><option value="cpu2">Computer · Hard</option>
-     <option value="duo">2 Players (Same Device)</option></select>${svg('chev','dn')}</label>
-    <div class="acts"><button class="new">${svg('play','fill')}New Game</button><button class="hb">${svg('bulb')}Hint</button></div>
-   </section>
-   <aside class="right">
-    <div class="panel glass"><h3>${svg('trophy')}Game Stats</h3>
-     <div class="stat w">${svg('trophy')}Wins<b></b></div><div class="stat l">${svg('x')}Losses<b></b></div><div class="stat d">${svg('draw')}Draws<b></b></div></div>
-    <div class="panel glass"><h3>${svg('medal')}Achievements</h3><div class="badges"></div><div class="bar"><i></i></div><p class="unl"></p></div>
-   </aside>
+ const PLACES=['Top left','Top','Top right','Left','Centre','Right','Bottom left','Bottom','Bottom right']
+ const side=(id,name)=>`<div class="side ${id}">${mark(id)}<small>${name}</small><b>0</b></div>`
+ main.innerHTML=`<div id="ttt" class="gwp-game"><section class="gwp-shell gwp-wide">
+  ${gameHead('Tic Tac Toe',headButton('records','stats','Statistics and coins')+headButton('set','setup','Settings'))}
+  <div class="gwp-stats vs">${side('x','You')}${side('o','Computer')}</div>
+  <p class="status" aria-live="polite"></p>
+  <div class="gwp-stage"><div class="board"><div class="cells" role="group" aria-label="Tic Tac Toe board">${'<button class="cell"></button>'.repeat(9)}</div></div>
+   <div class="gwp-toast toast" role="status"></div></div>
+  <div class="gwp-controls">
+   <div class="gwp-seg pick" role="radiogroup" aria-label="Opponent">${LEVELS.map((l,i)=>`<button role="radio" data-play="cpu${i}" aria-label="Computer, ${l}">${l}</button>`).join('')}<button role="radio" data-play="duo">2 players</button></div>
+   <div class="gwp-row acts"><button class="gwp-btn hb">${gwpIcon('bulb')}Hint</button><button class="gwp-btn primary new">${gwpIcon('restart')}New game</button></div>
   </div>
-  <dialog></dialog>
+ </section><dialog class="gwp-sheet" aria-labelledby="ttt-dlg"></dialog>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  ${enamel('x','<path d="M28 25 72 69M72 25 28 69"/>','M24 21 38 35M69 21 62 28','#a5e6ff','#3fa9f5','#1c62ae')}
+  ${enamel('o','<circle cx="50" cy="47" r="26"/>','M24.500 40A27 27 0 0 1 42 21.500','#ff9bab','#f04d70','#a01f48')}</defs></svg>
  </div>`
  const root=main.firstChild,find=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
- const cells=all('.cell'),cellBox=find('.cells'),dialog=find('dialog'),status=find('.status'),sel=find('.pick select')
+ const cells=all('.cell'),cellBox=find('.cells'),dialog=find('dialog'),status=find('.status'),toastBox=find('.toast')
  const sides=[find('.side.x'),find('.side.o')]
  area=cellBox
  const num=(v,d=0)=>Number.isSafeInteger(v)&&v>=0?v:d
@@ -3160,13 +2993,12 @@ function tic(){
  let coins=0;try{coins=num(+localStorage[coinKey]||0)}catch{}
  const save=()=>{try{localStorage[key]=JSON.stringify(store);localStorage[coinKey]=coins}catch{}}
  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
- let b,turn,over,busy,aiTimer,hintTimer
+ let b,turn,over,busy,aiTimer,hintTimer,resultTimer
  const hints=hintCounter(find('.hb'))
  const cpu=()=>store.mode==='cpu'
  const other=p=>p==='X'?'O':'X'
  const winLine=p=>lines.find(l=>l.every(i=>b[i]===p))
  const free=()=>range(9).filter(i=>!b[i])
- const fmtCoins=n=>n.toLocaleString('en-US')
  const {tone:beep}=gameTones(()=>store.sound,.09)
  const music=gameMusic('tic',()=>store.sound)
  // Negamax: the score for the player about to move.
@@ -3197,31 +3029,18 @@ function tic(){
  const names=()=>cpu()?[store.name,'Computer']:['Player X','Player O']
  function badges(){
   const s=store.stats
-  return [['Win 10 Games','crown',Math.min(s.w,10),10],['Win 3 in a Row','bolt',Math.min(s.best,3),3],['Play 50 Games','star',Math.min(s.games,50),50]]
+  return [['Win 10 games','crown',Math.min(s.w,10),10],['Win 3 in a row','bolt',Math.min(s.best,3),3],['Play 50 games','star',Math.min(s.games,50),50]]
  }
  function renderSide(){
   const sc=store.score[store.mode],nm=names()
   sides.forEach((el,k)=>{
-   el.querySelector('.av').innerHTML=k?markO:markX
    el.querySelector('small').textContent=nm[k]
    el.querySelector('b').textContent=sc[k]
    el.classList.toggle('turn',!over&&turn===(k?'O':'X'))
    el.classList.toggle('think',!!busy&&k===1)
   })
  }
- function renderPanels(){
-  all('[data-mode]').forEach(e=>e.classList.toggle('on',e.dataset.mode===store.mode))
-  all('[data-diff]').forEach(e=>e.classList.toggle('on',+e.dataset.diff===store.diff))
-  find('.diff').classList.toggle('off',!cpu())
-  sel.value=cpu()?'cpu'+store.diff:'duo'
-  find('.pick .ic').outerHTML=svg(cpu()?'monitor':'people','ic')
-  const s=store.stats
-  find('.stat.w b').textContent=s.w;find('.stat.l b').textContent=s.l;find('.stat.d b').textContent=s.d
-  const bs=badges(),got=bs.filter(x=>x[2]>=x[3]).length
-  find('.badges').innerHTML=bs.map(([t,ic,v,n],k)=>`<div class="badge b${k+1}${v>=n?' on':''}" title="${t}: ${v} / ${n}"><span class="hex">${svg(ic,'fill')}</span>${t.replace(/ (\d+ )?(Games|in a Row)$/,m=>'<br>'+m.trim())}<small>${v>=n?'Unlocked':v+' / '+n}</small></div>`).join('')
-  find('.bar i').style.width=got/3*100+'%';find('.unl').textContent=got+' / 3 Unlocked'
-  all('.coins span').forEach(e=>e.textContent=fmtCoins(coins))
- }
+ function renderPick(){all('[data-play]').forEach(e=>e.setAttribute('aria-checked',e.dataset.play===(cpu()?'cpu'+store.diff:'duo')))}
  function say(t){status.textContent=t}
  function turnText(){
   if(cpu())say(turn==='X'?'Your turn: place an X':'Computer is thinking…')
@@ -3231,9 +3050,9 @@ function tic(){
   hints.block(over||busy||cpu()&&turn==='O')
   cells.forEach((c,i)=>{
    const m=b[i]
-   if(c.dataset.m!==m){c.innerHTML=m==='X'?markX:m==='O'?markO:'';c.dataset.m=m}
-   c.disabled=busy||!!m&&!over
-   c.setAttribute('aria-label','Square '+(i+1)+(m?', '+m:', empty'))
+   if(c.dataset.m!==m){c.innerHTML=MARK[m]||'';c.dataset.m=m}
+   c.setAttribute('aria-disabled',String(over||busy||!!m))
+   c.setAttribute('aria-label',PLACES[i]+(m?', '+m:', empty'))
   })
   renderSide()
  }
@@ -3246,8 +3065,8 @@ function tic(){
   clearTimeout(resultTimer);clearTimeout(aiTimer);clearHint()
   hints.reset()
   b=Array(9).fill('');over=false;busy=false;turn=starter()
-  cellBox.classList.remove('done');cells.forEach(c=>c.classList.remove('win'));find('.line')&&find('.line').remove()
-  renderPanels();draw();turnText()
+  cellBox.classList.remove('done');cells.forEach(c=>c.classList.remove('win'));find('.line')?.remove()
+  renderPick();draw();turnText()
   music.intro(()=>{if(cpu()&&turn==='O')queueAi()})
  }
  function queueAi(){
@@ -3265,26 +3084,24 @@ function tic(){
   turn=other(turn);draw()
   if(cpu()&&turn==='O')queueAi();else turnText()
  }
- let resultTimer
  function winningPattern(who,line){
-  // Match the three equal grid tracks and their two 3.2% gaps.
-  const step=(100+3.2)/3
+  // Match the three equal grid tracks and their two 4% gaps.
+  const step=(100+4)/3
   const center=i=>[50+(i%3-1)*step,50+(Math.floor(i/3)-1)*step]
   const [x,y]=center(line[0]),[u,v]=center(line[2]),dx=(u-x)*.12,dy=(v-y)*.12
   const beam=`<line x1="${x-dx}" y1="${y-dy}" x2="${u+dx}" y2="${v+dy}" pathLength="150"/>`
-  const colors={X:'#4ff0ff',O:'#ff65cf'}
-  cellBox.insertAdjacentHTML('beforeend',`<svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" style="color:${colors[who]}" aria-hidden="true">${beam}</svg>`)
+  const color={X:'#e2f6ff',O:'#ffe6ea'}[who]
+  cellBox.insertAdjacentHTML('beforeend',`<svg class="line" viewBox="0 0 100 100" preserveAspectRatio="none" style="color:${color}" aria-hidden="true">${beam}</svg>`)
   const tiles=b.map((m,i)=>{
    const [cx,cy]=center(i),k=line.indexOf(i)
-   const mark=m==='X'?'<path d="M-6-6 6 6M6-6-6 6"/>':m==='O'?'<circle r="7"/>':''
-   // The inner group animates. The outer one places the tile and dims the others.
-   return `<g transform="translate(${cx} ${cy})" stroke="${colors[m]||'none'}" opacity="${k<0?.5:1}"><g class="tile${k<0?'':' win'}" style="--i:${Math.max(k,0)}"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#201c50" stroke="none"/>${mark}</g></g>`
+   // The inner group animates. The outer one places the well.
+   return `<g transform="translate(${cx} ${cy})"><g class="tile${k<0?'':' win'}" style="--i:${Math.max(k,0)}"><rect x="-16" y="-16" width="32" height="32" rx="6" fill="#20265f"${k<0?'':' stroke="#ffe08a" stroke-width="1.600"'}/>${m?`<use href="#ttt-${m.toLowerCase()}" x="-16" y="-16" width="32" height="32" opacity="${k<0?.45:1}"/>`:''}</g></g>`
   }).join('')
-  return `<svg class="tic-recap" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" style="color:${colors[who]}">${tiles}${beam.replace('<line ','<line class="beam" ')}</svg>`
+  return `<svg class="tic-recap" viewBox="-8 -8 116 121" fill="none" style="color:${color}"><rect x="-8" y="-3" width="116" height="116" rx="17" fill="#242a63"/><rect x="-8" y="-8" width="116" height="116" rx="17" fill="#4d559f"/>${tiles}${beam}</svg>`
  }
  function end(who,line){
   over=true;busy=false;draw()
-  const s=store.stats,sc=store.score[store.mode],before=badges().filter(x=>x[2]>=x[3]).length
+  const s=store.stats,sc=store.score[store.mode],unlocked=()=>badges().filter(x=>x[2]>=x[3]).map(x=>x[0]),before=unlocked()
   if(who)sc[who==='X'?0:1]++
   s.games++
   appResult({score:who==='X'?1:0,won:cpu()?(who?who==='X':null):null,diff:cpu()?store.diff:1})
@@ -3296,21 +3113,23 @@ function tic(){
    else{s.d++;gain=DRAW_PRIZE}
    say(r===0?'You win! +'+gain+' coins':r===1?'Computer wins. Try again!':"It's a draw! +"+gain+' coins')
   }else say(who?'Player '+who+' wins!':"It's a draw!")
-  const unlocked=badges().filter(x=>x[2]>=x[3]),fresh=unlocked.length-before
-  if(fresh>0){gain+=BADGE_PRIZE*fresh;toast('🏆 Achievement unlocked: '+unlocked.slice(-fresh).map(x=>x[0]).join(', ')+' (+'+BADGE_PRIZE*fresh+' coins)')}
-  if(gain){coins+=gain;all('.coins').forEach(c=>{const p=document.createElement('b');p.className='pop';p.textContent='+'+gain;c.append(p);setTimeout(()=>p.remove(),1300)})}
+  const fresh=unlocked().filter(x=>!before.includes(x))
+  if(fresh.length){gain+=BADGE_PRIZE*fresh.length;toast('Achievement unlocked: '+fresh.join(', '))}
+  coins+=gain
   store.round++;save()
-  renderPanels();renderSide()
-  if(line)line.forEach((i,k)=>{cells[i].classList.add('win');cells[i].style.setProperty('--i',k)})
-  const marks=line?winningPattern(who,line):markX+markO
-  cellBox.classList.add('done')
+  renderSide()
+  if(line){
+   line.forEach((i,k)=>{cells[i].classList.add('win');cells[i].style.setProperty('--i',k)})
+   cellBox.classList.add('done')
+  }
+  const marks=line?winningPattern(who,line):MARK.X+MARK.O
   stopMusic()
   if(who==='O'&&cpu()){beep(300,.18,'sawtooth',.03);beep(220,.25,'sawtooth',.03,.15)}
   else if(!who)beep(400,.15,'sine',.04)
   const title=!who?'Draw':!cpu()?'Player '+who+' wins!':who==='X'?'You win! (X)':'Computer wins (O)'
   resultTimer=setTimeout(()=>{
    if(!root.isConnected||!over||dialog.open)return
-   const result=showGameResult({game:'tic',title,marks,
+   const result=showGameResult({game:'tic',title,marks,badge:fresh.length?'Achievement: '+fresh.join(', '):'',note:gain?'+'+gain+' coins. You have '+coins.toLocaleString('en-US')+'.':'',
     stats:[['games',cpu()?'You · X':'Player X',sc[0]],['games',cpu()?'Computer · O':'Player O',sc[1]]],
     primary:'Play again',onPrimary:startRound,onBack:home})
    if(who&&(!cpu()||who==='X'))music.victory(result)
@@ -3321,78 +3140,66 @@ function tic(){
   if(!hints.available())return
   hints.use()
   clearHint()
-  const c=cells[pick(bestMoves(turn))];void c.offsetWidth;c.classList.add('hint')
-  hintTimer=setTimeout(clearHint,2600)
+  const i=pick(bestMoves(turn));cells[i].classList.add('hint');say('Hint: '+PLACES[i].toLowerCase())
+  hintTimer=setTimeout(()=>{clearHint();turnText()},2600)
  }
  function toast(t){
-  find('.toast')&&find('.toast').remove()
-  const el=document.createElement('div');el.className='toast';el.textContent=t;root.append(el)
-  setTimeout(()=>el.remove(),3600)
+  toastBox.classList.remove('pop');void toastBox.offsetWidth;toastBox.classList.add('pop');toastBox.textContent=t
  }
- function modal(html,bind){dialog.innerHTML=html;bind&&bind();dialog.querySelectorAll('[data-close]').forEach(e=>e.onclick=()=>dialog.close());dialog.showModal()}
- function statsDialog(){
-  const s=store.stats,row=(n,a)=>`<tr><td>${n}</td><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td></tr>`
-  modal(`<h2>Game stats</h2><p>Your record against the computer</p>
-   <table><tr><th>Level</th><th>Wins</th><th>Losses</th><th>Draws</th></tr>${s.by.map((a,k)=>row(LEVELS[k],a)).join('')}${row('<b>Total</b>',[s.w,s.l,s.d])}</table>
-   <p>Games played: <b>${s.games}</b> · Win streak: <b>${s.streak}</b> · Best streak: <b>${s.best}</b></p>
-   <div class="row"><button class="btn plain wallet">${fmtCoins(coins)} coins</button><button class="btn plain profile">Profile</button></div>
-   <div class="row"><button class="btn warn rs">Reset score</button><button class="btn warn ra">Reset all stats</button></div>
-   <button class="btn" style="margin-top:10px" data-close>Close</button>`,()=>{
-   dialog.querySelector('.profile').onclick=()=>{dialog.close();profileDialog()}
-   dialog.querySelector('.wallet').onclick=()=>{dialog.close();coinsDialog()}
-   dialog.querySelector('.rs').onclick=()=>{store.score={cpu:[0,0],duo:[0,0]};save();dialog.close();startRound();toast('Score reset to 0 – 0')}
-   dialog.querySelector('.ra').onclick=e=>{
-    if(e.target.dataset.sure){store.stats={w:0,l:0,d:0,games:0,streak:0,best:0,by:[[0,0,0],[0,0,0],[0,0,0]]};store.score={cpu:[0,0],duo:[0,0]};save();dialog.close();startRound();toast('All stats reset')}
-    else{e.target.dataset.sure=1;e.target.textContent='Tap again to confirm'}
-   }
-  })
+ function sheet(html){
+  dialog.innerHTML=html+'<button class="gwp-btn primary close">Done</button>'
+  dialog.querySelector('.close').onclick=()=>dialog.close()
+  dialog.showModal();dialog.querySelector('.close').focus({preventScroll:true});dialog.scrollTop=0
  }
- function settingsDialog(){
-  modal(`<h2>Settings</h2>
-   <label>Sound<select class="snd"><option value="1">On</option><option value="0">Off</option></select></label>
-   <label>First move<select class="fm"><option value="alt">Take turns</option><option value="you">Always me</option><option value="cpu">Always computer</option></select></label>
-   <p>First move applies to games against the computer. In 2 Players mode X and O take turns to start.</p>
-   <button class="btn" data-close>Done</button>`,()=>{
-   const snd=dialog.querySelector('.snd'),fm=dialog.querySelector('.fm')
-   snd.value=store.sound?'1':'0';fm.value=store.first
-   snd.onchange=()=>{store.sound=snd.value==='1';gwpPrefs.setMuted(!store.sound);if(!store.sound)stopMusic();save();beep(660)}
-   fm.onchange=()=>{store.first=fm.value;save();if(!b.some(Boolean)||over)startRound()}
-  })
+ function statsSheet(){
+  const s=store.stats
+  sheet(`<h2 id="ttt-dlg">Statistics</h2>
+   <div class="gwp-stats tiles">${statTile('','games','Games',s.games)}${statTile('','flame','Streak',s.streak)}${statTile('','crown','Best',s.best)}</div>
+   <table class="gwp-table"><tr><th>Computer</th><th>Wins</th><th>Losses</th><th>Draws</th></tr>${[...LEVELS.map((l,k)=>[l,...s.by[k]]),['Total',s.w,s.l,s.d]].map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')}</table>
+   ${awardList(badges().map(([name,icon,v,n])=>[icon,name,v>=n?'Unlocked':v+' of '+n,v>=n]))}
+   <p class="earn"><b>${coins.toLocaleString('en-US')} coins.</b> A win brings ${PRIZE[0]} on Easy, ${PRIZE[1]} on Medium and ${PRIZE[2]} on Hard, a draw ${DRAW_PRIZE}, an achievement ${BADGE_PRIZE}.</p>
+   <div class="gwp-row"><button class="gwp-btn rs">Reset score</button><button class="gwp-btn ra">Reset all</button></div>`)
+  const reset=text=>{store.score={cpu:[0,0],duo:[0,0]};save();dialog.close();startRound();toast(text)}
+  dialog.querySelector('.rs').onclick=()=>reset('Score reset to 0 – 0')
+  dialog.querySelector('.ra').onclick=e=>{
+   if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Tap again to confirm';return}
+   store.stats={w:0,l:0,d:0,games:0,streak:0,best:0,by:[[0,0,0],[0,0,0],[0,0,0]]};reset('All stats reset')
+  }
  }
- function profileDialog(){
-  const got=badges().filter(x=>x[2]>=x[3]).length
-  modal(`<h2>Profile</h2><label>Your name<input class="nm" maxlength="14" autocomplete="off"></label>
-   <p>Games played: <b>${store.stats.games}</b><br>Wins: <b>${store.stats.w}</b> · Best streak: <b>${store.stats.best}</b><br>Achievements: <b>${got} / 3</b><br>Coins: <b>${fmtCoins(coins)}</b></p>
-   <button class="btn" data-close>Save</button>`,()=>{
-   const nm=dialog.querySelector('.nm');nm.value=store.name
-   nm.oninput=()=>{store.name=nm.value.trim().slice(0,14)||'You';save();renderSide()}
-  })
- }
- function coinsDialog(){
-  modal(`<h2>Coins</h2><p>You have <b>${fmtCoins(coins)}</b> coins. Earn more by playing against the computer:</p>
-   <table><tr><th>Result</th><th>Coins</th></tr>${LEVELS.map((l,k)=>`<tr><td>Win on ${l}</td><td>+${PRIZE[k]}</td></tr>`).join('')}<tr><td>Draw</td><td>+${DRAW_PRIZE}</td></tr><tr><td>Achievement</td><td>+${BADGE_PRIZE}</td></tr></table>
-   <button class="btn" style="margin-top:12px" data-close>Got it</button>`)
+ function settingsSheet(){
+  const choice=(name,label,options,value)=>`<div class="field"><span id="ttt-${name}">${label}</span><div class="gwp-seg" role="radiogroup" aria-labelledby="ttt-${name}">${options.map(([v,t])=>`<button role="radio" data-${name}="${v}" aria-checked="${v===value}">${t}</button>`).join('')}</div></div>`
+  sheet(`<h2 id="ttt-dlg">Settings</h2>${choice('sound','Sound',[['on','On'],['off','Off']],store.sound?'on':'off')}
+   ${choice('first','Who starts against the computer',[['alt','Take turns'],['you','Me'],['cpu','Computer']],store.first)}
+   <label class="field">Your name<input class="nm" maxlength="14" autocomplete="off"></label>
+   <p class="earn">With two players, X and O take turns to start.</p>`)
+  const bind=(name,set)=>dialog.querySelectorAll('[data-'+name+']').forEach((e,_,group)=>e.onclick=()=>{set(e.dataset[name]);group.forEach(x=>x.setAttribute('aria-checked',x===e))})
+  bind('sound',v=>{store.sound=v==='on';gwpPrefs.setMuted(!store.sound);if(!store.sound)stopMusic();save();beep(660)})
+  bind('first',v=>{store.first=v;save();if(!b.some(Boolean)||over)startRound()})
+  const nm=dialog.querySelector('.nm');nm.value=store.name
+  nm.oninput=()=>{store.name=nm.value.trim().slice(0,14)||'You';save();renderSide()}
  }
  leaveGame=cleanup
  function cleanup(){clearTimeout(resultTimer);clearTimeout(aiTimer);clearTimeout(hintTimer)}
- cells.forEach((c,i)=>c.onclick=()=>{
-  if(over)return
-  if(!busy&&!(cpu()&&turn==='O'))place(i)
+ cells.forEach((c,i)=>c.onclick=()=>{if(!over&&!busy&&!(cpu()&&turn==='O'))place(i)})
+ cellBox.onkeydown=e=>{
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-3,ArrowDown:3}[e.key],i=cells.indexOf(e.target)
+  if(!step||i<0)return
+  e.preventDefault()
+  if(Math.abs(step)===3?cells[i+step]:Math.floor((i+step)/3)===Math.floor(i/3))cells[i+step].focus()
+ }
+ all('[data-play]').forEach(e=>e.onclick=()=>{
+  const v=e.dataset.play,mode=v==='duo'?'duo':'cpu',diff=v==='duo'?store.diff:+v[3]
+  if(store.mode===mode&&store.diff===diff)return
+  store.mode=mode;store.diff=diff;save();startRound()
  })
- all('.home-link').forEach(e=>e.onclick=home)
- find('nav .on').onclick=()=>root.scrollTo({top:0,behavior:'smooth'})
- all('.lb').forEach(e=>e.onclick=statsDialog)
- find('.prof').onclick=profileDialog
- find('.set').onclick=settingsDialog
- all('.coins button').forEach(e=>e.onclick=coinsDialog)
- all('[data-mode]').forEach(e=>e.onclick=()=>{if(store.mode!==e.dataset.mode){store.mode=e.dataset.mode;save();startRound()}})
- all('[data-diff]').forEach(e=>e.onclick=()=>{if(store.diff!==+e.dataset.diff){store.diff=+e.dataset.diff;save();startRound()}})
- sel.onchange=()=>{const v=sel.value;store.mode=v==='duo'?'duo':'cpu';if(v!=='duo')store.diff=+v[3];save();startRound()}
-
+ find('.records').onclick=statsSheet
+ find('.set').onclick=settingsSheet
  find('.new').onclick=()=>{if(!over&&b.some(Boolean))store.round++;startRound()}
  find('.hb').onclick=hint
  startRound()
 }
+// Achievements in a statistics sheet: [icon, name, what to do, unlocked].
+const awardList=items=>'<ul class="gwp-awards">'+items.map(([icon,name,text,on])=>`<li${on?' class="on"':''}><i>${gwpIcon(on?icon:'lock')}</i><span><b>${name}</b><small>${text}</small></span></li>`).join('')+'</ul>'
 function arcadeBest(label,value){
  return `<div class="personal"><button class="ic ach" aria-label="Stats and achievements">🏆</button><div>${label}<strong>${value}</strong></div>
   <button class="ic help" aria-label="Game information"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></button></div>`
