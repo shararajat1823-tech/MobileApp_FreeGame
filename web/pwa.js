@@ -218,6 +218,11 @@
       slot.hidden = status && !('serviceWorker' in navigator && window.isSecureContext);
       if (slot.hidden) return;
       const existing = slot.firstElementChild;
+      // Activation can fire several events between touchstart and click.
+      // Preserve the enabled update button so the tap reaches its handler.
+      if (status && (updateReady || registration?.waiting) &&
+          existing?.classList.contains('gwp-update') &&
+          existing.querySelector('button:enabled')?.textContent === 'Update App') return;
       if (!status && existing && !existing.classList.contains('gwp-update') &&
           existing.classList.contains('gwp-hint') === hint) return;
       slot.setAttribute('aria-live','polite');
