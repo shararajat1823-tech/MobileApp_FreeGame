@@ -1135,6 +1135,8 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #gwp-result:has(.gwr-share) .gwr-note{text-wrap:balance}
 @media(max-height:620px) and (min-height:431px){#gwp-result:has(.gwr-share) .gwr-actions{grid-template-columns:1fr 1fr}#gwp-result:has(.gwr-share) .primary-result{grid-column:1/-1}}
 @media(max-height:430px){#gwp-result:has(.gwr-share) .gwr-actions{grid-template-columns:1.4fr 1fr 1fr}}
+/* On a low screen the sheet scrolls and its main button stays in view. */
+:is(#ttt,#rx,#tc) .gwp-sheet .close{position:sticky;bottom:0;z-index:1;box-shadow:inset 0 1px 0 #ffffff66,0 3px 0 var(--gwp-deep),0 0 0 7px var(--gwp-surface),0 40px 0 7px var(--gwp-surface)}
 /* The three ways out of a pause, side by side. */
 .gwp-exits .gwp-btn{flex-direction:column;gap:5px;min-height:62px;padding:6px 2px;font-size:13px}
 .gwp-awards{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none;text-align:left}
@@ -1192,7 +1194,7 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 @media(max-height:600px){#ttt .side svg{width:32px;height:32px}#ttt .side b{font-size:24px}#ttt .vs>.side{padding-block:4px}}
 @media(orientation:landscape) and (max-height:520px){#ttt .gwp-wide{grid-template-columns:minmax(0,1fr) minmax(264px,42%)}}
 @media(max-width:350px),(orientation:landscape) and (max-height:520px){
- #ttt .pick button{font-size:13px;padding-inline:2px}#ttt .vs>.side{gap:5px;padding-inline:6px}#ttt .side svg{width:25px;height:25px}#ttt .side small{font-size:13px}
+ #ttt .pick{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr)}#ttt .pick button{font-size:13px;padding-inline:2px}#ttt .vs>.side{gap:5px;padding-inline:6px}#ttt .side svg{width:25px;height:25px}#ttt .side small{font-size:13px}
 }
 @media(max-height:360px){#gwp-result .tic-marks{display:none}}
 @media(min-height:361px){#gwp-result .gwr-mark.tic-marks{display:flex}}
@@ -1359,7 +1361,7 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #tc .toast{top:auto;bottom:34px}
 
 /* Sheets and result */
-#tc .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:9px 16px;margin:0 0 14px;padding:0;list-style:none;text-align:left;font-size:14px;line-height:1.25}
+#tc .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:9px 16px;margin:14px 0;padding:0;list-style:none;text-align:left;font-size:14px;line-height:1.25}
 #tc .guide li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;min-height:38px}
 #tc .guide svg{height:38px}
 #tc .guide b{display:block;font-size:15px;font-weight:900}
@@ -1367,7 +1369,7 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #tc h3{margin:20px 0 0;font:900 17px var(--gwp-font);text-align:left}
 #tc .note{margin-top:8px;font-size:14px;text-align:left}
 @media(max-width:350px){#gwp-result[data-game=tap] .gwr-stat svg{display:none}#tc .gwp-table{font-size:13px}#tc .gwp-table :is(th,td){padding-inline:2px}#tc .gwp-table th{font-size:12px}}
-@media(max-height:600px){#tc .mode{min-height:46px;gap:1px}#tc .mode svg.gwp-i{width:18px;height:18px}#tc .gwp-controls{gap:8px}}
+@media(max-height:600px){#tc .guide{gap:4px 16px}#tc .mode{min-height:46px;gap:1px}#tc .mode svg.gwp-i{width:18px;height:18px}#tc .gwp-controls{gap:8px}}
 @media(min-width:900px) and (min-height:521px),(orientation:landscape) and (max-height:520px){
  #tc .play.gwp-wide{grid-template-columns:minmax(0,1fr) minmax(196px,25%)}
  #tc .hud{grid-auto-flow:row}
@@ -1379,9 +1381,10 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
  #tc .hud>div{flex-direction:row;gap:14px;padding-block:14px;text-align:left}
  #tc .hud b{font-size:30px}#tc .hud .hearts{height:34px}#tc .hearts svg{width:28px;height:28px}
 }
-@media(orientation:landscape) and (max-height:520px){#tc .menu.gwp-wide{grid-template-columns:minmax(0,1fr) minmax(262px,43%)}}
+@media(orientation:landscape) and (max-height:520px){#tc .menu.gwp-wide{grid-template-columns:minmax(0,1fr) minmax(262px,43%)}#tc .play h1{margin:0;font-size:20px}}
 @media(orientation:landscape) and (max-width:700px){#tc h1{margin:0;font-size:18px}#tc .mode{padding-inline:0;font-size:12px}#tc .about p{font-size:14px}}
 @media(max-height:430px){#gwp-result[data-game=tap] .gwr-stats{grid:auto/repeat(3,minmax(0,1fr))}}
+@media(max-height:360px){#gwp-result[data-game=tap] .gwr-badge{position:absolute;left:62px;top:12px;margin:0}#gwp-result[data-game=tap] .gwr-stat{padding:4px}#gwp-result[data-game=tap] .gwr-stat dd{margin:0;font-size:19px}}
 @media(prefers-reduced-motion:no-preference){
  #tc .tg svg{animation:tcRise .2s var(--gwp-spring)}
  #tc .tg.gone svg{animation:tcFade .16s ease-in}
@@ -4186,7 +4189,7 @@ function tap(){
  function pause(){
   if(view!=='play'||!run||run.paused||run.state==='over')return
   run.paused=true;run.pausedAt=performance.now()
-  sheet(`<h2 id="tc-dlg">Paused</h2>${guide(run.mode)}${pauseExits}`,gwpIcon('play')+'Resume')
+  sheet(`<h2 id="tc-dlg">Paused</h2>${pauseExits}${guide(run.mode)}`,gwpIcon('play')+'Resume')
   dialog.querySelector('.close').onclick=resume
   dialog.oncancel=e=>{e.preventDefault();resume()}
   dialog.querySelector('.restart').onclick=startRun
