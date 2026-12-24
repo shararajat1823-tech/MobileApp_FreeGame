@@ -984,7 +984,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await opening.count(),0,'Leaving during the opening removes it')
   console.log('All 12 animated intros, music, timers, skip, replay, mute and reduced motion passed')
   // One theme and one sound choice cover the hub and every game.
-  await page.evaluate(()=>localStorage.clear())
+  await page.evaluate(()=>{localStorage.clear();gwpPrefs.setTheme('dark')})
   await page.getByRole('button',{name:'Use light theme'}).tap()
   await page.evaluate(()=>play(3))
   await opening.getByRole('button',{name:'Skip'}).tap()
