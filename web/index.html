@@ -1617,96 +1617,79 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 @keyframes tcStar{from{transform:scale(0) rotate(-40deg)}}
 
 /* === Snake 3D === */
-#snake{--f:"Avenir Next",system-ui,sans-serif;--jade:#0a553b;--line:#c9e4d4;
- --panel:white;--control:#f6fbf8;--tint:#e5f5ea;--caption:#436756;--accent:#168059;--button-ink:white;--best:#815507;
- position:fixed;inset:0;background:#f0f7f2;color:#103f30;text-align:center;font-family:var(--f);color-scheme:light;
- padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
- touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
-#snake[data-theme=dark]{color-scheme:dark;background:#081913;color:#edfff5;--jade:#84ebae;--line:#315c4a;--panel:#0b211a;
- --control:#16372d;--tint:#214b3d;--caption:#acd4c1;--accent:#66de9e;--button-ink:#062519;--best:#ffcf67}
+/* Snake 3D: a lawn after rain. The board fills the phone while playing and is a framed bed everywhere else. */
+#snake{overflow:hidden;touch-action:none}
 #snake:focus{outline:none}
-#snake section{display:flex;flex-direction:column;height:100%;max-width:min(100%,max(320px,63dvh));margin:auto;background:var(--panel)}
-#snake header{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;gap:4px;flex:none}
-#snake h1{display:flex;gap:7px;align-items:center;margin:0;font:800 26px var(--f);letter-spacing:-1px;color:var(--jade)}
-#snake h1 b{background:var(--tint);color:var(--jade);border-radius:7px;padding:3px 6px;font:800 13px var(--f);letter-spacing:0}
-#snake .tools{display:flex;gap:5px}
-#snake button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border-radius:15px;
- border:1px solid var(--line);color:inherit;background:var(--control);font:700 15px var(--f);box-shadow:0 2px #1735240d}
-#snake .icon{flex:none;width:44px;padding:0;border:0;border-radius:50%;background:var(--tint);box-shadow:none}
-#snake button:active{transform:translateY(1px);filter:brightness(.96)}
-#snake button:disabled{opacity:.48}
-#snake svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-#snake .hud{display:flex;flex:1;justify-content:space-evenly;min-width:0;gap:4px}
-#snake .pill{display:flex;align-items:center;gap:6px;text-align:left}
-#snake .pill i{font-style:normal;font-size:18px}
-#snake .hud small{margin:0}
-#snake .hud:has(.time:not([hidden])) i{display:none}
-#snake small{display:block;text-transform:uppercase;color:var(--caption);font:750 11px/1.2 var(--f);letter-spacing:1.05px}
-#snake .pill strong{display:block;font:800 21px/1.05 var(--f);font-variant-numeric:tabular-nums}
-#snake .time.low strong{color:#ee5160}
-#snake .stage{position:relative;flex:1;min-height:0;overflow:hidden;border-block:2px solid var(--line)}
+#snake .stage{position:relative;width:min(100cqw,115cqh);height:100cqh;border-radius:var(--gwp-r-l);overflow:hidden;background:var(--gwp-raised);box-shadow:0 0 0 1px var(--gwp-line),0 18px 36px -18px var(--gwp-shade)}
 #snake canvas{position:absolute;inset:0}
 #snake .camera{position:absolute;inset:0;transform-origin:0 0}
 #snake .camera[style]+.veil{visibility:hidden}
-#snake .veil{position:absolute;inset:0;display:grid;place-items:end center;padding:0 12px 7%;pointer-events:none}
-#snake .hint{display:flex;align-items:center;gap:9px;padding:11px 18px;border-radius:24px;color:white;background:#093c2deb;font-weight:700;font-size:15px;box-shadow:0 4px 12px #0b382b24}
-#snake .hint small{margin-top:4px;color:#cdedda}
-#snake .hint i{font-style:normal;font-size:20px}
-#snake .veil.card{place-items:center;padding:0;pointer-events:auto;background:#09281a5c;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-#snake .paused{display:grid;gap:12px;width:min(85%,270px);padding:22px;border-radius:24px;background:var(--panel);box-shadow:0 18px 40px #0d211f42}
-#snake .paused b{font-size:24px}
-#snake .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-#snake .primary,#snake .go{background:var(--jade);border:0;box-shadow:0 3px #003823;color:var(--button-ink);font-size:18px}
-#snake .primary svg,#snake .go svg{fill:currentColor;stroke:none}
-#snake .setup{display:grid;gap:8px;padding:12px 16px 16px;text-align:left}
-#snake .modes,#snake .speeds{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-#snake .speeds{grid-template-columns:repeat(3,1fr)}
-#snake .modes button{flex-direction:column;gap:4px;min-height:57px;padding:4px;font-size:13px}
-#snake .speeds button{padding:0 4px;font-size:14px}
-#snake .setup i{font-size:18px;font-style:normal;line-height:1}
-#snake .on:not([data-skin]),#snake .arrows[aria-pressed=true]{background:var(--tint);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--jade)}
-#snake .about{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 8px;margin:0;min-height:22px;font-size:13px;color:var(--caption);font-weight:600}
-#snake .about b{color:var(--best)}
-#snake .skins{display:flex;justify-content:space-between;padding:3px 5px 7px}
-#snake .skins button{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--panel);background:var(--c);box-shadow:0 0 0 1px var(--line)}
-#snake .skins .rainbow{background:conic-gradient(#ff5a5f,#ffb547,#ffe14d,#5fd068,#4ab8ff,#8b5cf6,#ff5ad2,#ff5a5f)}
-#snake .skins .on{box-shadow:0 0 0 3px var(--accent);transform:scale(1.06)}
-#snake .setup .row{grid-template-columns:auto 1fr}
-#snake .pad{display:flex;gap:9px;padding:6px 12px;justify-content:center}
-#snake .pad button{width:min(20%,68px)}
-#snake .pad .l{order:-1}
-#snake .pad .r{order:1}
-#snake[data-state=menu] :is(.hud,.pause,.pad),#snake:not([data-state=menu]) :is(h1,.setup),#snake:not(.with-pad) .pad,#snake .pill[hidden]{display:none}
-@media(max-width:415px){
- #snake header{padding-inline:6px}
- #snake .tools{gap:2px}
- #snake .pill{gap:3px}
- #snake .pill strong{font-size:18px}
+#snake .gwp-icon:disabled{opacity:.45}
+#snake[data-state=menu] :is(.hud,.pause,.pad),#snake:not([data-state=menu]) .setup,#snake:not(.with-pad) .pad,#snake:not([data-state=menu],.with-pad) .dock,#snake .pill[hidden]{display:none}
+
+/* Settings: one row per topic. */
+#snake .setup{display:grid;gap:10px}
+#snake .modes button{flex-direction:column;gap:3px;min-height:58px}
+#snake .about{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;font-size:14px}
+#snake .about b{display:flex;align-items:center;gap:5px;color:var(--gwp-ink)}
+#snake .about svg{width:16px;height:16px;color:var(--gwp-gold)}
+#snake .skins{display:flex;justify-content:space-between}
+#snake .skins button{position:relative;width:48px;height:46px;padding:0;background:none}
+#snake .skins button::before{content:"";position:absolute;inset:6px 7px;border-radius:50%;box-shadow:inset 0 -3px 5px #0004,0 2px 4px var(--gwp-shade);
+ background:radial-gradient(circle at 34% 26%,#ffffffb0,#fff0 42%),repeating-linear-gradient(45deg,#0002 0 1.5px,#0000 1.5px 6px),repeating-linear-gradient(-45deg,#0002 0 1.5px,#0000 1.5px 6px),var(--c)}
+#snake .skins .on::after{content:"";position:absolute;inset:1px 2px;border:3px solid var(--gwp-text);border-radius:50%}
+#snake .setup .gwp-row{grid-template-columns:auto 1fr;grid-auto-flow:row}
+#snake .arrows{min-height:54px;padding-inline:14px}
+#snake .arrows[aria-pressed=true]{color:var(--gwp-text);box-shadow:inset 0 0 0 2px var(--gwp-text)}
+#snake .go svg,#snake .resume svg{fill:currentColor}
+
+/* On the board: how to start, and the pause card. */
+#snake .veil{position:absolute;inset:0;display:grid;place-items:end center;padding:0 12px max(24px,7%);pointer-events:none}
+#snake .hint{display:flex;align-items:center;gap:12px;padding:10px 20px 10px 16px;border-radius:22px;background:var(--gwp-ink);color:var(--gwp-bg);font-weight:800;text-align:left;box-shadow:0 8px 22px var(--gwp-shade)}
+#snake .hint small{color:inherit;font-size:13px}
+#snake .veil.card{place-items:center;padding:12px;pointer-events:auto;background:#04140c80}
+#snake .paused{display:grid;gap:10px;width:min(100%,290px);padding:20px;border-radius:var(--gwp-r-l);background:var(--gwp-surface);box-shadow:0 20px 50px #0007}
+#snake .paused h2{margin:0 0 4px;font:900 23px/1.15 var(--gwp-font)}
+
+/* Score line. On an upright phone it takes the title's place, so the board gets the rest of the screen. */
+#snake .bite{position:static;width:27px;height:27px;flex:none}
+#snake .time.low b{color:var(--gwp-bad)}
+@media not all and (min-width:900px) and (min-height:521px){@media not all and (orientation:landscape) and (max-height:520px){
+ #snake:not([data-state=menu]){padding:calc(10px + env(safe-area-inset-top)) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ #snake:not([data-state=menu]) .gwp-head{padding-inline:16px 12px;gap:6px}
+ #snake:not([data-state=menu]) h1{visibility:hidden}
+ #snake .hud{position:absolute;left:68px;top:0;height:44px;width:auto;grid-auto-columns:auto;gap:16px}
+ #snake .hud:has(.time:not([hidden])) .bite{display:none}
+ #snake .hud>div{padding:0;border:0;background:none}
+ #snake .hud>div:not(:first-child) svg{display:none}
+ #snake[data-state=play] .theme{display:none}
+ #snake .pad{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding:0 12px 12px}
+ #snake .pad button{min-height:58px}
+ #snake .pad .l{order:-1}
+ #snake .pad .r{order:1}
+ #snake:not([data-state=menu]) .stage{width:100cqw;border-radius:0}
+}}
+@media(max-width:370px){#snake .hud{left:62px;gap:12px}#snake .hud .bite,#snake:not([data-state=play]) .time:not([hidden])+.top{display:none}#snake .modes svg{display:none}#snake .modes button{min-height:44px}#snake .about{font-size:13px}#snake .setup{gap:8px}}
+@media(min-width:600px) and (min-height:700px) and (max-width:899px){#snake:not([data-state=menu]){padding-bottom:calc(16px + env(safe-area-inset-bottom))}#snake:not([data-state=menu]) .stage{width:min(100cqw,68.7cqh);border-radius:var(--gwp-r-l)}}
+
+/* Board on the left, everything else beside it. */
+@media(min-width:900px) and (min-height:521px),(orientation:landscape) and (max-height:520px){
+ #snake:not([data-state=menu]) .stage{width:min(100cqw,84.6cqh)}
+ #snake .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #snake .pad button{min-height:56px}
+ #snake .pad .u{grid-area:1/2}
+ #snake .pad .l{grid-area:2/1}
+ #snake .pad .d{grid-area:2/2}
+ #snake .pad .r{grid-area:2/3}
 }
-@media(max-width:380px){
- #snake header{padding-inline:5px}
- #snake .pill i{display:none}
- #snake .pill small{font-size:10px;letter-spacing:.4px}
-}
-@media(max-height:690px){
- #snake .setup{gap:5px;padding:8px 12px 10px}
- #snake .skins button{height:30px;width:30px}
- #snake .modes button{min-height:44px;flex-direction:row}
- #snake .modes i{display:none}
- #snake .about{font-size:12px}
-}
-@media(orientation:landscape) and (min-width:540px){
- #snake[data-state=menu] section{display:grid;grid-template-columns:1fr min(48%,420px);grid-template-rows:auto 1fr;max-width:1050px}
- #snake[data-state=menu] .stage{grid-area:1/1/3/2}
- #snake .dock{overflow:auto;touch-action:pan-y}
- #snake[data-state=menu]{touch-action:pan-y}
- #snake .setup{padding-top:1px}
- #snake:not([data-state=menu]) section{max-width:max(310px,56dvh)}
-}
-@media(min-width:760px) and (min-height:600px){#snake:not([data-state=menu]) section{max-width:min(85vw,73dvh)}}
-#snake header{padding-left:12px}
-#snake .stage{box-shadow:inset 0 0 0 1px #abfedb33}
-#snake button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
+@media(min-width:900px) and (min-height:521px){#snake:not([data-state=menu]) .stage{width:min(100cqw,78.6cqh)}}
+@media(orientation:landscape) and (max-height:520px){#snake .gwp-shell{grid-template-columns:minmax(0,1fr) minmax(0,min(350px,52%))}#snake .setup{gap:8px}#snake .modes button{flex-direction:row;min-height:44px}#snake .modes svg{display:none}#snake .arrows{min-height:48px}}
+@media(orientation:landscape) and (max-height:350px){#snake{padding-block:6px}#snake .gwp-shell{row-gap:4px}#snake .setup{gap:4px}#snake .gwp-seg{padding:1px}#snake .about{font-size:12px}#snake .setup .gwp-btn{min-height:44px}#snake h1{font-size:20px}#snake .paused{padding:14px}#snake :is(.paused .gwp-row,.hint) svg{display:none}}
+/* The snake's portrait on the result card, with a medal for a new record. */
+#gwp-result[data-game=snake] .gwr-emblem{width:auto;aspect-ratio:1;height:clamp(80px,15dvh,124px)}
+#gwp-result[data-game=snake] .gwr-emblem.record::after{content:none}
+#gwp-result .medal{position:absolute;right:-8px;bottom:-4px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffd25e;color:#3a2600;border:3px solid var(--gwp-surface)}
+#gwp-result .medal svg{width:20px;height:20px}
 
 /* === Brick Breaker === */
 #bb{--page:#101126;--arena:#17183C;--cardc:#24254A;--txt:#F8FAFF;--mut:#B9BBD7;--acc:#8B6DF5;--mint:#55E5C0;--pink:#FB618D;--gold:#FFC557;
@@ -4522,15 +4505,20 @@ function snake(){
  const HEAD_Y=.48,LIFT=.14,NECK=1.5,DS=.105,SA=.075,SB=Math.PI/17,PERIOD=1.5
  let ROWS,ROCKS
  const DIRS=[[0,-1],[1,0],[0,1],[-1,0]]
- const MODES=[['Classic','🍎','Hit an edge and the run is over'],['Zen','🌀','No edges: slip through to the other side'],
-  ['Time','⏱️','60 seconds. Golden apples add 5 more'],['Rocks','🪨','Steer around the board blocks']]
- const SPEEDS=[['Slow','🐢',190,128],['Normal','🐍',148,92],['Fast','⚡',112,72]]
+ const MODES=[['Classic','apple','Hit an edge and the run is over'],['Zen','loop','No edges: slip through to the other side'],
+  ['Time','time','60 seconds. Golden apples add 5 more'],['Rocks','rock','Steer around the board blocks']]
+ const SPEEDS=[['Slow','slow',190,128],['Normal','normal',148,92],['Fast','fast',112,72]]
  const SKINS=[['Emerald Viper','#54a928'],['Blue','#4a7cf0'],['Violet','#8b5cf6'],['Amber','#f59e0b'],['Pink','#ec4899'],['Rainbow','']]
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches
- const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
- const ICON={back:'M20 12H4m7-7-7 7 7 7',pause:'M8 5v14M16 5v14',play:'M7 4.6v14.8L19 12Z',
-  up:'m6 15 6-6 6 6',right:'m9 6 6 6-6 6',down:'m6 9 6 6 6-6',left:'m15 6-6 6 6 6'}
+ const ICON={up:'m6 15 6-6 6 6',right:'m9 6 6 6-6 6',down:'m6 9 6 6 6-6',left:'m15 6-6 6 6 6',
+  slow:'m9 6 6 6-6 6',normal:'m5 6 6 6-6 6m8-12 6 6-6 6',fast:'m2 6 6 6-6 6M9 6l6 6-6 6m7-12 6 6-6 6',
+  apple:'M12 8C9 5 4 7 4 13c0 4 3 8 5.500 8 1 0 1.500-.6 2.500-.6s1.500.6 2.500.6c2.500 0 5.500-4 5.500-8 0-6-5-8-8-5ZM12 8q0-3 3-5',
+  loop:'M12 12C10 9 8.500 8 6.500 8a4 4 0 0 0 0 8c2 0 3.500-1 5.500-4s3.500-4 5.500-4a4 4 0 0 1 0 8c-2 0-3.500-1-5.500-4Z',
+  rock:'M5 19 2.500 13 7 6l7-2 6 5 1.500 7-3 3ZM7 6l4 6 9-3m-9 3-1 7',
+  pad:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z',swipe:'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3'}
+ const icon=id=>ICON[id]?'<svg class="gwp-i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICON[id]+'"/></svg>':gwpIcon(id)
+ const choice=(topic,list)=>list.map(([n,i],k)=>`<button type="button" data-${topic}="${k}" aria-pressed="false">${icon(i)}${n}</button>`).join('')
 
  const cfg={v:2,mode:0,speed:1,skin:0,pad:false,muted:gwpPrefs.muted(),theme:gwpPrefs.theme(),best:[0,0,0,0]}
  let saved=null
@@ -4546,25 +4534,23 @@ function snake(){
  }else if(Number.isSafeInteger(records[current])&&records[current]>0)cfg.best[0]=records[current]
  function store(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch{}}
 
- main.innerHTML=`<div id="snake" tabindex="-1" data-state="menu"><section>
-<header><span class="gwp-back-slot" aria-hidden="true"></span><h1>Snake<b>3D</b></h1>
-<div class="hud"><div class="pill"><i>🍎</i><div><small>Score</small><strong class="score" aria-live="polite">0</strong></div></div>
-<div class="pill time"><i>⏱️</i><div><small>Time</small><strong>60</strong></div></div>
-<div class="pill"><i>🏆</i><div><small>Best</small><strong class="best">0</strong></div></div></div>
-<div class="tools"><button class="icon theme"></button><button class="icon sound"></button><button class="icon pause" aria-label="Pause">${svg(ICON.pause)}</button></div></header>
-<div class="stage"><div class="camera"><canvas class="bg" aria-hidden="true"></canvas><canvas class="game" role="img" aria-label="Snake board"></canvas></div><div class="veil"></div></div>
-<div class="dock"><div class="setup"><small>Mode</small>
-<div class="modes">${MODES.map(([n,e],i)=>`<button data-mode="${i}" aria-pressed="false"><i>${e}</i>${n}</button>`).join('')}</div>
-<p class="about"></p><small>Speed</small>
-<div class="speeds">${SPEEDS.map(([n,e],i)=>`<button data-speed="${i}" aria-pressed="false"><i>${e}</i>${n}</button>`).join('')}</div>
-<small>Snake</small><div class="skins">${SKINS.map(([n,c],i)=>`<button data-skin="${i}" aria-label="${n} snake" aria-pressed="false"${c?` style="--c:${c}"`:' class="rainbow"'}></button>`).join('')}</div>
-<div class="row"><button class="arrows" aria-pressed="false" aria-label="Show arrow pad">Arrow pad</button><button class="go">${svg(ICON.play)}Play</button></div></div>
-<div class="pad">${['up','left','right','down'].map(d=>`<button class="${d[0]}" data-dir="${['up','right','down','left'].indexOf(d)}" aria-label="${d}">${svg(ICON[d])}</button>`).join('')}</div></div>
+ main.innerHTML=`<div id="snake" class="gwp-game" tabindex="-1" data-state="menu"><section class="gwp-shell gwp-wide">
+${gameHead('Snake 3D',headButton('theme','sun','Theme')+headButton('sound','sound','Sound')+headButton('pause','pause','Pause'))}
+<div class="gwp-stats hud"><div class="pill"><canvas class="bite" width="54" height="54" aria-hidden="true"></canvas><span><small>Score</small><b class="score" aria-live="polite">0</b></span></div>
+${statTile('pill time','time','Time',60)}${statTile('pill top','crown','Best',0)}</div>
+<div class="gwp-stage"><div class="stage"><div class="camera"><canvas class="bg" aria-hidden="true"></canvas><canvas class="game" role="img" aria-label="Snake board"></canvas></div><div class="veil"></div></div></div>
+<div class="gwp-controls dock"><div class="setup">
+<div class="gwp-seg modes" role="group" aria-label="Mode">${choice('mode',MODES)}</div>
+<p class="about" aria-live="polite"></p>
+<div class="gwp-seg speeds" role="group" aria-label="Speed">${choice('speed',SPEEDS)}</div>
+<div class="skins" role="group" aria-label="Snake skin">${SKINS.map(([n,c],i)=>`<button type="button" data-skin="${i}" aria-label="${n} snake" aria-pressed="false" style="--c:${c||'conic-gradient(#ff5a5f,#ffb547,#ffe14d,#5fd068,#4ab8ff,#8b5cf6,#ff5ad2,#ff5a5f)'}"></button>`).join('')}</div>
+<div class="gwp-row"><button class="gwp-btn arrows" aria-pressed="false" aria-label="Show arrow pad">${icon('pad')}Arrow pad</button><button class="gwp-btn primary go">${icon('play')}Play</button></div></div>
+<div class="pad">${['up','left','right','down'].map(d=>`<button class="gwp-btn ${d[0]}" data-dir="${['up','right','down','left'].indexOf(d)}" aria-label="${d}">${icon(d)}</button>`).join('')}</div></div>
 </section></div>`
 
  const root=main.firstChild,$=s=>root.querySelector(s)
  const stage=$('.stage'),camera=$('.camera'),cv=$('.game'),veil=$('.veil'),soundBtn=$('.sound'),pauseBtn=$('.pause')
- const scoreEl=$('.score'),bestEl=$('.best'),timePill=$('.time'),timeEl=$('.time strong'),about=$('.about')
+ const scoreEl=$('.score'),bestEl=$('.top b'),timePill=$('.time'),timeEl=$('.time b'),about=$('.about')
  const ctx=cv.getContext('2d'),bgc=$('.bg'),bctx=bgc.getContext('2d')
  const shade=document.createElement('canvas'),sctx=shade.getContext('2d'),cache=new Map()
  let W=1,H=1,dpr=1,kMid=1,size=48,TPX=40,shx=0,shy=0,fitKey=''
@@ -4584,13 +4570,35 @@ function snake(){
   dropCache()
   // Integer edges keep neighbouring tiles flush at fractional device pixel ratios.
   const dark=cfg.theme==='dark'
-  bctx.fillStyle=dark?'#173c32':'#f5fbf5';bctx.fillRect(0,0,bgc.width,bgc.height)
-  bctx.fillStyle=dark?'#103128':'#deefdf'
+  bctx.fillStyle=dark?'#184433':'#eaf7e2';bctx.fillRect(0,0,bgc.width,bgc.height)
+  bctx.fillStyle=dark?'#123829':'#d9efd0'
   for(let z=0;z<ROWS;z++)for(let x=z%2;x<COLS;x+=2){
    const l=Math.round(x*bgc.width/COLS),t=Math.round(z*bgc.height/ROWS)
    bctx.fillRect(l,t,Math.round((x+1)*bgc.width/COLS)-l,Math.round((z+1)*bgc.height/ROWS)-t)
   }
+  lawn(bctx,dark)
   if(body)render()
+ }
+ // Clover, blades of grass and rain drops, tone on tone, so that fruit stays the only bright thing on the lawn.
+ function lawn(g,dark){
+  const u=kMid*dpr,leaf=dark?'#1f543e':'#c3e2b6'
+  g.lineCap='round'
+  for(let z=0;z<ROWS;z++)for(let x=0;x<COLS;x++){
+   const h=hash(x*7+3,z*13+5),px=(x+.25+.5*hash(z,x+9))*bgc.width/COLS,py=(z+.28+.46*hash(x+4,z))*bgc.height/ROWS
+   if(!x&&!z||h>.42)continue
+   if(h<.09){
+    g.fillStyle=leaf
+    for(let i=0;i<3;i++){const a=h*70+i*2.1;g.beginPath();g.arc(px+Math.cos(a)*u*.085,py+Math.sin(a)*u*.085,u*.082,0,7);g.fill()}
+   }else if(h<.23){
+    g.strokeStyle=leaf;g.lineWidth=u*.045
+    for(const k of [-1,0,1]){g.beginPath();g.moveTo(px+k*u*.05,py+u*.1);g.quadraticCurveTo(px+k*u*.06,py,px+k*u*.14,py-u*(k?.09:.15));g.stroke()}
+   }else for(let i=0;i<(h<.3?2:1);i++){
+    const r=u*(.075-.035*i),X=px+i*u*(.13+.1*hash(x,z)),Y=py-i*u*(.15*hash(z,x)-.02)
+    g.fillStyle=dark?'#0b2a1e90':'#8fbf9a80';g.beginPath();g.arc(X+r*.2,Y+r*.35,r*1.08,0,7);g.fill()
+    g.fillStyle=dark?'#4f907590':'#f6fffa';g.beginPath();g.arc(X,Y,r,0,7);g.fill()
+    g.fillStyle='#fff';g.beginPath();g.arc(X-r*.32,Y-r*.35,r*.3,0,7);g.fill()
+   }
+  }
  }
  const INK2='#372f25'
  function dropCache(){for(const v of cache.values()){const c=v.c||v;c.width=c.height=0}cache.clear()}
@@ -4599,13 +4607,13 @@ function snake(){
  function path(g,pts){g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1])}
  const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]}
  // Draw each fruit once at display density. Coordinates use a 100-unit square.
- const fruits={apple:'🍎',orange:'🍊',strawberry:'🍓',grapes:'🍇',mango:'🥭',cherries:'🍒',watermelon:'🍉'}
- let bag=[]
+ const fruits=['apple','orange','strawberry','grapes','mango','cherries','watermelon']
+ let bag=[],bite,biteShown
  function nextFruit(){
-  if(!bag.length)bag=Object.keys(fruits)
+  if(!bag.length)bag=[...fruits]
   const kind=pick(bag.length>1?bag.filter(k=>k!==food?.type):bag)
   bag.splice(bag.indexOf(kind),1)
-  $('.pill i').textContent=fruits[kind]
+  bite=kind
   cv.setAttribute('aria-label','Snake board, fruit: '+kind)
   return kind
  }
@@ -4738,21 +4746,22 @@ function snake(){
   return range(COLS*ROWS).filter(i=>!used.has(i))
  }
  function ready(preview=state==='menu'){
-  const area=root.querySelector('section')
-  const playable=area.clientHeight-58-(cfg.pad?56:0)
-  ROWS=preview?11:Math.max(13,Math.min(24,Math.round(COLS*playable/Math.max(1,area.clientWidth))))
+  // Measure the board in the layout of the coming state, so that its cells are square there.
+  root.dataset.state=preview?'menu':'ready'
+  const tall=COLS*stage.clientHeight/Math.max(1,stage.clientWidth)
+  ROWS=preview?Math.max(11,Math.min(15,Math.round(tall))):Math.max(13,Math.min(24,Math.round(tall)))
   const far=ROWS-3,mid=ROWS>>1
   ROCKS=[[2,2],[3,2],[7,2],[8,2],[2,far],[3,far],[7,far],[8,far],[5,4],[5,ROWS-5]].map(([x,z])=>z*COLS+x)
   // Open with a longer S-shaped demonstration. A scored round still starts at length three.
-  const startRow=preview?1:mid
-  body=[4,3,2].map(x=>startRow*COLS+x)
+  const startRow=preview?(ROWS-9)>>1:mid
+  body=[4,3,2].map(x=>startRow*COLS+x+preview)
   if(preview){
    for(const [dx,dy,count] of [[-1,0,1],[0,1,4],[1,0,5],[0,1,4],[-1,0,4]]){
     for(let i=0;i<count;i++)body.push(body[body.length-1]+dy*COLS+dx)
    }
   }
   dir=moved=1;queue=[];prevTail=null;acc=0;prog=1;ticks=0;crashed=false
-  food={cell:startRow*COLS+8,born:time,type:nextFruit()};golden=null;score=bites=combo=lastEat=0;timeLeft=60000;stepMs=speed()
+  food={cell:startRow*COLS+8+preview,born:time,type:nextFruit()};golden=null;score=bites=combo=lastEat=0;timeLeft=60000;stepMs=speed()
   bulges=[];eating=[];headAng=0;shownSec=-1;demoOn=false;tongueAt=time+.25
   scoreEl.textContent=0;bestEl.textContent=cfg.best[cfg.mode];timeEl.textContent=60
   timePill.hidden=cfg.mode!==2;timePill.classList.remove('low')
@@ -4791,14 +4800,14 @@ function snake(){
   try{localStorage.miniPlay=JSON.stringify(records)}catch{}
   store();bestEl.textContent=cfg.best[cfg.mode]
   const title=isBest?'New high score!':kind==='time'?"Time's up!":kind==='win'?'Board cleared!':'Game over'
-  const result=showGameResult({game:'snake',title,stats:[['trophy','Score',score],['bars','Best',cfg.best[cfg.mode]]],
+  const result=showGameResult({game:'snake',title,won:kind==='win',stats:[['trophy','Score',score],['crown','Best',cfg.best[cfg.mode]]],
    primary:'Play again',onPrimary:()=>{ready();setState('ready')},onBack:home})
   const emblem=result.querySelector('.gwr-emblem')
-  if(isBest)emblem.classList.add('record')
+  if(isBest){emblem.classList.add('record');emblem.innerHTML='<span class="medal">'+icon('trophy')+'</span>'}
   const face=document.createElement('canvas'),k=90/dpr
   face.width=face.height=180
   drawHead(face.getContext('2d'),{wx:k*COLS/W,wz:(k+(HEAD_Y+.04)*kMid*.21)*ROWS/H,k,portrait:true})
-  emblem.append(face)
+  emblem.prepend(face)
   if(isBest||kind==='win')music.victory(result)
   else{stopMusic();sfx.over()}
  }
@@ -4844,12 +4853,12 @@ function snake(){
  function setState(s){
   state=s;root.dataset.state=s
   pauseBtn.disabled=s!=='play'&&s!=='pause'
-  pauseBtn.setAttribute('aria-label',s==='pause'?'Resume':'Pause');pauseBtn.innerHTML=svg(s==='pause'?ICON.play:ICON.pause)
+  pauseBtn.setAttribute('aria-label',s==='pause'?'Resume':'Pause');pauseBtn.innerHTML=icon(s==='pause'?'play':'pause')
   veil.className='veil'
-  if(s==='ready')veil.innerHTML=`<div class="hint"><i>${fine?'⌨️':'👆'}</i><span>${fine?'Press an arrow key to start':cfg.pad?'Swipe or tap an arrow to start':'Swipe to start'}<small>${MODES[cfg.mode][0]} · ${SPEEDS[cfg.speed][0]}</small></span></div>`
+  if(s==='ready')veil.innerHTML=`<div class="hint">${icon('swipe')}<span>${fine?'Press an arrow key to start':cfg.pad?'Swipe or tap an arrow':'Swipe to start'}<small>${MODES[cfg.mode][0]}, ${SPEEDS[cfg.speed][0].toLowerCase()} speed</small></span></div>`
   else if(s==='pause'){
    veil.className='veil card'
-   veil.innerHTML=`<div class="paused"><b>Paused</b><button class="primary resume">${svg(ICON.play)}Resume</button><div class="row"><button class="restart">Restart</button><button class="menu">Menu</button></div></div>`
+   veil.innerHTML=`<div class="paused"><h2>Paused</h2><button class="gwp-btn primary resume">${icon('play')}Resume</button><div class="gwp-row"><button class="gwp-btn restart">${icon('restart')}Restart</button><button class="gwp-btn menu">${icon('setup')}Menu</button></div></div>`
    veil.querySelector('.resume').onclick=resume
    veil.querySelector('.restart').onclick=()=>{ready();setState('ready')}
    veil.querySelector('.menu').onclick=toMenu
@@ -4863,17 +4872,17 @@ function snake(){
   root.querySelectorAll('[data-speed]').forEach(b=>{const on=+b.dataset.speed===cfg.speed;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})
   root.querySelectorAll('[data-skin]').forEach(b=>{const on=+b.dataset.skin===cfg.skin;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})
   const best=cfg.best[cfg.mode]
-  about.innerHTML=MODES[cfg.mode][2]+(best?`<b>🏆 Best ${best}</b>`:'')
+  about.innerHTML='<span>'+MODES[cfg.mode][2]+'</span>'+(best?'<b>'+icon('crown')+'Best '+best+'</b>':'')
  }
  function showTheme(){
   const b=$('.theme'),dark=cfg.theme==='dark'
   root.dataset.theme=cfg.theme
   b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')
-  b.innerHTML=svg(dark?'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5':'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z')
+  b.innerHTML=icon(dark?'sun':'moon')
  }
  function showSound(){
   soundBtn.setAttribute('aria-label',cfg.muted?'Turn on sound':'Mute sound')
-  soundBtn.innerHTML=svg('M11 4 5 9H2v6h3l6 5Z '+(cfg.muted?'M16 9l6 6m0-6-6 6':'M15 8q4 4 0 8M18 5q7 7 0 14'))
+  soundBtn.innerHTML=icon(cfg.muted?'mute':'sound')
  }
 
  const audio=()=>cfg.muted?null:gameAudio()
@@ -5131,7 +5140,7 @@ function snake(){
   g.textAlign='center';g.lineJoin='round'
   for(const tx of texts){
    g.globalAlpha=Math.max(0,Math.min(1,tx.life*1.6))
-   g.font=`900 ${Math.max(13,tx.k*.62)}px ui-rounded,system-ui,sans-serif`
+   g.font=`900 ${Math.max(13,tx.k*.62)}px Nunito,ui-rounded,system-ui,sans-serif`
    g.lineWidth=Math.max(2.5,tx.k*.13);g.strokeStyle='rgba(24,32,58,.6)';g.strokeText(tx.text,tx.x,tx.y);g.fillStyle=tx.color;g.fillText(tx.text,tx.x,tx.y)
   }
   g.globalAlpha=1
@@ -5284,6 +5293,10 @@ function snake(){
   if(!root.isConnected)return cleanup()
   raf=requestAnimationFrame(frame)
   const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now
+  if(bite!==biteShown){
+   biteShown=bite
+   const c=$('.bite'),g=c.getContext('2d');g.clearRect(0,0,54,54);g.drawImage(fruitSprite(bite),0,0,54,54)
+  }
   if(entrance)return
   time+=dt
   const demo=()=>state==='menu'&&!reduced,ms=()=>state==='menu'?DEMO_MS:stepMs
@@ -5355,9 +5368,11 @@ function snake(){
  window.addEventListener('keydown',onKey)
  const ro=new ResizeObserver(fit);ro.observe(stage);ro.observe(root)
  leaveGame=cleanup
- function cleanup(){cancelAnimationFrame(raf);window.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onHide);ro.disconnect()}
+ function cleanup(){cancelAnimationFrame(raf);window.removeEventListener('keydown',onKey);window.removeEventListener('gwp-theme',onTheme);document.removeEventListener('visibilitychange',onHide);ro.disconnect()}
 
- $('.theme').onclick=()=>{gwpPrefs.toggleTheme();cfg.theme=gwpPrefs.theme();showTheme();fit()}
+ $('.theme').onclick=()=>gwpPrefs.toggleTheme()
+ const onTheme=()=>{cfg.theme=gwpPrefs.theme();showTheme();fit()}
+ window.addEventListener('gwp-theme',onTheme)
  showTheme()
  showSound();opening()
  root.focus({preventScroll:true})
