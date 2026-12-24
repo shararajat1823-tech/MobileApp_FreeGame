@@ -5,7 +5,7 @@ const instrumented=raw
  // Hooks only in test-delivered source: invoke end states from the game's own closures.
  .replace(" showSound();opening()"," window.__snakeEnd=(v)=>{score=v;over('crash')};\n showSound();opening()")
  .replace(" fit();sync(true);raf=requestAnimationFrame(frame)"," window.__brickEnd=()=>{g.score=15600;g.level=8;g.streak=2;g.state='done';g.timer=1700;handle({type:'cleared',level:8})};window.__brickState=()=>({state:g.state,level:g.level,score:g.score});\n fit();sync(true);raf=requestAnimationFrame(frame)")
- .replace(" save()\n if(die){ludoDie(cube,die);resolveRoll()}"," window.__ludoEnd=()=>{pieces[turn]=[56,56,56,56];victory()};\n save()\n if(die){ludoDie(cube,die);resolveRoll()}");
+ .replace(" save()\n if(die){resolveRoll();ludoDie(cube,die)}"," window.__ludoEnd=()=>{pieces[turn]=[56,56,56,56];victory()};\n save()\n if(die){resolveRoll();ludoDie(cube,die)}");
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');if(url.pathname==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(instrumented);return}
   const filename=path.join(base,url.pathname);

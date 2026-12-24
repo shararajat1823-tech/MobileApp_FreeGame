@@ -463,7 +463,7 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 /* A friend who left the room. */
 #climb .player.gone{opacity:.7;filter:grayscale(1)}
 #climb .gone .position{font-size:15px;letter-spacing:0}
-#climb .board{position:relative;box-sizing:border-box;width:min(100cqw,85cqh);height:min(100cqh,178cqw);border:12px solid #c98d3c;border-image:var(--bamboo) 30 round;background:#d9a24a content-box;filter:drop-shadow(0 10px 14px var(--gwp-shade))}
+#climb .board{position:relative;box-sizing:border-box;width:min(100cqw,85cqh);height:min(100cqh,178cqw);border:12px solid #c98d3c;border-image:var(--bamboo) 30 round;background:#d9a24a content-box;box-shadow:0 10px 20px var(--gwp-shade)}
 #climb .track{position:relative;height:100%;overflow:hidden;box-shadow:inset 0 0 0 1px #6b4415}
 #climb .track canvas,#climb .climb-fallback{position:absolute;inset:0;width:100%;height:100%}
 #climb .track::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 3px 7px #3b230866}
@@ -7809,9 +7809,7 @@ function snakesAndLadders(net){
    surface.height=height;surface.painted=true
    try{head=drawLadderBoard(surface,routes).head}catch{fallbackClimbBoard(track,routes)}
   }
-  paintBoard()
   const resized=new ResizeObserver(paintBoard)
-  resized.observe(track)
   try{fx=find('.fx').getContext('2d')}catch{}
   const seats=find('.players'),turn=find('.turn'),secondsLeft=turn.lastChild,computer=()=>s.cpu&&s.turn===1
   let since=freshGame?null:performance.now(),over=false,busy=false,disposed=false
@@ -8136,6 +8134,9 @@ function snakesAndLadders(net){
   }
   pad.onclick=()=>{unlock();net?net.send():roll()}
   sync();save()
+  // The cards and the turn are in place, so the board has its final size and is painted once.
+  paintBoard()
+  resized.observe(track)
   if(s.die)roll(true)
   else {showDie(5);if(!net)ready()}
   if(freshGame&&net)music.intro(()=>{resume();ready()},{color:palette[a[0].color][1]})
@@ -8889,8 +8890,8 @@ function ludo(match,net){
 
  // Older saves can already have just one player still racing.
  if(mode&&order.length===players.length-1){order.push(turn);return victory()}
+ // A pending roll draws the seats before the die, because they give the die its colour.
  save()
- // Draw the seats first: they give the die its colour.
  if(die){resolveRoll();ludoDie(cube,die)}
  else{
   draw()
