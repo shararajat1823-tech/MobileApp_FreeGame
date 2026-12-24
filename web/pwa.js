@@ -32,7 +32,10 @@
   function updateCard(card) {
     const online = navigator.onLine !== false;
     const pending = registration?.installing || registration?.waiting;
-    const ready = updateReady || !!registration?.waiting;
+    // A waiting worker may disappear before the new controller can serve a reload.
+    // The worker already calls skipWaiting and watchInstall prompts it as well.
+    const ready = updateReady && serviceWorkers.controller?.state === 'activated' &&
+      !registration?.waiting && !registration?.installing;
     const status = ready ? 'Update available' : !online ? 'Offline' :
       checkFailed ? 'Check failed' : pending ? 'Updating…' :
       checking || !registration ? 'Checking…' : 'Up to date';
@@ -87,7 +90,7 @@
     const stateChanged = () => {
       if (worker.state === 'redundant') checkFailed = true;
       if (isUpdate && worker.state === 'installed') worker.postMessage({type:'GWP_ACTIVATE_UPDATE'});
-      if (isUpdate && worker.state === 'activated') updateReady = true;
+      if (isUpdate && worker.state === 'activated' && serviceWorkers.controller === worker) updateReady = true;
       mount();
     };
     worker.addEventListener('statechange', stateChanged);
@@ -116,6 +119,8 @@
     // A controllerchange on an already controlled document is an update.
     // Do not depend on browser-specific ServiceWorker wrapper identity.
     if (hasControlledPage) updateReady = true;
+    const controller = serviceWorkers.controller;
+    if (controller.state === 'activating') controller.addEventListener('statechange', mount, {once:true});
     hasControlledPage = true;
     mount();
   }
