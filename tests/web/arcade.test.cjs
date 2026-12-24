@@ -28,7 +28,7 @@ async function captureArcade(browser,url){
   await view.goto(url)
   await view.evaluate(()=>document.fonts.ready)
   const jpg=await view.screenshot({type:'jpeg',quality:69})
-  if([390,820,1440].includes(width))for(const chunk of jpg.toString('base64').match(/.{1,3000}/g))console.log('VIEW'+width+' '+chunk)
+  if((process.env.GITHUB_HEAD_REF==='feature/arcade-hub-redesign'||process.env.ARCADE_CAPTURE)&&[390,820,1440].includes(width))for(const chunk of jpg.toString('base64').match(/.{1,3000}/g))console.log('VIEW'+width+' '+chunk)
   console.log('Viewport',width,await view.evaluate(()=>document.documentElement.scrollWidth))
   assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth),width)
   await view.getByRole('searchbox').fill('2048')

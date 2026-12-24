@@ -260,6 +260,11 @@
       }
       card.querySelector('img').src = icon;
       slot.replaceChildren(card);
+      // Keep available updates easy to find, even with a long game catalog.
+      if (updateReady && slot.parentElement?.querySelector(':scope > .ax-header')) {
+        const note = slot.previousElementSibling?.matches('.gwp-old-app') ? slot.previousElementSibling : null;
+        slot.parentElement.querySelector(':scope > .ax-header').after(...(note ? [note, slot] : [slot]));
+      }
     });
     showOldAppNotice();
   }

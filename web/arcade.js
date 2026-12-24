@@ -151,7 +151,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   const row=document.createElement('section')
   row.className='ax-rail'
   row.innerHTML=`<h2>${title}</h2><div></div>`
-  ids.forEach(i=>row.lastChild.append(mini(i,verb(i),()=>play(i))))
+  ids.forEach(i=>row.lastElementChild.append(mini(i,verb(i),()=>play(i))))
   if(where)where.append(row);else root.insertBefore(row,first)
  }
  rail('Continue playing',saved.slice(0,3),()=> 'Saved game',get('.ax-resume'))
