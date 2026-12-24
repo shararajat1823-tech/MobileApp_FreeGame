@@ -197,8 +197,17 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    }
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.testRelease),'test-release-2');
   assert.equal(await page.locator('[data-gwp-install] button').count(),1);
+  await page.evaluate(()=>{
+   for(const event of ['touchstart','click','pagehide'])window.addEventListener(event,e=>console.log('Standalone update:',event,e.target?.tagName,document.documentElement.dataset.testRelease,navigator.serviceWorker.controller?.state),true);
+  });
+  page.on('console',msg=>{if(msg.text().startsWith('Standalone update:'))console.log(msg.text())});
   await update.tap();
-  await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-3');
+  try {
+   await page.waitForFunction(()=>document.documentElement.dataset.testRelease==='test-release-3');
+  } catch(error) {
+   console.error('After tap:',await page.evaluate(()=>({release:document.documentElement.dataset.testRelease,controller:navigator.serviceWorker.controller?.state,slot:document.querySelector('[data-gwp-install]')?.innerText})),errors);
+   throw error;
+  }
   assert.equal(await page.locator('.list .card').count(),slugs.length);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.miniPlay)[5]),42);
   console.log('Update App installs the complete release in place and preserves scores');

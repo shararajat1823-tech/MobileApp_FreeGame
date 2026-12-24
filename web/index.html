@@ -56,6 +56,17 @@ header,footer{display:flex;align-items:center;justify-content:space-between;gap:
 h1,h2{letter-spacing:-1px;margin:12px 0}h2{font-size:21px}p,small{color:#c2c2de}p{min-height:42px}
 button,select{border:none;border-radius:14px;color:white;background:#343453;font:bold 16px system-ui;min-height:45px;padding:10px;cursor:pointer}
 button:active{filter:brightness(1.35)}button:disabled{opacity:.6}
+.player-card{display:flex;width:100%;align-items:center;gap:12px;text-align:left;margin:4px 0 14px;padding:12px 16px;border-radius:20px;border:1px solid #a797ff55;background:radial-gradient(ellipse at top right,#534193,transparent 65%),#262344}
+.player-card b{background:#ffffff16;border-radius:16px;padding:7px;font-size:26px}
+.player-card span{min-width:0;flex:1}.player-card strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px}
+.player-card small,.player-panel small{display:block;font:13px/1.5 system-ui}.player-card em{font:600 14px system-ui;color:#e4dcff}
+.player-panel{box-sizing:border-box;width:min(420px,94vw);max-height:88dvh;text-align:left;background:#1c1b36;color:white;padding:18px;border:1px solid #9386cc66;border-radius:24px;overscroll-behavior:contain}
+.player-panel::backdrop{background:#08081bc9}.player-panel header{margin-bottom:14px}.player-panel label,.player-panel legend{font-weight:600;font-size:14px}
+.player-panel input{display:block;width:100%;box-sizing:border-box;margin:6px 0 14px;background:#111029;color:white;border:1px solid #70669f;border-radius:12px;font:16px system-ui;padding:12px;user-select:text;-webkit-user-select:text}
+.player-panel fieldset{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;border:0;margin:0 0 10px;padding:0;min-width:0}.player-panel legend{margin-bottom:6px}
+.player-panel fieldset button{font-size:21px;padding:0}.player-panel [aria-pressed=true]{background:#5942a2;box-shadow:inset 0 0 0 2px #c6bbff}
+.player-save{width:100%;margin-top:12px;background:#bdaaff;color:#1c1339}.player-panel table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.player-panel :is(td,th){padding:8px 1px;border-bottom:1px solid #ffffff18}.player-panel :is(td,th):not(:first-child){text-align:right}.player-panel th{color:#c8baff}
 .list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{text-align:left;padding:16px;background:linear-gradient(135deg,var(--c),#252343);border:1px solid #ffffff26;border-radius:22px;font-size:17px}
 .card b{display:block;font-size:36px;margin-bottom:12px}.card:first-child{grid-column:span 2;background:linear-gradient(120deg,#7443f7,#4430a2);font-size:25px}.card:first-child b{float:right;font-size:58px;transform:rotate(12deg);margin:0 12px}
@@ -2293,6 +2304,7 @@ const gameAnalytics=(()=>{
  const end=(reason)=>{if(!active)return;emit('game_exit',{game:active.game,reason,duration_ms:Math.round(performance.now()-active.at)});active=null};
  const start=(resumed=false)=>{const game=slug();if(!game)return;end('restart');if(!resumed&&last===game)emit('game_replay',{game});last=game;active={game,at:performance.now()};emit(resumed?'game_resume':'game_start',{game})};
  const complete=o=>{if(!active||active.game!==slug())return;const game=active.game,duration_ms=Math.round(performance.now()-active.at);active=null;
+  playerProfile.finish(current,o);
   emit('game_complete',{game,duration_ms,outcome:o.won===true?'win':o.won===false?'loss':'finished',...(Number.isFinite(o.score)?{score:o.score}:{}),...(Number.isFinite(o.diff)?{difficulty:o.diff}:{})});
  };
  return {emit,start,end,complete,ensure:(resumed=false)=>{if(!active)start(resumed)},open:()=>{const game=slug();if(game)emit('game_open',{game})}};
@@ -2398,6 +2410,80 @@ function addDialogBack(dialog,action=home){
  dialog.append(back)
 }
 let returningHome=false,activeRoom
+// Browser profile shared by all games. Never send identity to analytics.
+const playerProfile=(()=>{
+ const key=localAnalytics?'gwp.test.player.v1':'gwp.player.v1'
+ const icons=['🚀','🦊','🐼','🐯','🦉','🐸']
+ let memory=null,temporary=false
+ function read(){
+  let data=memory
+  if(!temporary)try{data=JSON.parse(localStorage.getItem(key)||'null')}catch{}
+  const count=n=>Number.isSafeInteger(n)&&n>=0?n:0
+  return {name:typeof data?.name==='string'?data.name.trim().slice(0,24)||'Player':'Player',
+   icon:icons.includes(data?.icon)?data.icon:icons[0],
+   rounds:games.map((_,i)=>{
+    const row=data?.rounds?.[i],played=count(row?.played)
+    return {played,wins:Math.min(played,count(row?.wins))}
+   })}
+ }
+ function save(data){
+  memory=data
+  try{localStorage.setItem(key,JSON.stringify(data));temporary=false}catch{temporary=true}
+ }
+ function finish(i,result){
+  if(window.MiniPlayApp)return
+  const data=read(),row=data.rounds[i]
+  if(!row)return
+  row.played++
+  if(result.won===true)row.wins++
+  save(data)
+ }
+ function mount(){
+  const card=main.querySelector('.player-card')
+  function refresh(){
+   const data=read(),played=data.rounds.reduce((n,r)=>n+r.played,0),wins=data.rounds.reduce((n,r)=>n+r.wins,0)
+   card.querySelector('b').textContent=data.icon
+   card.querySelector('strong').textContent=data.name
+   card.querySelector('small').textContent=temporary?'Session only':played+' completed · '+wins+(wins===1?' win':' wins')
+  }
+  refresh()
+  card.onclick=()=>{
+   const data=read(),panel=document.createElement('dialog')
+   panel.className='player-panel'
+   panel.setAttribute('aria-labelledby','player-title')
+   panel.innerHTML='<form><header><h2 id="player-title">Player profile</h2><button type="button" aria-label="Close profile">✕</button></header><label>Player name<input maxlength="24" required autocomplete="off" dir="auto"></label><fieldset><legend>Choose an avatar</legend></fieldset><small></small><button class="player-save">Save profile</button></form><h3>Game progress</h3><table><thead><tr><th>Game</th><th>Played</th><th>Wins</th><th>Best</th></tr></thead><tbody></tbody></table><small>Only completed rounds count. Wins count when a game reports a win. Earlier best scores are kept.</small>'
+   const form=panel.querySelector('form'),input=form.querySelector('input')
+   input.value=data.name
+   form.querySelector('small').textContent=temporary?'Storage unavailable · session only':'Saved in this browser · shared across all games'
+   let selected=data.icon
+   icons.forEach((icon,i)=>{
+    const option=document.createElement('button')
+    option.type='button';option.textContent=icon
+    option.setAttribute('aria-label',['Rocket','Fox','Panda','Tiger','Owl','Frog'][i])
+    option.setAttribute('aria-pressed',String(icon===selected))
+    option.onclick=()=>{
+     selected=icon
+     for(const b of form.querySelectorAll('fieldset button'))b.setAttribute('aria-pressed',String(b===option))
+    }
+    form.querySelector('fieldset').append(option)
+   })
+   games.forEach(([title],i)=>{
+    const row=panel.querySelector('tbody').insertRow(),stats=data.rounds[i]
+    for(const value of [title,stats.played,stats.wins,Number.isFinite(records[i])?records[i]:'—'])row.insertCell().textContent=value
+   })
+   form.querySelector('header button').onclick=()=>panel.close()
+   form.onsubmit=e=>{
+    e.preventDefault()
+    const name=input.value.trim()
+    if(!name){input.value='';input.reportValidity();return}
+    save({...read(),name,icon:selected});refresh();panel.close()
+   }
+   panel.onclose=()=>panel.remove()
+   document.body.append(panel);panel.showModal()
+  }
+ }
+ return {mount,finish}
+})()
 function home(){
  if(inApp()){try{MiniPlayApp.exit();return}catch{}}
  if(activeRoom?.confirmExit(home))return
@@ -2410,7 +2496,8 @@ function home(){
 }
 function renderHome(){
  gameBack.hidden=true
- reset();main.innerHTML='<header><h1 class="gwp-brand gwp-home-brand">'+(/^https?:$/.test(location.protocol)?'<img class="gwp-brand-icon" src="./icons/icon-192.png?v=2" alt="" width="36" height="36">':'')+'<span>Game<span style="color:#b79aff">WePlay</span></span></h1><small>'+games.length+' games</small></header><div data-gwp-install hidden></div><div class=list></div>'
+ reset();main.innerHTML='<header><h1 class="gwp-brand gwp-home-brand">'+(/^https?:$/.test(location.protocol)?'<img class="gwp-brand-icon" src="./icons/icon-192.png?v=2" alt="" width="36" height="36">':'')+'<span>Game<span style="color:#b79aff">WePlay</span></span></h1><small>'+games.length+' games</small></header><button class="player-card" aria-label="Open player profile"><b></b><span><strong dir="auto"></strong><small></small></span><em>Profile ›</em></button><div data-gwp-install hidden></div><div class=list></div>'
+ playerProfile.mount()
  games.forEach(([name,icon,type],i)=>{
  let b=btn(main.lastChild,'',()=>play(i));b.className='card';b.style.setProperty('--c',icon===arrowLogo?'#234e99':['#424786','#245f51','#8f5228','#793e75','#903e58'][i%5])
  b.innerHTML='<b>'+icon+'</b>'+name+'<small>'+type+(records[i]!=null?' · Best '+records[i]:'')+'</small>'
