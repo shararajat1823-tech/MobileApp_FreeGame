@@ -460,7 +460,19 @@ const server=http.createServer((req,res)=>{
   await page.locator('#tiles dialog .primary').click()
   await intro('tiles')
   await checkAnalytics('2048')
-  console.log('2048 merge and undo passed')
+  // A game that goes on after 2048 counts once in the web profile, when it is over or left.
+  const rounds=i=>page.evaluate(i=>{const {played,wins,losses}=playerProfile.read().rounds[i];return [played,wins,losses]},i)
+  const result=page.locator('#gwp-result')
+  assert.deepEqual(await rounds(2),[0,0,0])
+  await page.evaluate(()=>localStorage.setItem('miniplay.2048.v1',JSON.stringify({cells:[1024,1024,...Array(14).fill(0)],score:0,prev:null})))
+  await open(2,'#tiles .grid');await page.keyboard.press('ArrowLeft')
+  await result.getByRole('button',{name:'Keep playing'}).click()
+  await page.keyboard.press('ArrowDown')
+  assert.deepEqual(await rounds(2),[0,0,0])
+  await page.evaluate(()=>home())
+  await page.locator('main .list').waitFor()
+  assert.deepEqual(await rounds(2),[1,1,0])
+  console.log('2048 merge, undo and one result for a continued game passed')
   // Memory match, use a real pair and verify displayed metrics.
   await open(3,'#mem .cards');const cards=page.locator('#mem .mc'),count=await cards.count()
   const pair=await cards.evaluateAll(es=>{const f=es[0].querySelector('.front').textContent;return [0,es.findIndex((e,i)=>i>0&&e.querySelector('.front').textContent===f)]})
@@ -531,7 +543,33 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('#puzzle .stats b').nth(1).textContent(),'1')
   }
   await page.setViewportSize(viewport)
-  console.log('Number Puzzle movement, pause and 6–9 tile layouts with legal hints passed')
+  // Solve a 3 × 3 board along its shortest way.
+  await page.locator('#puzzle .size select').selectOption('3')
+  await page.evaluate(()=>{
+   const tiles=[...document.querySelectorAll('#puzzle .gwp-stage .tile')],goal='123456780',at=Array(9).fill(0)
+   for(const t of tiles)at[+t.style.getPropertyValue('--x')+3*t.style.getPropertyValue('--y')]=+t.dataset.v
+   const start=at.join(''),from=new Map([[start,'']])
+   for(const s of from.keys()){
+    if(s===goal)break
+    const z=s.indexOf('0')
+    for(const j of [z-3,z+3,z%3?z-1:-1,z%3<2?z+1:-1]){
+     if(j<0||j>8)continue
+     const next=[...s];next[z]=next[j];next[j]='0'
+     if(!from.has(next.join('')))from.set(next.join(''),s)
+    }
+   }
+   const path=[];for(let s=goal;s;s=from.get(s))path.unshift(s)
+   path.slice(1).forEach((s,k)=>tiles[path[k][s.indexOf('0')]-1].click())
+  })
+  assert.equal(await page.locator('#puzzle .tile.home').count(),8)
+  const solvedIn=await page.locator('#puzzle .stats b').nth(1).textContent()
+  await page.locator('#gwp-result[data-game="puzzle"]').waitFor({timeout:4000})
+  assert.equal(await result.locator('dd').nth(3).textContent(),solvedIn)
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage['miniplay.puzzle.v1']).best[3].moves),Number(solvedIn))
+  assert.deepEqual(await rounds(8),[1,1,0])
+  await result.locator('.primary-result').click()
+  assert.equal(await page.locator('#puzzle .stats b').nth(1).textContent(),'0')
+  console.log('Number Puzzle movement, solved board, pause and 6–9 tile layouts with legal hints passed')
   // Minesweeper first click guaranteed safe, flag and undo.
   await open(6,'#mine .grid')
   assert.equal(await page.locator('#mine .t').count(),25)
@@ -552,8 +590,17 @@ const server=http.createServer((req,res)=>{
   await page.getByRole('button',{name:'Undo'}).click();assert.equal(Number(await page.locator('#mine .ml b').textContent()),before)
   await intro('mine')
   await page.locator('#mine .rv').click()
+  // Undo gives a lost board a second chance, and the web profile counts that game once, with its last result.
+  await page.locator('#mine .t').nth(12).click()
+  assert(await page.locator('#mine .board.lost .t.boom').isVisible())
+  await result.getByRole('button',{name:'Undo last move'}).click({timeout:3000})
+  assert.equal(await page.locator('#mine .board.lost').count(),0)
+  assert.deepEqual(await rounds(6),[0,0,0])
+  await page.keyboard.press('ArrowRight')
+  assert.match(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),/^Row 3, column 4/)
   await page.locator('#mine .t').evaluateAll(tiles=>tiles.forEach((t,i)=>{if(i!==12&&i!==21&&!t.classList.contains('o'))t.click()}))
-  await page.locator('#mine dialog .again').click({timeout:3000})
+  await page.locator('#gwp-result[data-game="mines"] .primary-result').click({timeout:3000})
+  assert.deepEqual(await rounds(6),[1,1,0])
   assert.equal(await page.locator('#mine .t').count(),36)
   assert.equal(await page.locator('#mine .ml b').textContent(),'3')
   await open(6,'#mine .grid')
