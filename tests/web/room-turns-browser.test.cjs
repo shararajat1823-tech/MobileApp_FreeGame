@@ -1,6 +1,7 @@
 // Turns in friend rooms (Ludo and Snakes & Ladders), on the in-memory Firebase stand-in, so it
 // runs offline: the turn clock, friends leaving and the end of a match, a rematch without the
-// friends who left, and a game that starts while a friend is in another app. Only the host's
+// friends who left, a game that starts while a friend is in another app, who is ready in the
+// lobby, and a friend who reloads the page, in the lobby and in the middle of a game. Only the host's
 // clock passes a turn, and every board then passes the same turn. The pages get a 3 second
 // clock instead of 30, and a 4 second wait for a lost friend instead of 75, to keep it short.
 // Run with: node tests/web/room-turns-browser.test.cjs
@@ -11,7 +12,7 @@ const root=path.resolve(__dirname,'../../web')
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.wav':'audio/wav','.webp':'image/webp','.json':'application/json'}
 const fb=createFakeFirebase(),errors=[]
 const TURN_TIME='const turnTime=30000',TEST_TURN_MS=3000
-const DROP_TIME='m.drop=setTimeout(()=>missing(i),75000)',TEST_DROP_MS=4000
+const DROP_TIME='m.drop=setTimeout(()=>missing(i),REJOIN_MS)',TEST_DROP_MS=4000
 // Swap a constant for a shorter test value, and fail loudly if the code no longer has it.
 const shorten=(code,from,to)=>{
  if(!code.includes(from))throw Error('The page no longer has '+from)
@@ -25,7 +26,7 @@ const server=http.createServer((req,res)=>{
   if(err)return res.writeHead(404).end()
   try{
    if(file===path.join(root,'index.html'))data=shorten(data.toString(),TURN_TIME,'const turnTime='+TEST_TURN_MS)
-   if(file===path.join(root,'friends.js'))data=shorten(data.toString(),DROP_TIME,DROP_TIME.replace('75000',TEST_DROP_MS))
+   if(file===path.join(root,'friends.js'))data=shorten(data.toString(),DROP_TIME,DROP_TIME.replace('REJOIN_MS',TEST_DROP_MS))
   }catch(e){return res.writeHead(500).end(e.message)}
   res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'}).end(data)
  })
@@ -76,8 +77,70 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
   await p.locator('.friends-notice').getByRole('button',{name:'Leave game'}).click()
   await p.locator('main .list').waitFor()
  }
+ // Plays the next steps, whoever's turn it is: rolls the die, or moves the first pawn that may move.
+ async function playOn(pages,steps){
+  for(let n=0;n<steps;n++){
+   const p=await Promise.any(pages.map(async p=>{await p.locator('#ludo .pad .die:enabled,#ludo .pawn:enabled,#climb .pad:enabled').first().waitFor();return p}))
+   await p.locator('#ludo .pad .die:enabled,#ludo .pawn:enabled,#climb .pad:enabled').first().click()
+   await p.waitForTimeout(250)
+  }
+ }
+ // Ludo: where each pawn stands. Snakes & Ladders: the square on each player's card.
+ const pawnPlaces=p=>p.locator('#ludo .pawn,#climb .player').evaluateAll(all=>all.map((e,i)=>e.matches('.player')?i+': '+e.lastChild.textContent:parseFloat(e.style.left).toFixed(1)+' '+parseFloat(e.style.top).toFixed(1)))
  const closeAll=contexts=>Promise.all(contexts.map(c=>c.close().catch(()=>{})))
  try{
+  // ---- The lobby shows who is ready, and a friend who reloads gets the same seat back ----
+  {
+   const {contexts}=await room(['Asha','Ravi'],{beforeStart:async([asha,ravi])=>{
+    const state=(p,seat)=>p.locator('#friends .roster>div').nth(seat).getAttribute('data-state')
+    await asha.locator('#friends .message',{hasText:'Ravi isn’t ready yet'}).waitFor()
+    assert.equal(await state(asha,1),'waiting')
+    assert(await asha.locator('#friends .begin').isEnabled(),'The host may start without waiting')
+    await ravi.getByRole('button',{name:'I’m ready'}).click()
+    for(const p of [asha,ravi])await p.locator('#friends .roster [data-state=ready]').nth(1).waitFor()
+    await asha.locator('#friends .message',{hasText:'Everyone is ready'}).waitFor()
+    // The code is copied with one tap.
+    await asha.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(base).origin})
+    await asha.getByRole('button',{name:'Copy the room code'}).click()
+    await asha.locator('#friends .hint',{hasText:'Code copied'}).waitFor()
+    assert.equal(await asha.evaluate(()=>navigator.clipboard.readText()),(await asha.locator('#friends .code').innerText()).replace(/\s/g,''))
+    // The reloaded page joins by itself, with the same name.
+    await ravi.reload()
+    await ravi.locator('#friends .roster [data-state]').nth(1).waitFor()
+    assert.deepEqual(await ravi.locator('#friends .roster bdi').allTextContents(),['Asha','Ravi'])
+    await asha.locator('#friends .message',{hasText:'Ravi isn’t ready yet'}).waitFor()
+    assert.equal(await asha.locator('#friends .roster>div').count(),2)
+   }})
+   console.log('Lobby: ready states, copying the code and a reload')
+   await closeAll(contexts)
+  }
+  // ---- A friend reloads the page in the middle of a game: the board catches up and the game goes on ----
+  for(const slug of ['ludo','snakes-and-ladders']){
+   const {contexts,pages}=await room(['Asha','Ravi'],{slug})
+   const [asha,ravi]=pages
+   // The same dice every run, with sixes, so that pawns are out and moving.
+   await asha.evaluate(()=>{let n=0;Math.random=()=>[.99,.5,.99,.2,.7,.99,.35][n++%7]})
+   await playOn(pages,14)
+   await ravi.reload()
+   await ravi.locator(slug==='ludo'?'#ludo .board':'#climb .track').waitFor()
+   await ravi.locator('.friends-notice').waitFor({state:'detached'})
+   await asha.locator('.friends-notice').waitFor({state:'detached'})
+   await playOn(pages,1)
+   await ravi.waitForTimeout(1200)
+   assert.deepEqual(await pawnPlaces(ravi),await pawnPlaces(asha),slug+': both boards match after a reload')
+   assert(new Set(await pawnPlaces(asha)).size>1)
+   await playOn(pages,2)
+   // Back asks a guest too, because the seat can't be taken again after leaving.
+   await ravi.goBack()
+   await ravi.getByRole('button',{name:'Keep playing'}).click()
+   await ravi.goBack()
+   await ravi.locator('.friends-notice').getByRole('button',{name:'Leave game'}).click()
+   await ravi.locator('main .list').waitFor()
+   await ravi.reload()
+   await ravi.locator('main .list').waitFor()
+   console.log(slug+' room: a reload takes the same seat and catches up')
+   await closeAll(contexts)
+  }
   // ---- Nobody rolls: the host's clock passes each turn, the same way on both boards ----
   {
    const {contexts,pages}=await room(['Asha','Ravi'])

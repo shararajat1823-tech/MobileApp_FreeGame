@@ -92,26 +92,26 @@ ${V} .gwp-voice-tip[hidden]{display:none}
 ${V} .gwp-voice-tip.talk{background:#16a34a}
 ${V} .gwp-voice-tip.speaker{background:#0f7a3a}
 ${V} .gwp-mic-hint{display:none}
-#friends .voice{display:flex;justify-content:center;margin:2px 0 10px}
+#friends .voice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0}
+#friends .gwp-mute-all{width:auto;flex:none;min-height:44px;font-size:14px}
 #friends .gwp-voice{gap:10px;min-width:0}
 #friends .gwp-voice .gwp-mic{width:48px;height:48px}
-#friends .gwp-mic-hint{display:block;font:800 13px/1.3 Nunito,sans-serif;color:#6a7591}
+#friends .gwp-mic-hint{display:block;font:800 14px/1.3 Nunito,sans-serif;color:var(--gwp-muted)}
 #friends .gwp-mic-hint[hidden]{display:none}
 #friends .gwp-voice-tip{position:static;min-width:0;max-width:100%}
 /* In games the talker's seat shows who is talking; the label stays for screen readers. */
 ${V} .gwp-voice-tip.quiet{width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-${V} .gwp-mute{flex:none;width:36px;height:36px;min-height:0;padding:0;margin:0 0 0 6px;display:grid;place-items:center;border-radius:50%;
- background:#eef0ff;color:#4646da;border:0;box-shadow:none}
-${V} .gwp-mute[aria-pressed=true]{background:#ffe7ec;color:#c4264f}
+${V} .gwp-mute{flex:none;width:44px;height:44px;min-height:0;padding:0;margin:0 -4px 0 0;display:grid;place-items:center;border-radius:50%;
+ background:var(--gwp-bg);color:var(--gwp-text);border:1px solid var(--gwp-line);box-shadow:none}
+${V} .gwp-mute[aria-pressed=true]{color:var(--gwp-bad)}
 ${V} .gwp-mute:disabled{opacity:.55}
 ${V} .gwp-mute svg{width:19px;height:19px}
 .friends-notice .gwp-voice-list{margin:0 0 14px;text-align:left}
 .friends-notice .gwp-voice-list h3{margin:0 0 4px;font-size:15px}
-.friends-notice .gwp-voice-row{display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid #edf0f7}
+.friends-notice .gwp-voice-row{display:flex;align-items:center;gap:8px;min-height:52px;border-top:1px solid var(--gwp-line)}
 .friends-notice .gwp-voice-row bdi{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.friends-notice .gwp-voice-row small{color:#6a7591;font-weight:700;font-size:12px}
+.friends-notice .gwp-voice-row small{color:var(--gwp-muted);font-weight:700;font-size:13px}
 .friends-notice .gwp-voice-list p{margin:8px 0 0;font-size:13px}
-.friends-notice .gwp-voice-list .gwp-mute-all{min-height:40px;margin-top:6px}
 .gwp-talking{box-shadow:0 0 0 3px #22c55e,0 0 16px 3px #22c55e8c!important;animation:gwp-talking .9s ease-in-out infinite alternate}
 #friends .roster .gwp-talking{border-radius:12px}
 @keyframes gwp-talking{to{box-shadow:0 0 0 4px #22c55e,0 0 24px 6px #22c55eb3}}
@@ -517,6 +517,7 @@ export function createVoice({send,duck=()=>{}}){
   if(bar.parentNode!==slot){
    slot.append(bar)
    if(slot.matches('#climb .actions'))slot.classList.add('gwp-has-voice')
+   if(slot.matches('#friends .voice'))slot.append(muteAllButton());refresh()
   }
   glow()
  }
@@ -535,6 +536,12 @@ export function createVoice({send,duck=()=>{}}){
   b.onclick=()=>{p.muted=!p.muted;apply()}
   return b
  }
+ function muteAllButton(){
+  const b=document.createElement('button')
+  b.type='button';b.className='gwp-btn gwp-mute-all'
+  b.onclick=()=>{mutedAll=!mutedAll;apply()}
+  return b
+ }
  function refresh(){
   for(const b of document.querySelectorAll('.gwp-mute[data-voice]')){
    const p=pairs.get(b.dataset.voice)
@@ -551,7 +558,7 @@ export function createVoice({send,duck=()=>{}}){
    if(el.textContent!==text)el.textContent=text
   }
   for(const b of document.querySelectorAll('.gwp-mute-all')){
-   b.setAttribute('aria-pressed',String(mutedAll))
+   b.setAttribute('aria-pressed',String(mutedAll));b.hidden=!pairs.size
    const text=mutedAll?'Unmute everyone':'Mute everyone'
    if(b.textContent!==text)b.textContent=text
   }
@@ -590,13 +597,10 @@ export function createVoice({send,duck=()=>{}}){
    if(p)row.append(muteButton(p))
    box.append(row)
   })
-  const all=document.createElement('button')
-  all.type='button';all.className='secondary gwp-mute-all'
-  all.onclick=()=>{mutedAll=!mutedAll;apply()}
   const help=document.createElement('p')
   help.textContent='Tap 🎤 to start talking and tap it again to stop. It stops by itself after 2 minutes.'+(others().some(p=>p.state!=='direct')?
    ' Friends on Backup hear you after a short delay, for up to '+BACKUP_MS/60000+' minutes per game.':'')
-  box.append(all,help)
+  box.append(muteAllButton(),help)
   const first=dialog.querySelector(':scope>button')
   if(first)first.before(box);else dialog.append(box)
   refresh()
