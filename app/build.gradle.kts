@@ -129,7 +129,11 @@ val copyWebGames = tasks.register<CopyWebGames>("copyWebGames") {
         rootProject.file("web/nunito-latin-900.woff2"),
         rootProject.file("web/nunito-OFL.txt"),
         rootProject.file("web/ludo-dice.wav"),
-        rootProject.file("web/ninja.png"),
+        rootProject.file("web/ninja.webp"),
+        rootProject.file("web/ludo-win-0.webp"),
+        rootProject.file("web/ludo-win-1.webp"),
+        rootProject.file("web/ludo-win-2.webp"),
+        rootProject.file("web/ludo-win-3.webp"),
         rootProject.file("web/climb-setup.webp"),
         rootProject.file("web/climb-podium.webp"),
     )

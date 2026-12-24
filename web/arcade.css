@@ -208,3 +208,187 @@ main:has(>.ax-header)>[data-gwp-install]:has(.gwp-update button),main:has(>.ax-h
 main:has(>.ax-header)>*{min-width:0}
 main:has(>.ax-header)>.ax-filters{max-width:100%;margin-inline:0}
 main:has(>.ax-header)>.ax-nav{flex:none}
+
+/* ---------------------------------------------------------------------------
+   Game platform layer: one set of tokens and components for all twelve games.
+   play() puts the game's slug on <main data-game>, so the game, its dialogs, the
+   opening and the result screen all inherit the same palette in both themes.
+   Rules and examples: docs/ARCADE.md.
+   --------------------------------------------------------------------------- */
+main{
+ --gwp-font:Nunito,ui-rounded,system-ui,sans-serif;--gwp-ease:cubic-bezier(.2,.75,.2,1);--gwp-spring:cubic-bezier(.3,1.5,.5,1);
+ --gwp-r-s:12px;--gwp-r-m:16px;--gwp-r-l:24px;
+ --gwp-line:#ffffff1f;--gwp-edge:#ffffff2e;--gwp-shade:#0000005c;--gwp-good:#5fe0a4;--gwp-bad:#ff93a4;--gwp-gold:#ffd25e;--gwp-focus:#8fe9ff
+}
+:root[data-hub-theme=light] main{--gwp-line:#1a20481f;--gwp-edge:#ffffff;--gwp-shade:#2a2f5a24;--gwp-good:#0b7550;--gwp-bad:#b3203f;--gwp-gold:#8a5a00;--gwp-focus:#1f3fd0}
+main[data-game="2048"]{--gwp-bg:#1e1411;--gwp-glow:#5c2b1a;--gwp-surface:#2e201b;--gwp-raised:#433027;--gwp-ink:#fff6f0;--gwp-muted:#dcb9ab;--gwp-accent:#c8461f;--gwp-on:#ffffff;--gwp-deep:#7a2409;--gwp-text:#ffb08f}
+:root[data-hub-theme=light] main[data-game="2048"]{--gwp-bg:#fff5ea;--gwp-glow:#ffd9b8;--gwp-surface:#ffffff;--gwp-raised:#ffe7d3;--gwp-ink:#3b1f18;--gwp-muted:#7a5141;--gwp-accent:#c2421c;--gwp-on:#ffffff;--gwp-deep:#7a2409;--gwp-text:#a93612}
+main[data-game="ludo"]{--gwp-bg:#11122c;--gwp-glow:#34338a;--gwp-surface:#1c1e44;--gwp-raised:#2a2d60;--gwp-ink:#f8f8ff;--gwp-muted:#b4b8dc;--gwp-accent:#f7c030;--gwp-on:#3a2500;--gwp-deep:#a86e00;--gwp-text:#ffd56a}
+:root[data-hub-theme=light] main[data-game="ludo"]{--gwp-bg:#f3f2ff;--gwp-glow:#d9d8ff;--gwp-surface:#ffffff;--gwp-raised:#e6e5fb;--gwp-ink:#1c1b46;--gwp-muted:#565680;--gwp-accent:#f7c030;--gwp-on:#3a2500;--gwp-deep:#bd8000;--gwp-text:#4a41cc}
+main[data-game="snakes-and-ladders"]{--gwp-bg:#08211f;--gwp-glow:#14564f;--gwp-surface:#112f2d;--gwp-raised:#1c4441;--gwp-ink:#f2fffb;--gwp-muted:#a5cbc3;--gwp-accent:#12826c;--gwp-on:#ffffff;--gwp-deep:#07493d;--gwp-text:#6fe0c6}
+:root[data-hub-theme=light] main[data-game="snakes-and-ladders"]{--gwp-bg:#e8f5f1;--gwp-glow:#bfe4d9;--gwp-surface:#ffffff;--gwp-raised:#d6ece6;--gwp-ink:#0f302b;--gwp-muted:#47665f;--gwp-accent:#0c7a66;--gwp-on:#ffffff;--gwp-deep:#064a3d;--gwp-text:#0a6656}
+main[data-game="memory-match"]{--gwp-bg:#170f24;--gwp-glow:#4c2359;--gwp-surface:#261a38;--gwp-raised:#38274f;--gwp-ink:#fdf6ff;--gwp-muted:#cbb6da;--gwp-accent:#a444cd;--gwp-on:#ffffff;--gwp-deep:#5c1c7a;--gwp-text:#e6b0ff}
+:root[data-hub-theme=light] main[data-game="memory-match"]{--gwp-bg:#f9f1fc;--gwp-glow:#ecd0f6;--gwp-surface:#ffffff;--gwp-raised:#f0e0f6;--gwp-ink:#321640;--gwp-muted:#6d5179;--gwp-accent:#a03ec9;--gwp-on:#ffffff;--gwp-deep:#64208a;--gwp-text:#86299f}
+main[data-game="number-puzzle"]{--gwp-bg:#09191c;--gwp-glow:#14524f;--gwp-surface:#122a2e;--gwp-raised:#1d3f44;--gwp-ink:#f1fffd;--gwp-muted:#a6cac8;--gwp-accent:#ffc83d;--gwp-on:#3a2600;--gwp-deep:#a87200;--gwp-text:#ffd56b}
+:root[data-hub-theme=light] main[data-game="number-puzzle"]{--gwp-bg:#e9f6f3;--gwp-glow:#bbe6dc;--gwp-surface:#ffffff;--gwp-raised:#d6ede8;--gwp-ink:#0e2f30;--gwp-muted:#466667;--gwp-accent:#ffc83d;--gwp-on:#3a2600;--gwp-deep:#b87f00;--gwp-text:#0b6b62}
+main[data-game="minesweeper"]{--gwp-bg:#0b1322;--gwp-glow:#1e3d6b;--gwp-surface:#15203a;--gwp-raised:#213154;--gwp-ink:#f4f8ff;--gwp-muted:#aebcd8;--gwp-accent:#2f6be0;--gwp-on:#ffffff;--gwp-deep:#153f94;--gwp-text:#93bdff}
+:root[data-hub-theme=light] main[data-game="minesweeper"]{--gwp-bg:#edf3fc;--gwp-glow:#c6daf8;--gwp-surface:#ffffff;--gwp-raised:#dbe6f7;--gwp-ink:#14233f;--gwp-muted:#4e5f7e;--gwp-accent:#2563d9;--gwp-on:#ffffff;--gwp-deep:#143f96;--gwp-text:#1d55c2}
+main[data-game="tic-tac-toe"]{--gwp-bg:#0d1030;--gwp-glow:#2e3189;--gwp-surface:#181c46;--gwp-raised:#262c63;--gwp-ink:#f6f7ff;--gwp-muted:#b2b8de;--gwp-accent:#5b5be6;--gwp-on:#ffffff;--gwp-deep:#2f2fa0;--gwp-text:#b0b9ff}
+:root[data-hub-theme=light] main[data-game="tic-tac-toe"]{--gwp-bg:#eff1ff;--gwp-glow:#cfd4ff;--gwp-surface:#ffffff;--gwp-raised:#e0e4ff;--gwp-ink:#181b48;--gwp-muted:#545a86;--gwp-accent:#4f4fe0;--gwp-on:#ffffff;--gwp-deep:#2b2ba0;--gwp-text:#4340c9}
+main[data-game="reaction-test"]{--gwp-bg:#0a1715;--gwp-glow:#0f4d3e;--gwp-surface:#12241f;--gwp-raised:#1d3931;--gwp-ink:#f0fff9;--gwp-muted:#a5c9bd;--gwp-accent:#3ce0a0;--gwp-on:#05271b;--gwp-deep:#15895c;--gwp-text:#5cf0b5}
+:root[data-hub-theme=light] main[data-game="reaction-test"]{--gwp-bg:#eafaf3;--gwp-glow:#bdefd9;--gwp-surface:#ffffff;--gwp-raised:#d5f2e5;--gwp-ink:#0d2f24;--gwp-muted:#44685b;--gwp-accent:#0b7d57;--gwp-on:#ffffff;--gwp-deep:#054a33;--gwp-text:#0a6a4a}
+main[data-game="tap-challenge"]{--gwp-bg:#1d1010;--gwp-glow:#5e251b;--gwp-surface:#2d1a18;--gwp-raised:#432823;--gwp-ink:#fff5f0;--gwp-muted:#dcb8ad;--gwp-accent:#ff8a3d;--gwp-on:#331200;--gwp-deep:#b04a08;--gwp-text:#ffae7a}
+:root[data-hub-theme=light] main[data-game="tap-challenge"]{--gwp-bg:#fff2ea;--gwp-glow:#ffcfb8;--gwp-surface:#ffffff;--gwp-raised:#ffe2d3;--gwp-ink:#3d1a10;--gwp-muted:#7c5143;--gwp-accent:#ff8a3d;--gwp-on:#331200;--gwp-deep:#c25511;--gwp-text:#a63e0a}
+main[data-game="snake"]{--gwp-bg:#0a1a12;--gwp-glow:#184a2f;--gwp-surface:#12281c;--gwp-raised:#1e402d;--gwp-ink:#f1fff5;--gwp-muted:#a8cbb5;--gwp-accent:#3fcf7f;--gwp-on:#04240f;--gwp-deep:#14803f;--gwp-text:#7ee8a8}
+:root[data-hub-theme=light] main[data-game="snake"]{--gwp-bg:#eef8f0;--gwp-glow:#c8ead2;--gwp-surface:#ffffff;--gwp-raised:#dbf0e0;--gwp-ink:#113020;--gwp-muted:#476655;--gwp-accent:#117a45;--gwp-on:#ffffff;--gwp-deep:#074a27;--gwp-text:#0e6a3b}
+main[data-game="brick-breaker"]{--gwp-bg:#0e0d24;--gwp-glow:#3b2b88;--gwp-surface:#1a1840;--gwp-raised:#2a2759;--gwp-ink:#f8f7ff;--gwp-muted:#b9b6dc;--gwp-accent:#7553f0;--gwp-on:#ffffff;--gwp-deep:#3e22ac;--gwp-text:#bcacff}
+:root[data-hub-theme=light] main[data-game="brick-breaker"]{--gwp-bg:#f1eeff;--gwp-glow:#d5caff;--gwp-surface:#ffffff;--gwp-raised:#e4ddff;--gwp-ink:#1f1848;--gwp-muted:#5b5484;--gwp-accent:#6a48e6;--gwp-on:#ffffff;--gwp-deep:#3a1fa8;--gwp-text:#5a38d0}
+main[data-game="arrow-escape"]{--gwp-bg:#10142e;--gwp-glow:#2c3b8f;--gwp-surface:#1b2148;--gwp-raised:#293264;--gwp-ink:#f5f7ff;--gwp-muted:#b6bfe4;--gwp-accent:#4b57e8;--gwp-on:#ffffff;--gwp-deep:#262fa3;--gwp-text:#b4beff}
+:root[data-hub-theme=light] main[data-game="arrow-escape"]{--gwp-bg:#f4f6ff;--gwp-glow:#d5ddff;--gwp-surface:#ffffff;--gwp-raised:#e3e8ff;--gwp-ink:#1a2150;--gwp-muted:#565f8b;--gwp-accent:#4b57e8;--gwp-on:#ffffff;--gwp-deep:#262fa3;--gwp-text:#3a45d0}
+.gwp-game{
+ position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;text-align:center;
+ color:var(--gwp-ink);font:600 16px/1.35 var(--gwp-font);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+ background:radial-gradient(130% 58% at 50% -10%,var(--gwp-glow),transparent 72%),var(--gwp-bg);
+ padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))
+}
+.gwp-game :is(button,select,input,dialog){font-family:inherit;color:inherit}
+.gwp-game svg.gwp-i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gwp-game :is(p,small){color:var(--gwp-muted);min-height:0;margin:0}
+.gwp-game :is(button,select,input,[tabindex]):focus-visible,#gwp-result :focus-visible{outline:3px solid var(--gwp-focus);outline-offset:2px}
+
+/* Screen frame: header on top, board in the space that is left, controls by the thumbs. */
+.gwp-shell{position:relative;width:100%;max-width:620px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:clamp(8px,1.5dvh,16px)}
+.gwp-head{display:flex;align-items:center;gap:8px;min-height:44px;width:100%;text-align:left}
+.gwp-head h1{flex:1;min-width:0;margin:0 0 0 4px;font:900 clamp(19px,5.6vw,26px)/1.1 var(--gwp-font);letter-spacing:-.035em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gwp-icon,.gwp-head .gwp-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--gwp-surface);border:1px solid var(--gwp-line);box-shadow:0 4px 12px var(--gwp-shade)}
+.gwp-stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.gwp-stats>div{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;padding:8px 6px;border-radius:var(--gwp-r-m);background:var(--gwp-surface);border:1px solid var(--gwp-line);text-align:left}
+.gwp-stats svg.gwp-i{color:var(--gwp-text)}
+.gwp-stats small{display:block;font:800 12px/1.2 var(--gwp-font);white-space:nowrap}
+.gwp-stats b{display:block;font:900 19px/1.15 var(--gwp-font);letter-spacing:-.02em}
+.gwp-stage{flex:1 1 auto;min-height:min(64vw,250px);width:100%;display:grid;place-items:center;position:relative;container-type:size}
+.gwp-controls{display:grid;gap:10px;width:100%;max-width:480px;margin:0 auto}
+.gwp-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:stretch}
+
+/* Buttons are solid keys: a lit top edge, a darker lower edge, and they go down when pressed. */
+.gwp-btn{
+ display:flex;align-items:center;justify-content:center;gap:8px;position:relative;min-width:0;min-height:48px;padding:6px 12px;
+ border:1px solid var(--gwp-line);border-radius:var(--gwp-r-m);background:var(--gwp-raised);color:var(--gwp-ink);
+ font:800 15px/1.15 var(--gwp-font);box-shadow:0 2px 0 var(--gwp-shade);transition:transform .12s var(--gwp-ease),box-shadow .12s var(--gwp-ease),filter .2s
+}
+.gwp-btn.primary{
+ min-height:54px;border-color:transparent;border-radius:18px;background:var(--gwp-accent);color:var(--gwp-on);font-size:17px;font-weight:900;
+ box-shadow:inset 0 1px 0 #ffffff66,0 3px 0 var(--gwp-deep),0 12px 22px -10px var(--gwp-deep)
+}
+.gwp-btn:active:enabled{transform:translateY(2px);box-shadow:none;filter:none}
+.gwp-btn.primary:active:enabled{box-shadow:inset 0 1px 0 #ffffff4d,0 1px 0 var(--gwp-deep)}
+.gwp-btn:disabled{opacity:.5;cursor:default}
+@media(hover:hover){.gwp-btn:hover:enabled,.gwp-icon:hover{filter:brightness(1.07)}}
+.gwp-count{position:absolute;top:-7px;right:-3px;display:grid;place-items:center;min-width:23px;height:23px;padding:0 5px;border-radius:12px;font:900 13px/1 var(--gwp-font);background:#ffd25e;color:#3a2600;box-shadow:0 2px 5px var(--gwp-shade)}
+.gwp-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:18px;background:var(--gwp-surface);border:1px solid var(--gwp-line)}
+.gwp-seg button{min-height:44px;padding:4px 8px;border-radius:14px;background:none;color:var(--gwp-muted);font:800 14px/1.15 var(--gwp-font);display:flex;align-items:center;justify-content:center;gap:7px}
+.gwp-seg button:is(.on,[aria-pressed=true],[aria-checked=true]){background:var(--gwp-raised);color:var(--gwp-text);box-shadow:inset 0 0 0 1.5px var(--gwp-text)}
+.gwp-select{position:relative;display:flex;align-items:center}
+.gwp-select select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:0 34px 0 14px;border:1px solid var(--gwp-line);border-radius:var(--gwp-r-m);background:var(--gwp-raised);font:800 15px var(--gwp-font);text-align:center;text-align-last:center;box-shadow:0 2px 0 var(--gwp-shade)}
+.gwp-select option{background:var(--gwp-surface);color:var(--gwp-ink)}
+.gwp-select svg.gwp-i{position:absolute;right:11px;width:17px;height:17px;pointer-events:none}
+.gwp-toast{position:absolute;z-index:6;top:0;left:50%;translate:-50% 0;width:max-content;max-width:100%;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;background:var(--gwp-ink);color:var(--gwp-bg);font:800 14px/1.25 var(--gwp-font);box-shadow:0 8px 22px var(--gwp-shade);pointer-events:none;opacity:0}
+.gwp-toast.pop{animation:gwpNotice 1.7s both}
+@keyframes gwpNotice{0%{opacity:0}10%,78%{opacity:1}100%{opacity:0}}
+
+/* Sheets rise from the bottom on phones and sit in the middle on wide screens. */
+.gwp-game dialog.gwp-sheet{
+ width:100%;max-width:560px;max-height:88dvh;margin:auto auto 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));border:0;border-radius:28px 28px 0 0;
+ background:var(--gwp-surface);color:var(--gwp-ink);box-shadow:0 -14px 50px #0006;overflow:auto;overscroll-behavior:contain;text-align:center
+}
+.gwp-sheet::before{content:"";display:block;width:42px;height:5px;margin:0 auto 14px;border-radius:3px;background:var(--gwp-line)}
+.gwp-sheet::backdrop{background:#060812b0}
+.gwp-sheet h2{margin:0 0 14px;font:900 23px/1.15 var(--gwp-font);letter-spacing:-.035em}
+.gwp-sheet>.gwp-btn{width:100%;margin-top:10px}
+.gwp-sheet .gwp-stats>div{background:var(--gwp-raised);border:0}
+@media(min-width:700px),(max-height:520px){
+ .gwp-game dialog.gwp-sheet{width:min(92vw,440px);margin:auto;padding:22px;border-radius:28px;max-height:94dvh}
+ .gwp-sheet::before{display:none}
+}
+/* Wide screens and phones on their side: board on the left, everything else beside it. */
+@media(min-width:900px) and (min-height:521px),(orientation:landscape) and (max-height:520px){
+ .gwp-shell.gwp-wide{display:grid;max-width:1180px;height:100%;min-height:0;grid-template-columns:minmax(0,1fr) minmax(250px,350px);grid-template-rows:1fr auto auto 1fr;gap:12px clamp(16px,4vw,56px)}
+ .gwp-wide>.gwp-stage{grid-area:1/1/-1/2;height:100%;min-height:0}
+ .gwp-wide>:not(.gwp-stage,dialog,.gwp-toast){grid-column:2}
+ .gwp-wide>.gwp-head{align-self:end}
+ .gwp-wide>.gwp-head .gwp-back-slot{display:none}
+ .gwp-wide>.gwp-controls{align-self:start}
+}
+@media(min-width:900px) and (min-height:521px){
+ .gwp-wide>.gwp-head h1{font-size:34px}
+ .gwp-wide .gwp-stats>div{flex-direction:column;gap:2px;padding:12px 4px;text-align:center}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .gwp-shell.gwp-wide{gap:8px 16px;padding-left:46px}
+ .gwp-wide .gwp-stats svg.gwp-i{display:none}
+ .gwp-btn.primary{min-height:48px}
+}
+@media(max-width:350px){.gwp-head h1{font-size:17px;margin-left:0}.gwp-btn{font-size:14px;gap:5px;padding-inline:6px}.gwp-stats svg.gwp-i{display:none}}
+@media(max-height:600px){.gwp-stats>div{padding-block:5px}}
+
+:root[data-hub-theme=dark] :is(body,dialog,#gwp-intro)>button.gwp-back[aria-label]{background:#242944;color:#fff;border-color:#ffffff33}
+
+/* The end of every game uses this one card. Only the picture and the palette change. */
+#gwp-result{
+ position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(92vw,392px);max-width:none;height:fit-content;max-height:96dvh;padding:0;border:1px solid var(--gwp-line);border-radius:30px;
+ overflow:auto;overscroll-behavior:contain;text-align:center;color:var(--gwp-ink);font:600 16px/1.35 var(--gwp-font);font-variant-numeric:tabular-nums;
+ background:radial-gradient(110% 62% at 50% 0,var(--gwp-glow),transparent 76%),var(--gwp-surface);box-shadow:inset 0 1px 0 var(--gwp-edge),0 30px 80px #0008
+}
+#gwp-result[open]{display:flex;flex-direction:column}
+#gwp-result::backdrop{background:#060812a8;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+#gwp-result *{box-sizing:border-box}
+#gwp-result .gwr-header{flex:none;display:grid;place-items:center;min-height:52px;padding:16px 56px 6px;font:900 12px/1.2 var(--gwp-font);letter-spacing:.17em;text-transform:uppercase;color:var(--gwp-text)}
+#gwp-result .gwr-art{display:block;flex:none;width:calc(100% - 36px);height:clamp(140px,33dvh,280px);margin:2px 18px 0;border-radius:22px;object-fit:cover;object-position:center 46%}
+#gwp-result .gwr-mark{flex:none;display:grid;grid-template-rows:100%;place-items:center;height:clamp(88px,18dvh,142px);color:var(--gwp-text)}
+#gwp-result .gwr-mark>svg{height:100%;width:auto;max-width:86%;overflow:visible}
+#gwp-result .gwr-content{flex:none;display:flex;flex-direction:column;gap:14px;padding:10px 20px 20px}
+#gwp-result .gwr-title{margin:0;font:900 clamp(25px,7.4vw,32px)/1.1 var(--gwp-font);letter-spacing:-.04em;overflow-wrap:anywhere}
+#gwp-result .gwr-badge{align-self:center;margin:-4px 0;padding:5px 13px;border-radius:99px;background:#ffd25e;color:#3a2600;font:900 13px/1.2 var(--gwp-font)}
+#gwp-result .gwr-note{margin:-6px 0 0;min-height:0;font-size:15px;color:var(--gwp-muted)}
+#gwp-result .gwr-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+#gwp-result .gwr-stat{min-width:0;padding:10px 6px;border-radius:var(--gwp-r-m);background:var(--gwp-raised)}
+#gwp-result .gwr-stat:last-child:nth-child(odd){grid-column:1/-1}
+#gwp-result .gwr-stat dt{display:flex;align-items:center;justify-content:center;gap:6px;font:800 13px/1.2 var(--gwp-font);color:var(--gwp-muted)}
+#gwp-result .gwr-stat svg{width:17px;height:17px;flex:none}
+#gwp-result .gwr-stat dd{margin:3px 0 0;font:900 25px/1.15 var(--gwp-font);letter-spacing:-.03em;overflow-wrap:anywhere}
+#gwp-result .gwr-actions{display:grid;gap:8px}
+#gwp-result .gwr-action{width:100%;margin:0;white-space:normal}
+#gwp-result .secondary-result{background:none;border-color:transparent;box-shadow:none;color:var(--gwp-text);min-height:46px}
+#gwp-result .gwr-stars{display:flex;justify-content:center;align-items:end;gap:6px;height:44px;margin:-4px 0;color:#ffc83d}
+#gwp-result .gwr-stars svg{width:36px;height:36px;fill:currentColor;stroke:#b87600;stroke-width:1}
+#gwp-result .gwr-stars svg:nth-child(2){width:44px;height:44px;margin-bottom:5px}
+#gwp-result .gwr-stars .off{color:var(--gwp-raised);stroke:var(--gwp-muted)}
+@media(max-height:620px){
+ #gwp-result .gwr-header{min-height:44px;padding-top:12px}#gwp-result .gwr-content{gap:9px;padding:6px 16px 12px}#gwp-result .gwr-title{font-size:24px}
+ #gwp-result .gwr-stat{padding:6px}#gwp-result .gwr-stat dd{font-size:21px}#gwp-result .gwr-action{min-height:44px}#gwp-result .gwr-mark{height:76px}
+}
+@media(max-height:430px){
+ #gwp-result{width:min(94vw,560px)}#gwp-result .gwr-mark,#gwp-result .gwr-art,#gwp-result .gwr-stars{display:none}
+ #gwp-result .gwr-stats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#gwp-result .gwr-stat:last-child:nth-child(odd){grid-column:auto}
+ #gwp-result .gwr-actions{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+ /* A dialog that holds the fixed Back button only fades: a transform would move the button with it. */
+ .gwp-sheet[open]{animation:gwpFade .2s ease-out}
+ .gwp-sheet[open]:not(:has(>.gwp-back)){animation:gwpRise .3s var(--gwp-ease)}
+ .gwp-sheet[open]::backdrop,#gwp-result[open]::backdrop{animation:gwpFade .25s ease-out}
+ #gwp-result[open]{animation:gwpFade .2s ease-out}
+ #gwp-result .gwr-mark>svg{animation:gwpPrize .6s .1s var(--gwp-spring) both}
+ #gwp-result .gwr-title,#gwp-result .gwr-badge{animation:gwpIn .34s .16s var(--gwp-ease) both}
+ #gwp-result .gwr-stat{animation:gwpIn .34s calc(.22s + var(--i,0)*.06s) var(--gwp-ease) both}
+ #gwp-result .gwr-actions{animation:gwpIn .34s .4s var(--gwp-ease) both}
+ #gwp-result .gwr-stars svg:not(.off){animation:gwpPrize .45s calc(.3s + var(--i)*.13s) var(--gwp-spring) both}
+}
+@keyframes gwpRise{from{opacity:0;transform:translateY(36px)}}
+@keyframes gwpFade{from{opacity:0}}
+@keyframes gwpIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes gwpPrize{from{opacity:0;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){
+ .gwp-game *,.gwp-game *::before,.gwp-game *::after,#gwp-result *{transition:none!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+ .gwp-game .gwp-toast.pop{animation:gwpNotice 1.7s steps(1) both!important}
+}

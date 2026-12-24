@@ -59,14 +59,15 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>window.__snakeEnd(240));
  await verify('snake','New high score!',['240','240']);
  await page.waitForFunction(()=>winTracks.length===1);
- assert.equal(await result.getAttribute('data-theme'),'light');
+ const paper=()=>result.evaluate(d=>getComputedStyle(d).getPropertyValue('--gwp-surface').trim());
+ const dark=await paper();
  await result.getByRole('button',{name:'Play again'}).click();
  assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready');
  assert.equal(await page.locator('#gwp-intro').count(),0,'Play again starts without the opening');
  await page.locator('#snake .theme').click();
  await page.evaluate(()=>window.__snakeEnd(100));
  assert.equal(await result.locator('.win-fx').count(),0,'No celebration after a loss');
- assert.equal(await result.getAttribute('data-theme'),'dark');
+ assert.notEqual(await paper(),dark,'The card follows the theme');
  assert.equal(await result.locator('h2').textContent(),'Game over');
  assert.equal(await result.locator('.record').count(),0);
  assert.deepEqual(await result.locator('dd').allTextContents(),['100','240']);

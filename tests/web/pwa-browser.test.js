@@ -69,8 +69,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    const key=(await caches.keys()).find(k=>k.startsWith('gameweplay-pwa:'));
    return (await (await caches.open(key)).keys()).map(r=>r.url);
   });
-  assert(cacheURLs.includes(base+'/'));assert(cacheURLs.includes(base+'/ninja.png'));
-  assert(!cacheURLs.includes(base+'/snake-game-over.webp'));
+  assert(cacheURLs.includes(base+'/'));assert(cacheURLs.includes(base+'/ninja.webp'));
   assert(cacheURLs.includes(base+'/climb-setup.webp'));
   assert(cacheURLs.includes(base+'/climb-podium.webp'));
   await context.setOffline(true);

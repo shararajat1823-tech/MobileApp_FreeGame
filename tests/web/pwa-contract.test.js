@@ -68,7 +68,7 @@ function worker(failInstall = false){
 test('service worker precaches all game landing pages and public assets, then removes only its old caches',async()=>{
  const {handlers,added,deleted,actions,url}=worker();
  let promise;handlers.install({waitUntil:p=>promise=p});await promise;
- assert(added.includes(url));assert(added.includes(url+'ninja.png'));assert(added.includes(url+'snakes-and-ladders.png'));assert(added.includes(url+'ludo-dice.wav'));assert(added.includes(url+'icons/favicon.png?v=2'));
+ assert(added.includes(url));assert(added.includes(url+'ninja.webp'));assert(added.includes(url+'snakes-and-ladders.webp'));assert(added.includes(url+'ludo-dice.wav'));assert(added.includes(url+'icons/favicon.png?v=2'));
  assert.deepEqual(actions,['precache','skipWaiting']);
  for(const s of slugs)assert(added.includes(url+s+'/'),s);
  for(const entry of added){
@@ -79,6 +79,17 @@ test('service worker precaches all game landing pages and public assets, then re
  handlers.activate({waitUntil:p=>promise=p});await promise;
  assert.deepEqual(deleted,['gameweplay-pwa:/:old']);
  assert.deepEqual(actions,['precache','skipWaiting','claim']);
+});
+test('every picture, font and sound the page loads works offline and is bundled in the app',()=>{
+ const sw=read('sw.js'),gradle=fs.readFileSync(path.join(root,'../app/build.gradle.kts'),'utf8');
+ const page=['index.html','arcade.js','arcade.css'].map(read).join('\n').replaceAll("'./ludo-win-'+color+'.webp'","'./ludo-win-0.webp' './ludo-win-1.webp' './ludo-win-2.webp' './ludo-win-3.webp'");
+ const used=new Set([...page.matchAll(/\.\/([\w-]+\.(?:webp|png|wav|woff2))/g)].map(m=>m[1]));
+ assert(used.size>=11&&used.has('ludo-win-3.webp'));
+ for(const file of used){
+  assert(fs.existsSync(path.join(root,file)),file+' exists');
+  assert(sw.includes("'"+file+"'"),file+' is cached for offline play');
+  assert(gradle.includes('web/'+file+'"'),file+' is in the app');
+ }
 });
 test('worker handles known public GET paths, never POST, analytics, unknown or range requests',async()=>{
  const {handlers,url}=worker();

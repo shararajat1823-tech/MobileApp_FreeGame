@@ -20,12 +20,12 @@ function advance(ms){
  styles.length=0
  const draw=raf;raf=null;draw?.(now)
 }
-const root={querySelector:find,isConnected:true}
+const root={querySelector:find,isConnected:true,classList:{add:noop,remove:noop,toggle:noop}}
 const env={
  main:{firstChild:root},window:{addEventListener:(k,f)=>{if(k==='blur')blur=f},removeEventListener:noop},
  localStorage:{setItem(k,v){this[k]=v}},document:{},devicePixelRatio:2,
  Path2D:class{moveTo(){} lineTo(){} closePath(){} arc(){}},ResizeObserver:class{observe(){} disconnect(){}},
- boardSounds:()=>({unlock:noop,note:noop}),arrowLogo:'',boardIcon:noop,backButton:noop,gameMusic:()=>({intro:noop}),
+ gameAnalytics:{start:noop,end:noop,ensure:noop},stopMusic:noop,appResult:noop,showGameResult:noop,gwpPrefs:{theme:()=>'light',muted:()=>false,setMuted:noop},boardSounds:()=>({unlock:noop,note:noop}),arrowLogo:'',boardIcon:noop,backButton:noop,gameMusic:()=>({intro:noop}),
  matchMedia:()=>({matches:true}),getComputedStyle:()=>({getPropertyValue:()=>''}),home:noop,
  requestAnimationFrame:fn=>{raf=fn;return 1},cancelAnimationFrame:noop,performance:{now:()=>now},
  setTimeout:(fn,ms)=>{timers.set(++serial,{fn,at:now+ms});return serial},clearTimeout:id=>timers.delete(id)

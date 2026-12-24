@@ -20,7 +20,7 @@ function mount(hash=''){
   const context=vm.createContext({
     history,location,localStorage:{},performance,clearTimeout,matchMedia:()=>({matches:false}),
     setTimeout:f=>{context.pending=f;return 1},
-    document:{querySelector:q=>q==="#game-back"?back:({addEventListener(){}}),addEventListener(){}},
+    document:{querySelector:q=>q==="#game-back"?back:({dataset:{},addEventListener(){}}),addEventListener(){}},
     window:{addEventListener(name,fn){if(name==='popstate')pop=fn}}
   })
   const run=js=>vm.runInContext(js,context)
@@ -86,6 +86,7 @@ for(const mode of ['duo','cpu']){
       let result,victories=0
       gameMusic=()=>({intro:f=>f(),victory:()=>victories++})
       gameTones=()=>({tone(){}})
+      gwpPrefs={muted:own=>own,setMuted(){}}
       showGameResult=r=>result=r
       tic()
     `)

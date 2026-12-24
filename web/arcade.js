@@ -4,9 +4,9 @@
  * @typedef {{played:number,wins:number,losses:number}} Round
  * @typedef {{i:number,at:number,place:number,size:number,outcome:string}} MatchEntry
  * @typedef {{rounds:Round[],history:MatchEntry[],recent:number[],day:number,quest:number,bonus:number,lastDay:number}} HubStats
- * @param {{root:HTMLElement,games:[string,unknown,string,...unknown[]][],profile:HubStats,play:(id:number)=>void,room:(id:number)=>void,records:Record<number,number>,savedMatch:(save:unknown)=>unknown,local:boolean,refresh:()=>void}} options
+ * @param {{root:HTMLElement,games:[string,unknown,string,...unknown[]][],profile:HubStats,play:(id:number)=>void,room:(id:number)=>void,records:Record<number,number>,savedMatch:(save:unknown)=>unknown,local:boolean,refresh:()=>void,prefs:{theme:()=>string|undefined,toggleTheme:()=>void}}} options
  */
-function mountArcade({root,games,profile,play,room,records,savedMatch,local,refresh}){
+function mountArcade({root,games,profile,play,room,records,savedMatch,local,refresh,prefs}){
  const get=s=>/** @type {HTMLElement} */(root.querySelector(s)), all=s=>/** @type {NodeListOf<HTMLElement>} */(root.querySelectorAll(s))
  const key=local?'gwp.test.arcade.':'gwp.arcade.'
  const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(key+k))??f}catch{return f}}
@@ -70,14 +70,14 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  }
  write('badges',earnedNames)
  const theme=get('.ax-theme')
- function applyTheme(v){
-  document.documentElement.dataset.hubTheme=v
-  theme.innerHTML=svg(v==='dark'?'sun':'moon')
-  theme.title=v==='dark'?'Use light theme':'Use dark theme'
+ function showTheme(){
+  const dark=prefs.theme()==='dark'
+  theme.innerHTML=svg(dark?'sun':'moon')
+  theme.title=dark?'Use light theme':'Use dark theme'
   theme.setAttribute('aria-label',theme.title)
  }
- applyTheme(read('theme','dark')==='light'?'light':'dark')
- theme.onclick=()=>{const v=document.documentElement.dataset.hubTheme==='dark'?'light':'dark';write('theme',v);applyTheme(v)}
+ showTheme()
+ theme.onclick=()=>{prefs.toggleTheme();showTheme()}
  if(get('.ax-full'))get('.ax-full').onclick=async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{get('.ax-full').hidden=true}
  }

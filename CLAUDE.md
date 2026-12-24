@@ -11,7 +11,7 @@ The owner wants every game in the Android app to look and play exactly like the 
   (`core/web/WebGameScreen.kt`). That screen runs the bundled web game offline in a WebView,
   from `file:///android_asset/web/index.html#<slug>`.
 - The `copyWebGames` task in `app/build.gradle.kts` copies `web/index.html` and the files it
-  loads (`ludo-dice.wav`, `ninja.png`) into the APK on every build. If the page starts
+  loads (`ludo-dice.wav`, `ninja.webp`, `ludo-win-*.webp`) into the APK on every build. If the page starts
   loading another local file, add it to that list.
 - So a UI change is made once, in `web/index.html`, and ships to both the website (GitHub
   Pages) and the next APK (Android CI). Never restyle a game only in Kotlin.
