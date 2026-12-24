@@ -44,7 +44,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  header.append(card)
  const mount=get('[data-gwp-install]')
  const first=mount.previousElementSibling?.matches('.gwp-old-app')?mount.previousElementSibling:mount
- root.insertBefore(list,first)
+ root.insertBefore(first,list)
  header.insertAdjacentHTML('afterend',`<nav class="ax-nav" aria-label="Game hub">${nav.map(([id,title])=>`<button data-view="${id}">${svg(id)}${title}</button>`).join('')}</nav>
  <section class="ax-hero" aria-label="Featured game">
   <div class="ax-visual"></div><div class="ax-copy">
@@ -86,7 +86,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   featured=[0,10,11][k]
   const i=featured
   get('.ax-hero h2').textContent=games[i][0]
-  get('.ax-hero').dataset.featured=i
+  get('.ax-hero').dataset.featured=String(i)
   get('.ax-desc').textContent=i===0?'Roll the dice and race your friends home.':titles[i]
   get('.ax-visual').innerHTML=i?cover(i):'<img alt="" fetchpriority="high" src="./banner.webp">'
   get('.ax-friend').hidden=i===11

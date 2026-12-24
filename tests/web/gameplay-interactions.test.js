@@ -10,7 +10,7 @@ const server=http.createServer((req,res)=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port
  const channel=process.env.PLAYWRIGHT_CHANNEL
  const browser=channel==='webkit'?await webkit.launch():await chromium.launch({channel})
- await require('./arcade.test.cjs')(browser,url)
+ try { await require('./arcade.test.cjs')(browser,url) } catch(error) { await browser.close();throw error }
  const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort())
  // Measure the first real signal sent to the output in each game, even on a muted CI computer.

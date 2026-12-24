@@ -92,7 +92,11 @@
     worker.postMessage({type:'GWP_ACTIVATE_UPDATE'});
     activationRetry = setTimeout(() => {
       if (worker.state !== 'installed' || registration?.waiting !== worker) return;
-      if (attempt < 4) activateWaiting(worker, attempt + 1);
+      if (attempt < 4) {
+        // Refresh the registration if the page still sees the previous controller.
+        if (attempt === 1 && navigator.onLine !== false) registration.update().catch(()=>{});
+        activateWaiting(worker, attempt + 1);
+      }
       else { checkFailed = true; mount(); }
     }, 400 * (attempt + 1));
   }

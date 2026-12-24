@@ -199,3 +199,12 @@ main>.list.ax-filtered .card:nth-child(n){grid-column:auto}
 }
 @media(max-width:359px){.ax-header .gwp-home-brand{font-size:18px}.ax-header .ax-full{display:none!important}.ax-header{gap:4px}.ax-heading .ax-daily svg:last-child{display:none}.ax-title{font-size:16px}}
 @media(orientation:landscape) and (max-height:520px){body:has(main>.ax-header){padding-left:calc(90px + env(safe-area-inset-left));padding-bottom:26px}.ax-nav{top:0;width:calc(76px + env(safe-area-inset-left));flex-direction:column;padding-left:env(safe-area-inset-left);padding-right:0}.ax-nav button{width:100%;min-height:44px;gap:2px}.ax-hero{min-height:205px}.ax-header .gwp-home-brand{font-size:19px}.ax-header .player-card span{display:none}}
+
+/* Keep the install instructions immediately adjacent to their action.
+   The catalog remains the last DOM child for the Android install flow. */
+main:has(>.ax-header){display:flex;flex-direction:column}
+main:has(>.ax-header)>:is(.ax-rail,.gwp-old-app,[data-gwp-install]){order:1}
+main:has(>.ax-header)>[data-gwp-install]:has(.gwp-update button),main:has(>.ax-header)>.gwp-old-app:has(+ [data-gwp-install] .gwp-update button){order:0}
+main:has(>.ax-header)>*{min-width:0}
+main:has(>.ax-header)>.ax-filters{max-width:100%;margin-inline:0}
+main:has(>.ax-header)>.ax-nav{flex:none}
