@@ -54,7 +54,7 @@
             const done = () => { clearTimeout(timer); serviceWorkers.removeEventListener('controllerchange', done); resolve(true); };
             const timer = setTimeout(() => { serviceWorkers.removeEventListener('controllerchange', done); resolve(false); }, 10000);
             serviceWorkers.addEventListener('controllerchange', done);
-            registration.waiting?.postMessage({type:'GWP_ACTIVATE_UPDATE'});
+            activateWaiting(registration.waiting);
           });
           if (!await activated) { checkFailed = true; mount(); return; }
         }
@@ -74,7 +74,7 @@
     mount();
     try {
       await registration.update();
-      registration.waiting?.postMessage({type:'GWP_ACTIVATE_UPDATE'});
+      activateWaiting(registration.waiting);
     } catch {
       checkFailed = true;
     } finally {
@@ -83,13 +83,31 @@
     }
   }
 
+  // Chromium can expose an installed worker after the first activation
+  // request has raced the registration update. Retry only that worker.
+  let activationRetry;
+  function activateWaiting(worker, attempt = 0) {
+    if (!worker || worker.state !== 'installed') return;
+    clearTimeout(activationRetry);
+    worker.postMessage({type:'GWP_ACTIVATE_UPDATE'});
+    activationRetry = setTimeout(() => {
+      if (worker.state !== 'installed' || registration?.waiting !== worker) return;
+      if (attempt < 4) {
+        // Refresh the registration if the page still sees the previous controller.
+        if (attempt === 1 && navigator.onLine !== false) registration.update().catch(()=>{});
+        activateWaiting(worker, attempt + 1);
+      }
+      else { checkFailed = true; mount(); }
+    }, 400 * (attempt + 1));
+  }
+
   function watchInstall() {
     const worker = registration.installing;
     if (!worker) return;
     const isUpdate = hasControlledPage || !!serviceWorkers?.controller;
     const stateChanged = () => {
       if (worker.state === 'redundant') checkFailed = true;
-      if (isUpdate && worker.state === 'installed') worker.postMessage({type:'GWP_ACTIVATE_UPDATE'});
+      if (isUpdate && worker.state === 'installed') activateWaiting(worker);
       if (isUpdate && worker.state === 'activated' && serviceWorkers.controller === worker) updateReady = true;
       mount();
     };
@@ -106,8 +124,10 @@
       });
       registration.addEventListener('updatefound', watchInstall);
       watchInstall();
-      registration.waiting?.postMessage({type:'GWP_ACTIVATE_UPDATE'});
-      if (navigator.serviceWorker.controller && !registration.installing) checkForUpdate(true);
+      activateWaiting(registration.waiting);
+      // register() already checks the worker script on navigation. Avoid a
+      // second concurrent update when pageshow also schedules a check.
+      lastUpdateCheck = Date.now();
     } catch {
       checkFailed = true;
     }
@@ -118,6 +138,7 @@
     if (!serviceWorkers.controller) return;
     // A controllerchange on an already controlled document is an update.
     // Do not depend on browser-specific ServiceWorker wrapper identity.
+    clearTimeout(activationRetry);
     if (hasControlledPage) updateReady = true;
     const controller = serviceWorkers.controller;
     if (controller.state === 'activating') controller.addEventListener('statechange', mount, {once:true});
@@ -243,6 +264,11 @@
       }
       card.querySelector('img').src = icon;
       slot.replaceChildren(card);
+      // Keep available updates easy to find, even with a long game catalog.
+      if (updateReady && slot.parentElement?.querySelector(':scope > .ax-header')) {
+        const note = slot.previousElementSibling?.matches('.gwp-old-app') ? slot.previousElementSibling : null;
+        slot.parentElement.querySelector(':scope > .ax-header').after(...(note ? [note, slot] : [slot]));
+      }
     });
     showOldAppNotice();
   }

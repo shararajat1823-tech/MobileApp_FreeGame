@@ -20,7 +20,7 @@ export function roomFailureReason(message){
  if(/lost connection|could not connect/i.test(message))return 'connection_lost'
  return null
 }
-export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,onFailure}){
+export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,onFailure,profileName}){
  if(slug!=='ludo'&&slug!=='snakes-and-ladders')throw Error('Unsupported game')
  const limit=4,joinLimit=10000,slowJoinLimit=25000
  let sawRoom=false,missingRoom=false
@@ -131,7 +131,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,onFail
    art.className='pawns';art.innerHTML=pawns(4).join('')
   }
   const field=one('input'),target=one('.code-field input'),submit=one('.submit')
-  field.value=name
+  field.value=name||(profileName!=='Player'?clean(profileName):'')
   target.value=code
   const select=create=>{
    host=create
@@ -192,6 +192,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,onFail
  }
  function list(names,seat){
   net.names=names;net.seat=seat
+  one('.roster').setAttribute('aria-label','Connected players')
   const roster=one('.roster'),icons=pawns?.(Math.max(2,names.length))
   roster.replaceChildren()
   names.forEach((n,i)=>{
