@@ -2277,12 +2277,13 @@ let area,statusBar,foot,timers=[],current,ended,mode=0,records={}
 try{records=JSON.parse(localStorage.miniPlay||'{}')}catch{}
 let leaveGame
 // Stage 2: bounded, anonymous event payloads; test events stay local.
+const localAnalytics=location.hostname!=='gameweplay.com'||/^\/test(?:\/|$)/.test(location.pathname);
 const gameAnalytics=(()=>{
  let active=null, last=null;
  const emit=(name,params={})=>{
   try{
    if(!/^https?:$/.test(location.protocol)||window.MiniPlayApp)return;
-   if(location.hostname!=='gameweplay.com'||/^\/test(?:\/|$)/.test(location.pathname)){
+   if(localAnalytics){
     const events=window.gwpTestEvents||(window.gwpTestEvents=[]);
     events.push({name,...params});if(events.length>200)events.shift();
    }else if(typeof gtag==='function')gtag('event',name,params);
@@ -9800,7 +9801,7 @@ routeHash()
 gameAnalytics.emit('app_ready',{duration_ms:Math.round(performance.now())})
 // One active-day event per browser per UTC day; GA4 cohorts calculate retention.
 try{
- const day=new Date().toISOString().slice(0,10),key='gwp.analytics.activeDay.v1';
+ const day=new Date().toISOString().slice(0,10),key=localAnalytics?'gwp.test.analytics.activeDay.v1':'gwp.analytics.activeDay.v1';
  if(localStorage.getItem(key)!==day){localStorage.setItem(key,day);gameAnalytics.emit('player_active_day')}
 }catch{}
 </script>
