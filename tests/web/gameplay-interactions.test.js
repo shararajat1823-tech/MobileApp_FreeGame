@@ -456,7 +456,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#tiles .sound').click()
   await hear('tiles')
   if(webAudio)assert.equal(await page.evaluate(()=>tracks.length),0,'Saved mute silences the intro')
-  await page.locator('#tiles footer .primary').click()
+  await page.locator('#tiles .gwp-row .primary').click()
   await page.locator('#tiles dialog .primary').click()
   await intro('tiles')
   await checkAnalytics('2048')

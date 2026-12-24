@@ -733,58 +733,38 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #climb button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
 
 /* === 2048 === */
-/* 2048 */
-#tiles{position:fixed;inset:0;overflow:auto;background:#f8f9ff;color:#22294d;
- padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
- display:flex;user-select:none}
+/* 2048: glazed tiles in a fired-clay tray. --u is 1% of the board's width. */
 #tiles:focus{outline:none}
-#tiles section{width:min(100%,440px,max(260px,100dvh - 258px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
- margin:auto;display:grid;gap:clamp(12px,2.2dvh,22px)}
-#tiles button{background:white;color:inherit;border:1px solid #e2e5f3;box-shadow:0 3px 0 #e1e4f2;
- display:flex;align-items:center;justify-content:center;gap:8px;font:750 16px system-ui;min-height:46px;padding:0 12px}
-#tiles button:active:enabled{transform:translateY(2px);box-shadow:none}
-#tiles button:disabled{opacity:.52}
-#tiles header button{border-radius:50%;width:46px;padding:0}
-#tiles svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-#tiles h1{display:flex;gap:3px;margin:0;font:900 clamp(23px,7vw,32px)/1 system-ui}
-#tiles h1 span{display:grid;place-items:center;width:1.14em;height:1.32em;border-radius:9px;box-shadow:inset 0 -3px #1820471a}
-#tiles h1 span:first-child{background:#b7d9ff;transform:rotate(-7deg)}
-#tiles h1 span:nth-child(2){background:#9debd8;transform:translateY(-3px)}
-#tiles h1 span:nth-child(3){background:#ffda80;transform:rotate(5deg)}
-#tiles h1 span:last-child{background:#ffb39f;transform:translateY(-2px) rotate(-3deg)}
-#tiles .scores,#tiles footer{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#tiles .scores>div{background:#e9e6ff;color:#4937ab;border-radius:17px;padding:9px 4px;position:relative}
-#tiles .scores>div+div{background:#fff0cc;color:#834912}
-#tiles small{color:inherit;font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:1.3px;margin:0}
-#tiles strong{display:block;font:850 clamp(21px,3.4dvh,29px)/1.2 system-ui;font-variant-numeric:tabular-nums}
-#tiles .gain{position:absolute;right:8%;top:25%;font-weight:900;color:#5031cf;text-shadow:0 1px 3px white;z-index:3}
-#tiles .well{padding:2.6%;border-radius:6%;background:#41496d;box-shadow:0 5px #272f56,0 13px 24px #34397526}
-#tiles .grid{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:2.4%;touch-action:none;container-type:inline-size}
-#tiles .slot,#tiles .tile{background:#687295;border-radius:16%;box-shadow:inset 0 3px #1b25442e}
-#tiles .tile{position:absolute;display:grid;place-items:center;width:23.2%;height:23.2%;background:var(--paint);
- font:850 calc(var(--size)*1cqw)/1 system-ui;letter-spacing:-.04em;box-shadow:inset 0 2px #ffffff66,inset 0 -4px #25243a22,0 2px 3px #17214a45}
-#tiles p{margin:0;color:#59607d;font:600 14px/1.4 system-ui;min-height:0}
-#tiles .primary{background:#5444d9;color:white;box-shadow:0 3px #36299d;border-color:transparent}
-#tiles dialog{background:white;color:inherit;width:min(82vw,315px);border:0;border-radius:24px;padding:25px;box-shadow:0 20px 60px #18224744}
-#tiles dialog::backdrop{background:#19234380}
-#tiles dialog h2{font-size:26px;margin:0 0 12px}
-#tiles dialog button{width:100%;margin-top:14px}
-@media(max-height:580px) and (orientation:landscape){
- #tiles section{width:min(100%,740px);grid-template-columns:min(100dvh - 38px,55%) 1fr;align-items:center}
- #tiles .well{grid-row:1/5;grid-column:1}
- #tiles header button{min-height:38px;width:38px}
- #tiles h1{font-size:20px}
- #tiles footer{gap:6px}
- #tiles footer button{font-size:14px;padding:0 5px;gap:4px}
+#tiles .scores>div{position:relative}
+#tiles .gain{position:absolute;right:10px;top:6px;font:900 17px/1 var(--gwp-font);color:var(--gwp-text);pointer-events:none}
+#tiles .gwp-stage{touch-action:none}
+#tiles .tray{--clay:#8d5038;--clay2:#6c3825;--lip:#4b2316;--slot:#4d2618;--rim:#c98866;position:relative;width:min(100cqw,100cqh - 9px,640px);aspect-ratio:1;margin-bottom:9px;border-radius:7%;
+ background:linear-gradient(var(--clay),var(--clay2));box-shadow:inset 0 2px 0 var(--rim),inset 0 -3px 6px var(--lip),0 9px 0 var(--lip),0 26px 36px -14px var(--gwp-shade)}
+[data-hub-theme=light] #tiles .tray{--clay:#bd7450;--clay2:#a05a39;--lip:#7a3d22;--slot:#824529;--rim:#e9b18f}
+#tiles .grid{--u:1cqw;position:absolute;inset:2.9%;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);gap:2.4%;container-type:size}
+#tiles .slot{border-radius:3.6cqw;background:var(--slot);box-shadow:inset 0 .9cqw 1.4cqw #2a1009a6,inset 0 -.3cqw 0 var(--clay)}
+#tiles .tile{display:grid;place-items:center;padding-bottom:calc(1.3*var(--u));border-radius:calc(3.6*var(--u));color:var(--ink);
+ background:radial-gradient(85% 55% at 50% 4%,#ffffff70,#fff0),var(--face);
+ box-shadow:inset 0 calc(.45*var(--u)) 0 #ffffff8c,inset 0 calc(-1.7*var(--u)) 0 var(--edge),0 calc(.9*var(--u)) calc(1.3*var(--u)) #2208038c;
+ font:900 calc(var(--fs)*var(--u))/1 var(--gwp-font);letter-spacing:-.045em}
+#tiles .grid .tile{position:absolute;left:0;top:0;width:23.2%;height:23.2%;translate:calc(var(--x)*110.345%) calc(var(--y)*110.345%)}
+#tiles .tile.gold{box-shadow:inset 0 0 0 calc(.6*var(--u)) #fff4bd,inset 0 calc(-2*var(--u)) 0 calc(.2*var(--u)) var(--edge),0 0 calc(3.4*var(--u)) #ffc43caa,0 calc(.9*var(--u)) calc(1.3*var(--u)) #2208038c}
+/* The road from the biggest tile to the next goal. It shows only where there is room. */
+#tiles .goal{display:none;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;max-width:480px;margin:0 auto}
+#tiles .goal .tile{--u:2.1px;width:50px;height:46px}
+#tiles .path{display:flex;justify-content:space-between}
+#tiles .path i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--gwp-muted);opacity:.5}
+#tiles .path i.on{background:var(--gwp-text);box-shadow:none;opacity:1}
+#tiles .tip{min-height:19px;font:600 14px/19px var(--gwp-font)}
+#tiles dialog p{text-wrap:balance}
+#tiles .gwp-row{grid-template-columns:1fr 1.6fr}
+@media(min-height:700px){
+ #tiles .goal{display:grid}
+ #tiles .scores b{font-size:26px}
 }
-@media(min-width:760px) and (min-height:600px){#tiles section{width:min(100%,620px,100dvh - 276px);gap:14px}}
-#tiles{background:linear-gradient(155deg,#fff7e9,#ffedda);color:#462a31}
-#tiles .well{background:#563744;box-shadow:0 5px #341f2e,0 17px 36px #87371130,inset 0 1px #ffffff38}
-#tiles .slot{background:#795769}
-#tiles .primary{background:#a73b17;box-shadow:0 3px #75250b}
-#tiles .scores>div{box-shadow:0 6px 20px #7e392315}
-@media(prefers-reduced-motion:no-preference){#tiles button:not(:disabled):active{filter:brightness(.91)}}
-#tiles button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
+/* A short phone on its side: the board gets the height, the numbers get the rest. */
+@media(orientation:landscape) and (max-height:520px){#tiles .gwp-shell{grid-template-columns:minmax(min(100dvh - 26px,100% - 222px),1fr) minmax(206px,350px)}}
+@media(orientation:landscape) and (max-width:640px){#tiles .gwp-row svg{display:none}}
 
 /* === Memory Match === */
 /* Memory Match: velvet table, framed cards with a gold star on the back. */
@@ -3723,25 +3703,31 @@ function reaction(){
 }
 function merge(){
  const key='miniplay.2048.v1'
- const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'
- main.innerHTML=`<div id="tiles"><section>
-  <header><span class="gwp-back-slot" aria-hidden="true"></span>
-   <h1 aria-label="2048"><span>2</span><span>0</span><span>4</span><span>8</span></h1>
-   <button class="sound"></button></header>
-  <div class="scores"><div><small>Score</small><strong aria-live="polite"></strong></div><div><small>Best</small><strong></strong></div></div>
-  <div class="well"><div class="grid" role="group" aria-label="2048 board">${'<div class="slot"></div>'.repeat(16)}</div></div>
-  <p></p>
-  <footer><button>${icon('M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2')}Undo</button>
-   <button class="primary">${icon('M4 10a8 8 0 1 1 1 7M4 4v6h6')}Restart</button></footer>
-  <dialog aria-labelledby="tile-title"></dialog>
+ main.innerHTML=`<div id="tiles" class="gwp-game" tabindex="-1"><section class="gwp-shell gwp-wide">
+  ${gameHead('2048',headButton('sound','sound','Mute sound'))}
+  <div class="gwp-stats scores">${statTile('sc','star','Score',0)}${statTile('bt','crown','Best',0)}</div>
+  <div class="goal" role="img"><span class="tile"></span><span class="path"></span><span class="tile"></span></div>
+  <div class="gwp-stage"><div class="tray"><div class="grid" role="img">${'<div class="slot"></div>'.repeat(16)}</div></div></div>
+  <div class="gwp-controls"><p class="tip"></p>
+   <div class="gwp-row"><button class="gwp-btn undo">${gwpIcon('undo')}Undo</button><button class="gwp-btn primary">${gwpIcon('restart')}New game</button></div></div>
+  <dialog class="gwp-sheet" aria-labelledby="tile-title"><h2 id="tile-title">Start a new game?</h2><p>This board will be cleared. Your best score stays.</p>
+   <button class="gwp-btn primary">New game</button><button class="gwp-btn plain">Keep playing</button></dialog>
  </section></div>`
  const root=main.firstChild,find=s=>root.querySelector(s)
- area=find('.grid')
- const board=area,dialog=find('dialog'),undo=find('footer button'),sound=find('.sound')
- const [scoreLabel,bestLabel]=root.querySelectorAll('strong')
+ // Swipes count anywhere around the board.
+ area=find('.gwp-stage')
+ const board=find('.grid'),dialog=find('dialog'),undo=find('.undo'),sound=find('.sound'),tip=find('.tip'),goal=find('.goal')
+ const [scoreLabel,bestLabel]=root.querySelectorAll('.scores b')
+ scoreLabel.setAttribute('aria-live','polite')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- const palette=['#d5e6ff','#a7eddc','#ffe19a','#ffb995','#ff98aa','#d6b9ff','#95dafe','#82e0be','#ffcb71','#ff9976','#ffe34e']
- let cells,score,prev,muted=gwpPrefs.muted()
+ // Face, lower edge and number colour of 2, 4, 8 … 8192. Bigger tiles keep the last glaze.
+ const glazes=[['#fdf2dc','#d6bd95','#5b3423'],['#efd3a0','#bf985f','#5b3423'],['#ffb87c','#cd7a3a','#4f2408'],['#f88a33','#b8540f','#3d1602'],
+  ['#e6503c','#a02a1b','#fff'],['#b3261f','#75100d','#fff'],['#ffd162','#cc922a','#532a00'],['#f6b42a','#b87a08','#4a2400'],['#d58e18','#905a05','#331700'],
+  ['#ffe04d','#d39a12','#553000'],['#ffc116','#c67a00','#4a2300'],['#84336b','#531a42','#fff'],['#592050','#350f30','#fff']]
+ const glaze=n=>glazes[Math.min(glazes.length,Math.log2(n))-1]
+ const fmt=n=>n.toLocaleString('en-US')
+ // won: this game reached 2048. counted: the web profile has it. from: the best score when it began.
+ let cells,score,prev,won,counted,from,muted=gwpPrefs.muted()
  const {tone:slideTone}=gameTones(()=>!muted)
  const music=gameMusic('tiles',()=>!muted)
  function valid(state){
@@ -3757,17 +3743,17 @@ function merge(){
  function save(){
   const best=Math.max(score,records[current]||0)
   records[current]=best
-  scoreLabel.textContent=score
-  bestLabel.textContent=best
+  scoreLabel.textContent=fmt(score)
+  bestLabel.textContent=fmt(best)
   undo.disabled=!prev
   try{
    localStorage.miniPlay=JSON.stringify(records)
-   localStorage.setItem(key,JSON.stringify({cells,score,prev,muted}))
+   localStorage.setItem(key,JSON.stringify({cells,score,prev,muted,won,counted,from}))
   }catch{}
  }
  function showSound(){
   sound.setAttribute('aria-label',muted?'Turn on sound':'Mute sound')
-  sound.innerHTML=icon('M11 4 5 9H2v6h3l6 5Z '+(muted?'M16 9l6 6m0-6-6 6':'M15 8q4 4 0 8M18 5q7 7 0 14'))
+  sound.innerHTML=gwpIcon(muted?'mute':'sound')
  }
  function woodenClick(ctx){
   const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.18),ctx.sampleRate)
@@ -3798,33 +3784,51 @@ function merge(){
   }catch{}
  }
  function place(tile,i){
-  tile.style.left=(i%4)*25.6+'%'
-  tile.style.top=Math.floor(i/4)*25.6+'%'
+  tile.style.setProperty('--x',i%4)
+  tile.style.setProperty('--y',Math.floor(i/4))
+ }
+ function paint(tile,n){
+  const [face,edge,ink]=glaze(n)
+  tile.className='tile'+(n===1024||n===2048?' gold':'')
+  tile.textContent=n
+  for(const [name,value] of [['face',face],['edge',edge],['ink',ink],['fs',Math.min(12.5,33/String(n).length)]])tile.style.setProperty('--'+name,value)
  }
  function draw(merged=[],fresh=-1){
-  find('section>p').textContent=cells.some(n=>n>=2048)?'2048 reached! Keep merging for a higher score.':'Swipe to combine matching tiles. Reach 2048!'
+  const top=Math.max(...cells),next=top<2048?2048:top*2
+  tip.textContent=won||top>=2048?'2048 reached. Keep going for a higher score!':
+   prev||score?'':matchMedia('(hover:hover)').matches?'Use the arrow keys or swipe to join equal tiles.':'Swipe to join equal tiles. Reach 2048!'
+  paint(goal.firstChild,top);paint(goal.lastChild,next)
+  goal.setAttribute('aria-label','Biggest tile '+top+', next goal '+next)
+  goal.children[1].innerHTML=range(Math.log2(next)).map(i=>'<i'+(i<Math.log2(top)?' class="on"':'')+'></i>').join('')
+  board.setAttribute('aria-label','2048 board. '+range(4).map(r=>'Row '+(r+1)+': '+cells.slice(r*4,r*4+4).map(n=>n||'empty').join(', ')).join('. '))
   board.querySelectorAll('.tile').forEach(el=>el.remove())
   cells.forEach((n,i)=>{
    if(!n)return
    const el=document.createElement('div')
-   el.className='tile'
+   paint(el,n)
    el.dataset.cell=i
-   el.textContent=n
-   el.style.setProperty('--paint',palette[Math.log2(n)-1]||'#ffdc78')
-   el.style.setProperty('--size',Math.min(11,32/String(n).length))
    place(el,i)
    board.append(el)
-   if(!reduced&&(i===fresh||merged.includes(i))){
-    el.animate([{transform:i===fresh?'scale(.2)':'scale(.87)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],145)
-   }
+   if(reduced)return
+   if(i===fresh)el.animate([{scale:'.2',opacity:0},{scale:'1',opacity:1}],{duration:150,easing:'ease-out'})
+   else if(merged.includes(i))el.animate([{scale:'1.17 .84'},{scale:'.95 1.08'},{scale:'1'}],{duration:220,easing:'ease-out'})
   })
  }
  function stuck(){
   return cells.every((n,i)=>n&&n!==cells[i+4]&&(i%4===3||n!==cells[i+1]))
  }
+ // The web profile counts a game once, with its last result. So a won game that goes on, or an end that
+ // can still be undone, counts when the player starts again or leaves. The app hears of every end at once.
+ function settle(){
+  if(counted||!won&&!stuck())return
+  counted=true;save()
+  gameAnalytics.ensure(true)
+  gameAnalytics.complete({score,won})
+ }
  function start(){
+  if(cells)settle()
   gameAnalytics.start();
-  cells=Array(16).fill(0);score=0;prev=null
+  cells=Array(16).fill(0);score=0;prev=null;won=counted=false;from=records[current]||0
   spawn();spawn();save();draw()
   music.intro()
  }
@@ -3832,36 +3836,31 @@ function merge(){
   if(!prev)return
   cells=prev.cells;score=prev.score;prev=null
   save();draw()
+  root.focus({preventScroll:true})
  }
- function promptGame(kind){
-  const won=kind==='win',restart=kind==='restart'
-  const title=won?'You reached 2048!':restart?'Restart game?':'Game over'
-  if(!restart)appResult({score,won})
-  dialog.innerHTML='<h2 id="tile-title">'+title+'</h2><p></p>'
-  dialog.querySelector('p').textContent=restart?'Your current board will be cleared.':'Score '+score+' · Best '+records[current]
-  btn(dialog,won?'Keep playing':restart?'Restart':'Play again',()=>{
-   dialog.close()
-   if(!won)start()
-   else if(stuck())promptGame('over')
-  }).className='primary'
-  if(!won)btn(dialog,restart?'Cancel':prev?'Undo last move':'Back to games',()=>{
-   dialog.close()
-   if(!restart)prev?restore():home()
-  })
-  dialog.oncancel=e=>{
-   if(!restart){
-    e.preventDefault()
-    dialog.querySelector('button').click()
-   }
-  }
-  if(!restart)addDialogBack(dialog)
-  dialog.showModal()
-  if(won)music.victory(dialog)
-  else if(!restart)stopMusic()
+ function tileArt(n){
+  const [face,edge,ink]=glaze(n),size=[62,58,46,36,30][String(n).length-1]||25
+  return `<svg viewBox="0 0 120 124"><defs><radialGradient id="tile-glaze" cx=".5" cy=".04" r=".7"><stop stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+   <rect x="4" y="10" width="112" height="112" rx="22" fill="${edge}"/><rect x="4" y="2" width="112" height="112" rx="22" fill="${face}"/><rect x="4" y="2" width="112" height="112" rx="22" fill="url(#tile-glaze)"/>
+   <rect x="6" y="4" width="108" height="108" rx="20" fill="none" stroke="#fff4bd" stroke-width="4" opacity="${n===1024||n===2048?1:.35}"/>
+   <text x="60" y="59" text-anchor="middle" dominant-baseline="central" fill="${ink}" style="font:900 ${size}px var(--gwp-font);letter-spacing:-.045em">${n}</text></svg>`
  }
- let sliding=false
+ function showEnd(kind){
+  holding=false
+  const win=kind==='win',top=Math.max(...cells)
+  if(inApp())appResult({score,won:win})
+  const card=showGameResult({game:'tiles',won:win,title:win?'You made 2048!':'No moves left',art:tileArt(top),badge:score>from?'New best score':'',
+   note:win?'Keep playing to reach '+fmt(top*2)+'.':'Your biggest tile: '+fmt(top),
+   stats:[['star','Score',score],['crown','Best',records[current]]],
+   primary:win?'New game':'Play again',onPrimary:start,onBack:()=>{settle();home()},
+   extra:win?['Keep playing',()=>{root.focus({preventScroll:true});if(stuck())showEnd('over')}]:prev?['Undo last move',restore]:null})
+  if(win)music.victory(card)
+  else stopMusic()
+ }
+ let sliding=false,queued=-1,holding=false
  function move(d){
-  if(sliding||dialog.open)return
+  if(sliding){queued=d;return}
+  if(holding||dialog.open)return
   const next=Array(16).fill(0),targets=[],merged=[]
   let points=0
   for(let k=0;k<4;k++){
@@ -3883,6 +3882,7 @@ function merge(){
   }
   if(next.every((n,i)=>n===cells[i]))return
   const win=merged.some(i=>next[i]===2048)&&!cells.some(n=>n>=2048)
+  if(win)won=true
   prev={cells,score}
   cells=next;score+=points
   const fresh=spawn()
@@ -3893,42 +3893,50 @@ function merge(){
    if(!reduced){
     const gain=document.createElement('b')
     gain.className='gain';gain.textContent='+'+points
-    scoreLabel.parentNode.append(gain)
-    gain.animate([{transform:'translateY(0)'},{transform:'translateY(-30px)',opacity:0}],620).onfinish=()=>gain.remove()
+    find('.sc').append(gain)
+    gain.animate([{transform:'translateY(6px)',opacity:0},{transform:'none',opacity:1,offset:.2},{transform:'translateY(-22px)',opacity:0}],700).onfinish=()=>gain.remove()
    }
   }
-  function settle(){
+  function land(){
    sliding=false
    draw(merged,fresh)
-   if(win)promptGame('win')
-   else if(stuck())promptGame('over')
+   if(win||stuck()){
+    // Let the player see the last merge before the card covers it.
+    holding=true;queued=-1
+    return later(()=>showEnd(win?'win':'over'),reduced?0:520)
+   }
+   const d=queued;queued=-1
+   if(d>=0)move(d)
   }
-  if(reduced)return settle()
+  if(reduced)return land()
   sliding=true
   board.querySelectorAll('.tile').forEach(el=>{
-   el.style.transition='left .11s ease-out,top .11s ease-out'
+   el.style.transition='translate .11s ease-out'
    place(el,targets[el.dataset.cell])
   })
-  later(settle,115)
+  later(land,115)
  }
  sound.onclick=()=>{muted=!muted;gwpPrefs.setMuted(muted);if(muted)stopMusic();showSound();save();chime(8)}
- undo.onclick=()=>{if(!sliding)restore()}
- find('footer .primary').onclick=()=>{if(!sliding)promptGame('restart')}
+ undo.onclick=()=>{if(!sliding&&!holding)restore()}
+ find('.gwp-row .primary').onclick=()=>{if(!sliding&&!holding)dialog.showModal()}
+ dialog.querySelector('.primary').onclick=()=>{dialog.close();start()}
+ dialog.querySelector('.plain').onclick=()=>dialog.close()
  swipe(move)
- root.tabIndex=-1
  root.onkeydown=e=>{
   const d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key)
   if(d>=0){e.preventDefault();move(d)}
  }
+ leaveGame=settle
  root.focus({preventScroll:true})
  let saved
  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
  if(valid(saved)){
   gameAnalytics.start(true);
   cells=saved.cells;score=saved.score;muted=gwpPrefs.muted(saved.muted===true)
+  won=saved.won===true;counted=saved.counted===true;from=Number.isFinite(saved.from)?saved.from:Infinity
   prev=valid(saved.prev)?saved.prev:null
   save();draw()
-  if(stuck())promptGame('over')
+  if(stuck())showEnd('over')
   else music.intro()
  }else start()
  showSound()
