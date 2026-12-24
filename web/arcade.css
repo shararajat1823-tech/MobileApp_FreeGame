@@ -1,10 +1,10 @@
 /* Arcade surfaces are scoped away from active boards. */
 :root{
- --ax-bg:#0c0e17;--ax-pane:#171a28;--ax-raised:#22273a;--ax-ink:#f7f8ff;--ax-muted:#afb7d2;--ax-line:#ffffff18;--ax-accent:#69f2ca;--ax-active:#183b3a;
+ --ax-bg:#0c0e17;--ax-pane:#171a28;--ax-raised:#22273a;--ax-ink:#f7f8ff;--ax-muted:#afb7d2;--ax-line:#ffffff18;--ax-accent:#69f2ca;--ax-active:#183b3a;--ax-focus:#8fe9ff;--ax-gold:#ffc94d;
  --ax-ease:cubic-bezier(.2,.75,.2,1);--ax-type:Nunito,ui-rounded,system-ui,sans-serif;
  --ax-shadow:0 14px 34px #0002;--ax-gap:clamp(12px,1.5vw,20px);--ax-radius:22px
 }
-:root[data-hub-theme=light]{--ax-bg:#f2f4fa;--ax-pane:#fff;--ax-raised:#e8ecf7;--ax-ink:#151a35;--ax-muted:#515b74;--ax-line:#222e581b;--ax-accent:#006955;--ax-active:#d1f8ed;--ax-shadow:0 10px 24px #2826500f}
+:root[data-hub-theme=light]{--ax-bg:#f2f4fa;--ax-pane:#fff;--ax-raised:#e8ecf7;--ax-ink:#151a35;--ax-muted:#515b74;--ax-line:#222e581b;--ax-accent:#006955;--ax-active:#d1f8ed;--ax-focus:#1f3fd0;--ax-gold:#855500;--ax-shadow:0 10px 24px #2826500f}
 body:has(main>.ax-header){background:var(--ax-bg);color:var(--ax-ink);padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:1260px}
 main:has(>.ax-header){text-align:left;font:600 16px var(--ax-type)}
 main:has(>.ax-header) [hidden]{display:none!important}
@@ -13,7 +13,7 @@ main:has(>.ax-header) [hidden]{display:none!important}
 :is(.ax-header,.ax-nav,.ax-heading,.ax-hero,.ax-filters,.ax-panel,.ax-rail) button{background:none;font:800 15px var(--ax-type);color:inherit;transition:background .2s,transform .18s var(--ax-ease);touch-action:manipulation}
 :is(.ax-header,.ax-nav,.ax-heading,.ax-hero,.ax-panel,.ax-mini,.ax-play) svg{width:21px;height:21px;flex:none;display:block}
 :is(.ax-header,.ax-nav,.ax-heading,.ax-hero,.ax-panel) button{display:inline-flex;align-items:center;justify-content:center;gap:9px}
-body:has(.ax-header) :focus-visible{outline:3px solid #897aff;outline-offset:2px}
+body:has(.ax-header) :focus-visible{outline:3px solid var(--ax-focus);outline-offset:2px}
 body:has(.ax-header) button:active{transform:scale(.97)}
 .ax-header{gap:10px;margin:0 0 20px;justify-content:flex-start}
 .ax-header .gwp-home-brand{display:flex;align-items:center;gap:9px;margin:0 auto 0 0;font:900 clamp(20px,2.2vw,28px) var(--ax-type);letter-spacing:-1.3px;white-space:nowrap}
@@ -54,9 +54,18 @@ body:has(.ax-header) button:active{transform:scale(.97)}
 .ax-heading,.ax-rail h2{margin:24px 0 12px;justify-content:space-between}
 .ax-heading h2,.ax-rail h2,.ax-panel h2,.player-panel h2{font:900 clamp(22px,2.3vw,30px)/1.2 var(--ax-type);margin:0;letter-spacing:-.045em}
 .ax-rail h2{margin:28px 0 14px;font-size:22px}
-.ax-heading .ax-daily{border:1px solid var(--ax-line);font-size:14px;padding:0 14px;color:var(--ax-ink);background:var(--ax-pane);gap:6px;border-radius:24px}
-.ax-daily svg:first-child{color:#ffb328;fill:#ffb328}
-.ax-daily svg:last-child{width:14px}
+/* Today: the daily challenge and friends, side by side. */
+.ax-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ax-gap);margin-top:24px}
+.ax-tiles button{display:flex;align-items:center;gap:16px;min-width:0;min-height:88px;padding:12px 18px 12px 12px;border:1px solid var(--ax-line);border-radius:var(--ax-radius);background:var(--ax-pane);color:var(--ax-ink);font:800 15px var(--ax-type);text-align:left;box-shadow:var(--ax-shadow);transition:transform .18s var(--ax-ease),box-shadow .2s}
+.ax-tiles .ax-cover{position:relative;inset:auto;z-index:0;flex:none;width:68px;height:64px;border-radius:15px}
+.ax-tiles span:not(.ax-cover){display:grid;gap:1px;min-width:0;flex:1}
+.ax-tiles b{font:900 19px/1.2 var(--ax-type);letter-spacing:-.03em}
+.ax-tiles i{font:700 13px/1.35 var(--ax-type);color:var(--ax-muted)}
+.ax-tiles small{display:flex;align-items:center;gap:5px;font:900 12px var(--ax-type);color:var(--ax-gold)}
+.ax-tiles small svg{width:14px;height:14px}
+.ax-tiles svg{flex:none;width:21px;height:21px}
+.ax-tiles button>svg:last-child{width:17px;color:var(--ax-muted)}
+.ax-together>svg:first-child{box-sizing:border-box;width:68px;height:64px;padding:17px;border-radius:15px;background:#5146c9;color:#fff}
 .ax-filters{gap:8px;overflow-x:auto;padding:3px 2px 5px;scrollbar-width:none;margin:0 -2px 14px;scroll-snap-type:x proximity}
 .ax-filters button{border-radius:22px;border:1px solid var(--ax-line);min-height:44px;padding:7px 18px;font-size:14px;color:var(--ax-muted);scroll-snap-align:start}
 .ax-filters button[aria-pressed=true]{background:var(--ax-ink);color:var(--ax-bg);border-color:transparent}
@@ -76,6 +85,7 @@ main .list .card svg.ae-logo{position:absolute;top:12px;left:12px;width:32px;hei
  .list .card:hover .ax-cover:before{transform:scale(1.055)}
  main:has(.ax-header)>.list .card:hover{transform:translateY(-4px);box-shadow:0 14px 25px #0003,0 0 0 2px var(--ax-accent)}
  .list .card:hover .ax-play{background:white;color:#1a1a38}
+ .ax-tiles button:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--ax-accent)}
 }
 .ax-rail>div{display:grid;gap:var(--ax-gap);grid-template-columns:repeat(3,minmax(0,1fr))}
 .ax-rail .ax-mini,.ax-panel .ax-mini{display:flex;justify-content:flex-start;gap:12px;min-width:0;width:100%;text-align:left;padding:10px;background:var(--ax-pane);color:var(--ax-ink);border:1px solid var(--ax-line);border-radius:18px}
@@ -93,12 +103,26 @@ body:has(dialog[open].ax-panel),body:has(dialog[open].player-panel){overflow:hid
 .ax-panel p,dialog.player-panel :is(small,th){color:var(--ax-muted);font-size:14px;min-height:0;line-height:1.55}
 .ax-panel .ax-mini,dialog.player-panel input,dialog.player-panel button:not(.player-save){color:var(--ax-ink);background:var(--ax-raised);border-color:var(--ax-line)}
 .ax-panel .ax-mini{margin-top:10px}
-.ax-panel progress{width:100%;height:12px;accent-color:var(--ax-accent)}
 .ax-awards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ax-awards svg{width:26px;height:26px;margin-bottom:4px}
+.ax-awards small{font-size:12px;line-height:1.3;margin-top:2px}
+.ax-level{display:flex;align-items:center;gap:16px}
+.ax-level>div{flex:1;display:grid;gap:5px}
+.ax-level strong{font:900 21px var(--ax-type)}
+.ax-level small{font:700 13px var(--ax-type);color:var(--ax-muted)}
+.ax-ring{display:grid;place-items:center;width:76px;height:76px;flex:none;border-radius:50%;background:conic-gradient(var(--ax-accent) calc(var(--p)*1%),var(--ax-raised) 0)}
+.ax-ring b{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--ax-pane);font:900 25px var(--ax-type)}
+.ax-numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.ax-numbers div{display:flex;flex-direction:column-reverse;padding:10px 4px;border-radius:14px;background:var(--ax-raised);text-align:center}
+.ax-numbers dt{font:700 12px/1.2 var(--ax-type);color:var(--ax-muted)}
+.ax-numbers dd{margin:0;font:900 22px/1.2 var(--ax-type);font-variant-numeric:tabular-nums}
+.ax-line [data-outcome=Win]{color:var(--ax-accent)}
 .ax-awards div{display:grid;place-items:center;text-align:center;font-size:13px;padding:10px 2px;border-radius:14px;color:var(--ax-muted);background:var(--ax-raised)}
 .ax-awards [data-earned=true]{background:var(--ax-active);color:var(--ax-accent)}
 .ax-line{justify-content:space-between;border-bottom:1px solid var(--ax-line);padding:10px 0;font-size:14px}
 dialog.player-panel :is(td,th){border-color:var(--ax-line)}
+dialog.player-panel header button{width:44px;padding:9px;border-radius:50%}
+dialog.player-panel fieldset [aria-pressed=true]{background:var(--ax-active);box-shadow:inset 0 0 0 2.5px var(--ax-accent)}
 dialog.player-panel .player-save{background:#70f2c4;color:#10302d}
 dialog.player-panel .ax-more{width:100%;margin-top:12px}
 @media(min-width:760px){
@@ -117,7 +141,6 @@ main>.list.ax-filtered .card:nth-child(n){grid-column:auto}
 @media(max-width:980px){
  .ax-header .player-card em,.ax-full,.ax-actions .ax-friend span{display:none!important}
  .ax-actions .ax-friend{width:49px}
- .ax-rail>div{grid-template-columns:1fr}
 }
 @media(max-width:759px){
  .ax-header{flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -142,7 +165,17 @@ main>.list.ax-filtered .card:nth-child(n){grid-column:auto}
  .ax-dots{bottom:14px;right:10px}
  .ax-dots button{width:24px}
  .ax-heading{margin:18px 0 8px}
- .ax-heading .ax-daily{font-size:13px;padding:0 10px;gap:3px}
+ .ax-tiles{gap:10px;margin-top:16px}
+ .ax-tiles button{flex-direction:column;align-items:flex-start;gap:9px;min-height:0;padding:12px;border-radius:18px}
+ .ax-tiles button>svg:last-child{display:none}
+ .ax-tiles .ax-cover,.ax-together>svg:first-child{width:100%;height:58px;border-radius:12px;padding:12px}
+ .ax-tiles .ax-cover{padding:0}
+ .ax-tiles b{font-size:16px}
+ .ax-tiles i{font-size:12px}
+ /* Rows swipe sideways, so the page stays short. */
+ .ax-rail>div{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(74%,290px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:3px 16px}
+ .ax-rail .ax-mini{scroll-snap-align:start;scroll-margin-left:16px}
+ .ax-rail>div:has(>:only-child){grid-auto-columns:100%}
  .ax-filters button{font-size:13px;padding:8px 14px}
  .ax-filters{margin-bottom:9px}
  main:has(.ax-header)>.list .card{padding:13px;border-radius:18px;font-size:14px;min-height:clamp(154px,44vw,235px)}
@@ -150,8 +183,10 @@ main>.list.ax-filtered .card:nth-child(n){grid-column:auto}
  .list:not(.ax-filtered) .card:first-child .ax-cover{left:18%;height:auto;aspect-ratio:4/3;top:50%;transform:translateY(-50%)}
  .list:not(.ax-filtered) .card:first-child:after{background:linear-gradient(90deg,#26105a 20%,transparent 70%)}
  .ax-caption{font-size:12px}
+ .list:not(.ax-filtered) .card:last-child:nth-child(even){grid-column:1/-1;min-height:145px}
+ .list:not(.ax-filtered) .card:last-child .ax-cover{inset:0}
 }
-@media(max-width:385px){.ax-header .player-card em{display:none!important}.ax-actions .ax-friend{display:none!important}.ax-hero .ax-copy{padding:18px 14px}.ax-heading .ax-daily{padding:0 9px}.ax-heading h2{font-size:20px}}
+@media(max-width:385px){.ax-header .player-card em{display:none!important}.ax-actions .ax-friend{display:none!important}.ax-hero .ax-copy{padding:18px 14px}.ax-heading h2{font-size:20px}}
 @media(prefers-reduced-motion:no-preference){
  .ax-hero,.ax-panel[open],dialog.player-panel[open],.ax-awards [data-earned=true]{animation:axArrive .32s var(--ax-ease)}
  .ax-visual>*{animation:axReveal .52s var(--ax-ease)}
@@ -160,9 +195,11 @@ main>.list.ax-filtered .card:nth-child(n){grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){body:has(.ax-header) *,body:has(.ax-header) *:before{transition:none!important;animation:none!important}}
 
-.ax-unlock{position:fixed;z-index:42;top:calc(env(safe-area-inset-top) + 20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;pointer-events:none;color:#082e2b;background:#77ffd7;box-shadow:var(--ax-shadow);padding:14px 18px;border-radius:20px;max-width:80vw}
-.ax-unlock svg{width:24px;height:24px}
-@media(prefers-reduced-motion:no-preference){.ax-unlock{animation:axPrize .42s var(--ax-ease)}@keyframes axPrize{from{opacity:0;transform:translateY(-12px) scale(.96)}}}
+.ax-unlock{position:fixed;z-index:42;bottom:calc(env(safe-area-inset-bottom) + 90px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(92vw,440px);box-sizing:border-box;pointer-events:none;color:#3a2600;background:#ffd25e;box-shadow:0 14px 40px #0006;padding:12px 20px 12px 14px;border-radius:20px;text-align:left}
+.ax-unlock svg{flex:none;box-sizing:border-box;width:44px;height:44px;padding:9px;border-radius:14px;background:#3a2600;color:#ffd25e}
+.ax-unlock small{display:block;color:inherit;font:800 12px var(--ax-type)}
+.ax-unlock b{font:900 17px/1.2 var(--ax-type)}
+@media(prefers-reduced-motion:no-preference){.ax-unlock{animation:axPrize .42s var(--ax-ease)}@keyframes axPrize{from{opacity:0;transform:translateY(16px) scale(.96)}}}
 .ax-header .ax-full{display:inline-flex!important}
 .ax-nav button svg,.ax-daily svg,.ax-friend svg{pointer-events:none}
 .ax-nav button{min-height:58px}
