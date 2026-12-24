@@ -320,9 +320,9 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
    console.log('Snakes & Ladders room: when a friend leaves, the others play on without them')
    // Meera leaves on her own turn. Asha is the only player left, and wins.
    await leave(meera,'#climb')
-   const result=asha.locator('#climb dialog.climb-result');await result.waitFor()
+   const result=asha.locator('#gwp-result');await result.waitFor()
    assert.equal(await result.locator('h2').textContent(),'Asha wins!')
-   assert.deepEqual(await result.locator('tbody tr td:first-child').allTextContents(),['Asha','Ravi · Left','Meera · Left'])
+   assert.deepEqual(await result.locator('.climb-standings li').evaluateAll(all=>all.map(li=>li.querySelector('bdi').textContent+' · '+li.querySelector('strong').textContent)),['Asha (you) · 1st','Ravi · Left','Meera · Left'])
    assert.equal(await asha.locator('#climb .player.timed').count(),0,'The clock stops when the game ends')
    // Nobody is left to play again with, so Play again opens the game's start screen.
    await result.getByRole('button',{name:'Play again'}).click()

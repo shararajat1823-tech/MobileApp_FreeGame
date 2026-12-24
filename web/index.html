@@ -401,242 +401,241 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(350deg);opacity:0}}
 
 /* === Snakes & Ladders === */
-/* Snakes & Ladders — a unified, light board-game experience. */
-#climb{--ink:#18263a;--muted:#657185;--primary:#6844cc;--primary-dark:#5332af;--surface:#fff;--rim:#e6e8f0;--mint:#edfaf4;
- --shadow:0 2px 5px #29344a0a,0 9px 25px #353c6b0b;
- position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;background:#f4f5f9;color:var(--ink);
- font-family:"Avenir Next",system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;text-align:left}
-#climb button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;border:1px solid var(--rim);border-radius:13px;background:white;color:var(--ink);padding:0 12px;font:700 14px/1.2 system-ui,sans-serif;cursor:pointer}
-#climb button:not(:disabled):active{transform:translateY(1px);filter:brightness(.96)}
-#climb button:focus-visible,#climb input:focus-visible{outline:3px solid #a892ef;outline-offset:2px}
-#climb button:disabled{cursor:default;opacity:1}
-#climb .shell{width:100%;margin:auto;min-height:100%;background:#fff;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
-#climb header{width:100%;flex:none}
-#climb .icon{width:44px;height:44px;flex:none;padding:0;border:1px solid #e5e7ef;border-radius:14px;background:#fff;color:#394258;box-shadow:0 2px 5px #27364d08}
-#climb .icon svg{width:20px;height:20px}
-#climb .primary{width:100%;min-height:49px;font-size:16px;letter-spacing:.1px;background:linear-gradient(150deg,#805bea,#5a37bd);color:white;border:1px solid #6240c3;box-shadow:0 4px 11px #6744c534,inset 0 1px 0 #ffffff30;border-radius:15px;font-weight:800}
-#climb .primary svg{width:19px;height:19px}
-/* The setup and finish share a light backdrop and a compact action area. */
-#climb .lobby,#climb dialog.climb-result{--ink:#102344;--blue:#064ee8;--muted:#596984;--space:clamp(7px,1.9dvh,18px);
- width:100%;max-width:none;height:100%;max-height:100%;margin:0;border:0;border-radius:0;
- padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
- background:radial-gradient(circle,#ffffffd9 .7px,transparent 1.2px) 50% 0/13px 13px,linear-gradient(#d9ebff,#fff 56%);
- color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;text-align:center}
-#climb .lobby,#climb .climb-result[open]{display:flex;flex-direction:column;align-items:center;justify-content:safe center}
-#climb :is(.lobby,.climb-result) button{font-family:inherit}
-#climb .lobby header{max-width:466px;display:grid;grid-template-columns:44px 1fr 44px}
-#climb .lobby .icon{color:var(--ink);border:0;border-radius:50%;box-shadow:0 4px 12px #1e40611a}
-#climb .lobby .icon svg{width:23px;height:23px}
-#climb .lobby-title,#climb .result-head{margin:0;font-size:clamp(24px,min(8.4vw,4.25dvh),36px);font-weight:800;line-height:1.03;letter-spacing:-1px}
-#climb .lobby-title span{color:var(--blue)}
-#climb img{display:block;max-width:100%;object-fit:contain;pointer-events:none}
-#climb .hero,#climb .result-art{width:min(100%,440px);flex:1 1 0;min-height:88px;max-height:390px;display:grid;place-items:center;margin:var(--space) 0;container-type:size}
-#climb .jungle,#climb .winner-pawn{width:min(100%,125cqh);filter:drop-shadow(0 10px 8px #18315524)}
-#climb .settings{width:min(100%,365px);flex:none}
-#climb .row{display:flex;align-items:center;gap:6px;min-width:0}
-#climb .row>*{flex:1;min-width:0}
-#climb :is(.modes,.sizes){background:#e5effb;padding:4px;border-radius:18px}
-#climb :is(.modes,.sizes) button{border:0;background:none;padding:0 3px;gap:6px;white-space:nowrap;font-size:clamp(13px,3.9vw,16px)}
-#climb .modes svg{width:24px;height:24px;stroke-width:2.2}
-#climb :is(.modes,.sizes) button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 3px 9px #17365d26}
-#climb .profile{padding-inline:9px}
-#climb .caption{color:var(--muted);font-size:clamp(13px,3.8vw,15px);font-weight:650}
-#climb .field,#climb .names .row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #aab9d2}
-#climb .field{margin:var(--space) 0 calc(var(--space) * 1.4)}
-#climb .field svg{order:1;flex:none;width:19px;color:var(--muted);stroke-width:2}
-#climb input{flex:1;min-width:0;height:44px;background:none;color:var(--ink);border:0;padding:0 4px;font-family:inherit;font-size:16px;font-weight:700;user-select:auto;-webkit-user-select:auto}
-#climb input::placeholder{color:var(--ink);opacity:1}
-#climb .swatches{display:flex;justify-content:space-between;margin:calc(6px + var(--space) / 2) 0 calc(10px + var(--space))}
-#climb .token{display:grid;place-items:center;position:relative;flex:none;width:var(--h,44px);height:var(--h,44px);border-radius:13px;background:var(--pale)}
-#climb .token img{height:86%;width:100%;filter:drop-shadow(0 2px 2px #0e274b36)}
-#climb button.token{padding:0;border:0;border-radius:50%;grid-template:100% / 100%}
-#climb .swatches .token{--h:clamp(48px,min(18vw,9dvh),74px)}
-#climb .token[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:2px}
-#climb .token[aria-pressed=true]::after{content:'✓';position:absolute;right:-4px;bottom:-3px;width:20px;height:20px;display:grid;place-items:center;background:var(--blue);border:2px solid white;color:white;font-size:13px;font-weight:800;border-radius:50%}
-#climb .sizes{margin-top:8px}
-#climb .sizes button{font-size:13px}
-#climb .names{display:grid;gap:6px;margin:10px 4px var(--space)}
-#climb .names .row{padding-bottom:3px}
-#climb .lobby .play,#climb .climb-result .primary{margin:0 auto;width:min(59%,210px);min-height:clamp(44px,6.2dvh,50px);background:var(--blue);border:0;box-shadow:none;font-size:18px}
-#climb .play svg{fill:currentColor}
-#climb .rules,#climb .result-links button{margin:2px auto 0;background:none;border:0;font-size:14px}
-#climb .rules svg{width:18px;height:18px;border:2px solid currentColor;border-radius:50%}
-#climb .resume{width:100%;margin-bottom:9px;gap:6px;background:#fff;border-color:#c0d8ff;color:var(--blue);font-size:14px}
-#climb .resume span{display:flex;margin-left:auto}
-#climb .resume span img{width:16px;height:24px}
-#climb .resume svg{width:18px;height:18px}
-@media(max-height:700px),(max-width:355px){
- #climb .lobby{--space:7px}
- #climb .modes svg{width:19px}
- #climb .names{gap:2px;margin:5px 0}
- #climb .names .row{padding-bottom:0}
- #climb .custom:has(.names .row:nth-child(4)) .hero,#climb .custom.saved:has(.names .row:nth-child(3)) .hero{min-height:0}
-}
-/* Match */
-#climb:has(.match){background:#f3f4f8}
-#climb .match{height:100%;max-width:min(100%,max(320px,71dvh));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;min-height:0;font-family:Arial,sans-serif;color:#1e2e47}
-#climb .match header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;row-gap:4px;padding:4px 6px 10px}
-#climb .match-title{margin:0 0 0 clamp(0px,100% - 164px,44px);text-align:center;font:700 clamp(15px,5.1vw,20px)/1.1 Arial,sans-serif;letter-spacing:-.7px;white-space:nowrap}
-#climb .match .icon{border:none;box-shadow:none;color:inherit;border-radius:50%;background:#f5f7fb;background-clip:content-box;padding:4px}
-#climb .match .icon svg{width:19px;height:19px}
-#climb .players{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;padding-inline:4px}
-#climb .player{min-width:0;display:flex;align-items:center;gap:9px;height:48px;padding:0 13px 0 11px;border:1px solid #e7edf6;border-radius:15px;background:#f2f6fc;color:#24344c;font-size:clamp(14px,4.1vw,16px);font-weight:700}
-#climb .player .token{--h:32px;width:23px;grid-template:100% / 100%;background:transparent}
-#climb .player .token img{height:100%;filter:drop-shadow(0 2px 2px #18356129)}
-#climb .player bdi{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:374px){#climb .player.computer{padding-inline:6px;gap:5px}}
-#climb .position{margin-left:auto;font-size:1.3em;color:var(--c);letter-spacing:-.5px}
-#climb .active{background:var(--pale);background:color-mix(in srgb,var(--c) 7%,white);border-color:var(--c);border-color:color-mix(in srgb,var(--c) 59%,white);color:color-mix(in srgb,var(--c) 80%,#161c28)}
-/* Turn clock: a line around the card of the player whose turn it is runs down over 30 seconds,
-   from the top, like the ring around a Ludo player's face. */
-#climb .player{position:relative;isolation:isolate}
-#climb .timed:after{content:"";position:absolute;inset:-2px;z-index:-1;border:3px solid transparent;border-radius:inherit;pointer-events:none;
- background:linear-gradient(var(--fill),var(--fill)) padding-box,conic-gradient(var(--ring,var(--c)) calc(var(--time,1) * 360deg),#dde2ec 0) border-box;
- transition:--time .25s linear}
-#climb .active{--fill:color-mix(in srgb,var(--c) 7%,white)}
-#climb .hurry{--ring:#e0304b}
-@media(prefers-reduced-motion:no-preference){#climb .hurry:after{animation:clockHurry .5s ease-in-out infinite alternate}}
-#climb .turn .left{color:#d42a45;font-style:normal;font-variant-numeric:tabular-nums}
-#climb .turn .left:empty{display:none}
+/* Snakes & Ladders: a storybook board in a bamboo frame, in a jungle clearing. */
+#climb{--leaf:#0e3a35;--leaves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M11 156Q0 134 -25 124Q-10 143 11 156ZM11 156Q36 158 64 151Q33 144 11 156ZM16 142Q4 115 -25 100Q-9 125 16 142ZM16 142Q46 144 78 135Q42 128 16 142ZM21 129Q10 97 -21 78Q-6 107 21 129ZM21 129Q54 130 91 120Q50 112 21 129ZM26 115Q16 80 -14 58Q-1 90 26 115ZM26 115Q62 116 101 104Q57 96 26 115ZM32 101Q24 64 -6 39Q6 74 32 101ZM32 101Q70 101 110 89Q64 81 32 101ZM38 88Q33 50 5 22Q13 58 38 88ZM38 88Q76 87 116 74Q70 67 38 88ZM44 74Q42 37 17 8Q22 44 44 74ZM44 74Q82 73 121 60Q76 53 44 74ZM51 61Q51 25 31 -4Q32 30 51 61ZM51 61Q87 59 124 46Q81 41 51 61ZM58 47Q61 15 44 -13Q43 18 58 47ZM58 47Q91 46 124 33Q85 29 58 47ZM66 34Q70 6 58 -19Q54 8 66 34ZM66 34Q95 32 124 21Q89 17 66 34ZM74 21Q79 -2 71 -23Q66 -1 74 21ZM74 21Q98 19 121 9Q93 7 74 21ZM83 8Q96 -3 103 -18Q88 -8 83 8ZM-2 200L18 131L47 64L81 8L85 10L52 66L22 133L2 202ZM35 177Q39 154 29 134Q26 156 35 177ZM35 177Q52 191 79 202Q57 180 35 177ZM46 169Q51 142 40 118Q36 143 46 169ZM46 169Q67 185 100 196Q72 171 46 169ZM56 160Q62 130 51 103Q46 132 56 160ZM56 160Q82 177 118 187Q87 161 56 160ZM67 152Q74 120 63 90Q56 121 67 152ZM67 152Q95 168 135 176Q100 150 67 152ZM77 143Q85 110 74 78Q66 110 77 143ZM77 143Q108 158 149 164Q111 139 77 143ZM87 134Q96 100 86 69Q77 101 87 134ZM87 134Q119 147 161 150Q121 128 87 134ZM97 124Q107 92 97 60Q88 92 97 124ZM97 124Q130 135 170 136Q130 116 97 124ZM107 115Q117 84 109 54Q99 83 107 115ZM107 115Q138 123 176 121Q138 105 107 115ZM117 105Q126 77 119 49Q110 76 117 105ZM117 105Q146 111 180 107Q144 94 117 105ZM126 95Q135 70 130 46Q121 69 126 95ZM126 95Q152 98 181 93Q150 84 126 95ZM136 84Q143 64 139 45Q132 63 136 84ZM136 84Q157 86 180 80Q155 74 136 84ZM145 74Q158 65 166 52Q151 59 145 74ZM-2 200L52 162L103 117L143 74L147 76L107 119L57 164L2 202Z'/%3E%3C/svg%3E");--bamboo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='210' viewBox='0 0 210 210'%3E%3Cdefs%3E%3ClinearGradient id='v' x2='0' y2='1'%3E%3Cstop stop-color='%23ffe3a0'/%3E%3Cstop offset='.4' stop-color='%23e0a94d'/%3E%3Cstop offset='1' stop-color='%2394591a'/%3E%3C/linearGradient%3E%3ClinearGradient id='h'%3E%3Cstop stop-color='%23ffe3a0'/%3E%3Cstop offset='.4' stop-color='%23e0a94d'/%3E%3Cstop offset='1' stop-color='%2394591a'/%3E%3C/linearGradient%3E%3Cg id='r'%3E%3Crect x='1' y='1' width='28' height='28' rx='8' fill='%237d4f1d'/%3E%3Cpath d='M5 13 13 5M5 21 21 5M8 26 26 8M15 27 27 15' stroke='%23f7e5ba' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='url(%23h)'%3E%3Cpath d='M2 0H28V210H2Z'/%3E%3Cpath d='M182 0H208V210H182Z'/%3E%3C/g%3E%3Cg fill='url(%23v)'%3E%3Cpath d='M0 2H210V28H0Z'/%3E%3Cpath d='M0 182H210V208H0Z'/%3E%3C/g%3E%3Cpath d='M2 105H28M182 105H208M105 2V28M105 182V208' stroke='%237f4a12' stroke-width='3'/%3E%3Cpath d='M2 109H28M182 109H208M109 2V28M109 182V208' stroke='%23ffeec0' stroke-width='2.5'/%3E%3Cuse href='%23r'/%3E%3Cuse href='%23r' x='180'/%3E%3Cuse href='%23r' y='180'/%3E%3Cuse href='%23r' x='180' y='180'/%3E%3C/svg%3E")}
+:root[data-hub-theme=light] #climb{--leaf:#c5e6da}
+/* Leaves grow in from below beside the die, and hang from above in the setup. */
+#climb::before,#climb::after{content:"";position:absolute;z-index:-1;bottom:0;left:0;width:min(44vw,38vh,330px);aspect-ratio:1;pointer-events:none;background:var(--leaf);-webkit-mask:var(--leaves) 0 100%/100% no-repeat;mask:var(--leaves) 0 100%/100% no-repeat}
+#climb::after{left:auto;right:0;transform:scaleX(-1)}
+#climb:has(.lobby)::before{bottom:auto;top:0;transform:scaleY(-1)}
+#climb:has(.lobby)::after{bottom:auto;top:0;transform:scale(-1)}
+#climb .gwp-head h1{font-size:clamp(15px,5vw,24px)}
+#climb [hidden]{display:none}
+#climb .token{position:relative;flex:none;display:grid;grid-template:100%/100%}
+#climb .token img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+/* Setup */
+#climb .hero{min-height:0}
+#climb .jungle{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 14px var(--gwp-shade))}
+#climb .settings{display:grid;gap:12px;width:100%}
+#climb .choices{display:grid;gap:12px}
+#climb .setting{display:grid;gap:6px;text-align:left}
+#climb .setting strong{display:flex;justify-content:space-between;gap:8px;font:800 14px/1.3 var(--gwp-font);color:var(--gwp-muted);padding-inline:6px}
+#climb .gwp-seg button{white-space:nowrap;padding-inline:4px}
+#climb .field{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 6px;border-radius:var(--gwp-r-m);background:var(--gwp-surface);border:1px solid var(--gwp-line)}
+#climb .field:focus-within{border-color:var(--gwp-text);box-shadow:0 0 0 2px var(--gwp-text)}
+#climb .field svg.gwp-i{width:18px;height:18px;color:var(--gwp-muted)}
+#climb input{flex:1;width:100%;min-width:0;height:46px;padding:0;border:0;outline:none;background:none;font:800 16px var(--gwp-font);text-overflow:ellipsis;-webkit-user-select:text;user-select:text}
+#climb input::placeholder{color:var(--gwp-muted);opacity:1;font-weight:600}
+#climb .field .token{width:44px;height:44px;min-height:44px;padding:4px;border-radius:50%;background:color-mix(in srgb,var(--hue) 26%,#fff);box-shadow:inset 0 0 0 2.5px var(--hue)}
+#climb .swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:18px;background:var(--gwp-surface);border:1px solid var(--gwp-line)}
+#climb .swatches .token{height:clamp(52px,8dvh,68px);min-height:0;padding:5px;border-radius:14px;background:none}
+#climb .swatches .token[aria-pressed=true]{background:color-mix(in srgb,var(--hue) 26%,#fff);box-shadow:inset 0 0 0 2.5px var(--hue)}
+#climb .swatches .token[aria-pressed=true]::after{content:"✓";position:absolute;right:5px;top:5px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#12343a;color:#fff;font:900 13px/1 var(--gwp-font)}
+#climb .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#climb .names .field{gap:8px;padding:0 10px 0 2px}
+#climb .resume{display:flex;align-items:center;gap:12px;width:100%;padding:8px 8px 8px 14px;border-radius:20px;background:var(--gwp-surface);border:1px solid var(--gwp-line);color:var(--gwp-ink);text-align:left}
+#climb .resume>span{display:flex;flex:none}
+#climb .resume img{height:34px}
+#climb .resume img+img{margin-left:-9px}
+#climb .resume div{flex:1;min-width:0}
+#climb .resume strong{display:block;font:900 16px/1.2 var(--gwp-font)}
+#climb .resume small{display:block;font:600 14px/1.3 var(--gwp-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#climb .resume .gwp-btn{padding-inline:18px;color:var(--gwp-text)}
+#climb .launch{display:grid;gap:10px;width:100%}
+/* Match: players on top, the board, then the die in half a coconut. */
+#climb .players{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+#climb .player{--line:color-mix(in srgb,var(--hue) 78%,#fff);position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 8px;height:50px;padding:0 13px 0 9px;border-radius:var(--gwp-r-m);background:color-mix(in srgb,var(--gwp-surface) 72%,transparent);text-align:left;transition:background .2s,box-shadow .2s}
+:root[data-hub-theme=light] #climb .player{--line:var(--hue)}
+#climb .player .token{width:22px;height:36px}
+#climb .player bdi{font:800 15px/1.2 var(--gwp-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#climb .position{font:900 22px/1 var(--gwp-font);letter-spacing:-.03em}
+#climb .many .player{grid-template:auto auto/auto minmax(0,1fr);gap:1px 6px;align-content:center;padding:0 8px}
+#climb .many bdi{grid-area:1/1/2/-1}
+#climb .many .token{grid-area:2/1;width:15px;height:22px}
+#climb .many .position{grid-area:2/2;font-size:18px}
+#climb .player.active{background:var(--gwp-raised);box-shadow:0 0 0 2px var(--line),0 8px 16px -4px var(--gwp-shade)}
+#climb .player.active bdi{font-weight:900}
+/* The line around the card runs down over the turn. */
+#climb .timed::after{content:"";position:absolute;inset:-3px;padding:4px;border-radius:19px;pointer-events:none;background:conic-gradient(var(--ring,var(--line)) calc(var(--time,1)*360deg),var(--gwp-surface) 0);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:--time .25s linear}
+#climb .hurry{--ring:#ff5a70}
+:root[data-hub-theme=light] #climb .hurry{--ring:#d42a45}
 /* A friend who left the room. */
-#climb .player.gone{opacity:.55;filter:grayscale(1)}
-#climb .player.gone .position{font-size:.85em;color:#6b7487}
-#climb .many .player{height:32px;gap:5px;padding:0 9px;font-size:14px;border-radius:10px}
-#climb .many .player .token{--h:24px;width:18px}
-#climb .board{min-height:0;background:#fff;padding:0 6px}
-#climb .track{position:relative;height:100%;border-radius:7px;overflow:hidden}
-#climb .track canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+#climb .player.gone{opacity:.7;filter:grayscale(1)}
+#climb .gone .position{font-size:15px;letter-spacing:0}
+#climb .board{position:relative;box-sizing:border-box;width:min(100cqw,85cqh);height:min(100cqh,178cqw);border:12px solid #c98d3c;border-image:var(--bamboo) 30 round;background:#d9a24a content-box;filter:drop-shadow(0 10px 14px var(--gwp-shade))}
+#climb .track{position:relative;height:100%;overflow:hidden;box-shadow:inset 0 0 0 1px #6b4415}
+#climb .track canvas,#climb .climb-fallback{position:absolute;inset:0;width:100%;height:100%}
+#climb .track::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 3px 7px #3b230866}
 #climb .fx{pointer-events:none;z-index:2}
 #climb .onboard{position:absolute;width:8%;height:6.3%;transform:translate(-50%,-50%);pointer-events:none}
-#climb .onboard img{height:100%;width:100%;filter:drop-shadow(1px 3px 2px #20264049)}
-#climb .dazed::after{content:'× ×';color:white;position:absolute;inset:5% 0 auto;font:bold 9px Arial;text-shadow:0 1px 2px #331220}
-#climb .dazed::before{content:'✦ ★ ✦';position:absolute;bottom:95%;left:-60%;width:220%;font-size:11px;color:#ffda24;text-shadow:0 1px 2px #a45500}
-/* The die comes first, centred, with the player's name and the hint below it. */
-#climb .actions{--die:clamp(54px,8.55dvh,72px);display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:var(--die) auto;align-items:center;align-content:center;column-gap:10px;row-gap:6px;min-height:calc(var(--die) + 23px);padding-bottom:8px;text-align:center;font:700 clamp(13px,4.1vw,16px)/1.15 Arial,sans-serif;letter-spacing:-.35px}
-#climb .turn{grid-area:2/2;display:flex;align-items:center;justify-content:flex-end;gap:8px}
-#climb .turn::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--pale)}
-#climb .turn bdi{min-width:0;overflow-wrap:anywhere}
-#climb .hint{grid-area:2/3;justify-self:start;color:#6654bd;text-align:left}
-#climb .hint:empty{display:none}
-#climb .pad{grid-area:1/2/2/4;justify-self:center;width:var(--die);height:var(--die);padding:1px;border:1px solid #dcd4fa;border-radius:32%;background:#f2efff;box-shadow:0 4px 0 #e4ddfb,0 6px 15px #5247911a}
-#climb .pad{border-color:color-mix(in srgb,var(--c) 30%,white);background:var(--pale);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 20%,white),0 6px 15px #5247911a}
-#climb .pad:disabled{filter:saturate(.7);box-shadow:inset 0 1px white;cursor:wait}
-#climb .pad canvas{width:100%;height:100%;pointer-events:none}
-#climb .climb-fallback{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
-#climb .climb-pawn-fallback{font-size:clamp(20px,6vw,38px);line-height:1;color:var(--c,#207542);text-shadow:0 1px 2px white}
-#climb .die-number{font-size:33px;color:var(--primary-dark);font-weight:900}
-#climb canvas[hidden]{display:none!important}
-@media(max-height:740px){
- #climb .match header{padding-block:0 5px;row-gap:2px}
- #climb .player{height:36px;border-radius:12px}
- #climb .player .token{--h:28px;width:20px}
- #climb .players{row-gap:3px}
- #climb .many .player{height:24px;font-size:13px}
- #climb .many .player .token{--h:21px;width:16px}
- #climb .actions{--die:clamp(46px,7.6dvh,64px);min-height:calc(var(--die) + 19px);row-gap:2px;padding-bottom:3px;font-size:13px}
-}
-@media(min-aspect-ratio:4/3) and (max-height:680px){
- #climb .match{max-width:920px;grid-template-columns:minmax(0,1fr) min(41%,320px);grid-template-rows:auto auto;align-content:center;align-items:center;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
- #climb .match .board{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(100%,75dvh);grid-area:1/1/3/2;justify-self:center}
- #climb .match header{grid-area:1/2;align-self:end;grid-template-columns:44px 1fr 44px 44px;padding:0 4px 8px}
- #climb .match-title{grid-column:1/-1;grid-row:1;margin:0;font-size:18px}
- #climb .match .sound{grid-column:3}
- #climb .match .players{gap:4px;padding:0}
- #climb .match .player{font-size:12px;gap:4px;padding:0 4px}
- #climb .match .actions{grid-area:2/2;align-self:start;font-size:13px}
-}
-/* Consistent dialogs, pause/resume and static match results. */
-#climb dialog{position:fixed;width:min(92%,410px);max-height:calc(100dvh - 24px);padding:20px;border:1px solid #e5e7ef;border-radius:23px;color:var(--ink);background:#fff;text-align:center;box-shadow:0 20px 85px #14213b38;overflow:auto;margin:auto}
-#climb dialog::backdrop{background:#16263b77;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-#climb dialog h2{margin:0 0 16px;font:850 25px/1.15 system-ui;letter-spacing:-.75px;color:#273348;overflow-wrap:anywhere}
-#climb dialog button{width:100%;margin-top:9px}
-#climb .standings{display:grid;gap:6px}
-#climb .standing{display:flex;gap:9px;align-items:center;padding:6px 10px;background:#f7f8fb;border:1px solid #e8eaf2;border-radius:12px;text-align:left}
-#climb .standing .token{--h:30px;background:var(--pale)}
-#climb .standing bdi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750;font-size:14px}
-#climb .pause-menu[open]{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
-#climb .pause-menu :is(h2,.standings,.primary,button:last-child){grid-column:1/-1}
-#climb .pause-menu button:not(.primary){font-size:13px;gap:4px;background:#f8f9fc;color:#43506a;padding:0 5px}
-#climb .pause-menu button:not(.primary) svg{width:17px;height:17px}
-#climb .pause-menu button:last-child{background:none;color:#c34552;border:0}
-#climb dialog ol{padding-left:21px;margin:0 0 12px;font-size:14px;text-align:left;line-height:1.5;color:#49576c}
-#climb dialog li+li{margin-top:9px}
-#climb dialog ol li::marker{color:var(--primary);font-weight:800}
-#climb .result-head{order:-2;font-size:clamp(21px,6.8vw,30px);padding-block:var(--space)}
-#climb .result-art{order:-1;max-height:420px;margin:0 0 var(--space)}
-#climb .winner-pawn{position:relative;aspect-ratio:1402/1122}
-#climb .winner-pawn .win-fx{position:absolute;width:100%;height:100%}
-/* Tint only the pawn between the gold crown and base of the 1402 × 1122 artwork. */
-#climb .winner-pawn[data-color=Blue]{--tint:hue-rotate(-125deg) brightness(1.15)}
-#climb .winner-pawn[data-color=Green]{--tint:hue-rotate(123deg) brightness(1.32)}
-#climb .winner-pawn[data-color=Gold]{--tint:hue-rotate(54deg) brightness(1.95)}
-#climb .winner-pawn:not([data-color=Red])::after{content:"";position:absolute;inset:0;background:url(./climb-podium.webp) center/contain no-repeat;filter:var(--tint);
+#climb .onboard img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 2px 1px #20260e80)}
+/* A lit spot under the pawn whose turn it is. */
+#climb .onboard.current::before{content:"";position:absolute;inset:44% -8% -12%;border-radius:50%;background:radial-gradient(closest-side,#fff 30%,#ffffffb0 62%,var(--hue) 64% 82%,#0000 86%)}
+#climb .dazed::after{content:"× ×";color:#fff;position:absolute;inset:5% 0 auto;font:900 9px var(--gwp-font);text-shadow:0 1px 2px #331220}
+#climb .onboard.dazed::before{content:"✦ ★ ✦";inset:auto auto 95% -60%;width:220%;background:none;font-size:11px;color:#ffda24;text-shadow:0 1px 2px #a45500}
+#climb .actions{--die:84px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content) max-content minmax(0,1fr);align-items:center;gap:8px 10px;width:100%}
+#climb .pad{grid-area:1/2/2/4;justify-self:center;display:grid;place-items:center;width:var(--die);height:var(--die);min-height:0;padding:0;border-radius:50%;
+ background:radial-gradient(closest-side,#eadbbb,#f3e7cd 58%,#fffaf0 66% 80%,#8a5a30 83%,#5e3a1b);box-shadow:inset 0 4px 5px #3b210866,0 3px 0 #3f2510,0 12px 18px -6px var(--gwp-shade)}
+#climb .pad:enabled{box-shadow:inset 0 4px 5px #3b210866,0 0 0 3px var(--gwp-bg),0 0 0 6.5px #f7c030,0 14px 20px 2px var(--gwp-shade)}
+#climb .pad:disabled{opacity:1;cursor:default}
+#climb .pad>*{grid-area:1/1}
+#climb .pad canvas{width:78%;height:78%;pointer-events:none}
+#climb .pad:enabled:active canvas{transform:scale(.88)}
+#climb .turn{grid-area:2/1/3/-1;display:flex;align-items:center;justify-content:center;max-width:100%;min-width:0;margin-top:5px;font:900 19px/1.25 var(--gwp-font);letter-spacing:-.02em}
+#climb .turn::before{content:"";flex:none;width:12px;height:12px;margin-right:9px;border-radius:50%;background:var(--hue);box-shadow:0 0 0 2px #fff}
+#climb .turn bdi{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#climb .left{flex:none;margin-left:8px;padding:1px 9px;border-radius:99px;background:#c81e3c;color:#fff;font-style:normal;font-size:16px}
+#climb .left:empty{display:none}
+#climb .hint{grid-area:3/1/4/-1;min-height:20px;margin-top:-6px;color:var(--gwp-muted);font:600 15px/1.3 var(--gwp-font)}
+/* Voice chat puts its microphone beside the die, so the text can stay in the middle. */
+#climb .match .actions.gwp-has-voice .hint{padding-right:0}
+#climb .actions>.gwp-voice{top:calc(var(--die)/2)}
+#climb .climb-pawn-fallback{grid-area:1/1;font-size:clamp(20px,6vw,38px);line-height:1;color:var(--hue);text-shadow:0 1px 2px #fff}
+#climb .die-number{color:#3a2008;font:900 33px/1 var(--gwp-font)}
+/* Sheets */
+#climb .gwp-sheet p{margin:0 0 8px;line-height:1.45}
+#climb .guide{display:grid;gap:12px;margin:0;padding:0;list-style:none;text-align:left;font-size:15px;line-height:1.4}
+#climb .guide li{display:grid;grid-template-columns:26px 1fr;gap:12px}
+#climb .guide svg{color:var(--gwp-text)}
+#climb .gwp-sheet>:is(p,.guide,.standings)+.gwp-btn{margin-top:18px}
+#climb .pause-menu .standings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#climb .standing{display:flex;align-items:center;gap:9px;min-width:0;height:44px;padding:0 10px;border-radius:var(--gwp-r-m);background:var(--gwp-raised);text-align:left}
+#climb .standing .token{width:20px;height:30px}
+#climb .standing bdi{min-width:0;font:800 15px var(--gwp-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#climb .pause-menu[open]{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}
+#climb .pause-menu::before{grid-column:1/-1}
+#climb .pause-menu>:is(h2,.standings,.primary){grid-column:1/-1}
+#climb .pause-menu>.gwp-btn{margin-top:0;padding-inline:6px}
+#climb .pause-menu>.primary{margin-top:6px}
+/* Result: the podium, with the winner's pawn on square 100. */
+#gwp-result .winner-pawn{position:relative;aspect-ratio:1402/1122;height:clamp(120px,27dvh,250px);margin:0 auto}
+#gwp-result .winner-pawn img{display:block;width:100%;height:100%;object-fit:contain}
+/* Tint only the pawn between the gold crown and base of the 1402 x 1122 artwork. */
+#gwp-result .winner-pawn[data-color=Blue]{--tint:hue-rotate(-125deg) brightness(1.15)}
+#gwp-result .winner-pawn[data-color=Green]{--tint:hue-rotate(123deg) brightness(1.32)}
+#gwp-result .winner-pawn[data-color=Gold]{--tint:hue-rotate(54deg) brightness(1.95)}
+#gwp-result .winner-pawn:not([data-color=Red])::after{content:"";position:absolute;inset:0;background:url(./climb-podium.webp) center/contain no-repeat;filter:var(--tint);
  clip-path:polygon(42% 13%,46% 11.4%,49% 10.9%,52% 11%,56% 12.8%,55.5% 29%,54.4% 30%,52% 30.7%,49% 31%,46% 30.6%,44% 30%,43% 29%)}
-#climb .climb-result h2{flex:none;max-width:100%;font:800 clamp(28px,min(10vw,5.8dvh),46px)/1.1 ui-rounded,"Avenir Next",system-ui,sans-serif;letter-spacing:-1.3px;color:var(--ink);margin:0 0 calc(1.5 * var(--space))}
-#climb .climb-result-stats,#climb .result-details{flex:none;width:min(100%,365px)}
-#climb .climb-result-stats{display:grid;grid-template-columns:1fr 1fr;padding:calc(5px + var(--space) / 1.5) 0;background:#e8f2ff;border-radius:20px}
-#climb .climb-result-stats>div{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:8px}
-#climb .climb-result-stats>div+div{border-left:1px solid #c1d3ec}
-#climb .climb-result-stats svg{width:25px;height:25px;color:var(--blue);stroke-width:2.2}
-#climb .climb-result-stats small{color:var(--muted);margin:0;font-size:14px;font-weight:600;grid-column:1/-1}
-#climb .climb-result-stats b{font-size:clamp(19px,6.3vw,25px);line-height:1.25;font-variant-numeric:tabular-nums}
-#climb .result-details{margin:var(--space) 0 calc(1.5 * var(--space))}
-#climb .result-details summary{list-style:none;min-height:44px;display:flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:15px}
-#climb .result-details summary::-webkit-details-marker{display:none}
-#climb .result-details summary svg{width:18px}
-#climb .result-details[open] summary svg{transform:rotate(180deg)}
-#climb .result-details table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;text-align:center}
-#climb .result-details :is(th,td){padding:6px 2px;border-bottom:1px solid #e8eaf0}
-#climb .result-details th{color:var(--muted);font-weight:700}
-#climb .result-details :first-child:is(th,td){width:36%;text-align:left;overflow-wrap:anywhere}
-#climb .result-details td:first-child{color:var(--c);font-weight:800}
-#climb .result-links{display:flex;align-items:center;justify-content:center;flex:none}
-#climb .result-links button{width:auto}
-@media(min-width:760px),(min-width:560px) and (orientation:landscape){
- #climb .lobby,#climb .climb-result[open]{display:grid;grid-template-columns:minmax(0,500px) minmax(270px,365px);column-gap:clamp(16px,5vw,80px);
-   align-content:safe center;justify-content:center;justify-items:center}
- #climb .lobby header,#climb .result-head{grid-column:1/-1;margin-bottom:clamp(6px,4dvh,48px);max-width:950px}
- #climb .lobby-title br{display:none}
- #climb .hero,#climb .result-art{grid-area:2/1/-1/2;width:100%;height:min(60dvh,430px);max-height:none;margin:0}
- #climb .lobby{grid-template-rows:auto auto}
- #climb .climb-result[open]{grid-template-rows:repeat(6,auto)}
- #climb .climb-result h2,#climb .climb-result-stats,#climb .result-details,#climb .climb-result .primary,#climb .result-links{grid-column:2}
+/* Place and pawn, then the name with the square, then what the player met on the way. */
+#gwp-result ol.climb-standings{grid-template-columns:minmax(0,1fr)}
+#gwp-result ol.climb-standings li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:0 10px;padding:6px 13px}
+#gwp-result .climb-standings li>:is(strong,img){grid-row:1/3}
+#gwp-result .climb-standings li>div{display:contents}
+#gwp-result .climb-standings bdi{align-self:end;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gwp-result .climb-standings small{grid-area:2/3/3/-1;font:700 13px/1.3 var(--gwp-font);color:var(--gwp-muted)}
+#gwp-result .climb-standings li:first-child small{color:#5c4200}
+#gwp-result .climb-standings b{grid-area:1/4;align-self:end;font:900 19px/1 var(--gwp-font)}
+
+/* The board keeps at least 70% of a phone's height, so the rest shares the remainder. */
+@media(orientation:portrait) and (max-width:699px){
+ #climb:has(.match){padding-inline:0}
+ #climb .match{gap:8px}
+ #climb .match>:is(.gwp-head,.players,.actions){box-sizing:border-box;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ #climb .board{border-width:9px}
 }
-@media(orientation:landscape) and (max-height:510px){
- #climb .lobby,#climb dialog.climb-result{--space:5px;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
- #climb .lobby header,#climb .result-head{margin-bottom:0;padding-block:3px}
- #climb .swatches{margin-block:6px 10px}
- #climb .field{margin-block:3px}
- #climb .custom .names{grid-template-columns:repeat(2,minmax(0,1fr))}
- #climb .custom .names .row{gap:2px}
- #climb .custom .settings{display:grid;grid-template-columns:1fr 1fr;align-items:center}
- #climb .custom .settings>div,#climb .custom .resume{grid-column:1/-1}
- #climb .custom .play{width:100%}
+@media(max-height:900px) and (orientation:portrait){#climb:has(.match){padding-bottom:calc(8px + env(safe-area-inset-bottom))}#climb .actions{--die:64px;row-gap:5px}#climb .player{height:46px}}
+@media(max-height:760px){#climb .setting strong{display:none}}
+@media(max-height:760px) and (orientation:portrait){
+ #climb .actions{--die:56px;gap:5px 8px}
+ #climb .match{gap:5px}
+ #climb .turn{grid-area:2/2;margin:0;font-size:15px}
+ #climb .hint{grid-area:2/3;min-height:0;margin:0;font-size:14px;white-space:nowrap}
+ #climb .left{font-size:14px}
 }
-@media(min-width:760px) and (min-height:681px){
- #climb .match{max-width:1040px}
- #climb .match .players{width:min(100%,740px);justify-self:center;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
- #climb .match .board{width:min(100%,71dvh);justify-self:center}
- #climb .match .actions{width:min(100%,680px);justify-self:center}
+@media(max-height:620px){
+ #climb .settings,#climb .choices,#climb .names{gap:8px}
+ #climb .launch{grid-template-columns:1.1fr 1fr;gap:8px;white-space:nowrap}
+ #climb .launch .gwp-i{display:none}
+ #climb .resume{padding-block:3px}
+ #gwp-result .winner-pawn{height:92px}
 }
-#climb .result-head{padding-inline:52px}
-@media(min-aspect-ratio:4/3) and (max-height:680px){
- #climb .match{padding-left:calc(env(safe-area-inset-left) + 60px)}
- #climb .match .board{max-width:100%}
+@media(max-height:620px) and (orientation:portrait){
+ #climb:has(.match){padding-bottom:env(safe-area-inset-bottom)}
+ #climb .actions{--die:44px;gap:3px 8px}
+ #climb .match{gap:4px}
+ #climb .player{height:38px}
+ #climb .player .token{height:30px}
+ #climb .many .player{gap:0 6px}
+ #climb .many .token{height:17px}
+ #climb .many bdi{font-size:13px;line-height:1.1}
+ #climb .many .position{font-size:15px}
+ #climb .turn{font-size:14px}
+ #climb .hint{font-size:13px}
+ #climb .board{border-width:7px}
 }
-#climb{font-family:Nunito,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-#climb :is(.lobby,.climb-result),#climb :is(button,select,input){font-family:inherit}
-#climb .friends{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid #c7d6fb;background:#eff4ff;color:#274bbe;border-radius:15px;font-size:15px;font-weight:750}
-#climb .friends svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
-#climb .launch{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
-#climb .launch .play{width:100%;min-width:0}
-#climb .launch button{padding-inline:5px;white-space:nowrap;font-size:clamp(13px,3.7vw,16px);gap:5px}
-@media(max-width:355px){#climb .launch .friends svg{display:none}}
-#climb{--primary:#155d68;--primary-dark:#103d52;--shadow:0 8px 22px #10455114;background:#e3f1ee}
-#climb .primary{background:linear-gradient(120deg,#087567,#154f68);color:white;box-shadow:0 4px 0 #0b4148}
-#climb .active{box-shadow:0 3px 12px #13273d22}
-@media(prefers-reduced-motion:no-preference){#climb button:not(:disabled):active{filter:brightness(.91)}}
-#climb button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
+@media(max-width:350px){
+ #gwp-result ol.climb-standings li{gap:0 8px;padding:5px 9px}
+ #climb .resume{padding-left:10px;gap:8px}#climb .resume .gwp-btn{padding-inline:12px}#climb .resume img{height:28px}
+}
+@media(min-width:700px) and (orientation:portrait){#climb .gwp-shell{max-width:700px}#climb :is(.settings,.launch,.resume){max-width:480px;margin-inline:auto}#climb .actions{--die:96px}}
+/* Board on the left, players and die on the right. */
+@media(min-width:900px) and (min-height:521px),(orientation:landscape) and (max-height:520px){
+ #climb .board{width:min(100cqw,78cqh);height:100cqh}
+ #climb .players{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #climb .actions,#climb .launch{align-self:start}
+}
+@media(min-width:900px) and (min-height:521px){
+ #climb .gwp-shell{gap:18px clamp(24px,4vw,64px);grid-template-columns:minmax(0,1fr) clamp(320px,30vw,390px)}
+ #climb .gwp-head h1{font-size:27px}
+ #climb .actions{--die:112px;margin-top:14px}
+ #climb .player,#climb .many .player{display:grid;grid-template:none/auto minmax(0,1fr) auto;height:58px;padding:0 14px 0 11px;gap:0 9px}
+ #climb .many :is(bdi,.token,.position){grid-area:auto}
+ #climb .player .token{width:25px;height:42px}
+ #climb .player bdi{font-size:17px}
+ #climb .many .position{font-size:22px}
+ #climb .turn{font-size:23px}
+ #climb .hint{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #climb .gwp-shell{column-gap:14px}
+ #climb .match{grid-template-columns:minmax(0,1fr) minmax(232px,38%)}
+ #climb .gwp-head{gap:6px}
+ #climb .gwp-head h1{margin:0;font-size:clamp(15px,2.6vw,21px)}
+ #climb .board{border-width:8px}
+ #climb .player,#climb .many .player{grid-template:none/auto minmax(0,1fr) auto;height:40px;padding:0 9px 0 7px;gap:0 6px}
+ #climb .many :is(bdi,.token,.position){grid-area:auto}
+ #climb .player .token,#climb .many .token{width:18px;height:29px}
+ #climb .player bdi{font-size:14px}
+ #climb .board{width:min(100cqw,96cqh)}
+ #climb .actions{--die:68px;gap:7px;margin-top:6px}
+ #climb .turn{font-size:17px}
+ #climb .hint{font-size:14px;margin-top:-7px}
+ /* Names and pawns go under the picture, so nothing has to scroll. */
+ #climb .lobby{grid-template-columns:minmax(0,1fr) minmax(262px,42%)}
+ #climb .settings{display:contents}
+ #climb .choices{grid-area:1/1/-1/2;align-self:end}
+ #climb .lobby>.gwp-stage{box-sizing:border-box;height:calc(100% - 112px);align-self:start}
+ #climb .custom>.gwp-stage{height:calc(100% - 170px)}
+ #climb .settings>.setting{grid-column:2}
+ #climb .resume strong{white-space:nowrap}
+ #climb .pause-menu .standings{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+ #gwp-result ol.climb-standings:has(li:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gwp-result ol.climb-standings li{gap:0 6px;padding:4px 8px}
+ #gwp-result .climb-standings strong{min-width:28px;font-size:14px}
+ #gwp-result .climb-standings small{font-size:12px}
+}
+@media(orientation:landscape) and (max-width:640px){
+ #climb .choices{margin-left:-34px}
+ #climb .names .field{gap:6px;padding-right:4px}
+ #climb .resume{padding-left:10px;gap:8px}
+ #climb .resume img{height:28px}
+ #climb .resume strong{font-size:15px}
+ #climb .resume .gwp-btn{padding-inline:12px}
+ #climb .launch{grid-template-columns:1fr 1fr}
+ #climb .launch .gwp-btn{padding-inline:4px}
+ #climb .friends,#climb .pause-menu bdi{font-size:14px}
+ #climb .pause-menu .standing{gap:5px;padding-inline:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #climb .pad canvas{transition:transform .12s var(--gwp-ease)}
+ #climb .pad:enabled canvas{animation:climbDie 1.7s ease-in-out infinite}
+ #climb .hurry::after{animation:clockHurry .5s ease-in-out infinite alternate}
+ #climb .onboard.current:not(.dazed)::before{animation:climbSpot .9s ease-in-out infinite alternate}
+ #gwp-result .winner-pawn{animation:gwpPrize .6s .1s var(--gwp-spring) both}
+}
+@keyframes climbDie{50%{transform:translateY(-3%) rotate(4deg)}}
+@keyframes climbSpot{to{transform:scale(1.14)}}
 
 /* === 2048 === */
 /* 2048 */
@@ -7454,14 +7453,14 @@ function climbBoardRoutes(){
 }
 // CLIMB-ENGINE-END
 function climbTile(n){
- const tones=['#e5f6ee','#f0edfc','#fff0e8','#e8f3fc','#fff5d9','#fce9f1']
- const {x,y}=climbCell(n),col=x/100,row=y/178;
- return n===100||n===1?'#ccf2df':tones[(col+row*5)%tones.length]
+ // Parchment and young leaf take turns, so the snakes and ladders stay the loud part. The goal is gold.
+ const {x,y}=climbCell(n)
+ return n===100?'#ffe08a':(x/100+y/178)%2?'#d5e9c4':'#fbf2da'
 }
 function climbLabel(n){
  const {x,y}=climbCell(n)
- // Keep the number clear of the rail on these six tiles.
- return {x:x+([11,14,18,65,68,86].includes(n)?56:8),y:y+38}
+ // Six tiles have a ladder on the left, so their number stands on the right.
+ return {x:x+([11,14,18,65,68,86].includes(n)?54:n===53?9:4.5),y:y+38}
 }
 function climbLadderSegments({x,y,u,v,steps},draw){
  const dx=u-x,dy=v-y,len=Math.hypot(dx,dy),nx=dy/len,ny=-dx/len
@@ -7488,6 +7487,9 @@ function fallbackClimbBoard(track,paths){
 function drawLadderBoard(canvas,routes=climbBoardRoutes()){
  const g=canvas.getContext('2d');if(!g)throw Error('Board canvas unavailable')
  g.scale(canvas.width/1000,canvas.height/climbHeight)
+ // The board fills its frame, so its squares can be wider or taller. Text and signs keep their shape.
+ const tall=canvas.width/1000/(canvas.height/climbHeight)
+ function upright(y,draw){g.save();g.transform(1,0,0,tall,0,y-y*tall);draw();g.restore()}
  function path(c,d,fill,stroke,width=2){
   const p=new Path2D(d)
   if(fill){c.fillStyle=fill;c.fill(p)}
@@ -7497,21 +7499,32 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
   c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fillStyle=fill;c.fill()
  }
  g.lineJoin=g.lineCap='round'
- g.fillStyle='#fff';g.fillRect(0,0,1000,climbHeight)
+ const colorParts=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
+ g.fillStyle='#8fae7c';g.fillRect(0,0,1000,climbHeight)
+ // Painted tiles with a lit top and a worn lower edge.
+ const tile=new Path2D('M10 1.5H90Q98.500 1.500 98.500 12V164Q98.500 174 90 174H10Q1.500 174 1.500 164V12Q1.500 1.500 10 1.500Z')
  for(let n=1;n<=100;n++){
-  const {x:a,y:b}=climbCell(n)
+  const {x:a,y:b}=climbCell(n),tone=climbTile(n)
   g.save();g.translate(a,b)
-  const tile='M11 2H89Q98 2 98 12V166Q98 176 89 176H11Q2 176 2 166V12Q2 2 11 2Z'
-  path(g,tile,climbTile(n),'#fff',1.5)
+  g.save();g.translate(0,3.5);g.fillStyle=mix(tone,'#6b5a2a',.38);g.fill(tile);g.restore()
+  g.fillStyle=tone;g.fill(tile)
+  g.strokeStyle='#ffffffa0';g.lineWidth=2;g.beginPath();g.moveTo(10,4);g.lineTo(90,4);g.stroke()
   g.restore()
  }
- // Start and finish markers supplement the numbers without replacing them.
- path(g,'M25 1710H70M55 1695L71 1710 55 1725',null,'#128e63',7)
- path(g,'M26 115L20 92 38 99 51 83 64 99 82 92 76 115Z M29 122H73','#f8bd47','#ce962d',2.2)
+ // The way: start, finish, and an arrow wherever the path climbs to the next row.
+ upright(1712,()=>path(g,'M24 1712H72M55 1695L73 1712 55 1729',null,'#1c8a5c',8))
+ upright(110+20*(tall-1),()=>path(g,'M24 128L16 92 37 104 50 80 63 104 84 92 76 128Z','#c9740c','#8f4d00',2.5))
+ for(let n=10;n<100;n+=10){
+  const {x,y}=climbCell(n)
+  upright(y,()=>{
+   oval(g,x+37,y-7,15,15,'#4d8a55')
+   path(g,`M${x+37} ${y+1}V${y-14}M${x+30} ${y-8}L${x+37} ${y-15} ${x+44} ${y-8}`,null,'#fff',4)
+  })
+ }
  for(const [from] of CLIMB_LADDERS){
   climbLadderSegments(routes.get(from),(x,y,u,v,rung)=>{
-   const w=rung?6.2:6.7
-   for(const [width,color,d] of [[w+2,'#70451e2a',2.3],[w,'#835026',0],[w*.73,'#cb8843',-.25],[w*.32,'#ffe2a2',-1.05]]){
+   const w=rung?6.6:8
+   for(const [width,color,d] of [[w+2,'#3b26084d',1.6],[w,'#7a4310',0],[w*.72,'#dc9234',-.3],[w*.3,'#ffe9ae',-1.2]]){
     g.lineWidth=width;g.strokeStyle=color
     g.beginPath();g.moveTo(x+d,y+d);g.lineTo(u+d,v+d);g.stroke()
    }
@@ -7531,7 +7544,6 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
   ['#0b443f','#178f8a','#a6e9ce','#f3d5a1']
  ]
  const skinFor=(s,index)=>s.ruby?{...s,ink:'#501027',base:'#d52b46',light:'#ffac8f',mark:'#7b182f',pattern:4}:{...s,ink:skins[index%skins.length][0],base:skins[index%skins.length][1],light:skins[index%skins.length][2],mark:skins[index%skins.length][3],pattern:index%3}
- const colorParts=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
  function mix(a,b,t){const aa=colorParts(a),bb=colorParts(b);return '#'+aa.map((x,i)=>Math.round(x+(bb[i]-x)*t).toString(16).padStart(2,'0')).join('')}
  function head(c,s,open=0){
   const {x,y,angle,ink,base,light}=s
@@ -7624,10 +7636,14 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
   Object.assign(route,skin)
   viper(route)
  }
- g.font='700 32px Arial,sans-serif';g.fillStyle='#183451';g.strokeStyle='#fff';g.lineJoin='round';g.lineWidth=7
+ // Numbers grow on narrow screens to stay readable.
+ const size=canvas.clientWidth?Math.max(33,Math.min(42,12000/canvas.clientWidth)):33
+ g.font=`900 ${size}px Nunito,Arial,sans-serif`;g.fillStyle='#173a33';g.lineJoin='round';g.lineWidth=6
  for(let n=1;n<=100;n++){
-  const {x,y}=climbLabel(n)
-  g.strokeText?.(n,x,y);g.fillText(n,x,y)
+  const label=climbLabel(n),y=label.y+26*(tall-1)+.7*(size-33)*tall
+  const x=Math.min(label.x,climbCell(n).x+97-g.measureText(n).width)
+  g.strokeStyle=climbTile(n)
+  upright(y,()=>{g.strokeText?.(n,x,y);g.fillText(n,x,y)})
  }
  return {routes,head}
 }
@@ -7635,13 +7651,10 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
 const turnTime=30000
 function snakesAndLadders(net){
  const key='gameweplay.ladders.v1',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- const palette=[
-  ['Red',0,'#e62f55','#ffe3eb'],['Blue',3,'#2259e4','#dfebff'],
-  ['Green',1,'#078755','#d6faeb'],['Gold',2,'#a56500','#fff2bd']
- ]
- const paint=k=>`--c:${palette[k][2]};--pale:${palette[k][3]}`
+ // Each pawn colour's name and its Ludo colour, which pawns and dice are drawn in.
+ const palette=[['Red',0],['Blue',3],['Green',1],['Gold',2]]
+ const paint=k=>'--hue:'+ludoHues[palette[k][1]]
  const pawn=k=>{try{return ludoPawn(palette[k][1])}catch{return '<span class="climb-pawn-fallback" aria-hidden="true">♟</span>'}}
- const icon=boardIcon
  let muted=false
  try{muted=localStorage.getItem(key+'.muted')==='true'}catch{}
  muted=gwpPrefs.muted(muted)
@@ -7659,18 +7672,15 @@ function snakesAndLadders(net){
  const colors=saved?.players.map(p=>p.color)||[]
  for(const k of range(4))if(!colors.includes(k))colors.push(k)
  const find=s=>main.querySelector('#climb '+s)
- const soundButton='<button class="icon sound"></button>'
  function layout(style,body){
   if(!net)reset()
   const lobby=style==='lobby'
-  main.innerHTML=`<div id="climb"><div class="shell ${style}"><header>
-    <span class="gwp-back-slot" aria-hidden="true"></span>
-    <h1 class="${lobby?'lobby':'match'}-title">${lobby?'Snakes <br><span>&amp;</span> Ladders':'Snakes &amp; Ladders'}</h1>${soundButton}
-    ${lobby?'':`<button class="icon pause" aria-label="Pause">${icon('pause')}</button><div class="players"></div>`}
-   </header>${body}</div><dialog aria-labelledby="climbTitle"></dialog></div>`
+  main.innerHTML=`<div id="climb" class="gwp-game"><section class="gwp-shell gwp-wide ${style}">
+   ${gameHead('Snakes &amp; Ladders',(lobby?headButton('rules','help','How to play'):'')+headButton('sound','sound','Mute sound')+(lobby?'':headButton('pause','pause',net?'Room details':'Pause')))}
+   ${body}</section><dialog class="gwp-sheet" aria-labelledby="climbTitle"></dialog></div>`
   const sound=find('.sound')
   function showMute(){
-   sound.innerHTML=icon(muted?'mute':'sound')
+   sound.innerHTML=gwpIcon(muted?'mute':'sound')
    sound.setAttribute('aria-label',muted?'Turn sound on':'Mute sound')
   }
   showMute()
@@ -7681,57 +7691,56 @@ function snakesAndLadders(net){
  }
  function panel(title,content,buttons,onClose){
   const box=find('dialog')
-  box.className=''
+  box.className='gwp-sheet'
   box.innerHTML='<h2 id="climbTitle"></h2>'+content
   box.firstChild.textContent=title
   const close=()=>{box.close();onClose?.()}
   box.oncancel=e=>{e.preventDefault();(buttons[0][1]||close)()}
   buttons.forEach(([label,action,symbol],i)=>{
    const b=btn(box,label,action||close)
-   if(symbol)b.insertAdjacentHTML('afterbegin',icon(symbol))
-   if(!i)b.className='primary'
+   b.className='gwp-btn'+(i?'':' primary')
+   if(symbol)b.insertAdjacentHTML('afterbegin',gwpIcon(symbol))
   })
   if(!box.open)box.showModal()
+  box.scrollTop=0 // The focused button can be below the fold.
   return box
  }
  function rules(onClose){
-  panel('How to play',`<ol>
-   <li>Tap the die. Start off the board and move on any roll, following the numbers.</li>
-   <li>Land at a ladder’s foot to climb. Land on a snake’s head to slide to its tail. The ruby viper takes you from 99 to 43!</li>
-   <li>Before the die appears, a roll onto a snake has a 40% chance of one automatic reroll for every player.</li>
-   <li>Pawns can share a square. A six gives you another roll.</li>
-   <li>Land exactly on 100 to win. If you roll too high, stay put and pass the turn, even on a six.</li>
-   <li>You have 30 seconds to roll. Then the turn passes to the next player.</li>
-   </ol>`,[['Got it']],onClose)
+  panel('How to play','<ul class="guide">'+[
+   ['die','Tap the die. Start off the board and move on any roll, following the numbers.'],
+   ['','Land at a ladder’s foot to climb. Land on a snake’s head to slide to its tail. The ruby viper takes you from 99 to 43!'],
+   ['shuffle','Before the die appears, a roll onto a snake has a 40% chance of one automatic reroll for every player.'],
+   ['restart','A six gives you another roll. Pawns can share a square.'],
+   ['time','You have 30 seconds to roll. Then the turn passes to the next player.'],
+   ['crown','Land exactly on 100 to win. If you roll too high, stay put and pass the turn, even on a six.']
+  ].map(([id,text])=>'<li>'+(id?gwpIcon(id):'<svg class="gwp-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 6 21M18 3l-3 18M8.400 6.500h9M7.800 10.200h9M7.200 14h9M6.600 17.600h9"/></svg>')+'<span>'+text+'</span></li>').join('')+'</ul>',[['Got it']],onClose)
  }
  function lobby(){
-  layout('lobby',`<div class="hero"><img class="jungle" alt="" src="./climb-setup.webp"></div>
-   <div class="settings">${saved?'<button class="resume" aria-label="Resume saved game">Resume game<span></span>'+icon('play')+'</button>':''}
-   <div class="row modes" role="group" aria-label="Game mode"><button>${icon('monitor')} Computer</button><button>${icon('people')} Pass &amp; Play</button></div>
-   <div class="choices"></div>
-   <button class="primary play">${icon('play')} Play</button>
-   <button class="rules">${icon('help')} How to play</button></div>`)
+  layout('lobby',`<div class="gwp-stage hero"><img class="jungle" alt="" src="./climb-setup.webp"></div>
+   ${saved?'<button class="resume" aria-label="Resume saved game"><span></span><div><strong>Saved match</strong><small></small></div><i class="gwp-btn">Resume</i></button>':''}
+   <section class="settings" aria-label="New game">
+    <div class="setting"><strong>Game mode</strong><div class="modes gwp-seg" role="group" aria-label="Game mode"><button>${gwpIcon('monitor')}Computer</button><button>${gwpIcon('people')}Pass &amp; play</button></div></div>
+    <div class="choices"></div></section>
+   <div class="launch"><button class="gwp-btn primary play">${gwpIcon('play')}Start game</button></div>`)
   const modes=find('.modes').children,choices=find('.choices')
   if(friendsAvailable()){
-   const launch=document.createElement('div'),play=find('.play')
-   launch.className='launch';play.before(launch);launch.append(play)
-   const online=btn(launch,'Play with friends',()=>friends())
-   online.className='friends';online.insertAdjacentHTML('afterbegin',icon('people'))
+   const online=btn(find('.launch'),'Play with friends',()=>friends())
+   online.className='gwp-btn friends';online.insertAdjacentHTML('afterbegin',gwpIcon('people'))
   }
   if(saved){
-   find('.shell').classList.add('saved')
    find('.resume span').innerHTML=saved.players.map(p=>pawn(p.color)).join('')
+   find('.resume small').textContent=saved.cpu?'vs Computer':saved.players[saved.turn].name+'’s turn'
    find('.resume').onclick=()=>{unlock();match(saved)}
   }
   find('.rules').onclick=()=>rules()
   function choose(){
-   find('.shell').classList.toggle('custom',!solo)
+   find('.lobby').classList.toggle('custom',!solo)
    for(const i of [0,1]){
     modes[i].setAttribute('aria-pressed',solo===(i===0))
     modes[i].onclick=()=>{solo=i===0;choose()}
    }
-   choices.innerHTML=solo?`<div class="profile"><label class="field"><span class="caption">Your name</span>${icon('edit')}</label><div class="caption">Choose your pawn</div><div class="swatches"></div></div>`:
-    '<div class="row sizes"></div><div class="names"></div>'
+   choices.innerHTML=solo?`<div class="setting"><strong>Your name and pawn</strong><label class="field"><span class="token" style="${paint(colors[0])}">${pawn(colors[0])}</span></label></div><div class="swatches" role="group" aria-label="Your pawn"></div>`:
+    '<div class="setting"><strong>Players on this device</strong><div class="sizes gwp-seg" role="group" aria-label="Players on this device"></div></div><div class="setting"><strong>Names <span>Tap a pawn to change its colour</span></strong><div class="names"></div></div>'
    function token(parent,i,idx){
     const b=btn(parent,'',()=>{
      if(solo)[colors[0],colors[idx]]=[colors[idx],colors[0]]
@@ -7753,7 +7762,7 @@ function snakesAndLadders(net){
    for(const i of range(solo?1:count)){
     const label=solo?find('.field'):document.createElement('div')
     if(!solo){
-     label.className='row';find('.names').append(label)
+     label.className='field';find('.names').append(label)
      token(label,colors[i],i)
     }
     const input=document.createElement('input')
@@ -7761,6 +7770,7 @@ function snakesAndLadders(net){
     input.setAttribute('aria-label',solo?'Your name':input.placeholder)
     input.value=names[i];input.oninput=()=>names[i]=input.value
     label.append(input)
+    if(solo)label.insertAdjacentHTML('beforeend',gwpIcon('edit'))
    }
   }
   choose()
@@ -7772,7 +7782,7 @@ function snakesAndLadders(net){
  }
  function fresh(){
   const players=range(solo?2:count).map(i=>({
-    name:solo&&i?'Computer':names[i].trim()||(solo?'You':'Player '+(i+1)),
+   name:solo&&i?'Computer':names[i].trim()||(solo?'You':'Player '+(i+1)),
    color:colors[i],at:0,up:0,down:0,rolls:0
   }))
   match({players,cpu:solo,turn:0,ms:replaying()?net.played():0,die:0},true)
@@ -7780,18 +7790,28 @@ function snakesAndLadders(net){
  function match(s,freshGame=false){
   gameAnalytics.start(!freshGame&&!net);
   const a=s.players
-  layout('match'+(a.length>2?' many':''),`<div class="board"><div class="track">
+  layout('match'+(a.length>2?' many':''),`<div class="players"></div>
+   <div class="gwp-stage"><div class="board"><div class="track">
     <canvas class="surface" width="1500" height="${climbHeight*1.5}" aria-label="Race from 1 to 100 with ${CLIMB_SNAKES.length} snakes and ${CLIMB_LADDERS.length} ladders"></canvas>
     <canvas class="fx" width="1000" height="${climbHeight}"></canvas>
-   </div></div>
+   </div></div></div>
    <div class="actions">
     <button class="pad" aria-label="Roll die" title="Tap to roll the die" disabled><canvas aria-hidden="true"></canvas></button>
     <div class="turn"><bdi></bdi><i class="left"></i></div>
     <div class="hint" role="status"></div>
    </div>`)
   const track=find('.track'),hint=find('.hint'),pad=find('.pad'),cube=pad.firstChild,box=find('dialog')
-  const routes=climbBoardRoutes();let head=()=>{},fx=null
-  try{head=drawLadderBoard(find('.surface'),routes).head}catch{fallbackClimbBoard(track,routes)}
+  const routes=climbBoardRoutes(),surface=find('.surface');let head=()=>{},fx=null
+  // Paint in the proportions the board has on this screen, so the numbers never look stretched.
+  function paintBoard(){
+   const {clientWidth:w,clientHeight:h}=track,height=w&&h?Math.round(1500*h/w):climbHeight*1.5
+   if(Math.abs(height-surface.height)<30&&surface.painted||surface.hidden)return
+   surface.height=height;surface.painted=true
+   try{head=drawLadderBoard(surface,routes).head}catch{fallbackClimbBoard(track,routes)}
+  }
+  paintBoard()
+  const resized=new ResizeObserver(paintBoard)
+  resized.observe(track)
   try{fx=find('.fx').getContext('2d')}catch{}
   const seats=find('.players'),turn=find('.turn'),secondsLeft=turn.lastChild,computer=()=>s.cpu&&s.turn===1
   let since=freshGame?null:performance.now(),over=false,busy=false,disposed=false
@@ -7802,7 +7822,7 @@ function snakesAndLadders(net){
   observer.observe(main,{childList:true})
   window.addEventListener('pagehide',persist)
   leaveGame=()=>{persist();dispose()}
-  function dispose(){if(disposed)return;disposed=true;observer.disconnect();window.removeEventListener('pagehide',persist)}
+  function dispose(){if(disposed)return;disposed=true;observer.disconnect();resized.disconnect();window.removeEventListener('pagehide',persist)}
   function save(){
    if(!active()||over)return
    const now=performance.now()
@@ -7825,17 +7845,16 @@ function snakesAndLadders(net){
    panel('Game paused','<div class="standings">'+progress+'</div>',[
     ['Resume',null,'play'],
     ['Restart',()=>panel('Restart game?','Everyone will return to the start.',[['Keep playing'],['Restart',fresh]],resume),'restart'],
-    ['Back to setup',snakesAndLadders,'setup'],['How to play',()=>rules(resume)],['Exit game',home,'exit']],resume)
-   box.className='pause-menu'
+    ['Back to setup',snakesAndLadders,'setup'],['How to play',()=>rules(resume),'help'],['Exit game',home,'exit']],resume)
+   box.classList.add('pause-menu')
    box.querySelectorAll('bdi').forEach((name,i)=>name.textContent=a[i].name)
   }
   find('.pause').onclick=net?net.info:pause
-  if(net)find('.pause').setAttribute('aria-label','Room details')
   // Rules remain available from the pause menu and setup, without a separate help icon.
   if(!net)document.onvisibilitychange=()=>{if(document.hidden&&active()&&!over){persist();pause()}}
   const pieces=a.map((p,i)=>{
    const seat=document.createElement('div')
-    seat.className=s.cpu&&i?'player computer':'player';seat.style.cssText=paint(p.color);seat.dataset.seat=i
+   seat.className=s.cpu&&i?'player computer':'player';seat.style.cssText=paint(p.color);seat.dataset.seat=i
    seat.innerHTML=`<div class="token">${pawn(p.color)}</div><bdi></bdi><span class="position"></span>`
    seat.children[1].textContent=p.name;seats.append(seat)
    const piece=document.createElement('div')
@@ -7858,7 +7877,7 @@ function snakesAndLadders(net){
     // A friend who left the room keeps their card, marked Left, and their pawn leaves the board.
     seat.classList.toggle('gone',!!p.left)
     seat.lastChild.textContent=p.left?'Left':p.at
-    pieces[i].style.zIndex=i===s.turn?1:0
+    pieces[i].classList.toggle('current',i===s.turn);pieces[i].style.zIndex=i===s.turn?1:0
     if(!p.at||p.left){pieces[i].hidden=true;return}
     const group=a.filter(q=>q.at===p.at&&!q.left),j=group.indexOf(p)
     const {x,y}=pawnCenter(p.at)
@@ -7970,33 +7989,20 @@ function snakesAndLadders(net){
    else try{localStorage.removeItem(key)}catch{}
    appResult({score:a[0].at,won:s.cpu?s.turn===0:null,ms:s.ms,...(net?{roomPlace:s.turn===net.seat?1:0,roomSize:a.length}:{})})
    const sec=Math.floor(s.ms/1000),time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')
-   const winner=a[s.turn],color=palette[winner.color][0]
-   const result=panel(s.cpu&&!s.turn?'You win!':winner.name+' wins!',
-    `<div class="result-head">Snakes &amp; Ladders</div>
-     <div class="result-art"><div class="winner-pawn" data-color="${color}"><img src="./climb-podium.webp" alt="${color} pawn on square 100"></div></div>
-     <div class="climb-result-stats">
-      <div>${icon('clock')}<b>${time}</b><small>Time</small></div>
-      <div>${icon('die')}<b>${winner.rolls}</b><small>Rolls</small></div>
-     </div>
-     <details class="result-details"><summary>Match details ${icon('down')}</summary><table>
-      <thead><tr><th>Player</th><th>Rolls</th><th>Climbs</th><th>Bites</th></tr></thead><tbody></tbody>
-     </table></details>`,[['Play again',net?net.again:fresh,'restart']])
-   result.classList.add('climb-result')
-   addDialogBack(result)
-   const links=document.createElement('div')
-   links.className='result-links'
-   if(!net){
-    btn(links,'Setup',snakesAndLadders).setAttribute('aria-label','Back to setup')
-    links.append('•')
+   const winner=a[s.turn],color=palette[winner.color][0],some=(n,one,many)=>n+' '+(n===1?one:many)
+   const standings=document.createElement('ol')
+   standings.className='standings climb-standings'
+   // Friends who left come last, without a place. Players on the same square share theirs.
+   for(const p of [...a].sort((x,y)=>!!x.left-!!y.left||y.at-x.at)){
+    const row=document.createElement('li'),place=1+a.filter(q=>!q.left&&q.at>p.at).length
+    row.innerHTML='<strong>'+(p.left?'Left':['1st','2nd','3rd','4th'][place-1])+'</strong>'+pawn(p.color)+'<div><bdi></bdi><small></small></div><b>'+p.at+'</b>'
+    row.querySelector('bdi').textContent=p.name+(net&&a.indexOf(p)===net.seat?' (you)':'')
+    row.querySelector('small').textContent=[some(p.rolls,'roll','rolls'),some(p.up,'ladder','ladders'),some(p.down,'snake','snakes')].join(', ')
+    standings.append(row)
    }
-   btn(links,'All games',home)
-   result.append(links)
-   result.oncancel=e=>{e.preventDefault();home()}
-   const body=result.querySelector('tbody')
-   for(const p of a){
-    const row=body.insertRow();row.style.cssText=paint(p.color)
-    for(const value of [p.left?p.name+' · Left':p.name,p.rolls,p.up,p.down])row.insertCell().textContent=value
-   }
+   const result=showGameResult({game:'climb',title:s.cpu&&!s.turn?'You win!':winner.name+' wins!',won:!s.cpu||!s.turn,note:'Time '+time,standings,
+    primary:'Play again',onPrimary:net?net.again:fresh,...(net?{}:{extra:['Back to setup',snakesAndLadders]}),onBack:home})
+   result.querySelector('.gwr-header').insertAdjacentHTML('afterend',`<div class="gwr-mark winner-pawn" data-color="${color}"><img src="./climb-podium.webp" alt="${color} pawn on square 100"></div>`)
    if(!s.cpu||s.turn===0)music.victory(result)
   }
   async function ready(extra=false){
