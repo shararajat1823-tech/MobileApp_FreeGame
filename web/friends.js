@@ -20,7 +20,7 @@ export function roomFailureReason(message){
  if(/lost connection|could not connect/i.test(message))return 'connection_lost'
  return null
 }
-export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,onFailure,profileName}){
+export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepareAudio,onFailure,profileName}){
  if(slug!=='ludo'&&slug!=='snakes-and-ladders')throw Error('Unsupported game')
  const limit=4,joinLimit=10000,slowJoinLimit=25000
  let sawRoom=false,missingRoom=false
@@ -154,6 +154,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,onFail
    code=host?token(12):target.value.replace(/[\s-]/g,'').toUpperCase()
    if(!validCode(code)){target.focus();one('.message').textContent='Check the 12 characters in the code.';return}
    if(!navigator.onLine){one('.message').textContent='Connect to the internet to play.';return}
+   prepareAudio?.()
    closed=false
    one('form').hidden=true
    one('.message').textContent=host?'Creating your room…':'Connecting to your friend…'
@@ -171,7 +172,11 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,onFail
   one('.return').onclick=()=>{if(!confirmExit(exit))exit()}
   one('.share').hidden=!host
   one('.begin').hidden=!host
-  one('.begin').onclick=()=>{if(host&&members.length>1&&!playing&&!confirmation)begin()}
+  one('.begin').onclick=()=>{
+   if(!host||members.length<2||playing||confirmation)return
+   prepareAudio?.()
+   begin()
+  }
   const copy=async()=>{
    try{
     await navigator.clipboard.writeText(shareURL())

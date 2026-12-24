@@ -2617,7 +2617,7 @@ async function friends(code=''){
   const {openRoom}=await import('./friends.js')
   if(!page.isConnected)return
   const pawns=id===0?count=>ludoColors(count).map(ludoPawn):null
-  activeRoom=openRoom({page,slug,profileName:playerProfile.read().name,title:games[id][0],code,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
+  activeRoom=openRoom({page,slug,profileName:playerProfile.read().name,title:games[id][0],code,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,prepareAudio:id===0?prepareLudoAudio:undefined,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
  }catch{
   gameAnalytics.emit('multiplayer_failure',{game:slug,reason:'room_module'});
   page.textContent='Could not open rooms. Check your connection. '
@@ -7385,6 +7385,14 @@ function puzzleSounds(root,prefs,save,game){
 // G major), one scale step higher for each square, so they sound like part of the music.
 const majorScale=[0,2,4,5,7,9,11]
 const scaleHz=(keyHz,step)=>keyHz*2**((12*Math.floor(step/7)+majorScale[(step%7+7)%7])/12)
+// Start a silent sample inside the room gesture, before Firebase takes over.
+function prepareLudoAudio(){
+ try{if(localStorage.ludoMuted==='true')return}catch{}
+ const ctx=gameAudio()
+ if(!ctx)return
+ primeAudio(ctx)
+ boardSounds(()=>false).unlock()
+}
 function boardSounds(isMuted,dice=true){
  function unlock(){
   if(isMuted())return
@@ -8414,17 +8422,28 @@ function ludo(match,net){
  }
 
  try{muted=localStorage.ludoMuted==='true'}catch{}
+ let needsAudioTap=false
  function showAudio(){
-  audio.innerHTML=icon(muted?'mute':'sound')
-  audio.setAttribute('aria-label',muted?'Turn on sound':'Mute sound')
+  needsAudioTap=!!(net&&!muted&&gameContext&&gameContext.state!=='running')
+  audio.innerHTML=icon(muted||needsAudioTap?'mute':'sound')
+  audio.setAttribute('aria-label',needsAudioTap?'Resume sound':muted?'Turn on sound':'Mute sound')
  }
  const {unlock,note,playDiceSound}=boardSounds(()=>muted)
  const music=gameMusic('ludo',()=>!muted)
  audio.onclick=()=>{
+  if(needsAudioTap){prepareLudoAudio();showAudio();note(740);return}
   muted=!muted;if(muted)stopMusic();showAudio();unlock();note(740)
   try{localStorage.ludoMuted=muted}catch{}
  }
  showAudio()
+ if(net){
+  const context=gameContext
+  context?.addEventListener('statechange',showAudio)
+  leaveGame=()=>{
+   context?.removeEventListener('statechange',showAudio)
+   document.onvisibilitychange=null
+  }
+ }
  // Keep pending bot actions and rolls paused behind the modal.
  function wait(fn,time){
   later(()=>{
@@ -8982,13 +9001,18 @@ function ludo(match,net){
   if(mode||!bot())music.victory(result)
  }
 
+ // Older saves can already have just one player still racing.
+ if(mode&&order.length===players.length-1){order.push(turn);return victory()}
  save()
  if(die){ludoDie(cube,die);resolveRoll()}
  else{
   draw()
   const startTurn=()=>{offerRoll();if(bot())wait(roll,530)}
   if(match.pieces)startTurn()
-  else if(net)music.intro(()=>{matchStarted=Date.now();save();startTurn()},{players})
+  else if(net){
+   unlock()
+   music.intro(()=>{matchStarted=Date.now();startTurn()},{players})
+  }
   else{matchStarted=Date.now();save();startTurn()}
  }
 }

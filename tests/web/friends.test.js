@@ -123,7 +123,27 @@ const errors=[]
   }
   console.log('Tic Tac Toe: local modes, retired invitations and no online lobby passed')
   for(const slug of ['ludo','snakes-and-ladders'])await roomRecovery(slug)
-  const ludo=await room('ludo',4)
+  const ludo=await room('ludo',4,async pages=>{
+   for(const p of pages){
+    await p.emulateMedia({reducedMotion:'no-preference'})
+    await p.evaluate(()=>{
+     window.effects=[]
+     for(const type of [AudioBufferSourceNode,OscillatorNode]){
+      const start=type.prototype.start
+      type.prototype.start=function(...args){
+       if(this.context===gameContext)effects.push(this.buffer?.duration||0)
+       return start.apply(this,args)
+      }
+     }
+    })
+   }
+  })
+  await Promise.all(ludo.map(async p=>{
+   await p.locator('#gwp-intro[open] canvas').waitFor()
+   await p.waitForFunction(()=>gameContext.state==='running'&&effects.some(d=>d>2))
+   await p.locator('#gwp-intro[open]').waitFor({state:'hidden'})
+   await p.emulateMedia({reducedMotion:'reduce'})
+  }))
   const roll=async(pages,seat,value,button)=>{
    // Let the host process the previous guest's request before changing its die.
    const die=pages[seat].locator(button+':enabled')
@@ -151,6 +171,7 @@ const errors=[]
   await ludo[1].locator('#ludo .die:enabled').waitFor()
   for(const p of ludo){
    await p.locator('#ludo [aria-label="Blue pawn 1 at step 2"]').waitFor()
+   assert(await p.evaluate(()=>effects.includes(0)&&effects.some(d=>d>0&&d<2)),'pawn and dice audio')
    assert.equal(await p.evaluate(()=>localStorage.getItem('ludo.match.v1')),null)
   }
   await leave(ludo)
@@ -168,13 +189,16 @@ const errors=[]
   await roll(duel,0,2,'#ludo .die')
   await duel[1].locator('.capture-scene').waitFor()
   await roll(duel,0,6,'#ludo .die')
-  await duel[1].locator('#ludo .die:enabled').waitFor()
   for(const p of duel){
-   assert.equal(await p.locator('#gwr-title').count(),0)
+   await p.locator('#gwr-title').waitFor()
+   assert.equal(await p.locator('#ludo .die:enabled').count(),0)
+   assert.equal(await p.locator('.standings li').count(),2)
    assert.equal(await p.locator('#ludo .finished').count(),7)
    assert.equal(await p.locator('#ludo .yard').count(),1)
    assert.equal(await p.evaluate(()=>localStorage.getItem('ludo.match.v1')),'existing local game')
   }
+  for(const p of duel)await p.locator('.primary-result').click()
+  await duel[0].locator('#ludo .die:enabled').waitFor()
   await leave(duel)
   console.log('Ludo: capture, extra turn, animation queue, finish and existing save passed')
   const race=await room('ludo',4,async pages=>{
