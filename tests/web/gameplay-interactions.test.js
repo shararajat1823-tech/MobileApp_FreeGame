@@ -15,10 +15,25 @@ async function captureArcade(browser,url){
   const jpg=await view.screenshot({type:'jpeg',quality:69})
   for(const chunk of jpg.toString('base64').match(/.{1,3000}/g))console.log('VIEW'+width+' '+chunk)
   console.log('Viewport',width,await view.evaluate(()=>document.documentElement.scrollWidth))
+  assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth),width)
+  await view.getByRole('searchbox').fill('2048')
+  assert.equal(await view.locator('.list .card:visible').count(),1)
+  await view.getByRole('searchbox').fill('')
+  await view.locator('.ax-filters button').filter({hasText:'Puzzle'}).click()
+  assert.equal(await view.locator('.list .card:visible').count(),4)
+  await view.getByRole('button',{name:'Use light theme'}).click()
+  await view.locator('[data-view="cup"]').click()
+  await view.getByRole('heading',{name:'Achievements'}).waitFor({timeout:3000})
+  await view.getByRole('button',{name:'Close',exact:true}).click()
+  await view.locator('[data-view="people"]').click()
+  assert.equal(await view.locator('.ax-panel .ax-mini').count(),2)
+  await view.getByRole('button',{name:'Close',exact:true}).click()
+  await view.reload()
+  await view.getByRole('button',{name:'Use dark theme'}).waitFor({timeout:3000})
+  assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth),width)
   await view.close()
  }
 }
-console.log("Inventory",require("node:child_process").execFileSync("git",["ls-files"],{encoding:"utf8"}).split("\n").join(" "))
 ;(async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port
  const channel=process.env.PLAYWRIGHT_CHANNEL

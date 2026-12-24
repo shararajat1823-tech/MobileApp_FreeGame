@@ -2238,10 +2238,46 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #mem .top button,#mem .size select{min-height:44px}
 #ludo .pawn.choice:focus-visible{outline:3px solid #172c70;outline-offset:2px}
 #rx button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-</style></head><body>
+/* Shared game surface and interaction layer, also bundled for WebView. */
+:is(#ttt,#tiles,#mem,#puzzle,#climb,#ludo,#arrows,#friends,#bb,#snake,#rx,#tap,#mines){font-variant-numeric:tabular-nums}
+#ludo{--indigo:#5146d8;--float:0 1px 2px #1526550a,0 10px 26px #3c35871c;background:radial-gradient(ellipse at 50% 12%,#fff,#ececfe)}
+#ludo .board{filter:drop-shadow(0 9px 10px #35346518)}
+#ludo .seat.active{box-shadow:0 0 0 3px #fff,0 7px 22px #35257330}
+#climb{--primary:#155d68;--primary-dark:#103d52;--shadow:0 8px 22px #10455114;background:#e3f1ee}
+#climb .primary{background:linear-gradient(120deg,#087567,#154f68);color:white;box-shadow:0 4px 0 #0b4148}
+#climb .active{box-shadow:0 3px 12px #13273d22}
+#tiles{background:linear-gradient(155deg,#fff7e9,#ffedda);color:#462a31}
+#tiles .well{background:#563744;box-shadow:0 5px #341f2e,0 17px 36px #87371130,inset 0 1px #ffffff38}
+#tiles .slot{background:#795769}
+#tiles .primary{background:#a73b17;box-shadow:0 3px #75250b}
+#tiles .scores>div{box-shadow:0 6px 20px #7e392315}
+#ttt{background:radial-gradient(ellipse at 25% 12%,#152d63,transparent 62%),radial-gradient(ellipse at 88% 96%,#401845,transparent 47%),#080e21}
+#ttt .board{background:linear-gradient(130deg,#325781,#442962);box-shadow:0 14px 42px #0005,inset 0 1px #fff4}
+#mem{background:radial-gradient(ellipse at 70% 8%,#532460,transparent 63%),#160f2b}
+#mem .board{background:#170e2caa;box-shadow:0 12px 38px #05041455,inset 0 0 0 1px #f8cdff38}
+#puzzle{background:radial-gradient(ellipse at 30% 15%,#17465a,transparent 65%),#081426}
+#puzzle .board{background:linear-gradient(145deg,#257887,#14223d);box-shadow:0 15px 40px #06122177,inset 0 1px #ffffff50}
+#arrows{--ae-accent:#483ed2;--ae-surface:#eceffe}
+#arrows button.ae-play{background:linear-gradient(110deg,#5249df,#335bdd);box-shadow:0 5px #2a34a1,0 12px 28px #2729ac33}
+#friends{background:radial-gradient(circle at 50% 0,#332f73,transparent 70%),#0d1021}
+#friends section{border:0;border-radius:28px;box-shadow:0 30px 70px #08081e55;background:linear-gradient(160deg,#eef0ff,#fff 40%)}
+#friends .roster>div{background:#f0f4fb;border-radius:16px;margin:6px 0;padding:10px}
+#friends .roster>div:before{content:"";width:8px;height:8px;flex:none;background:#168757;border-radius:50%}
+#friends .message:not(:empty){font-weight:650;line-height:1.4;color:#414e75}
+#friends .code{font-variant-numeric:tabular-nums;background:#16183e;color:#aaffeb}
+#friends :is(.submit,.begin):not(:disabled){background:#392ec1;box-shadow:0 6px 16px #382db32e}
+@media(prefers-reduced-motion:no-preference){
+ #friends section,#friends .roster>div,#gwp-result .gwr-stats{animation:roomIn .25s ease-out}
+ #friends .submit:disabled{animation:roomPulse 1.8s ease-in-out infinite}
+ @keyframes roomIn{from{opacity:0;translate:0 10px}}
+ @keyframes roomPulse{50%{box-shadow:0 0 0 5px #656be417}}
+ :is(#ludo,#tiles,#climb,#mem,#puzzle,#ttt,#arrows,#friends) button:not(:disabled):active{filter:brightness(.91)}
+}
+
+</style><link rel="stylesheet" href="./arcade.css"></head><body>
 <div id="gwp-launch"><strong>Game<span>WePlay</span></strong><div role="status">Opening games…</div><button onclick="location.reload()">Retry</button></div>
 <button type="button" id="game-back" class="gwp-back" aria-label="Back to games" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<main></main><script>
+<main></main><script src="./arcade.js"></script><script>
 const main=document.querySelector('main'), range=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const arrowLogo=`<svg class="ae-logo" viewBox="0 0 104 104" aria-hidden="true">
@@ -2302,7 +2338,7 @@ const gameAnalytics=(()=>{
  };
  const slug=()=>Object.keys(gameSlugs).find(k=>gameSlugs[k]===current);
  const end=(reason)=>{if(!active)return;emit('game_exit',{game:active.game,reason,duration_ms:Math.round(performance.now()-active.at)});active=null};
- const start=(resumed=false)=>{const game=slug();if(!game)return;end('restart');if(!resumed&&last===game)emit('game_replay',{game});last=game;active={game,at:performance.now()};emit(resumed?'game_resume':'game_start',{game})};
+ const start=(resumed=false)=>{const game=slug();if(!game)return;playerProfile.visit(current);end('restart');if(!resumed&&last===game)emit('game_replay',{game});last=game;active={game,at:performance.now()};emit(resumed?'game_resume':'game_start',{game})};
  const complete=o=>{if(!active||active.game!==slug())return;const game=active.game,duration_ms=Math.round(performance.now()-active.at);active=null;
   playerProfile.finish(current,o);
   emit('game_complete',{game,duration_ms,outcome:o.won===true?'win':o.won===false?'loss':'finished',...(Number.isFinite(o.score)?{score:o.score}:{}),...(Number.isFinite(o.diff)?{difficulty:o.diff}:{})});
@@ -2421,9 +2457,13 @@ const playerProfile=(()=>{
   const count=n=>Number.isSafeInteger(n)&&n>=0?n:0
   return {name:typeof data?.name==='string'?data.name.trim().slice(0,24)||'Player':'Player',
    icon:icons.includes(data?.icon)?data.icon:icons[0],
+   day:Math.floor(Date.now()/86400000),quest:Math.floor(Date.now()/86400000)%games.length,
+   lastDay:count(data?.lastDay),bonus:count(data?.bonus),
+   recent:Array.isArray(data?.recent)?data.recent.filter(i=>Number.isInteger(i)&&games[i]).slice(0,6):[],
+   history:Array.isArray(data?.history)?data.history.filter(r=>Number.isInteger(r?.i)&&games[r.i]&&Number.isSafeInteger(r.at)&&['Win','Loss','Finished'].includes(r.outcome)&&Number.isInteger(r.place)&&Number.isInteger(r.size)).slice(0,30):[],
    rounds:games.map((_,i)=>{
     const row=data?.rounds?.[i],played=count(row?.played)
-    return {played,wins:Math.min(played,count(row?.wins))}
+    return {played,wins:Math.min(played,count(row?.wins)),losses:Math.min(played,count(row?.losses))}
    })}
  }
  function save(data){
@@ -2435,7 +2475,18 @@ const playerProfile=(()=>{
   const data=read(),row=data.rounds[i]
   if(!row)return
   row.played++
-  if(result.won===true)row.wins++
+  const won=result.roomSize?result.roomPlace===1:result.won
+  if(won===true)row.wins++
+  if(won===false)row.losses++
+  data.history.unshift({i,at:Date.now(),outcome:won===true?'Win':won===false?'Loss':'Finished',place:result.roomPlace||0,size:result.roomSize||0})
+  data.history.length=Math.min(30,data.history.length)
+  if(data.quest===i&&data.lastDay!==data.day){data.lastDay=data.day;data.bonus+=30}
+  save(data)
+ }
+ function visit(i){
+  if(window.MiniPlayApp||!games[i])return
+  const data=read()
+  data.recent=[i,...data.recent.filter(id=>id!==i)].slice(0,6)
   save(data)
  }
  function mount(){
@@ -2451,7 +2502,7 @@ const playerProfile=(()=>{
    const data=read(),panel=document.createElement('dialog')
    panel.className='player-panel'
    panel.setAttribute('aria-labelledby','player-title')
-   panel.innerHTML='<form><header><h2 id="player-title">Player profile</h2><button type="button" aria-label="Close profile">✕</button></header><label>Player name<input maxlength="24" required autocomplete="off" dir="auto"></label><fieldset><legend>Choose an avatar</legend></fieldset><small></small><button class="player-save">Save profile</button></form><h3>Game progress</h3><table><thead><tr><th>Game</th><th>Played</th><th>Wins</th><th>Best</th></tr></thead><tbody></tbody></table><small>Only completed rounds count. Wins count when a game reports a win. Earlier best scores are kept.</small>'
+   panel.innerHTML='<form><header><h2 id="player-title">Player profile</h2><button type="button" aria-label="Close profile">✕</button></header><label>Player name<input maxlength="24" required autocomplete="off" dir="auto"></label><fieldset><legend>Choose an avatar</legend></fieldset><small></small><button class="player-save">Save profile</button></form><h3>Game progress</h3><table><thead><tr><th>Game</th><th>Played</th><th>Wins</th><th>Lost</th><th>Best</th></tr></thead><tbody></tbody></table><small>Only completed rounds count. Wins count when a game reports a win. Earlier best scores are kept.</small>'
    const form=panel.querySelector('form'),input=form.querySelector('input')
    input.value=data.name
    form.querySelector('small').textContent=temporary?'Storage unavailable · session only':'Saved in this browser · shared across all games'
@@ -2469,7 +2520,7 @@ const playerProfile=(()=>{
    })
    games.forEach(([title],i)=>{
     const row=panel.querySelector('tbody').insertRow(),stats=data.rounds[i]
-    for(const value of [title,stats.played,stats.wins,Number.isFinite(records[i])?records[i]:'—'])row.insertCell().textContent=value
+    for(const value of [title,stats.played,stats.wins,stats.losses,Number.isFinite(records[i])?records[i]:'—'])row.insertCell().textContent=value
    })
    form.querySelector('header button').onclick=()=>panel.close()
    form.onsubmit=e=>{
@@ -2478,11 +2529,17 @@ const playerProfile=(()=>{
     if(!name){input.value='';input.reportValidity();return}
     save({...read(),name,icon:selected});refresh();panel.close()
    }
+   const progress=main.querySelector('[data-view=cup]')
+   if(progress){
+    const more=document.createElement('button')
+    more.className='ax-more';more.textContent='XP, badges & match history'
+    more.onclick=()=>{panel.close();progress.click()};panel.append(more)
+   }
    panel.onclose=()=>panel.remove()
    document.body.append(panel);panel.showModal()
   }
  }
- return {mount,finish}
+ return {mount,finish,read,visit}
 })()
 function home(){
  if(inApp()){try{MiniPlayApp.exit();return}catch{}}
@@ -2499,7 +2556,7 @@ function renderHome(){
  reset();main.innerHTML='<header><h1 class="gwp-brand gwp-home-brand">'+(/^https?:$/.test(location.protocol)?'<img class="gwp-brand-icon" src="./icons/icon-192.png?v=2" alt="" width="36" height="36">':'')+'<span>Game<span style="color:#b79aff">WePlay</span></span></h1><small>'+games.length+' games</small></header><button class="player-card" aria-label="Open player profile"><b></b><span><strong dir="auto"></strong><small></small></span><em>Profile ›</em></button><div data-gwp-install hidden></div><div class=list></div>'
  playerProfile.mount()
  games.forEach(([name,icon,type],i)=>{
- let b=btn(main.lastChild,'',()=>play(i));b.className='card';b.style.setProperty('--c',icon===arrowLogo?'#234e99':['#424786','#245f51','#8f5228','#793e75','#903e58'][i%5])
+ let b=btn(main.lastChild,'',()=>play(i));b.className='card';b.dataset.game=i;b.style.setProperty('--c',icon===arrowLogo?'#234e99':['#424786','#245f51','#8f5228','#793e75','#903e58'][i%5])
  b.innerHTML='<b>'+icon+'</b>'+name+'<small>'+type+(records[i]!=null?' · Best '+records[i]:'')+'</small>'
  })
  // Reorder the cards without changing the game IDs used by saved scores and links.
@@ -2508,6 +2565,14 @@ function renderHome(){
  cards[gameSlugs.snake].after(cards[gameSlugs['snakes-and-ladders']])
  // Number Puzzle and Memory Match follow the Snakes & Ladders and 2048 row.
  cards[gameSlugs['2048']].after(cards[gameSlugs['number-puzzle']],cards[gameSlugs['memory-match']])
+ if(typeof mountArcade==='function'&&!inApp()){
+  leaveGame=mountArcade({root:main,games,profile:playerProfile.read(),play,records,local:localAnalytics,savedMatch:climbReadSave,
+   room:i=>{
+    const slug=Object.keys(gameSlugs).find(k=>gameSlugs[k]===i)
+    if(!location.hash)history.pushState({gwpGame:slug},'','#'+slug)
+    current=i;gameBack.hidden=false;gameAnalytics.open();friends()
+   }})
+ }
  window.GameWePlayPWA?.mount()
 }
 const friendsAvailable=()=>!inApp()&&/^https?:$/.test(location.protocol)
@@ -2535,7 +2600,7 @@ async function friends(code=''){
   const {openRoom}=await import('./friends.js')
   if(!page.isConnected)return
   const pawns=id===0?count=>ludoColors(count).map(ludoPawn):null
-  activeRoom=openRoom({page,slug,title:games[id][0],code,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
+  activeRoom=openRoom({page,slug,profileName:playerProfile.read().name,title:games[id][0],code,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
  }catch{
   gameAnalytics.emit('multiplayer_failure',{game:slug,reason:'room_module'});
   page.textContent='Could not open rooms. Check your connection. '
@@ -7987,7 +8052,7 @@ function snakesAndLadders(net){
    over=true;busy=false;pad.disabled=true;document.onvisibilitychange=null;dispose()
    if(net)net.finish()
    else try{localStorage.removeItem(key)}catch{}
-   appResult({score:a[0].at,won:s.cpu?s.turn===0:null,ms:s.ms})
+   appResult({score:a[0].at,won:s.cpu?s.turn===0:null,ms:s.ms,...(net?{roomPlace:s.turn===net.seat?1:0,roomSize:a.length}:{})})
    const sec=Math.floor(s.ms/1000),time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')
    const winner=a[s.turn],color=palette[winner.color][0]
    const result=panel(s.cpu&&!s.turn?'You win!':winner.name+' wins!',
@@ -8873,7 +8938,7 @@ function ludo(match,net){
  }
  function victory(){
   stopClock()
-  appResult({score:1,won:mode?null:turn===0})
+  appResult({score:1,won:mode?null:turn===0,...(net?{roomPlace:order.indexOf(net.seat)+1,roomSize:net.names.length}:{})})
   if(mode)turn=order[0]
   phase='won';message=playerEvent(mode||bot()?' wins!':' win!');draw()
   if(net)net.finish()
