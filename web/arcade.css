@@ -382,7 +382,7 @@ main[data-game="arrow-escape"]{--gwp-bg:#10142e;--gwp-glow:#2c3b8f;--gwp-surface
 #gwp-result .gwr-content{flex:none;display:flex;flex-direction:column;gap:14px;padding:10px 20px 20px}
 #gwp-result .gwr-title{margin:0;font:900 clamp(25px,7.4vw,32px)/1.1 var(--gwp-font);letter-spacing:-.04em;overflow-wrap:anywhere}
 #gwp-result .gwr-badge{align-self:center;margin:-4px 0;padding:5px 13px;border-radius:99px;background:#ffd25e;color:#3a2600;font:900 13px/1.2 var(--gwp-font)}
-#gwp-result .gwr-note{margin:-6px 0 0;min-height:0;font-size:15px;color:var(--gwp-muted)}
+#gwp-result .gwr-note{margin:-6px 0 0;min-height:0;font-size:15px;text-wrap:balance;color:var(--gwp-muted)}
 #gwp-result .gwr-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
 #gwp-result .gwr-stat{min-width:0;padding:10px 6px;border-radius:var(--gwp-r-m);background:var(--gwp-raised)}
 #gwp-result .gwr-stat:last-child:nth-child(odd){grid-column:1/-1}
@@ -403,7 +403,7 @@ main[data-game="arrow-escape"]{--gwp-bg:#10142e;--gwp-glow:#2c3b8f;--gwp-surface
 @media(max-height:430px){
  #gwp-result{width:min(94vw,560px)}#gwp-result .gwr-mark,#gwp-result .gwr-art,#gwp-result .gwr-stars{display:none}
  #gwp-result .gwr-stats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#gwp-result .gwr-stat:last-child:nth-child(odd){grid-column:auto}
- #gwp-result .gwr-actions{grid-template-columns:1fr 1fr}
+ #gwp-result .gwr-actions{grid-template-columns:1fr 1fr}#gwp-result .gwr-actions:where(:has(>:nth-child(3):last-child)){grid-template-columns:1.4fr 1fr 1fr}
 }
 @media(prefers-reduced-motion:no-preference){
  /* A dialog that holds the fixed Back button only fades: a transform would move the button with it. */

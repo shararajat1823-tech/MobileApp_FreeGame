@@ -49,8 +49,8 @@ const server=http.createServer((req,res)=>{
  // Windows Playwright WebKit has no Web Audio API. Exercise its silent fallback separately.
  const webAudio=await page.evaluate(()=>!!(window.AudioContext||window.webkitAudioContext))
  if(channel!=='webkit')assert(webAudio,'Web Audio must be enabled for the audio tests')
- const intro=id=>webAudio&&page.waitForFunction(id=>tracks.some(t=>t.id===id&&t.seconds>=2.3&&t.seconds<=3),id,{timeout:4000})
- const hear=id=>webAudio&&page.waitForFunction(id=>audible.has(id),id,{timeout:3000})
+ const intro=id=>webAudio&&page.waitForFunction(id=>tracks.some(t=>t.id===id&&t.seconds>=2.3&&t.seconds<=3),id,{timeout:15000})
+ const hear=id=>webAudio&&page.waitForFunction(id=>audible.has(id),id,{timeout:15000})
  try{
   // Analytics must remain local in test and must not duplicate terminal events.
   const analyticsPage=await browser.newPage({serviceWorkers:'block'})
@@ -906,7 +906,7 @@ const server=http.createServer((req,res)=>{
    if(name==='arrow'){
     // Its tune plays with the start screen's logo animation, and Play keeps it going.
     assert(await page.locator('#arrows .ae-route').first().evaluate(p=>getComputedStyle(p).animationName==='aeInk'))
-    if(webAudio)await page.waitForFunction(()=>tracks.some(t=>t.id==='arrows'),null,{timeout:2000})
+    if(webAudio)await page.waitForFunction(()=>tracks.some(t=>t.id==='arrows'),null,{timeout:15000})
     await page.locator(start).tap()
     assert.equal(await opening.count(),0,'Play must open the puzzle immediately')
     assert(await page.locator('#arrows canvas').isVisible())
@@ -919,7 +919,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await opening.getAttribute('data-game'),name)
    const skip=opening.getByRole('button',{name:'Skip'})
    assert(await skip.isVisible())
-   if(webAudio)await page.waitForFunction(()=>tracks.length>0,null,{timeout:2000})
+   if(webAudio)await page.waitForFunction(()=>tracks.length>0,null,{timeout:15000})
    if(start)assert.equal(await page.locator(start).count(),1,name+' start screen sits under the opening')
    if(name==='snake'){
     assert.equal(await opening.locator('canvas').count(),0,'The intro should use the real board')

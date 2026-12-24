@@ -98,11 +98,13 @@ const server=http.createServer((req,res)=>{
  await result.getByRole('button',{name:'Play again'}).click();
  assert.equal(await page.locator('#ttt .cell[data-m="X"]').count(),0);
  await page.goto(u+'/#ludo');
+ const ludoStart=Date.now();
  await page.evaluate(()=>localStorage.setItem('ludo.match.v1',JSON.stringify({mode:0,first:0,difficulty:1,playerNames:['',''],pieces:[[56,56,56,55],[-1,-1,-1,-1]],turn:0,sixes:0,die:0,pending:-1,startedAt:Date.now()-402000})));
  await page.reload();
  await page.getByRole('button',{name:'Resume',exact:true}).click();
  await page.evaluate(()=>window.__ludoEnd());
- await result.waitFor({state:'visible'}); const ludoTime=await result.locator('dd').nth(1).textContent(); assert(/^06:4[2-6]$/.test(ludoTime)); await verify('ludo','Blue wins!',['4/4',ludoTime]);
+ await result.waitFor({state:'visible'}); const ludoTime=await result.locator('dd').nth(1).textContent(); const [ludoMin,ludoSec]=ludoTime.split(':').map(Number),ludoPlayed=ludoMin*60+ludoSec;
+ assert(ludoPlayed>=402&&ludoPlayed<=402+Math.ceil((Date.now()-ludoStart)/1000),'The match clock goes on from the saved start: '+ludoTime); await verify('ludo','Blue wins!',['4/4',ludoTime]);
  await result.getByRole('button',{name:'All games'}).click();
  await page.locator('.list').waitFor();
  assert.equal(await result.count(),0);
