@@ -54,7 +54,7 @@ async function layout(page,label){
  assert(await page.locator('#climb').evaluate(e=>e.scrollWidth<=e.clientWidth+2),label+' no horizontal overflow')
  const {width,height}=page.viewportSize(),board=await page.locator('#climb .board').boundingBox()
  if(width<height){
-  assert(await page.locator('#climb .match-title').evaluate(el=>el.scrollWidth<=el.clientWidth+1),label+' title fits between controls')
+  assert(await page.locator('#climb .match h1').evaluate(el=>el.scrollWidth<=el.clientWidth+1),label+' title fits between controls')
   assert(board.width>=width-2,label+' full-width board')
   assert(board.height>board.width,label+' tall rectangular board')
   const die=await page.locator('#climb .pad').boundingBox()
@@ -169,21 +169,23 @@ async function runEngine(name,engine,base){
    s=state(4);s.turn=3;s.players[3].at=94;s.die=6
    await page.evaluate(()=>{window.__results=[];window.MiniPlayApp={result:x=>window.__results.push(JSON.parse(x)),exit:()=>{}}})
    await setup(page,s)
-   const result=page.locator('#climb dialog.climb-result');await result.waitFor()
+   const result=page.locator('#gwp-result'),rows=result.locator('.standings li');await result.waitFor()
    assert.equal(await result.locator('h2').textContent(),'Player 4 wins!')
-   assert.equal(await result.locator('tbody tr').count(),4)
+   assert.equal(await rows.count(),4)
    const podium=result.locator('.winner-pawn img')
    await podium.evaluate(img=>img.decode())
    assert.equal(await podium.getAttribute('src'),'./climb-podium.webp')
    assert.equal(await podium.getAttribute('alt'),'Gold pawn on square 100')
-   assert(await result.locator('.result-art').isVisible())
-   assert.equal(await result.locator('details').getAttribute('open'),null)
-   await result.locator('summary').click()
-   assert(await result.locator('tbody tr').first().isVisible())
-   await result.locator('summary').click()
-   for(const dimensions of [{width:320,height:568},{width:390,height:844},{width:1024,height:768}]){
+   assert(await podium.isVisible())
+   // The winner comes first, players on the same square share a place, and every count is there.
+   assert.deepEqual(await rows.evaluateAll(all=>all.map(li=>['strong','bdi','small','b'].map(e=>li.querySelector(e).textContent))),[
+    ['1st','Player 4','1 roll, 0 ladders, 0 snakes','100'],['2nd','Player 1','0 rolls, 0 ladders, 0 snakes','0'],
+    ['2nd','Player 2','0 rolls, 0 ladders, 0 snakes','0'],['2nd','Player 3','0 rolls, 0 ladders, 0 snakes','0']])
+   assert.match(await result.locator('.gwr-note').textContent(),/^Time \d\d:\d\d$/)
+   for(const dimensions of [{width:320,height:568},{width:390,height:844},{width:844,height:390},{width:1024,height:768}]){
     await page.setViewportSize(dimensions)
     assert(await result.getByRole('button',{name:'Play again'}).isVisible())
+    assert(await rows.evaluateAll(all=>all.every(li=>li.getBoundingClientRect().right<=li.closest('dialog').getBoundingClientRect().right-8&&li.querySelector('b').getBoundingClientRect().right<=li.getBoundingClientRect().right)),'The standings stay inside the card')
     assert(await result.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Winner screen has no horizontal overflow')
    }
    await page.setViewportSize({width:390,height:844})
@@ -200,7 +202,7 @@ async function runEngine(name,engine,base){
     await setup(page,s);await result.waitFor()
     assert.equal(await result.locator('h2').textContent(),i?'Computer wins!':'You win!')
     assert.equal(await podium.getAttribute('alt'),(i?'Blue':'Red')+' pawn on square 100')
-    assert.equal(await result.locator('tbody tr:last-child td:first-child').textContent(),'Computer')
+    assert.equal(await rows.nth(i?0:1).locator('bdi').textContent(),'Computer')
     assert.equal(await saved(page),null)
     await result.getByRole('button',{name:'Back to setup'}).click()
     await page.locator('#climb .play').waitFor()
