@@ -72,7 +72,27 @@ const server=http.createServer((req,res)=>{
   assert.equal(analytics.events[1].outcome,'win')
   assert.equal(analytics.events[6].outcome,'loss')
   assert.equal(analytics.remote,false)
+  const reasons=await analyticsPage.evaluate(async()=>{
+   const {roomFailureReason}=await import('/friends.js')
+   return ['This room is full or the game has started.','The host closed the room.','Invalid room.','Lost connection to the room.','Couldn’t join in 10 seconds.','You’re offline.'].map(roomFailureReason)
+  })
+  assert.deepEqual(reasons,['room_unavailable',null,'protocol','connection_lost','join_failed','offline'])
   await analyticsPage.close()
+  // Serve only local HTML on a simulated origin. Block all network traffic including GA.
+  const daily=await browser.newPage({serviceWorkers:'block'})
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8')
+  await daily.route('**/*',r=>r.request().resourceType()==='document'?r.fulfill({contentType:'text/html',body:html}):r.abort())
+  for(const route of ['/test/','/']){
+   for(const count of [1,0]){
+    await daily.goto('https://gameweplay.com'+route)
+    const counts=await daily.evaluate(()=>[
+     (window.gwpTestEvents||[]).filter(e=>e.name==='player_active_day').length,
+     Array.from(window.dataLayer||[]).filter(e=>e[0]==='event'&&e[1]==='player_active_day').length
+    ])
+    assert.deepEqual(counts,route==='/'?[0,count]:[count,0])
+   }
+  }
+  await daily.close()
   console.log('Analytics lifecycle, deduplication and test isolation passed')
   // Check viewport anchoring independent of each game's header and internal scroll.
   const nav=await browser.newPage({hasTouch:true,isMobile:true,reducedMotion:'reduce',serviceWorkers:'block'})
