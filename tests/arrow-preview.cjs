@@ -3,15 +3,23 @@
 const vm=require('node:vm'),assert=require('node:assert/strict')
 const html=require('node:fs').readFileSync(__dirname+'/../web/index.html','utf8')
 const src=html.slice(html.indexOf('// ARROW-ENGINE-START'),html.indexOf('const gameSlugs='))
-const noop=()=>{},nodes=new Map(),timers=new Map(),styles=[]
+const noop=()=>{},nodes=new Map(),timers=new Map(),styles=[],pens=[]
 let now=0,serial=0,raf,blur
-const ctx=new Proxy({stroke(){styles.push(this.strokeStyle)}},{get:(obj,k)=>obj[k]??noop})
+const ctx=new Proxy({
+ stroke(){styles.push(this.strokeStyle)},save(){pens.push(this.strokeStyle)},restore(){this.strokeStyle=pens.pop()}
+},{get:(obj,k)=>obj[k]??noop})
+// A stand-in for any element of the page. Its classes are real, because the game asks them which screen is open.
+function node(){
+ const classes=new Set()
+ return {
+  clientWidth:380,clientHeight:570,open:false,style:{},getContext:()=>ctx,setPointerCapture:noop,
+  getBoundingClientRect:()=>({top:0,left:0}),setAttribute:noop,append:noop,
+  classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c),toggle:(c,on=!classes.has(c))=>on?classes.add(c):classes.delete(c)},
+  querySelector:find,querySelectorAll:()=>[],get firstElementChild(){return find('first child')},get lastChild(){return find('last child')}
+ }
+}
 function find(key){
- if(!nodes.has(key))nodes.set(key,{
-  clientWidth:380,clientHeight:570,getContext:()=>ctx,setPointerCapture:noop,
-  getBoundingClientRect:()=>({top:0,left:0}),classList:{add:noop,remove:noop,toggle:noop},
-  setAttribute:noop,querySelectorAll:()=>[],open:false
- })
+ if(!nodes.has(key))nodes.set(key,node())
  return nodes.get(key)
 }
 function advance(ms){
@@ -20,21 +28,25 @@ function advance(ms){
  styles.length=0
  const draw=raf;raf=null;draw?.(now)
 }
-const root={querySelector:find,isConnected:true,classList:{add:noop,remove:noop,toggle:noop}}
+const root=Object.assign(node(),{isConnected:true})
+root.classList.add('ae-menu')
 const env={
  main:{firstChild:root},window:{addEventListener:(k,f)=>{if(k==='blur')blur=f},removeEventListener:noop},
- localStorage:{setItem(k,v){this[k]=v}},document:{},devicePixelRatio:2,
+ localStorage:{setItem(k,v){this[k]=v}},document:{},navigator:{},devicePixelRatio:2,
  Path2D:class{moveTo(){} lineTo(){} closePath(){} arc(){}},ResizeObserver:class{observe(){} disconnect(){}},
- gameAnalytics:{start:noop,end:noop,ensure:noop},stopMusic:noop,appResult:noop,showGameResult:noop,gwpPrefs:{theme:()=>'light',muted:()=>false,setMuted:noop},boardSounds:()=>({unlock:noop,note:noop}),arrowLogo:'',boardIcon:noop,backButton:noop,gameMusic:()=>({intro:noop}),
- matchMedia:()=>({matches:true}),getComputedStyle:()=>({getPropertyValue:()=>''}),home:noop,
+ gameAnalytics:{start:noop,end:noop,ensure:noop},stopMusic:noop,appResult:noop,showGameResult:noop,gwpPrefs:{theme:()=>'light',muted:()=>false,setMuted:noop},boardSounds:()=>({unlock:noop,note:noop}),boardIcon:noop,gwpIcon:noop,gameHead:noop,headButton:noop,range:n=>[...Array(n).keys()],gameMusic:()=>({intro:noop}),
+ matchMedia:()=>({matches:true}),// Every theme colour answers with its own name, so a check can say which one was used.
+ getComputedStyle:()=>({getPropertyValue:name=>name==='--wide-board'?'':name}),home:noop,
  requestAnimationFrame:fn=>{raf=fn;return 1},cancelAnimationFrame:noop,performance:{now:()=>now},
  setTimeout:(fn,ms)=>{timers.set(++serial,{fn,at:now+ms});return serial},clearTimeout:id=>timers.delete(id)
 }
 vm.createContext(env)
-vm.runInContext(src.replace(' showSound()\n start(',`
- globalThis.inspect=()=>({board,run,preview,unit,x0,y0,fx})
- showSound()
- start(`)+ '\narrowEscape()',env)
+// Open the start screen as the page does, then press Play.
+const hooked=src.replace(/ showMenu\(\)(?=\r?\n const observer)/,` globalThis.inspect=()=>({board,run,preview,unit,x0,y0,fx})
+ showMenu()
+ find('.ae-play').onclick()`)
+assert.notEqual(hooked,src,'The start of the game was found')
+vm.runInContext(hooked+'\narrowEscape()',env)
 const {arrowBoard,arrowRay,inspect}=env
 let checked=0
 for(let level=1;level<=100;level++){
@@ -67,7 +79,9 @@ const initial=snapshot()
 for(const id of [clear,blocked]){
  const e=pointer(id);press(e);advance(399);assert.equal(inspect().preview,null)
  advance(1);assert.equal(inspect().preview.id,id)
- assert(styles.includes(id===clear?'#008665':'#d41e40'))
+ // The way ahead: the accent when it is clear, the warning colour when an arrow stands in it.
+ assert(styles.includes('--gwp-text'))
+ assert.equal(styles.includes('--gwp-bad'),id===blocked)
  release(e);assert.equal(inspect().preview,null);assert.equal(snapshot(),initial)
 }
 for(const interrupt of [c.onpointercancel,c.onlostpointercapture,blur,

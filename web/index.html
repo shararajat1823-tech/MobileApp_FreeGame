@@ -1791,281 +1791,194 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 @keyframes bbFloat{50%{transform:translateY(-4px)}}
 
 /* === Arrow Escape === */
-#arrows{position:fixed;inset:0;z-index:1;background:#ecf4fc;color:#152c50;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;-webkit-text-size-adjust:100%;font-family:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif}
-#arrows .ae-shell{position:relative;isolation:isolate;background:white;margin:auto;width:min(100%,max(520px,80dvh));height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template-rows:auto auto minmax(0,1fr) 22px auto}
-#arrows .ae-corner,#arrows .ae-waves{position:absolute;z-index:-1;pointer-events:none}
-#arrows .ae-corner{top:0;left:0;width:26%;height:min(10%,80px);filter:drop-shadow(1px 2px 4px #31578638)}
-#arrows .ae-waves{bottom:0;left:0;width:100%;height:calc(clamp(110px,17dvh,140px) + env(safe-area-inset-bottom))}
-#arrows button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-family:inherit;font-size:15px;line-height:1.15;background:#edf5ff;border-radius:26px;padding:8px 14px;color:inherit}
-#arrows button:active{filter:brightness(.94)}
-#arrows button:disabled{opacity:.46;cursor:default}
-#arrows button:focus-visible,#arrows canvas:focus-visible{outline:3px solid #2664e0;outline-offset:-3px}
+/* Arrow Escape: ink on paper. The start screen is a stack of sheets, a level is one full page with fine arrows, and indigo is the only accent. */
+#arrows{--paper:var(--gwp-bg);--tray:var(--gwp-surface);--sheet:var(--gwp-raised);padding:0;overflow:hidden;-webkit-user-select:none;user-select:none}
+:root[data-hub-theme=light] #arrows{--paper:#fff;--tray:var(--gwp-raised);--sheet:#fff}
+#arrows.ae-menu .ae-shell,#arrows:not(.ae-menu) .ae-home{display:none}
 #arrows.ae-touch canvas{outline:none}
-#arrows header{display:grid;grid-template-columns:1fr auto 1fr;gap:0;padding:11px 8px 0}
-#arrows .ae-title{display:grid;justify-items:center}
-#arrows h1{display:flex;align-items:center;gap:6px;margin:0;font-size:clamp(9px,2.65vw,12px);line-height:1.45;font-weight:760;letter-spacing:.19em;white-space:nowrap;text-transform:uppercase}
-#arrows .ae-logo{width:1.9em;height:1.9em}
-#arrows .levels{background:transparent;font-size:clamp(19px,6.1vw,26px);font-weight:730;min-width:0;white-space:nowrap;gap:7px;padding:0;margin:-5px 0 -4px;letter-spacing:-.2px}
-#arrows .levels svg{width:.64em;height:.64em;stroke-width:3.8}
-#arrows .ae-switches{display:flex;justify-self:end}
-#arrows .circle{position:relative;width:44px;height:44px;padding:0;background:transparent}
-#arrows .circle::before{content:"";position:absolute;inset:6px;border-radius:50%;background:white;box-shadow:0 2px 7px #31598338,0 1px 2px #94bce642}
-#arrows .circle svg{position:relative;width:19px;height:19px}
-#arrows .ae-stats{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,17px);padding:5px 4px 9px}
-#arrows .ae-lives{width:clamp(62px,17vw,75px);height:auto}
-#arrows .ae-lives use{fill:url(#ae-coral)}
-#arrows .ae-lives .lost{fill:#dce4ed}
-#arrows .ae-count{border-left:1px solid #a1b6cd;padding-left:clamp(12px,4vw,17px);font-size:clamp(16px,4.65vw,20px);line-height:1.13;font-weight:500;letter-spacing:-.45px;font-variant-numeric:tabular-nums}
-#arrows button.ae-streak{background:#fff0da;color:#914610;font-size:13px;min-height:48px;min-width:48px;padding:5px 10px;gap:4px;border-radius:12px;font-variant-numeric:tabular-nums}
-#arrows .ae-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0 20px;text-align:center}
-#arrows .ae-week div{display:grid;gap:7px;justify-items:center;color:#687b93}
-#arrows .ae-week small{font-size:clamp(9px,2.7vw,11px);font-weight:700}
-#arrows .ae-week span{display:grid;place-items:center;width:30px;height:30px;max-width:100%;background:#e9eff7;border-radius:10px;font-weight:800}
-#arrows .ae-week .done span{background:#e88a26;color:#fff}
-#arrows .ae-week .today span{outline:2px solid #e88a26;outline-offset:2px}
-#arrows .ae-settings{display:grid;gap:12px;margin:16px 0}
-#arrows .ae-settings label{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#edf5ff;border-radius:12px;font-weight:600}
-#arrows .ae-win-streak{display:inline-block;white-space:nowrap;font-size:11px;font-weight:750;color:#914610;background:#fff0da;padding:4px 7px;border-radius:8px}
-#arrows .ae-win p{flex-wrap:wrap}
-#arrows.ae-dark{background:#111b2a;color:#e6eefb}
-#arrows.ae-dark :is(.ae-shell,.ae-field,dialog){background:#18283c}
-#arrows.ae-dark :is(.ae-corner,.ae-waves){opacity:.14}
-#arrows.ae-dark .circle::before,#arrows.ae-dark .ae-disc{background:#293e58;color:#b6d1ff;border-color:#46627e}
-#arrows.ae-dark .ae-dock path{fill:#293e58}
-#arrows.ae-dark :is(dialog p,.ae-msg,.ae-week div){color:#bbcee7}
-#arrows.ae-dark :is(dialog button,.ae-settings label,.ae-week span){background:#31475e;color:#e6eefb}
-#arrows.ae-dark .ae-prize{background:radial-gradient(ellipse at 50% 85%,#263d55,#18283c)}
-#arrows.ae-dark .ae-prize::before{background:#18283c}
-#arrows.ae-dark button.ae-primary{background:#2864de;color:white}
-#arrows.ae-dark .ae-week .done span{background:#e88a26;color:white}
-#arrows .ae-field{min-height:0;position:relative;overflow:hidden;background:white}
-#arrows canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair;outline-offset:-2px}
-#arrows .ae-msg{font-weight:650;line-height:22px;font-size:13px;color:#4b6380;opacity:0}
-#arrows .ae-msg.visible{opacity:1}
-#arrows footer{position:relative;isolation:isolate;display:grid;align-items:stretch;justify-self:center;grid-template-columns:repeat(5,1fr);gap:0;width:min(92%,430px);height:clamp(58px,16.5vw,74px);margin:22px 0 clamp(14px,3.3dvh,26px);padding-inline:2%}
-#arrows .ae-dock{position:absolute;z-index:-1;width:100%;height:100%;inset:0;filter:drop-shadow(0 4px 6px #255c9540);pointer-events:none}
-#arrows footer button{position:relative;flex-direction:column;justify-content:flex-end;min-width:0;gap:0;background:transparent;padding:0 0 12%;border-radius:20px;font-weight:730;font-size:clamp(12px,3.46vw,16px);letter-spacing:-.24px}
-#arrows footer button>svg{height:51%;width:auto;stroke-width:2.2;margin-bottom:5%}
-#arrows .ae-disc{position:absolute;top:-28%;height:79%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:white;border:1px solid #b9def9;color:#165ef2;box-shadow:0 3px 7px #215b9940,0 0 0 4px #ddecfa}
-#arrows .ae-disc svg{width:55%;height:55%;stroke-width:1.9}
-#arrows .ae-badge{position:absolute;top:3%;right:2%;display:grid;place-items:center;min-width:33%;aspect-ratio:1;border-radius:50%;font-weight:800;font-size:clamp(10px,2.9vw,13px);background:#ffcc54;color:#152c50}
-#arrows dialog{width:min(92vw,370px);max-height:88dvh;overflow:auto;color:inherit;background:white;border:0;padding:22px;border-radius:25px;box-shadow:0 14px 60px #161a4529}
-#arrows dialog::backdrop{background:#11193966;backdrop-filter:blur(4px)}
-#arrows dialog h2{margin:0 0 12px;font-size:24px}
-#arrows dialog p{color:#4b5377;min-height:0;line-height:1.5;font-size:15px;margin:0 0 15px}
-#arrows dialog>button{width:100%;margin-top:8px}
-#arrows button.ae-primary{background:#4656da;color:white}
-#arrows .ae-picker{max-height:52dvh;overflow:auto;overscroll-behavior:contain;padding:1px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;align-content:start;scrollbar-width:thin}
-#arrows .ae-picker strong{grid-column:1/-1;text-align:left;font-size:14px;margin:10px 0 3px}
-#arrows .ae-picker button{font-size:14px;padding:0;border-radius:13px}
-#arrows .ae-picker .done{color:#087357;background:#dff8f1}
-#arrows .ae-picker button[aria-current=true]{background:#4656da;color:#fff}
-#arrows dialog.ae-win[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;padding:0 18px 12px;overflow-x:hidden}
-#arrows .ae-win :is(h2,p,.ae-primary,button:nth-of-type(4)),#arrows .ae-prize{grid-column:1/-1}
-#arrows .ae-win h2{font-size:clamp(24px,7vw,30px);line-height:1.12;font-weight:800;margin:0 0 10px;text-wrap:balance}
-#arrows .ae-win p{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:clamp(13px,3.7vw,15px);color:#4b6380;margin:0 0 12px}
-#arrows .ae-win .ae-lives{width:78px;border-left:1px solid #c4d3e9;padding-left:11px}
-#arrows .ae-win button{padding-inline:3px;font-size:clamp(13px,3.7vw,15px)}
-#arrows .ae-win .ae-primary{height:52px;background:#165ef2;box-shadow:0 4px 0 #0c43bc;font-size:18px;margin-bottom:6px}
-#arrows .ae-win .ae-primary svg{width:18px;transform:rotate(-90deg)}
-#arrows .ae-win button:nth-of-type(4){background:transparent;color:#456181;margin-top:4px}
-#arrows .ae-prize{height:clamp(120px,23dvh,174px);margin:0 -18px 8px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,white 24%,#e4f3ff 65%,#cfe8ff)}
-#arrows .ae-prize::before{content:"";position:absolute;inset:80% -20% -50%;background:white;border-radius:50%}
-#arrows .ae-prize svg{position:absolute;z-index:1;height:90%;top:7%;transform-origin:50% 86%;filter:drop-shadow(0 5px 4px #5c43182e)}
-#arrows .ae-prize.celebrate svg{animation:ae-lift 2s both}
-#arrows .ae-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
-#arrows .ae-confetti strong{position:absolute;inset:0;display:grid;place-items:center;background:var(--ae-paper);color:var(--ae-ink);font-size:clamp(26px,7.5vw,46px);font-weight:950;animation:ae-greet 1.25s ease-out both}
-#arrows .ae-confetti i{position:absolute;top:-4vh;left:var(--left);height:10px;width:6px;border-radius:1px;background:var(--color);animation:ae-shower var(--time) linear both;animation-delay:var(--delay)}
-#arrows .ae-confetti i:nth-child(3n){width:5px;height:7px;border-radius:3px}
-@media(max-height:500px) and (min-width:510px){
- #arrows dialog.ae-win[open]{width:min(94vw,620px);grid-template-columns:32% 1fr 1fr;padding:16px}
- #arrows .ae-win :is(h2,p,.ae-primary,button:nth-of-type(4)){grid-column:2/-1}
- #arrows .ae-win .ae-prize{grid-area:1/1/6/2;height:auto;margin:-16px 2px -16px -16px}
- #arrows .ae-prize svg{width:94%;height:auto;top:auto;transform-origin:center}
- #arrows .ae-win h2{font-size:21px;margin-bottom:5px}
- #arrows .ae-win p{margin:0}
- #arrows .ae-win button{margin-top:6px}
- #arrows .ae-win .ae-primary{height:44px;margin-bottom:4px}
-}
-@media(max-height:675px){
- #arrows header{padding-top:4px}
- #arrows .ae-stats{padding-block:2px 4px}
- #arrows footer{height:58px;margin-block:18px 10px}
-}
-@media(min-width:760px) and (min-height:520px){
- #arrows .ae-shell{width:100%;--wide-board:1}
- #arrows .ae-field{background:transparent}
- #arrows .ae-corner{width:18%;height:17%}
- #arrows .ae-waves{height:clamp(120px,19dvh,215px)}
- #arrows header{grid-template-columns:48px 1fr auto 1fr 48px;padding:clamp(6px,1.6dvh,20px) 2% 0}
- #arrows .ae-title{display:contents}
- #arrows h1{grid-area:1/2;justify-self:start;gap:.8em;padding-left:1em;font-size:clamp(11px,1.45vw,21px);letter-spacing:.25em}
- #arrows .ae-logo{width:2.55em;height:2.55em}
- #arrows .circle{width:48px;height:48px}
- #arrows .circle::before{inset:2px}
- #arrows .circle svg{width:23px;height:23px}
- #arrows .ae-switches{grid-area:1/4/2/6;gap:12px}
- #arrows .levels{grid-area:1/3;margin:0;gap:.32em;font-size:clamp(26px,min(3.5vw,5.1dvh),46px)}
- #arrows .ae-stats{gap:1.3em;padding:clamp(2px,.8dvh,10px) 0 4px}
- #arrows .ae-stats .ae-lives{width:clamp(78px,9vw,120px)}
- #arrows .ae-count{padding-left:20px;font-size:clamp(20px,2vw,30px)}
- #arrows footer{width:clamp(420px,44vw,590px);height:clamp(64px,min(10.5dvh,7.6vw),92px);padding-inline:12px;margin:18px 0 clamp(15px,3.3dvh,38px)}
- #arrows footer button{font-size:clamp(14px,1.36vw,19px);padding-bottom:8px}
- #arrows footer button>svg{margin-bottom:3px}
- #arrows .ae-disc{top:-23%;height:76%}
- #arrows .ae-badge{font-size:clamp(11px,1.04vw,15px)}
- #arrows button:not(:disabled):hover{color:#165ef2}
- #arrows .ae-primary:not(:disabled):hover{background:#154cca;color:white}
-}
-@media(min-aspect-ratio:4/3) and (max-height:650px) and (max-width:759px),(min-aspect-ratio:4/3) and (max-height:519px){
- #arrows .ae-shell{width:min(100%,1050px);grid-template-columns:minmax(0,1fr) min(51%,380px);grid-template-rows:auto auto auto auto;align-content:center}
- #arrows .ae-field{grid-area:1/1/5/2;height:calc(100dvh - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
- #arrows .ae-corner{display:none}
- #arrows header{grid-template-columns:44px minmax(0,1fr) 88px;align-self:end;padding-inline:0}
- #arrows h1{font-size:10px;letter-spacing:.2em}
- #arrows .levels{font-size:18px}
- #arrows .ae-stats{padding-block:8px}
- #arrows footer{align-self:start;width:96%}
- #arrows footer button{font-size:12px}
- #arrows .ae-badge{font-size:10px}
-}
-/* Arrow Escape: quiet, edge-free canvas and a restrained control system. */
-#arrows{--ae-paper:#fff;--ae-ink:#242e59;--ae-muted:#58638b;--ae-surface:#eff2ff;--ae-accent:#4e60e8;background:var(--ae-paper);color:var(--ae-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
-#arrows.ae-dark{--ae-paper:#10142a;--ae-ink:#eff2ff;--ae-muted:#bcc6ed;--ae-surface:#242d51;--ae-accent:#aab5ff;background:var(--ae-paper);color:var(--ae-ink)}
-#arrows :is(.ae-shell,.ae-field),#arrows.ae-dark :is(.ae-shell,.ae-field,dialog){background:var(--ae-paper)}
-#arrows header{align-items:center}
-#arrows h1{font-weight:650;font-size:10px;letter-spacing:.08em;color:var(--ae-muted)}
-#arrows .ae-logo{width:1.6em;height:1.6em}
-#arrows .levels{font-weight:650;letter-spacing:-.04em}
-#arrows .levels svg{stroke-width:2.4}
-#arrows .circle:before,#arrows.ae-dark .circle:before{background:var(--ae-surface);box-shadow:none;border:0;inset:3px;border-radius:50%}
-#arrows .circle svg{stroke-width:1.7}
-#arrows .ae-stats{position:relative;gap:14px;padding-bottom:12px}
-#arrows .ae-lives use{fill:#ff4e67}
-#arrows .ae-lives .lost{fill:var(--ae-surface)}
-#arrows .ae-count{font-size:14px;border:0;padding:0;color:var(--ae-muted);letter-spacing:0;font-weight:500}
-#arrows button.ae-streak,#arrows .ae-win-streak{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--ae-surface);color:var(--ae-ink);font-size:14px;font-weight:850;padding:5px 10px;border-radius:20px}
-#arrows :is(.ae-streak,.ae-win-streak) svg{height:19px;width:18px;stroke:none}
-#arrows .ae-win p{flex-wrap:wrap;row-gap:6px}
-#arrows .ae-win .ae-win-streak{flex-basis:100%;font-size:13px;background:none}
-#arrows .ae-progress{position:absolute;bottom:2px;width:min(34%,140px);height:3px;background:var(--ae-surface);border-radius:5px;overflow:hidden}
-#arrows .ae-progress span{display:block;background:var(--ae-accent);height:100%;border-radius:5px;transition:width .24s ease}
-#arrows .ae-msg{color:var(--ae-muted);font-weight:500;font-size:12px;transition:opacity .18s ease}
-#arrows footer{border:0;background:var(--ae-surface);border-radius:22px;box-shadow:none;height:58px;margin:8px 0 max(14px,env(safe-area-inset-bottom));padding:3px 8px;gap:1px}
-#arrows footer button{border-radius:12px;font-size:11px;font-weight:550;justify-content:center;gap:3px;padding:2px 0;letter-spacing:0;color:var(--ae-muted)}
-#arrows footer button>svg,#arrows .ae-disc svg{width:20px;height:20px;stroke-width:1.65;margin:0}
-#arrows footer button.hint{background:var(--ae-paper);color:var(--ae-accent);box-shadow:0 2px 7px #19226616}
-#arrows .ae-disc,#arrows.ae-dark .ae-disc{position:relative;top:auto;height:auto;width:28px;aspect-ratio:auto;background:none;border:0;box-shadow:none;color:var(--ae-accent)}
-#arrows .ae-badge{background:var(--ae-accent);color:var(--ae-paper);font-size:9px;min-width:13px;right:-4px;top:-3px}
-#arrows dialog{background:var(--ae-paper);border:1px solid var(--ae-surface);border-radius:20px;box-shadow:0 18px 55px #14272418}
-#arrows dialog::backdrop{background:#182c2c55;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-#arrows dialog h2{font-weight:680;letter-spacing:-.035em}
-#arrows dialog p,#arrows.ae-dark dialog p{color:var(--ae-muted)}
-#arrows dialog button,#arrows.ae-dark dialog button{background:var(--ae-surface);border-radius:12px;color:var(--ae-ink)}
-#arrows button.ae-primary,#arrows.ae-dark button.ae-primary{background:#5061e9;color:white;box-shadow:none}
-#arrows .ae-prize,#arrows.ae-dark .ae-prize{background:transparent;margin-top:12px}
-#arrows .ae-prize::before{display:none}
-#arrows .ae-prize svg{filter:none;max-height:118px}
-#arrows .ae-win .ae-lives{border:0;padding:0;width:62px}
-#arrows .ae-settings label,#arrows.ae-dark .ae-settings label{background:var(--ae-surface)}
-#arrows .ae-home,#arrows.ae-menu .ae-shell{display:none}
-#arrows.ae-menu .ae-home{height:100%;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;overflow:auto;padding-top:max(10px,env(safe-area-inset-top))}
-#arrows .ae-home .ae-streak{font-size:18px;padding:6px 17px}
-#arrows .ae-home .ae-streak svg{width:22px;height:25px}
-#arrows .ae-brand{display:grid;justify-items:center;align-content:center;padding:18px 0}
-#arrows .ae-brand svg{width:clamp(86px,19dvh,164px);margin-bottom:clamp(14px,3vh,28px)}
-#arrows .ae-brand h2{font-size:clamp(34px,10vw,52px);font-weight:900;letter-spacing:-.05em;line-height:1.12;margin:0}
-#arrows .ae-brand h2 span,#arrows .ae-brand b{color:var(--ae-accent)}
-#arrows .ae-goal{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px 16px;width:min(245px,78vw);margin-top:22px;font-size:14px;font-weight:750}
-#arrows .ae-goal strong{color:#915300;background:#fff2cd;padding:3px 10px;border-radius:20px;white-space:nowrap}
+:is(#arrows,#gwp-result) .ae-lives{width:72px;height:auto;overflow:visible}
+:is(#arrows,#gwp-result) .ae-lives use{fill:#e8395a}
+:is(#arrows,#gwp-result) .ae-lives .lost{fill:none;stroke:var(--gwp-muted);stroke-width:1.8;stroke-dasharray:3 2.5}
+#arrows .ae-streak{display:flex;align-items:center;justify-content:center;gap:5px;min-width:48px;min-height:48px;padding:5px 14px 5px 11px;border-radius:24px;background:var(--gwp-surface);border:1px solid var(--gwp-line);font:900 17px/1 var(--gwp-font)}
+#arrows .ae-shell .ae-streak{background:none;border-color:transparent;padding-inline:6px}
+#arrows .ae-streak svg{width:20px;height:22px}
+
+/* Start screen */
+#arrows .ae-home{padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#arrows .ae-art{width:min(100cqw,100cqh*1.04,560px);max-height:100%;overflow:visible;color:var(--gwp-ink)}
+#arrows .ae-art .sheet{fill:var(--sheet);stroke:var(--gwp-line)}
+#arrows .ae-art .cast{fill:var(--gwp-shade)}
+#arrows .ae-art .dots{stroke:var(--gwp-muted);opacity:.38}
+#arrows .ae-art .way{color:var(--gwp-text)}
+#arrows .ae-route{fill:none;stroke:currentColor;stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round}
+#arrows .ae-head{fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+#arrows .ae-brand{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;width:100%;max-width:480px;margin:0 auto;padding:2px 4px;text-align:left;font-size:15px}
+#arrows .ae-brand b{font:900 30px/1.1 var(--gwp-font);letter-spacing:-.035em}
+#arrows .ae-stars{display:flex;justify-self:end;align-items:center;gap:5px;font-weight:900;font-size:18px}
+#arrows .ae-stars svg{width:21px;height:21px;fill:currentColor;stroke-width:1;color:var(--gwp-gold)}
 #arrows .ae-steps{grid-column:1/-1;display:flex;gap:4px}
-#arrows .ae-steps i{flex:1;height:6px;background:currentColor;opacity:.12;border-radius:8px}
-#arrows .ae-steps i.earned{background:var(--ae-accent);opacity:1}
-#arrows .ae-picker .done{display:flex;flex-direction:column;gap:0;align-items:center;justify-content:center}
-#arrows .ae-rating{font-size:10px;letter-spacing:1px;line-height:1.2}
-#arrows .ae-award{display:grid;justify-items:center;flex-basis:100%;font-size:13px}
-#arrows .ae-award strong{color:#eea212;font-size:26px;letter-spacing:4px;line-height:1.2}
-@media (max-height:520px){
- #arrows .ae-goal{margin-top:8px;gap:4px;font-size:12px}
- #arrows .ae-award{display:flex;gap:6px;justify-content:center;font-size:11px}
- #arrows .ae-award strong{font-size:17px;letter-spacing:1px}
-}
-#arrows .ae-brand b{margin-top:8px;font-size:clamp(20px,5.4vw,26px)}
-@media(prefers-reduced-motion:no-preference){
- #arrows .ae-brand .ae-route{animation:aeInk .85s cubic-bezier(.4,0,.15,1) var(--delay) backwards;stroke-dasharray:1}
- #arrows .ae-brand .ae-head{animation:aeTip .36s cubic-bezier(.2,1.65,.4,1) calc(var(--delay) + .66s) backwards;transform-box:fill-box;transform-origin:center}
- #arrows .ae-brand .ae-glints{animation:aeTwinkle 3.6s ease-in-out 1s infinite;transform-origin:center}
- #arrows .ae-brand :is(h2,b){animation:aeLift .5s ease-out .2s backwards}
-}
-#arrows button.ae-play{width:min(72%,300px);background:#5365ef;color:#fff;box-shadow:0 5px 0 #354ac6,0 9px 18px #455ce024;font-size:22px;font-weight:850;min-height:58px;border-radius:32px;gap:12px;margin-bottom:clamp(28px,9dvh,94px)}
-#arrows .ae-play svg{width:18px;fill:currentColor}
-#arrows .ae-home nav{display:flex;justify-content:center;gap:4px;padding:10px 8px max(10px,env(safe-area-inset-bottom));width:100%;background:var(--ae-surface)}
-#arrows .ae-home nav button{overflow-wrap:anywhere;flex-direction:column;gap:5px;padding:6px 0;width:min(31%,156px);background:none;font-size:14px}
-#arrows .ae-home nav svg{stroke-width:2}
-#arrows .ae-home nav button:active{color:var(--ae-accent);background:var(--ae-paper);border-radius:18px}
-#arrows .ae-settings{gap:5px;background:var(--ae-surface);border-radius:16px;padding:6px}
-#arrows .ae-settings :is(label,button){overflow-wrap:anywhere;font-weight:700;font-size:15px;gap:8px;min-height:48px;justify-content:space-between;text-align:left;padding:8px 10px}
-#arrows .ae-settings input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;background:#777fa0;border-radius:20px;padding:3px;cursor:pointer;margin:0}
-#arrows .ae-settings input:before{content:"";display:block;background:white;border-radius:50%;width:20px;height:20px;box-shadow:0 1px 3px #25327438}
-#arrows .ae-settings input:checked{background:#5061e9}
-#arrows .ae-settings input:checked:before{transform:translateX(18px)}
+#arrows .ae-steps i{flex:1;height:8px;border-radius:4px;background:var(--gwp-surface);box-shadow:inset 0 0 0 1.5px var(--gwp-line)}
+#arrows .ae-steps .earned{background:var(--gwp-text);box-shadow:none}
+#arrows .ae-goal{text-align:right}
+#arrows .ae-brand small{font:800 14px/1.2 var(--gwp-font)}
+#arrows .ae-home nav .gwp-btn{flex-direction:column;gap:4px;min-height:60px;padding-inline:4px;font-size:14px;overflow-wrap:anywhere}
+#arrows :is(.ae-play,.ae-pause .primary) svg{fill:currentColor}
+
+/* A level: numbers on top, one tray of tools below, paper in between. */
+#arrows .ae-shell{--edge:16px;height:100%;width:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;background:var(--paper);
+ padding:calc(10px + env(safe-area-inset-top)) env(safe-area-inset-right) calc(12px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+#arrows .ae-shell header{padding-inline:12px}
+#arrows .ae-shell .gwp-icon{background:var(--tray);box-shadow:none}
+#arrows .ae-title{flex:1;min-width:0;display:grid;justify-items:start;padding-left:4px}
+#arrows .ae-title h1{flex:none;display:flex;align-items:center;gap:5px;margin:0;font-size:13px;line-height:16px;letter-spacing:0;color:var(--gwp-muted)}
+#arrows .ae-switches{display:flex;gap:8px}
+#arrows .ae-logo{width:15px;height:15px;color:var(--gwp-text)}
+#arrows .levels{display:flex;align-items:center;gap:6px;min-height:44px;margin:-9px 0 -7px;padding:0;border-radius:10px;background:none;font:900 clamp(18px,5.6vw,23px)/1 var(--gwp-font);letter-spacing:-.035em;white-space:nowrap}
+#arrows .levels svg{width:15px;height:15px;stroke-width:3.2}
+#arrows .ae-stats{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;width:min(100% - 2*var(--edge),460px);min-height:46px;margin:0 auto}
+#arrows .ae-left{display:grid;gap:5px;justify-items:center}
+#arrows .ae-count{font:800 14px/1 var(--gwp-font);white-space:nowrap}
+#arrows .ae-progress{width:100%;height:6px;border-radius:3px;overflow:hidden;background:var(--tray)}
+#arrows .ae-progress span{display:block;height:100%;border-radius:3px;background:var(--gwp-text);transition:width .24s var(--gwp-ease)}
+#arrows .ae-field{position:relative;min-height:0;overflow:hidden}
+#arrows canvas{position:absolute;inset:0;touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
+#arrows canvas:focus-visible{outline:3px solid var(--gwp-focus);outline-offset:-3px}
+#arrows .ae-msg{display:grid;align-content:end;height:26px;padding:0 var(--edge) 6px;font:800 14px/18px var(--gwp-font);color:var(--gwp-muted);opacity:0;transition:opacity .18s}
+#arrows .ae-msg.visible{opacity:1}
+#arrows .ae-msg.bad{color:var(--gwp-bad)}
+#arrows .ae-shell footer{display:grid;grid-template-columns:1fr 1fr 1.34fr 48px 48px;gap:3px;width:min(100% - 24px,440px);margin:0 auto;padding:5px;border-radius:20px;background:var(--tray)}
+#arrows footer button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:52px;padding:0;border-radius:15px;background:none;font:800 12px/1.2 var(--gwp-font);white-space:nowrap}
+#arrows footer button:active:enabled{background:var(--gwp-line);filter:none}
+#arrows footer button:disabled{opacity:.42}
+#arrows footer .hint{background:var(--gwp-accent);color:var(--gwp-on);box-shadow:0 2px 0 var(--gwp-deep)}
+#arrows footer .hint:active:enabled{background:var(--gwp-accent);transform:translateY(2px);box-shadow:none}
+#arrows .ae-badge{top:-8px;right:-2px;font-style:normal}
+
+/* Sheets */
+#arrows .gwp-sheet p{margin:-6px 0 14px;font-size:15px;text-wrap:balance}
+#arrows .gwp-sheet:not(.ae-pause)>.gwp-btn:last-child{margin-top:16px}
+#arrows .ae-pause[open]{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#arrows .ae-pause>:is(h2,p,.primary,:last-child){grid-column:1/-1}
+#arrows .ae-pause::before{grid-column:1/-1;margin-bottom:6px}
+#arrows .ae-pause :is(h2,p){margin:0}
+#arrows .ae-pause>.gwp-btn{margin:0;font-size:14px}
+#arrows .ae-pause .primary{font-size:17px}
+#arrows .ae-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:4px 0 8px}
+#arrows .ae-week div{display:grid;gap:6px;justify-items:center}
+#arrows .ae-week small{font:800 12px/1.2 var(--gwp-font)}
+#arrows .ae-week span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gwp-raised);color:var(--gwp-muted);font-weight:900}
+#arrows .ae-week svg{width:18px;height:18px;stroke-width:3.4}
+#arrows .ae-week .done span{background:var(--gwp-accent);color:var(--gwp-on)}
+#arrows .ae-week .today span{outline:2.5px solid var(--gwp-text);outline-offset:3px}
+#arrows .ae-week .today small{color:var(--gwp-ink)}
+#arrows .ae-settings{display:grid;border-radius:var(--gwp-r-m);background:var(--gwp-raised);overflow:hidden}
+#arrows .ae-settings>*{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:6px 14px;border-radius:0;background:none;font:800 15px/1.2 var(--gwp-font);text-align:left;cursor:pointer}
+#arrows .ae-settings>:not(:last-child){border-bottom:1px solid var(--gwp-line)}
+#arrows .ae-settings span{display:flex;align-items:center;gap:6px;color:var(--gwp-text)}
+#arrows .ae-settings span svg{width:15px;height:15px;rotate:-90deg}
+#arrows .ae-settings input{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;margin:0;padding:3px;border-radius:14px;background:var(--gwp-muted);cursor:pointer}
+#arrows .ae-settings input::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:var(--gwp-surface);transition:transform .16s var(--gwp-ease)}
+#arrows .ae-settings input:checked{background:var(--gwp-accent)}
+#arrows .ae-settings input:checked::before{background:#fff;transform:translateX(20px)}
 #arrows .ae-settings input:disabled{opacity:.45}
-#arrows .ae-settings button span{color:var(--ae-accent);text-align:right}
-#arrows .ae-languages{overflow:auto;max-height:55dvh;overscroll-behavior:contain}
-#arrows .ae-languages button{background:transparent;justify-content:space-between;width:100%;border-radius:0;border-bottom:1px solid var(--ae-surface)}
-#arrows .ae-languages button[aria-pressed=true]{color:var(--ae-accent);font-weight:850}
-#arrows .ae-languages button[aria-pressed=true]:after{content:'✓';background:#5061e9;color:white;border-radius:50%;padding:4px;width:22px;height:22px}
-#arrows:not([lang=en]) .levels{font-size:clamp(14px,4vw,21px)}
-#arrows:not([lang=en]) footer button{font-size:clamp(9px,2.8vw,11px)}
-@media(max-height:480px) and (orientation:landscape){
- #arrows.ae-menu .ae-home{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;align-items:center}
- #arrows .ae-home .ae-streak,#arrows .ae-home nav{grid-column:1/-1}
- #arrows .ae-brand{padding:6px}
- #arrows .ae-brand svg{width:64px;margin-bottom:6px}
- #arrows .ae-brand h2{font-size:28px}
- #arrows .ae-brand b{font-size:17px;margin-top:4px}
- #arrows button.ae-play{margin:0;min-height:46px;font-size:18px}
- #arrows .ae-home nav{padding:5px 8px max(5px,env(safe-area-inset-bottom))}
- #arrows .ae-home nav button{flex-direction:row}
+#arrows .ae-languages{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#arrows .ae-languages button{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:48px;padding:6px 12px;border-radius:14px;background:var(--gwp-raised);font:800 14px/1.2 var(--gwp-font);text-align:left}
+#arrows .ae-languages svg{display:none;flex:none;width:18px;height:18px;stroke-width:3.4}
+#arrows .ae-languages [aria-pressed=true]{color:var(--gwp-text);box-shadow:inset 0 0 0 2px var(--gwp-text)}
+#arrows .ae-languages [aria-pressed=true] svg{display:block}
+#arrows .ae-picker{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-content:start;max-height:min(54dvh,520px);margin-inline:-6px;padding:3px 6px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#arrows .ae-picker strong{grid-column:1/-1;margin:12px 0 2px;font-weight:900;font-size:15px;text-align:left}
+#arrows .ae-picker button{min-height:50px;padding:2px;border-radius:13px;background:none;color:var(--gwp-muted);font:800 15px/1.15 var(--gwp-font)}
+#arrows .ae-picker :is(.done,[aria-current]){background:var(--gwp-raised);color:var(--gwp-ink);opacity:1}
+#arrows .ae-picker .ae-rating{display:block;color:var(--gwp-gold);font-size:12px;line-height:1.1}
+#arrows .ae-picker [aria-current]{background:var(--gwp-accent);color:var(--gwp-on)}
+#arrows .ae-picker [aria-current] .ae-rating{color:#ffe28a}
+
+/* The end of a level uses the shared card. The prize is a page with an arrow on its way out. */
+#gwp-result .ae-prize{height:100%;aspect-ratio:1.15}
+#gwp-result .ae-prize svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 86%}
+#gwp-result .ae-prize.celebrate svg{animation:ae-lift 2s both}
+#gwp-result .ae-prize .cast{fill:var(--gwp-shade)}
+#gwp-result .ae-prize .sheet{fill:#fff}
+#gwp-result[data-game=arrow] .gwr-actions{grid-template-columns:1fr 1fr}
+@media(min-height:431px){#gwp-result[data-game=arrow] .gwr-actions>:is(.primary-result,.secondary-result,.extra-result:nth-child(2):nth-last-child(2)){grid-column:1/-1}}
+#gwp-result .gwr-stat .ae-lives{display:block;margin:0 auto;width:78px;height:29px;padding:3px 0}
+#gwp-result .ae-confetti{position:fixed;inset:0;z-index:10;overflow:hidden;pointer-events:none}
+#gwp-result .ae-confetti strong{position:absolute;inset:0;display:grid;place-items:center;background:var(--gwp-bg);color:var(--gwp-ink);font:900 clamp(30px,9vw,58px)/1.1 var(--gwp-font);letter-spacing:-.04em;animation:ae-greet 1.1s ease-out both}
+#gwp-result .ae-confetti i{position:absolute;top:-4vh;left:var(--left);width:7px;height:11px;border-radius:1px;background:var(--color);animation:ae-shower var(--time) linear var(--delay) both}
+
+@media(max-width:350px){#arrows .ae-stats{gap:12px}#arrows .ae-title{padding-left:0}#arrows .ae-shell header{gap:6px}#arrows .ae-shell footer{grid-template-columns:1fr 1fr 1.34fr 44px 44px;gap:2px}#arrows footer button{letter-spacing:-.02em}#arrows .ae-msg{padding-inline:4px;font-size:12px;letter-spacing:-.02em}}
+@media(min-width:760px) and (min-height:521px){
+ #arrows .ae-shell{--wide-board:1}
+ #arrows .ae-shell header{display:grid;grid-template-columns:1fr auto 1fr}
+ #arrows .ae-shell .gwp-back-slot{display:none}
+ #arrows .ae-title{display:contents}
+ #arrows .ae-title h1{padding-left:56px;font-size:18px}
+ #arrows .ae-logo{width:22px;height:22px}
+ #arrows .levels{margin:0;font-size:32px}
+ #arrows .levels svg{width:20px;height:20px}
+ #arrows .ae-switches{justify-self:end}
 }
-#arrows .ae-picker button[aria-current=true]{background:#5061e9;color:white}
-#arrows .ae-week .done span{background:#5061e9;color:white}
-#arrows .ae-week .today span{outline-color:#5061e9}
-body:has(#arrows) #game-back{border:0;border-radius:50%;box-shadow:none;background:#eff2ff;color:#242e59}
-body:has(#arrows.ae-dark) #game-back{background:#242d51;color:#eff2ff}
-@media(min-width:760px) and (min-height:520px){
- #arrows h1{font-size:clamp(12px,1.15vw,18px);letter-spacing:.08em}
- #arrows .levels{font-size:clamp(25px,3vw,38px)}
- #arrows .ae-count{font-size:16px}
- #arrows footer{height:66px;width:min(430px,44vw)}
- #arrows footer button{font-size:12px}
+/* A phone on its side: the page on the left, everything else beside it. */
+@media(orientation:landscape) and (max-height:520px){
+ #arrows .ae-home{padding-block:8px}
+ #arrows .ae-shell{--edge:0px;grid-template:1fr auto auto auto 1fr/minmax(0,1fr) minmax(0,min(44%,350px));column-gap:16px;padding:0 max(12px,env(safe-area-inset-right)) 0 calc(58px + env(safe-area-inset-left))}
+ #arrows .ae-field{grid-area:1/1/-1/2}
+ #arrows .ae-shell>:not(.ae-field){grid-column:2}
+ #arrows .ae-shell header{align-self:end;padding:0}
+ #arrows .ae-shell .gwp-back-slot{display:none}
+ #arrows .ae-stats{margin:10px 0 4px}
+ #arrows .ae-shell footer{align-self:start;width:100%}
+ #arrows .ae-brand b{font-size:24px}
+ #arrows .ae-home nav .gwp-btn{flex-direction:row;min-height:46px;font-size:13px;gap:5px}
+ #arrows .ae-picker{max-height:calc(94dvh - 176px);grid-template-columns:repeat(8,minmax(0,1fr))}
+ #arrows dialog.gwp-sheet:has(.ae-picker,.ae-languages,.ae-settings){width:min(92vw,560px)}
+ #arrows dialog.gwp-sheet{padding:16px 20px}
+ #arrows .ae-languages{grid-template-columns:repeat(4,1fr)}
+ #arrows .ae-settings{grid-template-columns:1fr 1fr}
+ #arrows .ae-settings>*{min-height:46px}
+ #arrows .ae-settings>:first-child{grid-column:1/-1}
+ #arrows .ae-settings>:nth-child(n+4){border:0}
+ #arrows .ae-msg{height:44px;padding-bottom:0;align-content:center}
+ #arrows .ae-pause>.gwp-btn{min-height:44px}
 }
-@media(max-height:500px) and (min-width:510px){
- #arrows .ae-prize,#arrows.ae-dark .ae-prize{margin:0;min-height:0}
- #arrows .ae-prize svg{max-height:none;width:86%}
- #arrows .ae-stats{padding-bottom:8px}
- #arrows footer{margin:4px 0;height:54px}
+@media(orientation:landscape) and (max-height:350px){#arrows .ae-home nav svg{display:none}#arrows .ae-home .gwp-controls{gap:8px}#arrows .ae-home nav .gwp-btn{min-height:44px}#arrows .ae-shell{column-gap:10px}}
+@media(orientation:landscape) and (max-height:520px) and (max-width:700px){
+ #arrows .ae-shell{grid-template-columns:minmax(0,1fr) minmax(0,48%)}
+ #arrows .ae-shell footer{grid-template-columns:1.2fr 1.2fr 1fr 1fr}
+ #arrows footer .hint{order:-1;grid-column:1/-1;flex-direction:row;min-height:44px;font-size:14px}
+ #arrows footer .hint .ae-badge{top:-6px}
+ #arrows .levels{font-size:18px}
+ #arrows .ae-stats{gap:10px}
 }
-@media(prefers-reduced-motion:reduce){#arrows .ae-progress span,#arrows .ae-msg{transition:none}}
-@media(min-aspect-ratio:4/3) and (max-height:650px) and (max-width:759px),(min-aspect-ratio:4/3) and (max-height:519px){#arrows .ae-field{margin-left:60px}}
-#arrows{font-family:Nunito,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-#arrows :is(button,select,input){font-family:inherit}
-#arrows{--ae-accent:#483ed2;--ae-surface:#eceffe}
-#arrows button.ae-play{background:linear-gradient(110deg,#5249df,#335bdd);box-shadow:0 5px #2a34a1,0 12px 28px #2729ac33}
-@media(prefers-reduced-motion:no-preference){#arrows button:not(:disabled):active{filter:brightness(.91)}}
-#arrows button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
-@keyframes ae-greet{0%{transform:scale(1.12)}24%,66%{opacity:1;transform:scale(1)}100%{opacity:0}}
-@keyframes ae-shower{0%{transform:translateY(-12px) rotate(0)}45%{transform:translate(calc(-.5 * var(--drift)),42dvh) rotate(320deg) scaleX(.5)}78%{opacity:1}100%{transform:translate(var(--drift),108dvh) rotate(725deg);opacity:0}}
-@keyframes ae-lift{0%{transform:translateY(36%) scale(.38) rotate(-14deg);opacity:0}
- 22%{transform:translateY(-4%) scale(1.04) rotate(6deg);opacity:1}
- 37%{transform:scale(.96) rotate(-4deg)}
- 54%{transform:translateY(-3%) rotate(2deg)}
- 72%{transform:rotate(-1deg)}
- 100%{transform:none}}
+#gwp-result[data-game=arrow] .gwr-note{text-wrap:balance}
+@media(max-height:620px){
+ #gwp-result[data-game=arrow] .gwr-note{font-size:13px;line-height:1.3}
+ #gwp-result[data-game=arrow] .gwr-badge+.gwr-note{display:none}
+ #gwp-result[data-game=arrow] .extra-result{font-size:14px;line-height:1.1}
+}
+@media(max-height:430px){
+ #gwp-result[data-game=arrow]:has(.ae-prize)[open]{display:grid;grid-template-columns:34% 1fr;align-items:center;width:min(94vw,640px)}
+ #gwp-result[data-game=arrow] .gwr-header{display:none}
+ #gwp-result[data-game=arrow] .gwr-mark{display:grid;height:min(46dvh,180px)}
+ #gwp-result[data-game=arrow] .ae-prize{height:auto;width:86%;margin:auto}
+ #gwp-result[data-game=arrow] .gwr-content{padding:14px 16px 14px 4px;gap:7px}
+ #gwp-result[data-game=arrow]:not(:has(.ae-prize)) .gwr-content{padding-left:16px}
+ #gwp-result[data-game=arrow] .gwr-stars{display:flex;height:28px;margin:0}
+ #gwp-result[data-game=arrow] .gwr-stars svg:nth-child(n){width:28px;height:28px;margin:0}
+ #gwp-result[data-game=arrow] .primary-result:nth-last-child(3){grid-column:1/-1}
+}
+@media(prefers-reduced-motion:no-preference){
+ #arrows .ae-route{stroke-dasharray:1;animation:aeInk .85s cubic-bezier(.4,0,.15,1) var(--delay) backwards}
+ #arrows .ae-head{transform-box:fill-box;transform-origin:center;animation:aeTip .36s cubic-bezier(.2,1.65,.4,1) calc(var(--delay) + .66s) backwards}
+ #arrows .way{animation:aeAway 4.5s ease-in-out 2.2s 3}
+}
 @keyframes aeInk{from{stroke-dashoffset:1;opacity:0}20%{opacity:1}to{stroke-dashoffset:0}}
 @keyframes aeTip{from{opacity:0;transform:scale(.2)}}
-@keyframes aeTwinkle{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.03)}}
-@keyframes aeLift{from{opacity:0;transform:translateY(9px)}}
+@keyframes aeAway{0%,62%,100%{transform:none}78%{transform:translateY(-9px)}}
+@keyframes ae-greet{0%{transform:scale(1.12)}24%,66%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes ae-shower{0%{transform:translateY(-12px) rotate(0)}45%{transform:translate(calc(-.5 * var(--drift)),42dvh) rotate(320deg) scaleX(.5)}78%{opacity:1}100%{transform:translate(var(--drift),108dvh) rotate(725deg);opacity:0}}
+@keyframes ae-lift{0%{transform:translateY(36%) scale(.38) rotate(-14deg);opacity:0}22%{transform:translateY(-4%) scale(1.04) rotate(6deg);opacity:1}37%{transform:scale(.96) rotate(-4deg)}54%{transform:translateY(-3%) rotate(2deg)}72%{transform:rotate(-1deg)}100%{transform:none}}
 
 /* === Friend rooms === */
 #friends .gwp-shell{max-width:460px}
@@ -9230,8 +9143,8 @@ const arrowLabels={
  "Restart":["Neustart","Rejouer","Riprova","やり直す","다시","Reiniciar","Заново","Reiniciar","Yenile"],
  "Fit":["Anpassen","Ajuster","Adatta","全体","맞춤","Ajustar","Вписать","Ajustar","Sığdır"],
  "Hint":["Tipp","Indice","Aiuto","ヒント","힌트","Dica","Подсказка","Pista","İpucu"],
- "Out":["Kleiner","Réduire","Riduci","縮小","축소","Reduzir","Меньше","Alejar","Uzak"],
- "In":["Größer","Agrandir","Ingrandisci","拡大","확대","Ampliar","Больше","Acercar","Yakın"],
+ "Zoom out":["Kleiner","Réduire","Riduci","縮小","축소","Reduzir","Меньше","Alejar","Uzak"],
+ "Zoom in":["Größer","Agrandir","Ingrandisci","拡大","확대","Ampliar","Больше","Acercar","Yakın"],
  "# left":["# übrig","Reste #","Restano #","残り #","#개 남음","Faltam #","Осталось #","Quedan #","Kalan #"],
  "# lives left":["# Leben übrig","# vies restantes","# vite rimaste","残り # ライフ","남은 생명 #개","# vidas restantes","Осталось жизней #","Quedan # vidas","# can kaldı"],
  "1 life left":["1 Leben übrig","1 vie restante","1 vita rimasta","残り 1 ライフ","남은 생명 1개","1 vida restante","Осталась 1 жизнь","Queda 1 vida","1 can kaldı"],
@@ -9253,7 +9166,9 @@ const arrowLabels={
  "Out of lives":["Keine Leben mehr","Plus de vies","Vite esaurite","ライフがなくなりました","생명 소진","Sem vidas","Жизни закончились","Sin vidas","Can kalmadı"],
  "All 200 levels complete!":["Alle 200 Level geschafft!","200 niveaux terminés !","200 livelli completati!","全200レベルクリア！","200개 레벨 모두 완료!","200 fases concluídas!","Все 200 уровней пройдены!","¡200 niveles completados!","200 bölüm tamamlandı!"],
  "Level # complete!":["Level # geschafft!","Niveau # terminé !","Livello # completato!","レベル # クリア！","레벨 # 완료!","Fase # concluída!","Уровень # пройден!","¡Nivel # completado!","Bölüm # tamamlandı!"],
- "# arrows cleared":["# Pfeile entfernt","# flèches retirées","# frecce rimosse","矢印 # 本を消去","화살표 #개 제거","# setas removidas","Убрано стрелок #","# flechas eliminadas","# ok temizlendi"],
+ "Arrows":["Pfeile","Flèches","Frecce","矢印","화살표","Setas","Стрелки","Flechas","Oklar"],
+ "Lives":["Leben","Vies","Vite","ライフ","생명","Vidas","Жизни","Vidas","Can"],
+ "Streak":["Serie","Série","Serie","連続","연속","Sequência","Серия","Racha","Seri"],
  "Next level":["Nächstes Level","Niveau suivant","Livello successivo","次のレベル","다음 레벨","Próxima fase","Далее","Siguiente nivel","Sonraki bölüm"],
  "Play again":["Nochmal","Rejouer","Rigioca","もう一度","다시 하기","Jogar de novo","Ещё раз","Jugar de nuevo","Tekrar oyna"],
  "Try again":["Erneut versuchen","Réessayer","Riprova","再挑戦","다시 시도","Tentar de novo","Попробовать снова","Reintentar","Tekrar dene"],
@@ -9267,6 +9182,12 @@ function arrowText(lang,key,n){
  const label=i<0?key:arrowLabels[key]?.[i]??key
  return n===undefined?label:label.replace('#',n)
 }
+// The prize of a finished level: a page whose tick runs off its corner as an arrow.
+const arrowPrize=`<div class="ae-prize"><svg viewBox="0 0 166 144">
+ <g transform="rotate(7 80 80)"><rect class="cast" x="26" y="26" width="104" height="110" rx="14"/><rect x="26" y="22" width="104" height="110" rx="14" fill="#d9dffc"/></g>
+ <g transform="rotate(-5 80 80)"><rect class="cast" x="25" y="27" width="104" height="110" rx="14"/><rect class="sheet" x="25" y="22" width="104" height="110" rx="14"/>
+  <path d="M42 40h72M42 58h72M42 76h72M42 94h72M42 112h72" stroke="#8a94c8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 18" fill="none"/>
+  <path d="M46 82 70 106 136 30" stroke="#4b57e8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M118 22 150 12 146 46Z" fill="#4b57e8" stroke="#4b57e8" stroke-width="6" stroke-linejoin="round"/></g></svg></div>`
 function arrowEscape(){
  const key='gameweplay.arrow-escape.v1',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  let saved
@@ -9284,76 +9205,43 @@ function arrowEscape(){
  state.days=Array.isArray(saved?.days)?[...new Set(saved.days.filter(d=>Number.isInteger(d)&&d>=0&&d<=arrowDay()))].sort((a,b)=>b-a):[]
  state.lang=Object.hasOwn(arrowLanguages,saved?.lang)?saved.lang:'en'
  const t=(key,n)=>arrowText(state.lang,key,n)
- state.dark=gwpPrefs.theme()==='dark'
  state.vibrate=saved?.vibrate!==false
  state.nativeRate=saved?.nativeRate!==false
  const {unlock,note}=boardSounds(()=>state.muted,false)
  const music=gameMusic('arrow',()=>!state.muted)
  // True while the start screen's tune is the one to keep: it played with sound on and wasn't muted since.
  let menuTune=false
- const icon=boardIcon
- main.innerHTML=`<div id="arrows" class="ae-menu"><section class="ae-home">
-  <div class="ae-brand">
-   <svg viewBox="0 0 148 134" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-    <g style="--delay:0s">
-     <path class="ae-route" pathLength="1" d="M20 72V32Q20 20 32 20H74"/>
-     <path class="ae-head" d="M64 10L74 20 64 30"/>
-    </g>
-    <g style="--delay:.16s" stroke="var(--ae-accent)">
-     <path class="ae-route" pathLength="1" d="M20 94V104Q20 115 31 115H34Q45 115 45 104V57Q45 46 56 46H76"/>
-     <path class="ae-head" d="M66 36L76 46 66 56"/>
-    </g>
-    <g style="--delay:.24s">
-     <path class="ae-route" pathLength="1" d="M128 57V103Q128 115 116 115H75"/>
-     <path class="ae-head" d="M85 105L75 115 85 125"/>
-    </g>
-    <g style="--delay:.08s" stroke="var(--ae-accent)">
-     <path class="ae-route" pathLength="1" d="M69 90V83Q69 72 80 72H91Q102 72 102 61V14"/>
-     <path class="ae-head" d="M92 24L102 14 112 24"/>
-    </g>
-    <g class="ae-glints" stroke="none" fill="var(--ae-accent)">
-     <path d="M128 21Q129 31 139 32Q129 33 128 43Q127 33 117 32Q127 31 128 21"/>
-     <circle cx="6" cy="83" r="3"/><circle cx="106" cy="93" r="4"/>
-    </g>
-   </svg>
-   <h2>Arrow <span>Escape</span></h2><b></b>
-   <div class="ae-goal"><span></span><strong></strong><div class="ae-steps" aria-hidden="true">${'<i></i>'.repeat(10)}</div></div>
-  </div>
-  <button class="ae-play">${icon('play')}<span></span></button>
-  <nav><button class="ae-current">${icon('home')}<span></span></button>
-   <button class="ae-browse">${icon('grid')}<span></span></button>
-   <button class="ae-config">${icon('setup')}<span></span></button></nav>
+ // Seven arrows on a 30 unit grid. The indigo one leaves the page.
+ const route=(d,x,y,turn,delay,cls='')=>`<g class="${cls}" style="--delay:${delay}s"><path class="ae-route" pathLength="1" d="${d}"/><g transform="translate(${x} ${y}) rotate(${turn})"><path class="ae-head" d="M-3-8 11 0-3 8Z"/></g></g>`
+ main.innerHTML=`<div id="arrows" class="gwp-game ae-menu"><section class="ae-home gwp-shell gwp-wide">
+  ${gameHead('Arrow Escape','<button class="ae-streak" aria-haspopup="dialog"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M11 1c3 8-8 8-8 16a9 9 0 0018 0c0-3-1-7-4-10 0 3-1 4-2 4 1-3 0-7-4-10" fill="#ff861d"/><path d="M12 13c0 4-5 4-4 8 1 4 8 4 8-1 0-2-2-5-4-7" fill="#ffdb6c"/></svg><b>0</b></button>')}
+  <div class="gwp-stage"><svg class="ae-art" viewBox="0 0 312 300" aria-hidden="true">
+   <g transform="rotate(5 156 160)"><rect class="cast" x="38" y="46" width="240" height="242" rx="16"/><rect class="sheet" x="38" y="40" width="240" height="242" rx="16"/></g>
+   <g transform="rotate(-3 156 160)"><rect class="cast" x="36" y="48" width="240" height="242" rx="16"/><rect class="sheet" x="36" y="40" width="240" height="242" rx="16"/>
+    <path class="dots" d="${range(7).map(i=>'M66 '+(71+i*30)+'h180').join('')}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 30"/>
+    ${route('M66 131V71H156',156,71,0,0)}${route('M96 191V131H156',156,131,0,.08)}${route('M66 161V251H156',156,251,0,.16)}
+    ${route('M156 191V221H216V161',216,161,-90,.12)}${route('M246 191V71H216V101',216,101,90,.2)}${route('M246 221V251H186',186,251,180,.24)}${route('M126 221V161H186V24',186,24,-90,.42,'way')}
+   </g></svg></div>
+  <div class="ae-brand"><b></b><span class="ae-stars" role="img">${gwpIcon('star')}<span></span></span><div class="ae-steps" aria-hidden="true">${'<i></i>'.repeat(10)}</div><small class="ae-tier"></small><small class="ae-goal"></small></div>
+  <div class="gwp-controls"><nav class="gwp-row"><button class="gwp-btn ae-current">${gwpIcon('games')}<span></span></button><button class="gwp-btn ae-browse">${gwpIcon('grid')}<span></span></button><button class="gwp-btn ae-config">${gwpIcon('setup')}<span></span></button></nav>
+   <button class="gwp-btn primary ae-play">${gwpIcon('play')}<span></span></button></div>
  </section><div class="ae-shell">
-  <header><span class="gwp-back-slot" aria-hidden="true"></span>
-   <div class="ae-title"><h1>${arrowLogo}Arrow Escape</h1>
-    <button class="levels" aria-label="Choose level" aria-haspopup="dialog"><span></span>${icon('down')}</button>
-   </div>
-   <div class="ae-switches"><button class="circle sound"></button><button class="circle pause" aria-label="Pause">${icon('pause')}</button></div>
-  </header>
+  <header class="gwp-head"><span class="gwp-back-slot" aria-hidden="true"></span>
+   <div class="ae-title"><h1><svg class="ae-logo gwp-i" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.4" d="M4 20v-9h12V3m-5 5 5-5 5 5"/></svg>Arrow Escape</h1>
+    <button class="levels" aria-haspopup="dialog"><span></span>${gwpIcon('down')}</button></div>
+   <div class="ae-switches">${headButton('sound','sound','')}${headButton('pause','pause','')}</div></header>
   <div class="ae-stats">
-   <svg class="ae-lives" role="img" viewBox="0 0 80 24">
-    <defs>
-     <radialGradient id="ae-coral" cx=".32" cy=".2" r=".88"><stop stop-color="#ff9384"/><stop offset=".56" stop-color="#fa4d43"/><stop offset="1" stop-color="#d8282e"/></radialGradient>
-     <g id="ae-heart"><path d="M12 22C9 20 1 14 1 7.8C1 1.6 8-.4 12 5C16-.4 23 1.6 23 7.8C23 14 15 20 12 22Z"/>
-      <path d="M4 8Q4.2 4.9 7.4 4.6" fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="1.7" stroke-linecap="round"/>
-     </g>
-    </defs>
-    <use href="#ae-heart"/><use href="#ae-heart" x="28"/><use href="#ae-heart" x="56"/>
-   </svg>
-   <div class="ae-count"><span></span></div>
-   <button class="ae-streak" aria-label="Daily streak"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M11 1c3 8-8 8-8 16a9 9 0 0018 0c0-3-1-7-4-10 0 3-1 4-2 4 1-3 0-7-4-10" fill="#ff861d"/><path d="M12 13c0 4-5 4-4 8 1 4 8 4 8-1 0-2-2-5-4-7" fill="#ffdb6c"/></svg><b>0</b></button>
-   <div class="ae-progress" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+   <svg class="ae-lives" role="img" viewBox="0 0 80 24"><defs><path id="ae-heart" d="M12 22C9 20 1 14 1 7.8C1 1.6 8-.4 12 5C16-.4 23 1.6 23 7.8C23 14 15 20 12 22Z"/></defs><use href="#ae-heart"/><use href="#ae-heart" x="28"/><use href="#ae-heart" x="56"/></svg>
+   <div class="ae-left"><div class="ae-count"><span></span></div><div class="ae-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span></span></div></div>
   </div>
-  <div class="ae-field"><canvas tabindex="0" aria-label="Arrow puzzle. Tap a clear arrow to remove it. Hold an arrow to preview its path. Use plus and minus to zoom, arrow keys to move, Enter to select."></canvas></div>
+  <div class="ae-field"><canvas tabindex="0" role="application"></canvas></div>
   <div class="ae-msg" role="status"></div>
-  <footer aria-label="Puzzle controls">
-   <button class="restart">${icon('restart')}Restart</button>
-   <button class="fit" aria-label="Fit board">${icon('fit')}Fit</button>
-   <button class="hint"><span class="ae-disc">${icon('bulb')}<span class="ae-badge"></span></span>Hint</button>
-   <button class="minus" aria-label="Zoom out">${icon('minus')}Out</button>
-   <button class="plus" aria-label="Zoom in">${icon('plus')}In</button>
+  <footer>
+   <button class="restart">${gwpIcon('restart')} </button><button class="fit">${gwpIcon('fit')} </button>
+   <button class="hint">${gwpIcon('bulb')}<em class="gwp-count ae-badge"></em> </button>
+   <button class="minus">${gwpIcon('minus')}</button><button class="plus">${gwpIcon('plus')}</button>
   </footer>
- </div><dialog aria-labelledby="aeDialogTitle"></dialog></div>`
+ </div><dialog class="gwp-sheet" aria-labelledby="aeDialogTitle"></dialog></div>`
  const root=main.firstChild,find=s=>root.querySelector(s),canvas=find('canvas'),ctx=canvas.getContext('2d'),box=find('dialog')
  const msg=find('.ae-msg'),sound=find('.sound'),tips=find('.hint'),pointers=new Map()
  const holdMs=400
@@ -9362,16 +9250,29 @@ function arrowEscape(){
  let w=0,h=0,unit=1,min=1,max=1,x0=0,y0=0,ratio=1,stretch=1
  const cap=(x,a,b)=>Math.max(a,Math.min(x,b))
  const unlocked=()=>Math.min(ARROW_LEVELS,state.cleared+1)
+ // The canvas draws with the page's own colours and follows the theme.
+ let ink
+ function readInk(){
+  const c=getComputedStyle(main),token=name=>c.getPropertyValue('--gwp-'+name).trim()
+  ink={line:token('ink'),quiet:token('muted'),accent:token('text'),bad:token('bad'),focus:token('focus')}
+ }
+ function onTheme(){
+  state.dark=gwpPrefs.theme()==='dark'
+  root.classList.toggle('ae-dark',state.dark)
+  readInk()
+  if(!atMenu())paint()
+ }
  function persist(){
   const level=board&&!board.remaining&&state.level<ARROW_LEVELS?state.level+1:state.level
   try{localStorage.setItem(key,JSON.stringify({...state,level}))}catch{}
  }
  function showSound(){
-  sound.innerHTML=icon(state.muted?'mute':'sound')
+  sound.innerHTML=gwpIcon(state.muted?'mute':'sound')
   sound.setAttribute('aria-label',t(state.muted?'Turn sound on':'Mute sound'))
  }
  function tell(text){
   clearTimeout(messageTimer)
+  msg.classList.toggle('bad',text==='Blocked! One life lost')
   msg.textContent=t(text||(unit<10?'Tap to zoom in':run.hint!=null?'Follow the highlighted arrow':'Tap to move · Hold to preview'))
   msg.classList.add('visible')
   messageTimer=setTimeout(()=>msg.classList.remove('visible'),1800)
@@ -9397,7 +9298,7 @@ function arrowEscape(){
   const keepTune=atMenu()&&menuTune
   menuTune=false
   root.classList.remove('ae-menu')
-  find('.ae-progress').before(streakButton)
+  find('.ae-stats').append(streakButton)
   const old=state.runs[level]
   const legacy=!fresh&&level<=100&&old?.layout!==2&&old?.lives>0&&hasProgress(old)
   board=arrowBoard(level,legacy)
@@ -9478,13 +9379,16 @@ function arrowEscape(){
   ctx.stroke()
  }
  function drawPreview(){
-  const {id,block}=preview
+  const {id,block,distance}=preview
   const {pts,dx,dy}=art[id], [x,y]=pts[0]
+  // A clear way is dashed and runs off the page. A blocked one stops at a cross.
+  const end=block<0?edgeDistance(art[id]):distance-.5,cx=x+dx*end,cy=y+dy*end
   ctx.save()
-  ctx.strokeStyle=block<0?(state.dark?'#a1b1ff':'#758afa'):'#fc4559'
-  ctx.globalAlpha=.52;ctx.lineWidth=.17
-  const end=edgeDistance(art[id])
-  ctx.beginPath();ctx.moveTo(x+dx*.34,y+dy*.34);ctx.lineTo(x+dx*end,y+dy*end);ctx.stroke()
+  ctx.strokeStyle=block<0?ink.accent:ink.bad
+  ctx.lineWidth=.13
+  if(block<0)ctx.setLineDash([.01,.34])
+  ctx.beginPath();ctx.moveTo(x+dx*.55,y+dy*.55);ctx.lineTo(cx,cy);ctx.stroke()
+  if(block>=0){ctx.beginPath();ctx.moveTo(cx-.22,cy-.22);ctx.lineTo(cx+.22,cy+.22);ctx.moveTo(cx+.22,cy-.22);ctx.lineTo(cx-.22,cy+.22);ctx.stroke()}
   ctx.restore()
  }
  function edgeDistance(a){
@@ -9509,9 +9413,8 @@ function arrowEscape(){
   ctx.lineJoin=ctx.lineCap='round'
   ctx.lineWidth=unit<5?.23:.19
   const elapsed=fx?cap((now-fx.start)/fx.duration,0,1):0
-  const ink=state.dark?'#e3e9ff':'#121831'
   // Cleared cells leave a quiet dotted footprint, without changing hit testing.
-  ctx.fillStyle=state.dark?'#364067':'#d8ddf1'
+  ctx.fillStyle=ink.quiet;ctx.globalAlpha=.34
   const dots=new Path2D()
   for(const id of run.removed)for(let j=0;j<art[id].pts.length;j++){
    const [x,y]=art[id].pts[j]
@@ -9520,18 +9423,17 @@ function arrowEscape(){
    if(x0+x*unit<0||x0+x*unit>w||y0+y*unit<0||y0+y*unit>h)continue
    dots.moveTo(x+.06,y);dots.arc(x,y,.06,0,Math.PI*2)
   }
-  ctx.fill(dots)
+  ctx.fill(dots);ctx.globalAlpha=1
   if(fx&&!reduced){
    const a=art[fx.id], [x,y]=a.pts[0], blocked=fx.block>=0
-   const edge=edgeDistance(a)
-   const distance=edge
+   const distance=edgeDistance(a)
    ctx.save()
-   ctx.strokeStyle=blocked?'#ff4d61':state.dark?'#9baaff':'#96a5ff'
+   ctx.strokeStyle=blocked?ink.bad:ink.accent
    ctx.globalAlpha=(blocked?.65:.42)*Math.min(1,elapsed*8)*Math.min(1,(1-elapsed)*4);ctx.lineWidth=.075
    if(distance>.45){ctx.beginPath();ctx.moveTo(x+a.dx*.45,y+a.dy*.45);ctx.lineTo(x+a.dx*distance,y+a.dy*distance);ctx.stroke()}
    ctx.restore()
   }
-  ctx.strokeStyle=ctx.fillStyle=ink
+  ctx.strokeStyle=ctx.fillStyle=ink.line
   for(let id=0;id<art.length;id++){
    const a=art[id]
    if(!board.cells[board.paths[id][0]]||x0+(a.right+1)*unit<0||x0+a.left*unit>w||y0+(a.bottom+1)*unit<0||y0+a.top*unit>h)continue
@@ -9539,11 +9441,9 @@ function arrowEscape(){
     const selected=id===preview.id,blocker=id===preview.block
     ctx.save()
     if(selected||blocker){
-     const color=state.dark?'#a1b1ff':'#536bff'
-     ctx.strokeStyle=ctx.fillStyle=selected?color:'#f0525e'
-     ctx.lineWidth=selected ? .3 : .24
-     if(selected){ctx.shadowColor=color+'88';ctx.shadowBlur=ratio*5}
-    }else if(lastBlocked===id)ctx.strokeStyle=ctx.fillStyle='#fc4559'
+     ctx.strokeStyle=ctx.fillStyle=selected?ink.accent:ink.bad
+     ctx.lineWidth=.27
+    }else if(lastBlocked===id)ctx.strokeStyle=ctx.fillStyle=ink.bad
     ctx.stroke(a.line);ctx.fill(a.tip)
     ctx.restore()
     continue
@@ -9551,25 +9451,26 @@ function arrowEscape(){
    const highlight=run.hint===id,bad=lastBlocked===id&&!highlight&&arrowBlocker(board,id)>=0
    if(highlight||bad){
     ctx.save()
-    ctx.strokeStyle=ctx.fillStyle=bad?'#fc4559':state.dark?'#a1b1ff':'#536bff'
-    ctx.lineWidth=.24
+    ctx.strokeStyle=ctx.fillStyle=bad?ink.bad:ink.accent
+    ctx.lineWidth=.26
    }
    if(bad&&fx?.id===id&&!reduced){
     const t=elapsed<.36?elapsed/.36:Math.max(0,(1-elapsed)/.64)
     const offset=Math.max(0,fx.distance-.57)*Math.sin(t*Math.PI/2)
     moving(a,offset)
    }else{ctx.stroke(a.line);ctx.fill(a.tip)}
+   if(highlight){const [x,y]=a.pts[0];ctx.lineWidth=.07;ctx.beginPath();ctx.arc(x,y,.62,0,Math.PI*2);ctx.stroke()}
    if(highlight||bad)ctx.restore()
   }
   if(preview)drawPreview()
   if(focus!=null){
    const [x,y]=art[focus].pts[0]
-   ctx.strokeStyle='#3159fb';ctx.lineWidth=.1;ctx.beginPath();ctx.arc(x,y,.48,0,Math.PI*2);ctx.stroke()
+   ctx.strokeStyle=ink.focus;ctx.lineWidth=.1;ctx.beginPath();ctx.arc(x,y,.48,0,Math.PI*2);ctx.stroke()
   }
   if(fx){
    if(fx.block<0&&!reduced){
     const a=art[fx.id]
-    ctx.strokeStyle=ctx.fillStyle=state.dark?'#a1b1ff':'#536bff';ctx.lineWidth=.23;ctx.beginPath()
+    ctx.strokeStyle=ctx.fillStyle=ink.accent;ctx.lineWidth=.23;ctx.beginPath()
     moving(a,flightDistance(a,elapsed))
    }
    if(elapsed<1)paint()
@@ -9683,6 +9584,7 @@ function arrowEscape(){
     preview={id,...arrowRay(board,id)}
     clearTimeout(messageTimer)
     const {dx,dy}=art[id]
+    msg.classList.toggle('bad',preview.block>=0)
     msg.textContent=(dx>0?'→':dx<0?'←':dy>0?'↓':'↑')+' '+t(preview.block<0?'Clear':'Blocked')
     msg.classList.add('visible')
     paint()
@@ -9744,14 +9646,15 @@ function arrowEscape(){
  }
  function modal(title,copy,buttons,cancel=()=>box.close()){
   cancelGesture()
-  box.classList.remove('ae-win')
+  box.classList.remove('ae-pause')
   box.innerHTML='<h2 id="aeDialogTitle"></h2>'
   box.firstChild.textContent=title
   if(copy){const p=document.createElement('p');p.textContent=copy;box.append(p)}
-  for(const [label,action] of buttons){
+  buttons.forEach(([label,action,id],i)=>{
    const b=btn(box,label,action)
-   if(label===buttons[0][0])b.className='ae-primary'
-  }
+   b.className='gwp-btn'+(!i&&buttons.length>1?' primary':'')
+   if(id)b.insertAdjacentHTML('afterbegin',gwpIcon(id))
+  })
   box.oncancel=e=>{e.preventDefault();cancel()}
   if(!box.open)box.showModal()
   box.scrollTop=0
@@ -9773,7 +9676,7 @@ function arrowEscape(){
    const day=start+i,done=state.days.includes(day),cell=document.createElement('div')
    cell.className=done?'done':''
    if(day===today)cell.classList.add('today')
-   cell.innerHTML='<small>'+weekdayName.format(new Date(day*86400000))+'</small><span aria-label="'+t(done?'Completed':'Not completed')+'">'+(done?'✓':'·')+'</span>'
+   cell.innerHTML='<small>'+weekdayName.format(new Date(day*86400000))+'</small><span aria-label="'+t(done?'Completed':'Not completed')+'">'+(done?gwpIcon('check'):'')+'</span>'
    week.appendChild(cell)
   }
   box.insertBefore(week,box.lastChild)
@@ -9785,21 +9688,17 @@ function arrowEscape(){
   for(const [selector,label] of [['.ae-current','All games'],['.ae-browse','Levels'],['.ae-config','Settings']]){
    find(selector+' span').textContent=t(label)
   }
-  for(const [selector,label] of [['.restart','Restart'],['.fit','Fit'],['.hint','Hint'],['.minus','Zoom out'],['.plus','Zoom in']]){
-   find(selector).lastChild.textContent=t(label)
+  for(const [selector,label] of [['.restart','Restart'],['.fit','Fit'],['.hint','Hint']])find(selector).lastChild.textContent=t(label)
+  for(const [selector,label] of [['.pause','Pause'],['.minus','Zoom out'],['.plus','Zoom in'],['.ae-progress','Level progress'],['canvas','Tap to move · Hold to preview']]){
+   find(selector).setAttribute('aria-label',t(label))
   }
-  find('.pause').setAttribute('aria-label',t('Pause'))
-  find('.fit').setAttribute('aria-label',t('Fit board'))
-  find('.minus').setAttribute('aria-label',t('Zoom out'))
-  find('.plus').setAttribute('aria-label',t('Zoom in'))
-  find('.ae-progress').setAttribute('aria-label',t('Level progress'))
-  canvas.setAttribute('aria-label',t('Tap to move · Hold to preview'))
   const level=t('Level #',state.level)
   find('.ae-brand b').textContent=level
   const milestone=Math.min(ARROW_LEVELS,10*(Math.floor(state.cleared/10)+1))
-  find('.ae-goal span').textContent=t(arrowSpec(state.level).difficulty)+' · '+t('Milestone #',milestone)
-  find('.ae-goal strong').textContent='★ '+totalStars()
-  find('.ae-goal strong').setAttribute('aria-label',t('# stars',totalStars()))
+  find('.ae-tier').textContent=t(arrowSpec(state.level).difficulty)
+  find('.ae-goal').textContent=t('Milestone #',milestone)
+  find('.ae-stars span').textContent=totalStars()
+  find('.ae-stars').setAttribute('aria-label',t('# stars',totalStars()))
   root.querySelectorAll('.ae-steps i').forEach((el,i)=>el.classList.toggle('earned',state.cleared>=milestone-9+i))
   find('.levels span').textContent=level
   find('.levels').setAttribute('aria-label',t('Choose level')+', '+level)
@@ -9814,7 +9713,7 @@ function arrowEscape(){
   stopMusic();cancelGesture()
   if(box.open)box.close()
   root.classList.add('ae-menu')
-  menu.prepend(streakButton)
+  menu.firstElementChild.append(streakButton)
   labelControls()
   // The tune plays as the start screen draws its logo.
   menuTune=!state.muted
@@ -9828,6 +9727,7 @@ function arrowEscape(){
    const b=btn(list,name,()=>{
     state.lang=code;persist();labelControls();settings()
    })
+   b.insertAdjacentHTML('beforeend',gwpIcon('check'))
    b.lang=code;b.setAttribute('aria-pressed',String(code===state.lang))
   }
   box.insertBefore(list,box.lastChild)
@@ -9839,7 +9739,7 @@ function arrowEscape(){
   const options=document.createElement('div');options.className='ae-settings'
   const language=btn(options,t('Language'),chooseLanguage)
   const currentName=document.createElement('span')
-  currentName.textContent=arrowLanguages[state.lang]+' ›'
+  currentName.innerHTML=arrowLanguages[state.lang]+gwpIcon('down')
   language.append(currentName)
   for(const [label,prop] of [['Sounds','muted'],['Vibration on mistakes','vibrate'],['Dark board','dark'],['Native refresh rate','nativeRate']]){
    const row=document.createElement('label'),input=document.createElement('input')
@@ -9847,8 +9747,9 @@ function arrowEscape(){
    if(prop==='vibrate'&&!navigator.vibrate){input.disabled=true;row.title=t('Unavailable')}
    input.onchange=()=>{
     if(prop==='muted')return toggleSound()
-    state[prop]=input.checked;if(prop==='dark')gwpPrefs.setTheme(input.checked?'dark':'light');root.classList.toggle('ae-dark',state.dark);persist()
-    if(!atMenu())paint()
+    state[prop]=input.checked
+    if(prop==='dark')gwpPrefs.setTheme(input.checked?'dark':'light')
+    persist()
    }
    row.append(t(label),input);options.append(row)
   }
@@ -9856,7 +9757,7 @@ function arrowEscape(){
  }
  function levels(){
   const back=()=>atMenu()||board.remaining&&run.lives?box.close():result()
-  modal(t('Choose level'),t('# of 200 complete',state.cleared)+' · ★ '+totalStars(),[[t(atMenu()?'Back':'Back to game'),back]],back)
+  modal(t('Choose level'),t('# of 200 complete',state.cleared)+' · '+t('# stars',totalStars()),[[t(atMenu()?'Back':'Back to game'),back]],back)
   const grid=document.createElement('div')
   grid.className='ae-picker'
   let tier=''
@@ -9874,7 +9775,7 @@ function arrowEscape(){
    b.classList.toggle('done',done)
    if(done){
     const rating=document.createElement('span')
-    rating.className='ae-rating';rating.textContent='★'.repeat(state.stars[level])
+    rating.className='ae-rating';rating.textContent='★'.repeat(state.stars[level])+'☆'.repeat(3-state.stars[level])
     b.append(rating)
     b.setAttribute('aria-label',b.getAttribute('aria-label')+', '+t('# stars',state.stars[level]))
    }
@@ -9882,7 +9783,7 @@ function arrowEscape(){
   }
   box.insertBefore(grid,box.lastChild)
   const active=grid.querySelector('[aria-current]')
-  grid.scrollTop=active.offsetTop-grid.offsetTop-58
+  grid.scrollTop=active.offsetTop-(grid.clientHeight-active.offsetHeight)/2
  }
  function restart(){
   modal(t('Restart level #?',state.level),t('This resets the arrows, lives and hints for this level.'),[[t('Restart level'),()=>start(state.level,true)],[t('Cancel'),()=>box.close()]])
@@ -9890,54 +9791,47 @@ function arrowEscape(){
  function pause(){
   if(atMenu()||!board.remaining||!run.lives||box.open)return
   modal(t('Game paused'),t('Level #',state.level)+' · '+t('# left',board.remaining),[
-   [t('Resume'),()=>box.close()],[t('Choose level'),levels],[t('Restart level'),restart],[t('Settings'),settings],[t('Home'),showMenu],[t('All games'),home]])
+   [t('Resume'),()=>box.close(),'play'],[t('Choose level'),levels],[t('Restart level'),restart],[t('Settings'),settings],[t('Home'),showMenu],[t('All games'),home]])
+  box.classList.add('ae-pause')
  }
  function result(celebrate=false){
-  const won=!board.remaining,level=state.level
-  const again=()=>start(level,true),next=()=>start(level+1)
-  const title=!won?t('Out of lives'):level===ARROW_LEVELS?t('All 200 levels complete!'):t('Level # complete!',level)
-  const copy=won?t('# arrows cleared',run.removed.length):t('# left',board.remaining)+' · '+t('Try again')
-  const actions=won&&level<ARROW_LEVELS?[[t('Next level'),next],[t('Play again'),again]]:[[t(won?'Play again':'Try again'),again]]
-  modal(title,copy,[...actions,[t('Choose level'),levels],[t('All games'),home]],levels)
-  addDialogBack(box)
+  if(box.open)box.close()
+  const won=!board.remaining,level=state.level,earned=arrowStars(run),days=arrowStreak(state.days)
+  const again=()=>start(level,true),last=level===ARROW_LEVELS
+  // One star each for finishing, keeping every heart and using no hint.
+  const goals=[true,run.lives===3,run.hints===3]
+  const card=showGameResult({game:'arrow',won,title:!won?t('Out of lives'):last?t('All 200 levels complete!'):t('Level # complete!',level),
+   ...(won&&{stars:earned,badge:level%10===0?t('Milestone #',level):'',art:arrowPrize}),
+   note:won?t('Clear · All hearts · No hints').split(' · ').map((goal,i)=>(goals[i]?'★':'☆')+'\u00a0'+goal.replaceAll(' ','\u00a0')).join(' \u2003'):t('# left',board.remaining),
+   stats:[['check',t('Arrows'),run.removed.length+(won?'':' / '+board.paths.length)],...(won?[['heart',t('Lives'),run.lives]]:[]),['flame',t('Streak'),days]],
+   primary:t(!won?'Try again':last?'Play again':'Next level'),onPrimary:won&&!last?()=>start(level+1):again,
+   extra:won&&!last?[t('Play again'),again]:[t('Choose level'),levels]})
+  // The shared card speaks English and has room for one extra choice.
+  card.lang=state.lang
+  card.querySelector('.secondary-result').textContent=t('All games')
   if(!won){stopMusic();return}
-  box.classList.add('ae-win')
+  card.querySelector('.gwr-stars').setAttribute('aria-label',t('# stars',earned))
   const hearts=find('.ae-lives').cloneNode(true)
   hearts.querySelector('defs').remove()
-  box.querySelector('p').append(hearts)
-  const streakBadge=document.createElement('span')
-  streakBadge.className='ae-win-streak'
-  streakBadge.append(find('.ae-streak svg').cloneNode(true),t('#-day streak',arrowStreak(state.days)))
-  box.querySelector('p').append(streakBadge)
-  const rating=document.createElement('div'),earned=arrowStars(run)
-  rating.className='ae-award'
-  rating.innerHTML='<strong aria-hidden="true">'+'★'.repeat(earned)+'☆'.repeat(3-earned)+'</strong><span></span>'
-  rating.setAttribute('aria-label',t('# stars',earned))
-  rating.querySelector('span').textContent=level%10===0?'🏆 '+t('Milestone #',level):t('Clear · All hearts · No hints')
-  box.querySelector('p').append(rating)
-  if(level<ARROW_LEVELS)box.querySelector('.ae-primary').insertAdjacentHTML('beforeend',icon('down'))
-  const prize=document.createElement('div')
-  prize.className='ae-prize'
-  prize.setAttribute('aria-hidden','true')
-  prize.innerHTML=`<svg viewBox="0 0 160 156" aria-hidden="true">
-   <circle cx="80" cy="78" r="60" fill="none" stroke="#99a6f8" stroke-width="1.5" stroke-dasharray="2 8"/>
-   <circle cx="80" cy="78" r="46" fill="#e5eaff"/>
-   <circle cx="80" cy="78" r="36" fill="#5061e9"/>
-   <path d="M62 78l12 12 25-27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M80 7v12M80 137v12M9 78h12M139 78h12" stroke="#5061e9" stroke-width="2.5" stroke-linecap="round"/>
-  </svg>`
-  box.prepend(prize)
+  card.querySelectorAll('.gwr-stat dd')[1].replaceChildren(hearts)
+  if(!last){
+   const more=card.querySelector('.extra-result').cloneNode()
+   more.textContent=t('Choose level')
+   more.onclick=()=>{card.close();card.remove();levels()}
+   card.querySelector('.extra-result').after(more)
+  }
   if(!celebrate)return
-  music.victory(box)
+  music.victory(card)
   if(reduced)return
-  prize.classList.add('celebrate')
+  card.querySelector('.ae-prize').classList.add('celebrate')
   const shower=document.createElement('div')
   shower.className='ae-confetti';shower.setAttribute('aria-hidden','true')
-  box.append(shower)
+  card.append(shower)
   const cheer=document.createElement('strong')
   cheer.textContent=state.lang==='en'?['Spectacular!','Brilliant!','Beautifully done!','Excellent!','Amazing!'][(level-1)%5]:t('Spectacular!')
   shower.append(cheer)
-  const colors=['#283bdf','#697af9','#a3afff',state.dark?'#edf0ff':'#171e42','#c7cbe1']
+  // Paper strips in ink and indigo.
+  const colors=[ink.accent,'#697af9','#a3afff',ink.line,'#c7cbe1']
   for(let i=0;i<94;i++){
    const piece=document.createElement('i')
    piece.style.cssText='--left:'+rand(100)+'%;--drift:'+(rand(110)-55)+'px;--delay:'+(rand(1100)-510)+'ms;--time:'+(1210+rand(400))+'ms;--color:'+colors[i%colors.length]
@@ -9949,7 +9843,6 @@ function arrowEscape(){
  find('.levels').onclick=()=>{if(!fx)levels()}
  find('.pause').onclick=pause
  find('.ae-streak').onclick=streak
- root.classList.toggle('ae-dark',state.dark)
  function toggleSound(){
   state.muted=!state.muted;gwpPrefs.setMuted(state.muted)
   if(state.muted){stopMusic();menuTune=false}
@@ -9962,12 +9855,13 @@ function arrowEscape(){
  find('.ae-config').onclick=settings
  find('.ae-browse').onclick=levels
  find('.ae-current').onclick=home
+ window.addEventListener('gwp-theme',onTheme);onTheme()
  showMenu()
  const observer=new ResizeObserver(()=>resize())
  observer.observe(canvas)
  document.onvisibilitychange=()=>{if(document.hidden)pause();else updateStreak()}
  window.addEventListener('blur',cancelGesture)
- leaveGame=()=>{window.removeEventListener('blur',cancelGesture);cancelGesture();observer.disconnect();cancelAnimationFrame(frame);clearTimeout(messageTimer);if(box.open)box.close()}
+ leaveGame=()=>{window.removeEventListener('blur',cancelGesture);window.removeEventListener('gwp-theme',onTheme);cancelGesture();observer.disconnect();cancelAnimationFrame(frame);clearTimeout(messageTimer);if(box.open)box.close()}
 }
 const gameSlugs={ludo:0,snake:1,'2048':2,'memory-match':3,'brick-breaker':4,'tic-tac-toe':5,minesweeper:6,'reaction-test':7,'number-puzzle':8,'tap-challenge':9,'snakes-and-ladders':10,'arrow-escape':11}
 function routeHash(){
