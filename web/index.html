@@ -820,16 +820,26 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #puzzle .veil small{color:#fff;font:600 15px var(--gwp-font)}
 #puzzle .paused .veil{display:grid}
 #puzzle .paused .grid{visibility:hidden}
+/* How many keys are in their right place. It shows only where there is room. */
+#puzzle .placed{display:none;align-items:center;gap:12px;width:100%;max-width:480px;margin:0 auto;font:800 14px/1.2 var(--gwp-font);white-space:nowrap}
+#puzzle .placed i{flex:1;height:10px;border-radius:5px;overflow:hidden;background:var(--gwp-raised);box-shadow:inset 0 0 0 1px var(--gwp-line)}
+#puzzle .placed i::before{content:"";display:block;height:100%;border-radius:inherit;background:linear-gradient(#ffd24a,#eda512);transform:translateX(calc(var(--done)*100% - 100%));transition:transform .2s var(--gwp-ease)}
+@media(min-height:700px){#puzzle .placed{display:flex}}
 /* How to play: the finished board beside the rules. */
-#puzzle .how{display:grid;gap:14px;justify-items:center;text-align:left}
-#puzzle .how .board{width:min(100%,230px);margin-bottom:12px}
-#puzzle .how ul{margin:0;padding-left:20px;color:var(--gwp-muted);font-size:15px;line-height:1.4}
-#puzzle .how li+li{margin-top:6px}
+#puzzle .how{display:grid;gap:14px;justify-items:center;margin-bottom:16px;text-align:left}
+#puzzle .how .board{width:min(230px,25dvh);margin-bottom:9px}
+#puzzle .how ul{margin:0;padding-left:20px;color:var(--gwp-muted);font-size:15px;line-height:1.35}
+#puzzle .how li+li{margin-top:5px}
+@media(max-height:620px){
+ #puzzle .how{margin-bottom:0}
+ #puzzle .how ul{font-size:14px;line-height:1.3}
+ #puzzle dialog h2{margin-bottom:10px}
+}
 @media(orientation:landscape) and (max-height:520px){
  #puzzle .gwp-shell{grid-template-columns:minmax(min(100dvh - 26px,100% - 222px),1fr) minmax(206px,350px)}
  #puzzle dialog.gwp-sheet{width:min(92vw,660px);padding:14px 22px}
- #puzzle .how{grid-template-columns:210px 1fr;align-items:center}
- #puzzle .how ul{font-size:14px;line-height:1.3}
+ #puzzle .how{grid-template-columns:auto 1fr;align-items:center;gap:20px}
+ #puzzle .how .board{width:48dvh}
 }
 @media(orientation:landscape) and (max-width:640px){
  #puzzle .gwp-head h1{font-size:16px;white-space:normal}
@@ -2746,15 +2756,16 @@ function puzzle(){
  main.innerHTML=`<div id="puzzle" class="gwp-game"><section class="gwp-shell gwp-wide">
   ${gameHead('Number Puzzle',headButton('info','help','How to play'))}
   <div class="gwp-stats stats">${statTile('tm','time','Time','00:00')}${statTile('mv','moves','Moves',0)}${statTile('bs','crown','Best','--')}</div>
+  <div class="placed"><i></i><span></span></div>
   <div class="gwp-stage"><div class="board"><div class="grid" role="group" aria-label="Number puzzle board"></div>
-   <div class="veil">${gwpIcon('play')}Paused<small>Tap to go on</small></div></div><div class="gwp-toast msg" aria-live="polite"></div></div>
+   <div class="veil">${gwpIcon('play')}Paused<small>Tap to continue</small></div></div><div class="gwp-toast msg" aria-live="polite"></div></div>
   <div class="gwp-controls"><div class="gwp-row"><button class="gwp-btn retry">${gwpIcon('restart')}Retry</button><button class="gwp-btn bulb">${gwpIcon('bulb')}Hint</button>
     <label class="gwp-select size"><select aria-label="Board size">${range(7).map(i=>`<option value="${i+3}">${i+3} × ${i+3}</option>`).join('')}</select>${gwpIcon('down')}</label></div>
    <button class="gwp-btn primary go"></button></div>
   <dialog class="gwp-sheet" aria-labelledby="puzzle-how"></dialog>
  </section></div>`
  const root=main.firstChild,find=s=>root.querySelector(s)
- const grid=find('.grid'),board=find('.board'),stage=find('.gwp-stage'),dialog=find('dialog'),sel=find('select'),go=find('.go'),live=find('.msg')
+ const grid=find('.grid'),board=find('.board'),stage=find('.gwp-stage'),dialog=find('dialog'),sel=find('select'),go=find('.go'),live=find('.msg'),placed=find('.placed')
  const [timeLabel,moveLabel,bestLabel]=root.querySelectorAll('.stats b')
  const hints=hintCounter(find('.bulb'))
  area=grid
@@ -2819,13 +2830,17 @@ function puzzle(){
  }
  function place(el,i){el.style.setProperty('--x',i%n);el.style.setProperty('--y',Math.floor(i/n))}
  function draw(){
+  let done=0
   a.forEach((v,i)=>{
    place(v?tiles[v]:hole,i)
    if(!v)return
    const home=v===i+1
+   if(home)done++
    tiles[v].classList.toggle('home',home)
    tiles[v].setAttribute('aria-label','Tile '+v+(home?', in place':''))
   })
+  placed.style.setProperty('--done',done/(a.length-1))
+  placed.lastChild.textContent=done+' of '+(a.length-1)+' in place'
  }
  function move(i){
   if(state==='paused'||state==='won'||i<0||i>=a.length)return
@@ -2941,9 +2956,10 @@ function puzzle(){
  function info(){
   pause()
   dialog.innerHTML=`<h2 id="puzzle-how">How to play</h2><div class="how"><div class="board" role="img" aria-label="Finished board: 1 to ${n*n-1} in order, with the gap in the bottom right corner"><div class="grid"></div></div><ul>
-   <li>Slide the keys until 1 to ${n*n-1} are in order and the gap is in the bottom right corner. A key in its right place shows a golden corner.</li>
-   <li>Tap a key next to the gap, or any key in its row or column to slide the whole line. Swipes and arrow keys work too.</li>
-   <li>The clock starts with your first move or with Start.</li>
+   <li>Slide the keys into order, 1 to ${n*n-1}, with the gap at the end.</li>
+   <li>A golden corner marks a key in its place.</li>
+   <li>Tap any key in line with the gap to slide the whole line. Swipes and arrow keys work too.</li>
+   <li>The clock starts with your first move.</li>
    <li>Stuck? Hint shows a good next key.</li></ul></div><button class="gwp-btn primary">Got it</button>`
   const mini=dialog.querySelector('.grid')
   layout(mini)
