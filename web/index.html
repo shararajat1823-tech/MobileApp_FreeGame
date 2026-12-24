@@ -731,58 +731,38 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 #climb button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
 
 /* === 2048 === */
-/* 2048 */
-#tiles{position:fixed;inset:0;overflow:auto;background:#f8f9ff;color:#22294d;
- padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
- display:flex;user-select:none}
+/* 2048: glazed tiles in a fired-clay tray. --u is 1% of the board's width. */
 #tiles:focus{outline:none}
-#tiles section{width:min(100%,440px,max(260px,100dvh - 258px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
- margin:auto;display:grid;gap:clamp(12px,2.2dvh,22px)}
-#tiles button{background:white;color:inherit;border:1px solid #e2e5f3;box-shadow:0 3px 0 #e1e4f2;
- display:flex;align-items:center;justify-content:center;gap:8px;font:750 16px system-ui;min-height:46px;padding:0 12px}
-#tiles button:active:enabled{transform:translateY(2px);box-shadow:none}
-#tiles button:disabled{opacity:.52}
-#tiles header button{border-radius:50%;width:46px;padding:0}
-#tiles svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-#tiles h1{display:flex;gap:3px;margin:0;font:900 clamp(23px,7vw,32px)/1 system-ui}
-#tiles h1 span{display:grid;place-items:center;width:1.14em;height:1.32em;border-radius:9px;box-shadow:inset 0 -3px #1820471a}
-#tiles h1 span:first-child{background:#b7d9ff;transform:rotate(-7deg)}
-#tiles h1 span:nth-child(2){background:#9debd8;transform:translateY(-3px)}
-#tiles h1 span:nth-child(3){background:#ffda80;transform:rotate(5deg)}
-#tiles h1 span:last-child{background:#ffb39f;transform:translateY(-2px) rotate(-3deg)}
-#tiles .scores,#tiles footer{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#tiles .scores>div{background:#e9e6ff;color:#4937ab;border-radius:17px;padding:9px 4px;position:relative}
-#tiles .scores>div+div{background:#fff0cc;color:#834912}
-#tiles small{color:inherit;font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:1.3px;margin:0}
-#tiles strong{display:block;font:850 clamp(21px,3.4dvh,29px)/1.2 system-ui;font-variant-numeric:tabular-nums}
-#tiles .gain{position:absolute;right:8%;top:25%;font-weight:900;color:#5031cf;text-shadow:0 1px 3px white;z-index:3}
-#tiles .well{padding:2.6%;border-radius:6%;background:#41496d;box-shadow:0 5px #272f56,0 13px 24px #34397526}
-#tiles .grid{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:2.4%;touch-action:none;container-type:inline-size}
-#tiles .slot,#tiles .tile{background:#687295;border-radius:16%;box-shadow:inset 0 3px #1b25442e}
-#tiles .tile{position:absolute;display:grid;place-items:center;width:23.2%;height:23.2%;background:var(--paint);
- font:850 calc(var(--size)*1cqw)/1 system-ui;letter-spacing:-.04em;box-shadow:inset 0 2px #ffffff66,inset 0 -4px #25243a22,0 2px 3px #17214a45}
-#tiles p{margin:0;color:#59607d;font:600 14px/1.4 system-ui;min-height:0}
-#tiles .primary{background:#5444d9;color:white;box-shadow:0 3px #36299d;border-color:transparent}
-#tiles dialog{background:white;color:inherit;width:min(82vw,315px);border:0;border-radius:24px;padding:25px;box-shadow:0 20px 60px #18224744}
-#tiles dialog::backdrop{background:#19234380}
-#tiles dialog h2{font-size:26px;margin:0 0 12px}
-#tiles dialog button{width:100%;margin-top:14px}
-@media(max-height:580px) and (orientation:landscape){
- #tiles section{width:min(100%,740px);grid-template-columns:min(100dvh - 38px,55%) 1fr;align-items:center}
- #tiles .well{grid-row:1/5;grid-column:1}
- #tiles header button{min-height:38px;width:38px}
- #tiles h1{font-size:20px}
- #tiles footer{gap:6px}
- #tiles footer button{font-size:14px;padding:0 5px;gap:4px}
+#tiles .scores>div{position:relative}
+#tiles .gain{position:absolute;right:10px;top:6px;font:900 17px/1 var(--gwp-font);color:var(--gwp-text);pointer-events:none}
+#tiles .gwp-stage{touch-action:none}
+#tiles .tray{--clay:#8d5038;--clay2:#6c3825;--lip:#4b2316;--slot:#4d2618;--rim:#c98866;position:relative;width:min(100cqw,100cqh - 9px,640px);aspect-ratio:1;margin-bottom:9px;border-radius:7%;
+ background:linear-gradient(var(--clay),var(--clay2));box-shadow:inset 0 2px 0 var(--rim),inset 0 -3px 6px var(--lip),0 9px 0 var(--lip),0 26px 36px -14px var(--gwp-shade)}
+[data-hub-theme=light] #tiles .tray{--clay:#bd7450;--clay2:#a05a39;--lip:#7a3d22;--slot:#824529;--rim:#e9b18f}
+#tiles .grid{--u:1cqw;position:absolute;inset:2.9%;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);gap:2.4%;container-type:size}
+#tiles .slot{border-radius:3.6cqw;background:var(--slot);box-shadow:inset 0 .9cqw 1.4cqw #2a1009a6,inset 0 -.3cqw 0 var(--clay)}
+#tiles .tile{display:grid;place-items:center;padding-bottom:calc(1.3*var(--u));border-radius:calc(3.6*var(--u));color:var(--ink);
+ background:radial-gradient(85% 55% at 50% 4%,#ffffff70,#fff0),var(--face);
+ box-shadow:inset 0 calc(.45*var(--u)) 0 #ffffff8c,inset 0 calc(-1.7*var(--u)) 0 var(--edge),0 calc(.9*var(--u)) calc(1.3*var(--u)) #2208038c;
+ font:900 calc(var(--fs)*var(--u))/1 var(--gwp-font);letter-spacing:-.045em}
+#tiles .grid .tile{position:absolute;left:0;top:0;width:23.2%;height:23.2%;translate:calc(var(--x)*110.345%) calc(var(--y)*110.345%)}
+#tiles .tile.gold{box-shadow:inset 0 0 0 calc(.6*var(--u)) #fff4bd,inset 0 calc(-2*var(--u)) 0 calc(.2*var(--u)) var(--edge),0 0 calc(3.4*var(--u)) #ffc43caa,0 calc(.9*var(--u)) calc(1.3*var(--u)) #2208038c}
+/* The road from the biggest tile to the next goal. It shows only where there is room. */
+#tiles .goal{display:none;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;max-width:480px;margin:0 auto}
+#tiles .goal .tile{--u:2.1px;width:50px;height:46px}
+#tiles .path{display:flex;justify-content:space-between}
+#tiles .path i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--gwp-muted);opacity:.5}
+#tiles .path i.on{background:var(--gwp-text);box-shadow:none;opacity:1}
+#tiles .tip{min-height:19px;font:600 14px/19px var(--gwp-font)}
+#tiles dialog p{text-wrap:balance}
+#tiles .gwp-row{grid-template-columns:1fr 1.6fr}
+@media(min-height:700px){
+ #tiles .goal{display:grid}
+ #tiles .scores b{font-size:26px}
 }
-@media(min-width:760px) and (min-height:600px){#tiles section{width:min(100%,620px,100dvh - 276px);gap:14px}}
-#tiles{background:linear-gradient(155deg,#fff7e9,#ffedda);color:#462a31}
-#tiles .well{background:#563744;box-shadow:0 5px #341f2e,0 17px 36px #87371130,inset 0 1px #ffffff38}
-#tiles .slot{background:#795769}
-#tiles .primary{background:#a73b17;box-shadow:0 3px #75250b}
-#tiles .scores>div{box-shadow:0 6px 20px #7e392315}
-@media(prefers-reduced-motion:no-preference){#tiles button:not(:disabled):active{filter:brightness(.91)}}
-#tiles button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
+/* A short phone on its side: the board gets the height, the numbers get the rest. */
+@media(orientation:landscape) and (max-height:520px){#tiles .gwp-shell{grid-template-columns:minmax(min(100dvh - 26px,100% - 222px),1fr) minmax(206px,350px)}}
+@media(orientation:landscape) and (max-width:640px){#tiles .gwp-row svg{display:none}}
 
 /* === Memory Match === */
 /* Memory Match: velvet table, framed cards with a gold star on the back. */
@@ -813,317 +793,158 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 @keyframes memMix{40%{transform:scale(.6) rotate(-8deg);opacity:.4}}
 
 /* === Number Puzzle === */
-/* Number Puzzle */
-#puzzle{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;color:#f4efff;
- padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
- font-family:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;
- background:radial-gradient(90% 55% at 50% 0%,#3b1d86 0%,#1d1046 55%,transparent 100%),
-  radial-gradient(70% 45% at 85% 100%,#2c1470 0%,transparent 70%),linear-gradient(#150b36,#0b0620);}
-#puzzle section{--w:min(100%,430px,max(250px,100dvh - 420px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
- width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8dvh,18px)}
-#puzzle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#puzzle svg.fill{fill:currentColor;stroke:none}
-#puzzle button,#puzzle select{font-family:inherit;color:inherit;border-radius:16px}
-#puzzle .top{width:100%;display:flex;gap:10px;align-items:center}
-#puzzle .top .gap{flex:1}
-#puzzle .round{width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;border-radius:15px;
- background:linear-gradient(#ffffff17,#ffffff08);border:1px solid #ffffff22;box-shadow:inset 0 1px 0 #ffffff1f,0 6px 16px #0005}
-#puzzle .title{position:relative;margin-top:2px}
-#puzzle h1{margin:0;font-size:clamp(32px,9vw,44px);font-weight:850;letter-spacing:-1px;display:flex;align-items:center;gap:10px;justify-content:center;line-height:1.05}
-#puzzle h1 em{font-style:normal;background:linear-gradient(100deg,#c9a8ff,#9f6bff 55%,#d58cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#puzzle h1 svg{width:.95em;height:.95em;color:#b98cff;filter:drop-shadow(0 0 10px #9c5cff99)}
-#puzzle .spark{position:absolute;color:#d9c4ff;width:14px;height:14px}
-#puzzle .spark.a{left:-14px;top:-10px}
-#puzzle .spark.b{right:-10px;top:-16px;width:18px;height:18px}
-#puzzle .spark.c{right:28%;top:-22px;width:10px;height:10px;opacity:.7}
-#puzzle .sub{margin:0;min-height:0;max-width:330px;color:#bdb2e3;font-size:15px;line-height:1.4}
-#puzzle .stats{width:var(--w);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#puzzle .stats div{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 6px;border-radius:18px;text-align:left;
- background:linear-gradient(#ffffff14,#ffffff07);border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff17}
-#puzzle .stats svg{color:#b48aff;width:24px;height:24px}
-#puzzle .stats small{margin:0;font-size:12px;color:#b1a6d8;font-weight:600}
-#puzzle .stats b{display:block;font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
-#puzzle .board{position:relative;width:var(--w);aspect-ratio:1;min-height:0;flex:none;padding:3.4%;border-radius:28px;touch-action:none;
- background:linear-gradient(150deg,#ffffff12,#ffffff05);border:1.5px solid #a77bff88;
- box-shadow:0 0 0 1px #ffffff0d inset,0 0 30px #8b55ff55,0 0 70px #6d3cff2a,0 20px 40px #0007;backdrop-filter:blur(6px)}
-#puzzle .grid{position:relative;width:100%;aspect-ratio:1}
-#puzzle .tile,#puzzle .hole{position:absolute;left:0;top:0;width:var(--t);height:var(--t);
- transform:translate(calc(var(--x)*var(--s)),calc(var(--y)*var(--s)))}
-#puzzle .tile{min-height:0;padding:0;border:0;border-radius:17%;overflow:hidden;color:#fff;font-weight:800;
- display:grid;place-items:center;font-size:var(--fs);text-shadow:0 2px 6px #2a0a7a99;
- background:linear-gradient(160deg,#b896ff 0%,#8a5cff 38%,#6a35ec 72%,#5726c9 100%);
- box-shadow:inset 0 2px 0 #ffffff70,inset 0 -5px 12px #34108a99,0 7px 16px #12053f99,0 0 14px #7b45ff40;
- transition:transform .14s cubic-bezier(.3,.7,.4,1),filter .2s}
-#puzzle .tile::before{content:"";position:absolute;inset:0 0 52% 0;background:linear-gradient(#ffffff40,#ffffff00);border-radius:inherit;pointer-events:none}
-#puzzle .tile::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-28%;height:55%;pointer-events:none;border-radius:50%;
- background:radial-gradient(60% 50% at 30% 40%,#ffffff26,#ffffff00 70%),radial-gradient(50% 42% at 78% 30%,#2b0b8a55,#2b0b8a00 70%)}
-#puzzle .tile span{position:relative;z-index:1}
-#puzzle .tile:active{filter:brightness(1.15)}
-#puzzle .tile.hint{animation:pzHint .55s ease-in-out 4 alternate;z-index:2;outline:3px solid #ffe577;outline-offset:-3px}
-#puzzle .hole{border:2px dashed #a98bff77;border-radius:17%;display:grid;place-items:center;color:#a98bff55;background:#00000018;
- transition:transform .14s cubic-bezier(.3,.7,.4,1)}
-#puzzle .hole svg{width:42%;height:42%}
-#puzzle .board.won .tile{animation:pzWin .5s ease calc(var(--i)*40ms) both}
-#puzzle .veil{position:absolute;inset:0;border-radius:inherit;display:none;place-items:center;align-content:center;gap:6px;
- background:#140a35bb;backdrop-filter:blur(8px);font-size:22px;font-weight:800}
-#puzzle .veil small{margin:0;font-size:14px;color:#c9bdf0;font-weight:600}
-#puzzle .board.paused .veil{display:grid}
-#puzzle .size{position:relative;display:flex;align-items:center}
-#puzzle select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 44px 0 22px;font-size:17px;font-weight:750;border-radius:22px;
- background:linear-gradient(#ffffff16,#ffffff08);border:1px solid #ffffff24;box-shadow:inset 0 1px 0 #ffffff1c}
-#puzzle select option{color:#1b1040}
-#puzzle .size svg{position:absolute;right:16px;width:18px;height:18px;pointer-events:none;color:#cbb6ff}
-#puzzle .actions{width:var(--w);display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:12px;align-items:center}
-#puzzle .actions button{min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:750;padding:0 10px;
- background:linear-gradient(#ffffff16,#ffffff08);border:1px solid #ffffff22;box-shadow:inset 0 1px 0 #ffffff1c,0 6px 16px #0004}
-#puzzle .actions .go{min-height:62px;font-size:20px;border-radius:20px;border:1px solid #c8a6ff88;
- background:linear-gradient(135deg,#a77bff,#7442f5 55%,#5b2ad8);box-shadow:inset 0 2px 0 #ffffff55,0 0 24px #8b55ffaa,0 10px 24px #3a12a088}
-#puzzle .actions .go svg{width:24px;height:24px}
-#puzzle .actions .bulb svg{color:#ffd66b}
-#puzzle .bulb{position:relative}
-#puzzle .hint-count{position:absolute;right:-2px;top:-5px;display:grid;place-items:center;min-width:21px;height:21px;border-radius:50%;font:800 13px system-ui;color:#38230c;background:#ffdb76;box-shadow:0 2px 7px #0d081988}
-#puzzle .bulb:disabled{opacity:.5;cursor:default}
-#puzzle dialog{width:min(88vw,360px);border:1px solid #a77bff66;border-radius:26px;padding:22px;color:#f4efff;text-align:center;
- background:linear-gradient(160deg,#2c1868,#170b3b);box-shadow:0 0 40px #7b45ff55,0 24px 60px #000a}
-#puzzle dialog::backdrop{background:#07031acc;backdrop-filter:blur(4px)}
-#puzzle dialog h2{margin:4px 0 10px;font-size:26px;letter-spacing:-.5px}
-#puzzle dialog p{min-height:0;color:#c9bdf0;line-height:1.5;margin:6px 0}
-#puzzle dialog ul{text-align:left;color:#d6cdf5;padding-left:20px;line-height:1.55;margin:8px 0 4px}
-#puzzle dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-#puzzle dialog .row div{padding:10px;border-radius:16px;background:#ffffff10;border:1px solid #ffffff1c}
-#puzzle dialog .row b{display:block;font-size:22px}
-#puzzle dialog .badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#ffd66b;color:#3a2300;font-weight:800;font-size:13px}
-#puzzle dialog button{width:100%;margin-top:10px;min-height:50px;background:linear-gradient(135deg,#a77bff,#6c3af0);border:0;font-size:17px;font-weight:750}
-#puzzle dialog button.plain{background:#ffffff14;border:1px solid #ffffff22}
-@media (max-height:700px){
- #puzzle .sub{display:none}
- #puzzle section{--w:min(100%,430px,max(250px,100dvh - 350px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+/* Number Puzzle: ivory keys in a teal tray. A key in its right place shows a golden corner. */
+#puzzle .gwp-stage{touch-action:none}
+#puzzle .board{--tray:#1c8a7d;--tray2:#0f6159;--lip:#073f3a;--rim:#6fd6c5;--well:#07403c;position:relative;width:min(100cqw,100cqh - 9px,640px);aspect-ratio:1;margin-bottom:9px;border-radius:7%;
+ background:linear-gradient(var(--tray),var(--tray2));box-shadow:inset 0 2px 0 var(--rim),inset 0 -3px 6px var(--lip),0 9px 0 var(--lip),0 26px 36px -14px var(--gwp-shade)}
+[data-hub-theme=light] #puzzle .board{--tray:#34b3a1;--tray2:#1d8b7d;--lip:#126357;--rim:#a8ece0;--well:#0f6a60}
+#puzzle .board::before{content:"";position:absolute;inset:2.6%;border-radius:5%;background:var(--well);box-shadow:inset 0 5px 12px #00211f8c,inset 0 -1px 0 var(--tray)}
+#puzzle .grid{position:absolute;inset:3.7%;container-type:size}
+#puzzle :is(.tile,.hole){position:absolute;left:0;top:0;width:var(--t);height:var(--t);border-radius:calc(15cqw/var(--n));
+ transform:translate(calc(var(--x)*var(--s)),calc(var(--y)*var(--s)));transition:transform .14s var(--gwp-ease)}
+#puzzle .hole{background:#032d2a;box-shadow:inset 0 calc(5cqw/var(--n)) calc(8cqw/var(--n)) #001514b3}
+#puzzle .tile{display:grid;place-items:center;min-height:0;padding:0;color:#0e4a4b;font:900 calc(46cqw/var(--n))/1 var(--gwp-font);letter-spacing:-.04em;
+ background:linear-gradient(#eadcbd,#b99f70);box-shadow:0 calc(3cqw/var(--n)) calc(6cqw/var(--n)) #001e1c99}
+#puzzle .tile:active{filter:none}
+#puzzle .tile::before{content:"";position:absolute;inset:4% 7% 14%;border-radius:calc(12cqw/var(--n));background:radial-gradient(100% 90% at 50% 0,#fffef9,#f8edd6);box-shadow:inset 0 0 0 1px #fff}
+#puzzle .tile span{position:relative;translate:0 -9%}
+#puzzle .tile:active::before,#puzzle .tile:active span{transform:translateY(4%)}
+#puzzle .tile.home::after{content:"";position:absolute;right:7%;top:4%;width:29%;height:29%;border-radius:0 calc(12cqw/var(--n)) 0 0;background:linear-gradient(200deg,#ffd24a,#e59a06);clip-path:polygon(0 0,100% 0,100% 100%)}
+#puzzle .tile:is(.hint,:focus-visible){z-index:2}
+#puzzle .tile.hint{outline:max(3px,calc(5cqw/var(--n))) solid #ffc83d;outline-offset:-1px;animation:pzHint .4s ease-in-out 5 alternate}
+#puzzle .won .tile{animation:pzWin .42s var(--gwp-ease) calc(var(--i)*40ms)}
+#puzzle .won .tile::before{background:radial-gradient(100% 90% at 50% 0,#ffe58c,#ffc83d);box-shadow:inset 0 0 0 1px #fff3c4}
+#puzzle .veil{position:absolute;inset:0;z-index:3;display:none;place-items:center;place-content:center;gap:4px;border-radius:inherit;cursor:pointer;
+ background:linear-gradient(#17756a,#0b5149);color:#fff;font:900 24px/1.2 var(--gwp-font)}
+#puzzle .veil svg.gwp-i{width:54px;height:54px;padding:14px;border-radius:50%;background:#ffc83d;color:#3a2600;margin-bottom:8px}
+#puzzle .veil small{color:#fff;font:600 15px var(--gwp-font)}
+#puzzle .paused .veil{display:grid}
+#puzzle .paused .grid{visibility:hidden}
+/* How many keys are in their right place. It shows only where there is room. */
+#puzzle .placed{display:none;align-items:center;gap:12px;width:100%;max-width:480px;margin:0 auto;font:800 14px/1.2 var(--gwp-font);white-space:nowrap}
+#puzzle .placed i{flex:1;height:10px;border-radius:5px;overflow:hidden;background:var(--gwp-raised);box-shadow:inset 0 0 0 1px var(--gwp-line)}
+#puzzle .placed i::before{content:"";display:block;height:100%;border-radius:inherit;background:linear-gradient(#ffd24a,#eda512);transform:translateX(calc(var(--done)*100% - 100%));transition:transform .2s var(--gwp-ease)}
+@media(min-height:700px){#puzzle .placed{display:flex}}
+/* How to play: the finished board beside the rules. */
+#puzzle .how{display:grid;gap:14px;justify-items:center;margin-bottom:16px;text-align:left}
+#puzzle .how .board{width:min(230px,25dvh);margin-bottom:9px}
+#puzzle .how ul{margin:0;padding-left:20px;color:var(--gwp-muted);font-size:15px;line-height:1.35}
+#puzzle .how li+li{margin-top:5px}
+@media(max-height:620px){
+ #puzzle .how{margin-bottom:0}
+ #puzzle .how ul{font-size:14px;line-height:1.3}
+ #puzzle dialog h2{margin-bottom:10px}
 }
-#puzzle button:focus-visible,#puzzle select:focus-visible{outline:2px solid #c9a8ff;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){
- #puzzle .tile,#puzzle .hole{transition:none}
- #puzzle .tile.hint,#puzzle .board.won .tile{animation:none}
- #puzzle .tile.hint{outline:3px solid #ffd66b}
+@media(orientation:landscape) and (max-height:520px){
+ #puzzle .gwp-shell{grid-template-columns:minmax(min(100dvh - 26px,100% - 222px),1fr) minmax(206px,350px)}
+ #puzzle dialog.gwp-sheet{width:min(92vw,660px);padding:14px 22px}
+ #puzzle .how{grid-template-columns:auto 1fr;align-items:center;gap:20px}
+ #puzzle .how .board{width:48dvh}
 }
-#puzzle section{gap:10px;--w:min(100%,430px,max(250px,100dvh - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
-#puzzle .sub{display:none}
-#puzzle .title{margin-top:-56px;height:46px;display:flex;align-items:center;pointer-events:none}
-#puzzle .title{transform:translateX(28px)}
-#puzzle h1{font-size:22px;letter-spacing:-.4px}
-#puzzle h1 svg,#puzzle .spark{display:none}
-#puzzle .stats div{padding:6px}
-#puzzle .board{order:1}
-#puzzle .actions{order:2}
-#puzzle .game-options{order:3}
-#puzzle .actions button{min-width:0;padding:0 6px}
-@media (max-width:350px){
- #puzzle .actions button{font-size:15px;gap:5px}
- #puzzle .actions .go{font-size:17px}
+@media(orientation:landscape) and (max-width:640px){
+ #puzzle .gwp-head h1{font-size:16px;white-space:normal}
+ #puzzle .gwp-row .gwp-btn svg{display:none}
+ #puzzle .size select{padding:0 22px 0 4px}
+ #puzzle .size svg.gwp-i{right:6px}
 }
-@media(max-width:430px){
- #puzzle .top button[aria-label="Home"]{display:none}
- #puzzle .title{transform:none}
-}
-@media(min-width:760px) and (min-height:600px){
- #puzzle section{display:grid;max-width:1020px;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;gap:10px 22px;
-   grid-template-areas:"head head" "stats options" "status status" "play play" "actions foot"}
- #puzzle .top{grid-area:head}
- #puzzle .stats{grid-area:stats}
- #puzzle .game-options{grid-area:options}
- #puzzle .board{grid-area:play}
- #puzzle section{--w:min(620px,100dvh - 250px);grid-template-areas:"head head" "stats options" "play play" "actions actions"}
- #puzzle .stats{width:100%}
- #puzzle .title{grid-area:head;margin:0;transform:none}
- #puzzle h1{font-size:32px}
- #puzzle .actions{grid-area:actions;width:min(100%,var(--w))}
- #puzzle .board{padding:16px}
-}
-#puzzle{font-family:Nunito,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-#puzzle :is(button,select,input){font-family:inherit}
-#puzzle{background:radial-gradient(ellipse at 30% 15%,#17465a,transparent 65%),#081426}
-#puzzle .board{background:linear-gradient(145deg,#257887,#14223d);box-shadow:0 15px 40px #06122177,inset 0 1px #ffffff50}
-@media(prefers-reduced-motion:no-preference){#puzzle button:not(:disabled):active{filter:brightness(.91)}}
-#puzzle .stats div{background:#ffffff0e;border:1px solid #ffffff20;box-shadow:inset 0 1px #fff1}
-#puzzle .stats small{color:#e1daef}
-#puzzle .stats svg{color:#85e6d5}
-#puzzle button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
-@keyframes pzHint{to{box-shadow:inset 0 2px 0 #ffffff70,0 0 0 3px #ffd66b,0 0 26px #ffcc4d;filter:brightness(1.2)}}
-@keyframes pzWin{50%{filter:brightness(1.45);box-shadow:inset 0 2px 0 #ffffff70,0 0 24px #c9a0ff}}
+@keyframes pzHint{to{scale:1.05}}
+@keyframes pzWin{40%{scale:1.09;translate:0 -4%}}
 
 /* === Minesweeper === */
-#mine .game-options .seg button{min-width:0;padding-inline:3px}
-#mine{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;color:#f1efff;
- padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
- font-family:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;
- background:radial-gradient(60% 30% at 50% 0%,#241c63 0%,transparent 70%),radial-gradient(50% 30% at 100% 100%,#1c1a5a77 0%,transparent 70%),linear-gradient(#11102e,#0b0a22 70%,#0d0c28);}
-#mine section{--bw:min(100%,470px,max(280px,100dvh - 510px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
- width:100%;max-width:500px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(9px,1.4dvh,14px)}
-#mine svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#mine svg.fill{fill:currentColor;stroke:none}
-#mine button{font-family:inherit;color:inherit}
-#mine .glass{background:linear-gradient(160deg,#ffffff11,#ffffff05);border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff14,0 8px 22px #0005}
-#mine .top{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
-#mine .top button{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 18px 0 14px;border-radius:16px;font-size:17px;font-weight:750}
-#mine .top .records{padding:0 18px}
-#mine h1{margin:0;font-size:clamp(24px,7vw,38px);font-weight:850;letter-spacing:-.6px;white-space:nowrap;min-width:0}
-#mine .sub{margin:-2px 0 0;min-height:0;color:#c9c4e8;font-size:15px}
-#mine .stats,#mine .foot,#mine .acts{width:min(100%,480px)}
-#mine .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#mine .stats>div{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px;border-radius:18px;text-align:left}
-#mine .stats svg{width:30px;height:30px}
-#mine .stats .ml svg{color:#ff4f6b}
-#mine .stats .tm svg{color:#3ee08f}
-#mine .stats .bs svg{color:#ffc23a}
-#mine small{margin:0;font-size:12.5px;color:#c3badf;font-weight:600;white-space:nowrap}
-#mine .stats b,#mine .foot b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
-#mine .seg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;padding:4px;border-radius:99px;width:min(100%,390px)}
-#mine .seg button{min-height:44px;border-radius:99px;font-size:18px;font-weight:750;background:none;border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 8px}
-#mine .seg button.on{background:linear-gradient(135deg,#8b5cff,#6a3df0);border-color:#c7b0ff99;box-shadow:inset 0 1px 0 #ffffff44,0 0 18px #7b4dff77}
-#mine .mode svg{width:24px;height:24px}
-#mine .mode .fl svg{color:#ff4f6b}
-#mine .game-options{gap:7px}
-#mine .levels{flex:none;border-radius:14px;padding-inline:12px;min-height:46px;font-size:15px;color:#ffe6a2}
-#mine dialog.picker{padding:16px;max-height:92dvh;width:min(95vw,390px)}
-#mine .level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:min(55dvh,410px);overflow:auto;overscroll-behavior:contain;padding:5px}
-#mine .level-grid button{margin:0;min-height:46px;border-radius:12px;font-variant-numeric:tabular-nums}
-#mine .level-grid button:disabled{background:#ffffff0e;color:#aaa4ce;opacity:1;cursor:default}
-#mine .level-grid button:disabled:after{content:'🔒';display:block;font-size:10px;filter:grayscale(1)}
-#mine .level-grid .cleared{background:#16594e;color:#baffdf}
-#mine .level-grid .cleared:after{content:' ✓';font-size:10px}
-#mine .level-grid button[aria-current]{outline:2px solid #ffdc74;outline-offset:1px}
-@media(max-width:400px){
- #mine .mode svg{display:none}
- #mine .seg.mode button{padding-inline:2px;font-size:14px}
- #mine .levels{padding-inline:8px;font-size:14px}
-}
-#mine .note{width:min(100%,480px);display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:0 16px;border-radius:99px;font-size:17px;font-weight:750;
- color:#ffcf7a;background:linear-gradient(90deg,#3a2a1a,#2e2318 50%,#3a2a1a);border:1px solid #d9953a88;box-shadow:0 0 16px #d9953a33}
-#mine .note.info{color:#cfc4ff;background:linear-gradient(90deg,#272263,#1f1b52);border-color:#8b6bff77;box-shadow:0 0 16px #7b4dff33}
-#mine .note.win{color:#b6ffd9;background:linear-gradient(90deg,#123d33,#0f3029);border-color:#3ee08f88;box-shadow:0 0 18px #3ee08f44}
-#mine .note.lose{color:#ffc2cc;background:linear-gradient(90deg,#4a1726,#35121d);border-color:#ff4f6b88;box-shadow:0 0 18px #ff4f6b44}
-#mine .note.pop{animation:minePop .3s ease-out}
-#mine .note .ic{font-size:20px}
-#mine .board{width:var(--bw);aspect-ratio:1;padding:min(3.2%,14px);border-radius:24px;background:linear-gradient(160deg,#1c1b47,#151439);
- border:1px solid #6b5cff55;box-shadow:inset 0 1px 0 #ffffff12,0 0 24px #5a4dff33,0 20px 40px #0007;touch-action:manipulation}
-#mine .grid{display:grid;width:100%;height:100%;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:var(--g,4px)}
-#mine .t{min-height:0;padding:0;border:0;border-radius:var(--r,9px);display:grid;place-items:center;font-size:var(--fs,20px);font-weight:850;line-height:1;
- background:linear-gradient(160deg,#3d3c7a,#2e2d66);box-shadow:inset 0 1px 0 #ffffff26,inset 0 -3px 6px #0003,0 3px 6px #0005;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#mine .t:not(.o):hover{background:linear-gradient(160deg,#4a4890,#36357a)}
-#mine .t.o{background:#1d1c45;box-shadow:inset 0 1px 3px #0005;cursor:default}
-#mine .t.o.n0{background:#1a1940}
-#mine .t svg{width:58%;height:58%}
-#mine .t.f{background:linear-gradient(160deg,#4d3f7e,#3a3170);box-shadow:inset 0 1px 0 #ffffff26,0 0 10px #ff4f6b33,0 3px 6px #0005}
-#mine .t.f svg{color:#ff4f6b;filter:drop-shadow(0 0 4px #ff2f55aa)}
-#mine .t.f.pl svg{animation:mineFlag .25s ease-out}
-#mine .t.o.new{animation:mineOpen .25s ease-out both;animation-delay:calc(var(--d,0) * 18ms)}
-#mine .n1{color:#5ec8ff}
-#mine .n2{color:#4ee08a}
-#mine .n3{color:#ff5f9e}
-#mine .n4{color:#c77dff}
-#mine .n5{color:#ff9a3d}
-#mine .n6{color:#3ee0d0}
-#mine .n7{color:#fff}
-#mine .n8{color:#aab}
-#mine .t.m{background:#2a1530}
-#mine .t.m svg,#mine .t.boom svg{color:#ff4f6b;width:72%;height:72%}
-#mine .t.boom{background:radial-gradient(circle,#ff5a6e,#a3142f);box-shadow:0 0 18px #ff2f55}
-#mine .t.boom svg{color:#fff}
-#mine .t.bad{background:#2a1530;color:#ff8899}
-#mine .t.hint{animation:mineHint .45s ease-in-out 4 alternate}
-#mine .board.won .t.f{background:linear-gradient(160deg,#1f6a55,#14503f);box-shadow:0 0 12px #3ee08f88}
-#mine .board.won .t.f svg{color:#b6ffd9;filter:drop-shadow(0 0 4px #3ee08f)}
+/* Minesweeper: blue enamel keys on a sheet of paper. --u is 1% of a square's width. */
+#mine .board{--tray:#355aa3;--tray2:#1f3a78;--lip:#101f47;--rim:#8fb2f2;--well:#0b1530;--paper:#1a2744;--rule:#2d3f66;
+ position:relative;width:min(100cqw,100cqh - 9px,640px);aspect-ratio:1;margin-bottom:9px;border-radius:6%;
+ background:linear-gradient(var(--tray),var(--tray2));box-shadow:inset 0 2px 0 var(--rim),inset 0 -3px 6px var(--lip),0 9px 0 var(--lip),0 26px 36px -14px var(--gwp-shade)}
+[data-hub-theme=light] #mine .board{--tray:#7ea6ec;--tray2:#4f7ccd;--lip:#2d5099;--rim:#d3e3ff;--well:#2c4f96;--paper:#f6f9fe;--rule:#ccd9ec}
+#mine .board::before{content:"";position:absolute;inset:1.9%;border-radius:4.4%;background:var(--well);box-shadow:inset 0 4px 10px #020a1c8c}
+#mine .grid{position:absolute;inset:2.7%;display:grid;grid-template:repeat(var(--n),minmax(0,1fr))/repeat(var(--n),minmax(0,1fr));gap:calc(7%/var(--n));container-type:size}
+#mine .t{--u:calc(1cqw/var(--n));position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;border-radius:calc(17*var(--u));color:var(--c);
+ font:900 calc(62*var(--u))/1 var(--gwp-font);letter-spacing:-.03em;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#mine .t:not(.o),#mine .t.new::after{background:linear-gradient(var(--top),var(--low));
+ box-shadow:inset 0 calc(3*var(--u)) 0 var(--shine),inset 0 calc(-10*var(--u)) 0 var(--edge),0 calc(4*var(--u)) calc(6*var(--u)) #020a1c73}
+#mine .t{--top:#66a4fb;--low:#2f6fdc;--edge:#1b4aa6;--shine:#ffffff80}
+#mine .t.alt{--top:#7bb2ff;--low:#3d7dea}
+#mine .t:active{filter:none}
+#mine .t:not(.o):active{transform:translateY(calc(4*var(--u)))}
+@media(hover:hover){#mine .board:not(.won,.lost) .t:not(.o):hover{filter:brightness(1.1)}}
+/* An open square is bare paper. Its ring fills the gap, so an open area reads as one sheet. */
+#mine .t.o{border-radius:0;background:var(--paper);box-shadow:0 0 0 calc(4.6*var(--u)) var(--rule);cursor:default}
+#mine .t.new::after{content:"";position:absolute;inset:0;border-radius:calc(17*var(--u));outline:calc(4.6*var(--u)) solid var(--well);animation:mineLift .2s ease-in calc(var(--d)*16ms) both}
+#mine .n1{--c:#86baff}
+#mine .n2{--c:#62e0a5}
+#mine .n3{--c:#ff93a2}
+#mine .n4{--c:#cfa6ff}
+#mine .n5{--c:#ffb45e}
+#mine .n6{--c:#52dde6}
+#mine .n7{--c:#fff}
+#mine .n8{--c:#b3bfd6}
+[data-hub-theme=light] #mine .n1{--c:#1556d2}
+[data-hub-theme=light] #mine .n2{--c:#0c7040}
+[data-hub-theme=light] #mine .n3{--c:#c21f39}
+[data-hub-theme=light] #mine .n4{--c:#6b2cba}
+[data-hub-theme=light] #mine .n5{--c:#9c4200}
+[data-hub-theme=light] #mine .n6{--c:#006c7a}
+[data-hub-theme=light] #mine .n7{--c:#182136}
+[data-hub-theme=light] #mine .n8{--c:#586276}
+#mine .t svg{width:78%;height:78%;margin-top:-6%;overflow:visible;pointer-events:none}
+#mine .t:is(.f,.m){--top:#fbfdff;--low:#d3e1f7;--edge:#93add8;--shine:#fff;color:#20293c}
+#mine .t.pl svg{animation:minePlant .22s var(--gwp-spring) calc(var(--d,0)*16ms) both}
+#mine .t.bad svg.flag{opacity:.45}
+#mine .t.bad .x{position:absolute;inset:11%;margin:0;color:#c21029;stroke-width:3.4}
+/* The mine that ended the game bursts out of its square. */
+#mine .t.boom:not(.o){z-index:2;background:radial-gradient(circle at 50% 45%,#ffe27a,#ff7a2e 50%,#d8162f);box-shadow:0 0 0 calc(6*var(--u)) #fff,0 0 calc(40*var(--u)) calc(10*var(--u)) #ff5a2e;scale:1.14}
+#mine .t.boom::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 calc(14*var(--u)) #ff7a2e;opacity:0;animation:mineBlast .5s ease-out}
+#mine .board.won .t.f{--top:#f0fff7;--low:#a8ecca;--edge:#3da67b;animation:mineSafe .4s var(--gwp-ease)}
+#mine .t:is(.hint,:focus-visible){z-index:2}
+#mine .t.hint{outline:max(3px,calc(9*var(--u))) solid #ffc83d;filter:drop-shadow(0 0 2px #6b4200);animation:mineHint .4s ease-in-out 4 alternate}
 #mine .board.lost{animation:mineShake .4s ease-in-out}
-#mine .acts{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
-#mine .acts button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:18px;font-size:18px;font-weight:750;padding:0 8px;position:relative;white-space:nowrap}
-#mine .acts .ng{background:linear-gradient(135deg,#8b5cff,#6a3df0);border:1px solid #c7b0ff99;box-shadow:inset 0 1px 0 #ffffff44,0 0 18px #7b4dff77}
-#mine .acts .ng svg{width:24px;height:24px}
-#mine .acts em{position:absolute;top:-7px;right:8px;min-width:22px;height:22px;border-radius:11px;background:#ffd45a;color:#3a2300;font-style:normal;font-size:13px;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 6px #0006}
-#mine .acts button:disabled{opacity:.45}
-#mine .foot{display:grid;grid-template-columns:repeat(3,1fr);border-radius:22px;padding:12px 4px}
-#mine .foot>div{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
-#mine .foot>div+div{border-left:1px solid #ffffff1c}
-#mine .foot svg{width:30px;height:30px}
-#mine .foot .wr svg{color:#8b7bff}
-#mine .foot .gp svg{color:#b48aff}
-#mine .foot .sk svg{color:#ffb02e}
-#mine dialog{width:min(88vw,360px);border:1px solid #8b6bff66;border-radius:26px;padding:22px;color:#f1efff;text-align:center;
- background:linear-gradient(160deg,#251c66,#13103c);box-shadow:0 0 40px #6d4cff55,0 24px 60px #000a}
-#mine dialog::backdrop{background:#05031acc;backdrop-filter:blur(4px)}
-#mine dialog h2{margin:4px 0 8px;font-size:26px}
-#mine dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-#mine dialog .row div{padding:10px;border-radius:16px;background:#ffffff10;border:1px solid #ffffff1c}
-#mine dialog .row b{display:block;font-size:22px}
-#mine dialog p{min-height:0;margin:6px 0;color:#c9c2ee}
-#mine dialog .badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#ffd45a;color:#3a2300;font-weight:800;font-size:13px}
-#mine dialog button{width:100%;margin-top:10px;min-height:50px;border-radius:14px;border:0;font-size:17px;font-weight:800;background:linear-gradient(135deg,#8b5cff,#6a3df0)}
-#mine dialog button.plain{background:#ffffff14;border:1px solid #ffffff22}
-#mine button:focus-visible{outline:2px solid #c9a8ff;outline-offset:2px}
-@media (max-width:420px){
- #mine .top button{min-height:42px;font-size:15px;padding:0 13px 0 10px}
- #mine .top .records{padding:0 14px}
- #mine .stats{gap:7px}
- #mine .stats>div{gap:7px;padding:8px 4px}
- #mine .stats svg{width:24px;height:24px}
- #mine .stats b,#mine .foot b{font-size:19px}
- #mine small{font-size:11.5px}
- #mine .seg button{font-size:16px;min-height:42px}
- #mine .note{font-size:15px;min-height:40px}
- #mine .acts{gap:8px}
- #mine .acts button{font-size:15.5px;min-height:50px;gap:6px}
- #mine .acts svg{width:20px;height:20px}
- #mine .foot svg{width:24px;height:24px}
- #mine .foot>div{gap:7px}
- #mine .sub{font-size:13.5px}
+#mine .note{display:flex;align-items:center;justify-content:center;gap:7px;min-height:20px;font:700 14px/19px var(--gwp-font)}
+#mine .note svg{width:18px;height:18px;color:var(--gwp-text)}
+#mine .note.win,#mine .note.win svg{color:var(--gwp-good)}
+#mine .note.lose,#mine .note.lose svg{color:var(--gwp-bad)}
+#mine .set{grid-auto-flow:row;grid-template-columns:auto 1fr}
+#mine .levels svg{width:17px;height:17px}
+#mine .mode button{min-height:48px}
+#mine .acts{grid-auto-flow:row;grid-template-columns:1fr 1fr 1.5fr}
+#mine .acts .primary{min-height:50px;font-size:16px}
+/* Level picker */
+#mine .picker p{margin:-8px 0 12px;font-size:14px;text-wrap:balance}
+#mine .level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-height:calc(88dvh - 178px);margin:0 -6px;padding:6px;overflow:auto;overscroll-behavior:contain}
+#mine .level-grid button{display:grid;place-items:center;align-content:center;gap:1px;min-height:52px;padding:0 0 4px;border-radius:14px;background:linear-gradient(#3874de,#2058c2);color:#fff;font:900 18px/1 var(--gwp-font);box-shadow:inset 0 1px 0 #ffffff73,inset 0 -4px 0 #1b4aa6}
+#mine .level-grid svg{width:14px;height:14px;stroke-width:3.4}
+#mine .level-grid .cleared{background:var(--gwp-raised);color:var(--gwp-ink);box-shadow:inset 0 -4px 0 var(--gwp-line)}
+#mine .level-grid .cleared svg{color:var(--gwp-good)}
+#mine .level-grid button:disabled{background:none;color:var(--gwp-muted);box-shadow:inset 0 0 0 1.5px var(--gwp-line);opacity:1}
+#mine .level-grid button[aria-current]{outline:3px solid #ffc83d;outline-offset:2px}
+@media(min-width:700px),(max-height:520px){
+ #mine dialog.picker{width:min(92vw,620px)}
+ #mine .level-grid{grid-template-columns:repeat(10,minmax(0,1fr));max-height:calc(94dvh - 176px)}
+ #mine .level-grid button{min-height:48px}
 }
-@media (max-height:720px){
- #mine .sub{display:none}
- #mine section{--bw:min(100%,470px,max(280px,100dvh - 450px))}
+@media(orientation:landscape) and (max-height:520px){
+ #mine .gwp-shell{grid-template-columns:minmax(min(100dvh - 26px,100% - 222px),1fr) minmax(206px,350px)}
+ #mine dialog.gwp-sheet{padding:14px 18px}
+ #mine .level-grid{max-height:calc(94dvh - 150px)}
 }
-@media (prefers-reduced-motion:reduce){
- #mine .t.o.new,#mine .t.f.pl svg,#mine .board.lost,#mine .t.hint,#mine .note.pop{animation:none}
- #mine .t.hint{outline:3px solid #ffd45a}
+@media(orientation:landscape) and (max-width:640px){
+ #mine .gwp-head h1{font-size:16px}
+ #mine :is(.acts,.mode) svg{display:none}
+ #mine .set{gap:6px}
+ #mine .levels{gap:2px;padding-inline:3px;font-size:13px}
+ #mine .levels svg{width:14px}
+ #mine .mode button{padding:0;font-size:13px}
+ #mine .stats{grid-auto-flow:row;grid-template-columns:1.25fr 1.15fr 1fr;gap:6px}
+ #mine .note{min-height:38px}
+ #mine .note svg{display:none}
+ #mine .acts .primary{font-size:14px;padding-inline:4px}
 }
-/* The board comes first: play buttons sit right under it, settings and stats below them. */
-#mine section{gap:8px;--bw:min(100%,470px,max(260px,100dvh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
-#mine .sub{display:none}
-#mine .seg.mode{min-height:0;padding:4px}
-#mine .seg.mode button{min-height:48px}
-#mine .note{min-height:34px;font-size:14px;line-height:1.2}
-#mine .note .ic{font-size:17px}
-#mine .board{order:1}
-#mine .acts{order:2}
-#mine .foot{order:4}
-@media(max-width:430px){
- #mine .top .records{font-size:14px;padding-inline:9px;min-height:44px}
- #mine .top h1{font-size:clamp(18px,5.7vw,24px)}
-}
-@media(max-width:360px){
- #mine .acts button{font-size:13px;gap:4px}
- #mine .note{padding:4px 10px;font-size:13px}
-}
-@media(min-width:760px) and (min-height:600px){
- #mine .note{grid-area:status}
- #mine section{display:grid;max-width:1020px;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;gap:10px 22px;
-   grid-template-areas:"head head" "stats options" "status status" "play play" "actions foot"}
- #mine .top{grid-area:head}
- #mine .stats{grid-area:stats}
- #mine .game-options{grid-area:options}
- #mine .board{grid-area:play}
- #mine .acts{grid-area:actions}
- #mine .foot{grid-area:foot}
- #mine section{--bw:min(630px,max(280px,100dvh - 320px))}
- #mine .top h1{font-size:32px}
- #mine .acts button{font-size:clamp(14px,1.6vw,18px);gap:5px}
- #mine .foot>div{gap:5px}
-}
-#mine .stats>div{background:#ffffff0e;border:1px solid #ffffff20;box-shadow:inset 0 1px #fff1}
-#mine .board{background:linear-gradient(150deg,#24375a,#132135);box-shadow:0 12px 30px #04091d55}
-#mine button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
-@keyframes minePop{from{transform:scale(.95);opacity:.6}}
-@keyframes mineFlag{from{transform:scale(.3) rotate(-20deg)}}
-@keyframes mineOpen{from{transform:scale(.7);opacity:.3}}
-@keyframes mineHint{to{box-shadow:0 0 0 3px #ffd45a,0 0 18px #ffcc4d;background:linear-gradient(160deg,#6a5a2a,#4a3f1e)}}
-@keyframes mineShake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@media(max-width:350px){#mine .acts .primary{font-size:14px}}
+@keyframes mineLift{to{transform:translateY(-18%) scale(.72);opacity:0}}
+@keyframes minePlant{from{transform:translateY(-55%) scale(.6);opacity:0}}
+@keyframes mineBlast{from{transform:scale(.4);opacity:1}to{transform:scale(2.6);opacity:0}}
+@keyframes mineSafe{40%{transform:translateY(-10%) scale(1.06)}}
+@keyframes mineHint{to{scale:1.07}}
+@keyframes mineShake{20%{transform:translateX(-7px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
 
 /* === Tic Tac Toe === */
 #ttt .hb{position:relative}
@@ -2860,37 +2681,19 @@ function hintCounter(button){
 }
 function puzzle(){
  const key='miniplay.puzzle.v1'
- const I={
-  back:'M15 5l-7 7 7 7',home:'M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5',
-  info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.6v.1',
-  piece:'M5 8h3.4a2.4 2.4 0 1 1 4.6 0h3.5v3.6a2.4 2.4 0 1 1 0 4.6v3.3H13a2.4 2.4 0 1 0-4.6 0H5v-3.4a2.4 2.4 0 1 0 0-4.6z',
-  spark:'M12 3Q13 11 21 12 13 13 12 21 11 13 3 12 11 11 12 3z',
-  time:'M12 21a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM12 9.5v4l2.6 1.6M9.5 2.5h5M18.5 5.5 20 4',
-  moves:'M7 4 3.5 7.5 7 11M3.5 7.5H17M17 13l3.5 3.5L17 20M20.5 16.5H7',
-  trophy:'M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 6h-3a3 3 0 0 0 3.4 4.2M16.5 6h3a3 3 0 0 1-3.4 4.2M12 14v3.5M8 20.5h8M9.5 17.5h5v3h-5z',
-  retry:'M4 10a8 8 0 1 1 1.2 6M4 4v6h6',play:'M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z',
-  pause:'M8.5 5v14M15.5 5v14',
-  bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z',
-  chev:'M6 9l6 6 6-6'
- }
- const svg=(d,c)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(c?' class="'+c+'"':'')+'><path d="'+I[d]+'"/></svg>'
- main.innerHTML=`<div id="puzzle"><section>
-  <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span>
-   <span class="gap"></span><button class="round info" aria-label="How to play">${svg('info')}</button></div>
-  <div class="title">${svg('spark','fill spark a')}${svg('spark','fill spark b')}${svg('spark','fill spark c')}
-   <h1>${svg('piece','fill')}<span>Number <em>Puzzle</em></span></h1></div>
-  <p class="sub">Arrange the numbers in order by sliding tiles into the empty space.</p>
-  <div class="stats"><div>${svg('time')}<span><small>Time</small><b aria-live="off">00:00</b></span></div>
-   <div>${svg('moves')}<span><small>Moves</small><b>0</b></span></div>
-   <div>${svg('trophy')}<span><small>Best</small><b>--</b></span></div></div>
-  <div class="board"><div class="grid" role="group" aria-label="Number puzzle board"></div>
-   <div class="veil">Paused<small>Press Resume to continue</small></div></div>
-  <div class="game-options"><label class="size"><select aria-label="Board size">${range(7).map(i=>`<option value="${i+3}">${i+3} × ${i+3}</option>`).join('')}</select>${svg('chev')}</label></div>
-  <div class="actions"><button class="retry">${svg('retry')}Retry</button><button class="go"></button><button class="bulb">${svg('bulb')}Hint</button></div>
-  <dialog></dialog>
+ main.innerHTML=`<div id="puzzle" class="gwp-game"><section class="gwp-shell gwp-wide">
+  ${gameHead('Number Puzzle',headButton('info','help','How to play'))}
+  <div class="gwp-stats stats">${statTile('tm','time','Time','00:00')}${statTile('mv','moves','Moves',0)}${statTile('bs','crown','Best','--')}</div>
+  <div class="placed"><i></i><span></span></div>
+  <div class="gwp-stage"><div class="board"><div class="grid" role="group" aria-label="Number puzzle board"></div>
+   <div class="veil">${gwpIcon('play')}Paused<small>Tap to continue</small></div></div><div class="gwp-toast msg" aria-live="polite"></div></div>
+  <div class="gwp-controls"><div class="gwp-row"><button class="gwp-btn retry">${gwpIcon('restart')}Retry</button><button class="gwp-btn bulb">${gwpIcon('bulb')}Hint</button>
+    <label class="gwp-select size"><select aria-label="Board size">${range(7).map(i=>`<option value="${i+3}">${i+3} × ${i+3}</option>`).join('')}</select>${gwpIcon('down')}</label></div>
+   <button class="gwp-btn primary go"></button></div>
+  <dialog class="gwp-sheet" aria-labelledby="puzzle-how"></dialog>
  </section></div>`
  const root=main.firstChild,find=s=>root.querySelector(s)
- const grid=find('.grid'),board=find('.board'),dialog=find('dialog'),sel=find('select'),go=find('.go')
+ const grid=find('.grid'),board=find('.board'),stage=find('.gwp-stage'),dialog=find('dialog'),sel=find('select'),go=find('.go'),live=find('.msg'),placed=find('.placed')
  const [timeLabel,moveLabel,bestLabel]=root.querySelectorAll('.stats b')
  const hints=hintCounter(find('.bulb'))
  area=grid
@@ -2902,21 +2705,22 @@ function puzzle(){
  let a,tiles,hole,adj,moves=0,elapsed=0,startAt=0,state,tick,hintTimer,path,seen
  const save=()=>{try{localStorage[key]=JSON.stringify(store)}catch{}}
  const {note,intro,victory}=puzzleSounds(root,store,save,'puzzle')
- const fmt=clockLabel
  const now=()=>elapsed+(state==='playing'?performance.now()-startAt:0)
  const bestOf=()=>{const b=store.best[n];return b&&Number.isFinite(b.time)&&Number.isFinite(b.moves)?b:null}
  const solved=()=>a.every((v,i)=>v===(i+1)%a.length)
  const sig=()=>a.join()
  function showStats(){
-  timeLabel.textContent=fmt(now());moveLabel.textContent=moves
-  const b=bestOf();bestLabel.textContent=b?fmt(b.time):'--';bestLabel.title=b?'Best '+fmt(b.time)+' · fewest moves '+b.moves:''
+  timeLabel.textContent=clockLabel(now(),state==='won');moveLabel.textContent=moves
+  const b=bestOf();bestLabel.textContent=b?clockLabel(b.time,true):'--';bestLabel.title=b?'Fewest moves: '+b.moves:''
  }
  function setState(s){
   state=s;clearInterval(tick)
   hints.block(s==='paused'||s==='won')
-  if(s==='playing'){startAt=performance.now();tick=setInterval(()=>{if(!root.isConnected)return cleanup();timeLabel.textContent=fmt(now())},250)}
+  if(s==='playing'){startAt=performance.now();tick=setInterval(()=>{if(!root.isConnected)return cleanup();timeLabel.textContent=clockLabel(now())},250)}
   board.classList.toggle('paused',s==='paused')
-  go.innerHTML=s==='playing'?svg('pause')+'Pause':s==='paused'?svg('play','fill')+'Resume':s==='won'?svg('retry')+'Again':svg('play','fill')+'Start'
+  const [icon,label]={ready:['play','Start'],playing:['pause','Pause'],paused:['play','Resume'],won:['restart','Play again']}[s]
+  go.innerHTML=gwpIcon(icon)+label
+  live.textContent=s==='paused'?'Paused':s==='won'?'Puzzle solved':''
  }
  function pause(){if(state==='playing'){elapsed=now();setState('paused')}}
  // Remember the route back to the solved board so Hint always has an answer.
@@ -2938,22 +2742,34 @@ function puzzle(){
   hints.reset()
   moves=0;elapsed=0;build();setState('ready');showStats();intro()
  }
- const ro=new ResizeObserver(()=>grid.style.setProperty('--fs',grid.clientWidth/n*.44+'px'))
- ro.observe(grid)
+ function layout(box){ // gap and key size in percent of the board
+  const G=7.2/n,T=(100-(n-1)*G)/n
+  box.style.setProperty('--n',n);box.style.setProperty('--t',T+'%');box.style.setProperty('--s',100*(T+G)/T+'%')
+ }
  function build(){
-  const G=[4,3.2,2.6][n-3]??10/n,T=(100-(n-1)*G)/n
-  grid.style.setProperty('--t',T+'%');grid.style.setProperty('--s',100*(T+G)/T+'%')
-  grid.style.setProperty('--fs',grid.clientWidth/n*.44+'px')
-  hole=document.createElement('div');hole.className='hole';hole.innerHTML=svg('piece','fill')
+  layout(grid)
+  hole=document.createElement('div');hole.className='hole'
   tiles=[null]
   for(let v=1;v<n*n;v++){
    const t=document.createElement('button');t.className='tile';t.innerHTML='<span>'+v+'</span>'
-   t.style.setProperty('--i',v*Math.min(1,25/(n*n)));t.dataset.v=v;t.setAttribute('aria-label','Tile '+v);tiles.push(t)
+   t.style.setProperty('--i',v*Math.min(1,25/(n*n)));t.dataset.v=v;tiles.push(t)
   }
   grid.replaceChildren(hole,...tiles.slice(1));draw()
  }
  function place(el,i){el.style.setProperty('--x',i%n);el.style.setProperty('--y',Math.floor(i/n))}
- function draw(){a.forEach((v,i)=>place(v?tiles[v]:hole,i))}
+ function draw(){
+  let done=0
+  a.forEach((v,i)=>{
+   place(v?tiles[v]:hole,i)
+   if(!v)return
+   const home=v===i+1
+   if(home)done++
+   tiles[v].classList.toggle('home',home)
+   tiles[v].setAttribute('aria-label','Tile '+v+(home?', in place':''))
+  })
+  placed.style.setProperty('--done',done/(a.length-1))
+  placed.lastChild.textContent=done+' of '+(a.length-1)+' in place'
+ }
  function move(i){
   if(state==='paused'||state==='won'||i<0||i>=a.length)return
   let z=a.indexOf(0)
@@ -2980,13 +2796,9 @@ function puzzle(){
   const b=bestOf()
   setTimeout(()=>{
    if(!root.isConnected||state!=='won')return
-   dialog.innerHTML=`<h2>Solved! 🎉</h2>${newBest?'<span class="badge">New best time</span>':''}
-    <div class="row"><div><small>Time</small><b>${fmt(elapsed)}</b></div><div><small>Moves</small><b>${moves}</b></div></div>
-    <p>Best on ${n} × ${n}: ${fmt(b.time)} · ${b.moves} moves</p><button class="again">Play again</button><button class="plain">Close</button>`
-   dialog.querySelector('.again').onclick=newGame;dialog.querySelector('.plain').onclick=()=>dialog.close()
-   addDialogBack(dialog)
-   dialog.showModal()
-   victory(dialog)
+   victory(showGameResult({game:'puzzle',title:'Puzzle solved!',badge:newBest?'New best time':'',note:n+' × '+n+' board',
+    stats:[['time','Time',clockLabel(elapsed,true)],['moves','Moves',moves],['crown','Best time',clockLabel(b.time,true)],['star','Fewest moves',b.moves]],
+    primary:'Play again',onPrimary:newGame,extra:['See the board',()=>{}]}))
   },Math.min(n*n,25)*40+450)
  }
  // 3 × 3 gets the optimal next move (IDA* with Manhattan distance); bigger boards retrace the remembered route.
@@ -3066,29 +2878,40 @@ function puzzle(){
   const i=nextMove();if(i<0)return
   hints.use()
   const t=tiles[a[i]];void t.offsetWidth;t.classList.add('hint')
+  live.textContent='Slide tile '+a[i]
   hintTimer=setTimeout(clearHint,2400)
  }
  function info(){
   pause()
-  dialog.innerHTML=`<h2>How to play</h2><ul>
-   <li>Tap a tile next to the empty space to slide it in, or tap any tile in the same row or column to slide the whole line.</li>
-   <li>You can also swipe on the board or use the arrow keys.</li>
-   <li>Put the numbers in order from 1 to ${n*n-1}, with the gap in the bottom-right corner.</li>
-   <li>The clock starts with your first move or when you press Start.</li>
-   <li>Stuck? Hint lights up a good next tile.</li></ul><button>Got it</button>`
-  dialog.querySelector('button').onclick=()=>dialog.close()
+  dialog.innerHTML=`<h2 id="puzzle-how">How to play</h2><div class="how"><div class="board" role="img" aria-label="Finished board: 1 to ${n*n-1} in order, with the gap in the bottom right corner"><div class="grid"></div></div><ul>
+   <li>Slide the keys into order, 1 to ${n*n-1}, with the gap at the end.</li>
+   <li>A golden corner marks a key in its place.</li>
+   <li>Tap any key in line with the gap to slide the whole line. Swipes and arrow keys work too.</li>
+   <li>The clock starts with your first move.</li>
+   <li>Stuck? Hint shows a good next key.</li></ul></div><button class="gwp-btn primary">Got it</button>`
+  const mini=dialog.querySelector('.grid')
+  layout(mini)
+  for(let i=0;i<n*n;i++){
+   const key=document.createElement('div')
+   key.className=i<n*n-1?'tile home':'hole'
+   if(i<n*n-1)key.innerHTML='<span>'+(i+1)+'</span>'
+   place(key,i);mini.append(key)
+  }
+  dialog.querySelector('.primary').onclick=()=>dialog.close()
   dialog.showModal()
  }
+ dialog.onclose=()=>dialog.replaceChildren()
  let sx=0,sy=0,tapped=null,down=false
- board.onpointerdown=e=>{down=true;sx=e.clientX;sy=e.clientY;tapped=e.target.closest('.tile')}
- board.onpointercancel=()=>{down=false}
- board.onpointerup=e=>{
+ // Swipes count anywhere around the board.
+ stage.onpointerdown=e=>{down=true;sx=e.clientX;sy=e.clientY;tapped=e.target.closest('.tile')}
+ stage.onpointercancel=()=>{down=false}
+ stage.onpointerup=e=>{
   if(!down)return;down=false
   const dx=e.clientX-sx,dy=e.clientY-sy
   if(Math.max(Math.abs(dx),Math.abs(dy))>22)slide(Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0)
   else if(tapped)move(a.indexOf(+tapped.dataset.v))
  }
- board.onclick=e=>{ // keyboard activation of a focused tile
+ stage.onclick=e=>{ // keyboard activation of a focused tile
   if(e.detail===0){const t=e.target.closest('.tile');if(t)move(a.indexOf(+t.dataset.v))}
  }
  function onKey(e){
@@ -3098,9 +2921,10 @@ function puzzle(){
   if(d!=null){e.preventDefault();slide(d)}
  }
  leaveGame=cleanup
- function cleanup(){clearInterval(tick);clearTimeout(hintTimer);window.removeEventListener('keydown',onKey);ro.disconnect()}
+ function cleanup(){clearInterval(tick);clearTimeout(hintTimer);window.removeEventListener('keydown',onKey)}
  window.addEventListener('keydown',onKey)
  document.onvisibilitychange=()=>{if(document.hidden)pause()}
+ find('.veil').onclick=()=>setState('playing')
  find('.info').onclick=info
  find('.retry').onclick=newGame
  find('.bulb').onclick=hint
@@ -3754,25 +3578,31 @@ function reaction(){
 }
 function merge(){
  const key='miniplay.2048.v1'
- const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'
- main.innerHTML=`<div id="tiles"><section>
-  <header><span class="gwp-back-slot" aria-hidden="true"></span>
-   <h1 aria-label="2048"><span>2</span><span>0</span><span>4</span><span>8</span></h1>
-   <button class="sound"></button></header>
-  <div class="scores"><div><small>Score</small><strong aria-live="polite"></strong></div><div><small>Best</small><strong></strong></div></div>
-  <div class="well"><div class="grid" role="group" aria-label="2048 board">${'<div class="slot"></div>'.repeat(16)}</div></div>
-  <p></p>
-  <footer><button>${icon('M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2')}Undo</button>
-   <button class="primary">${icon('M4 10a8 8 0 1 1 1 7M4 4v6h6')}Restart</button></footer>
-  <dialog aria-labelledby="tile-title"></dialog>
+ main.innerHTML=`<div id="tiles" class="gwp-game" tabindex="-1"><section class="gwp-shell gwp-wide">
+  ${gameHead('2048',headButton('sound','sound','Mute sound'))}
+  <div class="gwp-stats scores">${statTile('sc','star','Score',0)}${statTile('bt','crown','Best',0)}</div>
+  <div class="goal" role="img"><span class="tile"></span><span class="path"></span><span class="tile"></span></div>
+  <div class="gwp-stage"><div class="tray"><div class="grid" role="img">${'<div class="slot"></div>'.repeat(16)}</div></div></div>
+  <div class="gwp-controls"><p class="tip"></p>
+   <div class="gwp-row"><button class="gwp-btn undo">${gwpIcon('undo')}Undo</button><button class="gwp-btn primary">${gwpIcon('restart')}New game</button></div></div>
+  <dialog class="gwp-sheet" aria-labelledby="tile-title"><h2 id="tile-title">Start a new game?</h2><p>This board will be cleared. Your best score stays.</p>
+   <button class="gwp-btn primary">New game</button><button class="gwp-btn plain">Keep playing</button></dialog>
  </section></div>`
  const root=main.firstChild,find=s=>root.querySelector(s)
- area=find('.grid')
- const board=area,dialog=find('dialog'),undo=find('footer button'),sound=find('.sound')
- const [scoreLabel,bestLabel]=root.querySelectorAll('strong')
+ // Swipes count anywhere around the board.
+ area=find('.gwp-stage')
+ const board=find('.grid'),dialog=find('dialog'),undo=find('.undo'),sound=find('.sound'),tip=find('.tip'),goal=find('.goal')
+ const [scoreLabel,bestLabel]=root.querySelectorAll('.scores b')
+ scoreLabel.setAttribute('aria-live','polite')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- const palette=['#d5e6ff','#a7eddc','#ffe19a','#ffb995','#ff98aa','#d6b9ff','#95dafe','#82e0be','#ffcb71','#ff9976','#ffe34e']
- let cells,score,prev,muted=gwpPrefs.muted()
+ // Face, lower edge and number colour of 2, 4, 8 … 8192. Bigger tiles keep the last glaze.
+ const glazes=[['#fdf2dc','#d6bd95','#5b3423'],['#efd3a0','#bf985f','#5b3423'],['#ffb87c','#cd7a3a','#4f2408'],['#f88a33','#b8540f','#3d1602'],
+  ['#e6503c','#a02a1b','#fff'],['#b3261f','#75100d','#fff'],['#ffd162','#cc922a','#532a00'],['#f6b42a','#b87a08','#4a2400'],['#d58e18','#905a05','#331700'],
+  ['#ffe04d','#d39a12','#553000'],['#ffc116','#c67a00','#4a2300'],['#84336b','#531a42','#fff'],['#592050','#350f30','#fff']]
+ const glaze=n=>glazes[Math.min(glazes.length,Math.log2(n))-1]
+ const fmt=n=>n.toLocaleString('en-US')
+ // won: this game reached 2048. counted: the web profile has it. from: the best score when it began.
+ let cells,score,prev,won,counted,from,muted=gwpPrefs.muted()
  const {tone:slideTone}=gameTones(()=>!muted)
  const music=gameMusic('tiles',()=>!muted)
  function valid(state){
@@ -3788,17 +3618,17 @@ function merge(){
  function save(){
   const best=Math.max(score,records[current]||0)
   records[current]=best
-  scoreLabel.textContent=score
-  bestLabel.textContent=best
+  scoreLabel.textContent=fmt(score)
+  bestLabel.textContent=fmt(best)
   undo.disabled=!prev
   try{
    localStorage.miniPlay=JSON.stringify(records)
-   localStorage.setItem(key,JSON.stringify({cells,score,prev,muted}))
+   localStorage.setItem(key,JSON.stringify({cells,score,prev,muted,won,counted,from}))
   }catch{}
  }
  function showSound(){
   sound.setAttribute('aria-label',muted?'Turn on sound':'Mute sound')
-  sound.innerHTML=icon('M11 4 5 9H2v6h3l6 5Z '+(muted?'M16 9l6 6m0-6-6 6':'M15 8q4 4 0 8M18 5q7 7 0 14'))
+  sound.innerHTML=gwpIcon(muted?'mute':'sound')
  }
  function woodenClick(ctx){
   const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.18),ctx.sampleRate)
@@ -3829,33 +3659,51 @@ function merge(){
   }catch{}
  }
  function place(tile,i){
-  tile.style.left=(i%4)*25.6+'%'
-  tile.style.top=Math.floor(i/4)*25.6+'%'
+  tile.style.setProperty('--x',i%4)
+  tile.style.setProperty('--y',Math.floor(i/4))
+ }
+ function paint(tile,n){
+  const [face,edge,ink]=glaze(n)
+  tile.className='tile'+(n===1024||n===2048?' gold':'')
+  tile.textContent=n
+  for(const [name,value] of [['face',face],['edge',edge],['ink',ink],['fs',Math.min(12.5,33/String(n).length)]])tile.style.setProperty('--'+name,value)
  }
  function draw(merged=[],fresh=-1){
-  find('section>p').textContent=cells.some(n=>n>=2048)?'2048 reached! Keep merging for a higher score.':'Swipe to combine matching tiles. Reach 2048!'
+  const top=Math.max(...cells),next=top<2048?2048:top*2
+  tip.textContent=won||top>=2048?'2048 reached. Keep going for a higher score!':
+   prev||score?'':matchMedia('(hover:hover)').matches?'Use the arrow keys or swipe to join equal tiles.':'Swipe to join equal tiles. Reach 2048!'
+  paint(goal.firstChild,top);paint(goal.lastChild,next)
+  goal.setAttribute('aria-label','Biggest tile '+top+', next goal '+next)
+  goal.children[1].innerHTML=range(Math.log2(next)).map(i=>'<i'+(i<Math.log2(top)?' class="on"':'')+'></i>').join('')
+  board.setAttribute('aria-label','2048 board. '+range(4).map(r=>'Row '+(r+1)+': '+cells.slice(r*4,r*4+4).map(n=>n||'empty').join(', ')).join('. '))
   board.querySelectorAll('.tile').forEach(el=>el.remove())
   cells.forEach((n,i)=>{
    if(!n)return
    const el=document.createElement('div')
-   el.className='tile'
+   paint(el,n)
    el.dataset.cell=i
-   el.textContent=n
-   el.style.setProperty('--paint',palette[Math.log2(n)-1]||'#ffdc78')
-   el.style.setProperty('--size',Math.min(11,32/String(n).length))
    place(el,i)
    board.append(el)
-   if(!reduced&&(i===fresh||merged.includes(i))){
-    el.animate([{transform:i===fresh?'scale(.2)':'scale(.87)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],145)
-   }
+   if(reduced)return
+   if(i===fresh)el.animate([{scale:'.2',opacity:0},{scale:'1',opacity:1}],{duration:150,easing:'ease-out'})
+   else if(merged.includes(i))el.animate([{scale:'1.17 .84'},{scale:'.95 1.08'},{scale:'1'}],{duration:220,easing:'ease-out'})
   })
  }
  function stuck(){
   return cells.every((n,i)=>n&&n!==cells[i+4]&&(i%4===3||n!==cells[i+1]))
  }
+ // The web profile counts a game once, with its last result. So a won game that goes on, or an end that
+ // can still be undone, counts when the player starts again or leaves. The app hears of every end at once.
+ function settle(){
+  if(counted||!won&&!stuck())return
+  counted=true;save()
+  gameAnalytics.ensure(true)
+  gameAnalytics.complete({score,won})
+ }
  function start(){
+  if(cells)settle()
   gameAnalytics.start();
-  cells=Array(16).fill(0);score=0;prev=null
+  cells=Array(16).fill(0);score=0;prev=null;won=counted=false;from=records[current]||0
   spawn();spawn();save();draw()
   music.intro()
  }
@@ -3863,36 +3711,31 @@ function merge(){
   if(!prev)return
   cells=prev.cells;score=prev.score;prev=null
   save();draw()
+  root.focus({preventScroll:true})
  }
- function promptGame(kind){
-  const won=kind==='win',restart=kind==='restart'
-  const title=won?'You reached 2048!':restart?'Restart game?':'Game over'
-  if(!restart)appResult({score,won})
-  dialog.innerHTML='<h2 id="tile-title">'+title+'</h2><p></p>'
-  dialog.querySelector('p').textContent=restart?'Your current board will be cleared.':'Score '+score+' · Best '+records[current]
-  btn(dialog,won?'Keep playing':restart?'Restart':'Play again',()=>{
-   dialog.close()
-   if(!won)start()
-   else if(stuck())promptGame('over')
-  }).className='primary'
-  if(!won)btn(dialog,restart?'Cancel':prev?'Undo last move':'Back to games',()=>{
-   dialog.close()
-   if(!restart)prev?restore():home()
-  })
-  dialog.oncancel=e=>{
-   if(!restart){
-    e.preventDefault()
-    dialog.querySelector('button').click()
-   }
-  }
-  if(!restart)addDialogBack(dialog)
-  dialog.showModal()
-  if(won)music.victory(dialog)
-  else if(!restart)stopMusic()
+ function tileArt(n){
+  const [face,edge,ink]=glaze(n),size=[62,58,46,36,30][String(n).length-1]||25
+  return `<svg viewBox="0 0 120 124"><defs><radialGradient id="tile-glaze" cx=".5" cy=".04" r=".7"><stop stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+   <rect x="4" y="10" width="112" height="112" rx="22" fill="${edge}"/><rect x="4" y="2" width="112" height="112" rx="22" fill="${face}"/><rect x="4" y="2" width="112" height="112" rx="22" fill="url(#tile-glaze)"/>
+   <rect x="6" y="4" width="108" height="108" rx="20" fill="none" stroke="#fff4bd" stroke-width="4" opacity="${n===1024||n===2048?1:.35}"/>
+   <text x="60" y="59" text-anchor="middle" dominant-baseline="central" fill="${ink}" style="font:900 ${size}px var(--gwp-font);letter-spacing:-.045em">${n}</text></svg>`
  }
- let sliding=false
+ function showEnd(kind){
+  holding=false
+  const win=kind==='win',top=Math.max(...cells)
+  if(inApp())appResult({score,won:win})
+  const card=showGameResult({game:'tiles',won:win,title:win?'You made 2048!':'No moves left',art:tileArt(top),badge:score>from?'New best score':'',
+   note:win?'Keep playing to reach '+fmt(top*2)+'.':'Your biggest tile: '+fmt(top),
+   stats:[['star','Score',score],['crown','Best',records[current]]],
+   primary:win?'New game':'Play again',onPrimary:start,onBack:()=>{settle();home()},
+   extra:win?['Keep playing',()=>{root.focus({preventScroll:true});if(stuck())showEnd('over')}]:prev?['Undo last move',restore]:null})
+  if(win)music.victory(card)
+  else stopMusic()
+ }
+ let sliding=false,queued=-1,holding=false
  function move(d){
-  if(sliding||dialog.open)return
+  if(sliding){queued=d;return}
+  if(holding||dialog.open)return
   const next=Array(16).fill(0),targets=[],merged=[]
   let points=0
   for(let k=0;k<4;k++){
@@ -3914,6 +3757,7 @@ function merge(){
   }
   if(next.every((n,i)=>n===cells[i]))return
   const win=merged.some(i=>next[i]===2048)&&!cells.some(n=>n>=2048)
+  if(win)won=true
   prev={cells,score}
   cells=next;score+=points
   const fresh=spawn()
@@ -3924,86 +3768,76 @@ function merge(){
    if(!reduced){
     const gain=document.createElement('b')
     gain.className='gain';gain.textContent='+'+points
-    scoreLabel.parentNode.append(gain)
-    gain.animate([{transform:'translateY(0)'},{transform:'translateY(-30px)',opacity:0}],620).onfinish=()=>gain.remove()
+    find('.sc').append(gain)
+    gain.animate([{transform:'translateY(6px)',opacity:0},{transform:'none',opacity:1,offset:.2},{transform:'translateY(-22px)',opacity:0}],700).onfinish=()=>gain.remove()
    }
   }
-  function settle(){
+  function land(){
    sliding=false
    draw(merged,fresh)
-   if(win)promptGame('win')
-   else if(stuck())promptGame('over')
+   if(win||stuck()){
+    // Let the player see the last merge before the card covers it.
+    holding=true;queued=-1
+    return later(()=>showEnd(win?'win':'over'),reduced?0:520)
+   }
+   const d=queued;queued=-1
+   if(d>=0)move(d)
   }
-  if(reduced)return settle()
+  if(reduced)return land()
   sliding=true
   board.querySelectorAll('.tile').forEach(el=>{
-   el.style.transition='left .11s ease-out,top .11s ease-out'
+   el.style.transition='translate .11s ease-out'
    place(el,targets[el.dataset.cell])
   })
-  later(settle,115)
+  later(land,115)
  }
  sound.onclick=()=>{muted=!muted;gwpPrefs.setMuted(muted);if(muted)stopMusic();showSound();save();chime(8)}
- undo.onclick=()=>{if(!sliding)restore()}
- find('footer .primary').onclick=()=>{if(!sliding)promptGame('restart')}
+ undo.onclick=()=>{if(!sliding&&!holding)restore()}
+ find('.gwp-row .primary').onclick=()=>{if(!sliding&&!holding)dialog.showModal()}
+ dialog.querySelector('.primary').onclick=()=>{dialog.close();start()}
+ dialog.querySelector('.plain').onclick=()=>dialog.close()
  swipe(move)
- root.tabIndex=-1
  root.onkeydown=e=>{
   const d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key)
   if(d>=0){e.preventDefault();move(d)}
  }
+ leaveGame=settle
  root.focus({preventScroll:true})
  let saved
  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
  if(valid(saved)){
   gameAnalytics.start(true);
   cells=saved.cells;score=saved.score;muted=gwpPrefs.muted(saved.muted===true)
+  won=saved.won===true;counted=saved.counted===true;from=Number.isFinite(saved.from)?saved.from:Infinity
   prev=valid(saved.prev)?saved.prev:null
   save();draw()
-  if(stuck())promptGame('over')
+  if(stuck())showEnd('over')
   else music.intro()
  }else start()
  showSound()
 }
 function mines(){
  const key='miniplay.mines.v1'
- const I={
-  back:'M15 5l-7 7 7 7',
-  bomb:'M10.5 21a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM14.6 7.6l1.8-1.8 1.8 1.8-1.8 1.8zM17.6 5.4l1.4-1.4M19.4 7.4h1.6M17.4 2.4V4',
-  time:'M12 21a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM12 9.5v4l2.6 1.6M9.5 2.5h5M18.5 5.5 20 4',
-  trophy:'M7 3.5h10v5.5a5 5 0 0 1-10 0zM7 5.5H4a3.2 3.2 0 0 0 3.6 4.4M17 5.5h3a3.2 3.2 0 0 1-3.6 4.4M10.6 14h2.8v3.5h-2.8zM8 18h8v2.8H8z',
-  eye:'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
-  flag:'M6 21V3.5M6 4.5c3.5-1.8 6 1.8 12.5 0v8.5C12 14.8 9.5 11.2 6 13z',
-  flagF:'M5.5 21.5V3h1.8v.8c3.6-1.6 6.3 1.9 12.7.2v9.3c-6.4 1.8-9-1.8-12.7-.2v8.4z',
-  play:'M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z',
-  bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z',
-  undo:'M4 10a8 8 0 1 1 1.2 6M4 4v6h6',
-  target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12l8-8M16.5 4H20v3.5',
-  pad:'M7 6.5h10a4.5 4.5 0 0 1 4.4 5.4l-1 5a2.4 2.4 0 0 1-4.2 1L14.5 16h-5l-1.7 1.9a2.4 2.4 0 0 1-4.2-1l-1-5A4.5 4.5 0 0 1 7 6.5zM8 9.8v3.6M6.2 11.6h3.6M15.6 10.6h.01M17.6 12.6h.01',
-  flame:'M12 2.5c.8 3.2 5.8 5.4 5.8 11a5.8 5.8 0 0 1-11.6 0c0-2.8 1.4-4.5 2.7-5.5.1 1.7.9 2.9 2 3.4C10.3 8.3 10.7 5.2 12 2.5z',
-  x:'M6 6l12 12M18 6 6 18'
- }
- const svg=(d,c)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(c?' class="'+c+'"':'')+'><path d="'+I[d]+'"/></svg>'
- const bombIcon='<svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><circle cx="11" cy="13" r="7"/><path d="M14.5 7.5l2-2 2 2-2 2z"/><circle cx="8.6" cy="10.6" r="1.6" fill="#fff8" /></svg>'
+ // Drawn pieces: the mine takes the text colour, the flag stands on its own colours.
+ const studs='<path d="M10.300 2q0-1.200 1.700-1.200t1.700 1.200v20q0 1.200-1.700 1.200t-1.700-1.200ZM2 10.300h20q1.200 0 1.200 1.700t-1.200 1.700H2Q.800 13.700.800 12T2 10.300Z"'
+ const mineArt='<svg class="gwp-i" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none">'+studs+'/>'+studs+' transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="7.800"/><ellipse cx="9.300" cy="8.700" rx="2.500" ry="1.600" transform="rotate(-38 9.300 8.700)" fill="#fff" opacity=".6"/></g></svg>'
+ const flagArt='<svg class="flag" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="8" cy="21" rx="5" ry="1.900" fill="#35415b"/><path d="M6.900 3.500q0-1.500 1.200-1.500t1.200 1.500V21H6.900Z" fill="#8a5630"/><path d="M9.300 3 21 8.300 9.300 13.600Z" fill="#ea2a40"/><path d="M9.300 8.300H21L9.300 13.600Z" fill="#bd1430"/></svg>'
  const LEVELS=[[5,2],[6,3],[6,4],[7,5],[7,6],[8,7],[8,8],[9,9],[9,10],[9,12]]
  // Grow in five 18-level bands, increasing density gradually while keeping tiles usable on phones.
  for(let i=0;i<90;i++){
   const side=10+Math.floor(i/18)
   LEVELS.push([side,Math.round(side*side*(.15+i*.0012))])
  }
- main.innerHTML=`<div id="mine"><section>
-  <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span><h1>Minesweeper</h1><button class="glass records" aria-haspopup="dialog" aria-label="Statistics and replay">Stats</button></div>
-  <p class="sub">Reveal safe tiles. Use flag mode to mark mines.</p>
-  <div class="stats"><div class="glass ml">${bombIcon}<span><small>Mines Left</small><b>0</b></span></div>
-   <div class="glass tm">${svg('time')}<span><small>Time</small><b>00:00</b></span></div>
-   <div class="glass bs">${svg('trophy','fill')}<span><small>Best</small><b>--</b></span></div></div>
-  <div class="game-options"><button class="levels glass" aria-haspopup="dialog"></button><div class="seg mode glass" style="--n:2" role="group" aria-label="Tap action"><button class="rv">${svg('eye')}Reveal</button><button class="fl">${svg('flagF','fill')}Flag</button></div></div>
-  <div class="note info" aria-live="polite"><span class="ic"></span><span class="tx"></span></div>
-  <div class="board"><div class="grid" role="grid" aria-label="Minefield"></div></div>
-  <div class="acts"><button class="ng">${svg('play','fill')}New Game</button><button class="glass ht">${svg('bulb')}Hint<em></em></button><button class="glass ud">${svg('undo')}Undo</button></div>
-  <div class="foot glass"><div class="wr">${svg('target')}<span><small>Win Rate</small><b>--</b></span></div>
-   <div class="gp">${svg('pad')}<span><small>Games Played</small><b>0</b></span></div>
-   <div class="sk">${svg('flame')}<span><small>Streak</small><b>0</b></span></div></div>
-  <dialog></dialog>
+ main.innerHTML=`<div id="mine" class="gwp-game"><section class="gwp-shell gwp-wide">
+  ${gameHead('Minesweeper',headButton('records','stats','Statistics and replay'))}
+  <div class="gwp-stats stats"><div class="ml">${mineArt}<span><small>Mines left</small><b>0</b></span></div>${statTile('tm','time','Time','00:00')}${statTile('bs','crown','Best','--')}</div>
+  <div class="gwp-stage"><div class="board"><div class="grid" role="group"></div></div></div>
+  <div class="gwp-controls"><div class="note" aria-live="polite"></div>
+   <div class="gwp-row set"><button class="gwp-btn levels" aria-haspopup="dialog"></button><div class="gwp-seg mode" role="group" aria-label="Tap action">
+    <button class="rv"><svg class="gwp-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>Reveal</button><button class="fl">${gwpIcon('flag')}Flag</button></div></div>
+   <div class="gwp-row acts"><button class="gwp-btn ud">${gwpIcon('undo')}Undo</button><button class="gwp-btn ht">${gwpIcon('bulb')}Hint<em class="gwp-count"></em></button><button class="gwp-btn primary ng">${gwpIcon('restart')}New game</button></div></div>
+  <div class="gwp-stats foot">${statTile('wr','target','Win rate','--')}${statTile('gp','games','Games',0)}${statTile('sk','flame','Streak',0)}</div>
+  <dialog class="gwp-sheet picker" aria-labelledby="mine-levels"></dialog>
  </section></div>`
  const root=main.firstChild,find=s=>root.querySelector(s)
  const grid=find('.grid'),board=find('.board'),note=find('.note'),dialog=find('dialog'),hintB=find('.ht'),undoB=find('.ud')
@@ -4024,41 +3858,42 @@ function mines(){
   muted:gwpPrefs.muted(store.muted===true),games:num(store.games),wins:num(store.wins),streak:num(store.streak),pending:store.pending===true}
  const save=()=>{try{localStorage[key]=JSON.stringify(store)}catch{}}
  const {note:ping,intro,victory}=puzzleSounds(root,store,save,'mines')
- const fmt=clockLabel
- let n,N,count,mines_,opened,flags,state,flagMode=false,tiles,near,elapsed,startAt,tick,history,hints,counted,winTimer,paused=false
+ let n,N,count,mines_,opened,flags,state,flagMode=false,tiles,near,elapsed,startAt,tick,history,hints,counted,endTimer,loss,paused=false
  const now=()=>elapsed+(state==='play'&&!paused?performance.now()-startAt:0)
- const around=i=>near[i]
  const value=i=>near[i].filter(j=>mines_.has(j)).length
- function say(text,kind='',ic='⚠️'){
-  note.className='note '+kind;void note.offsetWidth;note.classList.add('pop')
-  note.querySelector('.ic').textContent=ic;note.querySelector('.tx').textContent=text
+ function say(text,icon='info',kind=''){
+  note.className='note '+kind
+  note.innerHTML=gwpIcon(icon)+'<span>'+text+'</span>'
  }
  function hud(){
-  leftL.textContent=count-flags.size;timeL.textContent=fmt(now())
-  const b=store.best[store.level];bestL.textContent=b!=null?fmt(b,true):'--'
+  leftL.textContent=count-flags.size;timeL.textContent=clockLabel(now(),state==='won')
+  const b=store.best[store.level];bestL.textContent=b!=null?clockLabel(b,true):'--'
   rateL.textContent=store.games?Math.round(store.wins/store.games*100)+'%':'--';gamesL.textContent=store.games;streakL.textContent=store.streak
   hintB.querySelector('em').textContent=hints;hintB.disabled=!hints||state==='won'||state==='lost'
   undoB.disabled=!history.length||state==='won'
-  find('.rv').classList.toggle('on',!flagMode);find('.fl').classList.toggle('on',flagMode)
-  find('.levels').textContent='Level '+(store.level+1)+' ▾'
+  find('.rv').setAttribute('aria-pressed',!flagMode);find('.fl').setAttribute('aria-pressed',flagMode)
+  find('.levels').innerHTML='Level '+(store.level+1)+gwpIcon('down')
  }
  function status(){
-  if(state==='ready'&&mines_)say('Same board as before. Good luck!','info','🔁')
-  else if(state==='ready')say(flagMode?'Flag mode is on. Switch to Reveal to start.':'Your first tap is safe.','info','👆')
-  else if(state==='play')say(flagMode?'Flag mode: tap tiles to mark mines':'Careful! '+Math.max(0,count-flags.size)+' mines left',flagMode?'info':'',flagMode?'🚩':'⚠️')
+  const left=count-flags.size
+  if(state==='ready')say(flagMode?'Switch to Reveal to start.':mines_?'Same board as before. Good luck!':'Your first tap is safe.',flagMode?'flag':'info')
+  else if(state!=='play')return
+  else if(flagMode)say('Tap squares to mark mines.','flag')
+  else if(!flags.size)say(matchMedia('(hover:hover)').matches?'Right-click a square to flag a mine.':'Hold a square to flag a mine.')
+  else say(left>0?left+(left===1?' mine':' mines')+' left to flag.':left?'There are more flags than mines.':'All flags are set. Open the rest.','flag')
  }
  function choose(level){
   if(level<0||level>store.cleared||level>=LEVELS.length)return
   store.level=level;save();setup(true)
  }
  function levelPicker(){
-  clearTimeout(winTimer)
-  dialog.classList.add('picker')
-  dialog.innerHTML=`<h2>Choose level</h2><p>${store.cleared} of ${LEVELS.length} cleared</p><div class="level-grid"></div><button class="plain">Back to game</button>`
+  clearTimeout(endTimer)
+  dialog.innerHTML=`<h2 id="mine-levels">Choose a level</h2><p>${store.cleared} of ${LEVELS.length} cleared. Boards grow from 5 × 5 to 14 × 14.</p><div class="level-grid"></div><button class="gwp-btn plain">Back to game</button>`
   const list=dialog.querySelector('.level-grid')
   LEVELS.forEach(([side,mines],i)=>{
    const b=document.createElement('button'),cleared=i<store.cleared
-   b.textContent=i+1;b.disabled=i>store.cleared
+   b.disabled=i>store.cleared
+   b.innerHTML=i+1+(cleared?gwpIcon('check'):b.disabled?gwpIcon('lock'):'')
    b.setAttribute('aria-label','Level '+(i+1)+', '+side+' by '+side+', '+mines+' mines'+(cleared?', cleared':b.disabled?', locked':''))
    if(i===store.level)b.setAttribute('aria-current','true')
    if(cleared)b.className='cleared'
@@ -4070,57 +3905,57 @@ function mines(){
   list.children[store.level].scrollIntoView({block:'center'})
   syncClock()
  }
- dialog.onclose=()=>{if(!dialog.open)dialog.classList.remove('picker');syncClock()}
+ dialog.onclose=syncClock
  function setup(fresh){
+  settle()
   gameAnalytics.end('restart');
   clearInterval(tick);dialog.open&&dialog.close()
-  clearTimeout(winTimer);flagMode=false;paused=false
+  clearTimeout(endTimer);flagMode=false;paused=false
   ;[n,count]=LEVELS[store.level];N=n*n
   near=range(N).map(i=>range(N).filter(j=>i!==j&&Math.abs(i%n-j%n)<=1&&Math.abs(Math.floor(i/n)-Math.floor(j/n))<=1))
   if(fresh||!mines_||mines_.size!==count||[...mines_].some(j=>j>=N))mines_=null
-  opened=new Set;flags=new Set;state='ready';elapsed=0;history=[];hints=3;counted=false
+  opened=new Set;flags=new Set;state='ready';elapsed=0;history=[];hints=3;counted=false;lostAt=-1
   board.classList.remove('won','lost')
-  grid.style.setProperty('--n',n)
+  grid.style.setProperty('--n',n);grid.setAttribute('aria-label','Minefield, '+n+' by '+n)
   tiles=range(N).map(i=>{
-   const t=document.createElement('button');t.className='t';t.setAttribute('aria-label','Hidden tile')
-   bindTile(t,i);return t
+   const t=document.createElement('button')
+   // One stop for the Tab key, then the arrow keys walk over the board.
+   t.tabIndex=i?-1:0;bindTile(t,i);return t
   })
-  grid.replaceChildren(...tiles);fit();hud();status()
+  grid.replaceChildren(...tiles);draw();hud();status()
   intro()
  }
- function fit(){
-  const w=grid.clientWidth/n
-  grid.style.setProperty('--fs',Math.round(w*.5)+'px');grid.style.setProperty('--r',Math.max(5,Math.round(w*.2))+'px');grid.style.setProperty('--g',Math.max(2,Math.round(w*.09))+'px')
- }
- const ro=new ResizeObserver(()=>n&&fit());ro.observe(grid)
  function snapshot(){history.push({opened:[...opened],flags:[...flags],state,elapsed:now()});if(history.length>200)history.shift()}
  function plant(first){
   const safe=new Set([first,...near[first]])
   mines_=new Set(shuffle(range(N).filter(j=>!safe.has(j))).slice(0,count))
  }
+ function runClock(){
+  startAt=performance.now()
+  clearInterval(tick);tick=setInterval(()=>{if(!root.isConnected)return cleanup();timeL.textContent=clockLabel(now())},250)
+ }
  function begin(){
   gameAnalytics.start();
-  state='play';startAt=performance.now()
+  state='play';runClock()
   if(!counted){counted=true;if(store.pending)store.streak=0;store.games++;store.pending=true;save()}
-  clearInterval(tick);tick=setInterval(()=>{if(!root.isConnected)return cleanup();timeL.textContent=fmt(now())},250)
- }
- function draw(fresh=new Set,origin=-1){
-  tiles.forEach((t,i)=>{
-   const o=opened.has(i),f=flags.has(i)
-   let cls='t',html='',label='Hidden tile'
-   if(o){const v=value(i);cls+=' o n'+v;html=v||'';label=v?v+' nearby':'Empty'}
-   else if(f){cls+=' f';html=svg('flagF','fill');label='Flagged'}
-   if(state==='lost'&&mines_.has(i)&&!f){cls+=' m';html=bombIcon;label='Mine'}
-   if(state==='lost'&&f&&!mines_.has(i)){cls+=' bad';html=svg('x');label='Wrong flag'}
-   if(state==='lost'&&i===lostAt){cls+=' boom'}
-   if(fresh.has(i)){cls+=o?' new':' pl'}
-   const sig=cls+'|'+html
-   if(t.dataset.k!==sig||fresh.has(i)){t.className=cls;t.innerHTML=html;t.dataset.k=sig}
-   if(fresh.has(i)&&origin>=0)t.style.setProperty('--d',Math.abs(i%n-origin%n)+Math.abs(Math.floor(i/n)-Math.floor(origin/n)))
-   t.setAttribute('aria-label',label)
-  })
  }
  let lostAt=-1
+ function draw(fresh=new Set,origin=-1){
+  const row=i=>Math.floor(i/n)
+  tiles.forEach((t,i)=>{
+   const o=opened.has(i),f=flags.has(i),mine=state==='lost'&&mines_.has(i)
+   let cls='t'+((i%n+row(i))%2?' alt':''),html='',label='hidden'
+   if(o){const v=value(i);cls+=' o n'+v;html=v||'';label=v?v+(v===1?' mine nearby':' mines nearby'):'empty'}
+   else if(f){cls+=' f';html=flagArt;label='flagged'}
+   if(mine&&!f){cls+=' m';html=mineArt;label='mine'}
+   if(state==='lost'&&f&&!mine){cls+=' bad';html+=boardIcon('close','x');label='wrong flag'}
+   if(state==='lost'&&i===lostAt){cls+=' boom';label='the mine you hit'}
+   if(fresh.has(i)){cls+=o?' new':' pl'}
+   if(t.dataset.k!==cls){t.className=t.dataset.k=cls;t.innerHTML=html}
+   if(fresh.has(i))t.style.setProperty('--d',origin<0?0:Math.min(18,Math.abs(i%n-origin%n)+Math.abs(row(i)-row(origin))))
+   t.setAttribute('aria-label','Row '+(row(i)+1)+', column '+(i%n+1)+', '+label)
+  })
+ }
  function flood(i,acc){
   const stack=[i]
   while(stack.length){
@@ -4156,7 +3991,7 @@ function mines(){
  }
  function toggleFlag(i){
   if(opened.has(i)||state==='won'||state==='lost')return
-  if(state==='ready'&&!mines_){say('Reveal a tile first, then flag the mines.','info','👆');return}
+  if(state==='ready'&&!mines_){say('Open a square first, then flag.','flag');return}
   snapshot()
   if(flags.has(i))flags.delete(i);else flags.add(i)
   ping(700,.1,flags.has(i)?940:455)
@@ -4175,14 +4010,34 @@ function mines(){
   t.onclick=e=>{if(long){long=false;e.preventDefault();return}act(i)}
   t.oncontextmenu=e=>{e.preventDefault();clearTimeout(timer);if(!long)toggleFlag(i);long=false}
  }
+ // Undo gives a lost board a second chance, so the web profile counts the loss only when the player moves
+ // on or leaves. The app hears of every end at once.
+ function settle(){
+  if(!loss)return
+  const result=loss;loss=null
+  gameAnalytics.ensure(true)
+  gameAnalytics.complete(result)
+ }
+ const leaving=e=>{if(!e.persisted)settle()}
  function lose(hit){
   lostAt=hit;elapsed=now();state='lost';clearInterval(tick)
   ping(245,.36,68)
-  appResult({score:0,won:false,ms:elapsed,diff:n<=9?0:n<=11?1:2})
+  loss={score:0,won:false,ms:elapsed,diff:n<=9?0:n<=11?1:2}
+  if(inApp()){appResult(loss);loss=null}
   store.streak=0;store.pending=false;save()
-  draw();hud();board.classList.remove('lost');void board.offsetWidth;board.classList.add('lost')
-  say('Boom! Tap Undo for a second chance.','lose','💥')
+  draw(new Set([...mines_].filter(j=>!flags.has(j))),hit);hud();board.classList.add('lost')
+  say('Boom! Tap Undo for a second chance.','bolt','lose')
   try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch{}
+  // First show which mine it was and where the others were.
+  endTimer=setTimeout(()=>{
+   if(!root.isConnected||state!=='lost')return
+   stopMusic()
+   showGameResult({game:'mines',won:false,title:'You hit a mine',note:'Undo gives you a second chance.',
+    art:'<svg viewBox="0 0 120 120"><path d="M60 0 71 25 94 10 91 37 118 39 98 58 120 76 93 80 100 107 75 94 63 120 49 95 23 110 27 82 0 78 21 60 3 41 29 38 25 11 49 26Z" fill="#ff6a3a"/><path d="M60 18 68 36 85 28 83 45 101 48 87 60 100 72 82 76 85 93 69 85 60 102 51 85 35 93 37 76 20 72 33 60 19 48 37 45 35 28 52 36Z" fill="#ffd25e"/><g color="#20293c">'+mineArt.replace('<svg','<svg x="28" y="28" width="64" height="64"')+'</g></svg>',
+    stats:[['level','Level',store.level+1],['time','Time',clockLabel(elapsed)],['grid','Cleared',Math.floor(opened.size/(N-count)*100)+'%'],['target','Win rate',rateL.textContent]],
+    primary:'New game',onPrimary:()=>setup(true),extra:['Undo last move',()=>{undo();tiles[hit].focus({preventScroll:true})}],
+    onBack:()=>{settle();home()}})
+  },1300)
  }
  function win(){
   elapsed=now();state='won';clearInterval(tick)
@@ -4193,49 +4048,47 @@ function mines(){
   store.cleared=Math.max(store.cleared,store.level+1)
   store.wins++;store.streak++;store.pending=false;save()
   board.classList.add('won');draw();hud()
-  say('Board cleared! Great sweeping!','win','🎉')
-  winTimer=setTimeout(()=>{
+  say('Board cleared! Great sweeping!','check','win')
+  const more=store.level+1<LEVELS.length
+  endTimer=setTimeout(()=>{
    if(!root.isConnected||state!=='won')return
-   dialog.innerHTML=`<h2>${store.cleared===LEVELS.length&&store.level===LEVELS.length-1?'All levels cleared!':'Level cleared!'}</h2>${newBest?'<span class="badge">New best time</span>':''}
-    <div class="row"><div><small>Time</small><b>${fmt(elapsed,true)}</b></div><div><small>Level</small><b>${store.level+1}</b></div></div>
-    <p>Best ${bestL.textContent} · Streak ${store.streak} · Win rate ${Math.round(store.wins/store.games*100)}%</p>
-    <button class="again">${store.level+1<LEVELS.length?'Next Level':'Choose Level'}</button><button class="plain">Replay Level</button>`
-   dialog.querySelector('.again').onclick=()=>{dialog.close();if(store.level+1<LEVELS.length)choose(store.level+1);else levelPicker()}
-   dialog.querySelector('.plain').onclick=()=>setup(true)
-   addDialogBack(dialog)
-   dialog.showModal()
-   victory(dialog)
+   victory(showGameResult({game:'mines',title:!more&&store.cleared===LEVELS.length?'All levels cleared!':'Level '+(store.level+1)+' cleared!',badge:newBest?'New best time':'',
+    stats:[['time','Time',timeL.textContent],['crown','Best time',bestL.textContent],['flame','Streak',store.streak],['target','Win rate',rateL.textContent]],
+    primary:more?'Next level':'Choose a level',onPrimary:()=>more?choose(store.level+1):levelPicker(),extra:['Replay level',()=>setup(true)]}))
   },900)
  }
  function undo(){
   const s=history.pop();if(!s||state==='won')return
   const wasLost=state==='lost'
+  clearTimeout(endTimer);loss=null
   opened=new Set(s.opened);flags=new Set(s.flags);state=s.state;elapsed=s.elapsed;lostAt=-1
   board.classList.remove('lost')
-  if(state==='play'){startAt=performance.now();clearInterval(tick);tick=setInterval(()=>{if(!root.isConnected)return cleanup();timeL.textContent=fmt(now())},250)}
+  if(state==='play')runClock()
   if(wasLost){store.pending=true;save()}
   draw();hud()
-  if(wasLost)say('Second chance! Pick another tile.','info','↩️');else status()
+  if(wasLost)say('Second chance! Pick another square.','undo');else status()
  }
  function hint(){
   if(!hints||state==='won'||state==='lost')return
-  if(state==='ready'){say('Tap any tile to start. The first tap is always safe.','info','💡');return}
+  if(state==='ready'){say('Tap any square. The first is safe.','bulb');return}
   const wrong=[...flags].find(j=>!mines_.has(j))
   let target,msgText
-  if(wrong!=null){target=wrong;msgText='This flag is wrong. There is no mine here.'}
+  if(wrong!=null){target=wrong;msgText='Wrong flag: there is no mine here.'}
   else{
    const safe=range(N).filter(j=>!opened.has(j)&&!flags.has(j)&&!mines_.has(j))
    const edge=safe.filter(j=>near[j].some(k=>opened.has(k)))
-   target=pick(edge.length?edge:safe);msgText='This tile is safe. Revealing it for you.'
+   target=pick(edge.length?edge:safe);msgText='This square is safe. Opening it.'
   }
   const tile=tiles[target]
   hints--;tiles[target].classList.remove('hint');void tiles[target].offsetWidth;tiles[target].classList.add('hint')
-  say(msgText,'info','💡');hud()
+  say(msgText,'bulb');hud()
   if(wrong==null)setTimeout(()=>{if(root.isConnected&&tiles[target]===tile&&state==='play'&&!flags.has(target)&&!opened.has(target)){snapshot();reveal(target)}},700)
   setTimeout(()=>tile.classList.remove('hint'),1900)
  }
  leaveGame=cleanup
- function cleanup(){clearInterval(tick);clearTimeout(winTimer);ro.disconnect()}
+ function cleanup(){settle();clearInterval(tick);clearTimeout(endTimer);window.removeEventListener('pagehide',leaving,true)}
+ // Capture runs before the page's own listener, which ends the round.
+ window.addEventListener('pagehide',leaving,true)
  function syncClock(){
   const suspend=document.hidden||dialog.open
   if(state!=='play'||paused===suspend)return
@@ -4249,7 +4102,15 @@ function mines(){
  find('.fl').onclick=()=>{flagMode=true;hud();status()}
  find('.levels').onclick=levelPicker
  hintB.onclick=hint;undoB.onclick=undo
- root.onkeydown=e=>{if(dialog.open)return;if(e.key==='f'||e.key==='F'){flagMode=!flagMode;hud();status()}}
+ root.onkeydown=e=>{
+  if(root.querySelector('dialog[open]'))return
+  if(e.key==='f'||e.key==='F'){flagMode=!flagMode;hud();status()}
+  const at=tiles.indexOf(document.activeElement),step={ArrowUp:-n,ArrowDown:n,ArrowLeft:-1,ArrowRight:1}[e.key],to=at+step
+  if(at<0||!step)return
+  e.preventDefault()
+  if(!tiles[to]||Math.abs(step)===1&&Math.floor(to/n)!==Math.floor(at/n))return
+  tiles[at].tabIndex=-1;tiles[to].tabIndex=0;tiles[to].focus()
+ }
  setup(true)
 }
 function tap(){
