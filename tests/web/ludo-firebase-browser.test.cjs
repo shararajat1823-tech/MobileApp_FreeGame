@@ -109,7 +109,7 @@ const server=http.createServer((req,res)=>{
    await guest.locator('#friends .submit').click()
    await guest.getByText(/Couldn’t join in 10 seconds/).waitFor({timeout:12000})
    assert(Date.now()-failedAt>=9900,'Allow recovery during the ten second window')
-   assert.equal(await guest.locator('#friends .code-field input').inputValue(),code)
+   assert.equal(await guest.locator('#friends .code-field input').inputValue(),code.match(/.{4}/g).join(' '))
    assert.equal(await guest.locator('#friends input').first().inputValue(),'Test Guest')
    console.log(slug,'Firebase joining, synchronized moves and bounded retries passed.')
    await Promise.all(contexts.map(c=>c.close()))

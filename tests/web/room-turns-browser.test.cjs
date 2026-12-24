@@ -79,9 +79,11 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
  }
  // Plays the next steps, whoever's turn it is: rolls the die, or moves the first pawn that may move.
  async function playOn(pages,steps){
-  for(let n=0;n<steps;n++){
-   const p=await Promise.any(pages.map(async p=>{await p.locator('#ludo .pad .die:enabled,#ludo .pawn:enabled,#climb .pad:enabled').first().waitFor();return p}))
-   await p.locator('#ludo .pad .die:enabled,#ludo .pawn:enabled,#climb .pad:enabled').first().click()
+  const next=p=>p.locator('#ludo .pad .die:enabled,#ludo .pawn:enabled,#climb .pad:enabled').first()
+  for(let n=0;n<steps;){
+   const p=await Promise.any(pages.map(async p=>{await next(p).waitFor();return p}))
+   // The short clock may pass the turn just before the tap. Then the next player goes on.
+   if(await next(p).click({timeout:1500}).then(()=>true,()=>false))n++
    await p.waitForTimeout(250)
   }
  }

@@ -21,16 +21,16 @@ body:has(.ax-header) button:active{transform:scale(.97)}
 .ax-header img.gwp-brand-icon{border-radius:12px;width:36px;height:36px}
 .ax-header :is(.ax-theme,.ax-full),.ax-panel header button{background:var(--ax-pane);border:1px solid var(--ax-line);width:44px;min-height:44px;border-radius:50%;flex:none}
 .ax-header .player-card{margin:0 0 0 6px;width:auto;text-align:left;padding:0 8px 0 0;background:none;border:0;box-shadow:none;color:var(--ax-ink);gap:9px;max-width:235px}
-.ax-header .player-card b{font-size:22px;padding:6px;border:1px solid #b3a0fc;background:#53438c;border-radius:50%;width:42px;height:42px;box-sizing:border-box;text-align:center}
+.ax-header .player-card b{font-size:22px;padding:6px;border:1px solid #b3a0fc;background:#53438c;border-radius:50%;width:44px;height:44px;box-sizing:border-box;text-align:center}
 .ax-header .player-card strong{font-size:15px;max-width:120px}
-.ax-header .player-card small{font-size:11px;color:var(--ax-muted);white-space:nowrap}
+.ax-header .player-card small{font-size:12px;color:var(--ax-muted);white-space:nowrap}
 .ax-header .player-card em{background:var(--ax-active);color:var(--ax-accent);padding:4px 8px;font-size:12px;border-radius:8px;white-space:nowrap}
 .ax-find{gap:9px;padding:0 14px;border-radius:26px;width:min(27vw,340px);min-height:44px;color:var(--ax-muted);background:var(--ax-pane);border:1px solid var(--ax-line)}
 .ax-find:focus-within{box-shadow:0 0 0 2px var(--ax-accent)}
 .ax-find input[type=search]{font:700 15px var(--ax-type);width:100%;background:none;color:var(--ax-ink);border:0;min-width:0;outline:none;padding:8px 0;user-select:text;-webkit-user-select:text}
 .ax-find input::placeholder{color:var(--ax-muted);opacity:1}
 .ax-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;justify-content:space-evenly;background:var(--ax-pane);background:color-mix(in srgb,var(--ax-pane) 93%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--ax-line);padding:6px env(safe-area-inset-right) calc(6px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
-.ax-nav button{flex-direction:column;gap:4px;font-size:11px;padding:6px 3px;width:20%;color:var(--ax-muted)}
+.ax-nav button{flex-direction:column;gap:4px;font-size:12px;padding:6px 3px;width:20%;color:var(--ax-muted)}
 .ax-nav button[aria-current=true]{color:var(--ax-accent)}
 .ax-nav button:hover,.ax-header button:hover{background:var(--ax-raised)}
 .ax-hero{isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;min-height:clamp(300px,27vw,380px);border-radius:30px;background:#191862;color:white;box-shadow:var(--ax-shadow)}
@@ -48,7 +48,7 @@ body:has(.ax-header) button:active{transform:scale(.97)}
 .ax-actions .ax-friend{border:1px solid #ffffff45;background:#ffffff1c;backdrop-filter:blur(8px)}
 .ax-actions button:hover{transform:translateY(-2px);filter:brightness(1.09)}
 .ax-dots{position:absolute;right:22px;bottom:10px;display:flex}
-.ax-dots button{padding:0;width:30px;min-height:44px}
+.ax-dots button{padding:0;width:44px;min-height:44px}
 .ax-dots button:after{content:"";height:7px;width:7px;border-radius:10px;background:#ffffff90;box-shadow:0 1px 5px #0004}
 .ax-dots button[aria-pressed=true]:after{width:24px;background:white}
 .ax-heading,.ax-rail h2{margin:24px 0 12px;justify-content:space-between}
@@ -158,12 +158,11 @@ main>.list.ax-filtered .card:nth-child(n){grid-column:auto}
  .ax-copy{max-width:76%;padding:22px 18px}
  .ax-hero h2{font-size:52px}
  .ax-hero:not([data-featured="0"]) h2{font-size:32px}
- .ax-label{font-size:10px;letter-spacing:1.4px}
+ .ax-label{font-size:12px;letter-spacing:.8px}
  .ax-desc{font-size:14px;max-width:152px}
  .ax-actions{margin-top:16px;gap:7px}
  .ax-actions button{min-height:44px;padding:0 13px;border-radius:13px;font-size:14px}
  .ax-dots{bottom:14px;right:10px}
- .ax-dots button{width:24px}
  .ax-heading{margin:18px 0 8px}
  .ax-tiles{gap:10px;margin-top:16px}
  .ax-tiles button{flex-direction:column;align-items:flex-start;gap:9px;min-height:0;padding:12px;border-radius:18px}
@@ -206,7 +205,6 @@ main>.list.ax-filtered .card:nth-child(n){grid-column:auto}
 .ax-panel header button{position:sticky;right:0}
 .ax-hero[data-featured="0"] .ax-visual img{object-position:50% 41%}
 .ax-hero:not([data-featured="0"]) .ax-visual{overflow:hidden}
-.ax-dots button{width:44px}
 .ax-dots button:after{height:8px;width:8px}
 .ax-heading{scroll-margin-top:18px}
 .ax-nav button:first-child:focus-visible{outline-offset:-3px}
@@ -225,9 +223,7 @@ main>.list.ax-filtered .card:nth-child(n){grid-column:auto}
 }
 @media(max-width:759px){
  .ax-dots{right:8px;bottom:18px}
- .ax-dots button{width:35px}
  .ax-header .player-card em{display:none!important}
- .ax-header .ax-full{width:42px}
  .ax-hero[data-featured="0"] .ax-visual img{object-position:54% 50%}
  .ax-hero:after{background:linear-gradient(90deg,#15124fe8 0%,#16124e99 38%,transparent 80%),linear-gradient(0deg,#0b0b35aa,transparent 46%)}
  .list:not(.ax-filtered) .card:first-child .ax-card-note{display:block;margin-top:5px;max-width:125px}
