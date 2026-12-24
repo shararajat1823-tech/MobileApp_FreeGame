@@ -56,6 +56,21 @@ Every game ends in `showGameResult({game, title, stats, primary, onPrimary, won,
 
 `gwpPrefs` (first script of the page) holds one theme and one sound choice for the hub and all games: `theme()`, `setTheme()`, `toggleTheme()`, `muted(own)`, `setMuted()`. A game's older sound setting counts until the player uses any sound button.
 
+### Hub and profile
+
+- Everything on the hub comes from this browser: saved matches, the profile and the records. No row shows a game twice.
+- The profile (`gwp.player.v1`) also holds the day streak (`playDay`, `days`, `bestDays`), each game's winning run (`rounds[i].run`, `.best`) and the score of a result. Older profiles start at 0. New fields must be added to `read()`, which drops unknown ones.
+
+### Friend rooms
+
+New messages are ignored by older pages, so both versions can share a room:
+
+- `{t:'set', ready}` from a guest, and `ready` and `away` lists in the host's `lobby` message. The host may always start.
+- Away means that nothing was heard from a page for 12 seconds. It is not a separate message.
+- A guest's seat is kept in `sessionStorage` (`gwp.room`) for this tab. A reloaded page joins with round 0, and the host answers with `back` and the `steps` of the match. The game replays them at once: while `net.replaying()` is true it skips waits, animations and sounds.
+- `pause` says who is missing and how long the room still waits, `votes` says who hasn't asked for a rematch.
+- `reject` has a reason: `full`, `started` or `moved` (the same seat was opened in another tab).
+
 ## Release order
 
 1. Capture the original hub at phone, tablet and desktop sizes. Check game order, installation, deep links and room transport.

@@ -505,7 +505,10 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
   const conn=m.conn;m.conn=null
   if(conn){conn.lost=true;conn.close()}
   again.delete(i);shareVoice()
-  if(waiting&&everyoneBack()){resume();broadcast({t:'resume'})}
+  if(waiting){
+   if(everyoneBack()){resume();broadcast({t:'resume'})}
+   else hold()
+  }
   if(!finished){leaving.push(i);return leaveStep()}
   if(present()<2)return fail('Everyone else left the room.')
   // The friends still here may all have asked for a rematch already.
