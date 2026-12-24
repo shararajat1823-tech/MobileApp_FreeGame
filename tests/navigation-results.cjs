@@ -2,7 +2,8 @@
 const assert = require('node:assert/strict')
 const vm = require('node:vm')
 const html = require('node:fs').readFileSync(__dirname+'/../web/index.html','utf8')
-const source = html.split('<main></main><script>')[1].split('</script>')[0]
+// The page's own script, after any scripts it loads first (such as arcade.js).
+const source = html.split(/<main><\/main>(?:<script src="[^"]*"><\/script>)*<script>/)[1].split('</script>')[0]
 function mount(hash=''){
   const base='https://gameweplay.com/?source=test'
   const stack=[{url:base+hash,state:null}]
@@ -26,7 +27,7 @@ function mount(hash=''){
   // Substitute visual game renderers, keeping the real navigation and teardown.
   run(source.replace('place(aiChoice())','place(choice)')
     .replace(/ reset\(\);main\.innerHTML='<header><h1 class="gwp-brand[\s\S]*?window\.GameWePlayPWA\?\.mount\(\)/, " reset();screen='home'")
-    .trim().replace(/routeHash\(\)$/, `
+    .trim().replace(/^routeHash\(\)$/m, `
     let screen, disposed=0
     games.forEach((game,id)=>game[4]=()=>{screen=id;leaveGame=()=>disposed++})
     routeHash()
