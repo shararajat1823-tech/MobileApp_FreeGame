@@ -795,142 +795,52 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 @keyframes memMix{40%{transform:scale(.6) rotate(-8deg);opacity:.4}}
 
 /* === Number Puzzle === */
-/* Number Puzzle */
-#puzzle{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;color:#f4efff;
- padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
- font-family:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;
- background:radial-gradient(90% 55% at 50% 0%,#3b1d86 0%,#1d1046 55%,transparent 100%),
-  radial-gradient(70% 45% at 85% 100%,#2c1470 0%,transparent 70%),linear-gradient(#150b36,#0b0620);}
-#puzzle section{--w:min(100%,430px,max(250px,100dvh - 420px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
- width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8dvh,18px)}
-#puzzle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#puzzle svg.fill{fill:currentColor;stroke:none}
-#puzzle button,#puzzle select{font-family:inherit;color:inherit;border-radius:16px}
-#puzzle .top{width:100%;display:flex;gap:10px;align-items:center}
-#puzzle .top .gap{flex:1}
-#puzzle .round{width:46px;height:46px;min-height:0;padding:0;display:grid;place-items:center;border-radius:15px;
- background:linear-gradient(#ffffff17,#ffffff08);border:1px solid #ffffff22;box-shadow:inset 0 1px 0 #ffffff1f,0 6px 16px #0005}
-#puzzle .title{position:relative;margin-top:2px}
-#puzzle h1{margin:0;font-size:clamp(32px,9vw,44px);font-weight:850;letter-spacing:-1px;display:flex;align-items:center;gap:10px;justify-content:center;line-height:1.05}
-#puzzle h1 em{font-style:normal;background:linear-gradient(100deg,#c9a8ff,#9f6bff 55%,#d58cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#puzzle h1 svg{width:.95em;height:.95em;color:#b98cff;filter:drop-shadow(0 0 10px #9c5cff99)}
-#puzzle .spark{position:absolute;color:#d9c4ff;width:14px;height:14px}
-#puzzle .spark.a{left:-14px;top:-10px}
-#puzzle .spark.b{right:-10px;top:-16px;width:18px;height:18px}
-#puzzle .spark.c{right:28%;top:-22px;width:10px;height:10px;opacity:.7}
-#puzzle .sub{margin:0;min-height:0;max-width:330px;color:#bdb2e3;font-size:15px;line-height:1.4}
-#puzzle .stats{width:var(--w);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#puzzle .stats div{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 6px;border-radius:18px;text-align:left;
- background:linear-gradient(#ffffff14,#ffffff07);border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff17}
-#puzzle .stats svg{color:#b48aff;width:24px;height:24px}
-#puzzle .stats small{margin:0;font-size:12px;color:#b1a6d8;font-weight:600}
-#puzzle .stats b{display:block;font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
-#puzzle .board{position:relative;width:var(--w);aspect-ratio:1;min-height:0;flex:none;padding:3.4%;border-radius:28px;touch-action:none;
- background:linear-gradient(150deg,#ffffff12,#ffffff05);border:1.5px solid #a77bff88;
- box-shadow:0 0 0 1px #ffffff0d inset,0 0 30px #8b55ff55,0 0 70px #6d3cff2a,0 20px 40px #0007;backdrop-filter:blur(6px)}
-#puzzle .grid{position:relative;width:100%;aspect-ratio:1}
-#puzzle .tile,#puzzle .hole{position:absolute;left:0;top:0;width:var(--t);height:var(--t);
- transform:translate(calc(var(--x)*var(--s)),calc(var(--y)*var(--s)))}
-#puzzle .tile{min-height:0;padding:0;border:0;border-radius:17%;overflow:hidden;color:#fff;font-weight:800;
- display:grid;place-items:center;font-size:var(--fs);text-shadow:0 2px 6px #2a0a7a99;
- background:linear-gradient(160deg,#b896ff 0%,#8a5cff 38%,#6a35ec 72%,#5726c9 100%);
- box-shadow:inset 0 2px 0 #ffffff70,inset 0 -5px 12px #34108a99,0 7px 16px #12053f99,0 0 14px #7b45ff40;
- transition:transform .14s cubic-bezier(.3,.7,.4,1),filter .2s}
-#puzzle .tile::before{content:"";position:absolute;inset:0 0 52% 0;background:linear-gradient(#ffffff40,#ffffff00);border-radius:inherit;pointer-events:none}
-#puzzle .tile::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-28%;height:55%;pointer-events:none;border-radius:50%;
- background:radial-gradient(60% 50% at 30% 40%,#ffffff26,#ffffff00 70%),radial-gradient(50% 42% at 78% 30%,#2b0b8a55,#2b0b8a00 70%)}
-#puzzle .tile span{position:relative;z-index:1}
-#puzzle .tile:active{filter:brightness(1.15)}
-#puzzle .tile.hint{animation:pzHint .55s ease-in-out 4 alternate;z-index:2;outline:3px solid #ffe577;outline-offset:-3px}
-#puzzle .hole{border:2px dashed #a98bff77;border-radius:17%;display:grid;place-items:center;color:#a98bff55;background:#00000018;
- transition:transform .14s cubic-bezier(.3,.7,.4,1)}
-#puzzle .hole svg{width:42%;height:42%}
-#puzzle .board.won .tile{animation:pzWin .5s ease calc(var(--i)*40ms) both}
-#puzzle .veil{position:absolute;inset:0;border-radius:inherit;display:none;place-items:center;align-content:center;gap:6px;
- background:#140a35bb;backdrop-filter:blur(8px);font-size:22px;font-weight:800}
-#puzzle .veil small{margin:0;font-size:14px;color:#c9bdf0;font-weight:600}
-#puzzle .board.paused .veil{display:grid}
-#puzzle .size{position:relative;display:flex;align-items:center}
-#puzzle select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 44px 0 22px;font-size:17px;font-weight:750;border-radius:22px;
- background:linear-gradient(#ffffff16,#ffffff08);border:1px solid #ffffff24;box-shadow:inset 0 1px 0 #ffffff1c}
-#puzzle select option{color:#1b1040}
-#puzzle .size svg{position:absolute;right:16px;width:18px;height:18px;pointer-events:none;color:#cbb6ff}
-#puzzle .actions{width:var(--w);display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:12px;align-items:center}
-#puzzle .actions button{min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:750;padding:0 10px;
- background:linear-gradient(#ffffff16,#ffffff08);border:1px solid #ffffff22;box-shadow:inset 0 1px 0 #ffffff1c,0 6px 16px #0004}
-#puzzle .actions .go{min-height:62px;font-size:20px;border-radius:20px;border:1px solid #c8a6ff88;
- background:linear-gradient(135deg,#a77bff,#7442f5 55%,#5b2ad8);box-shadow:inset 0 2px 0 #ffffff55,0 0 24px #8b55ffaa,0 10px 24px #3a12a088}
-#puzzle .actions .go svg{width:24px;height:24px}
-#puzzle .actions .bulb svg{color:#ffd66b}
-#puzzle .bulb{position:relative}
-#puzzle .hint-count{position:absolute;right:-2px;top:-5px;display:grid;place-items:center;min-width:21px;height:21px;border-radius:50%;font:800 13px system-ui;color:#38230c;background:#ffdb76;box-shadow:0 2px 7px #0d081988}
-#puzzle .bulb:disabled{opacity:.5;cursor:default}
-#puzzle dialog{width:min(88vw,360px);border:1px solid #a77bff66;border-radius:26px;padding:22px;color:#f4efff;text-align:center;
- background:linear-gradient(160deg,#2c1868,#170b3b);box-shadow:0 0 40px #7b45ff55,0 24px 60px #000a}
-#puzzle dialog::backdrop{background:#07031acc;backdrop-filter:blur(4px)}
-#puzzle dialog h2{margin:4px 0 10px;font-size:26px;letter-spacing:-.5px}
-#puzzle dialog p{min-height:0;color:#c9bdf0;line-height:1.5;margin:6px 0}
-#puzzle dialog ul{text-align:left;color:#d6cdf5;padding-left:20px;line-height:1.55;margin:8px 0 4px}
-#puzzle dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-#puzzle dialog .row div{padding:10px;border-radius:16px;background:#ffffff10;border:1px solid #ffffff1c}
-#puzzle dialog .row b{display:block;font-size:22px}
-#puzzle dialog .badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#ffd66b;color:#3a2300;font-weight:800;font-size:13px}
-#puzzle dialog button{width:100%;margin-top:10px;min-height:50px;background:linear-gradient(135deg,#a77bff,#6c3af0);border:0;font-size:17px;font-weight:750}
-#puzzle dialog button.plain{background:#ffffff14;border:1px solid #ffffff22}
-@media (max-height:700px){
- #puzzle .sub{display:none}
- #puzzle section{--w:min(100%,430px,max(250px,100dvh - 350px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+/* Number Puzzle: ivory keys in a teal tray. A key in its right place shows a golden corner. */
+#puzzle .gwp-stage{touch-action:none}
+#puzzle .board{--tray:#1c8a7d;--tray2:#0f6159;--lip:#073f3a;--rim:#6fd6c5;--well:#07403c;position:relative;width:min(100cqw,100cqh - 9px,640px);aspect-ratio:1;margin-bottom:9px;border-radius:7%;
+ background:linear-gradient(var(--tray),var(--tray2));box-shadow:inset 0 2px 0 var(--rim),inset 0 -3px 6px var(--lip),0 9px 0 var(--lip),0 26px 36px -14px var(--gwp-shade)}
+[data-hub-theme=light] #puzzle .board{--tray:#34b3a1;--tray2:#1d8b7d;--lip:#126357;--rim:#a8ece0;--well:#0f6a60}
+#puzzle .board::before{content:"";position:absolute;inset:2.6%;border-radius:5%;background:var(--well);box-shadow:inset 0 5px 12px #00211f8c,inset 0 -1px 0 var(--tray)}
+#puzzle .grid{position:absolute;inset:3.7%;container-type:size}
+#puzzle :is(.tile,.hole){position:absolute;left:0;top:0;width:var(--t);height:var(--t);border-radius:calc(15cqw/var(--n));
+ transform:translate(calc(var(--x)*var(--s)),calc(var(--y)*var(--s)));transition:transform .14s var(--gwp-ease)}
+#puzzle .hole{background:#032d2a;box-shadow:inset 0 calc(5cqw/var(--n)) calc(8cqw/var(--n)) #001514b3}
+#puzzle .tile{display:grid;place-items:center;min-height:0;padding:0;color:#0e4a4b;font:900 calc(46cqw/var(--n))/1 var(--gwp-font);letter-spacing:-.04em;
+ background:linear-gradient(#eadcbd,#b99f70);box-shadow:0 calc(3cqw/var(--n)) calc(6cqw/var(--n)) #001e1c99}
+#puzzle .tile:active{filter:none}
+#puzzle .tile::before{content:"";position:absolute;inset:4% 7% 14%;border-radius:calc(12cqw/var(--n));background:radial-gradient(100% 90% at 50% 0,#fffef9,#f8edd6);box-shadow:inset 0 0 0 1px #fff}
+#puzzle .tile span{position:relative;translate:0 -9%}
+#puzzle .tile:active::before,#puzzle .tile:active span{transform:translateY(4%)}
+#puzzle .tile.home::after{content:"";position:absolute;right:7%;top:4%;width:29%;height:29%;border-radius:0 calc(12cqw/var(--n)) 0 0;background:linear-gradient(200deg,#ffd24a,#e59a06);clip-path:polygon(0 0,100% 0,100% 100%)}
+#puzzle .tile:is(.hint,:focus-visible){z-index:2}
+#puzzle .tile.hint{outline:max(3px,calc(5cqw/var(--n))) solid #ffc83d;outline-offset:-1px;animation:pzHint .4s ease-in-out 5 alternate}
+#puzzle .won .tile{animation:pzWin .42s var(--gwp-ease) calc(var(--i)*40ms)}
+#puzzle .won .tile::before{background:radial-gradient(100% 90% at 50% 0,#ffe58c,#ffc83d);box-shadow:inset 0 0 0 1px #fff3c4}
+#puzzle .veil{position:absolute;inset:0;z-index:3;display:none;place-items:center;place-content:center;gap:4px;border-radius:inherit;cursor:pointer;
+ background:linear-gradient(var(--tray),var(--tray2));color:#fff;font:900 24px/1.2 var(--gwp-font)}
+#puzzle .veil svg.gwp-i{width:54px;height:54px;padding:14px;border-radius:50%;background:#ffc83d;color:#3a2600;margin-bottom:8px}
+#puzzle .veil small{color:#fff;font:600 15px var(--gwp-font)}
+#puzzle .paused .veil{display:grid}
+#puzzle .paused .grid{visibility:hidden}
+/* How to play: the finished board beside the rules. */
+#puzzle .how{display:grid;gap:14px;justify-items:center;text-align:left}
+#puzzle .how .board{width:min(100%,230px);margin-bottom:12px}
+#puzzle .how ul{margin:0;padding-left:20px;color:var(--gwp-muted);font-size:15px;line-height:1.4}
+#puzzle .how li+li{margin-top:6px}
+@media(orientation:landscape) and (max-height:520px){
+ #puzzle .gwp-shell{grid-template-columns:minmax(min(100dvh - 26px,100% - 222px),1fr) minmax(206px,350px)}
+ #puzzle dialog.gwp-sheet{width:min(92vw,660px);padding:14px 22px}
+ #puzzle .how{grid-template-columns:210px 1fr;align-items:center}
+ #puzzle .how ul{font-size:14px;line-height:1.3}
 }
-#puzzle button:focus-visible,#puzzle select:focus-visible{outline:2px solid #c9a8ff;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){
- #puzzle .tile,#puzzle .hole{transition:none}
- #puzzle .tile.hint,#puzzle .board.won .tile{animation:none}
- #puzzle .tile.hint{outline:3px solid #ffd66b}
+@media(orientation:landscape) and (max-width:640px){
+ #puzzle .gwp-head h1{font-size:16px;white-space:normal}
+ #puzzle .gwp-row .gwp-btn svg{display:none}
+ #puzzle .size select{padding:0 22px 0 4px}
+ #puzzle .size svg.gwp-i{right:6px}
 }
-#puzzle section{gap:10px;--w:min(100%,430px,max(250px,100dvh - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
-#puzzle .sub{display:none}
-#puzzle .title{margin-top:-56px;height:46px;display:flex;align-items:center;pointer-events:none}
-#puzzle .title{transform:translateX(28px)}
-#puzzle h1{font-size:22px;letter-spacing:-.4px}
-#puzzle h1 svg,#puzzle .spark{display:none}
-#puzzle .stats div{padding:6px}
-#puzzle .board{order:1}
-#puzzle .actions{order:2}
-#puzzle .game-options{order:3}
-#puzzle .actions button{min-width:0;padding:0 6px}
-@media (max-width:350px){
- #puzzle .actions button{font-size:15px;gap:5px}
- #puzzle .actions .go{font-size:17px}
-}
-@media(max-width:430px){
- #puzzle .top button[aria-label="Home"]{display:none}
- #puzzle .title{transform:none}
-}
-@media(min-width:760px) and (min-height:600px){
- #puzzle section{display:grid;max-width:1020px;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;gap:10px 22px;
-   grid-template-areas:"head head" "stats options" "status status" "play play" "actions foot"}
- #puzzle .top{grid-area:head}
- #puzzle .stats{grid-area:stats}
- #puzzle .game-options{grid-area:options}
- #puzzle .board{grid-area:play}
- #puzzle section{--w:min(620px,100dvh - 250px);grid-template-areas:"head head" "stats options" "play play" "actions actions"}
- #puzzle .stats{width:100%}
- #puzzle .title{grid-area:head;margin:0;transform:none}
- #puzzle h1{font-size:32px}
- #puzzle .actions{grid-area:actions;width:min(100%,var(--w))}
- #puzzle .board{padding:16px}
-}
-#puzzle{font-family:Nunito,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-#puzzle :is(button,select,input){font-family:inherit}
-#puzzle{background:radial-gradient(ellipse at 30% 15%,#17465a,transparent 65%),#081426}
-#puzzle .board{background:linear-gradient(145deg,#257887,#14223d);box-shadow:0 15px 40px #06122177,inset 0 1px #ffffff50}
-@media(prefers-reduced-motion:no-preference){#puzzle button:not(:disabled):active{filter:brightness(.91)}}
-#puzzle .stats div{background:#ffffff0e;border:1px solid #ffffff20;box-shadow:inset 0 1px #fff1}
-#puzzle .stats small{color:#e1daef}
-#puzzle .stats svg{color:#85e6d5}
-#puzzle button:focus-visible{outline:3px solid #44cbe1;outline-offset:2px}
-@keyframes pzHint{to{box-shadow:inset 0 2px 0 #ffffff70,0 0 0 3px #ffd66b,0 0 26px #ffcc4d;filter:brightness(1.2)}}
-@keyframes pzWin{50%{filter:brightness(1.45);box-shadow:inset 0 2px 0 #ffffff70,0 0 24px #c9a0ff}}
+@keyframes pzHint{to{scale:1.05}}
+@keyframes pzWin{40%{scale:1.09;translate:0 -4%}}
 
 /* === Minesweeper === */
 #mine .game-options .seg button{min-width:0;padding-inline:3px}
@@ -2809,37 +2719,18 @@ function hintCounter(button){
 }
 function puzzle(){
  const key='miniplay.puzzle.v1'
- const I={
-  back:'M15 5l-7 7 7 7',home:'M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5',
-  info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.6v.1',
-  piece:'M5 8h3.4a2.4 2.4 0 1 1 4.6 0h3.5v3.6a2.4 2.4 0 1 1 0 4.6v3.3H13a2.4 2.4 0 1 0-4.6 0H5v-3.4a2.4 2.4 0 1 0 0-4.6z',
-  spark:'M12 3Q13 11 21 12 13 13 12 21 11 13 3 12 11 11 12 3z',
-  time:'M12 21a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM12 9.5v4l2.6 1.6M9.5 2.5h5M18.5 5.5 20 4',
-  moves:'M7 4 3.5 7.5 7 11M3.5 7.5H17M17 13l3.5 3.5L17 20M20.5 16.5H7',
-  trophy:'M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 6h-3a3 3 0 0 0 3.4 4.2M16.5 6h3a3 3 0 0 1-3.4 4.2M12 14v3.5M8 20.5h8M9.5 17.5h5v3h-5z',
-  retry:'M4 10a8 8 0 1 1 1.2 6M4 4v6h6',play:'M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z',
-  pause:'M8.5 5v14M15.5 5v14',
-  bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z',
-  chev:'M6 9l6 6 6-6'
- }
- const svg=(d,c)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(c?' class="'+c+'"':'')+'><path d="'+I[d]+'"/></svg>'
- main.innerHTML=`<div id="puzzle"><section>
-  <div class="top"><span class="gwp-back-slot" aria-hidden="true"></span>
-   <span class="gap"></span><button class="round info" aria-label="How to play">${svg('info')}</button></div>
-  <div class="title">${svg('spark','fill spark a')}${svg('spark','fill spark b')}${svg('spark','fill spark c')}
-   <h1>${svg('piece','fill')}<span>Number <em>Puzzle</em></span></h1></div>
-  <p class="sub">Arrange the numbers in order by sliding tiles into the empty space.</p>
-  <div class="stats"><div>${svg('time')}<span><small>Time</small><b aria-live="off">00:00</b></span></div>
-   <div>${svg('moves')}<span><small>Moves</small><b>0</b></span></div>
-   <div>${svg('trophy')}<span><small>Best</small><b>--</b></span></div></div>
-  <div class="board"><div class="grid" role="group" aria-label="Number puzzle board"></div>
-   <div class="veil">Paused<small>Press Resume to continue</small></div></div>
-  <div class="game-options"><label class="size"><select aria-label="Board size">${range(7).map(i=>`<option value="${i+3}">${i+3} × ${i+3}</option>`).join('')}</select>${svg('chev')}</label></div>
-  <div class="actions"><button class="retry">${svg('retry')}Retry</button><button class="go"></button><button class="bulb">${svg('bulb')}Hint</button></div>
-  <dialog></dialog>
+ main.innerHTML=`<div id="puzzle" class="gwp-game"><section class="gwp-shell gwp-wide">
+  ${gameHead('Number Puzzle',headButton('info','help','How to play'))}
+  <div class="gwp-stats stats">${statTile('tm','time','Time','00:00')}${statTile('mv','moves','Moves',0)}${statTile('bs','crown','Best','--')}</div>
+  <div class="gwp-stage"><div class="board"><div class="grid" role="group" aria-label="Number puzzle board"></div>
+   <div class="veil">${gwpIcon('play')}Paused<small>Tap to go on</small></div></div><div class="gwp-toast msg" aria-live="polite"></div></div>
+  <div class="gwp-controls"><div class="gwp-row"><button class="gwp-btn retry">${gwpIcon('restart')}Retry</button><button class="gwp-btn bulb">${gwpIcon('bulb')}Hint</button>
+    <label class="gwp-select size"><select aria-label="Board size">${range(7).map(i=>`<option value="${i+3}">${i+3} × ${i+3}</option>`).join('')}</select>${gwpIcon('down')}</label></div>
+   <button class="gwp-btn primary go"></button></div>
+  <dialog class="gwp-sheet" aria-labelledby="puzzle-how"></dialog>
  </section></div>`
  const root=main.firstChild,find=s=>root.querySelector(s)
- const grid=find('.grid'),board=find('.board'),dialog=find('dialog'),sel=find('select'),go=find('.go')
+ const grid=find('.grid'),board=find('.board'),stage=find('.gwp-stage'),dialog=find('dialog'),sel=find('select'),go=find('.go'),live=find('.msg')
  const [timeLabel,moveLabel,bestLabel]=root.querySelectorAll('.stats b')
  const hints=hintCounter(find('.bulb'))
  area=grid
@@ -2851,21 +2742,22 @@ function puzzle(){
  let a,tiles,hole,adj,moves=0,elapsed=0,startAt=0,state,tick,hintTimer,path,seen
  const save=()=>{try{localStorage[key]=JSON.stringify(store)}catch{}}
  const {note,intro,victory}=puzzleSounds(root,store,save,'puzzle')
- const fmt=clockLabel
  const now=()=>elapsed+(state==='playing'?performance.now()-startAt:0)
  const bestOf=()=>{const b=store.best[n];return b&&Number.isFinite(b.time)&&Number.isFinite(b.moves)?b:null}
  const solved=()=>a.every((v,i)=>v===(i+1)%a.length)
  const sig=()=>a.join()
  function showStats(){
-  timeLabel.textContent=fmt(now());moveLabel.textContent=moves
-  const b=bestOf();bestLabel.textContent=b?fmt(b.time):'--';bestLabel.title=b?'Best '+fmt(b.time)+' · fewest moves '+b.moves:''
+  timeLabel.textContent=clockLabel(now(),state==='won');moveLabel.textContent=moves
+  const b=bestOf();bestLabel.textContent=b?clockLabel(b.time,true):'--';bestLabel.title=b?'Fewest moves: '+b.moves:''
  }
  function setState(s){
   state=s;clearInterval(tick)
   hints.block(s==='paused'||s==='won')
-  if(s==='playing'){startAt=performance.now();tick=setInterval(()=>{if(!root.isConnected)return cleanup();timeLabel.textContent=fmt(now())},250)}
+  if(s==='playing'){startAt=performance.now();tick=setInterval(()=>{if(!root.isConnected)return cleanup();timeLabel.textContent=clockLabel(now())},250)}
   board.classList.toggle('paused',s==='paused')
-  go.innerHTML=s==='playing'?svg('pause')+'Pause':s==='paused'?svg('play','fill')+'Resume':s==='won'?svg('retry')+'Again':svg('play','fill')+'Start'
+  const [icon,label]={ready:['play','Start'],playing:['pause','Pause'],paused:['play','Resume'],won:['restart','Play again']}[s]
+  go.innerHTML=gwpIcon(icon)+label
+  live.textContent=s==='paused'?'Paused':s==='won'?'Puzzle solved':''
  }
  function pause(){if(state==='playing'){elapsed=now();setState('paused')}}
  // Remember the route back to the solved board so Hint always has an answer.
@@ -2887,22 +2779,30 @@ function puzzle(){
   hints.reset()
   moves=0;elapsed=0;build();setState('ready');showStats();intro()
  }
- const ro=new ResizeObserver(()=>grid.style.setProperty('--fs',grid.clientWidth/n*.44+'px'))
- ro.observe(grid)
+ function layout(box){ // gap and key size in percent of the board
+  const G=7.2/n,T=(100-(n-1)*G)/n
+  box.style.setProperty('--n',n);box.style.setProperty('--t',T+'%');box.style.setProperty('--s',100*(T+G)/T+'%')
+ }
  function build(){
-  const G=[4,3.2,2.6][n-3]??10/n,T=(100-(n-1)*G)/n
-  grid.style.setProperty('--t',T+'%');grid.style.setProperty('--s',100*(T+G)/T+'%')
-  grid.style.setProperty('--fs',grid.clientWidth/n*.44+'px')
-  hole=document.createElement('div');hole.className='hole';hole.innerHTML=svg('piece','fill')
+  layout(grid)
+  hole=document.createElement('div');hole.className='hole'
   tiles=[null]
   for(let v=1;v<n*n;v++){
    const t=document.createElement('button');t.className='tile';t.innerHTML='<span>'+v+'</span>'
-   t.style.setProperty('--i',v*Math.min(1,25/(n*n)));t.dataset.v=v;t.setAttribute('aria-label','Tile '+v);tiles.push(t)
+   t.style.setProperty('--i',v*Math.min(1,25/(n*n)));t.dataset.v=v;tiles.push(t)
   }
   grid.replaceChildren(hole,...tiles.slice(1));draw()
  }
  function place(el,i){el.style.setProperty('--x',i%n);el.style.setProperty('--y',Math.floor(i/n))}
- function draw(){a.forEach((v,i)=>place(v?tiles[v]:hole,i))}
+ function draw(){
+  a.forEach((v,i)=>{
+   place(v?tiles[v]:hole,i)
+   if(!v)return
+   const home=v===i+1
+   tiles[v].classList.toggle('home',home)
+   tiles[v].setAttribute('aria-label','Tile '+v+(home?', in place':''))
+  })
+ }
  function move(i){
   if(state==='paused'||state==='won'||i<0||i>=a.length)return
   let z=a.indexOf(0)
@@ -2929,13 +2829,9 @@ function puzzle(){
   const b=bestOf()
   setTimeout(()=>{
    if(!root.isConnected||state!=='won')return
-   dialog.innerHTML=`<h2>Solved! 🎉</h2>${newBest?'<span class="badge">New best time</span>':''}
-    <div class="row"><div><small>Time</small><b>${fmt(elapsed)}</b></div><div><small>Moves</small><b>${moves}</b></div></div>
-    <p>Best on ${n} × ${n}: ${fmt(b.time)} · ${b.moves} moves</p><button class="again">Play again</button><button class="plain">Close</button>`
-   dialog.querySelector('.again').onclick=newGame;dialog.querySelector('.plain').onclick=()=>dialog.close()
-   addDialogBack(dialog)
-   dialog.showModal()
-   victory(dialog)
+   victory(showGameResult({game:'puzzle',title:'Puzzle solved!',badge:newBest?'New best time':'',note:n+' × '+n+' board',
+    stats:[['time','Time',clockLabel(elapsed,true)],['moves','Moves',moves],['crown','Best time',clockLabel(b.time,true)],['star','Fewest moves',b.moves]],
+    primary:'Play again',onPrimary:newGame,extra:['See the board',()=>{}]}))
   },Math.min(n*n,25)*40+450)
  }
  // 3 × 3 gets the optimal next move (IDA* with Manhattan distance); bigger boards retrace the remembered route.
@@ -3015,29 +2911,39 @@ function puzzle(){
   const i=nextMove();if(i<0)return
   hints.use()
   const t=tiles[a[i]];void t.offsetWidth;t.classList.add('hint')
+  live.textContent='Slide tile '+a[i]
   hintTimer=setTimeout(clearHint,2400)
  }
  function info(){
   pause()
-  dialog.innerHTML=`<h2>How to play</h2><ul>
-   <li>Tap a tile next to the empty space to slide it in, or tap any tile in the same row or column to slide the whole line.</li>
-   <li>You can also swipe on the board or use the arrow keys.</li>
-   <li>Put the numbers in order from 1 to ${n*n-1}, with the gap in the bottom-right corner.</li>
-   <li>The clock starts with your first move or when you press Start.</li>
-   <li>Stuck? Hint lights up a good next tile.</li></ul><button>Got it</button>`
-  dialog.querySelector('button').onclick=()=>dialog.close()
+  dialog.innerHTML=`<h2 id="puzzle-how">How to play</h2><div class="how"><div class="board" role="img" aria-label="Finished board: 1 to ${n*n-1} in order, with the gap in the bottom right corner"><div class="grid"></div></div><ul>
+   <li>Slide the keys until 1 to ${n*n-1} are in order and the gap is in the bottom right corner. A key in its right place shows a golden corner.</li>
+   <li>Tap a key next to the gap, or any key in its row or column to slide the whole line. Swipes and arrow keys work too.</li>
+   <li>The clock starts with your first move or with Start.</li>
+   <li>Stuck? Hint shows a good next key.</li></ul></div><button class="gwp-btn primary">Got it</button>`
+  const mini=dialog.querySelector('.grid')
+  layout(mini)
+  for(let i=0;i<n*n;i++){
+   const key=document.createElement('div')
+   key.className=i<n*n-1?'tile home':'hole'
+   if(i<n*n-1)key.innerHTML='<span>'+(i+1)+'</span>'
+   place(key,i);mini.append(key)
+  }
+  dialog.querySelector('.primary').onclick=()=>dialog.close()
   dialog.showModal()
  }
+ dialog.onclose=()=>dialog.replaceChildren()
  let sx=0,sy=0,tapped=null,down=false
- board.onpointerdown=e=>{down=true;sx=e.clientX;sy=e.clientY;tapped=e.target.closest('.tile')}
- board.onpointercancel=()=>{down=false}
- board.onpointerup=e=>{
+ // Swipes count anywhere around the board.
+ stage.onpointerdown=e=>{down=true;sx=e.clientX;sy=e.clientY;tapped=e.target.closest('.tile')}
+ stage.onpointercancel=()=>{down=false}
+ stage.onpointerup=e=>{
   if(!down)return;down=false
   const dx=e.clientX-sx,dy=e.clientY-sy
   if(Math.max(Math.abs(dx),Math.abs(dy))>22)slide(Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0)
   else if(tapped)move(a.indexOf(+tapped.dataset.v))
  }
- board.onclick=e=>{ // keyboard activation of a focused tile
+ stage.onclick=e=>{ // keyboard activation of a focused tile
   if(e.detail===0){const t=e.target.closest('.tile');if(t)move(a.indexOf(+t.dataset.v))}
  }
  function onKey(e){
@@ -3047,9 +2953,10 @@ function puzzle(){
   if(d!=null){e.preventDefault();slide(d)}
  }
  leaveGame=cleanup
- function cleanup(){clearInterval(tick);clearTimeout(hintTimer);window.removeEventListener('keydown',onKey);ro.disconnect()}
+ function cleanup(){clearInterval(tick);clearTimeout(hintTimer);window.removeEventListener('keydown',onKey)}
  window.addEventListener('keydown',onKey)
  document.onvisibilitychange=()=>{if(document.hidden)pause()}
+ find('.veil').onclick=()=>setState('playing')
  find('.info').onclick=info
  find('.retry').onclick=newGame
  find('.bulb').onclick=hint
