@@ -2324,28 +2324,46 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal .rc-dial i+i{height:28%;background:var(--accent)}
 /* The remaining height sets the board limit after controls and safe areas. */
 #royal .rc-space{container-type:size;flex:1;width:100%;min-height:0;max-height:calc((min(100vw,540px) - 16px) * 1.15);display:grid;place-items:center;grid-template:100% / 100%}
-#royal .rc-frame{width:min(100%,calc((100vh - 312px)/1.15));width:min(100%,calc(100cqh / 1.15));aspect-ratio:1 / 1.15;display:grid;grid-template:5% 90% 5% / 5% 90% 5%;border-radius:5%;border:1px solid var(--edge);background:var(--glass);box-shadow:0 12px 32px #27486a20,inset 0 1px 4px var(--edge);font-size:clamp(10px,1.6vh,14px)}
+#royal .rc-frame{width:min(100%,calc((100vh - 312px)/1.15));width:min(100%,calc(100cqh / 1.15));aspect-ratio:1 / 1.15;display:grid;grid-template:5% 90% 5% / 5% 90% 5%;border-radius:5%;border:1px solid var(--edge);background:linear-gradient(135deg,#fff3,transparent 46%,#fff1),var(--glass);box-shadow:0 12px 32px #27486a20,inset 0 1px 4px var(--edge);font-size:clamp(10px,1.6vh,14px)}
 #royal .rc-files,#royal .rc-ranks{display:flex;justify-content:space-around;align-items:center}
 #royal .rc-files{grid-column:2}
 #royal .rc-ranks{flex-direction:column;grid-row:2}
 #royal .rc-board{position:relative;grid-area:2/2;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);border-radius:2%;overflow:hidden}
+#royal .rc-board:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff59,inset 0 1px 6px #10203438}
+#royal .rc-dealing{pointer-events:none}
+#royal .rc-dealing .rc-board{overflow:visible}
+#royal .rc-dealing .rc-frame{position:relative;overflow:hidden;animation:rc-reveal .4s ease-out}
+#royal .rc-dealing .rc-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff78 50%,transparent 70%);animation:rc-sweep .65s ease-out both}
+#royal .rc-dealing .rc-turn,#royal .rc-dealing .rc-tools,#royal .rc-dealing .rc-log{animation:rc-ready .3s 1.7s ease-out both}
+#royal .rc-dealing .rc-player.active .rc-face{animation:rc-glow .3s 1.7s ease-out backwards}
+#royal .rc-dealing .rc-clock.active{animation:rc-clock-ready .3s 1.7s ease-out backwards}
+@keyframes rc-clock-ready{from{opacity:.7;box-shadow:none}}
+@keyframes rc-glow{from{box-shadow:0 0 0 2px var(--edge)}}
+@keyframes rc-ready{from{opacity:0;transform:translateY(4px)}}
+@keyframes rc-reveal{from{opacity:0;transform:scale(.965)}}
+@keyframes rc-sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes rc-mark{from{opacity:0;transform:scale(.4)}}
 #royal .rc-board .rc-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:var(--accent);stroke-width:.025;stroke-dasharray:.04 .095;opacity:.64}
 #royal .rc-board button{background:var(--light);border-radius:0;position:relative}
 #royal .rc-board .dark{background:var(--tile)}
 #royal .rc-board .recent{box-shadow:inset 0 0 0 50px #ffdc552e}
 #royal .rc-board .danger{background:#ff8383}
 #royal .rc-board .picked,#royal .rc-board .hinted{box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 13px var(--accent);z-index:1;border-radius:8%}
-#royal .legal:after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--accent);box-shadow:0 0 2px white}
+#royal .legal:after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px #fff9,0 0 8px var(--accent)}
+@media(prefers-reduced-motion:no-preference){#royal .legal:after{animation:rc-mark .18s ease-out}}
 #royal .legal:has(.rc-man):after{inset:3%;border:2px solid var(--accent);background:none}
 #royal .rc-man{display:inline-block;vertical-align:middle;width:24px;height:24px;background:url(./chess-pieces.webp) 0 0/600% 200%;filter:drop-shadow(0 2px 1px #0006) drop-shadow(0 0 .5px #172338)}
-#royal .rc-board .rc-man{position:absolute;inset:9%;width:82%;height:82%}
+#royal .rc-board .rc-man{position:absolute;inset:9%;width:82%;height:82%;pointer-events:none}
+#royal .rc-board .rc-man:before{content:"";position:absolute;bottom:0;left:12%;width:76%;height:11%;z-index:-1;background:radial-gradient(ellipse,#06121c66,transparent 70%)}
 #royal .rc-taken{padding:0 5%;height:24px}
 #royal .rc-taken .rc-man{width:min(5vw,24px);margin-right:clamp(-13px,-2.4vw,-6px)}
 #royal .rc-taken span{display:flex}
+#royal .rc-taken .rc-man{position:relative;z-index:4;pointer-events:none;filter:drop-shadow(0 0 1px #fff9) drop-shadow(0 2px 1px #0006)}
 #royal .rc-log{width:96%;min-height:52px;overflow-x:auto;white-space:nowrap;padding:6px 0;font-size:14px;scrollbar-width:none}
 #royal .rc-log button{padding:9px 14px;border:1px solid var(--line);background:var(--glass);border-radius:22px}
 #royal .rc-log span{display:inline-block;border:1px solid var(--line);border-radius:9px;margin:0 5px;padding:4px 9px;background:var(--glass)}
-#royal .rc-tools{padding:0 4%;min-height:44px}
+#royal .rc-tools{padding:0 3%;width:96%;min-height:46px;border-radius:22px;background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 1px var(--edge),0 4px 14px #0611260d}
+#royal .rc-tools button:active{background:var(--line);border-radius:50%}
 #royal dialog{background:var(--paper);color:var(--ink);border:1px solid var(--edge);width:min(90%,360px);border-radius:24px;padding:20px;box-shadow:0 14px 50px #10223740}
 #royal dialog::backdrop{background:#10223c66;backdrop-filter:blur(5px)}
 #royal dialog h2{margin:0 0 14px}
@@ -2364,7 +2382,7 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal .rc-player.active .rc-face{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent),0 0 18px var(--accent)}
 #royal .rc-clock.active .rc-dial{box-shadow:0 0 12px var(--line),inset 0 0 9px var(--line)}
 #royal .rc-dial i{transition:transform .32s ease-out}
-#royal .rc-log span:last-child{border-color:var(--accent);font-weight:650}
+#royal .rc-log span:last-child{border-color:var(--accent);font-weight:650;box-shadow:inset 0 0 8px var(--line)}
 #royal .rc-lobby{width:min(100%,500px);margin:auto;min-height:100%;padding:0 17px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,1.9vh,20px)}
 #royal [hidden]{display:none!important}
 #royal .rc-hall{margin:0 -17px;flex:none;position:relative;color:#fff;background:linear-gradient(transparent 62%,#061322f7),url(./chess-hall.webp) center 25%/cover;height:clamp(160px,30dvh,290px);border-radius:0 0 28px 28px;box-shadow:0 12px 35px #061e3b33;display:grid;align-items:end}
@@ -10257,7 +10275,7 @@ function royalChess(){
  const root=main.firstChild,get=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
  const grid=get('.rc-board'),sheet=get('dialog'),log=get('.rc-log')
  let game,level,minutes,left,history,selected,hint,over,flipped=false,botTimer,disposed=false
- let lastTime=performance.now(),elapsed=0
+ let lastTime=performance.now(),elapsed=0,dealTimer
  const side=()=>game.turn()==='w'?0:1
  const computer=()=>level>=0&&side()===1
  const piece=(type,color)=>'<i aria-hidden="true" class="rc-man" style="background-position:'+('pnbrqk'.indexOf(type)*20)+'% '+(color==='w'?0:100)+'%"></i>'
@@ -10286,8 +10304,7 @@ function royalChess(){
   lastTime=performance.now()
   render()
   if(saved)return
-  save();schedule()
-  settle()
+  save();settle()
  }
  function clocks(){
   all('.rc-clock').forEach((c,i)=>{
@@ -10304,7 +10321,7 @@ function royalChess(){
  function tick(){
   const now=performance.now(),delta=now-lastTime
   lastTime=now
-  if(!game||!lobby.hidden||over||sheet.open||document.hidden||!history.length)return
+  if(!game||board.inert||!lobby.hidden||over||sheet.open||document.hidden)return
   elapsed+=delta
   if(!minutes)return
   const i=side()
@@ -10383,14 +10400,17 @@ function royalChess(){
   if(game.isDraw())return finishMatch(game.isStalemate()?'Stalemate':game.isInsufficientMaterial()?'Insufficient material':game.isThreefoldRepetition()?'Threefold repetition':'Fifty-move rule')
   render();save()
   const dest=get('[data-square='+played.to+']'),to=dest.getBoundingClientRect()
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(!reduced){
    if(played.captured){
-    const ghost=document.createElement('span')
-    ghost.innerHTML=piece(played.captured,played.color==='w'?'b':'w')
     const target=played.isEnPassant()?get('[data-square='+played.to[0]+played.from[1]+']'):dest
-    target.append(ghost)
-    ghost.firstChild.animate?.([{opacity:1},{opacity:0,transform:'translateY(-25%) scale(.45)'}],{duration:200,fill:'forwards'})
-    setTimeout(()=>ghost.remove(),220)
+    const tray=get('.rc-taken span:'+(played.color==='b'?'first':'last')+'-child .rc-man:last-child')
+    const a=target.getBoundingClientRect(),b=tray.getBoundingClientRect()
+    const dx=a.x+a.width/2-b.x-b.width/2,dy=a.y+a.height/2-b.y-b.height/2
+    tray.animate?.([
+     {transform:'translate('+dx+'px,'+dy+'px) scale(1.45)'},
+     {transform:'translate('+dx*.62+'px,'+(dy*.62-30)+'px) scale(1.15)',opacity:.85},
+     {transform:'none',opacity:1}
+    ],{duration:360,easing:'ease-in-out'})
    }
    dest.style.zIndex=2
    dest.firstChild.animate?.([{transform:'translate('+(from.x-to.x)+'px,'+(from.y-to.y)+'px)'},{transform:'none'}],{duration:185,easing:'ease-out'})
@@ -10399,7 +10419,7 @@ function royalChess(){
  }
  grid.onclick=e=>{
   const sq=e.target.closest('button')?.dataset.square
-  if(!sq||over||computer())return
+  if(!sq||board.inert||over||computer())return
   const moves=selected?game.moves({square:selected,verbose:true}).filter(m=>m.to===sq):[]
   if(moves.length>1){
    modal('Promote pawn','<div class="rc-choices">'+moves.map(m=>'<button aria-label="'+names[m.promotion]+'" data-promote="'+m.promotion+'">'+piece(m.promotion,m.color)+'</button>').join('')+'</div>'+button('close','Cancel'))
@@ -10444,7 +10464,7 @@ function royalChess(){
  }
  function schedule(){
   clearTimeout(botTimer)
-  if(!disposed&&game&&lobby.hidden&&!over&&!sheet.open&&!document.hidden&&computer())botTimer=setTimeout(()=>move(choose(level)),425)
+  if(!disposed&&game&&!board.inert&&lobby.hidden&&!over&&!sheet.open&&!document.hidden&&computer())botTimer=setTimeout(()=>move(choose(level)),425)
  }
  const button=(action,text,primary=false)=>'<button data-action="'+action+'" class="'+(primary?'rc-primary':'')+'">'+text+'</button>'
  function modal(title,body,reason){
@@ -10506,19 +10526,40 @@ function royalChess(){
    stage.style.opacity=Math.min(1,(1-p)*10)
   },close(){}}
  }
+ function finishDeal(){
+  clearTimeout(dealTimer)
+  board.classList.remove('rc-dealing')
+  board.inert=false
+  lastTime=performance.now()
+ }
  function settle(){
-  if(!reduced)all('.rc-board .rc-man').forEach((el,i)=>{
-   el.animate?.([{opacity:0,transform:'translateY(-15px)'},{opacity:1,transform:'none'}],
-    {delay:Math.abs(i%8-3.5)*38+Math.floor(i/8)*35,duration:310,easing:'ease-out',fill:'backwards'})
-  })
-  tone(330,.15,'triangle',.13,0,160)
-  tone(880,.36,'sine',.08,.12)
+  if(reduced||!grid.animate){tone(330,.12,'triangle',.09,0,160);return}
+  board.inert=true
+  board.classList.add('rc-dealing')
+  // Mirror the ranks. Pieces on each file share one soft landing sound.
+  for(const el of all('.rc-board .rc-man')){
+   const [file,rank]=el.parentElement.dataset.square
+   const col=file.charCodeAt(0)-97,pawn=rank==='2'||rank==='7',top=+rank>4
+   const wave=pawn?col:Math.min(col,7-col)
+   const delay=pawn?1100+wave*44:400+wave*100
+   const distance=(top?-1:1)*(pawn?220:135)
+   el.animate([
+    {transform:'translateY('+distance+'%)',opacity:0},
+    {opacity:0,offset:pawn ? .46:.05},
+    {opacity:1,offset:pawn ? .7:.4},
+    {transform:'translateY('+(top?5:-5)+'%)',offset:.8},
+    {transform:'none'}
+   ],{delay,duration:pawn?290:480,easing:'cubic-bezier(.2,.64,.35,1)',fill:'backwards'})
+   if(top&&(pawn||col<4))tone(pawn?460:300,.07,'triangle',pawn ? .055 : .09,(delay+(pawn?232:384))/1000,90)
+  }
+  tone(880,.26,'sine',.055,1.71)
+  dealTimer=setTimeout(finishDeal,2000)
  }
  const actions={
   settings,theme:settings,new:setup,close:()=>sheet.close(),
   start:()=>start(duo?-1:difficulty,duration),
   rematch:()=>start(level,minutes),
-  resume:()=>{stopMusic();actions.cancel();settle()},
+  resume:()=>{stopMusic();actions.cancel()},
   cancel:()=>{if(!over)gameAnalytics.ensure(true);lobby.hidden=true;lobby.replaceChildren();board.hidden=false;root.scrollTop=0;lastTime=performance.now();schedule()},
   sound:()=>{
    sound=!sound;write('sound',sound)
@@ -10534,7 +10575,7 @@ function royalChess(){
   },
   hint:()=>{const m=choose(2);selected=m.from;hint=m.to;render();get('.rc-turn').textContent='Hint · '+m.san},
   menu:()=>modal('Royal Chess',button('new','New game',true)+button('theme','Board theme')+button('help','How to play')+button('close','Back to board')),
-  help:()=>modal('How to play','Tap a piece, then a marked square. A red square means your king is in check. Escape check or lose by checkmate. The clock starts after White moves. Hints show one suggested move.'+button('close','Got it',true))
+  help:()=>modal('How to play','Tap a piece, then a marked square. A red square means your king is in check. Escape check or lose by checkmate. The clock starts when the pieces are in place. Hints show one suggested move.'+button('close','Got it',true))
  }
  function change(id){
   theme=id;applyTheme();write('theme',theme)
@@ -10542,7 +10583,7 @@ function royalChess(){
  }
  root.onclick=e=>{
   const b=e.target.closest('button')
-  if(!b)return
+  if(!b||board.inert)return
   const d=b.dataset
   if(d.theme)return change(d.theme)
   if(d.action)return actions[d.action]()
@@ -10561,7 +10602,7 @@ function royalChess(){
  music.intro(()=>{},{scene:entrance})
  const timer=setInterval(tick,200)
  document.onvisibilitychange=()=>{lastTime=performance.now();save();schedule()}
- leaveGame=()=>{disposed=true;clearTimeout(botTimer);clearInterval(timer);save()}
+ leaveGame=()=>{disposed=true;clearTimeout(dealTimer);clearTimeout(botTimer);clearInterval(timer);save()}
 }
 const gameSlugs={ludo:0,snake:1,'2048':2,'memory-match':3,'brick-breaker':4,'tic-tac-toe':5,minesweeper:6,'reaction-test':7,'number-puzzle':8,'tap-challenge':9,'snakes-and-ladders':10,'arrow-escape':11,chess:12}
 function routeHash(){

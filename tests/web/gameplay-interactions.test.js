@@ -137,6 +137,7 @@ const server=http.createServer((req,res)=>{
     const label='game '+id+' '+width+'x'+height
     if(id===12){
      await nav.locator('#royal .rc-lobby [data-action=start]').tap()
+     assert.equal(await nav.locator('.rc-dealing').count(),0,'Reduced motion skips the board entrance')
      const layout=await nav.locator('#royal').evaluate(root=>{
       const cells=[...root.querySelectorAll('[data-square]')]
       const cell=cells[0].getBoundingClientRect(),piece=cells[0].firstChild.getBoundingClientRect()
@@ -1028,6 +1029,28 @@ const server=http.createServer((req,res)=>{
    if(!start)continue
    await page.locator(start).tap()
    assert.equal(await opening.count(),0,name+': Start goes straight into the game')
+   if(name==='chess'){
+    const board=page.locator('#royal .rc-wrap')
+    const setup=await board.evaluate(root=>{
+     const men=[...root.querySelectorAll('.rc-board .rc-man')]
+     const anim=sq=>root.querySelector('[data-square='+sq+'] .rc-man').getAnimations()[0].effect
+     const first=sq=>anim(sq).getKeyframes()[0].transform
+     root.querySelector('[data-square=e2]').click()
+     return {locked:root.inert,count:men.length,selected:root.querySelectorAll('.picked').length,
+      black:first('a8'),white:first('a1'),delays:['d8','a7','h7'].map(sq=>anim(sq).getTiming().delay)}
+    })
+    assert.equal(setup.count,32)
+    assert(setup.locked&&!setup.selected)
+    assert.match(setup.black,/-135%/)
+    assert.match(setup.white,/\(135%/)
+    assert(setup.delays[0]<setup.delays[1]&&setup.delays[1]<setup.delays[2])
+    await page.waitForTimeout(1250)
+    assert.deepEqual(await board.locator('time').allTextContents(),['10:00','10:00'])
+    await page.locator('#royal .rc-wrap:not([inert])').waitFor({timeout:2500})
+    assert.equal(await board.locator('.rc-turn').innerText(),'Your move')
+    await board.locator('[data-square=e2]').tap()
+    assert.equal(await board.locator('.legal').count(),2)
+   }
    if(name==='snake'){
     assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready')
     assert.equal(await page.locator('#snake .score').textContent(),'0')
