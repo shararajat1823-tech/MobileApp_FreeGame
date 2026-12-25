@@ -19,6 +19,11 @@ const server=http.createServer((req,res)=>{
   window.audible=new Set()
   window.tracks=[]
   if(!window.AudioNode)return
+  const startBuffer=AudioBufferSourceNode.prototype.start
+  AudioBufferSourceNode.prototype.start=function(when,offset,...rest){
+   if(this.track)this.track.offset=offset||0
+   return startBuffer.call(this,when,offset,...rest)
+  }
   const connect=AudioNode.prototype.connect
   AudioNode.prototype.connect=function(target,...args){
    const result=connect.call(this,target,...args)
@@ -28,6 +33,7 @@ const server=http.createServer((req,res)=>{
     const samples=this.buffer.getChannelData(0)
     const track={id,seconds:this.buffer.duration,signature:samples.slice(4000,4016).join(','),ended:false}
     tracks.push(track)
+    this.track=track
     this.addEventListener('ended',()=>track.ended=true)
    // The silent one-sample sound that wakes iPhone audio on a tap isn't a game sound.
    }else if(id&&target===this.context.destination&&!outputs.has(id)&&this.buffer?.length!==1){
@@ -721,7 +727,25 @@ const server=http.createServer((req,res)=>{
    const timed=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
    const p=await timed.newPage();p.on('pageerror',e=>errors.push(e.message));await p.route('https://**/*',r=>r.abort())
    await p.clock.install()
-   await p.goto(url+'/#ludo')
+   let releaseDice,requests=0
+   const delayed=new Promise(resolve=>{releaseDice=resolve})
+   await p.route('**/ludo-dice.wav',async route=>{requests++;await delayed;await route.continue()})
+   const preload=p.waitForRequest('**/ludo-dice.wav',{timeout:5000})
+   await p.goto(url+'/',{waitUntil:'domcontentloaded'})
+   await preload
+   await p.locator('main .list').waitFor()
+   assert.equal(requests,1,'Dice download starts on the homepage')
+   await p.locator('main .card[data-game="0"]').tap()
+   const cold=await p.evaluate(()=>{
+    const sounds=boardSounds(()=>false)
+    sounds.playDiceSound()
+    const source=[...activeEffects].find(node=>node.buffer)
+    return source?.buffer.getChannelData(0).some(x=>Math.abs(x)>.01)
+   })
+   assert(cold,'A slow download still produces a roll immediately')
+   releaseDice()
+   await p.waitForFunction(()=>!!boardSounds.rollSound,null,{timeout:4000})
+   assert.equal(requests,1,'All board screens share one download')
    await p.locator('#ludo .start').click()
    await p.locator('#ludo .pad .die:enabled').waitFor()
    assert.equal(await p.locator('#ludo .seat.timed b').textContent(),'You')
@@ -821,7 +845,11 @@ const server=http.createServer((req,res)=>{
     const before=await p.evaluate(s=>{gameContext.stuck=s;return made.indexOf(gameContext)},state)
     await p.locator('#ludo .turn').tap()
     assert.equal(await p.evaluate(()=>made.indexOf(gameContext)),before,'One tap gives stuck sound time to recover')
-    await p.waitForTimeout(2200)
+    // Frequent taps used to keep resetting the stalled-clock deadline.
+    for(let n=0;n<5;n++){
+     await p.waitForTimeout(450)
+     await p.locator('#ludo .turn').tap()
+    }
     await p.locator('#ludo .turn').tap()
     const after=await p.evaluate(()=>({i:made.indexOf(gameContext),state:gameContext.state}))
     assert(after.i>before,'A later tap replaces '+state+' sound')
@@ -831,6 +859,14 @@ const server=http.createServer((req,res)=>{
    const fresh=await p.evaluate(()=>gameContext.starts)
    await p.locator('#ludo .pad .die:enabled').tap()
    await p.waitForFunction(n=>gameContext.starts>n,fresh)
+   const muted=await p.evaluate(async()=>{
+    const roll=[...activeEffects].find(node=>node.buffer===boardSounds.rollSound)
+    if(!roll)return false
+    const ended=new Promise(resolve=>roll.addEventListener('ended',()=>resolve(true),{once:true}))
+    document.querySelector('#ludo .audio').click()
+    return !activeEffects.size&&await Promise.race([ended,new Promise(r=>setTimeout(()=>r(false),350))])
+   })
+   assert(muted,'Mute cuts off the recorded roll before its natural end')
    await stuck.close()
    console.log('Stuck iPhone sound is replaced by the next tap')
   }
@@ -862,7 +898,15 @@ const server=http.createServer((req,res)=>{
     assert(await page.locator('#arrows canvas').isVisible())
     await checkAnalytics('arrow-escape')
     assert.equal(seenAnalytics.size,12,'All 12 games emitted actual gameplay starts or resumes')
-    if(webAudio){await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>tracks.filter(t=>t.id==='arrows').length),1,'Play does not restart the tune')}
+    if(webAudio){
+     await page.waitForTimeout(300)
+     assert.equal(await page.evaluate(()=>tracks.filter(t=>t.id==='arrows').length),1,'Play does not restart the tune')
+     await page.locator('#arrows .pause').tap()
+     await page.waitForFunction(()=>tracks[0].ended,null,{timeout:700})
+     await page.getByRole('button',{name:'Resume',exact:true}).tap()
+     await page.waitForFunction(()=>tracks.length===2,null,{timeout:1000})
+     assert(await page.evaluate(()=>tracks[1].offset>0&&tracks[1].offset<tracks[0].seconds),'Resume continues the same tune')
+    }
     continue
    }
    await opening.waitFor({timeout:2000})

@@ -2367,7 +2367,7 @@ const gameAnalytics=(()=>{
  return {emit,start,end,complete,ensure:(resumed=false)=>{if(!active)start(resumed)},open:()=>{const game=slug();if(game)emit('game_open',{game})}};
 })();
 window.addEventListener('pagehide',e=>{if(!e.persisted)gameAnalytics.end('page_exit')});
-function reset(){gameAnalytics.end('navigation');stopMusic();leaveGame?.();leaveGame=null;timers.forEach(clearTimeout);timers=[];document.onvisibilitychange=null;ended=false}
+function reset(){gameAnalytics.end('navigation');stopGameAudio();leaveGame?.();leaveGame=null;timers.forEach(clearTimeout);timers=[];document.onvisibilitychange=null;ended=false}
 function later(fn,t){timers.push(setTimeout(()=>{if(!ended)fn()},t))}
 function btn(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(parent!==area||!ended)action()};parent.append(b);return b}
 /* Android app bridge: when the page runs inside the GameWePlay app, home goes back to the app and results are saved there. */
@@ -3435,7 +3435,7 @@ function tic(){
    <button class="btn" data-close>Done</button>`,()=>{
    const snd=dialog.querySelector('.snd'),fm=dialog.querySelector('.fm')
    snd.value=store.sound?'1':'0';fm.value=store.first
-   snd.onchange=()=>{store.sound=snd.value==='1';if(!store.sound)stopMusic();save();beep(660)}
+   snd.onchange=()=>{store.sound=snd.value==='1';if(!store.sound)stopGameAudio();save();beep(660)}
    fm.onchange=()=>{store.first=fm.value;save();if(!b.some(Boolean)||over)startRound()}
   })
  }
@@ -3549,7 +3549,7 @@ function reaction(){
   <div class="modes" role="radiogroup" aria-label="Game mode">${Object.entries(MODES).map(([k,m])=>`<button class="mode${k===S.mode?' on':''}" role="radio" aria-checked="${k===S.mode}" data-m="${k}">
    <span class="e">${m.icon}</span><b>${k==='rush'?'Target':k==='daily'?'Daily':m.name}</b></button>`).join('')}</div>
   <button class="go">${svg('play','fill')}Start</button>`
-  sec.querySelector('.snd').onclick=e=>{S.sound=!S.sound;if(!S.sound)stopMusic();save();const b=e.currentTarget;b.innerHTML=svg(S.sound?'sound':'mute');b.setAttribute('aria-pressed',S.sound);b.setAttribute('aria-label',S.sound?'Sound on':'Sound off');tone(660,.08,'triangle',.04)}
+  sec.querySelector('.snd').onclick=e=>{S.sound=!S.sound;if(!S.sound)stopGameAudio();save();const b=e.currentTarget;b.innerHTML=svg(S.sound?'sound':'mute');b.setAttribute('aria-pressed',S.sound);b.setAttribute('aria-label',S.sound?'Sound on':'Sound off');tone(660,.08,'triangle',.04)}
   sec.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();sec.querySelectorAll('.mode').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})})
   sec.querySelector('.hero').onclick=sec.querySelector('.go').onclick=()=>{audio();startRun(S.mode)}
   sec.querySelector('.ach').onclick=statsDlg
@@ -3874,7 +3874,7 @@ function merge(){
    click.buffer=merge.click??=woodenClick(ctx)
    click.playbackRate.value=2**(-Math.min(9,Math.log2(value)-2)/18)
    click.connect(ctx.destination)
-   click.start(now)
+   startEffect(click,now)
   }catch{}
  }
  function place(tile,i){
@@ -3991,7 +3991,7 @@ function merge(){
   })
   later(settle,115)
  }
- sound.onclick=()=>{muted=!muted;if(muted)stopMusic();showSound();save();chime(8)}
+ sound.onclick=()=>{muted=!muted;if(muted)stopGameAudio();showSound();save();chime(8)}
  undo.onclick=()=>{if(!sliding)restore()}
  find('footer .primary').onclick=()=>{if(!sliding)promptGame('restart')}
  swipe(move)
@@ -4356,7 +4356,7 @@ function tap(){
   <div class="modes" role="radiogroup" aria-label="Game mode">${Object.entries(MODES).map(([m,o])=>`<button class="mode${m===S.mode?' on':''}" role="radio" aria-checked="${m===S.mode}" data-m="${m}"><span class="e">${o.icon}</span><b>${o.name}</b></button>`).join('')}</div>
   <div class="seg" role="radiogroup" aria-label="Difficulty">${Object.entries(DIFF).map(([d,o])=>`<button role="radio" aria-checked="${d===S.diff}" data-d="${d}">${o.name}</button>`).join('')}</div>
   <button class="go">${svg('play','fill')}Start</button>`
-  sec.querySelector('.snd').onclick=e=>{S.sound=!S.sound;if(!S.sound)stopMusic();save();const b=e.currentTarget;b.innerHTML=svg(S.sound?'sound':'mute');b.setAttribute('aria-pressed',S.sound);b.setAttribute('aria-label',S.sound?'Sound on':'Sound off');tone(660,.08,'triangle',.04)}
+  sec.querySelector('.snd').onclick=e=>{S.sound=!S.sound;if(!S.sound)stopGameAudio();save();const b=e.currentTarget;b.innerHTML=svg(S.sound?'sound':'mute');b.setAttribute('aria-pressed',S.sound);b.setAttribute('aria-label',S.sound?'Sound on':'Sound off');tone(660,.08,'triangle',.04)}
   sec.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();menu();sec.querySelector(`.mode[data-m="${S.mode}"]`).focus({preventScroll:true})})
   sec.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.diff=b.dataset.d;save();menu();sec.querySelector(`[data-d="${S.diff}"]`).focus({preventScroll:true})})
   sec.querySelector('.hero').onclick=sec.querySelector('.go').onclick=()=>{audio();startRun()}
@@ -4963,14 +4963,14 @@ function snake(){
   const t=a.currentTime+at,o=a.createOscillator(),v=a.createGain()
   o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+dur*.85)
   v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+dur)
-  o.connect(v).connect(a.destination);o.start(t);o.stop(t+dur+.03)
+  o.connect(v).connect(a.destination);startEffect(o,t);o.stop(t+dur+.03)
  }
  function hiss(a,dur,vol,freq,at=0){
   const t=a.currentTime+at,n=Math.ceil(a.sampleRate*dur),buf=a.createBuffer(1,n,a.sampleRate),ch=buf.getChannelData(0)
   for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n)**2
   const s=a.createBufferSource(),f=a.createBiquadFilter(),v=a.createGain()
   s.buffer=buf;f.type='bandpass';f.frequency.value=freq;f.Q.value=.9;v.gain.value=vol
-  s.connect(f).connect(v).connect(a.destination);s.start(t)
+  s.connect(f).connect(v).connect(a.destination);startEffect(s,t)
  }
  const sfx={
   click(){const a=audio();a&&tone(a,660,660,.05,'triangle',.06)},
@@ -5430,7 +5430,7 @@ function snake(){
  root.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{cfg.skin=+b.dataset.skin;dropCache();store();syncMenu();sfx.click()})
  $('.arrows').onclick=()=>{cfg.pad=!cfg.pad;store();syncMenu()}
  $('.go').onclick=()=>{audio();ready(false);setState('ready')}
- soundBtn.onclick=()=>{cfg.muted=!cfg.muted;if(cfg.muted)stopMusic();store();showSound();sfx.click()}
+ soundBtn.onclick=()=>{cfg.muted=!cfg.muted;if(cfg.muted)stopGameAudio();store();showSound();sfx.click()}
  pauseBtn.onclick=()=>state==='pause'?resume():pause()
  const onHide=()=>{if(document.hidden)pause()}
  document.addEventListener('visibilitychange',onHide)
@@ -6105,7 +6105,7 @@ function brick(){
  pzBtn.onclick=pzTop.onclick=togglePause
  find('.pu').onclick=guide
  sndBtn.setAttribute('aria-pressed',S.sound)
- sndBtn.onclick=()=>{S.sound=!S.sound;if(!S.sound)stopMusic();sndBtn.setAttribute('aria-pressed',S.sound);sndBtn.setAttribute('aria-label',S.sound?'Sound on':'Sound off');save();if(S.sound)tone(660,.08,'triangle',.04)}
+ sndBtn.onclick=()=>{S.sound=!S.sound;if(!S.sound)stopGameAudio();sndBtn.setAttribute('aria-pressed',S.sound);sndBtn.setAttribute('aria-label',S.sound?'Sound on':'Sound off');save();if(S.sound)tone(660,.08,'triangle',.04)}
  // Phones open straight into the big arena; the choice is remembered once changed.
  if(S.full||S.full==null&&matchMedia('(pointer:coarse)').matches)setFocus(true)
  fit();sync(true);raf=requestAnimationFrame(frame)
@@ -6318,6 +6318,24 @@ function boardIcon(id){
  }
  return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[id]}"/></svg>`
 }
+// Effects can outlive their buttons (including notes scheduled for later).
+const activeEffects=new Set()
+function startEffect(source,when=0){
+ source.addEventListener('ended',()=>activeEffects.delete(source),{once:true})
+ source.start(when)
+ activeEffects.add(source)
+}
+function stopEffects(){
+ for(const source of activeEffects){
+  try{source.disconnect();source.stop()}catch{}
+ }
+ activeEffects.clear()
+ boardSounds.wav?.pause()
+}
+function stopGameAudio(){
+ stopEffects()
+ stopMusic()
+}
 // Share one browser audio context across games. Schedule effects on its clock
 // even while resume() is pending so the first tap is audible when it starts.
 let gameContext
@@ -6327,7 +6345,11 @@ function gameAudio(){
  try{
   if(!gameContext||gameContext.state==='closed'){
    const ctx=gameContext=new Engine()
-   ctx.addEventListener('statechange',()=>{if(ctx.state==='running')audioAsked=0;audioClock=null})
+   ctx.addEventListener('statechange',()=>{
+    if(ctx!==gameContext)return
+    if(ctx.state==='running')audioAsked=0
+    audioClock=null
+   })
   }
   if(gameContext.state!=='running')gameContext.resume().catch(()=>{})
   return gameContext
@@ -6342,8 +6364,9 @@ function stuckAudio(ctx){
  const now=performance.now()
  if(ctx.state!=='running')return audioAsked>0&&now-audioAsked>1500
  const last=audioClock
- audioClock={at:now,time:ctx.currentTime}
- return !!last&&now-last.at>2000&&ctx.currentTime-last.time<.05
+ // Repeated taps must not postpone recovery while the clock is frozen.
+ if(!last||ctx.currentTime!==last.time)audioClock={at:now,time:ctx.currentTime}
+ return now-audioClock.at>2000
 }
 function primeAudio(ctx){
  try{const s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,1,22050);s.connect(ctx.destination);s.start()}catch{}
@@ -6369,13 +6392,17 @@ function wakeAudio(e){
  if(e.type==='visibilitychange'||e.type==='pageshow')audioClock=null
  const tap=e.currentTarget===main&&e.isTrusted
  if(tap&&gameContext&&gameContext.state!=='closed'&&stuckAudio(gameContext)){
+  stopEffects()
   try{gameContext.close().catch(()=>{})}catch{}
   gameContext=null;audioAsked=0;audioClock=null
  }
  if(gameContext?.state==='running')return
  if(!gameContext&&!tap)return
  const ctx=gameAudio()
- if(ctx&&tap){audioAsked||=performance.now();primeAudio(ctx)}
+ if(ctx&&tap){
+  if(ctx.state!=='running')audioAsked||=performance.now()
+  primeAudio(ctx)
+ }
 }
 for(const action of ['pointerup','touchend','keydown','click'])main.addEventListener(action,wakeAudio,{capture:true,passive:true})
 window.addEventListener('pageshow',wakeAudio)
@@ -6649,8 +6676,13 @@ function renderMusic(score,rate){
 
 // Only keep the current game's two buffers. Prepare its victory while the intro is playing.
 let stopMusic=()=>{}
-window.addEventListener('pagehide',()=>stopMusic(true))
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic(true)})
+function hideGameAudio(){
+ stopEffects()
+ if(stopMusic.pause)stopMusic.pause()
+ else stopMusic(true)
+}
+window.addEventListener('pagehide',hideGameAudio)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hideGameAudio()})
 function gameMusic(game,enabled){
  const scores=musicScores[game],buffers=[],rate=32000
  function play(result,begin,settings){
@@ -6673,7 +6705,7 @@ function gameMusic(game,enabled){
   const effect=result&&winEffect(game,result)
   const opening=result||game==='arrow'?null:gameOpening(game,scores[0],settings,()=>stop(true))
   const ctx=enabled()&&gameAudio()
-  let player,worker,url
+  let player,worker,url,paused=false,offset=0,startedAt=0
   function releaseWorker(){
    worker?.terminate();worker=null
    if(url)URL.revokeObjectURL(url)
@@ -6692,29 +6724,46 @@ function gameMusic(game,enabled){
    }
   }
   function onClose(){if(!result.open)stop()}
+  // Arrow Escape lets players pause while its short opening tune is still playing.
+  if(game==='arrow'&&!result&&ctx){
+   stop.pause=()=>{
+    paused=true
+    if(!player)return
+    offset+=Math.max(0,player.context.currentTime-startedAt)
+    player.stop();player.disconnect();player=null
+   }
+   stop.resume=()=>{
+    if(!paused||stopMusic!==stop||document.hidden)return
+    paused=false
+    if(buffers[index])ready(index)
+   }
+  }
   stopMusic=stop
   result?.addEventListener('close',onClose)
   if(!opening)begin?.(false)
   if(!ctx){opening?.start();return}
 
   function ready(i,samples){
-   if(stopMusic!==stop||!enabled()||document.hidden)return
+   if(stopMusic!==stop||!enabled())return
    if(!buffers[i]){
     const buffer=ctx.createBuffer(1,samples.length,rate)
     buffer.getChannelData(0).set(samples)
     buffers[i]=buffer
    }
-   if(i!==index)return
+   if(i!==index||paused||document.hidden)return
    // If sound unlocks late, join the animation at the matching beat.
    function playBuffer(){
-    if(stopMusic!==stop||document.hidden||!enabled())return
-    const at=ctx.currentTime+.015,offset=opening?.elapsed()||0
-    if(offset>=buffers[i].duration)return
-    player=ctx.createBufferSource()
+    if(stopMusic!==stop||paused||player||document.hidden||!enabled())return
+    const from=opening?.elapsed()??offset
+    if(from>=buffers[i].duration)return
+    const output=gameAudio()
+    if(!output)return
+    startedAt=output.currentTime+.015
+    player=output.createBufferSource()
     player.buffer=buffers[i]
-    player.connect(ctx.destination)
-    player.start(at,offset)
-    opening?.start(ctx,at-offset)
+    player.connect(output.destination)
+    player.start(startedAt,from)
+    opening?.start(output,startedAt-from)
    }
    if(opening&&ctx.state!=='running'){
     opening.start()
@@ -7385,7 +7434,7 @@ function gameTones(enabled,duration=.08,wave='sine',volume=.05){
    o.type=type;o.frequency.setValueAtTime(f,t)
    if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d)
    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d)
-   o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d+.03)
+   o.connect(g).connect(ctx.destination);startEffect(o,t);o.stop(t+d+.03)
   }catch{}
  }
  return {audio,tone}
@@ -7393,7 +7442,7 @@ function gameTones(enabled,duration=.08,wave='sine',volume=.05){
 function puzzleSounds(root,prefs,save,game){
  const {note}=boardSounds(()=>prefs.muted,false)
  const button=btn(root.querySelector('.game-options'),'',()=>{
-  prefs.muted=!prefs.muted;if(prefs.muted)stopMusic();save();refresh();note(660)
+  prefs.muted=!prefs.muted;if(prefs.muted)stopGameAudio();save();refresh();note(660)
  })
  button.className='game-sound'
  function refresh(){
@@ -7413,7 +7462,15 @@ function prepareLudoAudio(){
  const ctx=gameAudio()
  if(!ctx)return
  primeAudio(ctx)
- boardSounds(()=>false).unlock()
+ boardSounds(()=>false)
+}
+// Fetch once before the first gesture. Decode only when a board needs sound.
+let diceBytes
+function loadDiceBytes(){
+ return diceBytes??=fetch('./ludo-dice.wav').then(response=>{
+  if(!response.ok)throw new Error('Dice sound unavailable')
+  return response.arrayBuffer()
+ }).catch(()=>{diceBytes=null;return null})
 }
 function boardSounds(isMuted,dice=true){
  function unlock(){
@@ -7425,12 +7482,11 @@ function boardSounds(isMuted,dice=true){
     boardSounds.wav??=new Audio('./ludo-dice.wav')
     return
    }
-   if(!boardSounds.rollLoad)boardSounds.rollLoad=fetch('./ludo-dice.wav')
-    .then(response=>{
-     if(!response.ok)throw new Error('Dice sound unavailable')
-     return response.arrayBuffer()
+   if(!boardSounds.rollLoad)boardSounds.rollLoad=loadDiceBytes()
+    .then(data=>{
+     if(!data)throw new Error('Dice sound unavailable')
+     return ctx.decodeAudioData(data.slice(0))
     })
-    .then(data=>ctx.decodeAudioData(data))
     .then(buffer=>{boardSounds.rollSound=buffer})
     .catch(()=>{boardSounds.rollLoad=null})
   }catch{}
@@ -7444,7 +7500,7 @@ function boardSounds(isMuted,dice=true){
    osc.type='triangle';osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(endHz,t+duration)
    gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(.13,t+.006)
    gain.gain.exponentialRampToValueAtTime(.001,t+duration)
-   osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+duration)
+   osc.connect(gain).connect(ctx.destination);startEffect(osc,t);osc.stop(t+duration)
   }catch{}
  }
  function playDiceSound(){
@@ -7456,11 +7512,11 @@ function boardSounds(isMuted,dice=true){
    boardSounds.wav.play().catch(()=>{})
    return
   }
-  if(!boardSounds.rollSound){note(480,.06,160);note(540,.08,200,.075);return}
   const source=ctx.createBufferSource()
-  source.buffer=boardSounds.rollSound
+  // Give a cold first roll immediate wooden impacts, never a late second roll.
+  source.buffer=boardSounds.rollSound||(boardSounds.fallback??=diceImpacts(ctx))
   source.connect(ctx.destination)
-  source.start()
+  startEffect(source)
  }
  function hiss(){
   if(isMuted())return
@@ -7470,9 +7526,22 @@ function boardSounds(isMuted,dice=true){
   for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/data.length)
   const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),vol=ctx.createGain()
   noise.buffer=buf;filter.type='bandpass';filter.frequency.value=4200;vol.gain.value=.18
-  noise.connect(filter).connect(vol).connect(ctx.destination);noise.start()
+  noise.connect(filter).connect(vol).connect(ctx.destination);startEffect(noise)
  }
+ if(dice)unlock()
  return {unlock,note,playDiceSound,hiss}
+}
+
+function diceImpacts(ctx){
+ const rate=22050,buffer=ctx.createBuffer(1,rate/2,rate)
+ const samples=buffer.getChannelData(0)
+ for(const [start,level] of [[0,1],[.089,.8],[.158,.6],[.229,.45],[.28,.32],[.32,.24],[.35,.15]]){
+  for(let i=0;i<rate*.07;i++){
+   const t=i/rate
+   samples[Math.round(start*rate)+i]+=level*Math.exp(-105*t)*(.28*Math.sin(4020*t)+.19*Math.sin(9570*t)+.12*Math.sin(17580*t))
+  }
+ }
+ return buffer
 }
 
 // CLIMB-ENGINE-START: deterministic Snakes & Ladders rules and board geometry.
@@ -7807,7 +7876,7 @@ function snakesAndLadders(net){
   }
   showMute()
   sound.onclick=()=>{
-   muted=!muted;if(muted)stopMusic();showMute();unlock();note(720)
+   muted=!muted;if(muted)stopGameAudio();showMute();unlock();note(720)
    try{localStorage.setItem(key+'.muted',muted)}catch{}
   }
  }
@@ -8454,7 +8523,7 @@ function ludo(match,net){
  const music=gameMusic('ludo',()=>!muted)
  audio.onclick=()=>{
   if(needsAudioTap){prepareLudoAudio();showAudio();note(740);return}
-  muted=!muted;if(muted)stopMusic();showAudio();unlock();note(740)
+  muted=!muted;if(muted)stopGameAudio();showAudio();unlock();note(740)
   try{localStorage.ludoMuted=muted}catch{}
  }
  showAudio()
@@ -9900,6 +9969,7 @@ function arrowEscape(){
  }
  function pause(){
   if(atMenu()||!board.remaining||!run.lives||box.open)return
+  stopMusic.pause?.()
   modal(t('Game paused'),t('Level #',state.level)+' · '+t('# left',board.remaining),[
    [t('Resume'),()=>box.close()],[t('Choose level'),levels],[t('Restart level'),restart],[t('Settings'),settings],[t('Home'),showMenu],[t('All games'),home]])
  }
@@ -9963,7 +10033,7 @@ function arrowEscape(){
  root.classList.toggle('ae-dark',state.dark)
  function toggleSound(){
   state.muted=!state.muted
-  if(state.muted){stopMusic();menuTune=false}
+  if(state.muted){stopGameAudio();menuTune=false}
   showSound();persist();unlock();note(650)
  }
  sound.onclick=toggleSound
@@ -9976,9 +10046,14 @@ function arrowEscape(){
  showMenu()
  const observer=new ResizeObserver(()=>resize())
  observer.observe(canvas)
- document.onvisibilitychange=()=>{if(document.hidden)pause();else updateStreak()}
+ const resumeTune=()=>{if(!box.open)stopMusic.resume?.()}
+ box.addEventListener('close',resumeTune)
+ document.onvisibilitychange=()=>{
+  if(document.hidden)pause()
+  else{updateStreak();resumeTune()}
+ }
  window.addEventListener('blur',cancelGesture)
- leaveGame=()=>{window.removeEventListener('blur',cancelGesture);cancelGesture();observer.disconnect();cancelAnimationFrame(frame);clearTimeout(messageTimer);if(box.open)box.close()}
+ leaveGame=()=>{box.removeEventListener('close',resumeTune);window.removeEventListener('blur',cancelGesture);cancelGesture();observer.disconnect();cancelAnimationFrame(frame);clearTimeout(messageTimer);if(box.open)box.close()}
 }
 const gameSlugs={ludo:0,snake:1,'2048':2,'memory-match':3,'brick-breaker':4,'tic-tac-toe':5,minesweeper:6,'reaction-test':7,'number-puzzle':8,'tap-challenge':9,'snakes-and-ladders':10,'arrow-escape':11}
 function routeHash(){
@@ -10012,6 +10087,7 @@ function routeHash(){
 }
 // Traversal also triggers hashchange. Handle only popstate to avoid launching twice.
 window.addEventListener('popstate',routeHash)
+if(/^https?:$/.test(location.protocol)&&typeof fetch==='function')loadDiceBytes()
 routeHash()
 gameAnalytics.emit('app_ready',{duration_ms:Math.round(performance.now())})
 // One active-day event per browser per UTC day; GA4 cohorts calculate retention.
