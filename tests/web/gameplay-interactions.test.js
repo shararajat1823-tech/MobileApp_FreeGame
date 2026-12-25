@@ -221,7 +221,10 @@ const server=http.createServer((req,res)=>{
   assert.match(await arrowCard.innerText(),/Arrow Escape/)
   assert.match(await snakeCard.innerText(),/Snake\b/)
   assert.equal((await arrowCard.boundingBox()).y,(await snakeCard.boundingBox()).y)
-  assert(await arrowCard.locator('svg.ae-logo').isVisible())
+  const arrowCover=arrowCard.locator('.ax-cover')
+  assert(await arrowCover.isVisible())
+  assert.match(await arrowCover.evaluate(el=>getComputedStyle(el).backgroundImage),/covers\.webp/)
+  assert.equal(await arrowCard.locator('svg.ae-logo').count(),0)
   const columns=()=>page.locator('main>.list').evaluate(list=>getComputedStyle(list).gridTemplateColumns.split(' ').length)
   const checkOrder=async()=>{
    assert.match(await menu.nth(3).innerText(),/Snakes & Ladders/)

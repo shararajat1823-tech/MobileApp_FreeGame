@@ -145,11 +145,11 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  for(const b of cards){
   const i=+b.dataset.game
   const [name]=games[i]
-  const icon=i===11?b.querySelector('svg'):null
   const best=Number.isFinite(records[i])?'Best '+records[i]:''
   b.innerHTML=`${cover(i)}<span class="ax-title">${name}</span>`+(best?'<small>'+best+'</small>':'')
-  if(icon)b.append(icon)
   b.title=titles[i]+' Play now'
+  b.onpointerdown=e=>{if(e.isPrimary&&e.pointerType==='touch')b.classList.add('ax-pressed')}
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>b.classList.remove('ax-pressed')
   b.setAttribute('aria-label',name+' · '+titles[i]+' '+best+' Play now')
  }
  const input=/** @type {HTMLInputElement} */(get('.ax-find input'))
