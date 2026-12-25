@@ -153,7 +153,7 @@ const server=http.createServer((req,res)=>{
      })
      assert.equal(layout.cells,64)
      assert(Math.abs(layout.ratio-1.15)<.01,label)
-     assert(Math.abs(layout.pieceWidth-.82)<.01&&Math.abs(layout.pieceHeight-.82)<.01,label)
+     assert(Math.abs(layout.pieceWidth-1)<.01&&Math.abs(layout.pieceHeight-1)<.01,label)
      assert(layout.fits&&layout.reachable,label+' '+JSON.stringify(layout))
     }
     const back=nav.locator('.gwp-back:visible')
@@ -1035,21 +1035,28 @@ const server=http.createServer((req,res)=>{
      const men=[...root.querySelectorAll('.rc-board .rc-man')]
      const anim=sq=>root.querySelector('[data-square='+sq+'] .rc-man').getAnimations()[0].effect
      const first=sq=>anim(sq).getKeyframes()[0].transform
-     root.querySelector('[data-square=e2]').click()
-     return {locked:root.inert,count:men.length,selected:root.querySelectorAll('.picked').length,
-      black:first('a8'),white:first('a1'),delays:['d8','a7','h7'].map(sq=>anim(sq).getTiming().delay)}
+     return {locked:root.inert,count:men.length,
+      black:first('a8'),white:first('a1'),delays:['h7','a7','a8','d8','e8'].map(sq=>anim(sq).getTiming().delay)}
     })
     assert.equal(setup.count,32)
-    assert(setup.locked&&!setup.selected)
-    assert.match(setup.black,/-135%/)
-    assert.match(setup.white,/\(135%/)
-    assert(setup.delays[0]<setup.delays[1]&&setup.delays[1]<setup.delays[2])
+    assert(setup.locked)
+    assert.match(setup.black,/, -\d+%/)
+    assert.match(setup.white,/, \d+%/)
+    assert(setup.delays.every((d,i,all)=>!i||d>all[i-1]),'Pawns arrive first and the king last')
     await page.waitForTimeout(1250)
     assert.deepEqual(await board.locator('time').allTextContents(),['10:00','10:00'])
     await page.locator('#royal .rc-wrap:not([inert])').waitFor({timeout:2500})
     assert.equal(await board.locator('.rc-turn').innerText(),'Your move')
     await board.locator('[data-square=e2]').tap()
     assert.equal(await board.locator('.legal').count(),2)
+    // A tap ends the entrance and selects nothing.
+    await page.locator('#royal .rc-tools [data-action=menu]').tap()
+    await page.locator('#royal dialog [data-action=new]').tap()
+    await page.locator(start).tap()
+    assert(await board.evaluate(b=>b.inert))
+    await page.touchscreen.tap(195,420)
+    await page.locator('#royal .rc-wrap:not([inert])').waitFor({timeout:1000})
+    assert.deepEqual(await board.evaluate(b=>[b.inert,b.querySelectorAll('.picked').length]),[false,0])
    }
    if(name==='snake'){
     assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready')
