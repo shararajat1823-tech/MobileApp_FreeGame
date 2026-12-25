@@ -925,7 +925,8 @@ const server=http.createServer((req,res)=>{
   const starts=[
    [0,'ludo','#ludo .start'],[1,'snake','#snake .go'],[2,'tiles'],[3,'memory'],
    [4,'brick'],[5,'tic'],[6,'mines'],[7,'reaction','#rx .go'],[8,'puzzle'],
-   [9,'tap','#tc .go'],[10,'climb','#climb .play'],[11,'arrow','#arrows .ae-play']
+   [9,'tap','#tc .go'],[10,'climb','#climb .play'],[11,'arrow','#arrows .ae-play'],
+   [12,'chess','#royal .rc-lobby [data-action=start]']
   ]
   // Every opener plays as its game opens. Games with a start screen show it afterwards, and Start goes straight in.
   for(const [i,name,start] of starts){
@@ -956,6 +957,10 @@ const server=http.createServer((req,res)=>{
    assert(await skip.isVisible())
    if(webAudio)await page.waitForFunction(()=>tracks.length>0,null,{timeout:2000})
    if(start)assert.equal(await page.locator(start).count(),1,name+' start screen sits under the opening')
+   if(name==='chess'){
+    assert.equal(await opening.locator('.rc-pair i').count(),2)
+    if(webAudio)assert.equal(await page.evaluate(()=>tracks[0].seconds),2.5)
+   }
    if(name==='snake'){
     assert.equal(await opening.locator('canvas').count(),0,'The intro should use the real board')
     const camera=page.locator('#snake .camera')
@@ -1061,7 +1066,7 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(()=>home())
   await page.locator('main .list').waitFor()
   assert.equal(await opening.count(),0,'Leaving during replay removes the intro')
-  console.log('All 12 animated intros, music, timers, skip, replay, mute and reduced motion passed')
+  console.log('All 13 animated intros, music, timers, skip, replay, mute and reduced motion passed')
   assert.deepEqual(errors,[])
   console.log('All gameplay interaction checks passed')
  }finally{await ctx.close();await browser.close()}

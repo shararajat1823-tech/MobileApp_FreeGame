@@ -11,7 +11,7 @@ const manifestURL = new URL('manifest.webmanifest', scope).href;
 const icons = ['icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
   'icons/apple-touch-icon.png','icons/favicon.png'];
 const files = [
-  './', 'arcade.js', 'arcade.css', 'banner.webp', 'banner-snakes.webp', 'banner-arrows.webp', 'covers.webp', 'chess-rules.js', 'chess-cover.webp', 'chess-pieces.webp', 'chess-players.webp', 'pwa.js', 'pwa.css', 'nunito-latin.woff2', 'nunito-latin-800.woff2', 'nunito-latin-900.woff2', 'friends.js', 'firebase-peer.js', 'voice.js', 'manifest.webmanifest', 'ludo-dice.wav', 'ninja.png', 'snakes-and-ladders.png',
+  './', 'arcade.js', 'arcade.css', 'banner.webp', 'banner-snakes.webp', 'banner-arrows.webp', 'covers.webp', 'chess-rules.js', 'chess-cover.webp', 'chess-pieces.webp', 'chess-players.webp', 'chess-hall.webp', 'chess-crown.webp', 'pwa.js', 'pwa.css', 'nunito-latin.woff2', 'nunito-latin-800.woff2', 'nunito-latin-900.woff2', 'friends.js', 'firebase-peer.js', 'voice.js', 'manifest.webmanifest', 'ludo-dice.wav', 'ninja.png', 'snakes-and-ladders.png',
   'climb-setup.webp', 'climb-podium.webp',
   ...icons.map(file => file + '?v=' + BRAND_REVISION), ...games.map(game => game + '/')
 ];
