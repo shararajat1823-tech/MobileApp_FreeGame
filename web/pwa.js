@@ -153,8 +153,10 @@
   function installSteps() {
     const ua = navigator.userAgent;
     if (isIOS()) {
-      return ['<svg class="gwp-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg> Share',
-        'Add to Home Screen', 'Add'];
+      const share = '<svg class="gwp-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg> Share';
+      return [typeof navigator.share === 'function'
+        ? '<button type="button" class="gwp-share-button">'+share+'</button>'
+        : 'Safari '+share, 'Add to Home Screen', 'Add'];
     }
     if (/Android/i.test(ua)) {
       const chrome = /Chrome\//.test(ua) && !/EdgA|SamsungBrowser|OPR|; wv/.test(ua);
@@ -170,10 +172,12 @@
   }
 
   function showHint(card) {
-    const tip = isIOS()
-      ? 'Use your browser’s Share button. Check Edit Actions if the option is missing. Turn on Open as Web App if offered.'
+    const ios = isIOS();
+    const tip = ios
+      ? 'Missing Add to Home Screen? Open GameWePlay in Safari and tap Share in the toolbar or page menu. Check Edit Actions if needed. Turn on Open as Web App if shown, then tap Add.'
       : 'Look for Install app or Add to Home screen in the menu. If unavailable, try another browser.';
     card.classList.add('gwp-hint');
+    if (ios) card.classList.add('gwp-ios');
     card.innerHTML = `<div class="gwp-title"><img alt="" width="26" height="26">Install GameWePlay</div>
       <ol aria-label="Installation steps">${installSteps().map(step=>'<li>'+step+'</li>').join('')}</ol>
       <details>
@@ -182,7 +186,17 @@
         <button type="button" aria-live="polite">Copy link</button>
         <input hidden readonly aria-label="GameWePlay link">
       </details>`;
-    const copy = card.querySelector('button');
+    const help = card.querySelector('details');
+    const share = card.querySelector('.gwp-share-button');
+    if (share) share.onclick = async () => {
+      try {
+        await navigator.share({title:'GameWePlay', url:base.href});
+      } catch {
+        // Cancelling the native sheet is also how players return if the action is missing.
+        help.open = true;
+      }
+    };
+    const copy = help.querySelector('button');
     copy.onclick = async () => {
       try {
         await navigator.clipboard.writeText(base.href);
@@ -264,6 +278,9 @@
       }
       card.querySelector('img').src = icon;
       slot.replaceChildren(card);
+      if (card.classList.contains('gwp-ios')) {
+        slot.parentElement.querySelector(':scope > .ax-hero')?.after(slot);
+      }
       // Keep available updates easy to find, even with a long game catalog.
       if (updateReady && slot.parentElement?.querySelector(':scope > .ax-header')) {
         const note = slot.previousElementSibling?.matches('.gwp-old-app') ? slot.previousElementSibling : null;

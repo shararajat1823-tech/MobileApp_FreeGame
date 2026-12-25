@@ -223,6 +223,10 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
     if(e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}
    },true);
    Object.defineProperty(navigator,'install',{configurable:true,value:undefined});
+   Object.defineProperty(navigator,'share',{configurable:true,value:sessionStorage.noShare?undefined:async data=>{
+    window.shared=data;
+    if(window.cancelShare)throw new DOMException('Cancelled','AbortError');
+   }});
    if(sessionStorage.testUA) Object.defineProperty(navigator,'userAgent',{value:sessionStorage.testUA});
    if(sessionStorage.testUA==='iPad desktop mode'){
     Object.defineProperty(navigator,'platform',{value:'MacIntel'});
@@ -247,7 +251,21 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    assert.equal(await page.getByRole('dialog').count(),0);
    assert.equal(await page.getByRole('button',{name:'Got it'}).count(),0);
    assert(await hint.evaluate(el=>el.scrollWidth<=el.clientWidth && el.offsetHeight<100));
-   if(!ipad)assert.equal(await page.locator('.list .card').count(),slugs.length);
+   if(!ipad){
+    assert.equal(await page.locator('.list .card').count(),slugs.length);
+    const hero=await page.locator('.ax-hero').boundingBox();
+    const guide=await hint.boundingBox();
+    const daily=await page.locator('.ax-resume').boundingBox();
+    assert(guide.y>=hero.y+hero.height-1 && guide.y+guide.height<=daily.y+1,'Install guide follows the banner');
+   }
+   const share=hint.getByRole('button',{name:'Share',exact:true});
+   await share.tap();
+   assert.deepEqual(await page.evaluate(()=>window.shared),{title:'GameWePlay',url:base+'/'});
+   await page.evaluate(()=>{window.cancelShare=true});
+   await share.tap();
+   await hint.locator('details[open]').waitFor();
+   assert.match(await hint.innerText(),/Safari/);
+   await hint.locator('summary').tap();
   }
   await page.evaluate(()=>{
    Object.defineProperty(navigator,'clipboard',{value:{writeText:async link=>{window.copied=link}}});
@@ -261,7 +279,13 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   assert.equal(await hint.getByRole('textbox').inputValue(),base+'/');
   await hint.locator('summary').tap();
   assert.equal(await hint.getByRole('textbox').count(),0);
-  console.log('Immediate iPhone and iPad hints and optional copy-link help passed');
+  await page.evaluate(()=>{sessionStorage.noShare='1'});
+  await loadAs(iphone+'Version/18.6 Mobile/15E148 Safari/604.1','/');
+  await hint.waitFor();
+  assert.equal(await hint.locator('.gwp-share-button').count(),0);
+  assert.match(await hint.innerText(),/Safari/);
+  await page.evaluate(()=>{delete sessionStorage.noShare});
+  console.log('iOS placement, native share calls, cancellation, Safari fallback and copy link passed');
 
   const android='Mozilla/5.0 (Android 16) Chrome/143.0 Mobile Safari/537.36';
   for(const [ua,expected] of [

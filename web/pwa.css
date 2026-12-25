@@ -34,6 +34,11 @@
  .gwp-hint ol{font-size:12px;gap:4px}.gwp-hint li+li::before{width:6px;height:6px;margin-right:3px}
 }
 
+.gwp-hint.gwp-ios ol{margin-top:5px}
+.gwp-ios .gwp-share-button{width:auto;padding:8px 10px;background:#ffdb38;color:#24105d}
+.gwp-ios .gwp-share-button svg{stroke:currentColor}
+.gwp-ios li:first-child,.gwp-ios li:last-child{flex:none}
+
 /* Notice asking Android visitors to swap the downloaded app for the web app (see pwa.js). */
 .gwp-old-app {
   display:block; box-sizing:border-box; max-width:720px; margin:8px auto 14px; padding:14px;
