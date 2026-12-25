@@ -2304,7 +2304,7 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
  background:radial-gradient(ellipse at 84% 4%,#866857aa,transparent 51%),radial-gradient(ellipse at 0 72%,#7894a4,transparent 55%),radial-gradient(ellipse at 60% 110%,#906f5f,transparent 44%),#303d48}
 body:has(#royal) #game-back{background:transparent;box-shadow:none;border:none}
 body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([hidden])) #game-back{color:white}
-#royal .rc-wrap{margin:auto;width:min(100%,540px);height:100%;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))}
+#royal .rc-wrap{margin:auto;width:min(100%,540px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))}
 #royal button,#royal select{color:inherit;background:transparent;min-height:0;padding:0;font:inherit}
 #royal button:disabled{opacity:.4}
 #royal .rc-row{display:flex;width:100%;align-items:center;justify-content:space-between}
@@ -2322,7 +2322,9 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal .rc-dial:before{content:"";position:absolute;inset:3px;border-radius:50%;background:repeating-conic-gradient(currentColor 0deg 2deg,transparent 2deg 30deg);mask:radial-gradient(circle,transparent 57%,black 58%)}
 #royal .rc-dial i{position:absolute;left:calc(50% - 1px);bottom:50%;width:2px;height:39%;background:currentColor;transform-origin:bottom;border-radius:2px}
 #royal .rc-dial i+i{height:28%;background:var(--accent)}
-#royal .rc-frame{width:min(100%,calc(100vh - 297px));width:min(100%,calc(100dvh - clamp(216px,37dvh,310px) - env(safe-area-inset-top) - env(safe-area-inset-bottom)));min-width:min(260px,100%);aspect-ratio:1;flex:none;display:grid;grid-template:5% 90% 5% / 5% 90% 5%;border-radius:5%;border:1px solid var(--edge);background:var(--glass);box-shadow:0 12px 32px #27486a20,inset 0 1px 4px var(--edge);font-size:clamp(10px,1.6vh,14px)}
+/* The remaining height sets the board limit after controls and safe areas. */
+#royal .rc-space{container-type:size;flex:1;width:100%;min-height:0;max-height:calc((min(100vw,540px) - 16px) * 1.15);display:grid;place-items:center;grid-template:100% / 100%}
+#royal .rc-frame{width:min(100%,calc((100vh - 312px)/1.15));width:min(100%,calc(100cqh / 1.15));aspect-ratio:1 / 1.15;display:grid;grid-template:5% 90% 5% / 5% 90% 5%;border-radius:5%;border:1px solid var(--edge);background:var(--glass);box-shadow:0 12px 32px #27486a20,inset 0 1px 4px var(--edge);font-size:clamp(10px,1.6vh,14px)}
 #royal .rc-files,#royal .rc-ranks{display:flex;justify-content:space-around;align-items:center}
 #royal .rc-files{grid-column:2}
 #royal .rc-ranks{flex-direction:column;grid-row:2}
@@ -2336,11 +2338,11 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal .legal:after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--accent);box-shadow:0 0 2px white}
 #royal .legal:has(.rc-man):after{inset:3%;border:2px solid var(--accent);background:none}
 #royal .rc-man{display:inline-block;vertical-align:middle;width:24px;height:24px;background:url(./chess-pieces.webp) 0 0/600% 200%;filter:drop-shadow(0 2px 1px #0006) drop-shadow(0 0 .5px #172338)}
-#royal .rc-board .rc-man{position:absolute;inset:2%;width:96%;height:96%}
+#royal .rc-board .rc-man{position:absolute;inset:9%;width:82%;height:82%}
 #royal .rc-taken{padding:0 5%;height:24px}
 #royal .rc-taken .rc-man{width:min(5vw,24px);margin-right:clamp(-13px,-2.4vw,-6px)}
 #royal .rc-taken span{display:flex}
-#royal .rc-log{width:96%;overflow-x:auto;white-space:nowrap;padding:6px 0;font-size:14px;scrollbar-width:none}
+#royal .rc-log{width:96%;min-height:52px;overflow-x:auto;white-space:nowrap;padding:6px 0;font-size:14px;scrollbar-width:none}
 #royal .rc-log button{padding:9px 14px;border:1px solid var(--line);background:var(--glass);border-radius:22px}
 #royal .rc-log span{display:inline-block;border:1px solid var(--line);border-radius:9px;margin:0 5px;padding:4px 9px;background:var(--glass)}
 #royal .rc-tools{padding:0 4%;min-height:44px}
@@ -2362,7 +2364,6 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal .rc-player.active .rc-face{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent),0 0 18px var(--accent)}
 #royal .rc-clock.active .rc-dial{box-shadow:0 0 12px var(--line),inset 0 0 9px var(--line)}
 #royal .rc-dial i{transition:transform .32s ease-out}
-#royal .rc-taken:empty{display:none}
 #royal .rc-log span:last-child{border-color:var(--accent);font-weight:650}
 #royal .rc-lobby{width:min(100%,500px);margin:auto;min-height:100%;padding:0 17px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,1.9vh,20px)}
 #royal [hidden]{display:none!important}
@@ -2427,7 +2428,20 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 @keyframes rc-active{to{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--accent),0 0 6px var(--accent)}}
 
 #royal dialog .rc-man{width:36px;height:36px}
-@media(max-height:660px){#royal .rc-dial{display:none}#royal .rc-wrap{gap:1px}#royal .rc-frame{width:min(100%,calc(100dvh - 222px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}}
+@media(max-height:700px){
+ #royal .rc-dial{display:none}
+ #royal .rc-wrap{gap:2px}
+ #royal .rc-face{width:38px}
+ #royal .rc-log{min-height:40px;padding:0}
+ #royal .rc-turn{padding:3px 7px;margin-top:2px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #royal .rc-wrap{display:grid;width:min(100%,980px);grid-template-columns:minmax(230px,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto auto;column-gap:14px;padding-inline:calc(10px + env(safe-area-inset-left)) calc(10px + env(safe-area-inset-right))}
+ #royal .rc-space{grid-area:1/2/6/3;height:100%;max-height:none}
+ #royal .rc-bar{font-size:18px}
+ #royal .rc-tools{padding:0}
+ #royal .rc-taken .rc-man{width:16px;margin-right:-10px}
+}
 </style><link rel="stylesheet" href="./arcade.css"></head><body>
 <div id="gwp-launch"><strong>Game<span>WePlay</span></strong><div role="status">Opening games…</div><button onclick="location.reload()">Retry</button></div>
 <button type="button" id="game-back" class="gwp-back" aria-label="Back to games" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -10236,7 +10250,7 @@ function royalChess(){
  main.innerHTML='<div id="royal"><div class="rc-lobby" hidden></div><div class="rc-wrap">'+
   '<div class="rc-row rc-bar"><span class="gwp-back-slot"></span>Royal Chess'+tool('settings','Settings')+'</div>'+
   '<div class="rc-players">'+face+clock+clock+face+'<span class="rc-turn" role="status"></span></div>'+
-  '<div class="rc-frame"><div class="rc-files"></div><div class="rc-ranks"></div><div class="rc-board"></div><div class="rc-ranks"></div><div class="rc-files"></div></div>'+
+  '<div class="rc-space"><div class="rc-frame"><div class="rc-files"></div><div class="rc-ranks"></div><div class="rc-board"></div><div class="rc-ranks"></div><div class="rc-files"></div></div></div>'+
   '<div class="rc-row rc-taken" aria-label="Captured pieces"></div><div class="rc-log" aria-label="Move history"></div>'+
   '<div class="rc-row rc-tools">'+tool('flip','Flip board')+tool('hint','Hint')+tool('undo','Undo')+tool('theme','Theme')+tool('menu','Match menu')+'</div>'+
   '</div><dialog></dialog></div>'
@@ -10328,7 +10342,7 @@ function royalChess(){
     return (index%8+.5)+' '+((index>>3)+.5)
    }
    const paths=legal.filter(m=>!m.captured&&'brq'.includes(m.piece)).map(m=>'M'+point(selected)+' L'+point(m.to)).join(' ')
-   if(paths)grid.insertAdjacentHTML('beforeend','<svg class="rc-paths" aria-hidden="true" viewBox="0 0 8 8"><path d="'+paths+'"/></svg>')
+   if(paths)grid.insertAdjacentHTML('beforeend','<svg class="rc-paths" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 8 8"><path d="'+paths+'"/></svg>')
   }
   get('.rc-taken').innerHTML=!history.some(m=>m.captured)?'':['b','w'].map(color=>'<span>'+history.filter(m=>m.captured&&m.color===color).map(m=>piece(m.captured,color==='b'?'w':'b')).join('')+'</span>').join('')
   log.innerHTML=history.map((m,i)=>(i%2?'':(i/2+1)+'. ')+'<span>'+m.san+'</span>').join('')||

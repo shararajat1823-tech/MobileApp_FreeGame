@@ -135,6 +135,26 @@ const server=http.createServer((req,res)=>{
    for(let id=0;id<13;id++){
     await nav.evaluate(i=>play(i),id)
     const label='game '+id+' '+width+'x'+height
+    if(id===12){
+     await nav.locator('#royal .rc-lobby [data-action=start]').tap()
+     const layout=await nav.locator('#royal').evaluate(root=>{
+      const cells=[...root.querySelectorAll('[data-square]')]
+      const cell=cells[0].getBoundingClientRect(),piece=cells[0].firstChild.getBoundingClientRect()
+      return {
+       cells:cells.length,ratio:cell.height/cell.width,
+       pieceWidth:piece.width/cell.width,pieceHeight:piece.height/cell.height,
+       fits:root.scrollHeight<=root.clientHeight&&root.scrollWidth<=root.clientWidth,
+       reachable:cells.every(b=>{
+        const r=b.getBoundingClientRect()
+        return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===b
+       })
+      }
+     })
+     assert.equal(layout.cells,64)
+     assert(Math.abs(layout.ratio-1.15)<.01,label)
+     assert(Math.abs(layout.pieceWidth-.82)<.01&&Math.abs(layout.pieceHeight-.82)<.01,label)
+     assert(layout.fits&&layout.reachable,label+' '+JSON.stringify(layout))
+    }
     const back=nav.locator('.gwp-back:visible')
     assert.equal(await back.count(),1,label)
     assert.deepEqual(await back.boundingBox(),{x:12,y:10,width:44,height:44},label)
