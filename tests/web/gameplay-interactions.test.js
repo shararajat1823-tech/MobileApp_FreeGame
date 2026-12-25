@@ -879,13 +879,21 @@ const server=http.createServer((req,res)=>{
       return peak((await ctx.startRendering()).getChannelData(0))
      }finally{gameAudio=liveAudio}
     }
+    const recording=boardSounds.rollSound
+    let fallback
+    try{
+     boardSounds.rollSound=null
+     fallback=await render(s=>s.playDiceSound())
+    }finally{boardSounds.rollSound=recording}
     return {
-     dice:peak(boardSounds.rollSound.getChannelData(0)),
+     dice:await render(s=>s.playDiceSound()),
+     original:peak(recording.getChannelData(0)),
+     fallback,rawFallback:peak(boardSounds.fallback.getChannelData(0)),
      ludo:await render(s=>s.step(scaleHz(293.66,2),.07)),
      climb:await render(s=>s.step(392,.085)),
      rung:await render(s=>s.step(scaleHz(392,1),.17)),
      cue:await render(s=>s.note(720)),
-     muted:await render(s=>s.step(392,.085),true),
+     muted:await render(s=>{s.playDiceSound();s.step(392,.085)},true),
      rapid:await render(s=>{
       s.playDiceSound()
       for(let i=0;i<6;i++)s.step(scaleHz(392,i),.085)
@@ -893,7 +901,9 @@ const server=http.createServer((req,res)=>{
      })
     }
    })
-   for(const key of ['ludo','climb','rung'])assert(Math.abs(peaks[key]-peaks.dice)<.08,key+' step should match dice peak')
+   assert(Math.abs(peaks.dice/peaks.original-.5)<.04,'Recorded roll plays at half gain')
+   assert(Math.abs(peaks.fallback/peaks.rawFallback-.5)<.04,'Fallback roll plays at half gain')
+   for(const key of ['ludo','climb','rung'])assert(Math.abs(peaks[key]-.4)<.08,key+' step retains its original level')
    assert(peaks.cue>.09&&peaks.cue<=.14,'Other board cues retain their original level')
    assert.equal(peaks.muted,0)
    assert(peaks.rapid>0&&peaks.rapid<1,'A fast six and ladder must not clip')

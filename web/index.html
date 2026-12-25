@@ -7472,6 +7472,7 @@ function loadDiceBytes(){
   return response.arrayBuffer()
  }).catch(()=>{diceBytes=null;return null})
 }
+const diceVolume=.5
 function boardSounds(isMuted,dice=true){
  function unlock(){
   if(isMuted())return
@@ -7480,6 +7481,7 @@ function boardSounds(isMuted,dice=true){
    if(!ctx||!dice)return
    if(location.protocol==='file:'){
     boardSounds.wav??=new Audio('./ludo-dice.wav')
+    boardSounds.wav.volume=diceVolume
     return
    }
    if(!boardSounds.rollLoad)boardSounds.rollLoad=loadDiceBytes()
@@ -7506,7 +7508,7 @@ function boardSounds(isMuted,dice=true){
     nextStep=t+.025
    }
    osc.type='triangle';osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(endHz,t+duration)
-   // Match the recorded dice peak (~0.398) only for pawn steps and ladder rungs.
+   // Keep pawn steps and ladder rungs louder than the roll.
    gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(movement?.4:.13,t+.006)
    gain.gain.exponentialRampToValueAtTime(.001,t+duration)
    osc.connect(gain).connect(ctx.destination);startEffect(osc,t);osc.stop(t+duration)
@@ -7524,7 +7526,9 @@ function boardSounds(isMuted,dice=true){
   const source=ctx.createBufferSource()
   // Give a cold first roll immediate wooden impacts, never a late second roll.
   source.buffer=boardSounds.rollSound||(boardSounds.fallback??=diceImpacts(ctx))
-  source.connect(ctx.destination)
+  const gain=ctx.createGain()
+  gain.gain.value=diceVolume
+  source.connect(gain).connect(ctx.destination)
   startEffect(source)
  }
  function hiss(){
