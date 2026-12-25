@@ -36,7 +36,8 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  const cover=i=>`<span aria-hidden="true" class="ax-cover" style="--x:${i%3*50}%;--y:${Math.floor(i/3)*100/3}%"></span>`
  const nav=[['home','Discover'],['games','Games'],['people','Friends'],['cup','Progress']]
  const header=get('header'),card=get('.player-card'),list=get('.list')
- header.classList.add('ax-header')
+ header.classList.add('ax-header','ax-sky')
+ const slides=[0,10,11]
  header.querySelector('small').remove()
  header.insertAdjacentHTML('beforeend',`<label class="ax-find">${svg('search')}<input type="search" autocomplete="off" placeholder="Search games" aria-label="Search games"></label><button class="ax-theme"></button>${document.fullscreenEnabled?`<button class="ax-full" aria-label="Toggle fullscreen" title="Toggle fullscreen">${svg('expand')}</button>`:''}`)
  card.querySelector('em').textContent='Lv. '+level
@@ -52,7 +53,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   <span class="ax-label">${svg('spark')}Featured game</span><h2>Ludo</h2>
   <span class="ax-desc"></span>
   <div class="ax-actions"><button class="ax-primary">${svg('play')} Play now</button><button class="ax-friend" aria-label="Play with friends">${svg('people')}<span>Play with friends</span></button></div></div>
-  <div class="ax-dots">${[0,10,11].map((i,k)=>`<button aria-label="Feature ${games[i][0]}" data-feature="${k}"></button>`).join('')}</div>
+  <div class="ax-dots">${slides.map((i,k)=>`<button aria-label="Feature ${games[i][0]}" data-feature="${k}"></button>`).join('')}</div>
  </section>
   <section class="ax-resume"><button class="ax-daily"></button></section>
  <section class="ax-rail ax-social"><h2>Play with friends</h2><div></div></section>
@@ -85,15 +86,54 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  if(get('.ax-full'))get('.ax-full').onclick=async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{get('.ax-full').hidden=true}
  }
- let featured=0
+ const hero=get('.ax-hero'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const die='<span class="ax-die" aria-hidden="true">'+['159','19','5','1379','1579','134679'].map(face=>'<i>'+[...face].map(p=>'<b style="grid-area:'+Math.ceil(+p/3)+'/'+((+p-1)%3+1)+'"></b>').join('')+'</i>').join('')+'</span>'
+ const arrows='<svg class="ax-flights" aria-hidden="true" viewBox="0 0 1536 1024">'+
+  ['M872 397 Q910 228 1174 99','M916 430 Q968 302 1168 220','M940 455 Q1000 351 1168 309'].map((path,n)=>{
+   const time=' dur="2.4s" repeatCount="indefinite" begin="-'+n*.7+'s"'
+   return '<g><path d="'+path+'" fill="none" stroke="white" stroke-width="9" pathLength="100" stroke-dasharray="23 100"><animate attributeName="stroke-dashoffset" from="23" to="-100"'+time+'/></path>'+
+    '<path fill="white" d="M24 0L-19 -18L-11 0L-19 18Z"><animateMotion rotate="auto" path="'+path+'"'+time+'/></path>'+
+    '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1"'+time+'/></g>'
+  }).join('')+'</svg>'
+ let featured=0,slide=0,timer,drag,visible=false
+ function schedule(){
+  clearTimeout(timer)
+  if(visible&&!document.hidden&&!drag&&!reduced.matches)
+   timer=setTimeout(()=>{
+    if(document.querySelector('dialog[open]')||hero.matches(':has(:focus-visible)'))schedule()
+    else feature((slide+1)%slides.length)
+   },6000)
+ }
+ document.addEventListener('visibilitychange',schedule)
+ reduced.addEventListener('change',schedule)
+ hero.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId}
+  clearTimeout(timer)
+  e.target.setPointerCapture(e.pointerId)
+ }
+ hero.onpointercancel=hero.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  drag=null
+  if(e.type==='pointerup'&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){
+   const block=event=>{event.preventDefault();event.stopImmediatePropagation()}
+   hero.addEventListener('click',block,{capture:true,once:true})
+   setTimeout(()=>hero.removeEventListener('click',block,true),350)
+   feature((slide+(dx<0?1:-1)+slides.length)%slides.length)
+  }else schedule()
+ }
  function feature(k){
-  featured=[0,10,11][k]
+  slide=k
+  featured=slides[k]
+  schedule()
   const i=featured
   get('.ax-hero h2').textContent=games[i][0]
   get('.ax-hero').dataset.featured=String(i)
-  header.classList.toggle('ax-sky',i===0)
   get('.ax-desc').textContent=i===0?'Roll the dice and race your friends home.':titles[i]
-  get('.ax-visual').innerHTML=i?cover(i):'<img alt="" fetchpriority="high" src="./banner.webp"><span class="ax-die" aria-hidden="true">'+['159','19','5','1379','1579','134679'].map(face=>'<i>'+[...face].map(p=>'<b style="grid-area:'+Math.ceil(+p/3)+'/'+((+p-1)%3+1)+'"></b>').join('')+'</i>').join('')+'</span><span class="ax-water"></span><span class="ax-glint"></span>'
+  const src=['banner','banner-snakes','banner-arrows'][k]
+  const effect=i===11?arrows:die+(i===10?'<span class="ax-tongue"></span>':'')
+  get('.ax-visual').innerHTML='<img alt="" draggable="false" fetchpriority="high" src="./'+src+'.webp">'+effect+'<span class="ax-water"></span><span class="ax-glint"></span>'
   get('.ax-friend').hidden=i===11
   for(const b of all('[data-feature]'))b.setAttribute('aria-pressed',String(+b.dataset.feature===k))
  }
@@ -395,6 +435,8 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  for(const b of all('[data-view]'))b.onclick=()=>actions[b.dataset.view]()
  const observer=new IntersectionObserver(entries=>{
   for(const entry of entries){
+   visible=entry.isIntersecting
+   schedule()
    const atHome=entry.isIntersecting||entry.boundingClientRect.top>0
    for(const id of ['home','games'])get(`[data-view="${id}"]`).setAttribute('aria-current',String(atHome===(id==='home')))
   }
@@ -402,5 +444,5 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  observer.observe(get('.ax-hero'))
  filter()
  incoming()
- return ()=>{observer.disconnect();delete root.dataset.terrace}
+ return ()=>{observer.disconnect();clearTimeout(timer);document.removeEventListener("visibilitychange",schedule);reduced.removeEventListener("change",schedule);delete root.dataset.terrace}
 }

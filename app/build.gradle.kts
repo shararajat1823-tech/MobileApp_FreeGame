@@ -123,6 +123,8 @@ val copyWebGames = tasks.register<CopyWebGames>("copyWebGames") {
         rootProject.file("web/arcade.js"),
         rootProject.file("web/arcade.css"),
         rootProject.file("web/banner.webp"),
+        rootProject.file("web/banner-snakes.webp"),
+        rootProject.file("web/banner-arrows.webp"),
         rootProject.file("web/covers.webp"),
         rootProject.file("web/nunito-latin.woff2"),
         rootProject.file("web/nunito-latin-800.woff2"),
