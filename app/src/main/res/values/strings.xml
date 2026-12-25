@@ -369,4 +369,7 @@
 
     <!-- Shared -->
     <string name="game_cancel">Cancel</string>
+    <string name="chess_title">Royal Chess</string>
+    <string name="chess_desc">Play the computer or a friend on one device.</string>
+    <string name="chess_how_to">Tap a piece, then a highlighted square. Checkmate the opposing king to win.</string>
 </resources>

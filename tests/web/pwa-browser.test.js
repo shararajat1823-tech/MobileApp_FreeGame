@@ -22,7 +22,7 @@ const server=http.createServer((req,res)=>{
   res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream','x-test-release':serverRelease,'cache-control':'no-cache'}).end(bytes);
  });
 });
-const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe','minesweeper','reaction-test','number-puzzle','tap-challenge','snakes-and-ladders','arrow-escape'];
+const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe','minesweeper','reaction-test','number-puzzle','tap-challenge','snakes-and-ladders','arrow-escape','chess'];
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
@@ -41,7 +41,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   const launch=page.goto(base);
   try{
    await page.locator('main .card').first().tap({trial:true,timeout:5000});
-   assert.equal(await page.locator('main .card').count(),12);
+   assert.equal(await page.locator('main .card').count(),slugs.length);
    assert.equal(await page.locator('#gwp-launch').count(),0);
   }finally{releaseStyles()}
   await launch;
@@ -95,6 +95,31 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
     assert.deepEqual(await page.locator('#gwp-result .gwp-back').boundingBox(),backBox);
     await page.locator('#gwp-result .secondary-result').tap();
     await page.locator('main .list').waitFor();
+   }
+   if(slug==='chess'){
+    const chess=page.locator('#royal');
+    const action=name=>chess.locator('[data-action="'+name+'"]:visible').first().tap();
+    const move=async squares=>{for(const sq of squares.split(' '))await chess.locator('[data-square="'+sq+'"]').tap()};
+    assert.equal(await chess.locator('[data-square]').count(),64);
+    assert.equal(await chess.locator('.rc-board .rc-man').count(),32);
+    assert.equal(await page.locator('#royal.smoke').count(),0);
+    await move('e2 e4');
+    await chess.locator('.rc-log span').nth(1).waitFor();
+    const moves=await chess.locator('.rc-log').innerText();
+    await action('theme');await action('smoke');await action('close');
+    assert.equal(await chess.locator('.rc-log').innerText(),moves);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#royal.smoke').waitFor();
+    assert.equal(await chess.locator('.rc-log').innerText(),moves);
+    await action('hint');assert.equal(await chess.locator('.hinted').count(),1);
+    await action('undo');assert.equal(await chess.locator('.rc-log span').count(),0);
+    await action('settings');await action('mist');
+    await chess.locator('dialog [data-action=new]').tap();
+    await chess.locator('#rc-level').selectOption('-1');await action('start');
+    await move('f2 f3 e7 e5 g2 g4 d8 h4');
+    assert.match(await chess.locator('dialog').innerText(),/Black wins.*Checkmate/s);
+    await action('close');
+    assert.equal(await page.locator('#royal.smoke').count(),0);
    }
    if(slug==='arrow-escape'){
     await page.locator('#arrows .ae-play').tap();

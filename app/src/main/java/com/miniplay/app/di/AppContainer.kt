@@ -38,6 +38,7 @@ import com.miniplay.app.domain.repository.StreakRepository
 import com.miniplay.app.domain.repository.UserRepository
 import com.miniplay.app.domain.usecase.RecordGameResultUseCase
 import com.miniplay.app.games.arrowescape.ArrowEscapeDescriptor
+import com.miniplay.app.games.chess.ChessDescriptor
 import com.miniplay.app.games.brickbreaker.BrickBreakerDescriptor
 import com.miniplay.app.games.game2048.Game2048Descriptor
 import com.miniplay.app.games.ludo.LudoDescriptor
@@ -88,6 +89,7 @@ class AppContainer(context: Context) {
             LudoDescriptor,
             SnakesAndLaddersDescriptor,
             ArrowEscapeDescriptor,
+            ChessDescriptor,
         ),
     )
 

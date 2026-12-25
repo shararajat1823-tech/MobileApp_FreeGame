@@ -26,14 +26,14 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   clock:'M12 3a9 9 0 1 0 .1 0M12 7v5l4 2'
  }
  const svg=id=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`
- const titles=['Race all four pawns home.','Chase apples. Dodge your tail.','Merge tiles to reach 2048.','Find every matching pair.','Clear the wall with precision.','Line up three to win.','Flag the mines. Clear the board.','Tap the moment it turns green.','Slide the tiles into order.','Hit targets and build a combo.','Climb to 100 before your rivals.','Clear a path for each arrow.']
+ const titles=['Race all four pawns home.','Chase apples. Dodge your tail.','Merge tiles to reach 2048.','Find every matching pair.','Clear the wall with precision.','Line up three to win.','Flag the mines. Clear the board.','Tap the moment it turns green.','Slide the tiles into order.','Hit targets and build a combo.','Climb to 100 before your rivals.','Clear a path for each arrow.','Checkmate the opposing king.']
  const {rounds,history,recent,bonus,day,quest,tasks,done}=profile
  const total=rounds.reduce((n,r)=>n+r.played,0)
  const wins=rounds.reduce((n,r)=>n+r.wins,0)
  const xp=total*10+wins*15+bonus, level=1+Math.floor(xp/100)
  /** @type {[string,number,number][]} */
  const badges=[['First finish',total,1],['Explorer',rounds.filter(r=>r.played).length,5],['Hat trick',wins,3],['Regular',total,25],['All-rounder',rounds.filter(r=>r.played).length,games.length],['Daily hero',bonus/30,5]]
- const cover=i=>`<span aria-hidden="true" class="ax-cover" style="--x:${i%3*50}%;--y:${Math.floor(i/3)*100/3}%"></span>`
+ const cover=i=>i===12?'<span aria-hidden="true" class="ax-cover" style="background:center/cover url(./chess-cover.webp);border-radius:18%"></span>':`<span aria-hidden="true" class="ax-cover" style="--x:${i%3*50}%;--y:${Math.floor(i/3)*100/3}%"></span>`
  const nav=[['home','Discover'],['games','Games'],['people','Friends'],['cup','Progress']]
  const header=get('header'),card=get('.player-card'),list=get('.list')
  header.classList.add('ax-header','ax-sky')
@@ -183,6 +183,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   if(item('miniplay.2048.v1')?.cells?.length===16)saved.push(2)
   if(item('miniplay.brick.v1')?.snap)saved.push(4)
   if(Object.values(item('gameweplay.arrow-escape.v1')?.runs||{}).some(r=>r?.removed?.length))saved.push(11)
+  if(item('gameweplay.chess.match.v1')?.moves?.length)saved.push(12)
  }catch{}
  const rank=rounds.map((r,i)=>({...r,i})).filter(r=>r.played).sort((a,b)=>b.played-a.played)
  function mini(i,label,action){

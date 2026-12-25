@@ -17,5 +17,6 @@ object GameIds {
     const val MINESWEEPER = "minesweeper"
     const val LUDO = "ludo"
     const val SNAKES_AND_LADDERS = "snakes-and-ladders"
+    const val CHESS = "chess"
     const val ARROW_ESCAPE = "arrow-escape"
 }
