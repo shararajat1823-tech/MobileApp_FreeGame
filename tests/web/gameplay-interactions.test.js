@@ -231,8 +231,8 @@ const server=http.createServer((req,res)=>{
    assert.match(await menu.nth(5).innerText(),/Number Puzzle/)
    assert.match(await menu.nth(6).innerText(),/Memory Match/)
    const [puzzle,memory]=await Promise.all([menu.nth(5).boundingBox(),menu.nth(6).boundingBox()])
-   assert(puzzle.x<memory.x&&puzzle.y===memory.y,'Number Puzzle sits beside Memory Match')
-   assert(puzzle.y>=climb.y+climb.height,'Number Puzzle and Memory Match sit below Snakes & Ladders and 2048')
+   assert(puzzle.x>tiles.x&&puzzle.y===tiles.y,'Number Puzzle follows 2048')
+   assert(memory.x<puzzle.x&&memory.y>=puzzle.y+puzzle.height,'Memory Match starts the next row')
    // Every row is full: the cards end flush with the grid's right edge.
    const right=await page.locator('main>.list').evaluate(list=>{
     const edge=list.getBoundingClientRect().right,rows={}
@@ -242,9 +242,9 @@ const server=http.createServer((req,res)=>{
    assert(right,'Home rows have no gaps')
   }
   await checkOrder()
-  assert.equal(await columns(),2)
+  assert.equal(await columns(),3)
   await page.setViewportSize({width:1280,height:800})
-  assert.equal(await columns(),4)
+  assert.equal(await columns(),6)
   await checkOrder()
   await arrowCard.tap()
   const playArrow=page.locator('#arrows .ae-play')

@@ -20,6 +20,55 @@ module.exports=async function verifyArcade(browser,url){
   assert(fs.existsSync(path.join(out,'output/test/covers.webp')))
  }finally{fs.rmSync(out,{recursive:true,force:true})}
  await captureArcade(browser,url)
+ await checkTerrace(browser,url)
+}
+async function checkTerrace(browser,url){
+ const view=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'})
+ await view.route('https://**/*',r=>r.abort())
+ const errors=[]
+ view.on('pageerror',e=>errors.push(e.message))
+ view.setDefaultTimeout(4500)
+ try{
+  await view.goto(url+'/?beat=2-1200')
+  const dialog=view.locator('.ax-panel[open]')
+  assert.match(await dialog.innerText(),/Beat 1200 pts/)
+  await dialog.locator('input').fill('Sam <b>7</b>')
+  await dialog.getByText('Save on my leaderboard').click()
+  assert.match(await dialog.innerText(),/Sam <b>7<\/b>/)
+  assert(!view.url().includes('beat='))
+  const close=()=>dialog.getByRole('button',{name:'Close',exact:true}).click()
+  await close()
+  await view.locator('.ax-daily').click()
+  const first=await dialog.locator('.ax-mini').first().innerText()
+  await dialog.getByText(/^Swap /).first().click()
+  assert.notEqual(await dialog.locator('.ax-mini').first().innerText(),first)
+  await close()
+  const bonus=await view.evaluate(()=>{
+   const {tasks}=playerProfile.read()
+   for(const id of tasks){playerProfile.finish(id,{});playerProfile.finish(id,{})}
+   return playerProfile.read().bonus
+  })
+  assert.equal(bonus,60)
+  await view.reload()
+  assert.match(await view.locator('.ax-daily').innerText(),/3 \/ 3/)
+  await view.locator('[data-view="cup"]').click()
+  await dialog.getByText('Customise your terrace').click()
+  await dialog.getByText('Lavender dawn').click()
+  await view.reload()
+  assert.equal(await view.locator('main').getAttribute('data-terrace'),'1')
+  await view.locator('[data-view="people"]').click()
+  await dialog.getByText('Weekly Ludo cup').click()
+  for(let i=0;i<4;i++)await dialog.locator('input').nth(i).fill('Guest '+i)
+  await dialog.getByText('Create bracket').click()
+  for(let i=0;i<3;i++)await dialog.locator('.ax-option:enabled').first().click()
+  assert.equal(await dialog.getByText(/🏆/).count(),3)
+  await dialog.getByText('Undo last result').click()
+  assert.equal(await dialog.getByText(/🏆/).count(),2)
+  await close()
+  await view.goto(url+'/?beat=2-invalid')
+  assert.equal(await dialog.count(),0)
+  assert.deepEqual(errors,[])
+ }finally{await view.close()}
 }
 async function captureArcade(browser,url){
  for(const [width,height] of [[390,844],[820,1060],[1440,960],[320,640],[844,390]]){
@@ -36,7 +85,7 @@ async function captureArcade(browser,url){
   await view.getByRole('searchbox').fill('')
   await view.locator('.ax-filters button').filter({hasText:'Puzzle'}).click()
   assert.equal(await view.locator('.list .card:visible').count(),4)
-  await view.getByRole('button',{name:'Use light theme'}).click()
+  await view.getByRole('button',{name:'Use dark theme'}).click()
   await view.locator('[data-view="cup"]').click()
   await view.getByRole('heading',{name:'Achievements'}).waitFor({timeout:3000})
   await view.getByRole('button',{name:'Close',exact:true}).click()
@@ -44,7 +93,7 @@ async function captureArcade(browser,url){
   assert.equal(await view.locator('.ax-panel .ax-mini').count(),2)
   await view.getByRole('button',{name:'Close',exact:true}).click()
   await view.reload()
-  await view.getByRole('button',{name:'Use dark theme'}).waitFor({timeout:3000})
+  await view.getByRole('button',{name:'Use light theme'}).waitFor({timeout:3000})
   assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth),width)
   await view.close()
  }

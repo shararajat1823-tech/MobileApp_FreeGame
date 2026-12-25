@@ -2472,9 +2472,14 @@ const playerProfile=(()=>{
   let data=memory
   if(!temporary)try{data=JSON.parse(localStorage.getItem(key)||'null')}catch{}
   const count=n=>Number.isSafeInteger(n)&&n>=0?n:0
+  const day=Math.floor(Date.now()/86400000),quest=day%games.length
+  const ids=list=>Array.isArray(list)?[...new Set(list.filter(i=>Number.isInteger(i)&&games[i]))]:[]
+  const today=data?.day===day
+  const tasks=today&&ids(data.tasks).length===3?ids(data.tasks):[quest,(quest+4)%games.length,(quest+8)%games.length]
+  const done=today&&Array.isArray(data.done)?ids(data.done).filter(i=>tasks.includes(i)):data?.lastDay===day?[quest]:[]
   return {name:typeof data?.name==='string'?data.name.trim().slice(0,24)||'Player':'Player',
    icon:icons.includes(data?.icon)?data.icon:icons[0],
-   day:Math.floor(Date.now()/86400000),quest:Math.floor(Date.now()/86400000)%games.length,
+   day,quest,tasks,done,
    lastDay:count(data?.lastDay),bonus:count(data?.bonus),
    recent:Array.isArray(data?.recent)?data.recent.filter(i=>Number.isInteger(i)&&games[i]).slice(0,6):[],
    history:Array.isArray(data?.history)?data.history.filter(r=>Number.isInteger(r?.i)&&games[r.i]&&Number.isSafeInteger(r.at)&&['Win','Loss','Finished'].includes(r.outcome)&&Number.isInteger(r.place)&&Number.isInteger(r.size)).slice(0,30):[],
@@ -2495,9 +2500,21 @@ const playerProfile=(()=>{
   const won=result.roomSize?result.roomPlace===1:result.won
   if(won===true)row.wins++
   if(won===false)row.losses++
-  data.history.unshift({i,at:Date.now(),outcome:won===true?'Win':won===false?'Loss':'Finished',place:result.roomPlace||0,size:result.roomSize||0})
+  const opponent=result.roomSize===2?activeRoom?.opponent:undefined
+  data.history.unshift({i,at:Date.now(),outcome:won===true?'Win':won===false?'Loss':'Finished',place:result.roomPlace||0,size:result.roomSize||0,opponent,score:result.score})
   data.history.length=Math.min(30,data.history.length)
-  if(data.quest===i&&data.lastDay!==data.day){data.lastDay=data.day;data.bonus+=30}
+  if(data.tasks.includes(i)&&!data.done.includes(i)){
+   data.done.push(i);data.bonus+=i===data.quest?30:20
+   if(data.quest===i)data.lastDay=data.day
+  }
+  save(data)
+ }
+ function swap(i){
+  const data=read(),slot=data.tasks.indexOf(i)
+  if(slot<0||data.done.includes(i))return
+  let next=i
+  do{next=(next+1)%games.length}while(data.tasks.includes(next))
+  data.tasks[slot]=next
   save(data)
  }
  function visit(i){
@@ -2556,7 +2573,7 @@ const playerProfile=(()=>{
    document.body.append(panel);panel.showModal()
   }
  }
- return {mount,finish,read,visit}
+ return {mount,finish,read,visit,swap}
 })()
 function home(){
  if(inApp()){try{MiniPlayApp.exit();return}catch{}}
@@ -2583,7 +2600,7 @@ function renderHome(){
  // Number Puzzle and Memory Match follow the Snakes & Ladders and 2048 row.
  cards[gameSlugs['2048']].after(cards[gameSlugs['number-puzzle']],cards[gameSlugs['memory-match']])
  if(typeof mountArcade==='function'&&!inApp()){
-  leaveGame=mountArcade({root:main,games,refresh:renderHome,profile:playerProfile.read(),play,records,local:localAnalytics,savedMatch:climbReadSave,
+  leaveGame=mountArcade({root:main,games,refresh:renderHome,profile:playerProfile.read(),swap:playerProfile.swap,play,records,local:localAnalytics,savedMatch:climbReadSave,
    room:i=>{
     const slug=Object.keys(gameSlugs).find(k=>gameSlugs[k]===i)
     if(!location.hash)history.pushState({gwpGame:slug},'','#'+slug)
@@ -2607,6 +2624,7 @@ async function friends(code=''){
  function start(net){
   stopMusic()
   cleanup?.()
+  if(activeRoom)activeRoom.opponent=net.names.length===2?net.names[1-net.seat]:undefined
   leaveGame=null
   if(id===0)ludo({mode:net.names.length-1,difficulty:1,playerNames:net.names},net)
   else snakesAndLadders(net)

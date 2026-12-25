@@ -2,11 +2,11 @@
 // Browser-only hub. The game engine owns navigation and reports completed rounds.
 /**
  * @typedef {{played:number,wins:number,losses:number}} Round
- * @typedef {{i:number,at:number,place:number,size:number,outcome:string}} MatchEntry
- * @typedef {{rounds:Round[],history:MatchEntry[],recent:number[],day:number,quest:number,bonus:number,lastDay:number}} HubStats
- * @param {{root:HTMLElement,games:[string,unknown,string,...unknown[]][],profile:HubStats,play:(id:number)=>void,room:(id:number)=>void,records:Record<number,number>,savedMatch:(save:unknown)=>unknown,local:boolean,refresh:()=>void}} options
+ * @typedef {{i:number,at:number,place:number,size:number,outcome:string,opponent?:string,score?:number}} MatchEntry
+ * @typedef {{rounds:Round[],history:MatchEntry[],name:string,tasks:number[],done:number[],recent:number[],day:number,quest:number,bonus:number,lastDay:number}} HubStats
+ * @param {{root:HTMLElement,games:[string,unknown,string,...unknown[]][],profile:HubStats,swap:(id:number)=>void,play:(id:number)=>void,room:(id:number)=>void,records:Record<number,number>,savedMatch:(save:unknown)=>unknown,local:boolean,refresh:()=>void}} options
  */
-function mountArcade({root,games,profile,play,room,records,savedMatch,local,refresh}){
+function mountArcade({root,games,profile,play,room,records,savedMatch,local,refresh,swap}){
  const get=s=>/** @type {HTMLElement} */(root.querySelector(s)), all=s=>/** @type {NodeListOf<HTMLElement>} */(root.querySelectorAll(s))
  const key=local?'gwp.test.arcade.':'gwp.arcade.'
  const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(key+k))??f}catch{return f}}
@@ -27,21 +27,22 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  }
  const svg=id=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`
  const titles=['Race all four pawns home.','Chase apples. Dodge your tail.','Merge tiles to reach 2048.','Find every matching pair.','Clear the wall with precision.','Line up three to win.','Flag the mines. Clear the board.','Tap the moment it turns green.','Slide the tiles into order.','Hit targets and build a combo.','Climb to 100 before your rivals.','Clear a path for each arrow.']
- const {rounds,history,recent,bonus,day,quest}=profile
+ const {rounds,history,recent,bonus,day,quest,tasks,done}=profile
  const total=rounds.reduce((n,r)=>n+r.played,0)
  const wins=rounds.reduce((n,r)=>n+r.wins,0)
  const xp=total*10+wins*15+bonus, level=1+Math.floor(xp/100)
- const earned=profile.lastDay===day
  /** @type {[string,number,number][]} */
  const badges=[['First finish',total,1],['Explorer',rounds.filter(r=>r.played).length,5],['Hat trick',wins,3],['Regular',total,25],['All-rounder',rounds.filter(r=>r.played).length,games.length],['Daily hero',bonus/30,5]]
  const cover=i=>`<span aria-hidden="true" class="ax-cover" style="--x:${i%3*50}%;--y:${Math.floor(i/3)*100/3}%"></span>`
- const nav=[['home','Discover'],['games','Games'],['people','Friends'],['cup','Progress'],['user','Profile']]
+ const nav=[['home','Discover'],['games','Games'],['people','Friends'],['cup','Progress']]
  const header=get('header'),card=get('.player-card'),list=get('.list')
  header.classList.add('ax-header')
  header.querySelector('small').remove()
  header.insertAdjacentHTML('beforeend',`<label class="ax-find">${svg('search')}<input type="search" autocomplete="off" placeholder="Search games" aria-label="Search games"></label><button class="ax-theme"></button>${document.fullscreenEnabled?`<button class="ax-full" aria-label="Toggle fullscreen" title="Toggle fullscreen">${svg('expand')}</button>`:''}`)
  card.querySelector('em').textContent='Lv. '+level
  header.append(card)
+ card.title='Profile · Level '+level
+ card.setAttribute('aria-description',card.title)
  const mount=get('[data-gwp-install]')
  const first=mount.previousElementSibling?.matches('.gwp-old-app')?mount.previousElementSibling:mount
  root.insertBefore(first,list)
@@ -53,8 +54,9 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   <div class="ax-actions"><button class="ax-primary">${svg('play')} Play now</button><button class="ax-friend" aria-label="Play with friends">${svg('people')}<span>Play with friends</span></button></div></div>
   <div class="ax-dots">${[0,10,11].map((i,k)=>`<button aria-label="Feature ${games[i][0]}" data-feature="${k}"></button>`).join('')}</div>
  </section>
- <section class="ax-resume"></section>
- <section class="ax-heading"><h2>All games</h2><button class="ax-daily">${svg('bolt')}${earned?'Daily complete':'Daily challenge'} ${svg('next')}</button></section>
+  <section class="ax-resume"><button class="ax-daily"></button></section>
+ <section class="ax-rail ax-social"><h2>Play with friends</h2><div></div></section>
+ <section class="ax-heading"><h2>All games</h2></section>
  <div class="ax-filters" role="group" aria-label="Filter games"></div><div class="ax-empty" role="status" hidden>No games found. Try another name or category.</div>`)
  const previous=read('badges',null)
  const earnedNames=badges.filter(([,n,max])=>n>=max).map(([name])=>name)
@@ -76,7 +78,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   theme.title=v==='dark'?'Use light theme':'Use dark theme'
   theme.setAttribute('aria-label',theme.title)
  }
- applyTheme(read('theme','dark')==='light'?'light':'dark')
+ applyTheme(read('theme','light')==='light'?'light':'dark')
  theme.onclick=()=>{const v=document.documentElement.dataset.hubTheme==='dark'?'light':'dark';write('theme',v);applyTheme(v)}
  if(get('.ax-full'))get('.ax-full').onclick=async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{get('.ax-full').hidden=true}
@@ -87,8 +89,9 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   const i=featured
   get('.ax-hero h2').textContent=games[i][0]
   get('.ax-hero').dataset.featured=String(i)
+  header.classList.toggle('ax-sky',i===0)
   get('.ax-desc').textContent=i===0?'Roll the dice and race your friends home.':titles[i]
-  get('.ax-visual').innerHTML=i?cover(i):'<img alt="" fetchpriority="high" src="./banner.webp">'
+  get('.ax-visual').innerHTML=i?cover(i):'<img alt="" fetchpriority="high" src="./banner.webp"><span class="ax-die" aria-hidden="true">'+['159','19','5','1379','1579','134679'].map(face=>'<i>'+[...face].map(p=>'<b style="grid-area:'+Math.ceil(+p/3)+'/'+((+p-1)%3+1)+'"></b>').join('')+'</i>').join('')+'</span><span class="ax-water"></span><span class="ax-glint"></span>'
   get('.ax-friend').hidden=i===11
   for(const b of all('[data-feature]'))b.setAttribute('aria-pressed',String(+b.dataset.feature===k))
  }
@@ -99,12 +102,13 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  const cards=[...all('.list .card')]
  for(const b of cards){
   const i=+b.dataset.game
-  const [name,,type]=games[i]
+  const [name]=games[i]
   const icon=i===11?b.querySelector('svg'):null
-  b.innerHTML=`${cover(i)}<span class="ax-title">${name}</span><span class="ax-caption">${type}${Number.isFinite(records[i])?' · Best '+records[i]:''}</span><span class="ax-card-note">${titles[i]}</span><span class="ax-play">${svg('play')}</span>`
+  const best=Number.isFinite(records[i])?'Best '+records[i]:''
+  b.innerHTML=`${cover(i)}<span class="ax-title">${name}</span>`+(best?'<small>'+best+'</small>':'')
   if(icon)b.append(icon)
   b.title=titles[i]+' Play now'
-  b.setAttribute('aria-label',name+' · '+titles[i]+' Play now')
+  b.setAttribute('aria-label',name+' · '+titles[i]+' '+best+' Play now')
  }
  const input=/** @type {HTMLInputElement} */(get('.ax-find input'))
  let category='All'
@@ -120,10 +124,10 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
    if(!b.hidden)found++
   }
   for(const b of all('.ax-filters button'))b.setAttribute('aria-pressed',String(category===b.textContent))
-  list.classList.toggle('ax-filtered',category!=='All'||!!search)
   get('.ax-empty').hidden=found>0
   get('.ax-heading h2').textContent=search?found+' results':category==='All'?'All games':category+' games'
-  get('.ax-hero').hidden=!!search
+  get('.ax-hero').hidden=!!search||category!=='All'
+  header.classList.toggle('ax-searching',!!search||category!=='All')
   for(const e of all('.ax-rail,.ax-resume'))e.hidden=!!search||category!=='All'
  }
  for(const b of all('.ax-filters button'))b.onclick=()=>{category=b.textContent;filter()}
@@ -146,15 +150,25 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   b.onclick=action
   return b
  }
- function rail(title,ids,verb,where){
+ function rail(title,ids,verb){
   if(!ids.length)return
   const row=document.createElement('section')
   row.className='ax-rail'
   row.innerHTML=`<h2>${title}</h2><div></div>`
   ids.forEach(i=>row.lastElementChild.append(mini(i,verb(i),()=>play(i))))
-  if(where)where.append(row);else root.insertBefore(row,first)
+  root.insertBefore(row,first)
  }
- rail('Continue playing',saved.slice(0,3),()=> 'Saved game',get('.ax-resume'))
+ for(const i of [0,10])get('.ax-social div').append(mini(i,'',()=>room(i)))
+ const resume=recent.find(i=>saved.includes(i))??saved[0]
+ const quick=get('.ax-resume')
+ const daily=get('.ax-daily')
+ daily.innerHTML=svg('bolt')+'<span>Daily challenge<small>'+done.length+' / 3 complete</small></span>'+svg('next')
+ if(resume!=null)quick.append(mini(resume,'Continue playing',()=>play(resume)))
+ else{
+  const pick=tasks.find(i=>!done.includes(i))??quest
+  quick.append(mini(pick,'Today’s pick',()=>play(pick)))
+ }
+ if(saved.length>1)rail('More saved games',saved.filter(i=>i!==resume),()=> 'Continue playing')
  rail('Recently played',recent.slice(0,3),i=>games[i][2])
  if(rank.length)rail('Popular on this device',rank.slice(0,3).map(r=>r.i),i=>rounds[i].played+' completed')
  const recommended=games.map((_,i)=>i).filter(i=>!recent.slice(0,3).includes(i)).sort((a,b)=>Number(games[b][2]===games[rank[0]?.i]?.[2])-Number(games[a][2]===games[rank[0]?.i]?.[2])||rounds[a].played-rounds[b].played)
@@ -170,22 +184,198 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   return d
  }
  function add(d,html){d.insertAdjacentHTML('beforeend',html)}
+ function action(d,label,run){
+  const b=document.createElement('button')
+  b.className='ax-option';b.textContent=label;b.onclick=run;d.append(b)
+  return b
+ }
+ function challenges(){
+  const d=panel('Daily challenges')
+  add(d,`<progress max="3" value="${done.length}" aria-label="Completed challenges"></progress><p>${done.length} of 3 complete. Finish one round per game. New choices at midnight UTC.</p>`)
+  for(const i of tasks){
+   const completed=done.includes(i)
+   const b=mini(i,(completed?'✓ Earned ':'Play for ')+(i===quest?30:20)+' XP',()=>{d.close();play(i)})
+   d.append(b)
+   if(!completed)action(d,'Swap '+games[i][0],()=>{d.close();swap(i);refresh();get('.ax-daily').click()})
+  }
+  d.showModal()
+ }
+ // Rewards affect only the hub. Boards keep their own settings and artwork.
+ const styles=['Cloud Terrace','Lavender dawn','Golden hour','Festival lights']
+ function decorate(id){
+  root.dataset.terrace=String(id)
+  card.dataset.frame=String(id)
+ }
+ const selected=read('look',0)
+ decorate(Number.isInteger(selected)&&selected>=0&&selected<Math.min(level,styles.length)?selected:0)
+ function collection(){
+  const d=panel('Customise your terrace')
+  add(d,'<p>Unlock a new sky and profile frame with each level. Your games stay the same.</p>')
+  styles.forEach((name,i)=>{
+   const b=action(d,name+(i>=level?' · Level '+(i+1):''),()=>{
+    write('look',i);decorate(i);feature(0);d.close();window.scrollTo(0,0)
+   })
+   b.dataset.look=String(i);b.disabled=i>=level
+   b.setAttribute('aria-pressed',String(root.dataset.terrace===String(i)))
+  })
+  d.showModal()
+ }
+ const scoreGames=[1,2,3,4,7,8,9,11]
+ const valid=n=>Number.isSafeInteger(n)&&n>0
+ const hasScore=i=>valid(records[i])
+ const lower=i=>i===7||i===8
+ const score=(i,n)=>n+(i===7?' ms':i===8?' moves':i===11?' levels':' pts')
+ function shareBest(previous,i){
+  previous.close()
+  const d=panel('Challenge a friend'),url=new URL('./',location.href)
+  url.searchParams.set('beat',i+'-'+records[i])
+  const text=games[i][0]+' · Can you beat '+score(i,records[i])+' on GameWePlay?'
+  add(d,`<h3>${text}</h3><p>Share this personal best. Your name is not included.</p>`)
+  const field=document.createElement('input')
+  field.readOnly=true;field.value=url.href;field.setAttribute('aria-label','Challenge link')
+  field.onclick=()=>field.select();d.append(field)
+  const copy=action(d,'Copy link',async()=>{
+   try{await navigator.clipboard.writeText(url.href);copy.textContent='Copied ✓'}
+   catch{field.select();copy.textContent='Select and copy the link above'}
+  })
+  if(navigator.share)action(d,'Share…',async()=>{
+   try{await navigator.share({text,url:url.href})}catch{}
+  })
+  action(d,'Open WhatsApp',()=>window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url.href),'_blank','noopener,noreferrer'))
+  d.showModal()
+ }
+ const entries=read('scores',[])
+ const scores=Array.isArray(entries)?entries.filter(r=>r&&scoreGames.includes(r.i)&&valid(r.n)&&typeof r.name==='string').slice(0,60):[]
+ function leaderboard(){
+  const d=panel('Friends leaderboard')
+  add(d,'<p>Personal bests and challenge links you saved on this device. Shared scores are unverified.</p>')
+  for(const i of scoreGames){
+   const rows=scores.filter(r=>r.i===i)
+   if(hasScore(i))rows.push({name:'You',n:records[i]})
+   if(!rows.length)continue
+   add(d,'<h3>'+games[i][0]+'</h3>')
+   rows.sort((a,b)=>lower(i)?a.n-b.n:b.n-a.n).forEach((r,k)=>{
+    const b=action(d,(k+1)+'. '+r.name+' · '+score(i,r.n),()=>{d.close();play(i)})
+    b.title='Play '+games[i][0]
+   })
+  }
+  if(scores.length)action(d,'Clear saved friend scores',()=>{
+   if(confirm('Clear shared scores from this device?')){scores.length=0;write('scores',scores);d.close();leaderboard()}
+  })
+  d.showModal()
+ }
+ function incoming(){
+  const url=new URL(location.href),v=url.searchParams.get('beat')
+  if(v===null)return
+  url.searchParams.delete('beat')
+  window.history.replaceState(window.history.state,'',url.href)
+  if(!/^\d{1,2}-\d{1,16}$/.test(v))return
+  const [i,n]=v.split('-').map(Number)
+  if(!scoreGames.includes(i)||!valid(n))return
+  const d=panel('Friend challenge')
+  add(d,`<h3>${games[i][0]} · Beat ${score(i,n)}</h3><p>${lower(i)?'Lower':'Higher'} is better. ${hasScore(i)?'Your best is '+score(i,records[i])+'.':''}</p>`)
+  d.append(mini(i,'Play challenge',()=>{
+   write('target',{i,n,at:Date.now()});d.close();play(i)
+  }))
+  const field=document.createElement('input')
+  field.placeholder='Friend nickname';field.maxLength=24;field.setAttribute('aria-label',field.placeholder);d.append(field)
+  action(d,'Save on my leaderboard',()=>{
+   const name=field.value.trim()
+   if(!name){field.focus();return}
+   const old=scores.find(r=>r.name===name&&r.i===i)
+   if(old)old.n=lower(i)?Math.min(n,old.n):Math.max(n,old.n)
+   else scores.unshift({name,i,n})
+   write('scores',scores.slice(0,60));d.close();leaderboard()
+  })
+  d.showModal()
+ }
+ // A local four-player bracket, played through the existing private rooms.
+ function cup(){
+  const d=panel('Weekly Ludo cup'),week=Math.floor((Date.now()/86400000+3)/7)
+  const state=read('cup',null)
+  add(d,'<p>Host a four-player bracket on this device. Play each match in a private room, then tap the winner here. Resets Monday UTC.</p>')
+  if(state?.week!==week||!Array.isArray(state.names)||state.names.length!==4||!Array.isArray(state.winners)){
+   const fields=Array.from({length:4},(_,k)=>{
+    const f=document.createElement('input')
+    f.placeholder='Player '+(k+1);f.setAttribute('aria-label',f.placeholder);f.maxLength=24
+    if(!k)f.value=card.querySelector('strong').textContent
+    d.append(f);return f
+   })
+   const start=action(d,'Create bracket',()=>{
+    const names=fields.map(f=>f.value.trim())
+    if(names.includes('')||new Set(names).size!==4){start.textContent='Enter four distinct names';return}
+    write('cup',{week,names,winners:[]});d.close();cup()
+   })
+  }else{
+   const {names,winners}=state
+   for(let k=0;k<3;k++){
+    if(k===2&&winners.length<2)break
+    add(d,'<h3>'+(k===2?'Final':'Semi-final '+(k+1))+'</h3>')
+    for(const name of k===2?winners.slice(0,2):names.slice(2*k,2*k+2)){
+     const b=action(d,(winners[k]===name?'🏆 ':'')+name,()=>{
+      winners[k]=name;write('cup',state);d.close();cup()
+     })
+     b.disabled=k!==winners.length
+    }
+   }
+   if(winners.length<3)d.append(mini(0,'Open private room',()=>{d.close();room(0)}))
+   if(winners.length)action(d,'Undo last result',()=>{winners.pop();write('cup',state);d.close();cup()})
+   action(d,'Reset bracket',()=>{if(confirm('Reset this week’s bracket?')){write('cup',null);d.close();cup()}})
+  }
+  d.showModal()
+ }
  function social(){
   const d=panel('Play with friends')
   add(d,'<p>Create a private room or join with a code. Invite friends using a link. Connected players appear in the lobby.</p>')
   for(const i of [0,10])d.append(mini(i,'Create or join room',()=>{d.close();room(i)}))
   add(d,'<h3>Room results</h3>')
-  const matches=history.filter(r=>r.place)
+  const matches=history.filter(r=>r.size>1)
   if(!matches.length)add(d,'<p>Finish a private match to see your placing here.</p>')
-  matches.slice(0,8).forEach(r=>add(d,`<div class="ax-line">${games[r.i][0]}<strong>#${r.place} of ${r.size}</strong></div>`))
+  matches.slice(0,8).forEach(r=>add(d,`<div class="ax-line">${games[r.i][0]}<strong>${r.place?'#'+r.place+' of '+r.size:r.outcome}</strong></div>`))
+  const pairs=matches.filter(r=>r.size===2&&typeof r.opponent==='string')
+  if(pairs.length)add(d,'<h3>Head to head</h3><p>By nickname in your last 30 rounds. Tap to open a rematch room.</p>')
+  for(const name of new Set(pairs.map(r=>r.opponent))){
+   for(const i of [0,10]){
+    const rounds=pairs.filter(r=>r.opponent===name&&r.i===i)
+    if(!rounds.length)continue
+    const wins=rounds.filter(r=>r.place===1).length
+    action(d,games[i][0]+' · You '+wins+' – '+(rounds.length-wins)+' '+name,()=>{d.close();room(i)})
+   }
+  }
+  add(d,'<h3>Challenge a friend</h3>')
+  for(const i of scoreGames)if(hasScore(i))action(d,games[i][0]+' · '+score(i,records[i]),()=>shareBest(d,i))
+  if(!scoreGames.some(hasScore))add(d,'<p>Set a personal best to share a score challenge.</p>')
+  action(d,'Friends leaderboard',()=>{d.close();leaderboard()})
+  action(d,'Weekly Ludo cup',()=>{d.close();cup()})
   d.showModal()
  }
  function progress(){
   const d=panel('Your progress')
   add(d,`<div class="ax-line"><strong>Level ${level}</strong>${xp} XP</div><progress aria-label="Level progress" max="100" value="${xp%100}"></progress>
    <p>10 XP per completed round, plus 15 for a win. ${100-xp%100} XP to the next level.</p>
-   <h3>Daily challenge</h3><p>Complete one round of ${games[quest][0]} today. Resets at midnight UTC.</p>`)
-  d.append(mini(quest,earned?'Completed · 30 XP earned':'Play for 30 bonus XP',()=>{d.close();play(quest)}))
+   <h3>Daily challenges</h3>`)
+  action(d,done.length+' / 3 complete · View challenges',()=>{d.close();challenges()})
+  action(d,'Customise your terrace',()=>{d.close();collection()})
+  const date=new Date(day*86400000),month=date.getUTCMonth(),number=date.getUTCDate()
+  if((month===11&&number>=24)||(month===0&&number<=7)){
+   add(d,'<h3>Festival of lights</h3><p>Complete today’s three challenges to try Festival lights on your homepage. Available 24 December to 7 January.</p>')
+   if(done.length===3)action(d,'Preview festival colours',()=>{decorate(3);feature(0);d.close();window.scrollTo(0,0)})
+  }
+  add(d,'<h3>Personal bests</h3>')
+  const target=read('target',null)
+  if(target&&scoreGames.includes(target.i)&&valid(target.n)){
+   const {i,n,at}=target
+   const result=history.find(r=>r.i===i&&r.at>=at&&Number.isSafeInteger(r.score))
+   let text='Beat '+score(i,n)
+   if(result){
+    const won=lower(i)?result.score<n:result.score>n
+    text=(won?'Challenge won':'Your round')+' · '+score(i,result.score)+' vs '+score(i,n)
+   }
+   d.append(mini(i,text,()=>{d.close();play(i)}))
+   action(d,'Dismiss challenge',()=>{write('target',null);d.close();progress()})
+  }
+  for(const i of scoreGames)if(hasScore(i))d.append(mini(i,'Best '+score(i,records[i])+' · Challenge a friend',()=>shareBest(d,i)))
+  if(!scoreGames.some(hasScore))add(d,'<p>Finish a scored game to set a personal best.</p>')
   add(d,'<h3>Achievements</h3><div class="ax-awards">'+badges.map(([name,n,max])=>`<div data-earned="${n>=max}">${svg('cup')}<b>${name}</b><small>${Math.min(n,max)} / ${max}</small></div>`).join('')+'</div><h3>Personal leaderboard</h3><p>Your most-played games in this browser</p>')
   if(!rank.length)add(d,'<p>Complete a game to start your leaderboard.</p>')
   rank.forEach((r,k)=>add(d,`<div class="ax-line"><span>${k+1}. ${games[r.i][0]}</span><b>${r.played} played</b></div>`))
@@ -195,11 +385,11 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   d.showModal()
  }
  // A long-lived installed tab can cross midnight while the hub is open.
- get('.ax-daily').onclick=()=>{
-  if(Math.floor(Date.now()/86400000)!==day){refresh();return}
-  progress()
+ daily.onclick=()=>{
+  if(Math.floor(Date.now()/86400000)!==day){refresh();get('.ax-daily').click();return}
+  challenges()
  }
- const actions={home:()=>{input.value='';category='All';filter();window.scrollTo(0,0)},games:()=>get('.ax-heading').scrollIntoView({block:'start'}),people:social,cup:progress,user:()=>card.click()}
+ const actions={home:()=>{input.value='';category='All';filter();window.scrollTo(0,0)},games:()=>get('.ax-heading').scrollIntoView({block:'start'}),people:social,cup:progress}
  for(const b of all('[data-view]'))b.onclick=()=>actions[b.dataset.view]()
  const observer=new IntersectionObserver(entries=>{
   for(const entry of entries){
@@ -209,5 +399,6 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  })
  observer.observe(get('.ax-hero'))
  filter()
- return ()=>observer.disconnect()
+ incoming()
+ return ()=>{observer.disconnect();delete root.dataset.terrace}
 }
