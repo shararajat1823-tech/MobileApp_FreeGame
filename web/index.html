@@ -7472,7 +7472,7 @@ function loadDiceBytes(){
   return response.arrayBuffer()
  }).catch(()=>{diceBytes=null;return null})
 }
-const diceVolume=.5
+const diceVolume=.25
 function boardSounds(isMuted,dice=true){
  function unlock(){
   if(isMuted())return

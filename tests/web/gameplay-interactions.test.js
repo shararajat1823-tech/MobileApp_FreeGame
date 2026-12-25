@@ -901,8 +901,8 @@ const server=http.createServer((req,res)=>{
      })
     }
    })
-   assert(Math.abs(peaks.dice/peaks.original-.5)<.04,'Recorded roll plays at half gain')
-   assert(Math.abs(peaks.fallback/peaks.rawFallback-.5)<.04,'Fallback roll plays at half gain')
+   assert(Math.abs(peaks.dice/peaks.original-.25)<.02,'Recorded roll plays at quarter gain')
+   assert(Math.abs(peaks.fallback/peaks.rawFallback-.25)<.02,'Fallback roll plays at quarter gain')
    for(const key of ['ludo','climb','rung'])assert(Math.abs(peaks[key]-.4)<.08,key+' step retains its original level')
    assert(peaks.cue>.09&&peaks.cue<=.14,'Other board cues retain their original level')
    assert.equal(peaks.muted,0)
