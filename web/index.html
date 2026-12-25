@@ -7491,14 +7491,23 @@ function boardSounds(isMuted,dice=true){
     .catch(()=>{boardSounds.rollLoad=null})
   }catch{}
  }
- function note(hz,duration=.09,endHz=hz,delay=0){
+ let stepContext,nextStep=0
+ function note(hz,duration=.09,endHz=hz,delay=0,movement=false){
   if(isMuted())return
   const ctx=gameAudio()
   if(!ctx)return
   try{
-   const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+delay
+   const osc=ctx.createOscillator(),gain=ctx.createGain()
+   let t=ctx.currentTime+delay
+   if(movement){
+    // Reduced motion can queue six squares in a few frames. Separate their attacks.
+    if(stepContext===ctx)t=Math.max(t,nextStep)
+    stepContext=ctx
+    nextStep=t+.025
+   }
    osc.type='triangle';osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(endHz,t+duration)
-   gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(.13,t+.006)
+   // Match the recorded dice peak (~0.398) only for pawn steps and ladder rungs.
+   gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(movement?.4:.13,t+.006)
    gain.gain.exponentialRampToValueAtTime(.001,t+duration)
    osc.connect(gain).connect(ctx.destination);startEffect(osc,t);osc.stop(t+duration)
   }catch{}
@@ -7529,7 +7538,7 @@ function boardSounds(isMuted,dice=true){
   noise.connect(filter).connect(vol).connect(ctx.destination);startEffect(noise)
  }
  if(dice)unlock()
- return {unlock,note,playDiceSound,hiss}
+ return {unlock,note,step:(hz,duration)=>note(hz,duration,hz,0,true),playDiceSound,hiss}
 }
 
 function diceImpacts(ctx){
@@ -7852,7 +7861,7 @@ function snakesAndLadders(net){
  const music=gameMusic('climb',()=>!muted)
  // Sound must never prevent a legal turn from completing.
  const safeSound=name=>(...args)=>{try{sounds[name](...args)}catch{}}
- const unlock=safeSound('unlock'),note=safeSound('note'),hiss=safeSound('hiss'),playDiceSound=safeSound('playDiceSound')
+ const unlock=safeSound('unlock'),note=safeSound('note'),stepSound=safeSound('step'),hiss=safeSound('hiss'),playDiceSound=safeSound('playDiceSound')
  const read=()=>{try{return climbReadSave(JSON.parse(localStorage.getItem(key)))}catch{return null}}
  const saved=net?null:read()
  let solo=saved?.cpu??true,count=saved?.players.length||2
@@ -8120,7 +8129,7 @@ function snakesAndLadders(net){
    await animate(1500,t=>{
     const phase=t*r.steps,rung=Math.floor(phase),rise=Math.sin(Math.PI*(phase-rung))
     const x=r.x+(r.u-r.x)*t,y=r.y+(r.v-r.y)*t-10*rise
-    if(rung!==last){last=rung;note(scaleHz(392,1+Math.round(t*7)),.17)}
+    if(rung!==last){last=rung;stepSound(scaleHz(392,1+Math.round(t*7)),.17)}
     place(s.turn,x,y,1+.09*rise)
     clear()
     if(!fx)return
@@ -8309,7 +8318,7 @@ function snakesAndLadders(net){
      for(let j=start+1;j<=target;j++){
       const from=pawnCenter(Math.max(1,j-1)),to=j===target&&move.route?ladderPosition(j):pawnCenter(j)
       if(j===1)from.x-=46
-      note(scaleHz(392,j-start-1),.085) // G4 up to E5
+      stepSound(scaleHz(392,j-start-1),.085) // G4 up to E5
       if(!await animate(155,t=>place(i,from.x+(to.x-from.x)*t,from.y+(to.y-from.y)*t-24*Math.sin(Math.PI*t))))return
      }
      const route=routes.get(target)
@@ -8519,7 +8528,7 @@ function ludo(match,net){
   audio.innerHTML=icon(muted||needsAudioTap?'mute':'sound')
   audio.setAttribute('aria-label',needsAudioTap?'Resume sound':muted?'Turn on sound':'Mute sound')
  }
- const {unlock,note,playDiceSound}=boardSounds(()=>muted)
+ const {unlock,note,step:stepSound,playDiceSound}=boardSounds(()=>muted)
  const music=gameMusic('ludo',()=>!muted)
  audio.onclick=()=>{
   if(needsAudioTap){prepareLudoAudio();showAudio();note(740);return}
@@ -8940,7 +8949,7 @@ function ludo(match,net){
    const ms=reduced?0:(p===-1?180:stepMs)
    pawn.style.transition='left '+ms+'ms '+timing+',top '+ms+'ms '+timing
    place(pawn,point(players[t],p,i))
-   if(!returning)note(scaleHz(293.66,p-from+1),.07) // F#4 up to D5
+   if(!returning)stepSound(scaleHz(293.66,p-from+1),.07) // F#4 up to D5
    wait(()=>{
     if(p!==to)return step(p+direction)
     pawn.style.transition=''

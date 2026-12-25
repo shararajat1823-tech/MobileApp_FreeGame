@@ -867,6 +867,37 @@ const server=http.createServer((req,res)=>{
     return !activeEffects.size&&await Promise.race([ended,new Promise(r=>setTimeout(()=>r(false),350))])
    })
    assert(muted,'Mute cuts off the recorded roll before its natural end')
+   // Render the actual envelopes without relying on the host's speaker volume.
+   const peaks=await p.evaluate(async()=>{
+    const peak=samples=>samples.reduce((max,x)=>Math.max(max,Math.abs(x)),0)
+    const liveAudio=gameAudio
+    async function render(play,muted=false){
+     const ctx=new OfflineAudioContext(1,48000,48000)
+     gameAudio=()=>ctx
+     try{
+      play(boardSounds(()=>muted,false))
+      return peak((await ctx.startRendering()).getChannelData(0))
+     }finally{gameAudio=liveAudio}
+    }
+    return {
+     dice:peak(boardSounds.rollSound.getChannelData(0)),
+     ludo:await render(s=>s.step(scaleHz(293.66,2),.07)),
+     climb:await render(s=>s.step(392,.085)),
+     rung:await render(s=>s.step(scaleHz(392,1),.17)),
+     cue:await render(s=>s.note(720)),
+     muted:await render(s=>s.step(392,.085),true),
+     rapid:await render(s=>{
+      s.playDiceSound()
+      for(let i=0;i<6;i++)s.step(scaleHz(392,i),.085)
+      s.step(scaleHz(392,1),.17)
+     })
+    }
+   })
+   for(const key of ['ludo','climb','rung'])assert(Math.abs(peaks[key]-peaks.dice)<.08,key+' step should match dice peak')
+   assert(peaks.cue>.09&&peaks.cue<=.14,'Other board cues retain their original level')
+   assert.equal(peaks.muted,0)
+   assert(peaks.rapid>0&&peaks.rapid<1,'A fast six and ladder must not clip')
+   console.log('Board sound peaks',peaks)
    await stuck.close()
    console.log('Stuck iPhone sound is replaced by the next tap')
   }
