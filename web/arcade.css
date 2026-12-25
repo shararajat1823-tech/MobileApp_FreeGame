@@ -4,7 +4,7 @@
  --ax-ease:cubic-bezier(.2,.75,.2,1);--ax-type:system-ui,"Segoe UI",sans-serif;
  --ax-shadow:0 14px 34px #0002;--ax-gap:clamp(12px,1.5vw,20px);--ax-radius:22px
 }
-:root[data-hub-theme=light]{--ax-bg:#fff;--ax-pane:#fff;--ax-raised:#e8ecf7;--ax-ink:#151649;--ax-muted:#515b74;--ax-line:#222e581b;--ax-accent:#6120ba;--ax-active:#e9e0ff;--ax-shadow:0 10px 24px #2826500f}
+:root:not([data-hub-theme=dark]){--ax-bg:#fff;--ax-pane:#fff;--ax-raised:#e8ecf7;--ax-ink:#151649;--ax-muted:#515b74;--ax-line:#222e581b;--ax-accent:#6120ba;--ax-active:#e9e0ff;--ax-shadow:0 10px 24px #2826500f}
 body:has(main>.ax-header){background:var(--ax-bg);color:var(--ax-ink);padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:1260px}
 main:has(>.ax-header){text-align:left;font:600 16px var(--ax-type)}
 main:has(>.ax-header) *,dialog.ax-panel *{box-sizing:border-box}
@@ -187,7 +187,12 @@ main:has(.ax-header) .list .card small{margin:0;color:var(--ax-muted);font:500 1
 .ax-die i:nth-child(5){--turn:rotateY(-90deg)}
 .ax-die i:nth-child(6){--turn:rotateY(180deg)}
 .ax-water,.ax-glint{position:absolute;pointer-events:none}
-.ax-water{left:68%;top:70%;width:7%;height:18%;background:repeating-linear-gradient(175deg,transparent 0 11px,#fffa 12px,transparent 16px);mask-image:radial-gradient(ellipse,black,transparent 70%)}
+.ax-water{left:68%;top:70%;width:7%;height:18%;overflow:hidden;mask-image:radial-gradient(ellipse,black,transparent 70%)}
+/* Slide a prepainted strip through a stationary mask, one full repeat per loop. */
+.ax-water:before{content:"";position:absolute;inset:-64px -12% 0;background:repeating-linear-gradient(transparent 0 11px,#fffa 12px,transparent 16px);transform:skewY(-5deg)}
+@media(pointer:coarse){
+ .ax-nav{background:var(--ax-pane);backdrop-filter:none}
+}
 .ax-glint{top:32%;left:46%;width:3%;aspect-ratio:1;background:white;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
 .ax-resume,.ax-social>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ax-gap)}
 .ax-resume{margin-top:16px}
@@ -253,14 +258,18 @@ main:has(>.ax-header)>.ax-social{order:0}
 }
 @media(max-width:359px){.ax-header .gwp-home-brand{font-size:16px}.ax-header img.gwp-brand-icon{width:24px;height:24px}.ax-social svg{display:none}}
 @media(prefers-reduced-motion:no-preference){
- .ax-visual .ax-die{animation:axRoll 5s ease-in-out infinite}
- .ax-visual .ax-water{animation:axFlow 1.4s linear infinite}
+ .ax-visual .ax-die{animation:axRoll 5s ease-in-out infinite;will-change:transform}
+ .ax-water:before{animation:axFlow 1.4s linear infinite;will-change:transform}
  .ax-visual .ax-glint{animation:axGlow 3.5s infinite}
  .ax-primary{position:relative;overflow:hidden}
  .ax-primary:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff8,transparent 65%);animation:axShine 4s infinite}
  .ax-nav button[aria-current=true]:after{animation:axArrive .24s ease}
- @keyframes axRoll{0%,100%{translate:0 0;transform:rotateZ(-18deg) rotateX(-22deg) rotateY(34deg)}35%{translate:5% -55%;transform:rotateZ(12deg) rotateX(338deg) rotateY(214deg)}65%{translate:-4% 12%;transform:rotateZ(-18deg) rotateX(338deg) rotateY(394deg)}}
- @keyframes axFlow{to{background-position:0 64px}}
- @keyframes axGlow{0%,44%,100%{scale:0}60%{scale:1.5}}
+ @keyframes axRoll{
+  0%,100%{transform:translate3d(0,0,0) rotateZ(-18deg) rotateX(-22deg) rotateY(34deg)}
+  35%{transform:translate3d(5%,-55%,0) rotateZ(12deg) rotateX(338deg) rotateY(214deg)}
+  65%{transform:translate3d(-4%,12%,0) rotateZ(-18deg) rotateX(338deg) rotateY(394deg)}
+ }
+ @keyframes axFlow{from{transform:translate3d(0,0,0) skewY(-5deg)}to{transform:translate3d(0,64px,0) skewY(-5deg)}}
+ @keyframes axGlow{0%,44%,100%{transform:scale(0)}60%{transform:scale(1.5)}}
  @keyframes axShine{0%,60%{transform:translateX(-110%)}95%,100%{transform:translateX(110%)}}
 }

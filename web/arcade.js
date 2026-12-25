@@ -78,8 +78,10 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   theme.title=v==='dark'?'Use light theme':'Use dark theme'
   theme.setAttribute('aria-label',theme.title)
  }
- applyTheme(read('theme','light')==='light'?'light':'dark')
- theme.onclick=()=>{const v=document.documentElement.dataset.hubTheme==='dark'?'light':'dark';write('theme',v);applyTheme(v)}
+ // Start everyone on white once, then remember explicit choices in this version.
+ const themeKey='theme.v2'
+ applyTheme(read(themeKey,'light')==='dark'?'dark':'light')
+ theme.onclick=()=>{const v=document.documentElement.dataset.hubTheme==='dark'?'light':'dark';write(themeKey,v);applyTheme(v)}
  if(get('.ax-full'))get('.ax-full').onclick=async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{get('.ax-full').hidden=true}
  }

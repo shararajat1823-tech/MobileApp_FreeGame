@@ -74,8 +74,11 @@ async function captureArcade(browser,url){
  for(const [width,height] of [[390,844],[820,1060],[1440,960],[320,640],[844,390]]){
   const view=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'})
   await view.route('https://**/*',r=>r.abort())
+  if(width===390)await view.addInitScript(()=>localStorage.setItem('gwp.test.arcade.theme','"dark"'))
   await view.goto(url)
   await view.evaluate(()=>document.fonts.ready)
+  assert.equal(await view.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(255, 255, 255)')
+  assert.equal(await view.locator('.ax-die').evaluate(el=>getComputedStyle(el).animationName),'none')
   const jpg=await view.screenshot({type:'jpeg',quality:69})
   if((process.env.GITHUB_HEAD_REF==='feature/arcade-hub-redesign'||process.env.ARCADE_CAPTURE)&&[390,820,1440].includes(width))for(const chunk of jpg.toString('base64').match(/.{1,3000}/g))console.log('VIEW'+width+' '+chunk)
   console.log('Viewport',width,await view.evaluate(()=>document.documentElement.scrollWidth))
