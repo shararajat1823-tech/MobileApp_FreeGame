@@ -1047,6 +1047,21 @@ const server=http.createServer((req,res)=>{
     assert.deepEqual(await board.locator('time').allTextContents(),['10:00','10:00'])
     await page.locator('#royal .rc-wrap:not([inert])').waitFor({timeout:2500})
     assert.equal(await board.locator('.rc-turn').innerText(),'Your move · White')
+    const checkGlow=async(color,pawns)=>{
+     const state=await board.evaluate(b=>{
+      const width=s=>b.querySelector(s).getBoundingClientRect().width
+      return {lit:[...b.querySelectorAll('.rc-lit')].map(el=>el.getAttribute('aria-label').slice(3)),
+       clocks:[...b.querySelectorAll('.rc-clock')].map(el=>el.classList.contains('active')),
+       pawn:width('[data-square=a2] .rc-man')/width('[data-square=a2]'),
+       rook:width('[data-square=a1] .rc-man')/width('[data-square=a1]'),
+       turn:getComputedStyle(b.querySelector('.rc-turn')).clipPath}
+     })
+     assert.deepEqual(state.lit,Array(pawns).fill(color+' pawn'))
+     assert.deepEqual(state.clocks,[color==='white',color==='black'])
+     assert(Math.abs(state.pawn-.8)<.01 && state.rook===1)
+     assert.notEqual(state.turn,'none')
+    }
+    await checkGlow('white',8)
     assert.deepEqual(await board.locator('.rc-player strong').allTextContents(),['You','Computer'])
     assert.deepEqual(await board.locator('.rc-player small').allTextContents(),['White','Black'])
     assert.deepEqual(await board.locator('.rc-tools button').allTextContents(),['Flip','Hint','Undo','Theme','Menu'])
@@ -1070,6 +1085,11 @@ const server=http.createServer((req,res)=>{
     await board.locator('.rc-impact,.rc-trail').first().waitFor({state:'detached'})
     assert.equal(await board.locator('.rc-taken .rc-man').count(),1)
     assert.equal(await board.locator('[data-square=d5]').getAttribute('aria-label'),'d5 white knight')
+    await checkGlow('black',7)
+    await board.locator('[data-action=flip]').tap()
+    await checkGlow('black',7)
+    await board.locator('[data-action=undo]').tap()
+    await checkGlow('white',8)
    }
    if(name==='snake'){
     assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready')
