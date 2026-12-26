@@ -262,19 +262,17 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
     if(e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}
    },true);
    Object.defineProperty(navigator,'install',{configurable:true,value:undefined});
-   Object.defineProperty(navigator,'share',{configurable:true,value:sessionStorage.noShare?undefined:async data=>{
-    window.shared=data;
-    if(window.cancelShare)throw new DOMException('Cancelled','AbortError');
-   }});
+   Object.defineProperty(navigator,'share',{value:()=>{throw Error('Install guide must not trigger Web Share')}});
    if(sessionStorage.testUA) Object.defineProperty(navigator,'userAgent',{value:sessionStorage.testUA});
    if(sessionStorage.testUA==='iPad desktop mode'){
     Object.defineProperty(navigator,'platform',{value:'MacIntel'});
     Object.defineProperty(navigator,'maxTouchPoints',{value:5});
    }
   });
-  const install=page.getByRole('button',{name:'Install app'});
+  const install=page.getByRole('button',{name:/^Install (app|GameWePlay)$/});
   const hint=page.locator('.gwp-hint');
   const steps=hint.locator('li');
+  const help=hint.locator('.gwp-safari summary');
   async function loadAs(ua,path='/ludo/'){
    await page.evaluate(value=>{sessionStorage.testUA=value},ua);
    await page.goto(base+path,{waitUntil:'domcontentloaded'});
@@ -285,11 +283,13 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    const ipad=id==='iPad desktop mode';
    await loadAs(ipad?id:iphone+id+' Mobile/15E148 Safari/604.1',ipad?'/ludo/':'/');
    await hint.waitFor();
-   assert.deepEqual((await steps.allTextContents()).map(t=>t.trim()),['Share','Add to Home Screen','Add']);
+   assert.deepEqual(await steps.evaluateAll(items=>items.map(li=>li.lastChild.textContent)),['Browser Share','Add to Home Screen','Tap Add']);
+   const toggle=hint.locator(':scope > details > summary');
+   assert.equal(await toggle.innerText(),ipad?'Install on iPad':'Install on iPhone');
    assert.equal(await install.count(),0);
    assert.equal(await page.getByRole('dialog').count(),0);
    assert.equal(await page.getByRole('button',{name:'Got it'}).count(),0);
-   assert(await hint.evaluate(el=>el.scrollWidth<=el.clientWidth && el.offsetHeight<100));
+   assert(await hint.evaluate(el=>el.scrollWidth<=el.clientWidth && el.offsetHeight<270));
    if(!ipad){
     assert.equal(await page.locator('.list .card').count(),slugs.length);
     const hero=await page.locator('.ax-hero').boundingBox();
@@ -297,34 +297,31 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
     const daily=await page.locator('.ax-resume').boundingBox();
     assert(guide.y>=hero.y+hero.height-1 && guide.y+guide.height<=daily.y+1,'Install guide follows the banner');
    }
-   const share=hint.getByRole('button',{name:'Share',exact:true});
-   await share.tap();
-   assert.deepEqual(await page.evaluate(()=>window.shared),{title:'GameWePlay',url:base+'/'});
-   await page.evaluate(()=>{window.cancelShare=true});
-   await share.tap();
-   await hint.locator('details[open]').waitFor();
-   assert.match(await hint.innerText(),/Safari/);
-   await hint.locator('summary').tap();
+   assert.equal(await hint.getByRole('button',{name:'Share'}).count(),0);
+   await toggle.tap();
+   assert(!(await steps.first().isVisible()));
+   await page.evaluate(()=>window.GameWePlayPWA.mount());
+   assert(!(await steps.first().isVisible()));
+   await toggle.tap();
+   await help.tap();
+   assert.match(await hint.innerText(),/Edit Actions/);
+   await help.tap();
   }
   await page.evaluate(()=>{
    Object.defineProperty(navigator,'clipboard',{value:{writeText:async link=>{window.copied=link}}});
   });
-  await hint.locator('summary').tap();
+  await help.tap();
   assert.match(await hint.innerText(),/Edit Actions/);
   await hint.getByRole('button',{name:'Copy link'}).tap();
   assert.equal(await page.evaluate(()=>window.copied),base+'/');
   await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('denied')}});
   await hint.getByRole('button',{name:'Link copied'}).tap();
   assert.equal(await hint.getByRole('textbox').inputValue(),base+'/');
-  await hint.locator('summary').tap();
+  await help.tap();
   assert.equal(await hint.getByRole('textbox').count(),0);
-  await page.evaluate(()=>{sessionStorage.noShare='1'});
-  await loadAs(iphone+'Version/18.6 Mobile/15E148 Safari/604.1','/');
-  await hint.waitFor();
-  assert.equal(await hint.locator('.gwp-share-button').count(),0);
-  assert.match(await hint.innerText(),/Safari/);
-  await page.evaluate(()=>{delete sessionStorage.noShare});
-  console.log('iOS placement, native share calls, cancellation, Safari fallback and copy link passed');
+  await page.evaluate(()=>{Object.defineProperty(navigator,'standalone',{value:true});window.GameWePlayPWA.mount()});
+  assert.equal(await hint.count(),0);
+  console.log('iOS guide, collapse, Safari help, copy fallback and installed mode passed');
 
   const android='Mozilla/5.0 (Android 16) Chrome/143.0 Mobile Safari/537.36';
   for(const [ua,expected] of [
@@ -337,6 +334,8 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    ['Unknown browser',/bookmark/]
   ]){
    await loadAs(ua);
+   assert.equal(await page.locator('.gwp-ios').count(),0);
+   assert.equal(await install.innerText(),ua.includes('Android')?'Install GameWePlay':'Install app');
    await install.click();
    assert.match(await hint.innerText(),expected,ua);
    assert.equal(await page.getByRole('dialog').count(),0);
@@ -346,6 +345,12 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
 
   // A late browser prompt should replace the manual hint and run only on a tap.
   await loadAs(android,'/');
+  await install.waitFor();
+  assert.equal(await page.locator('.gwp-android button').count(),1);
+  assert.equal(await page.locator('.gwp-ios').count(),0);
+  const banner=await page.locator('.ax-hero').boundingBox();
+  const action=await install.boundingBox();
+  assert(action.y>=banner.y+banner.height-1 && action.y+action.height<=(await page.locator('.ax-resume').boundingBox()).y+1);
   await install.tap();
   await hint.waitFor();
   await page.evaluate(()=>{
@@ -398,8 +403,10 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    await page.evaluate(()=>localStorage.removeItem('miniplay.old-app-notice'));
    await loadAs(android,'/');
    await notice.waitFor();
+   assert(await notice.evaluate(el=>el.offsetHeight<58));
+   await notice.locator('summary').tap();
    const text=await notice.innerText();
-   for(const words of [/Switch to the web app/,/MiniPlay/,/Uninstall the old app/,/Tap Install app below/])assert.match(text,words);
+   for(const words of [/Switch to the web app/,/MiniPlay/,/Uninstall the old app/,/Tap Install GameWePlay below/])assert.match(text,words);
    assert.equal(await page.locator('a[href*=".apk"], a[href*="releases/download"]').count(),0);
    // Straight above the install card it points to, outside the game grid.
    assert(await notice.evaluate(el=>el.nextElementSibling.matches('[data-gwp-install]')));
@@ -413,6 +420,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    await install.waitFor({state:'hidden'});
    await loadAs(android,'/snake/');
    await notice.waitFor();
+   await notice.locator('summary').tap();
    await notice.getByRole('button',{name:'Done'}).tap();
    await notice.waitFor({state:'detached'});
    await loadAs(android,'/');

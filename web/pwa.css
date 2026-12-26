@@ -22,10 +22,9 @@
 .gwp-hint ol {display:flex;align-items:center;justify-content:space-between;gap:6px;list-style:none;margin:9px 0 0;padding:0;color:#eeebff;font-size:14px;font-weight:650}
 .gwp-hint li {display:flex;align-items:center;gap:4px;min-width:0}
 .gwp-hint li+li::before {content:"";width:8px;height:8px;flex:none;margin-right:6px;border:solid #ae91ff;border-width:2px 2px 0 0;transform:rotate(45deg)}
-.gwp-share {flex:none;width:21px;height:21px;fill:none;stroke:#c8b3ff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.gwp-hint summary {position:absolute;right:1px;top:0;width:44px;height:44px;display:grid;place-items:center;list-style:none;cursor:pointer;border-radius:14px}
+.gwp-hint:not(.gwp-ios) summary {position:absolute;right:1px;top:0;width:44px;height:44px;display:grid;place-items:center;list-style:none;cursor:pointer;border-radius:14px}
 .gwp-hint summary::-webkit-details-marker {display:none}
-.gwp-hint summary span {background:#393262;color:#d8caff;text-align:center;border-radius:50%;width:23px;font:700 14px/23px system-ui}
+.gwp-hint:not(.gwp-ios) summary span {background:#393262;color:#d8caff;text-align:center;border-radius:50%;width:23px;font:700 14px/23px system-ui}
 .gwp-hint p {min-height:0;margin:10px 0 8px;color:#d6d4ee;font:400 14px/1.4 system-ui}
 .gwp-hint button {background:#393262;color:white;width:100%}
 .gwp-hint input {box-sizing:border-box;width:100%;padding:10px;border-radius:10px;border:1px solid #8b73cc;color:white;background:#101024;font-size:16px;-webkit-user-select:text;user-select:text}
@@ -34,31 +33,92 @@
  .gwp-hint ol{font-size:12px;gap:4px}.gwp-hint li+li::before{width:6px;height:6px;margin-right:3px}
 }
 
-.gwp-hint.gwp-ios ol{margin-top:5px}
-.gwp-ios .gwp-share-button{width:auto;padding:8px 10px;background:#ffdb38;color:#24105d}
-.gwp-ios .gwp-share-button svg{stroke:currentColor}
-.gwp-ios li:first-child,.gwp-ios li:last-child{flex:none}
+/* Mobile install controls. The pictures describe browser actions, not page buttons. */
+.gwp-android:not(.gwp-hint){padding:0;border:none;background:none}
+.gwp-android:not(.gwp-hint) button,.gwp-ios button{
+ width:100%;gap:10px;color:white;background:linear-gradient(115deg,#8741ef,#5616c3);
+ box-shadow:inset 0 1px 0 #ffffff55,0 4px 10px #5126be26;font-size:16px;border-radius:15px
+}
+.gwp-android:not(.gwp-hint) img,.gwp-ios summary img{width:30px;height:30px;border-radius:8px}
+.gwp-hint.gwp-ios{
+ --ink:var(--ax-ink,#111439);--lilac:var(--ax-active,#eee8ff);
+ box-sizing:border-box;padding:6px 10px;background:var(--ax-pane,white);color:var(--ink);
+ border:1px solid #9fc7edaa;box-shadow:0 3px 10px #304e9220,inset 0 0 0 1px #8ec3ff2e
+}
+.gwp-ios summary{
+ display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;
+ font-size:clamp(16px,4.6vw,19px);font-weight:800;letter-spacing:-.025em;border-radius:11px
+}
+.gwp-ios summary:focus-visible,.gwp-ios button:focus-visible,.gwp-android button:focus-visible{outline-color:#9072ec}
+.gwp-ios summary::after{
+ content:"";margin-left:auto;width:32px;height:32px;border-radius:50%;flex:none;
+ background:var(--lilac) center/18px no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%237d5cda' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ transition:transform .25s
+}
+.gwp-ios details[open]>summary::after{transform:rotate(180deg)}
+.gwp-ios ol{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:5%;align-items:start;margin:14px 0 9px;counter-reset:step;color:inherit}
+.gwp-ios li{
+ position:relative;display:block;text-align:center;counter-increment:step;
+ font:750 clamp(11px,3.4vw,15px)/1.17 system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance
+}
+.gwp-ios li::after{
+ content:counter(step);position:absolute;left:-2px;top:-10px;width:23px;height:23px;
+ border:2px solid var(--ax-pane,white);border-radius:50%;color:white;
+ font:750 13px/23px system-ui;background:linear-gradient(150deg,#a13cff,#5410bc);box-sizing:content-box
+}
+.gwp-ios li+li::before{position:absolute;right:107%;top:clamp(26px,9vw,47px);margin:0;border-width:3px 3px 0 0}
+.gwp-ios li div{
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;
+ overflow:hidden;height:clamp(66px,21vw,106px);margin-bottom:6px;border-radius:14px;
+ font:700 clamp(9px,2.6vw,12px)/1.1 system-ui;letter-spacing:0
+}
+.gwp-ios .gwp-browser{
+ flex-direction:row;justify-content:flex-start;padding-left:7%;color:white;
+ background:linear-gradient(155deg,#40424a,#191921);box-shadow:inset 0 11px #eaedfa,inset 0 -8px #eaedfa
+}
+.gwp-browser svg:first-child{flex:none;width:22%;height:auto;fill:none;stroke:white;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;padding:4%;border:2px solid #ffde36;border-radius:50%;box-sizing:content-box}
+.gwp-browser svg:last-child{flex:1;min-width:0;margin-right:4%}
+.gwp-add{background:linear-gradient(#d2d8eb 16%,#f5f6fc 16%,#e2e5f3)}
+.gwp-add span{display:grid;place-items:center;width:48%;aspect-ratio:1;border-radius:27%;color:#151832;background:white;box-shadow:0 4px 10px #161c491f;font:400 clamp(28px,8vw,44px)/1 system-ui}
+.gwp-screen{color:white;text-shadow:0 1px 3px #174c9f;background:radial-gradient(ellipse at 100% 20%,#fff9,transparent 40%),linear-gradient(145deg,#62cfff,#297bd7 80%)}
+.gwp-ios .gwp-screen img{width:48%;height:auto;border-radius:24%;box-shadow:0 3px 8px #182a6933}
+.gwp-safari{margin:0 0 4px}
+.gwp-safari summary{background:var(--lilac);padding:0 8px;font-size:clamp(12px,3.45vw,15px)}
+.gwp-safari summary::after{transform:rotate(-90deg)}
+.gwp-safari summary span{width:25px;height:25px;border-radius:50%;background:linear-gradient(130deg,#55dafa,#035fea);border:2px solid white;box-shadow:0 1px 4px #34357833}
+.gwp-safari summary span::before{content:"";display:block;width:100%;height:100%;clip-path:polygon(85% 10%,60% 59%,12% 90%,40% 40%);background:linear-gradient(45deg,white 50%,#ff3937 50%)}
+.gwp-safari p{color:inherit;margin-inline:4px}
+.gwp-safari input{margin-top:8px}
+@media(prefers-reduced-motion:no-preference){
+ .gwp-ios details[open]>ol li,.gwp-safari[open] p{animation:gwp-in .32s ease-out backwards}
+ .gwp-ios li:nth-child(2){animation-delay:.09s}
+ .gwp-ios li:nth-child(3){animation-delay:.18s}
+ .gwp-browser svg:first-child{animation:gwp-pulse 1.6s ease-in-out 3}
+}
+@keyframes gwp-in{from{opacity:0;transform:translateY(6px)}}
+@keyframes gwp-pulse{50%{box-shadow:0 0 0 4px #ffde3655;transform:scale(1.05)}}
 
 /* Notice asking Android visitors to swap the downloaded app for the web app (see pwa.js). */
 .gwp-old-app {
-  display:block; box-sizing:border-box; max-width:720px; margin:8px auto 14px; padding:14px;
-  text-align:left; border:1px solid #ffb44f80; border-radius:18px;
-  background:linear-gradient(120deg,#3b2812,#1c1a31); color:#fff8ec;
+  display:block; box-sizing:border-box; width:100%; max-width:570px; margin:8px auto 0; padding:0 12px;
+  text-align:left; border-radius:14px;
+  background:var(--ax-raised,#edf0fc);color:var(--ax-ink,#19173c);
   font:500 14px/1.4 system-ui,sans-serif; letter-spacing:0;
 }
-.gwp-old-app strong { display:block; font-size:15px; font-weight:750; }
-.gwp-old-app p { margin:6px 0 0; color:#f4e9d6; }
+.gwp-old-app summary { padding:13px 0; font:700 clamp(12px,3.3vw,14px)/1.5 system-ui; cursor:pointer; }
+.gwp-old-app details[open]{padding-bottom:12px}
+.gwp-old-app p { margin:0; color:inherit; }
 .gwp-old-app ol { margin:8px 0 0; padding-left:22px; font-weight:650; }
 .gwp-old-app li + li { margin-top:2px; }
 .gwp-old-app-foot { display:flex; align-items:center; gap:12px; margin-top:10px; }
-.gwp-old-app-foot small { flex:1; min-width:0; color:#dccfb9; font:400 12px/1.4 system-ui,sans-serif; }
+.gwp-old-app-foot small { flex:1; min-width:0; color:var(--ax-muted,#515b74); font:400 12px/1.4 system-ui,sans-serif; }
 .gwp-old-app-foot button {
   flex:none; box-sizing:border-box; min-height:44px; padding:10px 18px; border-radius:12px;
-  border:1px solid #ffffff4d; background:transparent; color:#fff8ec;
+  border:0; background:#6629c9; color:white;
   font:750 14px/1.3 system-ui,sans-serif; cursor:pointer;
 }
-.gwp-old-app-foot button:focus-visible { outline:3px solid #fff; outline-offset:3px; }
-@media(max-width:350px){ .gwp-old-app{padding:12px} }
+.gwp-old-app-foot button:focus-visible { outline:3px solid #9072ec; outline-offset:3px; }
+
 
 /* Consistent brand identity; limited to the website hub and landing-page headers. */
 .gwp-brand {display:inline-flex;align-items:center;gap:9px;min-width:0;white-space:nowrap;line-height:1.2}

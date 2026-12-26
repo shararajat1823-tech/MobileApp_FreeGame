@@ -164,8 +164,9 @@ dialog.player-panel .ax-more{width:100%;margin-top:12px}
    The catalog remains the last DOM child for the Android install flow. */
 main:has(>.ax-header){display:flex;flex-direction:column}
 main:has(>.ax-header)>:is(.ax-rail,.gwp-old-app,[data-gwp-install]){order:1}
-main:has(>.ax-header)>[data-gwp-install]:has(.gwp-ios){order:0;margin-top:0}
-main:has(>.ax-header) .gwp-ios{margin-bottom:0}
+main:has(>.ax-header)>[data-gwp-install]:has(.gwp-ios,.gwp-android),
+main:has(>.ax-header)>.gwp-old-app:has(+ [data-gwp-install] .gwp-android){order:0;margin-top:0}
+main:has(>.ax-header) :is(.gwp-ios,.gwp-android){margin-bottom:4px}
 main:has(>.ax-header)>[data-gwp-install]:has(.gwp-update button),main:has(>.ax-header)>.gwp-old-app:has(+ [data-gwp-install] .gwp-update button){order:0}
 main:has(>.ax-header)>*{min-width:0}
 main:has(>.ax-header)>.ax-filters{max-width:100%;margin-inline:0}

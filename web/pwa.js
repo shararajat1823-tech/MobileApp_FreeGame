@@ -148,17 +148,12 @@
   const isInstalled = () => mode.matches || navigator.standalone === true || installedThisSession;
   const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = () => /Android/i.test(navigator.userAgent);
 
   // Only use the browser name for menu labels. Prefer a real install prompt when offered.
   function installSteps() {
     const ua = navigator.userAgent;
-    if (isIOS()) {
-      const share = '<svg class="gwp-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg> Share';
-      return [typeof navigator.share === 'function'
-        ? '<button type="button" class="gwp-share-button">'+share+'</button>'
-        : 'Safari '+share, 'Add to Home Screen', 'Add'];
-    }
-    if (/Android/i.test(ua)) {
+    if (isAndroid()) {
       const chrome = /Chrome\//.test(ua) && !/EdgA|SamsungBrowser|OPR|; wv/.test(ua);
       return chrome ? ['Menu', 'Install and create shortcut', 'Install'] : ['Menu', 'Add to Home screen', 'Add'];
     }
@@ -171,32 +166,39 @@
     return ['Browser menu', 'Install app or bookmark'];
   }
 
-  function showHint(card) {
-    const ios = isIOS();
-    const tip = ios
-      ? 'Missing Add to Home Screen? Open GameWePlay in Safari and tap Share in the toolbar or page menu. Check Edit Actions if needed. Turn on Open as Web App if shown, then tap Add.'
-      : 'Look for Install app or Add to Home screen in the menu. If unavailable, try another browser.';
+  // Illustrate the browser toolbar. Web Share opens a different menu on iOS.
+  function iosGuide(help) {
+    const device = /iPhone|iPod/.test(navigator.userAgent) ? 'iPhone' : 'iPad';
+    return `<details open>
+      <summary><img alt="" width="30" height="30">Install on ${device}</summary>
+      <ol aria-label="Installation steps">
+        <li><div class="gwp-browser" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg>
+          <svg viewBox="0 0 100 30"><rect width="100" height="30" rx="15" fill="#61636a"/><text x="50" y="19" text-anchor="middle" font-size="10" fill="white">gameweplay.com</text></svg></div>Browser Share</li>
+        <li><div class="gwp-add" aria-hidden="true"><span>+</span></div>Add to Home Screen</li>
+        <li><div class="gwp-screen" aria-hidden="true"><img src="${icon}" alt="">GameWePlay</div>Tap Add</li>
+      </ol>
+      <details class="gwp-safari">
+        <summary><span aria-hidden="true"></span>Option missing? Try Safari</summary>
+        <p>Copy the link and paste it into Safari. Tap Share in the toolbar or page menu, then Add to Home Screen. If it’s missing, scroll down to Edit Actions. Turn on Open as Web App if shown, then tap Add.</p>
+        ${help}
+      </details>
+    </details>`;
+  }
+
+  function showHint(card, ios) {
+    const copyLink = `<button type="button" aria-live="polite">Copy link</button>
+      <input hidden readonly aria-label="GameWePlay link">`;
     card.classList.add('gwp-hint');
     if (ios) card.classList.add('gwp-ios');
-    card.innerHTML = `<div class="gwp-title"><img alt="" width="26" height="26">Install GameWePlay</div>
+    card.innerHTML = ios ? iosGuide(copyLink) : `<div class="gwp-title"><img alt="" width="26" height="26">Install GameWePlay</div>
       <ol aria-label="Installation steps">${installSteps().map(step=>'<li>'+step+'</li>').join('')}</ol>
       <details>
         <summary aria-label="Installation help"><span aria-hidden="true">?</span></summary>
-        <p>${tip}</p>
-        <button type="button" aria-live="polite">Copy link</button>
-        <input hidden readonly aria-label="GameWePlay link">
+        <p>Look for Install app or Add to Home screen in the menu. If unavailable, try another browser.</p>
+        ${copyLink}
       </details>`;
-    const help = card.querySelector('details');
-    const share = card.querySelector('.gwp-share-button');
-    if (share) share.onclick = async () => {
-      try {
-        await navigator.share({title:'GameWePlay', url:base.href});
-      } catch {
-        // Cancelling the native sheet is also how players return if the action is missing.
-        help.open = true;
-      }
-    };
-    const copy = help.querySelector('button');
+    const copy = card.querySelector('button');
     copy.onclick = async () => {
       try {
         await navigator.clipboard.writeText(base.href);
@@ -220,7 +222,7 @@
   const oldAppKey = 'miniplay.old-app-notice';
   function wantsOldAppNotice() {
     if (/[?&]app-notice(?:[=&]|$)/.test(location.search)) return true;
-    if (!/Android/i.test(navigator.userAgent) || isInstalled() || Date.now() >= Date.UTC(2027, 3, 1)) return false;
+    if (!isAndroid() || isInstalled() || Date.now() >= Date.UTC(2027, 3, 1)) return false;
     try { return !localStorage.getItem(oldAppKey); } catch { return true; }
   }
 
@@ -234,11 +236,10 @@
       const note = document.createElement('section');
       note.className = 'gwp-old-app';
       note.setAttribute('aria-label', 'Switch to the GameWePlay web app');
-      note.innerHTML = '<strong>Have the downloaded Android app? Switch to the web app</strong>' +
-        '<p>That app (called MiniPlay on most phones) doesn\'t update itself, so it misses new games and fixes. ' +
-        'The web app has every game, works offline and always stays up to date.</p>' +
-        '<ol><li>Uninstall the old app.</li><li>Tap Install app below.</li></ol>' +
-        '<div class="gwp-old-app-foot"><small>Scores saved in the old app don\'t carry over.</small><button type="button">Done</button></div>';
+      note.innerHTML = '<details><summary>Have MiniPlay? Switch to the web app</summary>' +
+        '<p>The downloaded app can’t update itself. The web app updates automatically.</p>' +
+        '<ol><li>Uninstall the old app.</li><li>Tap Install GameWePlay below.</li></ol>' +
+        '<div class="gwp-old-app-foot"><small>Scores saved in the old app don\'t carry over.</small><button type="button">Done</button></div></details>';
       note.querySelector('button').addEventListener('click', () => {
         try { localStorage.setItem(oldAppKey, String(Date.now())); } catch {}
         document.querySelectorAll('.gwp-old-app').forEach(el => el.remove());
@@ -251,8 +252,8 @@
   }
 
   function mount() {
-    // On iPhone and iPad the Share menu is the first step, so show it immediately.
-    const hint = manual || (isIOS() && !deferredPrompt && typeof navigator.install !== 'function');
+    const ios = isIOS();
+    const hint = ios || manual;
     document.querySelectorAll('[data-gwp-install]').forEach(slot => {
       const status = updateReady || isInstalled();
       slot.hidden = status && !('serviceWorker' in navigator && window.isSecureContext);
@@ -271,15 +272,19 @@
       if (status) {
         updateCard(card);
       } else if (hint) {
-        showHint(card);
+        showHint(card, ios);
       } else {
-        card.innerHTML = '<img alt="" width="44" height="44"><div class="gwp-copy"><strong>GameWePlay app</strong><small>All your games, one tap away.</small></div><button type="button">Install app</button>';
+        card.innerHTML = isAndroid()
+          ? '<button type="button"><img alt="" width="30" height="30">Install GameWePlay</button>'
+          : '<img alt="" width="44" height="44"><div class="gwp-copy"><strong>GameWePlay app</strong><small>All your games, one tap away.</small></div><button type="button">Install app</button>';
         card.querySelector('button').addEventListener('click', install);
       }
       card.querySelector('img').src = icon;
       slot.replaceChildren(card);
-      if (card.classList.contains('gwp-ios')) {
-        slot.parentElement.querySelector(':scope > .ax-hero')?.after(slot);
+      if (!status && (ios || isAndroid())) {
+        if (!ios) card.classList.add('gwp-android');
+        const hero = slot.parentElement.querySelector(':scope > .ax-hero');
+        if (hero && !slot.previousElementSibling?.matches('.gwp-old-app')) hero.after(slot);
       }
       // Keep available updates easy to find, even with a long game catalog.
       if (updateReady && slot.parentElement?.querySelector(':scope > .ax-header')) {
