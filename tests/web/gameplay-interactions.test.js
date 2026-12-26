@@ -398,6 +398,8 @@ const server=http.createServer((req,res)=>{
   await prize.waitFor({timeout:3000})
   assert.equal(await arrow.locator('dialog .ae-lives use:not(.lost)').count(),3)
   assert.equal(await prize.evaluate(el=>el.getAnimations({subtree:true}).length),0,'Reduced motion uses a still trophy')
+  assert.equal(await prize.locator('#ae-gold').count(),1)
+  assert.equal(await arrow.locator('.ae-confetti').count(),0)
   if(webAudio)await page.waitForFunction(()=>tracks.some(t=>t.id==='arrows'&&t.seconds===2))
   await arrow.getByRole('button',{name:'Choose level',exact:true}).tap()
   await arrow.getByText('Back to game').tap()
@@ -459,7 +461,16 @@ const server=http.createServer((req,res)=>{
   assert.equal(await arrow.locator('dialog .ae-lives use:not(.lost)').count(),1)
   assert.equal(await prize.locator('svg').evaluate(el=>el.getAnimations()[0].effect.getTiming().duration),2000)
   const confetti=arrow.locator('dialog .ae-confetti')
-  assert(await confetti.locator('i').count()>0)
+  assert.equal(await confetti.locator('i').count(),94)
+  // A registered numeric --time used to turn the shower into 94 zero-duration animations.
+  assert(await confetti.locator('i').evaluateAll(bits=>bits.every(bit=>
+   bit.getAnimations().some(a=>a.animationName==='ae-shower'&&a.effect.getTiming().duration>=1200))))
+  assert(await confetti.evaluate(layer=>[...layer.querySelectorAll('i')].some(bit=>{
+   const a=bit.getAnimations()[0],{duration,delay}=a.effect.getTiming()
+   a.currentTime=delay+duration/2
+   const rect=bit.getBoundingClientRect()
+   return rect.top>0&&rect.bottom<innerHeight&&rect.left>0&&rect.right<innerWidth&&Number(getComputedStyle(bit).opacity)>0
+  })))
   assert.equal(await confetti.locator('strong').textContent(),'Amazing!')
   assert.deepEqual(await confetti.boundingBox(),{x:0,y:0,width:568,height:320})
   assert.equal(await confetti.evaluate(el=>getComputedStyle(el).pointerEvents),'none')
@@ -949,6 +960,21 @@ const server=http.createServer((req,res)=>{
    [9,'tap','#tc .go'],[10,'climb','#climb .play'],[11,'arrow','#arrows .ae-play'],
    [12,'chess','#royal .rc-lobby [data-action=start]']
   ]
+  // Arrow Escape and Chess are checked on real wins. Exercise each other game's
+  // particle renderer without requiring a score record or a completed campaign.
+  for(const [,name] of starts){
+   if(name==='arrow'||name==='chess')continue
+   assert(await page.evaluate(id=>{
+    const host=document.createElement('div')
+    host.innerHTML='<div class="winner-pawn" style="height:240px"></div>'
+    document.body.append(host)
+    try{
+     const fx=winEffect(id,host)
+     return fx.clientWidth>0&&fx.clientHeight>0&&fx.getAnimations({subtree:true}).some(a=>
+      a.effect.getTiming().duration>0&&new Set(a.effect.getKeyframes().map(k=>k.transform)).size>1)
+    }finally{host.remove()}
+   },name),name+' victory effect must move')
+  }
   // Every opener plays as its game opens. Games with a start screen show it afterwards, and Start goes straight in.
   for(const [i,name,start] of starts){
    await page.evaluate(i=>{localStorage.clear();tracks.length=0;play(i)},i)
@@ -1099,6 +1125,20 @@ const server=http.createServer((req,res)=>{
     await board.locator('[data-action=undo]').tap()
     assert.equal(await captures.count(),0)
     await checkGlow('white',8)
+    await board.evaluate(b=>{
+     for(let i=0;i<2;i++)b.querySelector('[data-action=undo]').click()
+     for(const sq of ['f2','f3','e7','e5','g2','g4','d8','h4'])b.querySelector('[data-square='+sq+']').click()
+    })
+    await board.locator('.fallen').waitFor()
+    const win=page.locator('#royal dialog.win[open]')
+    await win.waitFor({timeout:3000})
+    assert(await win.locator('.rc-hero .win-fx').evaluate(layer=>layer.clientHeight>0&&layer.getAnimations({subtree:true}).length>0))
+    assert.match(await win.locator('.rc-bust i.black').evaluate(el=>getComputedStyle(el).backgroundImage),/chess-avatars/)
+    assert.equal(await win.locator('.rc-bust i').evaluate(el=>getComputedStyle(el,'::after').animationName),'rc-crown')
+    assert.equal(await win.locator('.rc-flakes i').count(),24)
+    assert.equal(await win.locator('.rc-stats span').first().evaluate(el=>getComputedStyle(el).animationName),'rc-rise')
+    await win.locator('[data-action=close]').tap()
+    await win.waitFor({state:'hidden'})
    }
    if(name==='snake'){
     assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready')
