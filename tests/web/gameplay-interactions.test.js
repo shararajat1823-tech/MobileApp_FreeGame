@@ -306,6 +306,7 @@ const server=http.createServer((req,res)=>{
   const opening=page.locator('#gwp-intro[open]')
   assert.equal(await opening.count(),0,'Reduced motion keeps the intro tune without adding a wait')
   const arrow=page.locator('#arrows')
+  assert.equal(await arrow.locator('.ae-racers,.ae-duel-hearts,.ae-vs').count(),0,'Solo keeps the original board and controls')
   assert(await arrow.locator('h1 .ae-logo').isVisible())
   assert.equal(await arrow.locator('.ae-corner,.ae-waves,.ae-dock').count(),0,'Decorative chrome is removed')
   assert.equal(await arrow.locator('.ae-progress').getAttribute('aria-valuenow'),'0')

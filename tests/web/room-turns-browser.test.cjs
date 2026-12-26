@@ -211,8 +211,21 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
     await p.locator('.ae-countdown').waitFor({state:'detached'})
    }
    const [host,guest]=pages
-   // A bounce locks only that blocked arrow. Other taps and the score respond immediately.
-   const score=await guest.locator('#arrows canvas').evaluate(c=>{
+   for(const [i,p] of pages.entries()){
+    await p.locator('.ae-msg',{hasText:i?'your red':'your black'}).waitFor()
+    assert.deepEqual(await p.locator('.ae-tally small').allTextContents(),['/ 4','/ 4'])
+    assert.deepEqual(await p.locator('.ae-racers bdi').allTextContents(),i?['Rival','You']:['You','Rival'])
+    // Inspect the actual pixels at the midpoint of each arrow's first segment.
+    const inks=await p.locator('#arrows canvas').evaluate(c=>{
+     const b=arrowBoard(3),ctx=c.getContext('2d'),matrix=ctx.getTransform()
+     return b.paths.map(([a,z])=>{
+      const pt=new DOMPoint((a%b.pitch+z%b.pitch-1)/2,(Math.floor(a/b.pitch)+Math.floor(z/b.pitch)-1)/2).matrixTransform(matrix)
+      return Array.from(ctx.getImageData(pt.x,pt.y,1,1).data.slice(0,3))
+     })
+    })
+    assert.deepEqual(inks,Array.from({length:8},(_,k)=>k%2?[238,50,78]:[19,22,33]))
+   }
+   const taps=(p,ids)=>p.locator('#arrows canvas').evaluate((c,ids)=>{
     const b=arrowBoard(3)
     const rect=c.getBoundingClientRect(),matrix=c.getContext('2d').getTransform()
     function hit(id){
@@ -223,19 +236,34 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
      }))
     }
     c.setPointerCapture=()=>{}
-    try{
-     const blocked=b.paths.findIndex((_,i)=>arrowBlocker(b,i)>=0)
-     hit(blocked);hit(blocked)
-     for(let n=0;n<2;n++){
-      const id=arrowHint(b);hit(id);arrowRemove(b,id)
-     }
-    }finally{delete c.setPointerCapture}
-    return document.querySelector('.ae-racers .local span').textContent
-   })
-   assert.match(score,/^2\/8 +♥2$/)
-   await host.locator('.ae-racers>div').nth(1).getByText(score).waitFor()
+    try{ids.forEach(hit)}finally{delete c.setPointerCapture}
+    const local=document.querySelector('.ae-racers .local')
+    return [local.querySelector('strong').textContent,local.querySelectorAll('use:not(.lost)').length]
+   },ids)
+   // Wrong colours are harmless. Duplicate hits on a bounce cost one heart.
+   assert.deepEqual(await taps(host,[1,5]),['0',3])
+   assert.deepEqual(await taps(guest,[0,5,5,1,3]),['2',2])
+   await host.locator('.ae-racers>div').nth(1).locator('strong',{hasText:'2'}).waitFor()
+   assert.equal(await host.locator('.ae-duel-hearts .lost').count(),1)
+   // Host's 0 frees red 5 and 7. The guest wins without waiting for flight frames.
+   assert.deepEqual(await taps(host,[0,2]),['2',3])
+   await guest.locator('.ae-racers>div').first().locator('strong',{hasText:'2'}).waitFor()
+   assert.deepEqual(await taps(guest,[5,7]),['4',2])
+   for(const p of pages){
+    await p.locator('.ae-places>div').first().getByText('4 / 4',{exact:false}).waitFor()
+    assert.equal(await p.locator('.ae-places bdi').first().innerText(),p===guest?'You':'Rae')
+    assert.match(await p.locator('.ae-places>div').last().innerText(),/2 \/ 4/)
+    await p.getByRole('button',{name:'Rematch'}).click()
+   }
+   for(const p of pages){
+    await p.locator('.levels',{hasText:'Level 4'}).waitFor()
+    assert.deepEqual(await p.locator('.ae-tally small').allTextContents(),['/ 4','/ 5'])
+    await p.locator('.ae-countdown').waitFor({state:'detached'})
+   }
+   await leave(guest,'#arrows')
+   await host.locator('.ae-win .ae-prize').waitFor()
    await closeAll(contexts)
-   console.log('Arrow duel: shared level selection, immediate taps and duplicate bounce protection passed')
+   console.log('Arrow duel: shared colours, ownership, rapid taps, hearts, win, odd rematch and leave passed')
   }
   // ---- Nobody rolls: the host's clock passes each turn, the same way on both boards ----
   {
