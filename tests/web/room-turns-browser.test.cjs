@@ -255,13 +255,13 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
    }
    for(const p of pages){
     await p.locator('.levels',{hasText:'Level 4'}).waitFor()
-    assert.deepEqual(await p.locator('.ae-tally small').allTextContents(),['/ 4','/ 5'])
+    assert.deepEqual(await p.locator('.ae-tally small').allTextContents(),['/ 4','/ 4'])
     await p.locator('.ae-countdown').waitFor({state:'detached'})
    }
    await leave(guest,'#arrows')
    await host.locator('.ae-win .ae-prize').waitFor()
    await closeAll(contexts)
-   console.log('Arrow duel: shared colours, ownership, rapid taps, hearts, win, odd rematch and leave passed')
+   console.log('Arrow duel: shared colours, ownership, rapid taps, hearts, win, balanced rematch and leave passed')
   }
   // ---- Nobody rolls: the host's clock passes each turn, the same way on both boards ----
   {

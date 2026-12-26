@@ -9602,6 +9602,16 @@ function arrowBoard(level,legacy=false){
  paths.forEach((path,id)=>{for(const p of path)cells[p]=id+1})
  return {width,height,pitch,paths,difficulty,shape,cells,remaining:count}
 }
+function arrowDuelBoard(level,owner){
+ const board=arrowBoard(level)
+ // Paths alternate by seat in solution order. Omit the unpaired last path.
+ if(board.paths.length%2){
+  for(const cell of board.paths.pop())board.cells[cell]=0
+  board.remaining--
+ }
+ board.owner=owner
+ return board
+}
 // Trace from the tip to the first occupied cell or the board boundary.
 // The preview and move validation must always agree, including after removals.
 function arrowRay({paths,cells,pitch,owner},id){
@@ -9866,7 +9876,7 @@ function arrowEscape(net){
   find('.ae-progress').before(streakButton)
   const old=state.runs[level]
   const legacy=!fresh&&level<=100&&old?.layout!==2&&old?.lives>0&&hasProgress(old)
-  board=arrowBoard(level,legacy)
+  board=duel?arrowDuelBoard(level,owner):arrowBoard(level,legacy)
   state.level=level
   run={layout:legacy?1:2,lives:3,hints:3,removed:[],hint:null}
   if(!fresh&&old&&Number.isInteger(old.lives)&&old.lives>0&&old.lives<=3&&Number.isInteger(old.hints)&&old.hints>=0&&old.hints<=3&&Array.isArray(old.removed)&&old.removed.length<board.remaining){
@@ -10497,10 +10507,7 @@ function arrowEscape(net){
   root.classList.add('ae-race')
   root.classList.toggle('ae-duel',duel)
   start(net.level,true)
-  if(duel){
-   board.owner=owner
-   canvas.setAttribute('aria-label',duelGuide)
-  }
+  if(duel)canvas.setAttribute('aria-label',duelGuide)
   const copyBoard=()=>({...board,cells:board.cells.slice()})
   // The guest renders its pending taps immediately but replays the host's
   // ordered steps on a separate confirmed copy before deciding the winner.
@@ -10517,7 +10524,7 @@ function arrowEscape(net){
   find('.pause').onclick=net.info
   racers=net.names.map((name,i)=>{
    const row=document.createElement('div'),local=i===net.seat
-   const target=duel?Math.floor((board.remaining+Number(owner(0)===i))/2):board.remaining
+   const target=duel?board.remaining/2:board.remaining
    if(duel){
     row.classList.toggle('ae-large',target>=100)
     if(i)strip.insertAdjacentHTML('beforeend','<em class="ae-vs">VS</em>')

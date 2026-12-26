@@ -23,14 +23,19 @@ test('each Arrow Escape language has labels and keeps level and progress numbers
  }
 })
 const source=html.slice(html.indexOf('// ARROW-ENGINE-START'),html.indexOf('// ARROW-ENGINE-END'))
-const {arrowBoard,arrowBlocker,arrowRemove,arrowHint}=new Function(source+';return {arrowBoard,arrowBlocker,arrowRemove,arrowHint}')()
+const {arrowBoard,arrowDuelBoard,arrowBlocker,arrowRemove,arrowHint}=new Function(source+';return {arrowBoard,arrowDuelBoard,arrowBlocker,arrowRemove,arrowHint}')()
 
-test('either duel colour can finish every level with the rival completely stationary',()=>{
+test('both duel colours have equal targets and can finish independently on every level',()=>{
  for(let level=1;level<=200;level++){
-  const original=arrowBoard(level)
+  const solo=arrowBoard(level),original=arrowDuelBoard(level,id=>id%2)
+  const target=Math.floor(solo.paths.length/2)
+  assert.equal(original.paths.length,2*target)
+  assert.equal(original.remaining,2*target)
+  for(const cell of original.cells)assert(cell<=original.paths.length)
   for(const seat of [0,1]){
-   const b={...original,cells:original.cells.slice(),owner:id=>id%2}
+   const b={...original,cells:original.cells.slice()}
    for(let id=seat;id<b.paths.length;id+=2)assert(arrowRemove(b,id),'Level '+level+' arrow '+id)
+   assert.equal(b.remaining,target)
    for(let id=1-seat;id<b.paths.length;id+=2)for(const cell of b.paths[id])assert.equal(b.cells[cell],id+1)
   }
  }
