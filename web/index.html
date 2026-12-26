@@ -2310,12 +2310,18 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal .rc-row{display:flex;width:100%;align-items:center;justify-content:space-between}
 #royal .rc-icon{width:46px;height:44px;display:grid;place-items:center}
 #royal svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
-#royal .rc-players{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;align-items:center;width:100%;font-size:clamp(13px,2vh,17px)}
+#royal .rc-players{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;align-items:center;width:100%;font-size:clamp(13px,2vh,17px);container-type:inline-size}
 #royal .rc-face{width:clamp(38px,min(18vw,9vh),86px);aspect-ratio:1;margin:0 auto 4px;border-radius:50%;background:url(./chess-players.webp) var(--who,10.8%) 0/250% 125%,radial-gradient(circle at 50% 36%,var(--back,#a9cdf2,#3f73b4 46%,#143461));box-shadow:0 0 0 1.5px #d8b066,0 2px 7px #0a1c3a40}
 #royal .rc-player:last-of-type{--who:87.5%;--back:#c08e58,#643c22 48%,#22120c}
 #royal .rc-player{grid-row:1/3}
 #royal .rc-player:last-of-type{grid-column:4}
-#royal .rc-turn{grid-column:2/4;margin:6px auto 0;padding:5px 15px;border-radius:12px;border:1px solid var(--accent);background:var(--glass);box-shadow:inset 0 0 12px var(--line),0 0 12px var(--line);font-weight:600;font-size:.93em}
+#royal .rc-players .rc-face{background:url(./chess-avatars.webp) 0 50%/200% 100%;margin-bottom:6px}
+#royal .rc-players .rc-player:last-of-type .rc-face{background-position:100% 50%}
+#royal .rc-players strong{display:block;font-size:.91em;line-height:1.15}
+#royal .rc-players small{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:2px;font-size:12px;font-weight:600;color:inherit}
+#royal .rc-players small:before{content:"";width:9px;height:9px;border-radius:50%;background:white;box-shadow:0 0 0 1px #64758b}
+#royal .rc-player:last-of-type small:before{background:#101520;box-shadow:0 0 0 1px #a3adc0}
+#royal .rc-turn{grid-column:2/4;justify-self:center;white-space:nowrap;margin-top:6px;padding:5px 9px;border-radius:12px;border:1px solid var(--accent);background:var(--glass);box-shadow:inset 0 0 12px var(--line),0 0 12px var(--line);font-weight:600;font-size:clamp(11px,3.55cqi,15px)}
 #royal .rc-clock{opacity:.7}
 #royal .rc-clock.active{opacity:1;font-weight:700}
 #royal .rc-dial{display:block;position:relative;margin:0 auto 3px;width:clamp(30px,6vh,62px);aspect-ratio:1;border-radius:50%;border:1px solid currentColor}
@@ -2362,6 +2368,11 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal .rc-man{display:inline-block;vertical-align:middle;width:24px;aspect-ratio:1/1.15;background:url(./chess-pieces.webp) 0 0/600% 200%;filter:drop-shadow(0 2px 1px #0006) drop-shadow(0 0 .5px #172338)}
 #royal .rc-board{--foot:radial-gradient(ellipse 42% 7% at 50% 93%,#06121ca6 40%,transparent)}
 #royal .rc-board .rc-man{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background-image:url(./chess-pieces.webp),var(--foot);background-size:600% 200%,100% 100%}
+#royal .rc-board .rc-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;stroke:#edffff;stroke-width:3;filter:drop-shadow(0 0 2px #00eaff) drop-shadow(0 0 4px #00bcff)}
+#royal .rc-impact{position:absolute;inset:0;z-index:3;pointer-events:none}
+#royal .rc-impact .rc-man{background-image:url(./chess-pieces.webp);filter:none}
+#royal .rc-impact b{position:absolute;inset:0;background:radial-gradient(closest-side,#fff5,#70faff44 55%,transparent);box-shadow:inset 0 0 9px #20e6ff,0 0 7px #20e6ff;border:1px solid #cfffff}
+#royal .rc-impact em{position:absolute;left:50%;top:50%;width:2px;height:8px;border-radius:50%;background:#fffada;box-shadow:0 0 3px 1px #ffad23}
 /* The beaten king lies on its square. */
 #royal .fallen{--tip:1;z-index:2}
 #royal .fallen.left{--tip:-1}
@@ -2374,7 +2385,9 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal .rc-log button{padding:9px 14px;border:1px solid var(--line);background:var(--glass);border-radius:22px}
 #royal .rc-log span{display:inline-block;border:1px solid var(--line);border-radius:9px;margin:0 5px;padding:4px 9px;background:var(--glass)}
 #royal .rc-tools{padding:0 3%;width:96%;min-height:46px;border-radius:22px;background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 1px var(--edge),0 4px 14px #0611260d}
-#royal .rc-tools button:active{background:var(--line);border-radius:50%}
+#royal .rc-tools button{flex:1;align-content:center;gap:2px;border-radius:16px;font-size:11px;line-height:13px;font-weight:600}
+#royal .rc-tools svg{width:21px;height:21px}
+#royal .rc-tools button:active{background:var(--line)}
 #royal dialog{background:var(--paper);color:var(--ink);border:1px solid var(--edge);width:min(90%,360px);border-radius:24px;padding:20px;box-shadow:0 14px 50px #10223740}
 #royal dialog::backdrop{background:#10223c66;backdrop-filter:blur(5px)}
 #royal dialog h2{margin:0 0 14px}
@@ -10340,21 +10353,22 @@ function royalChess(){
  const icon={
   sound:'M3 9h4l5-5v16l-5-5H3Z',
   settings:'M3 6h10m4 0h4M3 18h4m4 0h10M15 4a2 2 0 1 0 .01 0M9 16a2 2 0 1 0 .01 0',
-  flip:'M3 7h17l-4-4M21 17H4l4 4',
+  flip:'M4 10a8 8 0 0 1 15-2l1 2m0-6v6h-6M20 14a8 8 0 0 1-15 2l-1-2m0 6v-6h6',
   hint:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4',
-  undo:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
-  theme:'M12 2a10 10 0 1 0 .01 0M12 2v20M16 6v12M19 9v6',
+  undo:'M8 4L3 9l5 5M3 9h11a5.5 5.5 0 1 1 0 11H9',
+  theme:'M12 3L2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
   menu:'M3 6h18M3 12h18M3 18h18'
  }
- const tool=(action,label)=>'<button class="rc-icon" data-action="'+action+'" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24"><path d="'+icon[action]+(action==='sound'?(sound?'M16 8q4 4 0 8M19 4q8 8 0 16':'M16 9l6 6m0-6-6 6'):'')+'"/></svg></button>'
- const face='<div class="rc-player"><div class="rc-face"></div><strong></strong></div>'
+ const tool=(action,label,caption='')=>'<button class="rc-icon" data-action="'+action+'" aria-label="'+label+'" title="'+label+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icon[action]+(action==='sound'?(sound?'M16 8q4 4 0 8M19 4q8 8 0 16':'M16 9l6 6m0-6-6 6'):'')+'"/></svg>'+caption+'</button>'
+ const colors=['White','Black']
+ const face=color=>'<div class="rc-player"><div class="rc-face"></div><strong></strong><small>'+color+'</small></div>'
  const clock='<section class="rc-clock"><span class="rc-dial"><i></i><i></i></span><time></time></section>'
  main.innerHTML='<div id="royal"><div class="rc-lobby" hidden></div><div class="rc-wrap">'+
   '<div class="rc-row rc-bar"><span class="gwp-back-slot"></span>Royal Chess'+tool('settings','Settings')+'</div>'+
-  '<div class="rc-players">'+face+clock+clock+face+'<span class="rc-turn" role="status"></span></div>'+
+  '<div class="rc-players">'+face(colors[0])+clock+clock+face(colors[1])+'<span class="rc-turn" role="status"></span></div>'+
   '<div class="rc-space"><div class="rc-frame"><div class="rc-files"></div><div class="rc-ranks"></div><div class="rc-board"></div><div class="rc-ranks"></div><div class="rc-files"></div></div></div>'+
   '<div class="rc-row rc-taken" aria-label="Captured pieces"></div><div class="rc-log" aria-label="Move history"></div>'+
-  '<div class="rc-row rc-tools">'+tool('flip','Flip board')+tool('hint','Hint')+tool('undo','Undo')+tool('theme','Theme')+tool('menu','Match menu')+'</div>'+
+  '<div class="rc-row rc-tools">'+tool('flip','Flip board','Flip')+tool('hint','Hint','Hint')+tool('undo','Undo','Undo')+tool('theme','Theme','Theme')+tool('menu','Match menu','Menu')+'</div>'+
   '</div><dialog></dialog></div>'
  const root=main.firstChild,get=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
  const grid=get('.rc-board'),sheet=get('dialog'),log=get('.rc-log')
@@ -10363,7 +10377,7 @@ function royalChess(){
  const side=()=>game.turn()==='w'?0:1
  const computer=()=>level>=0&&side()===1
  const piece=(type,color)=>'<i aria-hidden="true" class="rc-man" style="background-position:'+('pnbrqk'.indexOf(type)*20)+'% '+(color==='w'?0:100)+'%"></i>'
- const labels=()=>level<0?['White','Black']:['You','Computer']
+ const labels=()=>level<0?colors:['You','Computer']
  const applyTheme=()=>{root.classList.toggle('smoke',theme==='smoke');root.classList.toggle('midnight',theme==='midnight')}
  applyTheme()
  function save(){
@@ -10417,11 +10431,12 @@ function royalChess(){
  function render(){
   const check=game.isCheck(),last=history.at(-1)
   const legal=selected?game.moves({square:selected,verbose:true}):[]
-  all('.rc-player strong').forEach((e,i)=>{
-   e.textContent=labels()[i]
+  all('.rc-players strong').forEach((e,i)=>{
+   e.textContent=level<0?'Player '+(i+1):labels()[i]
    e.parentElement.classList.toggle('active',!over&&side()===i)
   })
-  get('.rc-turn').textContent=over||(check?'Check · ':'')+(level<0?labels()[side()]+' to move':computer()?'Thinking…':'Your move')
+  const color=colors[side()]
+  get('.rc-turn').textContent=over||(check?color+' in check':level<0?color+' to move':(computer()?'Computer’s move':'Your move')+' · '+color)
   const coords=(s)=>[...s].map(x=>'<span>'+x+'</span>').join('')
   all('.rc-files').forEach(e=>e.innerHTML=coords(flipped?'HGFEDCBA':'ABCDEFGH'))
   all('.rc-ranks').forEach(e=>e.innerHTML=coords(flipped?'12345678':'87654321'))
@@ -10489,6 +10504,54 @@ function royalChess(){
   tone(170,.13,'triangle',.13,.68,75)
   dealTimer=setTimeout(finishDeal,1150)
  }
+ // The trail and moving piece share one curve. All effects belong to this
+ // board render, so a flip, undo or subsequent move clears them immediately.
+ function capture(m,from,dest,to){
+  const target=m.isEnPassant()?get('[data-square='+m.to[0]+m.from[1]+']'):dest
+  const tray=get('.rc-taken span:'+(m.color==='b'?'first':'last')+'-child .rc-man:last-child')
+  const box=grid.getBoundingClientRect(),dx=from.x-to.x,dy=from.y-to.y
+  const x=to.x-box.x+to.width/2,y=to.y-box.y+to.height*.7
+  const leap=m.piece==='n',bend=to.width*(leap ? .75 : .24),flight=leap?205:165
+  const cx=dx/2+(leap?Math.sign(dx)*bend:0),cy=dy/2-bend
+  const path='M'+(x+dx)+' '+(y+dy)+' Q'+(x+cx)+' '+(y+cy)+' '+x+' '+y
+  grid.insertAdjacentHTML('beforeend','<svg class="rc-trail" aria-hidden="true"><path d="'+path+'"/></svg>')
+  const trail=grid.lastChild,line=trail.firstChild,length=line.getTotalLength()
+  line.style.strokeDasharray=length+'px'
+  line.animate([{strokeDashoffset:length+'px'},{strokeDashoffset:'0px'}],flight)
+  const fade=trail.animate([{opacity:1},{opacity:0}],{delay:flight,duration:135})
+  fade.onfinish=fade.oncancel=()=>trail.remove()
+  const frames=range(11).map(i=>{
+   const t=i/10,u=1-t
+   return {transform:'translate('+(u*u*dx+2*u*t*cx)+'px,'+(u*u*dy+2*u*t*cy)+'px) scale('+(1+t*u*(leap?1:.5))+')'}
+  })
+  dest.firstChild.animate(frames,flight)
+  // Keep the victim visible until contact, then split its actual sprite into shards.
+  const impact=document.createElement('span')
+  impact.className='rc-impact';impact.setAttribute('aria-hidden','true')
+  impact.innerHTML='<b></b>'+piece(m.captured,m.color==='w'?'b':'w')
+  target.append(impact)
+  const timing={delay:flight-25,duration:225,fill:'both',easing:'ease-out'}
+  const burst=impact.firstChild.animate([{opacity:0},{opacity:1,offset:.22},{opacity:0}],timing)
+  burst.onfinish=burst.oncancel=()=>impact.remove()
+  const shard=impact.lastChild
+  const rim=['0% 0%','53% 0%','100% 0%','100% 62%','100% 100%','39% 100%','0% 100%','0% 42%']
+  for(let i=0;i<8;i++){
+   const bit=i?shard.cloneNode():shard,angle=i*45-23
+   bit.style.clipPath='polygon(50% 55%,'+rim[i]+','+rim[(i+1)%8]+')'
+   if(i)impact.append(bit)
+   const spark=document.createElement('em')
+   impact.append(spark)
+   const dir='rotate('+angle+'deg) '
+   bit.animate([{transform:dir+'translateY(0) rotate('+(-angle)+'deg)',opacity:1},
+    {transform:dir+'translateY(-68%) rotate('+(55-angle)+'deg) scale(.45)',opacity:0}],timing)
+   spark.animate([{transform:dir+'translateY(-6px)',opacity:0},{opacity:1,offset:.18},
+    {transform:dir+'translateY(-'+to.width*(i%2 ? .72 : 1.07)+'px) scale(.3)',opacity:0}],timing)
+  }
+  tray.animate([{transform:'scale(0)'},{transform:'scale(1.3)'},{transform:'none'}],{...timing,fill:'backwards'})
+  all('.rc-players .rc-face').forEach((face,i)=>face.animate([
+   {transform:'none'},{transform:i===side()?'scale(.92)':'scale(1.07)'},{transform:'none'}
+  ],{...timing,fill:'none'}))
+ }
  function move(m){
   tick()
   if(over)return
@@ -10504,20 +10567,10 @@ function royalChess(){
   else if(game.isDraw())finishMatch(game.isStalemate()?'Stalemate':game.isInsufficientMaterial()?'Insufficient material':game.isThreefoldRepetition()?'Threefold repetition':'Fifty-move rule')
   else{render();save()}
   const dest=get('[data-square='+played.to+']'),to=dest.getBoundingClientRect()
-  if(!reduced){
-   if(played.captured){
-    const target=played.isEnPassant()?get('[data-square='+played.to[0]+played.from[1]+']'):dest
-    const tray=get('.rc-taken span:'+(played.color==='b'?'first':'last')+'-child .rc-man:last-child')
-    const a=target.getBoundingClientRect(),b=tray.getBoundingClientRect()
-    const dx=a.x+a.width/2-b.x-b.width/2,dy=a.y+a.height/2-b.y-b.height/2
-    tray.animate?.([
-     {transform:'translate('+dx+'px,'+dy+'px) scale('+a.width/b.width+')'},
-     {transform:'translate('+dx*.62+'px,'+(dy*.62-30)+'px) scale(1.6)',opacity:.85},
-     {transform:'none',opacity:1}
-    ],{duration:360,easing:'ease-in-out'})
-   }
+  if(!reduced&&grid.animate){
    dest.style.zIndex=2
-   dest.firstChild.animate?.([{transform:'translate('+(from.x-to.x)+'px,'+(from.y-to.y)+'px)'},{transform:'none'}],{duration:185,easing:'ease-out'})
+   if(played.captured)capture(played,from,dest,to)
+   else dest.firstChild.animate([{transform:'translate('+(from.x-to.x)+'px,'+(from.y-to.y)+'px)'},{transform:'none'}],{duration:185,easing:'ease-out'})
   }
   schedule()
  }

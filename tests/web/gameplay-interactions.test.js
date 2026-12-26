@@ -1046,17 +1046,30 @@ const server=http.createServer((req,res)=>{
     await page.waitForTimeout(1250)
     assert.deepEqual(await board.locator('time').allTextContents(),['10:00','10:00'])
     await page.locator('#royal .rc-wrap:not([inert])').waitFor({timeout:2500})
-    assert.equal(await board.locator('.rc-turn').innerText(),'Your move')
+    assert.equal(await board.locator('.rc-turn').innerText(),'Your move · White')
+    assert.deepEqual(await board.locator('.rc-player strong').allTextContents(),['You','Computer'])
+    assert.deepEqual(await board.locator('.rc-player small').allTextContents(),['White','Black'])
+    assert.deepEqual(await board.locator('.rc-tools button').allTextContents(),['Flip','Hint','Undo','Theme','Menu'])
     await board.locator('[data-square=e2]').tap()
     assert.equal(await board.locator('.legal').count(),2)
     // A tap ends the entrance and selects nothing.
     await page.locator('#royal .rc-tools [data-action=menu]').tap()
     await page.locator('#royal dialog [data-action=new]').tap()
+    await page.locator('#royal [data-mode="1"]').tap()
     await page.locator(start).tap()
     assert(await board.evaluate(b=>b.inert))
     await page.touchscreen.tap(195,420)
     await page.locator('#royal .rc-wrap:not([inert])').waitFor({timeout:1000})
     assert.deepEqual(await board.evaluate(b=>[b.inert,b.querySelectorAll('.picked').length]),[false,0])
+    assert.deepEqual(await board.locator('.rc-player strong').allTextContents(),['Player 1','Player 2'])
+    const impact=await board.evaluate(b=>{
+     for(const sq of ['b1','c3','d7','d5','c3','d5'])b.querySelector('[data-square='+sq+']').click()
+     return [b.querySelector('.rc-turn').textContent,!!b.querySelector('.rc-trail'),b.querySelector('.rc-impact')?.parentElement.dataset.square]
+    })
+    assert.deepEqual(impact,['Black to move',true,'d5'])
+    await board.locator('.rc-impact,.rc-trail').first().waitFor({state:'detached'})
+    assert.equal(await board.locator('.rc-taken .rc-man').count(),1)
+    assert.equal(await board.locator('[data-square=d5]').getAttribute('aria-label'),'d5 white knight')
    }
    if(name==='snake'){
     assert.equal(await page.locator('#snake').getAttribute('data-state'),'ready')

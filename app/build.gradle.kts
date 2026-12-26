@@ -130,6 +130,7 @@ val copyWebGames = tasks.register<CopyWebGames>("copyWebGames") {
         rootProject.file("web/chess-cover.webp"),
         rootProject.file("web/chess-pieces.webp"),
         rootProject.file("web/chess-players.webp"),
+        rootProject.file("web/chess-avatars.webp"),
         rootProject.file("web/chess-hall.webp"),
         rootProject.file("web/chess-crown.webp"),
         rootProject.file("web/nunito-latin.woff2"),

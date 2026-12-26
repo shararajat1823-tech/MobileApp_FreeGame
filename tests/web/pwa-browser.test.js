@@ -128,7 +128,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
     await chess.locator('.fallen').waitFor();
     await chess.locator('dialog.rc-result[open]').waitFor();
     assert.match(await chess.locator('dialog').innerText(),/Black wins.*Checkmate/is);
-    await page.evaluate(()=>Promise.all(['players','crown','hall'].map(name=>{
+    await page.evaluate(()=>Promise.all(['avatars','players','crown','hall'].map(name=>{
      const img=new Image();img.src='./chess-'+name+'.webp';return img.decode();
     })));
     await action('rematch');
