@@ -2357,7 +2357,7 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal .rc-wrap[data-turn=b]{--rim:#ffcf61;--aura:#ff8a00}
 #royal .rc-players{position:relative;display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;align-items:center;width:100%;font-size:clamp(13px,2vh,17px);container-type:inline-size}
 #royal .rc-face{width:clamp(38px,min(18vw,9vh),86px);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;box-shadow:0 0 0 1.5px #d8b066,0 2px 7px #0a1c3a40}
-#royal .rc-face,#royal .win .rc-bust i{background:url(./chess-avatars.webp) 0 50%/200% 100%}
+#royal .rc-face{background:url(./chess-avatars.webp) 0 50%/200% 100%}
 #royal .rc-players .rc-player:first-child .rc-face{box-shadow:0 0 0 1.7px #91cbee}
 #royal .rc-player:last-of-type .rc-face,#royal .win .rc-bust i.black{background-position:100% 50%}
 #royal .rc-players strong{display:block;font-size:.91em;line-height:1.15}
@@ -2518,9 +2518,6 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 #royal .rc-bust i{flex:1;background:radial-gradient(52% 44% at 50% 104%,#081730e6 15%,#08173000),url(./chess-players.webp) 0 0/200% 100%;-webkit-mask:radial-gradient(74% 62% at 50% 37%,#000 80%,transparent);mask:radial-gradient(74% 62% at 50% 37%,#000 80%,transparent)}
 #royal .rc-bust .black{background-position:0 0,100% 0}
 #royal .win .rc-hero{place-items:center}
-#royal .win .rc-bust{width:min(78cqh,68cqw,280px);z-index:1}
-#royal .win .rc-bust i{border-radius:50%;-webkit-mask:none;mask:none;box-shadow:0 0 0 3px var(--hi),0 0 0 6px var(--low),0 0 32px 5px var(--halo)}
-#royal .win .rc-bust i:after{content:"";display:block;height:100%;border-radius:50%;background:radial-gradient(ellipse 30% 20% at 50% 12%,#fffbe9,#ffda6266 38%,transparent);opacity:0}
 #royal .rc-hero .win-fx{position:absolute;width:100%;height:100%;z-index:0}
 /* A draw: both kings turn a little towards each other, and nobody gets the laurels. */
 #royal .draw .rc-bust{width:min(155cqh,112cqw,430px);aspect-ratio:1/.64;margin-inline:-30px}
@@ -2582,7 +2579,6 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #royal .rc-light{animation:rc-dawn .7s ease-out}
  #royal .rc-light:before{animation:rc-turn 26s linear infinite}
  #royal .rc-bust i{animation:rc-king .72s .1s cubic-bezier(.2,.75,.25,1) backwards}
- #royal .win .rc-bust i:after{animation:rc-crown 1.15s .58s ease-out}
  #royal .rc-bust:before,#royal .rc-bust:after{animation:rc-laurel .62s .42s cubic-bezier(.2,.9,.3,1.1) backwards}
  #royal .rc-result h2{animation:rc-word .45s .55s ease-out backwards,rc-shine 1s .95s ease-in-out backwards}
  #royal .rc-scene p{animation:rc-dawn .4s .72s ease-out backwards}
@@ -2604,40 +2600,50 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #royal .rc-selector button{min-height:35px}
  #royal .rc-lobby .rc-primary{padding:12px}
 }
-/* Royal Chess victory ceremony */
-#royal dialog.rc-result.win{--core:#53cbff75;--halo:#337bba40;--ray:#ffda8c;background:radial-gradient(ellipse 85% 45% at 50% 27%,#194b72,transparent),linear-gradient(#061123,#091933 48%,#030914)}
-#royal .rc-result.win:before,#royal .rc-result.win:after{opacity:.42}
-#royal .win .rc-light:before{opacity:.22}
-#royal .win .rc-bust{width:min(62cqh,58cqw,232px);translate:0 7%}
-#royal .win .rc-bust i{box-shadow:0 0 0 2px #ffedb5,0 0 0 5px #a96c22,0 0 0 7px #ffe7a1,0 0 38px #71dfff88}
-#royal .rc-regalia{position:absolute;inset:-18%;pointer-events:none;border-radius:50%;border:1px solid #ffe2a95e;background:repeating-conic-gradient(#ffe6a7a6 0deg .5deg,transparent .5deg 5deg);-webkit-mask:radial-gradient(closest-side,transparent 93%,black 94%);mask:radial-gradient(closest-side,transparent 93%,black 94%)}
-#royal .rc-diadem{position:absolute;z-index:3;left:20%;width:60%;height:auto;top:-32%;overflow:visible;filter:drop-shadow(0 4px 4px #03122a99)}
-#royal .rc-flare{position:absolute;z-index:4;left:50%;top:-14%;translate:-50% -50%;width:180%;height:5%;background:radial-gradient(ellipse,#fff 3%,#ffe690 14%,transparent 69%);opacity:0;pointer-events:none}
-#royal .win .rc-hero .win-fx{z-index:2;pointer-events:none}
-#royal .win .rc-stats{gap:0;border-block:1px solid #d2e4ff24;padding-block:clamp(6px,1.35vh,13px);background:linear-gradient(90deg,transparent,#8abbff0b,transparent)}
-#royal .win .rc-stats>*{background:none;border:0;border-radius:0;padding:0}
-#royal .win .rc-stats span+span{border-left:1px solid #d2e4ff26}
-#royal .win .rc-last{margin-top:9px}
-#royal .win .rc-score>b{color:#ffe7ab;font-variant-numeric:tabular-nums}
-#royal .win .rc-primary{position:relative;overflow:hidden}
-#royal .win .rc-primary:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#fff9,transparent 62%);transform:translateX(-110%);pointer-events:none}
-@media(prefers-reduced-motion:no-preference){
- #royal .win .rc-bust i{animation:rc-medallion .76s cubic-bezier(.2,.75,.24,1) backwards}
- #royal .win .rc-regalia{animation:rc-seal 1.1s ease-out backwards,rc-turn 14s 1.1s linear infinite}
- #royal .win .rc-diadem{animation:rc-coronate .84s .28s backwards}
- #royal .win .rc-flare{animation:rc-flash .85s .86s ease-out}
- #royal .win .rc-bust i:after{animation-delay:.86s}
- #royal .win h2{animation:rc-word .45s .78s ease-out backwards,rc-shine 1.25s 1.12s ease-in-out backwards}
- #royal .win .rc-primary:after{animation:rc-gloss 1.05s 1.65s ease-in-out}
+/* The winning army takes the board. */
+#royal dialog.rc-result.win{background:linear-gradient(165deg,#042e29,#0c5949 53%,#052a26);padding:calc(16px + env(safe-area-inset-top)) 0 0;gap:0;--mid:#aaf3ce;--ray:#aff4d2}
+#royal .rc-result.win:before,#royal .rc-result.win:after{display:none}
+#royal .win .rc-scene{justify-content:center;isolation:isolate;overflow:hidden}
+#royal .win .rc-scene h2{order:-1;margin:0;color:#fffce9;background:none;filter:none;font:bold italic clamp(34px,min(16vw,9vh),76px)/1.1 Georgia,serif;letter-spacing:-.04em}
+#royal .win .rc-scene p{order:-2;margin:clamp(4px,5vh - 18px,32px) auto 1vh;width:80%;font-size:clamp(10px,1.45vh,13px)}
+#royal .win .rc-hero{background:radial-gradient(ellipse 53% 58% at 50% 58%,#bbffd9,#56c59c88 48%,transparent);isolation:isolate}
+#royal .win .rc-hero:before{content:"";position:absolute;top:54%;left:50%;translate:-50% -50%;width:min(108cqw,118cqh);aspect-ratio:1;background:repeating-conic-gradient(#c6ffde33 0deg,transparent 7deg 15deg);mask:radial-gradient(closest-side,black,transparent);-webkit-mask:radial-gradient(closest-side,black,transparent)}
+#royal .rc-floor{position:absolute;inset:51% -50% -40%;transform-origin:50% 0;transform:perspective(55cqh) rotateX(57deg);background:repeating-conic-gradient(#062f2e 0 25%,#65b89c 0 50%) center top/24cqw 24cqw;mask-image:linear-gradient(transparent,#000 30%);-webkit-mask-image:linear-gradient(transparent,#000 30%)}
+#royal .rc-army{position:absolute;bottom:12%;width:min(100cqw,118cqh);aspect-ratio:1.36;display:grid;place-items:end center}
+#royal .rc-army .rc-man{position:absolute;width:62%;filter:drop-shadow(0 7px 5px #001f1ac9);transform-origin:50% 95%}
+#royal .rc-army .rc-man:not(:last-child){width:36%;bottom:10%;left:1%;scale:-1 1;--slide:-65%}
+#royal .rc-army .rc-man:nth-child(2){left:auto;right:1%;scale:1;--slide:65%}
+#royal .rc-army:before{content:"";position:absolute;width:94%;height:22%;bottom:-2%;background:radial-gradient(ellipse,#001c18 5%,transparent 70%)}
+#royal .win .rc-sum{background:#faf9f1;color:#103e34;padding:clamp(12px,2.6vh,26px) 5% calc(12px + env(safe-area-inset-bottom));max-width:none;border-radius:28px 28px 0 0;gap:clamp(10px,2vh,20px);box-shadow:0 -8px 30px #04272033}
+#royal .win .rc-score .rc-player{min-width:0;color:#5b7068}
+#royal .win .rc-score .won strong{font-weight:750;color:#095744}
+#royal .win .rc-score .rc-man{width:clamp(24px,4.8vh,38px);flex:none;filter:drop-shadow(0 2px 2px #14322944)}
+#royal .win .rc-score>b{font-size:clamp(22px,3.8vh,32px);letter-spacing:-1px}
+#royal .win .rc-stats{color:#586e65;border-top:1px solid #133c3026;padding-top:clamp(8px,1.8vh,16px);gap:0}
+#royal .win .rc-stats>*{border:0;border-radius:0;background:none;padding:0}
+#royal .win .rc-stats span+span{border-left:1px solid #133c3026}
+#royal .win .rc-stats b{color:#103e34}
+#royal .win .rc-last{margin-top:10px}
+#royal .win .rc-last .rc-man{background-color:transparent}
+#royal dialog.rc-result.win button{background:transparent;border:1px solid #194e4038;color:#084e3d;font-weight:600;border-radius:14px}
+#royal dialog.rc-result.win .rc-primary{background:#08654f;color:white;border:none;box-shadow:0 4px 10px #0e594626}
+#royal dialog.win button:focus-visible{outline-color:#0b8064}
+@media(orientation:landscape) and (max-height:600px){
+ #royal dialog.rc-result.win{padding:10px}
+ #royal .win .rc-sum{border-radius:20px;padding:12px;max-width:410px}
 }
-@keyframes rc-medallion{from{opacity:0;transform:perspective(600px) rotateY(-85deg) scale(.45)}70%{transform:perspective(600px) rotateY(8deg) scale(1.05)}}
-@keyframes rc-seal{from{opacity:0;transform:rotate(-95deg) scale(.48)}65%{opacity:1;transform:rotate(5deg) scale(1.05)}}
-@keyframes rc-coronate{0%{opacity:0;transform:translateY(-95%) rotate(-12deg) scale(1.4)}35%{opacity:1}72%{transform:translateY(5%) scale(.96)}86%{transform:translateY(-5%)}}
-@keyframes rc-flash{0%{transform:scaleX(0)}18%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(.65)}}
-@keyframes rc-gloss{to{transform:translateX(110%)}}
+@media(prefers-reduced-motion:no-preference){
+ #royal .win .rc-army .rc-man:last-child{animation:rc-land .78s both}
+ #royal .win .rc-army .rc-man:not(:last-child){animation:rc-flank .65s .12s ease-out backwards}
+ #royal .win .rc-floor{animation:rc-board-in .9s ease-out backwards}
+ #royal .win .rc-scene h2{animation:rc-word .48s .45s backwards}
+ #royal .win .rc-scene p{animation:rc-dawn .4s .3s backwards}
+}
+@keyframes rc-land{0%{opacity:0;transform:translateY(-12%) scale(1.12)}65%{opacity:1;transform:scale(.96)}82%{transform:scale(1.035)}}
+@keyframes rc-flank{from{opacity:0;transform:translateX(var(--slide)) scale(.7)}}
+@keyframes rc-board-in{from{opacity:0;background-position:center -24cqw}}
 @keyframes rc-fall{0%{transform:none;animation-timing-function:ease-out}14%{transform:rotate(calc(var(--tip)*-5deg));animation-timing-function:cubic-bezier(.6,0,.9,.6)}70%{transform:translate(calc(var(--tip)*-24%),-19%) rotate(calc(var(--tip)*88deg));animation-timing-function:ease-out}84%{transform:translate(calc(var(--tip)*-24%),-21%) rotate(calc(var(--tip)*79deg));animation-timing-function:ease-in}}
 @keyframes rc-dawn{from{opacity:0}}
-@keyframes rc-crown{20%{opacity:1}60%{opacity:.25}80%{opacity:.55}}
 @keyframes rc-turn{to{transform:rotate(72deg)}}
 @keyframes rc-king{from{opacity:0;transform:translateY(38%) scale(.92)}35%{opacity:1}}
 @keyframes rc-laurel{from{opacity:0;transform:rotate(38deg) scale(.6)}}
@@ -7750,18 +7756,17 @@ function winEffect(game,result){
  }
  const gold='color:#ffe782;text-shadow:0 0 4px #ff9c00,0 0 12px #ffd036'
  if(game==='chess'){
-  // Fire paired trails out from the jewel when the crown lands.
-  const bust=result.querySelector('.rc-bust').getBoundingClientRect(),bounds=layer.getBoundingClientRect()
-  const x=w/2,y=bust.top-bounds.top-bust.height*.085
+  // Sparks arc up from the board as the king lands.
+  const x=w/2,y=h*.84
   for(let i=0;i<22;i++){
-   const speed=.45+(i*7%11)/18,drift=h*(.4+(i%5)*.06)
+   const speed=.45+(i*7%11)/18,drift=h*(1.05+(i%5)*.09)
    for(const side of [-1,1]){
     const frames=[]
     for(let j=0;j<=8;j++){
      const t=j/8
-     frames.push(pose(x+side*w*speed*t,y-h*(.15+i%7*.056)*t+drift*t*t,Math.sin(Math.PI*t)**.5,side*t*155))
+     frames.push(pose(x+side*w*speed*t,y-h*(1.15+i%7*.075)*t+drift*t*t,Math.sin(Math.PI*t)**.5,side*t*155))
     }
-    piece(i%4?'✦':'◆',gold+';font-size:'+(6+i%5*2)+'px',frames,865+i%4*26,840+i%5*48)
+    piece(i%4?'✦':'◆','color:#fff4ae;font-size:'+(5+i%5*2)+'px',frames,485+i%4*26,840+i%5*48)
    }
   }
  }else if(game==='ludo'){
@@ -10890,28 +10895,12 @@ function royalChess(net){
    ...(net?{roomSize:2,roomPlace:draw?null:win?1:2}:{})})
   showResult=()=>{
    const title=draw||level<0&&!net?over:win?'Victory':'Defeat',king=black=>'<i'+(black?' class="black"':'')+'></i>'
-   const player=i=>'<div class="rc-player'+(draw?'':i===winner?' won':' lost')+'"><div class="rc-face"></div><strong>'+labels()[i]+'</strong></div>'
+   const player=i=>'<div class="rc-player'+(draw?'':i===winner?' won':' lost')+'">'+(win?piece('k',i?'b':'w'):'<div class="rc-face"></div>')+'<strong>'+labels()[i]+'</strong></div>'
    const stat=(n,text)=>'<span><b>'+n+'</b>'+text+'</span>'
-   const regalia=win?`<span class="rc-regalia"></span>
-<svg aria-hidden="true" class="rc-diadem" viewBox="0 0 160 94">
- <defs>
-  <linearGradient id="rcGold"><stop stop-color="#b76c16"/><stop offset=".24" stop-color="#fff6bd"/><stop offset=".47" stop-color="#df9227"/><stop offset=".68" stop-color="#fff0a5"/><stop offset="1" stop-color="#ad6214"/></linearGradient>
-  <linearGradient id="rcJewel" x2="0" y2="1"><stop stop-color="#e8ffff"/><stop offset=".45" stop-color="${winner?'#ff9131':'#31ddff'}"/><stop offset="1" stop-color="${winner?'#9a2005':'#004496'}"/></linearGradient>
- </defs>
- <g stroke="#ffe9a0" stroke-width="2" fill="url(#rcGold)">
-  <path d="M24 77L8 23 42 48 45 17 63 44 80 7 97 44 115 17 118 48 152 23 136 77Z"/>
-  <path fill="#733606" d="M33 64L20 40 43 56 49 35 62 53 80 22 98 53 111 35 117 56 140 40 127 64Z"/>
-  <path d="M8 23Q54 85 80 7Q106 85 152 23L136 77Q80 64 24 77Z"/>
-  <path d="M23 70Q80 56 137 70L134 86Q80 73 26 86Z"/>
-  <circle cx="8" cy="23" r="5"/><circle cx="45" cy="17" r="4"/><circle cx="80" cy="7" r="6"/><circle cx="115" cy="17" r="4"/><circle cx="152" cy="23" r="5"/>
-  <path fill="url(#rcJewel)" d="M80 39L95 62 80 83 65 62Z"/>
-  <path fill="#efffff" stroke="none" d="M80 43L69 62 80 57Z"/>
-  <path fill="#114a86" stroke="none" d="M91 62L80 79 80 67Z"/>
-  <circle cx="41" cy="74" r="4" fill="url(#rcJewel)"/><circle cx="119" cy="74" r="4" fill="url(#rcJewel)"/>
- </g>
-</svg><span class="rc-flare"></span>
-`:''
-   modal(title,'<div class="rc-scene"><div class="rc-hero"><div class="rc-light"></div><div class="rc-bust">'+regalia+(draw?king(0)+king(1):king(winner))+'</div></div>'+
+   const side=winner?'b':'w'
+   const scene=win?'<div class="rc-floor"></div><div class="rc-army">'+piece('n',side)+piece('n',side)+piece('k',side)+'</div>':
+    '<div class="rc-light"></div><div class="rc-bust">'+(draw?king(0)+king(1):king(winner))+'</div>'
+   modal(title,'<div class="rc-scene"><div class="rc-hero">'+scene+'</div>'+
      '<h2>'+title+'</h2><p>'+reason+'</p></div>'+
     (win?'<div class="rc-flakes" aria-hidden="true">'+range(24).map(i=>'<i style="left:'+(i*41+7)%97+'%;--n:'+i+'"></i>').join('')+'</div>':'')+
     '<div class="rc-sum"><div class="rc-score">'+player(0)+'<b>'+(draw?'½ – ½':winner?'0 – 1':'1 – 0')+'</b>'+player(1)+'</div>'+
