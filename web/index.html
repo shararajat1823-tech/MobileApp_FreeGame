@@ -2926,16 +2926,16 @@ function renderHome(){
  cards[gameSlugs['2048']].after(cards[gameSlugs['number-puzzle']],cards[gameSlugs['memory-match']],cards[gameSlugs.chess])
  if(typeof mountArcade==='function'&&!inApp()){
   leaveGame=mountArcade({root:main,games,refresh:renderHome,profile:playerProfile.read(),swap:playerProfile.swap,play,records,local:localAnalytics,savedMatch:climbReadSave,
-   room:i=>{
+   room:(i,join=false)=>{
     const slug=Object.keys(gameSlugs).find(k=>gameSlugs[k]===i)
     if(!location.hash)history.pushState({gwpGame:slug},'','#'+slug)
-    current=i;gameBack.hidden=false;gameAnalytics.open();friends()
+    current=i;gameBack.hidden=false;gameAnalytics.open();friends('',join)
    }})
  }
  window.GameWePlayPWA?.mount()
 }
 const friendsAvailable=()=>!inApp()&&/^https?:$/.test(location.protocol)
-async function friends(code=''){
+async function friends(code='',join=false){
  if(!friendsAvailable()||![gameSlugs.ludo,gameSlugs['snakes-and-ladders'],gameSlugs.chess,gameSlugs['arrow-escape']].includes(current))return
  const id=current,slug=Object.keys(gameSlugs).find(k=>gameSlugs[k]===id)
  reset()
@@ -2960,11 +2960,11 @@ async function friends(code=''){
   const {openRoom}=await import('./friends.js')
   if(!page.isConnected)return
   const pawns=id===0?count=>ludoColors(count).map(ludoPawn):null
-  activeRoom=openRoom({page,slug,profileName:playerProfile.read().name,title:games[id][0],code,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,prepareAudio:id===0?prepareLudoAudio:undefined,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
+  activeRoom=openRoom({page,slug,profileName:playerProfile.read().name,title:games[id][0],code,join,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,prepareAudio:id===0?prepareLudoAudio:undefined,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
  }catch{
   gameAnalytics.emit('multiplayer_failure',{game:slug,reason:'room_module'});
   page.textContent='Could not open rooms. Check your connection. '
-  btn(page,'Try again',()=>friends(code))
+  btn(page,'Try again',()=>friends(code,join))
  }
 }
 function play(i,m=0){
@@ -11077,7 +11077,9 @@ function routeHash(){
  try{slug=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch{}
  if(!Object.prototype.hasOwnProperty.call(gameSlugs,slug)){
   if(location.hash&&!inApp())history.replaceState(null,'',location.href.split('#')[0])
-  return renderHome()
+  renderHome()
+  if(slug==='friends'&&friendsAvailable())main.querySelector('[data-view="people"]')?.click()
+  return
  }
  if(!inApp() && history.state?.gwpGame!==slug){
   // A fresh deep link has no catalogue entry. Seed one exactly once, including on mobile.

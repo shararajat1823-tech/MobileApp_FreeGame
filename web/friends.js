@@ -20,7 +20,7 @@ export function roomFailureReason(message){
  if(/lost connection|could not connect/i.test(message))return 'connection_lost'
  return null
 }
-export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepareAudio,onFailure,profileName}){
+export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,prepareAudio,onFailure,profileName}){
  if(!['ludo','snakes-and-ladders','chess','arrow-escape'].includes(slug))throw Error('Unsupported game')
  const chess=slug==='chess',limit=chess?2:4,joinLimit=10000,slowJoinLimit=25000
  const streamRoom=chess||slug==='arrow-escape'
@@ -146,7 +146,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
    submit.textContent=host?'Create private room':'Join room'
    one('.message').textContent=host?'Share the invite and keep this tab open.':'Use the code from your friend’s invite.'
   }
-  select(host??!code)
+  select(host??!(code||join))
   if(error)one('.message').textContent=error
   one('.create').onclick=()=>select(true)
   one('.join').onclick=()=>select(false)

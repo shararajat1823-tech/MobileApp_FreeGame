@@ -4,7 +4,7 @@
  * @typedef {{played:number,wins:number,losses:number}} Round
  * @typedef {{i:number,at:number,place:number,size:number,outcome:string,opponent?:string,score?:number}} MatchEntry
  * @typedef {{rounds:Round[],history:MatchEntry[],name:string,tasks:number[],done:number[],recent:number[],day:number,quest:number,bonus:number,lastDay:number}} HubStats
- * @param {{root:HTMLElement,games:[string,unknown,string,...unknown[]][],profile:HubStats,swap:(id:number)=>void,play:(id:number)=>void,room:(id:number)=>void,records:Record<number,number>,savedMatch:(save:unknown)=>unknown,local:boolean,refresh:()=>void}} options
+ * @param {{root:HTMLElement,games:[string,unknown,string,...unknown[]][],profile:HubStats,swap:(id:number)=>void,play:(id:number)=>void,room:(id:number,join?:boolean)=>void,records:Record<number,number>,savedMatch:(save:unknown)=>unknown,local:boolean,refresh:()=>void}} options
  */
 function mountArcade({root,games,profile,play,room,records,savedMatch,local,refresh,swap}){
  const get=s=>/** @type {HTMLElement} */(root.querySelector(s)), all=s=>/** @type {NodeListOf<HTMLElement>} */(root.querySelectorAll(s))
@@ -22,6 +22,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   expand:'M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5',
   search:'M10 3a7 7 0 1 0 .1 0M15 15l6 6', play:'M6 4 20 12 6 20Z',
   spark:'M12 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10Z',
+  mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-3 0h6',
   bolt:'M14 2 4 14h7l-1 8 10-13h-7Z', next:'m9 5 7 7-7 7',close:'M5 5l14 14M5 19 19 5',
   clock:'M12 3a9 9 0 1 0 .1 0M12 7v5l4 2'
  }
@@ -56,7 +57,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   <div class="ax-dots">${slides.map((i,k)=>`<button aria-label="Feature ${games[i][0]}" data-feature="${k}"></button>`).join('')}</div>
  </section>
   <section class="ax-resume"><button class="ax-daily"></button></section>
- <section class="ax-rail ax-social"><h2>Play with friends</h2><div></div></section>
+ <section class="ax-rail ax-social"><h2><button>Play with friends ${svg('next')}</button></h2><div></div></section>
  <section class="ax-heading"><h2>All games</h2></section>
  <div class="ax-filters" role="group" aria-label="Filter games"></div><div class="ax-empty" role="status" hidden>No games found. Try another name or category.</div>`)
  const previous=read('badges',null)
@@ -200,7 +201,8 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   ids.forEach(i=>row.lastElementChild.append(mini(i,verb(i),()=>play(i))))
   root.insertBefore(row,first)
  }
- const roomGames=[0,10,12,11]
+ const roomGames=[0,12,11,10]
+ get('.ax-social h2 button').onclick=social
  for(const i of roomGames)get('.ax-social div').append(mini(i,'',()=>room(i)))
  const resume=recent.find(i=>saved.includes(i))??saved[0]
  const quick=get('.ax-resume')
@@ -369,8 +371,31 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  }
  function social(){
   const d=panel('Play with friends')
-  add(d,'<p>Create a private room or join with a code. Invite friends using a link. Connected players appear in the lobby.</p>')
-  for(const i of roomGames)d.append(mini(i,'Create or join room',()=>{d.close();room(i)}))
+  d.classList.add('ax-gallery')
+  d.autofocus=true
+  const bar=d.querySelector('header'),back=bar.querySelector('button')
+  back.innerHTML=svg('next')
+  bar.after(bar.querySelector('h2'))
+  add(bar,'<span class="ax-pad" aria-hidden="true"></span>GameWePlay')
+  add(d,`<div class="ax-modes" role="group" aria-label="Room type">
+   <button aria-pressed="true">Create room</button><button aria-pressed="false">Join room</button></div>
+   <h3>Pick a game</h3><div class="ax-gallery-grid"></div>
+   <div class="ax-gallery-voice">${svg('mic')}<span>Voice chat in every room</span></div>`)
+  let join=false
+  const modes=d.querySelectorAll('.ax-modes button')
+  modes.forEach((b,i)=>b.addEventListener('click',()=>{
+   join=i===1
+   modes.forEach(option=>option.setAttribute('aria-pressed',String(b===option)))
+  }))
+  const grid=d.querySelector('.ax-gallery-grid')
+  for(const i of roomGames){
+   const b=document.createElement('button')
+   b.className='ax-mini'
+   b.dataset.game=String(i)
+   b.innerHTML=`<span class="ax-gallery-art" aria-hidden="true"></span><strong>${games[i][0]}</strong><small>${i===12?'2':'2–4'} players</small>`
+   b.onclick=()=>{d.close();room(i,join)}
+   grid.append(b)
+  }
   add(d,'<h3>Room results</h3>')
   const matches=history.filter(r=>r.size>1)
   if(!matches.length)add(d,'<p>Finish a private match to see your placing here.</p>')

@@ -93,6 +93,11 @@ async function captureArcade(browser,url){
   await view.getByRole('heading',{name:'Achievements'}).waitFor({timeout:3000})
   await view.getByRole('button',{name:'Close',exact:true}).click()
   await view.locator('[data-view="people"]').click()
+  const gallery=view.locator('.ax-gallery-grid')
+  assert.deepEqual(await gallery.locator('strong').allTextContents(),['Ludo','Royal Chess','Arrow Escape','Snakes & Ladders'])
+  assert.deepEqual(await gallery.locator('small').allTextContents(),['2–4 players','2 players','2–4 players','2–4 players'])
+  assert(await gallery.locator('button, strong').evaluateAll(items=>items.every(b=>b.scrollWidth<=b.clientWidth+1)))
+  assert(await view.locator('.ax-gallery-voice').isVisible())
   for(const selector of ['.ax-panel','.ax-social']){
    const choices=await view.locator(selector+' .ax-mini').allTextContents()
    assert.equal(choices.length,4)
@@ -102,6 +107,21 @@ async function captureArcade(browser,url){
   await view.reload()
   await view.getByRole('button',{name:'Use light theme'}).waitFor({timeout:3000})
   assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth),width)
+  if(width===390){
+   for(const join of [true,false]){
+    await view.locator('.ax-social h2 button').click()
+    const tabs=view.locator('.ax-modes button')
+    await tabs.last().click()
+    if(!join)await tabs.first().click()
+    assert.equal(await tabs.nth(+join).getAttribute('aria-pressed'),'true')
+    await gallery.locator(join?'[data-game="12"]':'[data-game="11"]').click()
+    await view.locator('#friends form').waitFor()
+    assert.equal(await view.locator('#friends .game').textContent(),join?'Royal Chess':'Arrow Escape')
+    assert.equal(await view.locator('#friends .code-field').isVisible(),join)
+    await view.locator('#game-back').click()
+    await view.locator('.ax-social').waitFor()
+   }
+  }
   await view.close()
  }
 }
