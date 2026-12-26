@@ -54,6 +54,7 @@ private val WebGameIds = listOf(
     GameIds.SNAKES_AND_LADDERS,
     GameIds.ARROW_ESCAPE,
     GameIds.CHESS,
+    GameIds.VELOCITY,
 )
 
 /**

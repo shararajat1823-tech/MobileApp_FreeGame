@@ -22,7 +22,7 @@ const server=http.createServer((req,res)=>{
   res.writeHead(200,{'content-type':mime[path.extname(name)]||'application/octet-stream','x-test-release':serverRelease,'cache-control':'no-cache'}).end(bytes);
  });
 });
-const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe','minesweeper','reaction-test','number-puzzle','tap-challenge','snakes-and-ladders','arrow-escape','chess'];
+const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe','minesweeper','reaction-test','number-puzzle','tap-challenge','snakes-and-ladders','arrow-escape','chess','velocity-x'];
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
@@ -73,6 +73,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   assert(!cacheURLs.includes(base+'/snake-game-over.webp'));
   assert(cacheURLs.includes(base+'/climb-setup.webp'));
   assert(cacheURLs.includes(base+'/climb-podium.webp'));
+  await page.evaluate(()=>fetch('./three-160.min.js').then(r=>r.text()));
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'Install app'}).waitFor();

@@ -88,7 +88,7 @@ const server=http.createServer((req,res)=>{
   await analyticsPage.reload()
   await analyticsPage.locator('.player-card').click()
   const profilePanel=analyticsPage.locator('.player-panel')
-  assert.equal(await profilePanel.locator('tbody tr').count(),13)
+  assert.equal(await profilePanel.locator('tbody tr').count(),14)
   assert.deepEqual((await profilePanel.locator('tbody tr').nth(5).locator('td').allTextContents()).slice(0,3),['Tic Tac Toe','2','1'])
   await profilePanel.locator('input').fill('Nova <b>7</b>')
   await profilePanel.getByRole('button',{name:'Fox'}).click()
@@ -132,7 +132,7 @@ const server=http.createServer((req,res)=>{
   await nav.locator('main .list').waitFor()
   for(const [width,height] of [[390,844],[844,390],[320,568]]){
    await nav.setViewportSize({width,height})
-   for(let id=0;id<13;id++){
+   for(let id=0;id<14;id++){
     await nav.evaluate(i=>play(i),id)
     const label='game '+id+' '+width+'x'+height
     if(id===12){
@@ -208,7 +208,7 @@ const server=http.createServer((req,res)=>{
    screen.on('pageerror',e=>errors.push(e.message))
    await screen.route('https://**/*',r=>r.abort())
    await screen.goto(url,{waitUntil:'domcontentloaded'})
-   const games=['ludo','snake','tiles','mem','bb','ttt','mine','rx','puzzle','tc','climb','arrows','royal']
+   const games=['ludo','snake','tiles','mem','bb','ttt','mine','rx','puzzle','tc','climb','arrows','royal','vx']
    for(const [id,game] of games.entries()){
     await screen.evaluate(i=>play(i),id)
     const view=screen.locator('#'+game)
@@ -236,10 +236,10 @@ const server=http.createServer((req,res)=>{
     await screen.locator('.gwp-back:visible').click()
     await screen.locator('main .list').waitFor()
    }
-   console.log(name+' passed all 13 game screens and Stage 1 layout checks')
+   console.log(name+' passed all 14 game screens and Stage 1 layout checks')
    await screen.close()
   }
-  console.log('Fixed Back passed on 13 games in three phone viewports')
+  console.log('Fixed Back passed on 14 games in three phone viewports')
   await page.goto(url)
   // Arrow Escape: hit the body of an arrow and check that saves reflect actual play.
   const arrowKey='gameweplay.arrow-escape.v1',arrowState=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),arrowKey)

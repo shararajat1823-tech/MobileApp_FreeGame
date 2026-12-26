@@ -6,13 +6,13 @@ const scope = new URL(self.registration.scope);
 const prefix = 'gameweplay-pwa:' + scope.pathname + ':';
 const cacheName = prefix + RELEASE;
 const games = ['2048','arrow-escape','brick-breaker','chess','ludo','memory-match','minesweeper','number-puzzle',
-  'reaction-test','snake','snakes-and-ladders','tap-challenge','tic-tac-toe'];
+  'reaction-test','snake','snakes-and-ladders','tap-challenge','tic-tac-toe','velocity-x'];
 const manifestURL = new URL('manifest.webmanifest', scope).href;
 const icons = ['icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
   'icons/apple-touch-icon.png','icons/favicon.png'];
 const files = [
   './', 'arcade.js', 'arcade.css', 'banner.webp', 'banner-snakes.webp', 'banner-arrows.webp', 'covers.webp', 'chess-rules.js', 'chess-cover.webp', 'chess-card.webp', 'chess-pieces.webp', 'chess-players.webp', 'chess-hall.webp', 'chess-crown.webp', 'pwa.js', 'pwa.css', 'nunito-latin.woff2', 'nunito-latin-800.woff2', 'nunito-latin-900.woff2', 'friends.js', 'firebase-peer.js', 'voice.js', 'manifest.webmanifest', 'ludo-dice.wav', 'ninja.png', 'snakes-and-ladders.png',
-  'chess-avatars.webp', 'chess-aurora.webp', 'chess-knights.webp', 'chess-stats.webp', 'climb-setup.webp', 'climb-podium.webp', 'friends-gallery.webp',
+  'velocity.webp', 'chess-avatars.webp', 'chess-aurora.webp', 'chess-knights.webp', 'chess-stats.webp', 'climb-setup.webp', 'climb-podium.webp', 'friends-gallery.webp',
   ...icons.map(file => file + '?v=' + BRAND_REVISION), ...games.map(game => game + '/')
 ];
 const urls = files.map(file => new URL(file, scope).href);
@@ -83,6 +83,19 @@ self.addEventListener('fetch', event => {
   url.search = '';
   url.hash = '';
   if (url.pathname.endsWith('/index.html')) url.pathname = url.pathname.slice(0,-'index.html'.length);
+  // Load the 3D engine on demand. Subsequent races work offline.
+  if (url.href === new URL('three-160.min.js', scope).href) {
+    event.respondWith((async () => {
+      const cached = await readCache(url.href);
+      if (cached) return cached;
+      const response = await fetch(req);
+      if (response.ok) {
+        try { await (await caches.open(cacheName)).put(url.href, response.clone()); } catch {}
+      }
+      return response;
+    })());
+    return;
+  }
   const cachedURL = known.get(url.href);
   if (!cachedURL) return;
   // Manifest refreshes and requests for a different icon revision are allowed

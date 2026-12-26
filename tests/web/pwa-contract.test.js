@@ -7,7 +7,7 @@ const {test} = require('node:test');
 const root = path.join(__dirname,'../../web');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const slugs=['2048','arrow-escape','brick-breaker','chess','ludo','memory-match','minesweeper','number-puzzle',
- 'reaction-test','snake','snakes-and-ladders','tap-challenge','tic-tac-toe'];
+ 'reaction-test','snake','snakes-and-ladders','tap-challenge','tic-tac-toe','velocity-x'];
 test('manifest has a stable ID, standalone launch, correct PNG sizes and maskable icon',()=>{
  const m=JSON.parse(read('manifest.webmanifest'));
  assert.equal(m.id,'./'); assert.equal(m.start_url,'./'); assert.equal(m.scope,'./');

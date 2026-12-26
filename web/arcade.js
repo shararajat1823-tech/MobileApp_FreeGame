@@ -27,7 +27,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   clock:'M12 3a9 9 0 1 0 .1 0M12 7v5l4 2'
  }
  const svg=id=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`
- const titles=['Race all four pawns home.','Chase apples. Dodge your tail.','Merge tiles to reach 2048.','Find every matching pair.','Clear the wall with precision.','Line up three to win.','Flag the mines. Clear the board.','Tap the moment it turns green.','Slide the tiles into order.','Hit targets and build a combo.','Climb to 100 before your rivals.','Clear a path for each arrow.','Checkmate the opposing king.']
+ const titles=['Race all four pawns home.','Chase apples. Dodge your tail.','Merge tiles to reach 2048.','Find every matching pair.','Clear the wall with precision.','Line up three to win.','Flag the mines. Clear the board.','Tap the moment it turns green.','Slide the tiles into order.','Hit targets and build a combo.','Climb to 100 before your rivals.','Clear a path for each arrow.','Checkmate the opposing king.','Race through Neon Metropolis.']
  const {rounds,history,recent,bonus,day,quest,tasks,done}=profile
  const total=rounds.reduce((n,r)=>n+r.played,0)
  const wins=rounds.reduce((n,r)=>n+r.wins,0)
@@ -35,7 +35,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  /** @type {[string,number,number][]} */
  const badges=[['First finish',total,1],['Explorer',rounds.filter(r=>r.played).length,5],['Hat trick',wins,3],['Regular',total,25],['All-rounder',rounds.filter(r=>r.played).length,games.length],['Daily hero',bonus/30,5]]
  const cover=(i,tile=false)=>{
-  const style=i===12
+  const style=i===13?'background:center/cover url(./velocity.webp);border-radius:18%':i===12
    ?tile?'background:center/contain no-repeat url(./chess-card.webp)':'background:center/cover url(./chess-cover.webp);border-radius:18%'
    :`--x:${i%3*50}%;--y:${Math.floor(i/3)*100/3}%`
   return `<span aria-hidden="true" class="ax-cover" style="${style}"></span>`
@@ -160,7 +160,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  const input=/** @type {HTMLInputElement} */(get('.ax-find input'))
  let category='All'
  const filters=get('.ax-filters')
- const groups=['All','Board','Puzzle','Arcade','Strategy','Reflex','Memory']
+ const groups=['All','Board','Puzzle','Arcade','Strategy','Reflex','Memory','Racing']
  filters.innerHTML=groups.map(group=>`<button>${group}</button>`).join('')
  function filter(){
   const search=input.value.trim().toLowerCase()

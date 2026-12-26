@@ -372,4 +372,7 @@
     <string name="chess_title">Royal Chess</string>
     <string name="chess_desc">Play the computer or a friend on one device.</string>
     <string name="chess_how_to">Tap a piece, then a highlighted square. Checkmate the opposing king to win.</string>
+    <string name="velocity_title">Velocity X</string>
+    <string name="velocity_desc">Race through Neon Metropolis on a superbike.</string>
+    <string name="velocity_how_to">Steer with the arrows, brake before corners and use nitro on straights. Finish three laps first.</string>
 </resources>
