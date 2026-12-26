@@ -2646,17 +2646,20 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #royal .win .rc-score>b{font-size:25px}
 }
 @media(prefers-reduced-motion:no-preference){
- #royal .rc-hero .rc-trails{animation:rc-stardust 2.6s .4s ease-out 2;stroke-dasharray:1}
- #royal .rc-champion{animation:rc-triumph 1.12s cubic-bezier(.18,.72,.25,1) backwards}
- #royal .rc-rival{animation:rc-bow 1.15s ease-in-out backwards}
- #royal .rc-north{animation:rc-aurora 4s ease-in-out alternate 4}
- #royal .win .rc-hero:before{animation:rc-arrive 1.6s ease-out backwards}
+ #royal .rc-hero .rc-trails{animation:rc-stardust 3s .45s linear 2;stroke-dasharray:1}
+ #royal .rc-champion{animation:rc-triumph 1.65s cubic-bezier(.22,.58,.22,1) backwards}
+ #royal .rc-rival{animation:rc-bow 1.75s .08s cubic-bezier(.35,0,.2,1) backwards}
+ #royal .rc-north{animation:rc-aurora 5s ease-in-out alternate 4 both}
+ #royal .win .rc-hero:before{animation:rc-arrive 2s cubic-bezier(.2,.65,.25,1) backwards}
+ #royal .win h2{animation:rc-word .72s .42s ease-out backwards,rc-shine 1.5s 1s ease-in-out backwards}
+ #royal .win .rc-sum>*{animation-duration:.55s}
 }
-@keyframes rc-stardust{from{stroke-dashoffset:1;opacity:0}30%{opacity:.9}60%{stroke-dashoffset:0;opacity:.45}to{stroke-dashoffset:-1;opacity:0}}
-@keyframes rc-arrive{from{transform:scale(1.16);opacity:.4}}
-@keyframes rc-aurora{from{opacity:.1;transform:translateX(-12%)}to{opacity:1;transform:translateX(8%)}}
-@keyframes rc-triumph{0%{opacity:0;transform:translate(25%,-12%) scale(.48)}60%{opacity:1;transform:translateY(-7%) scale(1.02)}82%{transform:translateY(1%)}}
-@keyframes rc-bow{0%,15%{transform:translate(-28%,16%) scale(1.5) rotate(18deg)}75%{transform:rotate(-5deg)}}
+@keyframes rc-stardust{from{stroke-dashoffset:1;opacity:0}35%{opacity:.85}65%{opacity:.5}to{stroke-dashoffset:-1;opacity:0}}
+@keyframes rc-arrive{from{transform:scale(1.1);opacity:.55}}
+@keyframes rc-aurora{from{opacity:.25;transform:translateX(-10%)}to{opacity:1;transform:translateX(8%)}}
+/* One continuous ease to rest. Keep the pieces anchored to the board. */
+@keyframes rc-triumph{from{opacity:.22;transform:translate(16%,-7%) scale(.64)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes rc-bow{from{transform:translate(-22%,12%) scale(1.35) rotate(14deg)}to{transform:translate(0,0) scale(1) rotate(0deg)}}
 @keyframes rc-fall{0%{transform:none;animation-timing-function:ease-out}14%{transform:rotate(calc(var(--tip)*-5deg));animation-timing-function:cubic-bezier(.6,0,.9,.6)}70%{transform:translate(calc(var(--tip)*-24%),-19%) rotate(calc(var(--tip)*88deg));animation-timing-function:ease-out}84%{transform:translate(calc(var(--tip)*-24%),-21%) rotate(calc(var(--tip)*79deg));animation-timing-function:ease-in}}
 @keyframes rc-dawn{from{opacity:0}}
 @keyframes rc-turn{to{transform:rotate(72deg)}}
@@ -7771,11 +7774,11 @@ function winEffect(game,result){
  const gold='color:#ffe782;text-shadow:0 0 4px #ff9c00,0 0 12px #ffd036'
  if(game==='chess'){
   // The light spirals around the winning knight, leaving a fading trail of sparks.
-  for(let i=0;i<56;i++){
-   const t=i/55,a=t*Math.PI*3.6,x=w*(.3+.34*Math.cos(a)),y=h*(.74-.62*t+.055*Math.sin(a))
+  for(let i=0;i<36;i++){
+   const t=i/35,a=t*Math.PI*3.6,x=w*(.3+.34*Math.cos(a)),y=h*(.74-.62*t+.055*Math.sin(a))
    const dx=Math.cos(i*17)*w*.08
    piece(i%6?'·':'✦',gold+';font-size:'+(i%6?14:18)+'px',
-    [pose(x,y,0),pose(x,y,1),pose(x+dx*.4,y-9,.7),pose(x+dx,y-36,0)],360+920*t,700)
+    [pose(x,y,0),pose(x,y,1),pose(x+dx*.4,y-9,.7),pose(x+dx,y-36,0)],500+1450*t,1050)
   }
  }else if(game==='ludo'){
   // Two showers of gold sparks above the podium.
@@ -7832,7 +7835,8 @@ function winEffect(game,result){
    }
   }
  }
- setTimeout(()=>layer.remove(),2000)
+ if(game==='chess')layer.animate([{opacity:1,offset:.8},{opacity:0}],3100).onfinish=()=>layer.remove()
+ else setTimeout(()=>layer.remove(),2000)
  return layer
 }
 
@@ -10752,7 +10756,16 @@ function royalChess(net){
   if(over||!history.length)return write('match.v1',null)
   write('match.v1',{level,minutes,left,elapsed,moves:history.map(m=>m.san)})
  }
+ // Warm the result art during play so it can appear together on the first frame.
+ let victoryArt
  function start(diff=1,time=10,saved){
+  victoryArt??=['knights','aurora','stats'].map(name=>{
+   const img=new Image()
+   img.decoding='async'
+   img.src='./chess-'+name+'.webp'
+   img.decode?.().catch(()=>{})
+   return img
+  })
   stopMusic()
   lobby.hidden=true;lobby.replaceChildren();board.hidden=false
   root.scrollTop=0
