@@ -10493,8 +10493,10 @@ function royalChess(){
   const tray=color=>'<span data-by="'+color+'">'+taken.filter(m=>m.color===color).map(m=>piece(m.captured,color==='w'?'b':'w')).join('')+'</span>'
   const white=taken.filter(m=>m.color==='w').length
   const [first,second]=labels()
+  // The text names the color of the pieces above it. Screen readers hear who captured them.
+  const lost=(color,n,by)=>'<span'+(n?' role="img" aria-label="'+by+' captured '+n+'">'+color+' lost · '+n:'>')+'</span>'
   get('.rc-taken').innerHTML=!taken.length?'':tray('w')+tray('b')+
-   '<div class="rc-row"><span>'+first+' · '+white+'</span>Total captures · '+taken.length+'<span>'+second+' · '+(taken.length-white)+'</span></div>'
+   '<div class="rc-row">'+lost('Black',white,first)+lost('White',taken.length-white,second)+'</div>'
   log.innerHTML=history.map((m,i)=>(i%2?'':(i/2+1)+'. ')+'<span>'+m.san+'</span>').join('')||
    button('new',(level<0?'Pass & play':'Computer · '+['Easy','Medium','Hard'][level])+' · '+(minutes?minutes+' min':'Untimed')+'  ⌄')
   log.scrollLeft=log.scrollWidth
