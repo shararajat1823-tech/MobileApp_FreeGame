@@ -25,6 +25,17 @@ test('each Arrow Escape language has labels and keeps level and progress numbers
 const source=html.slice(html.indexOf('// ARROW-ENGINE-START'),html.indexOf('// ARROW-ENGINE-END'))
 const {arrowBoard,arrowBlocker,arrowRemove,arrowHint}=new Function(source+';return {arrowBoard,arrowBlocker,arrowRemove,arrowHint}')()
 
+test('either duel colour can finish every level with the rival completely stationary',()=>{
+ for(let level=1;level<=200;level++){
+  const original=arrowBoard(level)
+  for(const seat of [0,1]){
+   const b={...original,cells:original.cells.slice(),owner:id=>id%2}
+   for(let id=seat;id<b.paths.length;id+=2)assert(arrowRemove(b,id),'Level '+level+' arrow '+id)
+   for(let id=1-seat;id<b.paths.length;id+=2)for(const cell of b.paths[id])assert.equal(b.cells[cell],id+1)
+  }
+ }
+})
+
 test('200 unique, repeatable levels with the requested difficulty ranges and continuous paths',()=>{
  const seen=new Set(),shapes=new Set()
  let longest=0

@@ -9604,11 +9604,12 @@ function arrowBoard(level,legacy=false){
 }
 // Trace from the tip to the first occupied cell or the board boundary.
 // The preview and move validation must always agree, including after removals.
-function arrowRay({paths,cells,pitch},id){
+function arrowRay({paths,cells,pitch,owner},id){
  const path=paths[id],step=path[0]-path[1]
  let distance=1
  for(let q=path[0]+step;q>=pitch&&q<cells.length-pitch&&q%pitch&&q%pitch!==pitch-1;q+=step,distance++){
-  if(cells[q])return {block:cells[q]-1,distance}
+  // Duel arrows can fly through the other colour without removing it.
+  if(cells[q]&&(!owner||owner(cells[q]-1)===owner(id)))return {block:cells[q]-1,distance}
  }
  return {block:-1,distance:distance-.5}
 }
@@ -9820,9 +9821,7 @@ function arrowEscape(net){
  // Interleave the puzzle's removal order. Alternate the opening seat on rematches.
  const owner=id=>(id+net.round-1)%2
  const duelGuide=duel&&('Tap your '+(net.seat?'red':'black')+' arrows · Hold to preview')
- const pendingDuel=new Map()
- const duelStatus=()=>board.paths.some(([head],id)=>owner(id)===net.seat&&board.cells[head]&&arrowBlocker(board,id)<0)
-  ?duelGuide:'No clear path · Waiting for your rival'
+ let pendingClears=0
  let afterFlight,lastFrame=0
  let board,run,art,frame=0,dragged=false,focus=null,messageTimer
  let w=0,h=0,unit=1,min=1,max=1,x0=0,y0=0,ratio=1,stretch=1
@@ -9839,7 +9838,7 @@ function arrowEscape(net){
  }
  function tell(text){
   clearTimeout(messageTimer)
-  msg.textContent=t(text||(unit<10?'Tap to zoom in':duel?duelStatus():run.hint!=null?'Follow the highlighted arrow':'Tap to move · Hold to preview'))
+  msg.textContent=t(text||(unit<10?'Tap to zoom in':duel?duelGuide:run.hint!=null?'Follow the highlighted arrow':'Tap to move · Hold to preview'))
   msg.classList.add('visible')
   if(!duel||text)messageTimer=setTimeout(()=>duel?tell():msg.classList.remove('visible'),1800)
  }
@@ -10073,7 +10072,6 @@ function arrowEscape(net){
  function attempt(id){
   if(id<0||box.open||!run.lives||!board.cells[board.paths[id][0]])return
   if(duel&&owner(id)!==net.seat){tell();return}
-  if(pendingDuel.has(id))return
   // Ignore duplicate hits during a bounce, but allow a retry once its path clears.
   if(flights.has(id)&&arrowBlocker(board,id)>=0)return
   unlock()
@@ -10081,7 +10079,7 @@ function arrowEscape(net){
    if(!racing||net.held()||raceEnd||!net.submit(id))return
    // The host plays synchronously in listen(). Guests draw without waiting for the echo.
    if(!net.seat)return
-   if(duel)pendingDuel.set(id,arrowBlocker(board,id)<0)
+   if(duel&&arrowBlocker(board,id)<0)pendingClears++
   }
   fly(id)
   if(net)showScore(racers[net.seat],board,run.lives)
@@ -10480,8 +10478,7 @@ function arrowEscape(net){
  const clearedBy=r=>duel?r.done:r.board.paths.length-r.board.remaining
  function showScore(r,b,lives){
   if(duel){
-   let done=r.done
-   if(r.local&&!raceEnd)for(const clear of pendingDuel.values())if(clear)done++
+   const done=r.done+(r.local&&!raceEnd?pendingClears:0)
    const score=r.row.querySelector('strong')
    if(score.textContent!==String(done)){
     if(score.textContent&&!reduced)score.animate([{transform:'scale(1.24)'},{transform:'scale(1)'}],230)
@@ -10500,7 +10497,10 @@ function arrowEscape(net){
   root.classList.add('ae-race')
   root.classList.toggle('ae-duel',duel)
   start(net.level,true)
-  if(duel)canvas.setAttribute('aria-label',duelGuide)
+  if(duel){
+   board.owner=owner
+   canvas.setAttribute('aria-label',duelGuide)
+  }
   const copyBoard=()=>({...board,cells:board.cells.slice()})
   // The guest renders its pending taps immediately but replays the host's
   // ordered steps on a separate confirmed copy before deciding the winner.
@@ -10564,17 +10564,9 @@ function arrowEscape(net){
    if(clear)r.done++
    else r.lives--
    if(net.seat&&clear)arrowRemove(shared,id)
-   if(!r.local){
-    fly(id,true,ray)
-    if(preview)showPreview(preview.id)
-    else if(clear)tell()
-   }else if(!net.seat)fly(id)
-   else{
-    // A rival may have cleared the blocker just before a guest's bounce
-    // reached the host. Refund the speculative heart and play the exit once.
-    if(clear&&!pendingDuel.get(id)){run.lives++;fly(id)}
-    pendingDuel.delete(id)
-   }
+   if(!r.local)fly(id,true,ray)
+   else if(!net.seat)fly(id)
+   else if(clear)pendingClears--
   }
   function check(at){
    scores()

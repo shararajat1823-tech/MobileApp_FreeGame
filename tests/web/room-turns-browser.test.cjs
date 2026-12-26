@@ -245,14 +245,12 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
    assert.deepEqual(await taps(guest,[0,5,5,1,3]),['2',2])
    await host.locator('.ae-racers>div').nth(1).locator('strong',{hasText:'2'}).waitFor()
    assert.equal(await host.locator('.ae-duel-hearts .lost').count(),1)
-   // Host's 0 frees red 5 and 7. The guest wins without waiting for flight frames.
-   assert.deepEqual(await taps(host,[0,2]),['2',3])
-   await guest.locator('.ae-racers>div').first().locator('strong',{hasText:'2'}).waitFor()
+   // Black 0 still crosses both exit rays. Red must win even if black never moves.
    assert.deepEqual(await taps(guest,[5,7]),['4',2])
    for(const p of pages){
     await p.locator('.ae-places>div').first().getByText('4 / 4',{exact:false}).waitFor()
     assert.equal(await p.locator('.ae-places bdi').first().innerText(),p===guest?'You':'Rae')
-    assert.match(await p.locator('.ae-places>div').last().innerText(),/2 \/ 4/)
+    assert.match(await p.locator('.ae-places>div').last().innerText(),/0 \/ 4/)
     await p.getByRole('button',{name:'Rematch'}).click()
    }
    for(const p of pages){
