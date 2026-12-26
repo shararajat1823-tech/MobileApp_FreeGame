@@ -2390,9 +2390,15 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal .fallen.left{--tip:-1}
 #royal .fallen .rc-man{background-image:url(./chess-pieces.webp);transform-origin:50% 92%;transform:translate(calc(var(--tip)*-24%),-19%) rotate(calc(var(--tip)*84deg))}
 #royal .rc-taken{padding:0 5%;height:24px}
-#royal .rc-taken .rc-man{width:min(5vw,21px);margin-right:clamp(-13px,-2.4vw,-6px)}
+#royal .rc-taken:not(:empty){display:grid;grid-template:24px 14px / 1fr 1fr;height:38px;font-size:11px;font-weight:600}
 #royal .rc-taken span{display:flex}
-#royal .rc-taken .rc-man{position:relative;z-index:4;pointer-events:none;filter:drop-shadow(0 0 1px #fff9) drop-shadow(0 2px 1px #0006)}
+#royal .rc-taken [data-by=b]{justify-content:flex-end}
+#royal .rc-taken .rc-man{width:min(5vw,21px);position:relative;z-index:4;pointer-events:none;filter:drop-shadow(0 0 1px #fff9) drop-shadow(0 2px 1px #0006)}
+#royal .rc-taken .rc-man+.rc-man{margin-left:clamp(-13px,-2.4vw,-6px)}
+#royal .rc-taken .rc-row{grid-column:1/-1}
+#royal .rc-taken .rc-row span{flex:1}
+#royal .rc-taken .rc-row span:last-child{justify-content:flex-end}
+#royal .rc-taken:not(:empty)+.rc-log{min-height:38px;padding:2px 0}
 #royal .rc-log{width:96%;min-height:52px;overflow-x:auto;white-space:nowrap;padding:6px 0;font-size:14px;scrollbar-width:none}
 #royal .rc-log button{padding:9px 14px;border:1px solid var(--line);background:var(--glass);border-radius:22px}
 #royal .rc-log span{display:inline-block;border:1px solid var(--line);border-radius:9px;margin:0 5px;padding:4px 9px;background:var(--glass)}
@@ -2561,13 +2567,16 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #royal .rc-wrap{gap:2px}
  #royal .rc-face{width:38px}
  #royal .rc-log{min-height:40px;padding:0}
+ #royal .rc-taken:not(:empty){grid-template-rows:19px 13px;height:32px}
+ #royal .rc-taken:not(:empty)+.rc-log{min-height:32px;padding:0}
+ #royal .rc-taken .rc-man{width:16px}
+ #royal .rc-taken .rc-man+.rc-man{margin-left:-10px}
 }
 @media(orientation:landscape) and (max-height:600px){
  #royal .rc-wrap{display:grid;width:min(100%,980px);grid-template-columns:minmax(230px,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto auto;column-gap:14px;padding-inline:calc(10px + env(safe-area-inset-left)) calc(10px + env(safe-area-inset-right))}
  #royal .rc-space{grid-area:1/2/6/3;height:100%;max-height:none}
  #royal .rc-bar{font-size:18px}
  #royal .rc-tools{padding:0}
- #royal .rc-taken .rc-man{width:16px;margin-right:-10px}
 }
 </style><link rel="stylesheet" href="./arcade.css"></head><body>
 <div id="gwp-launch"><strong>Game<span>WePlay</span></strong><div role="status">Opening games…</div><button onclick="location.reload()">Retry</button></div>
@@ -10480,7 +10489,12 @@ function royalChess(){
    const paths=legal.filter(m=>!m.captured&&'brq'.includes(m.piece)).map(m=>'M'+point(selected)+' L'+point(m.to)).join(' ')
    if(paths)grid.insertAdjacentHTML('beforeend','<svg class="rc-paths" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 8 8"><path d="'+paths+'"/></svg>')
   }
-  get('.rc-taken').innerHTML=!history.some(m=>m.captured)?'':['b','w'].map(color=>'<span>'+history.filter(m=>m.captured&&m.color===color).map(m=>piece(m.captured,color==='b'?'w':'b')).join('')+'</span>').join('')
+  const taken=history.filter(m=>m.captured)
+  const tray=color=>'<span data-by="'+color+'">'+taken.filter(m=>m.color===color).map(m=>piece(m.captured,color==='w'?'b':'w')).join('')+'</span>'
+  const white=taken.filter(m=>m.color==='w').length
+  const [first,second]=labels()
+  get('.rc-taken').innerHTML=!taken.length?'':tray('w')+tray('b')+
+   '<div class="rc-row"><span>'+first+' · '+white+'</span>Total captures · '+taken.length+'<span>'+second+' · '+(taken.length-white)+'</span></div>'
   log.innerHTML=history.map((m,i)=>(i%2?'':(i/2+1)+'. ')+'<span>'+m.san+'</span>').join('')||
    button('new',(level<0?'Pass & play':'Computer · '+['Easy','Medium','Hard'][level])+' · '+(minutes?minutes+' min':'Untimed')+'  ⌄')
   log.scrollLeft=log.scrollWidth
@@ -10523,7 +10537,7 @@ function royalChess(){
  // board render, so a flip, undo or subsequent move clears them immediately.
  function capture(m,from,dest,to){
   const target=m.isEnPassant()?get('[data-square='+m.to[0]+m.from[1]+']'):dest
-  const tray=get('.rc-taken span:'+(m.color==='b'?'first':'last')+'-child .rc-man:last-child')
+  const tray=get('.rc-taken [data-by='+m.color+'] .rc-man:last-child')
   const box=grid.getBoundingClientRect(),dx=from.x-to.x,dy=from.y-to.y
   const x=to.x-box.x+to.width/2,y=to.y-box.y+to.height*.7
   const leap=m.piece==='n',bend=to.width*(leap ? .75 : .24),flight=leap?205:165
