@@ -393,7 +393,19 @@ const server=http.createServer((req,res)=>{
   assert.equal(await arrow.locator('.ae-prize').count(),0)
   await arrow.getByRole('button',{name:'Try again'}).tap()
   assert.equal((await arrowState()).runs[1].lives,3)
-  for(let i=0;i<6;i++)await tapArrow(i)
+  // Dispatch both taps synchronously, before even a reduced-motion flight can finish.
+  const points=await Promise.all([0,1].map(i=>arrowPoint(i)))
+  await arrow.locator('canvas').evaluate((c,points)=>{
+   // Synthetic pointers are not registered with the OS for pointer capture.
+   c.setPointerCapture=()=>{}
+   try{
+    for(const {x,y} of points)for(const type of ['pointerdown','pointerup']){
+     c.dispatchEvent(new PointerEvent(type,{pointerId:7,pointerType:'touch',clientX:x,clientY:y}))
+    }
+   }finally{delete c.setPointerCapture}
+  },points)
+  assert.deepEqual((await arrowState()).runs[1].removed,[0,1])
+  for(let i=2;i<6;i++)await tapArrow(i)
   const prize=arrow.locator('dialog .ae-prize')
   await prize.waitFor({timeout:3000})
   assert.equal(await arrow.locator('dialog .ae-lives use:not(.lost)').count(),3)

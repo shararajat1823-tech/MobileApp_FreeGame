@@ -20,10 +20,15 @@ export function roomFailureReason(message){
  if(/lost connection|could not connect/i.test(message))return 'connection_lost'
  return null
 }
-export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,prepareAudio,onFailure,profileName}){
+export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,prepareAudio,onFailure,profileName,arrowRoom}){
  if(!['ludo','snakes-and-ladders','chess','arrow-escape'].includes(slug))throw Error('Unsupported game')
  const chess=slug==='chess',limit=chess?2:4,joinLimit=10000,slowJoinLimit=25000
- const streamRoom=chess||slug==='arrow-escape'
+ const race=slug==='arrow-escape',streamRoom=chess||race
+ const arrowLimit=arrowRoom?.limit
+ const validLevel=(level,max)=>Number.isInteger(level)&&level>=1&&level<=max
+ const sharedLimit=()=>Math.min(arrowLimit,...members.slice(1).map(m=>m.limit))
+ let pickedLevel
+ const pendingTaps=[]
  let counts,pausedAt=0,startedAt=0
  let sawRoom=false,missingRoom=false
  preloadFirebase().catch(()=>{})
@@ -34,7 +39,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
  // held: the room is waiting for a player to reconnect, so nobody can play.
  // onleave(seat) is set by the game. A friend left: drop them, then offer the turn again.
  const net={seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting||closed,info,again:rematch,onleave:null,
-  listen,submit,pending:()=>!!request,now:()=>Math.round((waiting?pausedAt:performance.now())-startedAt),finish(){
+  listen,submit,pending:()=>!!request||!!pendingTaps.length,now:()=>Math.round((waiting?pausedAt:performance.now())-startedAt),finish(){
   finished=true;prompt=null;hideNotice()
   // With everyone else gone, there's nobody to play again with.
   if(host&&present()<2)close()
@@ -123,7 +128,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
  function entry(error=''){
   page.innerHTML=`<section><div class="game"></div><div class="people" aria-hidden="true"><i></i><i></i><i></i></div>
    <h1>Play with friends</h1><p>${chess?'1 vs 1 · Random colors':'2–4 players'} · Separate devices · Voice chat</p>
-   ${slug==='arrow-escape'?'<p>Same puzzle, three hearts. First to clear wins!</p>':''}
+   ${race?'<p>Same puzzle, three hearts. First to clear wins!</p>':''}
    <form><label>Your name<input maxlength="16" placeholder="Enter your name" autocomplete="nickname" required></label>
    <div class="tabs"><button type="button" class="create">Create room</button><button type="button" class="join">Join room</button></div>
    <label class="code-field">Room code<input maxlength="16" autocapitalize="characters" spellcheck="false" placeholder="XXXX XXXX XXXX"></label>
@@ -177,6 +182,15 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   one('.share').hidden=!host
   one('.begin').hidden=!host
   if(chess&&host)one('.begin').insertAdjacentHTML('beforebegin','<label>Minutes per player <select><option>5</option><option selected>10</option><option>15</option></select></label>')
+  if(race){
+   one('.begin').insertAdjacentHTML('beforebegin',host
+    ?'<label>Race level <select class="race-level"></select></label><p class="shared-level"></p>'
+    :'<p class="shared-level"></p>')
+   if(host)one('.race-level').onchange=e=>{
+    pickedLevel=Number(e.target.value)
+    syncLevel()
+   }
+  }
   one('.begin').onclick=()=>{
    if(!host||members.length<2||playing||confirmation)return
    prepareAudio?.()
@@ -208,6 +222,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   names.forEach((n,i)=>{
    const row=document.createElement('div'),badge=document.createElement('i'),label=document.createElement('bdi'),tag=document.createElement('small')
    badge.textContent=i+1
+   if(race){badge.style.background=arrowRoom.colors[i];badge.style.color='white'}
    label.textContent=n;tag.textContent=[i===0?'Host':'',i===seat?'You':''].filter(Boolean).join(' · ')
    row.append(badge,label,tag);roster.append(row)
    if(icons)badge.outerHTML=icons[i]
@@ -223,10 +238,21 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    !peer?.open?'Reconnecting your room… Keep this tab open.':
    count===1?'Room ready · After sharing, return here so friends can join.':count+' of '+limit+' players ready'
  }
+ function syncLevel(){
+  const max=sharedLimit(),picker=one('.race-level')
+  if(picker.options.length!==max){
+   picker.replaceChildren(...Array.from({length:max},(_,i)=>new Option('Level '+(i+1),String(i+1))))
+  }
+  net.level=Math.min(pickedLevel??max,max)
+  picker.value=String(net.level)
+  one('.shared-level').textContent=max===1?'Everyone can play Level 1':'Levels 1–'+max+' unlocked by everyone'
+  broadcast({t:'level',level:net.level})
+ }
  function update(){
   const names=members.map(m=>m.name)
   list(names,0)
   members.forEach((m,i)=>{if(i)write(m.conn,{t:'lobby',names,seat:i})})
+  if(race&&!playing)syncLevel()
   shareVoice()
  }
  // Voice chat: each player has a voice ID. The host tells everyone whose ID is in which
@@ -291,7 +317,15 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    net.minutes=host?Number(one('select').value):msg.minutes
    if(![0,1].includes(net.white)||![5,10,15].includes(net.minutes))return fail('Invalid room.')
   }
-  if(host)broadcast({t:'start',round:net.round+1,...(chess?{white:net.white,minutes:net.minutes}:{})})
+  if(race){
+   // A rematch advances only as far as everyone still in the room has unlocked.
+   const max=host?sharedLimit():arrowLimit
+   const level=host?(net.round?Math.min(net.level+1,max):net.level):msg.level
+   if(!validLevel(level,max))return fail('Invalid room. Check the level and refresh GameWePlay.')
+   net.level=level
+   pendingTaps.length=0
+  }
+  if(host)broadcast({t:'start',round:net.round+1,...(chess?{white:net.white,minutes:net.minutes}:race?{level:net.level}:{})})
   counts=net.names.map(()=>0);startedAt=performance.now()
   net.round++;seq=0;grant=-1;queue=[];history=[];leaving=[];prompt=null;request=null
   playing=true;finished=false;waiting=false;again.clear();hideNotice()
@@ -309,9 +343,16 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
  }
  function submit(value){
   if(!prompt?.accept||closed||waiting||request||!prompt.accept(net.seat,value))return
-  const msg={t:'action',round:net.round,id:counts[net.seat],value}
+  const msg={t:'action',round:net.round,id:counts[net.seat]+pendingTaps.length,value}
   if(host)commitAction(0,msg)
-  else{request=msg;write(link,msg)}
+  else{
+   // The ordered channel can carry several race moves before the first echo.
+   // Keep each unconfirmed move for replay after a disconnect.
+   if(race&&Number.isInteger(value))pendingTaps.push(msg)
+   else request=msg
+   write(link,msg)
+  }
+  return true
  }
  function commitAction(seat,{id,value}){
   if(waiting||!prompt?.accept||id!==counts[seat]||!prompt.accept(seat,value))return
@@ -323,7 +364,11 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   if(!Number.isInteger(seat)||seat<0||seat>=counts.length||!Number.isSafeInteger(at)||at<0||!prompt.accept(seat,value))
    return fail('The boards are out of sync.')
   seq++;counts[seat]++
-  if(seat===net.seat)request=null
+  if(seat===net.seat){
+   if(!host&&race&&Number.isInteger(value)){
+    if(pendingTaps.shift()?.value!==value)return fail('The boards are out of sync.')
+   }else request=null
+  }
   if(!host)startedAt=performance.now()-at
   prompt.receive(seat,value,at)
  }
@@ -516,7 +561,8 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    previous.conn=conn;old.close()
   }else{
    if(members.length>=limit)return write(conn,{t:'reject'})
-   members.push({conn,name:clean(msg.name),key:msg.key})
+   if(race&&!validLevel(msg.limit,Number.MAX_SAFE_INTEGER))return write(conn,{t:'reject',update:true})
+   members.push({conn,name:clean(msg.name),key:msg.key,limit:msg.limit})
   }
   update()
  }
@@ -539,6 +585,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
  function receiveGuest(msg){
   // Any message from the host shows this guest's link works again.
   if(linkLost){linkLost=false;clearTimeout(deadline)}
+  if(msg.t==='reject'&&msg.update)return fail('Refresh GameWePlay and rejoin the room.')
   if(msg.t==='reject')return fail(msg.left?'The game went on without you.':'This room is full or the game has started.')
   if(msg.t==='end')return fail('The host closed the room.')
   if(msg.t==='lobby'&&(!playing||finished)){
@@ -551,12 +598,16 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    if(voice)write(link,{t:'v',k:'hi',v:voice.id})
    else startVoice()
   }
+  if(race&&msg.t==='level'&&!playing&&net.seat&&validLevel(msg.level,arrowLimit)){
+   one('.shared-level').textContent='Race · Level '+msg.level
+  }
   if(msg.t==='start'&&net.seat&&(!playing||finished)&&msg.round===net.round+1)return begin(msg)
   if(!playing)return
   if(msg.t==='pause')return disconnected()
   if(msg.t==='resume'){
    link.accepted=true;dialAttempts=0;resume()
    if(request?.t==='action')write(link,request)
+   if(!finished)for(const tap of pendingTaps)write(link,tap)
    return
   }
   if(msg.round!==net.round)return
@@ -598,7 +649,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    if(closed||link!==conn)return conn.close()
    sawRoom=true;missingRoom=false
    if(!playing)one('.message').textContent='Room found. Waiting for the host to respond…'
-   const join={t:'join',code,slug,key,name,round:net.round,next:playing?seq+queue.length:0}
+   const join={t:'join',code,slug,key,name,limit:arrowLimit,round:net.round,next:playing?seq+queue.length:0}
    write(conn,join)
    // Retry once on the same channel, keeping its place in the host's queue.
    if(!playing)conn.retryJoin=setTimeout(()=>{

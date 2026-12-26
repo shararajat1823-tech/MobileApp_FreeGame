@@ -2055,10 +2055,11 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows.ae-race footer{grid-template-columns:repeat(4,1fr)}
 #arrows .ae-racers{display:flex;width:min(96%,510px);gap:5px}
 #arrows .ae-racers>div{position:relative;flex:1;min-width:0;padding:6px 3px 8px;background:var(--ae-surface);border-radius:12px;overflow:hidden}
-#arrows .ae-racers .local{color:white;background:linear-gradient(115deg,#514adb,#2954ca)}
+#arrows .ae-racers .local{box-shadow:inset 0 0 0 2px var(--racer)}
+#arrows .ae-racers bdi:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--racer)}
 #arrows .ae-racers bdi{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px;font-weight:750}
 #arrows .ae-racers span{font-size:12px;font-weight:600}
-#arrows .ae-racers i{position:absolute;bottom:0;left:0;height:4px;background:#22c9a1}
+#arrows .ae-racers i{position:absolute;bottom:0;left:0;height:4px;background:var(--racer)}
 #arrows .ae-countdown{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#0e1d54ba;backdrop-filter:blur(6px);font-size:clamp(56px,16vw,100px);text-shadow:0 6px 25px #30279c}
 #arrows .ae-countdown.go{pointer-events:none;background:none;backdrop-filter:none;color:var(--ae-accent);text-shadow:0 0 15px white}
 #arrows .ae-places>div{display:flex;gap:10px;align-items:center;text-align:left;padding:9px 12px;margin:5px 0;border-radius:13px;background:var(--ae-surface);font-size:14px}
@@ -2960,7 +2961,8 @@ async function friends(code='',join=false){
   const {openRoom}=await import('./friends.js')
   if(!page.isConnected)return
   const pawns=id===0?count=>ludoColors(count).map(ludoPawn):null
-  activeRoom=openRoom({page,slug,profileName:playerProfile.read().name,title:games[id][0],code,join,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,prepareAudio:id===0?prepareLudoAudio:undefined,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
+  const arrowRoom=slug==='arrow-escape'?{limit:arrowLimit(arrowProgress().cleared),colors:arrowColors}:null
+  activeRoom=openRoom({page,slug,arrowRoom,profileName:playerProfile.read().name,title:games[id][0],code,join,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,prepareAudio:id===0?prepareLudoAudio:undefined,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
  }catch{
   gameAnalytics.emit('multiplayer_failure',{game:slug,reason:'room_module'});
   page.textContent='Could not open rooms. Check your connection. '
@@ -9693,11 +9695,17 @@ function arrowText(lang,key,n){
  const label=i<0?key:arrowLabels[key]?.[i]??key
  return n===undefined?label:label.replace('#',n)
 }
-function arrowEscape(net){
- const key='gameweplay.arrow-escape.v1',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const arrowKey='gameweplay.arrow-escape.v1'
+const arrowColors=['#205be0','#c45205','#00845e','#833bd1']
+const arrowLimit=cleared=>Math.min(ARROW_LEVELS,cleared+1)
+function arrowProgress(){
  let saved
- try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+ try{saved=JSON.parse(localStorage.getItem(arrowKey))}catch{}
  const cleared=Number.isInteger(saved?.cleared)&&saved.cleared>=0&&saved.cleared<=ARROW_LEVELS?saved.cleared:0
+ return {saved,cleared}
+}
+function arrowEscape(net){
+ const {saved,cleared}=arrowProgress(),key=arrowKey,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const state={cleared,muted:saved?.muted===true,runs:saved?.runs&&typeof saved.runs==='object'&&!Array.isArray(saved.runs)?saved.runs:{}}
  // Old clears keep one star. A replay can improve a rating but never lower it.
  state.stars={}
@@ -9785,11 +9793,14 @@ function arrowEscape(net){
  const msg=find('.ae-msg'),sound=find('.sound'),tips=find('.hint'),pointers=new Map()
  const holdMs=400
  let holdTimer,preview=null,lastBlocked=null
- let afterFlight
- let board,run,art,fx,frame=0,dragged=false,focus=null,messageTimer
+ const flights=new Map()
+ const colors=state.dark?['#72b5ff','#ffab5e','#4bd9a3','#c5a0ff']:arrowColors
+ const raceInk=net&&colors[net.seat]
+ let afterFlight,lastFrame=0
+ let board,run,art,frame=0,dragged=false,focus=null,messageTimer
  let w=0,h=0,unit=1,min=1,max=1,x0=0,y0=0,ratio=1,stretch=1
  const cap=(x,a,b)=>Math.max(a,Math.min(x,b))
- const unlocked=()=>Math.min(ARROW_LEVELS,state.cleared+1)
+ const unlocked=()=>arrowLimit(state.cleared)
  function persist(){
   if(net)return
   const level=board&&!board.remaining&&state.level<ARROW_LEVELS?state.level+1:state.level
@@ -9821,7 +9832,7 @@ function arrowEscape(net){
  function start(level,fresh=false){
   gameAnalytics.start(!fresh&&!!state.runs[level]?.removed?.length);
   if(box.open){box.close();box.replaceChildren()}
-  cancelGesture();fx=null;focus=null;lastBlocked=null
+  cancelGesture();flights.clear();focus=null;lastBlocked=null
   canvas.setAttribute('aria-busy','false')
   const keepTune=atMenu()&&menuTune
   menuTune=false
@@ -9929,33 +9940,35 @@ function arrowEscape(net){
   frame=0
   if(!root.isConnected||atMenu())return
   // Keep input responsive while optionally capping flight animation at 30 fps.
-  if(fx&&!reduced&&!state.nativeRate){
-   if(now-fx.last<32&&now-fx.start<fx.duration){paint();return}
-   fx.last=now
+  if(flights.size&&!reduced&&!state.nativeRate){
+   if(now-lastFrame<32){paint();return}
+   lastFrame=now
   }
+  for(const fx of flights.values())fx.elapsed=cap((now-fx.start)/fx.duration,0,1)
   ctx.setTransform(ratio*stretch,0,0,ratio,0,0);ctx.clearRect(0,0,w,h)
   ctx.translate(x0,y0);ctx.scale(unit,unit)
   ctx.lineJoin=ctx.lineCap='round'
   ctx.lineWidth=unit<5?.23:.19
-  const elapsed=fx?cap((now-fx.start)/fx.duration,0,1):0
-  const ink=state.dark?'#e3e9ff':'#121831'
+  const ink=raceInk||(state.dark?'#e3e9ff':'#121831')
   // Cleared cells leave a quiet dotted footprint, without changing hit testing.
   ctx.fillStyle=state.dark?'#364067':'#d8ddf1'
   const dots=new Path2D()
-  for(const id of run.removed)for(let j=0;j<art[id].pts.length;j++){
-   const [x,y]=art[id].pts[j]
-   // The tail reveals dots as it moves, not before it has left the cell.
-   if(fx?.id===id&&!reduced&&j<art[id].pts.length-1-flightDistance(art[id],elapsed))continue
-   if(x0+x*unit<0||x0+x*unit>w||y0+y*unit<0||y0+y*unit>h)continue
-   dots.moveTo(x+.06,y);dots.arc(x,y,.06,0,Math.PI*2)
+  for(const id of run.removed){
+   const a=art[id],fx=flights.get(id)
+   // Reveal each path only behind its own moving tail.
+   const first=fx&&!reduced?Math.max(0,Math.ceil(a.pts.length-1-flightDistance(a,fx.elapsed))):0
+   for(let j=first;j<a.pts.length;j++){
+    const [x,y]=a.pts[j]
+    if(x0+x*unit<0||x0+x*unit>w||y0+y*unit<0||y0+y*unit>h)continue
+    dots.moveTo(x+.06,y);dots.arc(x,y,.06,0,Math.PI*2)
+   }
   }
   ctx.fill(dots)
-  if(fx&&!reduced){
+  if(!reduced)for(const fx of flights.values()){
    const a=art[fx.id], [x,y]=a.pts[0], blocked=fx.block>=0
-   const edge=edgeDistance(a)
-   const distance=edge
+   const distance=edgeDistance(a),elapsed=fx.elapsed
    ctx.save()
-   ctx.strokeStyle=blocked?'#ff4d61':state.dark?'#9baaff':'#96a5ff'
+   ctx.strokeStyle=blocked?'#ff4d61':raceInk||(state.dark?'#9baaff':'#96a5ff')
    ctx.globalAlpha=(blocked?.65:.42)*Math.min(1,elapsed*8)*Math.min(1,(1-elapsed)*4);ctx.lineWidth=.075
    if(distance>.45){ctx.beginPath();ctx.moveTo(x+a.dx*.45,y+a.dy*.45);ctx.lineTo(x+a.dx*distance,y+a.dy*distance);ctx.stroke()}
    ctx.restore()
@@ -9977,13 +9990,15 @@ function arrowEscape(net){
     ctx.restore()
     continue
    }
-   const highlight=run.hint===id,bad=lastBlocked===id&&!highlight&&arrowBlocker(board,id)>=0
+   const fx=flights.get(id)
+   const highlight=run.hint===id,bad=!!fx||lastBlocked===id&&!highlight&&arrowBlocker(board,id)>=0
    if(highlight||bad){
     ctx.save()
     ctx.strokeStyle=ctx.fillStyle=bad?'#fc4559':state.dark?'#a1b1ff':'#536bff'
     ctx.lineWidth=.24
    }
-   if(bad&&fx?.id===id&&!reduced){
+   if(fx&&!reduced){
+    const elapsed=fx.elapsed
     const t=elapsed<.36?elapsed/.36:Math.max(0,(1-elapsed)/.64)
     const offset=Math.max(0,fx.distance-.57)*Math.sin(t*Math.PI/2)
     moving(a,offset)
@@ -9995,20 +10010,20 @@ function arrowEscape(net){
    const [x,y]=art[focus].pts[0]
    ctx.strokeStyle='#3159fb';ctx.lineWidth=.1;ctx.beginPath();ctx.arc(x,y,.48,0,Math.PI*2);ctx.stroke()
   }
-  if(fx){
+  if(!flights.size)return
+  for(const [id,fx] of flights){
    if(fx.block<0&&!reduced){
-    const a=art[fx.id]
-    ctx.strokeStyle=ctx.fillStyle=state.dark?'#a1b1ff':'#536bff';ctx.lineWidth=.23;ctx.beginPath()
-    moving(a,flightDistance(a,elapsed))
+    const a=art[id]
+    ctx.strokeStyle=ctx.fillStyle=raceInk||(state.dark?'#a1b1ff':'#536bff')
+    ctx.lineWidth=.23;ctx.beginPath()
+    moving(a,flightDistance(a,fx.elapsed))
    }
-   if(elapsed<1)paint()
-   else{
-    fx=null
-    canvas.setAttribute('aria-busy','false')
-    if(net)afterFlight?.()
-    else if(!board.remaining||run.lives===0)result(true)
-   }
+   if(fx.elapsed>=1)flights.delete(id)
   }
+  if(flights.size)return paint()
+  canvas.setAttribute('aria-busy','false')
+  if(net)afterFlight?.()
+  else if(!board.remaining||!run.lives)result(true)
  }
  function pointAt(x,y){
   const bx=(x-x0)/unit,by=(y-y0)/unit
@@ -10028,15 +10043,17 @@ function arrowEscape(net){
   return best
  }
  function attempt(id){
-  if(id<0||fx||box.open||!board.cells[board.paths[id][0]])return
+  if(id<0||box.open||!run.lives||!board.cells[board.paths[id][0]])return
+  // Ignore duplicate hits during a bounce, but allow a retry once its path clears.
+  if(flights.has(id)&&arrowBlocker(board,id)>=0)return
   unlock()
   if(net){
-   if(!racing||net.pending()||net.held()||raceEnd||!run.lives)return
-   net.submit(id)
-   if(net.pending())canvas.setAttribute('aria-busy','true')
-   return
+   if(!racing||net.held()||raceEnd||!net.submit(id))return
+   // The host plays synchronously in listen(). Guests draw without waiting for the echo.
+   if(!net.seat)return
   }
   fly(id)
+  if(net)showScore(racers[net.seat],board,run.lives)
  }
  function fly(id){
   const {block,distance}=arrowRay(board,id),level=state.level
@@ -10068,7 +10085,7 @@ function arrowEscape(net){
   }
   persist();update()
   canvas.setAttribute('aria-busy','true')
-  fx={id,block,distance,start:performance.now(),last:0,duration:reduced?50:block>=0?470:cap(250+(art[id].pts.length+edgeDistance(art[id]))*8,330,620)}
+  flights.set(id,{id,block,distance,start:performance.now(),duration:reduced?50:block>=0?470:cap(250+(art[id].pts.length+edgeDistance(art[id]))*8,330,620)})
   paint()
  }
  function center(id){
@@ -10078,7 +10095,7 @@ function arrowEscape(net){
   tell()
  }
  tips.onclick=()=>{
-  if(fx||box.open)return
+  if(flights.size||box.open)return
   cancelGesture()
   unlock()
   if(run.hint==null){
@@ -10114,11 +10131,11 @@ function arrowEscape(net){
   clearHold()
   canvas.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId,p)
-  dragged=pointers.size>1||!!fx
+  dragged=pointers.size>1
   if(!dragged){
    const id=pointAt(p.x,p.y)
    if(id>=0)holdTimer=setTimeout(()=>{
-    if(pointers.get(e.pointerId)!==p||dragged||fx||box.open||!root.isConnected)return
+    if(pointers.get(e.pointerId)!==p||dragged||box.open||!root.isConnected)return
     preview={id,...arrowRay(board,id)}
     clearTimeout(messageTimer)
     const {dx,dy}=art[id]
@@ -10152,7 +10169,7 @@ function arrowEscape(net){
   // A delayed timer must never turn a long hold into a move.
   const held=!!preview||e.timeStamp-prev.started>=holdMs
   clearHold()
-  if(held||dragged||pointers.size||fx||box.open)return
+  if(held||dragged||pointers.size||box.open)return
   const {x,y}=local(e)
   if(Math.hypot(x-prev.x,y-prev.y)>=6)return
   if(unit<10){zoom(19,x,y,w/2,h/2);return}
@@ -10167,7 +10184,7 @@ function arrowEscape(net){
  find('.plus').onclick=()=>zoom(unit*1.5)
  find('.minus').onclick=()=>zoom(unit/1.5)
  canvas.onkeydown=e=>{
-  if(box.open||fx||!board.remaining||!run.lives)return
+  if(box.open||!board.remaining||!run.lives)return
   if(pointers.size)return
   if(e.key==='+'||e.key==='=')zoom(unit*1.5)
   else if(e.key==='-')zoom(unit/1.5)
@@ -10202,7 +10219,7 @@ function arrowEscape(net){
   button.setAttribute('aria-label',t('#-day streak',n))
  }
  function streak(){
-  if(fx||box.open)return
+  if(flights.size||box.open)return
   const n=arrowStreak(state.days),today=arrowDay(),weekday=(new Date().getDay()+6)%7,start=today-weekday
   modal(t('#-day streak',n),t(state.days.includes(today)?'Today is complete. Come back tomorrow to keep it going.':'Clear a level today to build your streak.'),[[t(atMenu()?'Back':'Back to puzzle'),()=>box.close()]])
   const weekdayName=new Intl.DateTimeFormat(state.lang,{weekday:'short',timeZone:'UTC'})
@@ -10404,8 +10421,8 @@ function arrowEscape(net){
   }
   setTimeout(()=>shower.remove(),2250)
  }
- find('.restart').onclick=()=>{if(!fx)restart()}
- find('.levels').onclick=()=>{if(!fx)levels()}
+ find('.restart').onclick=()=>{if(!flights.size)restart()}
+ find('.levels').onclick=()=>{if(!flights.size)levels()}
  find('.pause').onclick=pause
  find('.ae-streak').onclick=streak
  root.classList.toggle('ae-dark',state.dark)
@@ -10424,9 +10441,14 @@ function arrowEscape(net){
  // Each board has its own occupancy and hearts. Paths are immutable and
  // shared, so a peer's tap can be checked without trusting a reported score.
  let racers,raceTimer,raceEnd,goAt,racing=false
+ function showScore(r,b,lives){
+  const done=b.paths.length-b.remaining
+  r.row.querySelector('span').textContent=r.left?'Left':!lives?'Out':done+'/'+b.paths.length+'  ♥'+lives
+  r.row.lastChild.style.width=100*done/b.paths.length+'%'
+ }
  function startRace(){
   root.classList.add('ae-race')
-  start(1+(net.round-1)%ARROW_LEVELS,true)
+  start(net.level,true)
   const strip=document.createElement('div'),count=document.createElement('strong')
   strip.className='ae-racers'
   find('.ae-stats').append(strip)
@@ -10443,14 +10465,15 @@ function arrowEscape(net){
    row.firstChild.textContent=local?'You':name
    row.title=name
    row.classList.toggle('local',local)
+   row.style.setProperty('--racer',colors[i])
    strip.append(row)
-   return {row,local,name,board:local?board:{...board,cells:board.cells.slice()},lives:3,ready:false,left:false}
+   // Guests keep confirmed state separate from the immediately playable local board.
+   return {row,local,name,board:local&&!net.seat?board:{...board,cells:board.cells.slice()},lives:3,ready:false,left:false}
   })
   function scores(){
    for(const r of racers){
-    const n=r.board.remaining,total=board.paths.length
-    r.row.querySelector('span').textContent=r.left?'Left':!r.lives?'Out':(total-n)+'/'+total+'  ♥'+r.lives
-    r.row.lastChild.style.width=100*(total-n)/total+'%'
+    if(r.local&&!raceEnd)showScore(r,board,run.lives)
+    else showScore(r,r.board,r.lives)
    }
   }
   function countdown(){
@@ -10483,8 +10506,9 @@ function arrowEscape(net){
     clearInterval(raceTimer);count.remove()
     raceEnd=[...racers].sort((a,b)=>Number(b===winner)-Number(a===winner)||Number(a.left)-Number(b.left)||
      Number(!a.lives)-Number(!b.lives)||a.board.remaining-b.board.remaining||b.lives-a.lives)
+    scores()
     const won=winner?.local
-    appResult({won:!!won,score:run.removed.length,roomSize:racers.length,roomPlace:winner?raceEnd.findIndex(r=>r.local)+1:0})
+    appResult({won:!!won,score:board.paths.length-racers[net.seat].board.remaining,roomSize:racers.length,roomPlace:winner?raceEnd.findIndex(r=>r.local)+1:0})
     const show=()=>{
      const title=!winner?'Out of hearts':won?'You win!':winner.name+' wins!'
      modal(title,'Race · '+t('Level #',state.level),[['Rematch',net.again],[t('All games'),home]],home)
@@ -10504,7 +10528,7 @@ function arrowEscape(net){
      else stopMusic()
     }
     // Let the last arrow finish flying before opening the podium.
-    if(fx)afterFlight=show
+    if(flights.size)afterFlight=show
     else show()
    }else if(goAt==null&&present.every(r=>r.ready))goAt=at+3000
    else if(!run.lives){
@@ -10522,7 +10546,7 @@ function arrowEscape(net){
     if(reduced)count.remove()
     else count.animate([{opacity:1},{opacity:0,transform:'scale(1.5)'}],480).onfinish=()=>count.remove()
     note(700,.16,960)
-   }else if(r.local){fly(value);r.lives=run.lives}
+   }else if(r.local&&!net.seat){fly(value);r.lives=run.lives}
    else if(!arrowRemove(r.board,value))r.lives--
    check(at)
   })

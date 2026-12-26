@@ -39,12 +39,13 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
  const base='http://127.0.0.1:'+server.address().port+'/'
  const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL})
  // A room with the host first. prepare runs on every page, and beforeStart once, before the game starts.
- async function room(names,{slug='ludo',prepare,beforeStart,motion='reduce'}={}){
+ async function room(names,{slug='ludo',prepare,beforeStart,motion='reduce',cleared}={}){
   const contexts=await Promise.all(names.map(()=>browser.newContext({viewport:{width:390,height:844},hasTouch:true,
    reducedMotion:motion,serviceWorkers:'block'})))
   const pages=[]
   for(const c of contexts){
    await fb.route(c)
+   if(cleared)await c.addInitScript(n=>localStorage.setItem('gameweplay.arrow-escape.v1',JSON.stringify({cleared:n})),cleared[pages.length])
    await c.route(/googletagmanager/,r=>r.abort())
    const p=await c.newPage()
    p.setDefaultTimeout(20000)
@@ -125,9 +126,17 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
   }
   {
    const key='gameweplay.arrow-escape.v1'
-   const {contexts,pages}=await room(['Asha','Ravi','Sam','Lee'],{slug:'arrow-escape',motion:'no-preference',
-    beforeStart:async pages=>{
-     for(const p of pages)await p.evaluate(k=>localStorage.setItem(k,'solo'),key)
+   const cleared=[6,4,2,1]
+   const {contexts,pages}=await room(['Asha','Ravi','Sam','Lee'],{slug:'arrow-escape',motion:'no-preference',cleared,
+    beforeStart:async ([host,...others])=>{
+     const select=host.locator('.race-level')
+     assert.deepEqual(await select.locator('option').allTextContents(),['Level 1','Level 2'])
+     assert.equal(await select.inputValue(),'2')
+     await select.selectOption('1')
+     for(const guest of others){
+      await guest.locator('.shared-level',{hasText:'Level 1'}).waitFor()
+      assert.equal(await guest.locator('.race-level').count(),0)
+     }
     }})
    const [host,guest,third,last]=pages
    const puzzle=await host.evaluate(()=>{
@@ -149,6 +158,11 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
     await p.locator('.ae-countdown').waitFor({state:'detached'})
     await p.locator('#arrows .gwp-mic').waitFor()
    }
+   const colors=await host.locator('.ae-racers>div').evaluateAll(rows=>rows.map(r=>r.style.getPropertyValue('--racer')))
+   assert.equal(new Set(colors).size,4)
+   for(const [i,p] of pages.entries()){
+    assert.equal(await p.locator('#arrows canvas').evaluate(c=>c.getContext('2d').strokeStyle),colors[i])
+   }
    await Promise.all([tap(host,puzzle.moves[0]),tap(guest,puzzle.moves[0]),tap(third,puzzle.bad)])
    for(const p of pages){
     const rows=p.locator('.ae-racers>div')
@@ -157,16 +171,24 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
    }
    await leave(last,'#arrows')
    for(const p of [host,guest,third])await p.locator('.ae-racers').getByText('Left').waitFor()
-   for(const [i,id] of puzzle.moves.entries()){
-    if(!i)continue
-    await tap(guest,id)
-    for(const p of [host,guest])await p.locator('.ae-racers>div').nth(1).getByText((i+1)+'/6').waitFor()
-   }
+   // The guest can clear the board in one task, before any host echo or animation frame.
+   const remaining=await guest.locator('#arrows canvas').evaluate((c,moves)=>{
+    const b=arrowBoard(1)
+    arrowRemove(b,moves[0])
+    for(const id of moves.slice(1)){
+     for(let n=0;n<=id;n++)if(b.cells[b.paths[n][0]])c.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}))
+     c.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))
+     arrowRemove(b,id)
+    }
+    return document.querySelector('.ae-count span').textContent
+   },puzzle.moves)
+   assert.equal(remaining,'0 left')
+   for(const p of [host,guest,third])await p.locator('.ae-places>div').first().getByText('6 / 6',{exact:false}).waitFor()
    await guest.locator('.ae-win .ae-prize').waitFor()
    assert(await guest.locator('.ae-places').evaluate(el=>el.clientWidth>=el.nextElementSibling.clientWidth-1))
    for(const p of [host,guest,third]){
     assert.equal(await p.locator('.ae-places bdi').first().innerText(),p===guest?'You':'Ravi')
-    assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),'solo')
+    assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),JSON.stringify({cleared:cleared[pages.indexOf(p)]}))
     await p.getByRole('button',{name:'Rematch'}).click()
    }
    for(const p of [host,guest,third]){
@@ -175,6 +197,45 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
    }
    await closeAll(contexts)
    console.log('Arrow rooms: concurrent taps, hearts, departure, first clear, trophy, next race and solo save passed')
+  }
+  {
+   const {contexts,pages}=await room(['Alex','Rae'],{slug:'arrow-escape',cleared:[8,3],motion:'no-preference',
+    beforeStart:async ([host,guest])=>{
+     const picker=host.locator('.race-level')
+     assert.equal(await picker.inputValue(),'4')
+     await picker.selectOption('3')
+     await guest.locator('.shared-level',{hasText:'Level 3'}).waitFor()
+    }})
+   for(const p of pages){
+    await p.locator('.levels',{hasText:'Level 3'}).waitFor()
+    await p.locator('.ae-countdown').waitFor({state:'detached'})
+   }
+   const [host,guest]=pages
+   // A bounce locks only that blocked arrow. Other taps and the score respond immediately.
+   const score=await guest.locator('#arrows canvas').evaluate(c=>{
+    const b=arrowBoard(3)
+    const rect=c.getBoundingClientRect(),matrix=c.getContext('2d').getTransform()
+    function hit(id){
+     const k=b.paths[id][1]
+     const pt=new DOMPoint(k%b.pitch-.5,Math.floor(k/b.pitch)-.5).matrixTransform(matrix)
+     for(const type of ['pointerdown','pointerup'])c.dispatchEvent(new PointerEvent(type,{
+      pointerType:'touch',pointerId:7,clientX:rect.x+pt.x*rect.width/c.width,clientY:rect.y+pt.y*rect.height/c.height
+     }))
+    }
+    c.setPointerCapture=()=>{}
+    try{
+     const blocked=b.paths.findIndex((_,i)=>arrowBlocker(b,i)>=0)
+     hit(blocked);hit(blocked)
+     for(let n=0;n<2;n++){
+      const id=arrowHint(b);hit(id);arrowRemove(b,id)
+     }
+    }finally{delete c.setPointerCapture}
+    return document.querySelector('.ae-racers .local span').textContent
+   })
+   assert.match(score,/^2\/8 +♥2$/)
+   await host.locator('.ae-racers>div').nth(1).getByText(score).waitFor()
+   await closeAll(contexts)
+   console.log('Arrow duel: shared level selection, immediate taps and duplicate bounce protection passed')
   }
   // ---- Nobody rolls: the host's clock passes each turn, the same way on both boards ----
   {
