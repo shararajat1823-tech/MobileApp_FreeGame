@@ -2611,27 +2611,28 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 #royal .win .rc-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#01142c88,transparent 16%,transparent 69%,#051931d9 89%,#051931)}
 #royal .rc-hero .rc-trails{position:absolute;inset:0;width:100%;height:100%;stroke:#ffe4aa;stroke-width:1;opacity:0;filter:drop-shadow(0 0 4px #ffb55d)}
 #royal .rc-trails path+path{stroke:#9eeaff;stroke-width:1.5}
-#royal .rc-brand{position:relative;margin-top:calc(env(safe-area-inset-top) + 2cqh);font:600 min(7cqh,6.3cqw) Georgia,serif;text-shadow:0 2px 5px #00234b}
-#royal .win .rc-scene h2{margin:auto 0 0;font:bold min(16cqh,15cqw) / 1 Georgia,serif;--hi:white;--mid:#f8fbff;--low:#cde7ff;filter:drop-shadow(0 1px 6px #071831)}
-#royal .win .rc-scene p{margin:1cqh auto 4cqh;width:max-content;gap:10px;font-size:min(5cqh,4.6cqw);text-transform:none;letter-spacing:0;color:#ecf6ff}
+#royal .rc-brand,#royal .win .rc-scene h2,#royal .win .rc-score>b{scale:.94 1.07;letter-spacing:.015em}
+#royal .rc-brand{position:relative;margin-top:calc(env(safe-area-inset-top) + 2cqh);font:400 min(7cqh,6.3cqw) Georgia,serif;text-shadow:0 2px 5px #00234b}
+#royal .win .rc-scene h2{margin:auto 0 0;font:400 min(16cqh,15cqw) / 1 Georgia,serif;--hi:white;--mid:#f8fbff;--low:#cde7ff;filter:drop-shadow(0 1px 6px #071831)}
+#royal .win .rc-scene p{margin:1cqh auto 4cqh;width:max-content;gap:10px;font-size:min(5cqh,4.6cqw);text-transform:none;font-weight:400;letter-spacing:.025em;color:#ecf6ff}
 #royal .win .rc-scene p:before,#royal .win .rc-scene p:after{width:12cqw;height:2px;filter:drop-shadow(0 0 4px #64caff)}
 #royal .win .rc-sum{flex:0 0 55%;max-width:none;justify-content:space-evenly;gap:clamp(6px,1.3vh,14px);padding:clamp(8px,2vh,20px) 4% max(10px,env(safe-area-inset-bottom))}
 #royal .win .rc-score .rc-player{min-width:0;flex-direction:column;gap:5px;color:#10284c}
-#royal .win .rc-score strong{max-width:100%;font-weight:700}
+#royal .win .rc-score strong{max-width:100%;font-weight:500}
 #royal .win .rc-score .rc-face{width:clamp(34px,min(8vh,17vw),72px);box-shadow:0 0 0 2px var(--rim),0 2px 12px var(--rim);--rim:#19cfff;filter:none}
 #royal .win .rc-player:last-child .rc-face{--rim:#eaa74a}
-#royal .win .rc-score>b{font:bold clamp(30px,min(6.7vh,13vw),58px) Georgia,serif;padding-bottom:16px}
-#royal .win .rc-stats{color:inherit;font-weight:600;gap:7px}
+#royal .win .rc-score>b{font:400 clamp(30px,min(6.7vh,13vw),58px) Georgia,serif;padding-bottom:16px}
+#royal .win .rc-stats{color:inherit;font-weight:400;gap:7px}
 #royal .win .rc-stats span{background:linear-gradient(145deg,#fff7,#add5ff40);border-color:#fffd;box-shadow:0 7px 16px #16589121;padding:clamp(4px,1vh,10px) 2px}
 #royal .win .rc-stats span:before{content:"";display:block;margin:auto;width:clamp(26px,5.5vh,50px);aspect-ratio:1;background:url(./chess-stats.webp) 0 50%/300%}
 #royal .win .rc-stats span:nth-child(2):before{background-position:50%}
 #royal .win .rc-stats span:nth-child(3):before{background-position:100%}
-#royal .win .rc-stats b{color:inherit}
+#royal .win .rc-stats b{color:inherit;font-weight:500;scale:.96 1.06}
 #royal .win .rc-last{padding:0;background:none;border:0}
 #royal .win .rc-last .rc-man{background-color:transparent;width:20px}
 #royal dialog.win .rc-choices{flex-direction:column;gap:clamp(6px,1.3vh,13px)}
-#royal dialog.rc-result.win button{background:#ffffff70;border:1px solid #15395e40;color:#10284c;font-weight:650;box-shadow:0 4px 9px #1241711a;min-height:clamp(44px,5.6vh,50px)}
-#royal dialog.rc-result.win .rc-primary{background:linear-gradient(115deg,#0d529a,#0089dc);color:white;border:0;font-size:clamp(17px,2.6vh,22px);min-height:clamp(46px,6.3vh,56px);margin-bottom:clamp(6px,1.6vh,16px)}
+#royal dialog.rc-result.win button{background:#ffffff70;border:1px solid #15395e40;color:#10284c;font-weight:500;letter-spacing:.02em;box-shadow:0 4px 9px #1241711a;min-height:clamp(44px,5.6vh,50px)}
+#royal dialog.rc-result.win .rc-primary{background:linear-gradient(115deg,#0d529a,#0089dc);color:white;border:0;font-weight:500;font-size:clamp(18px,2.7vh,23px);min-height:clamp(46px,6.3vh,56px);margin-bottom:clamp(6px,1.6vh,16px)}
 #royal dialog.win button:focus-visible{outline-color:#065ab6}
 @media(max-height:700px),(max-width:360px){
  #royal dialog.win .rc-choices{flex-direction:row}
