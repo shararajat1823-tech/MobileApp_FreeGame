@@ -34,7 +34,12 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  const xp=total*10+wins*15+bonus, level=1+Math.floor(xp/100)
  /** @type {[string,number,number][]} */
  const badges=[['First finish',total,1],['Explorer',rounds.filter(r=>r.played).length,5],['Hat trick',wins,3],['Regular',total,25],['All-rounder',rounds.filter(r=>r.played).length,games.length],['Daily hero',bonus/30,5]]
- const cover=i=>i===12?'<span aria-hidden="true" class="ax-cover" style="background:center/cover url(./chess-cover.webp);border-radius:18%"></span>':`<span aria-hidden="true" class="ax-cover" style="--x:${i%3*50}%;--y:${Math.floor(i/3)*100/3}%"></span>`
+ const cover=(i,tile=false)=>{
+  const style=i===12
+   ?tile?'background:center/contain no-repeat url(./chess-card.webp)':'background:center/cover url(./chess-cover.webp);border-radius:18%'
+   :`--x:${i%3*50}%;--y:${Math.floor(i/3)*100/3}%`
+  return `<span aria-hidden="true" class="ax-cover" style="${style}"></span>`
+ }
  const nav=[['home','Discover'],['games','Games'],['people','Friends'],['cup','Progress']]
  const header=get('header'),card=get('.player-card'),list=get('.list')
  header.classList.add('ax-header','ax-sky')
@@ -146,7 +151,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   const i=+b.dataset.game
   const [name]=games[i]
   const best=Number.isFinite(records[i])?'Best '+records[i]:''
-  b.innerHTML=`${cover(i)}<span class="ax-title">${name}</span>`+(best?'<small>'+best+'</small>':'')
+  b.innerHTML=`${cover(i,true)}<span class="ax-title">${name}</span>`+(best?'<small>'+best+'</small>':'')
   b.title=titles[i]+' Play now'
   b.onpointerdown=e=>{if(e.isPrimary&&e.pointerType==='touch')b.classList.add('ax-pressed')}
   b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>b.classList.remove('ax-pressed')
