@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <script>
 // Keep the invite out of analytics, requests and the permanent game URL.
-let roomInvite=/^#(ludo|snakes-and-ladders)\/room(?:\/([A-Z2-9]{12}))?$/i.exec(location.hash)
+let roomInvite=/^#(ludo|snakes-and-ladders|chess|arrow-escape)\/room(?:\/([A-Z2-9]{12}))?$/i.exec(location.hash)
 if(roomInvite)history.replaceState(null,'','#'+roomInvite[1].toLowerCase())
 // Retired Tic Tac Toe invitations open the local game without the old code.
 else if(/^#tic-tac-toe\/room(?:\/|$)/i.test(location.hash))history.replaceState(null,'','#tic-tac-toe')
@@ -1897,7 +1897,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #arrows .ae-picker .done{color:#087357;background:#dff8f1}
 #arrows .ae-picker button[aria-current=true]{background:#4656da;color:#fff}
 #arrows dialog.ae-win[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;padding:0 18px 12px;overflow-x:hidden}
-#arrows .ae-win :is(h2,p,.ae-primary,button:nth-of-type(4)),#arrows .ae-prize{grid-column:1/-1}
+#arrows .ae-win :is(h2,p,.ae-primary,button:nth-of-type(4),.ae-places,.ae-places~button),#arrows .ae-prize{grid-column:1/-1}
 #arrows .ae-win h2{font-size:clamp(24px,7vw,30px);line-height:1.12;font-weight:800;margin:0 0 10px;text-wrap:balance}
 #arrows .ae-win p{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:clamp(13px,3.7vw,15px);color:#4b6380;margin:0 0 12px}
 #arrows .ae-win .ae-lives{width:78px;border-left:1px solid #c4d3e9;padding-left:11px}
@@ -1926,7 +1926,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 }
 @media(max-height:500px) and (min-width:510px){
  #arrows dialog.ae-win[open]{width:min(94vw,620px);grid-template-columns:32% 1fr 1fr;padding:16px}
- #arrows .ae-win :is(h2,p,.ae-primary,button:nth-of-type(4)){grid-column:2/-1}
+ #arrows .ae-win :is(h2,p,.ae-primary,button:nth-of-type(4),.ae-places,.ae-places~button){grid-column:2/-1}
  #arrows .ae-win .ae-prize{grid-area:1/1/6/2;height:auto;margin:-16px 2px -16px -16px}
  #arrows .ae-prize svg{width:94%;height:auto;top:auto;transform-origin:center}
  #arrows .ae-win h2{font-size:21px;margin-bottom:5px}
@@ -2047,6 +2047,27 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 @keyframes aeLift{from{opacity:0;transform:translateY(9px)}}
 #arrows button.ae-play{width:min(72%,300px);background:#5365ef;color:#fff;box-shadow:0 5px 0 #354ac6,0 9px 18px #455ce024;font-size:22px;font-weight:850;min-height:58px;border-radius:32px;gap:12px;margin-bottom:clamp(28px,9dvh,94px)}
 #arrows .ae-play svg{width:18px;fill:currentColor}
+#arrows .ae-launch{width:100%;display:grid;justify-items:center}
+#arrows .ae-launch:has(.ae-online) .ae-play{margin-bottom:13px}
+#arrows button.ae-online{width:min(72%,300px);background:var(--ae-surface);color:var(--ae-accent);margin-bottom:12px;font-weight:750}
+#arrows.ae-race :is(.ae-stats>.ae-lives,.ae-count,.ae-streak,.ae-progress,.levels svg,.restart,.hint){display:none}
+#arrows.ae-race .levels{opacity:1}
+#arrows.ae-race footer{grid-template-columns:repeat(4,1fr)}
+#arrows .ae-racers{display:flex;width:min(96%,510px);gap:5px}
+#arrows .ae-racers>div{position:relative;flex:1;min-width:0;padding:6px 3px 8px;background:var(--ae-surface);border-radius:12px;overflow:hidden}
+#arrows .ae-racers .local{color:white;background:linear-gradient(115deg,#514adb,#2954ca)}
+#arrows .ae-racers bdi{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px;font-weight:750}
+#arrows .ae-racers span{font-size:12px;font-weight:600}
+#arrows .ae-racers i{position:absolute;bottom:0;left:0;height:4px;background:#22c9a1}
+#arrows .ae-countdown{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#0e1d54ba;backdrop-filter:blur(6px);font-size:clamp(56px,16vw,100px);text-shadow:0 6px 25px #30279c}
+#arrows .ae-countdown.go{pointer-events:none;background:none;backdrop-filter:none;color:var(--ae-accent);text-shadow:0 0 15px white}
+#arrows .ae-places>div{display:flex;gap:10px;align-items:center;text-align:left;padding:9px 12px;margin:5px 0;border-radius:13px;background:var(--ae-surface);font-size:14px}
+#arrows .ae-places bdi{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#arrows .ae-places>div:first-child{background:linear-gradient(115deg,#514adb,#2954ca);color:white}
+@media(prefers-reduced-motion:no-preference){
+ #arrows .ae-racers i{transition:width .25s ease}
+ #arrows .ae-places>div{animation:roomIn .42s ease-out backwards}
+}
 #arrows .ae-home nav{display:flex;justify-content:center;gap:4px;padding:10px 8px max(10px,env(safe-area-inset-bottom));width:100%;background:var(--ae-surface)}
 #arrows .ae-home nav button{overflow-wrap:anywhere;flex-direction:column;gap:5px;padding:6px 0;width:min(31%,156px);background:none;font-size:14px}
 #arrows .ae-home nav svg{stroke-width:2}
@@ -2449,6 +2470,12 @@ body:has(#royal:is(.smoke,.midnight)) #game-back,body:has(#royal .rc-lobby:not([
 #royal.midnight .rc-primary{color:#07243a;background:linear-gradient(100deg,#d2ecff,#82ccff)}
 body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:1px solid #ffffff50}
 #royal .rc-lobby .rc-cancel{min-height:40px;font-size:14px}
+#royal .rc-lobby .rc-online{min-height:45px;border:1px solid var(--line);border-radius:16px;background:var(--glass);font-weight:650}
+#royal .rc-player{min-width:0}
+#royal .rc-player strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#friends select{margin-left:12px;font:inherit;padding:7px 15px;border-radius:10px;border:1px solid #a6afcb;background:#fff;color:#18164a}
+:is(#royal,#arrows) .room-mic{display:grid;place-items:center}
+:is(#royal,#arrows) .room-mic .gwp-voice .gwp-mic{height:38px;width:38px}
 #royal .rc-resume{background:var(--glass);border:1px solid var(--edge);border-radius:20px;box-shadow:0 8px 24px #10223c12;padding:18px;display:grid;gap:8px}
 #royal .rc-resume strong{font-size:19px}
 #royal .rc-resume span{font-size:14px}
@@ -2795,7 +2822,7 @@ const playerProfile=(()=>{
   const data=read(),row=data.rounds[i]
   if(!row)return
   row.played++
-  const won=result.roomSize?result.roomPlace===1:result.won
+  const won=result.roomSize&&result.roomPlace!=null?result.roomPlace===1:result.won
   if(won===true)row.wins++
   if(won===false)row.losses++
   const opponent=result.roomSize===2?activeRoom?.opponent:undefined
@@ -2909,7 +2936,7 @@ function renderHome(){
 }
 const friendsAvailable=()=>!inApp()&&/^https?:$/.test(location.protocol)
 async function friends(code=''){
- if(!friendsAvailable()||![gameSlugs.ludo,gameSlugs['snakes-and-ladders']].includes(current))return
+ if(!friendsAvailable()||![gameSlugs.ludo,gameSlugs['snakes-and-ladders'],gameSlugs.chess,gameSlugs['arrow-escape']].includes(current))return
  const id=current,slug=Object.keys(gameSlugs).find(k=>gameSlugs[k]===id)
  reset()
  const page=document.createElement('div')
@@ -2925,7 +2952,7 @@ async function friends(code=''){
   if(activeRoom)activeRoom.opponent=net.names.length===2?net.names[1-net.seat]:undefined
   leaveGame=null
   if(id===0)ludo({mode:net.names.length-1,difficulty:1,playerNames:net.names},net)
-  else snakesAndLadders(net)
+  else games[id][4](net)
   cleanup=leaveGame
   leaveGame=leave
  }
@@ -9666,7 +9693,7 @@ function arrowText(lang,key,n){
  const label=i<0?key:arrowLabels[key]?.[i]??key
  return n===undefined?label:label.replace('#',n)
 }
-function arrowEscape(){
+function arrowEscape(net){
  const key='gameweplay.arrow-escape.v1',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  let saved
  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
@@ -9718,7 +9745,8 @@ function arrowEscape(){
    <h2>Arrow <span>Escape</span></h2><b></b>
    <div class="ae-goal"><span></span><strong></strong><div class="ae-steps" aria-hidden="true">${'<i></i>'.repeat(10)}</div></div>
   </div>
-  <button class="ae-play">${icon('play')}<span></span></button>
+  <div class="ae-launch"><button class="ae-play">${icon('play')}<span></span></button>
+   ${friendsAvailable()?'<button class="ae-online">Play with friends</button>':''}</div>
   <nav><button class="ae-current">${icon('home')}<span></span></button>
    <button class="ae-browse">${icon('grid')}<span></span></button>
    <button class="ae-config">${icon('setup')}<span></span></button></nav>
@@ -9757,11 +9785,13 @@ function arrowEscape(){
  const msg=find('.ae-msg'),sound=find('.sound'),tips=find('.hint'),pointers=new Map()
  const holdMs=400
  let holdTimer,preview=null,lastBlocked=null
+ let afterFlight
  let board,run,art,fx,frame=0,dragged=false,focus=null,messageTimer
  let w=0,h=0,unit=1,min=1,max=1,x0=0,y0=0,ratio=1,stretch=1
  const cap=(x,a,b)=>Math.max(a,Math.min(x,b))
  const unlocked=()=>Math.min(ARROW_LEVELS,state.cleared+1)
  function persist(){
+  if(net)return
   const level=board&&!board.remaining&&state.level<ARROW_LEVELS?state.level+1:state.level
   try{localStorage.setItem(key,JSON.stringify({...state,level}))}catch{}
  }
@@ -9975,7 +10005,8 @@ function arrowEscape(){
    else{
     fx=null
     canvas.setAttribute('aria-busy','false')
-    if(!board.remaining||run.lives===0)result(true)
+    if(net)afterFlight?.()
+    else if(!board.remaining||run.lives===0)result(true)
    }
   }
  }
@@ -9999,6 +10030,15 @@ function arrowEscape(){
  function attempt(id){
   if(id<0||fx||box.open||!board.cells[board.paths[id][0]])return
   unlock()
+  if(net){
+   if(!racing||net.pending()||net.held()||raceEnd||!run.lives)return
+   net.submit(id)
+   if(net.pending())canvas.setAttribute('aria-busy','true')
+   return
+  }
+  fly(id)
+ }
+ function fly(id){
   const {block,distance}=arrowRay(board,id),level=state.level
   if(block>=0)lastBlocked=id
   else if(id===lastBlocked)lastBlocked=null
@@ -10008,12 +10048,12 @@ function arrowEscape(){
    if(state.vibrate&&navigator.vibrate)navigator.vibrate(45)
    if(!reduced)find('.ae-lives').animate([{transform:'scale(1)'},{transform:'scale(.86)'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'})
    tell('Blocked! One life lost')
-   if(!run.lives){delete state.runs[level];gameAnalytics.complete({won:false,score:level})}
+   if(!net&&!run.lives){delete state.runs[level];gameAnalytics.complete({won:false,score:level})}
   }else{
    arrowRemove(board,id);run.removed.push(id)
    if(run.hint===id)run.hint=null
    note(520,.13,850);tell()
-   if(!board.remaining){
+   if(!net&&!board.remaining){
     delete state.runs[level]
     state.cleared=Math.max(state.cleared,level)
     state.stars[level]=Math.max(state.stars[level]||0,arrowStars(run))
@@ -10287,7 +10327,7 @@ function arrowEscape(){
   modal(t('Restart level #?',state.level),t('This resets the arrows, lives and hints for this level.'),[[t('Restart level'),()=>start(state.level,true)],[t('Cancel'),()=>box.close()]])
  }
  function pause(){
-  if(atMenu()||!board.remaining||!run.lives||box.open)return
+  if(net||atMenu()||!board.remaining||!run.lives||box.open)return
   stopMusic.pause?.()
   modal(t('Game paused'),t('Level #',state.level)+' · '+t('# left',board.remaining),[
    [t('Resume'),()=>box.close()],[t('Choose level'),levels],[t('Restart level'),restart],[t('Settings'),settings],[t('Home'),showMenu],[t('All games'),home]])
@@ -10316,6 +10356,9 @@ function arrowEscape(){
   rating.querySelector('span').textContent=level%10===0?'🏆 '+t('Milestone #',level):t('Clear · All hearts · No hints')
   box.querySelector('p').append(rating)
   if(level<ARROW_LEVELS)box.querySelector('.ae-primary').insertAdjacentHTML('beforeend',icon('down'))
+  award(level,celebrate)
+ }
+ function award(level,celebrate){
   const prize=document.createElement('div')
   prize.className='ae-prize'
   prize.setAttribute('aria-hidden','true')
@@ -10378,7 +10421,117 @@ function arrowEscape(){
  find('.ae-config').onclick=settings
  find('.ae-browse').onclick=levels
  find('.ae-current').onclick=home
- showMenu()
+ // Each board has its own occupancy and hearts. Paths are immutable and
+ // shared, so a peer's tap can be checked without trusting a reported score.
+ let racers,raceTimer,raceEnd,goAt,racing=false
+ function startRace(){
+  root.classList.add('ae-race')
+  start(1+(net.round-1)%ARROW_LEVELS,true)
+  const strip=document.createElement('div'),count=document.createElement('strong')
+  strip.className='ae-racers'
+  find('.ae-stats').append(strip)
+  count.className='ae-countdown';count.setAttribute('role','status')
+  find('.ae-field').append(count)
+  tips.insertAdjacentHTML('beforebegin','<div class="room-mic"></div>')
+  find('.levels').disabled=true
+  find('.pause').setAttribute('aria-label','Room & voice')
+  find('.pause').innerHTML=icon('setup')
+  find('.pause').onclick=net.info
+  racers=net.names.map((name,i)=>{
+   const row=document.createElement('div'),local=i===net.seat
+   row.innerHTML='<bdi></bdi><span></span><i></i>'
+   row.firstChild.textContent=local?'You':name
+   row.title=name
+   row.classList.toggle('local',local)
+   strip.append(row)
+   return {row,local,name,board:local?board:{...board,cells:board.cells.slice()},lives:3,ready:false,left:false}
+  })
+  function scores(){
+   for(const r of racers){
+    const n=r.board.remaining,total=board.paths.length
+    r.row.querySelector('span').textContent=r.left?'Left':!r.lives?'Out':(total-n)+'/'+total+'  ♥'+r.lives
+    r.row.lastChild.style.width=100*(total-n)/total+'%'
+   }
+  }
+  function countdown(){
+   if(net.held()||raceEnd||racing)return
+   if(!racers[net.seat].ready)net.submit('ready')
+   const n=goAt==null?null:Math.ceil((goAt-net.now())/1000)
+   if(n!==null&&n<=0){
+    if(!net.seat)net.submit('go')
+    return
+   }
+   const label=n===null?'Ready?':String(n)
+   if(count.textContent!==label){
+    count.textContent=label
+    if(!reduced)count.animate([{opacity:0,transform:'scale(1.35)'},{opacity:1,transform:'none'}],320)
+   }
+  }
+  function accept(seat,value){
+   const r=racers[seat]
+   if(raceEnd||r.left||!r.lives)return false
+   if(value==='ready')return !r.ready
+   if(value==='go')return seat===0&&goAt!=null&&!racing
+   return racing&&Number.isInteger(value)&&!!r.board.cells[board.paths[value]?.[0]]
+  }
+  function check(at){
+   scores()
+   const present=racers.filter(r=>!r.left)
+   const winner=present.find(r=>!r.board.remaining)||(present.length===1&&present[0].lives?present[0]:null)
+   if(winner||!present.some(r=>r.lives)){
+    net.finish()
+    clearInterval(raceTimer);count.remove()
+    raceEnd=[...racers].sort((a,b)=>Number(b===winner)-Number(a===winner)||Number(a.left)-Number(b.left)||
+     Number(!a.lives)-Number(!b.lives)||a.board.remaining-b.board.remaining||b.lives-a.lives)
+    const won=winner?.local
+    appResult({won:!!won,score:run.removed.length,roomSize:racers.length,roomPlace:winner?raceEnd.findIndex(r=>r.local)+1:0})
+    const show=()=>{
+     const title=!winner?'Out of hearts':won?'You win!':winner.name+' wins!'
+     modal(title,'Race · '+t('Level #',state.level),[['Rematch',net.again],[t('All games'),home]],home)
+     const list=document.createElement('div')
+     list.className='ae-places'
+     raceEnd.forEach((r,i)=>{
+      const row=document.createElement('div')
+      row.innerHTML='<b></b><bdi></bdi><span></span>'
+      row.firstChild.textContent=r.left?'–':i+1
+      row.children[1].textContent=r.local?'You':r.name
+      row.lastChild.textContent=r.left?'Left':(board.paths.length-r.board.remaining)+' / '+board.paths.length+'  ♥'+r.lives
+      row.style.animationDelay=((won?1080:0)+120*i)+'ms'
+      list.append(row)
+     })
+     box.querySelector('.ae-primary').before(list)
+     if(won){box.classList.add('ae-win');award(state.level,true)}
+     else stopMusic()
+    }
+    // Let the last arrow finish flying before opening the podium.
+    if(fx)afterFlight=show
+    else show()
+   }else if(goAt==null&&present.every(r=>r.ready))goAt=at+3000
+   else if(!run.lives){
+    clearTimeout(messageTimer);msg.classList.add('visible');msg.textContent='Out of hearts · Watching the race'
+   }
+  }
+  net.onleave=seat=>{racers[seat].left=true;check(net.now())}
+  net.listen(accept,(seat,value,at)=>{
+   const r=racers[seat]
+   if(value==='ready')r.ready=true
+   else if(value==='go'){
+    racing=true;clearInterval(raceTimer)
+    count.textContent='Go!'
+    count.classList.add('go')
+    if(reduced)count.remove()
+    else count.animate([{opacity:1},{opacity:0,transform:'scale(1.5)'}],480).onfinish=()=>count.remove()
+    note(700,.16,960)
+   }else if(r.local){fly(value);r.lives=run.lives}
+   else if(!arrowRemove(r.board,value))r.lives--
+   check(at)
+  })
+  scores();resize(true)
+  raceTimer=setInterval(countdown,80);countdown()
+ }
+ if(find('.ae-online'))find('.ae-online').onclick=()=>friends()
+ if(net)startRace()
+ else showMenu()
  const observer=new ResizeObserver(()=>resize())
  observer.observe(canvas)
  const resumeTune=()=>{if(!box.open)stopMusic.resume?.()}
@@ -10388,9 +10541,9 @@ function arrowEscape(){
   else{updateStreak();resumeTune()}
  }
  window.addEventListener('blur',cancelGesture)
- leaveGame=()=>{box.removeEventListener('close',resumeTune);window.removeEventListener('blur',cancelGesture);cancelGesture();observer.disconnect();cancelAnimationFrame(frame);clearTimeout(messageTimer);if(box.open)box.close()}
+ leaveGame=()=>{clearInterval(raceTimer);box.removeEventListener('close',resumeTune);window.removeEventListener('blur',cancelGesture);cancelGesture();observer.disconnect();cancelAnimationFrame(frame);clearTimeout(messageTimer);if(box.open)box.close()}
 }
-function royalChess(){
+function royalChess(net){
  const key='gameweplay.chess.',names={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'}
  const read=k=>{try{return JSON.parse(localStorage.getItem(key+k))}catch{return null}}
  const write=(k,v)=>{try{if(v===null)localStorage.removeItem(key+k);else localStorage.setItem(key+k,JSON.stringify(v))}catch{}}
@@ -10417,7 +10570,7 @@ function royalChess(){
   '<div class="rc-players">'+face(colors[0])+clock+clock+face(colors[1])+'<span class="rc-turn" role="status"></span></div>'+
   '<div class="rc-space"><div class="rc-frame"><div class="rc-files"></div><div class="rc-ranks"></div><div class="rc-board"></div><div class="rc-ranks"></div><div class="rc-files"></div></div></div>'+
   '<div class="rc-row rc-taken" aria-label="Captured pieces"></div><div class="rc-log" aria-label="Move history"></div>'+
-  '<div class="rc-row rc-tools">'+tool('flip','Flip board','Flip')+tool('hint','Hint','Hint')+tool('undo','Undo','Undo')+tool('theme','Theme','Theme')+tool('menu','Match menu','Menu')+'</div>'+
+  '<div class="rc-row rc-tools">'+tool('flip','Flip board','Flip')+(net?'<div class="room-mic"></div>':tool('hint','Hint','Hint')+tool('undo','Undo','Undo'))+tool('theme','Theme','Theme')+tool('menu','Match menu','Menu')+'</div>'+
   '</div><dialog></dialog></div>'
  const root=main.firstChild,get=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
  const grid=get('.rc-board'),sheet=get('dialog'),log=get('.rc-log')
@@ -10426,11 +10579,14 @@ function royalChess(){
  const side=()=>game.turn()==='w'?0:1
  const computer=()=>level>=0&&side()===1
  const piece=(type,color)=>'<i aria-hidden="true" class="rc-man'+(type==='p'?' rc-pawn':'')+'" style="background-position:'+('pnbrqk'.indexOf(type)*20)+'% '+(color==='w'?0:100)+'%"></i>'
- const labels=()=>level<0?colors:['You','Computer']
+ const mine=net?net.seat^net.white:0,ready=new Set()
+ let turnAt,bank,resigning=false
+ const labels=()=>net?(mine?['Friend','You']:['You','Friend']):level<0?colors:['You','Computer']
+ const onlineButton=friendsAvailable()?'<button class="rc-online" data-action="online">Play with friends</button>':''
  const applyTheme=()=>{root.classList.toggle('smoke',theme==='smoke');root.classList.toggle('midnight',theme==='midnight')}
  applyTheme()
  function save(){
-  if(!game)return
+  if(!game||net)return
   if(over||!history.length)return write('match.v1',null)
   write('match.v1',{level,minutes,left,elapsed,moves:history.map(m=>m.san)})
  }
@@ -10446,7 +10602,7 @@ function royalChess(){
    for(const san of saved.moves)history.push(game.move(san,{strict:true}))
    left=saved.left;elapsed=saved.elapsed
   }
-  selected=hint=over=null;flipped=false
+  selected=hint=over=null;flipped=!!mine
   if(sheet.open)sheet.close()
   if(!saved)gameAnalytics.start()
   lastTime=performance.now()
@@ -10466,7 +10622,45 @@ function royalChess(){
    hands[1].style.transform='rotate('+seconds*.5+'deg)'
   })
  }
+ // Anchor each turn to the host's timeline, also when replaying missed moves.
+ function onlineTime(at){
+  const i=side()
+  left[i]=Math.max(0,bank-Math.max(0,at-turnAt))
+  elapsed=2*minutes*60000-left[0]-left[1]
+  clocks()
+ }
+ function accept(seat,value){
+  if(over)return false
+  if(value==='ready')return !ready.has(seat)
+  if(value==='resign')return true
+  if(ready.size!==2)return false
+  if(value==='timeout')return seat===0
+  return (seat^net.white)===side()&&typeof value==='string'&&game.moves().includes(value)
+ }
+ function receive(seat,value,at){
+  if(value==='ready'){
+   ready.add(seat)
+   if(ready.size===2){turnAt=at;bank=left[0];render()}
+   return
+  }
+  if(ready.size===2)onlineTime(at)
+  if(!left[side()])return finishMatch('Time out',1-side())
+  if(value==='resign')return finishMatch('Resignation',1-(seat^net.white))
+  if(value==='timeout')return
+  move(game.moves({verbose:true}).find(m=>m.san===value))
+  turnAt=at;bank=left[side()]
+ }
  function tick(){
+  if(net){
+   if(over||board.inert||net.held())return
+   // A resignation can follow a ready signal or move still awaiting acknowledgement.
+   if(resigning){net.submit('resign');return}
+   if(!ready.has(net.seat))net.submit('ready')
+   if(ready.size!==2)return
+   onlineTime(net.now())
+   if(!net.seat&&!left[side()])net.submit('timeout')
+   return
+  }
   const now=performance.now(),delta=now-lastTime
   lastTime=now
   if(!game||board.inert||!lobby.hidden||over||sheet.open||document.hidden)return
@@ -10481,13 +10675,15 @@ function royalChess(){
   const check=game.isCheck(),last=history.at(-1)
   const legal=selected?game.moves({square:selected,verbose:true}):[]
   all('.rc-players strong').forEach((e,i)=>{
-   e.textContent=level<0?'Player '+(i+1):labels()[i]
+   e.textContent=net&&i!==mine?net.names[1-net.seat]:level<0&&!net?'Player '+(i+1):labels()[i]
+   e.title=e.textContent
    e.parentElement.classList.toggle('active',!over&&side()===i)
   })
   const color=colors[side()],status=get('.rc-turn')
   board.dataset.turn=over?'':game.turn()
-  status.classList.toggle('notice',!!(over||check||hint))
+  status.classList.toggle('notice',!!(over||check||hint||net&&ready.size<2))
   status.textContent=over||(hint?'Hint · '+hint.san:check?color+' in check':level<0?color+' to move':(computer()?'Computer’s move':'Your move')+' · '+color)
+  if(net&&!over&&!check)status.textContent=ready.size<2?'Getting ready…':side()===mine?'Your move':'Friend’s move'
   const coords=(s)=>[...s].map(x=>'<span>'+x+'</span>').join('')
   all('.rc-files').forEach(e=>e.innerHTML=coords(flipped?'HGFEDCBA':'ABCDEFGH'))
   all('.rc-ranks').forEach(e=>e.innerHTML=coords(flipped?'12345678':'87654321'))
@@ -10526,20 +10722,25 @@ function royalChess(){
   get('.rc-taken').innerHTML=!taken.length?'':tray('w')+tray('b')+
    '<div class="rc-row">'+lost('Black',white,first)+lost('White',taken.length-white,second)+'</div>'
   log.innerHTML=history.map((m,i)=>(i%2?'':(i/2+1)+'. ')+'<span>'+m.san+'</span>').join('')||
-   button('new',(level<0?'Pass & play':'Computer · '+['Easy','Medium','Hard'][level])+' · '+(minutes?minutes+' min':'Untimed')+'  ⌄')
+   (net?button('room','Private match · '+minutes+' min  ⌄'):button('new',(level<0?'Pass & play':'Computer · '+['Easy','Medium','Hard'][level])+' · '+(minutes?minutes+' min':'Untimed')+'  ⌄'))
   log.scrollLeft=log.scrollWidth
-  get('[data-action=undo]').disabled=!!over||!history.length
-  get('[data-action=hint]').disabled=!!over||computer()
+  if(!net){
+   get('[data-action=undo]').disabled=!!over||!history.length
+   get('[data-action=hint]').disabled=!!over||computer()
+  }
   clocks()
  }
  function finishMatch(reason,winner){
   if(over)return
-  const draw=winner==null,win=!draw&&(level<0||winner===0),last=history.at(-1)
-  over=draw?'Draw':level<0?(winner?'Black wins':'White wins'):(winner?'Computer wins':'You win')
+  const draw=winner==null,win=!draw&&(net?winner===mine:level<0||winner===0),last=history.at(-1)
+  net?.finish()
+  if(sheet.open)sheet.close()
+  over=draw?'Draw':net?(win?'You win':'Friend wins'):level<0?(winner?'Black wins':'White wins'):(winner?'Computer wins':'You win')
   selected=hint=null;clearTimeout(botTimer);save();render()
-  appResult({won:draw?undefined:winner===0,score:winner===0?1:0,diff:level<0?1:level,ms:Math.round(elapsed)})
+  appResult({won:draw?undefined:winner===mine,score:winner===mine?1:0,diff:level<0?1:level,ms:Math.round(elapsed),
+   ...(net?{roomSize:2,roomPlace:draw?null:win?1:2}:{})})
   showResult=()=>{
-   const title=draw||level<0?over:winner?'Defeat':'Victory',king=black=>'<i'+(black?' class="black"':'')+'></i>'
+   const title=draw||level<0&&!net?over:win?'Victory':'Defeat',king=black=>'<i'+(black?' class="black"':'')+'></i>'
    const player=i=>'<div class="rc-player'+(draw?'':i===winner?' won':' lost')+'"><div class="rc-face"></div><strong>'+labels()[i]+'</strong></div>'
    const stat=(n,text)=>'<span><b>'+n+'</b>'+text+'</span>'
    modal(title,'<div class="rc-scene"><div class="rc-hero"><div class="rc-light"></div><div class="rc-bust">'+(draw?king(0)+king(1):king(winner))+'</div></div>'+
@@ -10548,8 +10749,9 @@ function royalChess(){
     '<div class="rc-sum"><div class="rc-score">'+player(0)+'<b>'+(draw?'½ – ½':winner?'0 – 1':'1 – 0')+'</b>'+player(1)+'</div>'+
     '<div class="rc-stats">'+stat(Math.ceil(history.length/2),'Moves')+stat(clockLabel(elapsed,true),'Time')+stat(history.filter(m=>m.captured).length,'Captures')+
      (reason==='Checkmate'?'<div class="rc-last">'+piece(last.promotion||last.piece,last.color)+(win?'Winning':'Final')+' move <b>'+last.san+'</b></div>':'')+'</div>'+
-    '<div class="rc-ends">'+button('rematch','Rematch',true)+'<div class="rc-choices">'+button('close','View board')+button('new','New game')+'</div></div></div>',
+    '<div class="rc-ends">'+button('rematch','Rematch',true)+'<div class="rc-choices">'+button('close','View board')+(net?button('home','All games'):button('new','New game'))+'</div></div></div>',
     win?'win':draw?'draw':'loss')
+   if(net)all('.rc-score strong')[1-mine].textContent=net.names[1-net.seat]
    if(win)music.victory(sheet)
    else{
     tone(392,.35,'sine',.12)
@@ -10612,7 +10814,7 @@ function royalChess(){
   ],{...timing,fill:'none'}))
  }
  function move(m){
-  tick()
+  if(!net)tick()
   if(over)return
   const from=get('[data-square='+m.from+']').getBoundingClientRect()
   const played=game.move(m)
@@ -10633,14 +10835,15 @@ function royalChess(){
   }
   schedule()
  }
+ const playMove=m=>net?net.submit(m.san):move(m)
  grid.onclick=e=>{
   const sq=e.target.closest('button')?.dataset.square
-  if(!sq||board.inert||over||computer())return
+  if(!sq||board.inert||over||computer()||net&&(side()!==mine||ready.size!==2||net.pending()||net.held()))return
   const moves=selected?game.moves({square:selected,verbose:true}).filter(m=>m.to===sq):[]
   if(moves.length>1){
    modal('Promote pawn','<div class="rc-choices">'+moves.map(m=>'<button aria-label="'+names[m.promotion]+'" data-promote="'+m.promotion+'">'+piece(m.promotion,m.color)+'</button>').join('')+'</div>'+button('close','Cancel'))
-   sheet.querySelectorAll('[data-promote]').forEach(b=>b.onclick=()=>{sheet.close();move(moves.find(m=>m.promotion===b.dataset.promote))})
-  }else if(moves.length)move(moves[0])
+   sheet.querySelectorAll('[data-promote]').forEach(b=>b.onclick=()=>{sheet.close();playMove(moves.find(m=>m.promotion===b.dataset.promote))})
+  }else if(moves.length)playMove(moves[0])
   else{hint=null;selected=selected!==sq&&game.get(sq)?.color===game.turn()?sq:null;render()}
  }
  // Evaluate on a separate board so analysis never changes the player's history.
@@ -10698,7 +10901,7 @@ function royalChess(){
    '<button data-theme="'+id+'" aria-pressed="'+(theme===id)+'"><span class="rc-sample '+id+'">'+piece('n',id==='midnight'?'w':'b')+'</span>'+name+'</button>').join('')+'</div>'
  }
  function settings(){
-  modal('Board theme',themePicker()+button('sound',sound?'Sound on':'Sound off')+button('new','New game')+button('close','Done',true))
+  modal('Board theme',themePicker()+button('sound',sound?'Sound on':'Sound off')+(net?'':button('new','New game'))+button('close','Done',true))
  }
  const lobby=get('.rc-lobby'),board=get('.rc-wrap')
  let difficulty=1,duration=10,duo=false
@@ -10718,7 +10921,7 @@ function royalChess(){
   if(resume){
    const opponent=duo?'Pass & play':'Computer · '+['Easy','Medium','Hard'][difficulty]
    lobby.innerHTML=hall+'<div class="rc-resume"><div>'+piece('k','w')+piece('k','b')+'</div><strong>'+opponent+'</strong><span>Move '+(Math.floor(history.length/2)+1)+' · '+(side()?'Black':'White')+' to move</span></div>'+
-    picker+button('resume','Resume match',true)+'<button class="rc-cancel" data-action="new">New game</button>'
+    picker+button('resume','Resume match',true)+onlineButton+'<button class="rc-cancel" data-action="new">New game</button>'
    return
   }
   lobby.innerHTML=hall+
@@ -10726,7 +10929,7 @@ function royalChess(){
    group('level','Difficulty',[[0,'Easy'],[1,'Medium'],[2,'Hard']],difficulty)+
    group('time','Time per player',[[5,'5 min'],[10,'10 min'],[15,'15 min'],[0,'No limit']],duration)+
    picker+
-   button('start',game&&history.length&&!over?'Replace match & play':'Start game',true)+
+   button('start',game&&history.length&&!over?'Replace match & play':'Start game',true)+onlineButton+
    (game?'<button class="rc-cancel" data-action="cancel">Back to board</button>':'')
   get('#rc-level').hidden=duo
  }
@@ -10769,7 +10972,7 @@ function royalChess(){
   board.classList.add('rc-dealing')
   for(const man of all('.rc-board .rc-man')){
    const cell=man.parentElement,{type,color}=game.get(cell.dataset.square)
-   const col=cell.dataset.square.charCodeAt(0)-97,side=color==='w'?1:-1,out=col<4?-1:1
+   const col=cell.dataset.square.charCodeAt(0)-97,side=(color==='w')!==flipped?1:-1,out=col<4?-1:1
    const pawn=type==='p',king=type==='k',edge=Math.min(col,7-col)
    // Where it starts, in squares from its own (across, up or down the board), how high it flies, when and for how long.
    const [x,y,lift,delay,flight]=quick?[0,0,1.1,pawn?70+col*22:270+edge*40,300]:{
@@ -10800,7 +11003,10 @@ function royalChess(){
  const actions={
   settings,theme:settings,new:setup,close:()=>sheet.close(),
   start:()=>start(duo?-1:difficulty,duration),
-  rematch:()=>start(level,minutes),
+  online:()=>friends(),home,room:()=>{sheet.close();net.info()},
+  rematch:()=>net?net.again():start(level,minutes),
+  resign:()=>modal('Resign match?', 'Your friend will win this game.'+button('giveup','Resign')+button('close','Keep playing',true)),
+  giveup:()=>{sheet.close();resigning=true;tick()},
   resume:()=>{stopMusic();board.hidden=false;settle(true);actions.cancel()},
   cancel:()=>{if(!over)gameAnalytics.ensure(true);lobby.hidden=true;lobby.replaceChildren();board.hidden=false;root.scrollTop=0;lastTime=performance.now();schedule()},
   sound:()=>{
@@ -10816,7 +11022,8 @@ function royalChess(){
    selected=hint=null;render();save()
   },
   hint:()=>{hint=choose(2);selected=hint.from;render()},
-  menu:()=>modal('Royal Chess',button('new','New game',true)+button('theme','Board theme')+button('help','How to play')+button('close','Back to board')),
+  menu:()=>net?over?showResult():modal('Private match',button('room','Room & voice')+button('resign','Resign match')+button('close','Back to board',true)):
+   modal('Royal Chess',button('new','New game',true)+button('theme','Board theme')+button('help','How to play')+button('close','Back to board')),
   help:()=>modal('How to play','Tap a piece, then a marked square. A red square means your king is in check. Escape check or lose by checkmate. The clock starts when the pieces are in place. Hints show one suggested move.'+button('close','Got it',true))
  }
  function change(id){
@@ -10839,13 +11046,19 @@ function royalChess(){
   if(d.time!=null)duration=+d.time
   for(const sibling of b.parentElement.children)sibling.setAttribute('aria-pressed',String(sibling===b))
  }
- const saved=read('match.v1')
+ const saved=!net&&read('match.v1')
  if(saved){
   try{start(saved.level,saved.minutes,saved)}
   catch{game=null;history=[];level=1;minutes=10;write('match.v1',null)}
  }
- setup(!!game)
- music.intro(()=>{},{scene:entrance})
+ if(net){
+  start(-1,net.minutes)
+  net.onleave=()=>{if(board.inert)finishDeal();finishMatch('Opponent left',mine)}
+  net.listen(accept,receive)
+ }else{
+  setup(!!game)
+  music.intro(()=>{},{scene:entrance})
+ }
  const timer=setInterval(tick,200)
  document.onvisibilitychange=()=>{lastTime=performance.now();save();schedule()}
  leaveGame=()=>{disposed=true;window.removeEventListener('keydown',skipDeal);clearTimeout(dealTimer);clearTimeout(botTimer);clearInterval(timer);save()}

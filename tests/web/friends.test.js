@@ -106,6 +106,36 @@ const errors=[]
   console.log(slug,'host recovery, guest retries, same invite, in-app and browser Back passed')
  }
  try{
+  const chess=await room('chess',2)
+  for(const p of chess)await p.locator('.rc-turn',{hasText:/move/}).waitFor({state:'attached'})
+  const white=await chess[0].locator('.rc-players strong').first().innerText()==='You'?0:1
+  for(const [p,from,to,san] of [[chess[white],'e2','e4','e4'],[chess[1-white],'e7','e5','e5']]){
+   for(const sq of [from,to])await p.locator('[data-square='+sq+']').click()
+   for(const q of chess)await q.locator('.rc-log span',{hasText:san}).waitFor()
+   if(san==='e4'){
+    await online(chess[1],false)
+    await chess[0].locator('.friends-notice').waitFor()
+    const time=await chess[0].locator('.rc-clock.active time').innerText()
+    await chess[0].waitForTimeout(1200)
+    assert.equal(await chess[0].locator('.rc-clock.active time').innerText(),time)
+    await online(chess[1],true)
+    for(const q of chess)await q.locator('.friends-notice').waitFor({state:'detached'})
+   }
+  }
+  await leave(chess)
+  console.log('Royal Chess: invitations, moves, reconnect and paused clock passed')
+  const arrows=await room('arrow-escape',3)
+  for(const p of arrows){
+   await p.locator('.ae-racers').waitFor()
+   await p.locator('.ae-countdown').waitFor({state:'detached'})
+  }
+  const canvas=arrows[2].locator('#arrows canvas')
+  const steps=await arrows[2].evaluate(()=>arrowHint(arrowBoard(1))+1)
+  for(let i=0;i<steps;i++)await canvas.press('ArrowRight')
+  await canvas.press('Enter')
+  for(const p of arrows)await p.locator('.ae-racers>div').nth(2).getByText('1/6').waitFor()
+  await leave(arrows)
+  console.log('Arrow Escape: invitations, code entry, countdown and shared progress passed')
   for(const desktop of [false,true]){
    const p=await player(site+'#tic-tac-toe'+(desktop?'':'/room/ABCDABCDABCD'),desktop)
    await p.locator('#ttt .cell').first().waitFor()

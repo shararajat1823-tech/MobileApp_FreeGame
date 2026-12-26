@@ -1,4 +1,4 @@
-// Turns in friend rooms (Ludo and Snakes & Ladders), on the in-memory Firebase stand-in, so it
+// Chess, Arrow Escape, Ludo and Snakes & Ladders rooms on the in-memory Firebase stand-in, so it
 // runs offline: the turn clock, friends leaving and the end of a match, a rematch without the
 // friends who left, and a game that starts while a friend is in another app. Only the host's
 // clock passes a turn, and every board then passes the same turn. The pages get a 3 second
@@ -48,7 +48,7 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
    await c.route(/googletagmanager/,r=>r.abort())
    const p=await c.newPage()
    p.setDefaultTimeout(20000)
-   p.on('pageerror',e=>errors.push(e.message))
+   p.on('pageerror',e=>{console.error(e);errors.push(e.message)})
    pages.push(p)
   }
   const [host,...guests]=pages
@@ -67,7 +67,8 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
   if(prepare)for(const p of pages)await p.evaluate(prepare)
   await beforeStart?.(pages)
   await host.getByRole('button',{name:'Start game'}).click()
-  for(const p of pages)await p.locator(slug==='ludo'?'#ludo .board':'#climb .track').waitFor()
+  const selector={ludo:'#ludo .board','snakes-and-ladders':'#climb .track',chess:'.rc-board','arrow-escape':'.ae-racers'}
+  for(const p of pages)await p.locator(selector[slug]).waitFor()
   return {contexts,pages}
  }
  // A friend leaves from the room menu, as players do. They go back to all games.
@@ -78,6 +79,103 @@ const ludoDie='#ludo .pad .die',climbDie='#climb .pad'
  }
  const closeAll=contexts=>Promise.all(contexts.map(c=>c.close().catch(()=>{})))
  try{
+  {
+   const key='gameweplay.chess.match.v1'
+   const {contexts,pages}=await room(['Asha','Ravi'],{slug:'chess',
+    beforeStart:async pages=>{
+     for(const p of pages)await p.evaluate(k=>localStorage.setItem(k,'solo'),key)
+     await pages[0].locator('#friends select').selectOption('5')
+    }})
+   for(const p of pages){
+    await p.locator('.rc-turn',{hasText:/move/}).waitFor({state:'attached'})
+    assert.equal(await p.locator('[data-action=undo],[data-action=hint]').count(),0)
+    assert.equal(await p.locator('.rc-clock time').last().innerText(),'05:00')
+    await p.locator('#royal .gwp-mic').waitFor()
+   }
+   const white=await pages[0].locator('.rc-players strong').first().innerText()==='You'?0:1
+   const w=pages[white],b=pages[1-white]
+   assert.equal(await b.locator('.rc-board button').first().getAttribute('data-square'),'h1')
+   const move=async(p,a,z)=>{
+    for(const s of [a,z])await p.locator('[data-square='+s+']').click()
+   }
+   await move(b,'e2','e4')
+   assert.equal(await b.locator('.picked,.recent').count(),0)
+   let n=0
+   for(const [p,a,z] of [[w,'f2','f3'],[b,'e7','e5'],[w,'g2','g4'],[b,'d8','h4']]){
+    await move(p,a,z)
+    n++
+    for(const q of pages)await q.locator('.rc-log span').nth(n-1).waitFor()
+   }
+   await w.locator('.rc-result.loss').waitFor()
+   await b.locator('.rc-result.win').waitFor()
+   assert.equal(await b.locator('.rc-last b').textContent(),'Qh4#')
+   for(const p of pages){
+    assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),'solo')
+    await p.locator('[data-action=rematch]').click()
+   }
+   for(const p of pages)await p.locator('.rc-log [data-action=room]').waitFor()
+   assert.equal(await b.locator('.rc-players strong').first().innerText(),'You')
+   await w.locator('[data-action=menu]').click()
+   await w.locator('[data-action=resign]').click()
+   await w.locator('[data-action=giveup]').click()
+   await b.locator('.rc-result.win',{hasText:'Resignation'}).waitFor()
+   await w.locator('.rc-result.loss').waitFor()
+   await closeAll(contexts)
+   console.log('Chess rooms: colors, turns, checkmate, rematch, resignation and solo save passed')
+  }
+  {
+   const key='gameweplay.arrow-escape.v1'
+   const {contexts,pages}=await room(['Asha','Ravi','Sam','Lee'],{slug:'arrow-escape',motion:'no-preference',
+    beforeStart:async pages=>{
+     for(const p of pages)await p.evaluate(k=>localStorage.setItem(k,'solo'),key)
+    }})
+   const [host,guest,third,last]=pages
+   const puzzle=await host.evaluate(()=>{
+    const board=arrowBoard(1),moves=[],bad=board.paths.findIndex((_,i)=>arrowBlocker(board,i)>=0)
+    while(board.remaining){const id=arrowHint(board);moves.push(id);arrowRemove(board,id)}
+    return {moves,bad}
+   })
+   const tap=async(p,id)=>{
+    await p.locator('canvas[aria-busy=false]').waitFor()
+    const pos=await p.evaluate(id=>{
+     const b=arrowBoard(1),k=b.paths[id][1],c=document.querySelector('#arrows canvas'),r=c.getBoundingClientRect()
+     const at=new DOMPoint(k%b.pitch-.5,Math.floor(k/b.pitch)-.5).matrixTransform(c.getContext('2d').getTransform())
+     return [r.x+at.x*r.width/c.width,r.y+at.y*r.height/c.height]
+    },id)
+    await p.touchscreen.tap(...pos)
+   }
+   await host.locator('.ae-countdown').waitFor()
+   for(const p of pages){
+    await p.locator('.ae-countdown').waitFor({state:'detached'})
+    await p.locator('#arrows .gwp-mic').waitFor()
+   }
+   await Promise.all([tap(host,puzzle.moves[0]),tap(guest,puzzle.moves[0]),tap(third,puzzle.bad)])
+   for(const p of pages){
+    const rows=p.locator('.ae-racers>div')
+    for(const i of [0,1])await rows.nth(i).getByText('1/6').waitFor()
+    await rows.nth(2).getByText('♥2').waitFor()
+   }
+   await leave(last,'#arrows')
+   for(const p of [host,guest,third])await p.locator('.ae-racers').getByText('Left').waitFor()
+   for(const [i,id] of puzzle.moves.entries()){
+    if(!i)continue
+    await tap(guest,id)
+    for(const p of [host,guest])await p.locator('.ae-racers>div').nth(1).getByText((i+1)+'/6').waitFor()
+   }
+   await guest.locator('.ae-win .ae-prize').waitFor()
+   assert(await guest.locator('.ae-places').evaluate(el=>el.clientWidth>=el.nextElementSibling.clientWidth-1))
+   for(const p of [host,guest,third]){
+    assert.equal(await p.locator('.ae-places bdi').first().innerText(),p===guest?'You':'Ravi')
+    assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),'solo')
+    await p.getByRole('button',{name:'Rematch'}).click()
+   }
+   for(const p of [host,guest,third]){
+    await p.locator('.levels',{hasText:'Level 2'}).waitFor()
+    assert.equal(await p.locator('.ae-racers>div').count(),3)
+   }
+   await closeAll(contexts)
+   console.log('Arrow rooms: concurrent taps, hearts, departure, first clear, trophy, next race and solo save passed')
+  }
   // ---- Nobody rolls: the host's clock passes each turn, the same way on both boards ----
   {
    const {contexts,pages}=await room(['Asha','Ravi'])

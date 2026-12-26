@@ -93,7 +93,11 @@ async function captureArcade(browser,url){
   await view.getByRole('heading',{name:'Achievements'}).waitFor({timeout:3000})
   await view.getByRole('button',{name:'Close',exact:true}).click()
   await view.locator('[data-view="people"]').click()
-  assert.equal(await view.locator('.ax-panel .ax-mini').count(),2)
+  for(const selector of ['.ax-panel','.ax-social']){
+   const choices=await view.locator(selector+' .ax-mini').allTextContents()
+   assert.equal(choices.length,4)
+   assert(choices.some(s=>s.includes('Royal Chess'))&&choices.some(s=>s.includes('Arrow Escape')))
+  }
   await view.getByRole('button',{name:'Close',exact:true}).click()
   await view.reload()
   await view.getByRole('button',{name:'Use light theme'}).waitFor({timeout:3000})

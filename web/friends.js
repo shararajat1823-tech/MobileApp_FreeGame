@@ -21,8 +21,10 @@ export function roomFailureReason(message){
  return null
 }
 export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepareAudio,onFailure,profileName}){
- if(slug!=='ludo'&&slug!=='snakes-and-ladders')throw Error('Unsupported game')
- const limit=4,joinLimit=10000,slowJoinLimit=25000
+ if(!['ludo','snakes-and-ladders','chess','arrow-escape'].includes(slug))throw Error('Unsupported game')
+ const chess=slug==='chess',limit=chess?2:4,joinLimit=10000,slowJoinLimit=25000
+ const streamRoom=chess||slug==='arrow-escape'
+ let counts,pausedAt=0,startedAt=0
  let sawRoom=false,missingRoom=false
  preloadFirebase().catch(()=>{})
  let peer,link,host,roomID,attempt=0,name='',closed=false,playing=false,finished=false,waiting=false
@@ -31,7 +33,8 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
  const key=token(24),again=new Set()
  // held: the room is waiting for a player to reconnect, so nobody can play.
  // onleave(seat) is set by the game. A friend left: drop them, then offer the turn again.
- const net={seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting,info,again:rematch,onleave:null,finish(){
+ const net={seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting||closed,info,again:rematch,onleave:null,
+  listen,submit,pending:()=>!!request,now:()=>Math.round((waiting?pausedAt:performance.now())-startedAt),finish(){
   finished=true;prompt=null;hideNotice()
   // With everyone else gone, there's nobody to play again with.
   if(host&&present()<2)close()
@@ -119,7 +122,8 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
  }
  function entry(error=''){
   page.innerHTML=`<section><div class="game"></div><div class="people" aria-hidden="true"><i></i><i></i><i></i></div>
-   <h1>Play with friends</h1><p>2–4 players · Separate devices · Voice chat</p>
+   <h1>Play with friends</h1><p>${chess?'1 vs 1 · Random colors':'2–4 players'} · Separate devices · Voice chat</p>
+   ${slug==='arrow-escape'?'<p>Same puzzle, three hearts. First to clear wins!</p>':''}
    <form><label>Your name<input maxlength="16" placeholder="Enter your name" autocomplete="nickname" required></label>
    <div class="tabs"><button type="button" class="create">Create room</button><button type="button" class="join">Join room</button></div>
    <label class="code-field">Room code<input maxlength="16" autocapitalize="characters" spellcheck="false" placeholder="XXXX XXXX XXXX"></label>
@@ -172,6 +176,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
   one('.return').onclick=()=>{if(!confirmExit(exit))exit()}
   one('.share').hidden=!host
   one('.begin').hidden=!host
+  if(chess&&host)one('.begin').insertAdjacentHTML('beforebegin','<label>Minutes per player <select><option>5</option><option selected>10</option><option>15</option></select></label>')
   one('.begin').onclick=()=>{
    if(!host||members.length<2||playing||confirmation)return
    prepareAudio?.()
@@ -280,13 +285,47 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
  }
  // Only the host accepts moves. Engines offer the current seat and legal choices
  // when their animations finish. A null choices list means a request to roll.
- function begin(){
-  if(host)broadcast({t:'start',round:net.round+1})
+ function begin(msg){
+  if(chess){
+   net.white=host?(net.round?1-net.white:crypto.getRandomValues(new Uint8Array(1))[0]%2):msg.white
+   net.minutes=host?Number(one('select').value):msg.minutes
+   if(![0,1].includes(net.white)||![5,10,15].includes(net.minutes))return fail('Invalid room.')
+  }
+  if(host)broadcast({t:'start',round:net.round+1,...(chess?{white:net.white,minutes:net.minutes}:{})})
+  counts=net.names.map(()=>0);startedAt=performance.now()
   net.round++;seq=0;grant=-1;queue=[];history=[];leaving=[];prompt=null;request=null
   playing=true;finished=false;waiting=false;again.clear();hideNotice()
   voice?.newGame()
   start(net)
   voice?.mount()
+ }
+ // Simultaneous inputs (race taps, resignations) need a per-player sequence.
+ // The host orders them in the same replay log as turns, with its own clock.
+ function listen(accept,receive){
+  if(!streamRoom||closed||finished)return
+  prompt={accept,receive}
+  if(!host)flush()
+  else if(leaving.length)leaveStep()
+ }
+ function submit(value){
+  if(!prompt?.accept||closed||waiting||request||!prompt.accept(net.seat,value))return
+  const msg={t:'action',round:net.round,id:counts[net.seat],value}
+  if(host)commitAction(0,msg)
+  else{request=msg;write(link,msg)}
+ }
+ function commitAction(seat,{id,value}){
+  if(waiting||!prompt?.accept||id!==counts[seat]||!prompt.accept(seat,value))return
+  const step={t:'step',round:net.round,seq,seat,value,at:net.now()}
+  history.push(step);broadcast(step)
+  applyAction(step)
+ }
+ function applyAction({seat,value,at}){
+  if(!Number.isInteger(seat)||seat<0||seat>=counts.length||!Number.isSafeInteger(at)||at<0||!prompt.accept(seat,value))
+   return fail('The boards are out of sync.')
+  seq++;counts[seat]++
+  if(seat===net.seat)request=null
+  if(!host)startedAt=performance.now()-at
+  prompt.receive(seat,value,at)
  }
  function turn(seat,choices,apply,rollDie){
   if(closed||finished)return
@@ -302,7 +341,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
   else{request={t:'input',seq,round:net.round,value};flush()}
  }
  function commit(seat,value){
-  if(!prompt||prompt.seat!==seat||waiting)return
+  if(!prompt||prompt.accept||prompt.seat!==seat||waiting)return
   if(prompt.choices===null){
    if(value!==null)return
    value=prompt.rollDie()
@@ -329,6 +368,13 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
  }
  function apply(value){
   const action=prompt.apply,seat=leftSeat(value)
+  if(prompt.accept&&seat){
+   seq++
+   if(seat===net.seat)return fail('The game went on without you.')
+   net.onleave(seat)
+   if(host&&leaving.length)leaveStep()
+   return
+  }
   prompt=null;request=null;seq++
   if(seat){
    if(seat===net.seat)return fail('The game went on without you.')
@@ -343,6 +389,14 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
  }
  function flush(){
   if(!prompt||closed||waiting)return
+  if(prompt.accept){
+   while(queue.length&&prompt&&!closed){
+    const step=queue.shift()
+    if(step.seat===undefined&&leftSeat(step.value))apply(step.value)
+    else applyAction(step)
+   }
+   return
+  }
   if(queue.length){
    const {value}=queue.shift()
    if(value!==PASS&&!leftSeat(value)&&(prompt.choices===null?!(Number.isInteger(value)&&value>=1&&value<=6):!prompt.choices.includes(value)))
@@ -385,12 +439,13 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
   if(closed)return
   if(own){linkLost=true;delay(()=>fail('Lost connection to the room.'),75000)}
   if(waiting)return
-  waiting=true
+  pausedAt=performance.now();waiting=true
   if(!finished)popup('Reconnecting players…','Leave game',home)
  }
  function resume(){
   clearTimeout(deadline)
   if(waiting){
+   startedAt+=performance.now()-pausedAt
    waiting=false;hideNotice()
    if(!host)flush()
   }
@@ -477,6 +532,7 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
    lost(conn);conn.close();return
   }
   if(!playing||msg.round!==net.round)return
+  if(msg.t==='action')commitAction(seat,msg)
   if(msg.t==='input'&&msg.seq===seq)commit(seat,msg.value)
   if(msg.t==='again')vote(seat)
  }
@@ -495,10 +551,14 @@ export function openRoom({page,slug,title,code,home,start,pawns,exit,duck,prepar
    if(voice)write(link,{t:'v',k:'hi',v:voice.id})
    else startVoice()
   }
-  if(msg.t==='start'&&net.seat&&(!playing||finished)&&msg.round===net.round+1)return begin()
+  if(msg.t==='start'&&net.seat&&(!playing||finished)&&msg.round===net.round+1)return begin(msg)
   if(!playing)return
   if(msg.t==='pause')return disconnected()
-  if(msg.t==='resume'){link.accepted=true;dialAttempts=0;return resume()}
+  if(msg.t==='resume'){
+   link.accepted=true;dialAttempts=0;resume()
+   if(request?.t==='action')write(link,request)
+   return
+  }
   if(msg.round!==net.round)return
   if(msg.t==='ready'&&Number.isInteger(msg.seq)){grant=msg.seq;flush()}
   if(msg.t==='step'&&msg.seq===seq+queue.length){

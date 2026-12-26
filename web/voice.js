@@ -512,7 +512,7 @@ export function createVoice({send,duck=()=>{}}){
  function mount(){
   frame=null
   if(closed)return
-  const slot=document.querySelector('#friends .voice')||document.querySelector('#climb .actions')||document.querySelector('#ludo .pad')
+  const slot=document.querySelector('#friends .voice, #climb .actions, #ludo .pad, .room-mic')
   if(!slot){bar.remove();return}
   if(bar.parentNode!==slot){
    slot.append(bar)

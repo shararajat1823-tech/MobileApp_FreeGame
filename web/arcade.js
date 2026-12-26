@@ -134,7 +134,6 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   const src=['banner','banner-snakes','banner-arrows'][k]
   const effect=i===11?arrows:die+(i===10?'<span class="ax-tongue"></span>':'')
   get('.ax-visual').innerHTML='<img alt="" draggable="false" fetchpriority="high" src="./'+src+'.webp">'+effect+'<span class="ax-water"></span><span class="ax-glint"></span>'
-  get('.ax-friend').hidden=i===11
   for(const b of all('[data-feature]'))b.setAttribute('aria-pressed',String(+b.dataset.feature===k))
  }
  feature(0)
@@ -201,7 +200,8 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   ids.forEach(i=>row.lastElementChild.append(mini(i,verb(i),()=>play(i))))
   root.insertBefore(row,first)
  }
- for(const i of [0,10])get('.ax-social div').append(mini(i,'',()=>room(i)))
+ const roomGames=[0,10,12,11]
+ for(const i of roomGames)get('.ax-social div').append(mini(i,'',()=>room(i)))
  const resume=recent.find(i=>saved.includes(i))??saved[0]
  const quick=get('.ax-resume')
  const daily=get('.ax-daily')
@@ -370,7 +370,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
  function social(){
   const d=panel('Play with friends')
   add(d,'<p>Create a private room or join with a code. Invite friends using a link. Connected players appear in the lobby.</p>')
-  for(const i of [0,10])d.append(mini(i,'Create or join room',()=>{d.close();room(i)}))
+  for(const i of roomGames)d.append(mini(i,'Create or join room',()=>{d.close();room(i)}))
   add(d,'<h3>Room results</h3>')
   const matches=history.filter(r=>r.size>1)
   if(!matches.length)add(d,'<p>Finish a private match to see your placing here.</p>')
@@ -378,11 +378,12 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   const pairs=matches.filter(r=>r.size===2&&typeof r.opponent==='string')
   if(pairs.length)add(d,'<h3>Head to head</h3><p>By nickname in your last 30 rounds. Tap to open a rematch room.</p>')
   for(const name of new Set(pairs.map(r=>r.opponent))){
-   for(const i of [0,10]){
+   for(const i of roomGames){
     const rounds=pairs.filter(r=>r.opponent===name&&r.i===i)
     if(!rounds.length)continue
     const wins=rounds.filter(r=>r.place===1).length
-    action(d,games[i][0]+' · You '+wins+' – '+(rounds.length-wins)+' '+name,()=>{d.close();room(i)})
+    const losses=rounds.filter(r=>r.outcome==='Loss').length
+    action(d,games[i][0]+' · You '+wins+' – '+losses+' '+name,()=>{d.close();room(i)})
    }
   }
   add(d,'<h3>Challenge a friend</h3>')

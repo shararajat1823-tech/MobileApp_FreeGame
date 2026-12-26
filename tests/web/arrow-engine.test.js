@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
 const fs=require('node:fs'),path=require('node:path')
 const html=fs.readFileSync(path.join(__dirname,'../../web/index.html'),'utf8')
-const calendarSource=html.slice(html.indexOf('function arrowDay('),html.indexOf('function arrowEscape()'))
+const calendarSource=html.slice(html.indexOf('function arrowDay('),html.indexOf('function arrowEscape('))
 const {arrowStreak,arrowLanguages,arrowLabels,arrowText}=new Function(calendarSource+';return {arrowStreak,arrowLanguages,arrowLabels,arrowText}')()
 test('playing again today preserves the daily streak and skipping a day breaks it',()=>{
  assert.equal(arrowStreak([7,8,9,10,10],10),4)
