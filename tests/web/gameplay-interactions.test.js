@@ -1148,6 +1148,8 @@ const server=http.createServer((req,res)=>{
     assert(await win.locator('.rc-hero .win-fx').evaluate(layer=>layer.clientHeight>0&&layer.getAnimations({subtree:true}).length>0))
     assert.match(await win.locator('.rc-bust i.black').evaluate(el=>getComputedStyle(el).backgroundImage),/chess-avatars/)
     assert.equal(await win.locator('.rc-bust i').evaluate(el=>getComputedStyle(el,'::after').animationName),'rc-crown')
+    assert.equal(await win.locator('.rc-diadem').evaluate(el=>getComputedStyle(el).animationName),'rc-coronate')
+    assert.equal(await win.locator('.rc-flare').evaluate(el=>getComputedStyle(el).animationName),'rc-flash')
     assert.equal(await win.locator('.rc-flakes i').count(),24)
     assert.equal(await win.locator('.rc-stats span').first().evaluate(el=>getComputedStyle(el).animationName),'rc-rise')
     await win.locator('[data-action=close]').tap()

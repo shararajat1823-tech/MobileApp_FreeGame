@@ -2604,6 +2604,37 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #royal .rc-selector button{min-height:35px}
  #royal .rc-lobby .rc-primary{padding:12px}
 }
+/* Royal Chess victory ceremony */
+#royal dialog.rc-result.win{--core:#53cbff75;--halo:#337bba40;--ray:#ffda8c;background:radial-gradient(ellipse 85% 45% at 50% 27%,#194b72,transparent),linear-gradient(#061123,#091933 48%,#030914)}
+#royal .rc-result.win:before,#royal .rc-result.win:after{opacity:.42}
+#royal .win .rc-light:before{opacity:.22}
+#royal .win .rc-bust{width:min(62cqh,58cqw,232px);translate:0 7%}
+#royal .win .rc-bust i{box-shadow:0 0 0 2px #ffedb5,0 0 0 5px #a96c22,0 0 0 7px #ffe7a1,0 0 38px #71dfff88}
+#royal .rc-regalia{position:absolute;inset:-18%;pointer-events:none;border-radius:50%;border:1px solid #ffe2a95e;background:repeating-conic-gradient(#ffe6a7a6 0deg .5deg,transparent .5deg 5deg);-webkit-mask:radial-gradient(closest-side,transparent 93%,black 94%);mask:radial-gradient(closest-side,transparent 93%,black 94%)}
+#royal .rc-diadem{position:absolute;z-index:3;left:20%;width:60%;height:auto;top:-32%;overflow:visible;filter:drop-shadow(0 4px 4px #03122a99)}
+#royal .rc-flare{position:absolute;z-index:4;left:50%;top:-14%;translate:-50% -50%;width:180%;height:5%;background:radial-gradient(ellipse,#fff 3%,#ffe690 14%,transparent 69%);opacity:0;pointer-events:none}
+#royal .win .rc-hero .win-fx{z-index:2;pointer-events:none}
+#royal .win .rc-stats{gap:0;border-block:1px solid #d2e4ff24;padding-block:clamp(6px,1.35vh,13px);background:linear-gradient(90deg,transparent,#8abbff0b,transparent)}
+#royal .win .rc-stats>*{background:none;border:0;border-radius:0;padding:0}
+#royal .win .rc-stats span+span{border-left:1px solid #d2e4ff26}
+#royal .win .rc-last{margin-top:9px}
+#royal .win .rc-score>b{color:#ffe7ab;font-variant-numeric:tabular-nums}
+#royal .win .rc-primary{position:relative;overflow:hidden}
+#royal .win .rc-primary:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#fff9,transparent 62%);transform:translateX(-110%);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ #royal .win .rc-bust i{animation:rc-medallion .76s cubic-bezier(.2,.75,.24,1) backwards}
+ #royal .win .rc-regalia{animation:rc-seal 1.1s ease-out backwards,rc-turn 14s 1.1s linear infinite}
+ #royal .win .rc-diadem{animation:rc-coronate .84s .28s backwards}
+ #royal .win .rc-flare{animation:rc-flash .85s .86s ease-out}
+ #royal .win .rc-bust i:after{animation-delay:.86s}
+ #royal .win h2{animation:rc-word .45s .78s ease-out backwards,rc-shine 1.25s 1.12s ease-in-out backwards}
+ #royal .win .rc-primary:after{animation:rc-gloss 1.05s 1.65s ease-in-out}
+}
+@keyframes rc-medallion{from{opacity:0;transform:perspective(600px) rotateY(-85deg) scale(.45)}70%{transform:perspective(600px) rotateY(8deg) scale(1.05)}}
+@keyframes rc-seal{from{opacity:0;transform:rotate(-95deg) scale(.48)}65%{opacity:1;transform:rotate(5deg) scale(1.05)}}
+@keyframes rc-coronate{0%{opacity:0;transform:translateY(-95%) rotate(-12deg) scale(1.4)}35%{opacity:1}72%{transform:translateY(5%) scale(.96)}86%{transform:translateY(-5%)}}
+@keyframes rc-flash{0%{transform:scaleX(0)}18%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(.65)}}
+@keyframes rc-gloss{to{transform:translateX(110%)}}
 @keyframes rc-fall{0%{transform:none;animation-timing-function:ease-out}14%{transform:rotate(calc(var(--tip)*-5deg));animation-timing-function:cubic-bezier(.6,0,.9,.6)}70%{transform:translate(calc(var(--tip)*-24%),-19%) rotate(calc(var(--tip)*88deg));animation-timing-function:ease-out}84%{transform:translate(calc(var(--tip)*-24%),-21%) rotate(calc(var(--tip)*79deg));animation-timing-function:ease-in}}
 @keyframes rc-dawn{from{opacity:0}}
 @keyframes rc-crown{20%{opacity:1}60%{opacity:.25}80%{opacity:.55}}
@@ -7718,12 +7749,26 @@ function winEffect(game,result){
    {duration,delay,fill:'both',easing:'ease-out'})
  }
  const gold='color:#ffe782;text-shadow:0 0 4px #ff9c00,0 0 12px #ffd036'
- if(game==='ludo'||game==='chess'){
-  // Two showers of gold sparks above the podium or beside the crowned guardian.
-  const chess=game==='chess'
+ if(game==='chess'){
+  // Fire paired trails out from the jewel when the crown lands.
+  const bust=result.querySelector('.rc-bust').getBoundingClientRect(),bounds=layer.getBoundingClientRect()
+  const x=w/2,y=bust.top-bounds.top-bust.height*.085
+  for(let i=0;i<22;i++){
+   const speed=.45+(i*7%11)/18,drift=h*(.4+(i%5)*.06)
+   for(const side of [-1,1]){
+    const frames=[]
+    for(let j=0;j<=8;j++){
+     const t=j/8
+     frames.push(pose(x+side*w*speed*t,y-h*(.15+i%7*.056)*t+drift*t*t,Math.sin(Math.PI*t)**.5,side*t*155))
+    }
+    piece(i%4?'✦':'◆',gold+';font-size:'+(6+i%5*2)+'px',frames,865+i%4*26,840+i%5*48)
+   }
+  }
+ }else if(game==='ludo'){
+  // Two showers of gold sparks above the podium.
   for(let i=0;i<36;i++){
-   const side=i%2,a=i*Math.PI/18,r=(chess?Math.min(w,h):w)*(i%4<2?.22:.15)
-   const x=w*(chess?(side?.83:.17):(side?.73:.27)),y=h*(side?.28:.21)
+   const side=i%2,a=i*Math.PI/18,r=w*(i%4<2?.22:.15)
+   const x=w*(side?.73:.27),y=h*(side?.28:.21)
    const dx=r*Math.sin(a),dy=r*Math.cos(a)
    piece(i%3?'✦':'★',gold+';font-size:'+(i%3?15:21)+'px',
     [pose(x,y,.1),pose(x+dx*.73,y+dy*.73),pose(x+dx,y+dy+12,.82),pose(x+dx*1.1,y+dy+68,0)],side*490+i%5*30,1320)
@@ -10847,7 +10892,26 @@ function royalChess(net){
    const title=draw||level<0&&!net?over:win?'Victory':'Defeat',king=black=>'<i'+(black?' class="black"':'')+'></i>'
    const player=i=>'<div class="rc-player'+(draw?'':i===winner?' won':' lost')+'"><div class="rc-face"></div><strong>'+labels()[i]+'</strong></div>'
    const stat=(n,text)=>'<span><b>'+n+'</b>'+text+'</span>'
-   modal(title,'<div class="rc-scene"><div class="rc-hero"><div class="rc-light"></div><div class="rc-bust">'+(draw?king(0)+king(1):king(winner))+'</div></div>'+
+   const regalia=win?`<span class="rc-regalia"></span>
+<svg aria-hidden="true" class="rc-diadem" viewBox="0 0 160 94">
+ <defs>
+  <linearGradient id="rcGold"><stop stop-color="#b76c16"/><stop offset=".24" stop-color="#fff6bd"/><stop offset=".47" stop-color="#df9227"/><stop offset=".68" stop-color="#fff0a5"/><stop offset="1" stop-color="#ad6214"/></linearGradient>
+  <linearGradient id="rcJewel" x2="0" y2="1"><stop stop-color="#e8ffff"/><stop offset=".45" stop-color="${winner?'#ff9131':'#31ddff'}"/><stop offset="1" stop-color="${winner?'#9a2005':'#004496'}"/></linearGradient>
+ </defs>
+ <g stroke="#ffe9a0" stroke-width="2" fill="url(#rcGold)">
+  <path d="M24 77L8 23 42 48 45 17 63 44 80 7 97 44 115 17 118 48 152 23 136 77Z"/>
+  <path fill="#733606" d="M33 64L20 40 43 56 49 35 62 53 80 22 98 53 111 35 117 56 140 40 127 64Z"/>
+  <path d="M8 23Q54 85 80 7Q106 85 152 23L136 77Q80 64 24 77Z"/>
+  <path d="M23 70Q80 56 137 70L134 86Q80 73 26 86Z"/>
+  <circle cx="8" cy="23" r="5"/><circle cx="45" cy="17" r="4"/><circle cx="80" cy="7" r="6"/><circle cx="115" cy="17" r="4"/><circle cx="152" cy="23" r="5"/>
+  <path fill="url(#rcJewel)" d="M80 39L95 62 80 83 65 62Z"/>
+  <path fill="#efffff" stroke="none" d="M80 43L69 62 80 57Z"/>
+  <path fill="#114a86" stroke="none" d="M91 62L80 79 80 67Z"/>
+  <circle cx="41" cy="74" r="4" fill="url(#rcJewel)"/><circle cx="119" cy="74" r="4" fill="url(#rcJewel)"/>
+ </g>
+</svg><span class="rc-flare"></span>
+`:''
+   modal(title,'<div class="rc-scene"><div class="rc-hero"><div class="rc-light"></div><div class="rc-bust">'+regalia+(draw?king(0)+king(1):king(winner))+'</div></div>'+
      '<h2>'+title+'</h2><p>'+reason+'</p></div>'+
     (win?'<div class="rc-flakes" aria-hidden="true">'+range(24).map(i=>'<i style="left:'+(i*41+7)%97+'%;--n:'+i+'"></i>').join('')+'</div>':'')+
     '<div class="rc-sum"><div class="rc-score">'+player(0)+'<b>'+(draw?'½ – ½':winner?'0 – 1':'1 – 0')+'</b>'+player(1)+'</div>'+
