@@ -119,7 +119,6 @@ dialog.player-panel .ax-more{width:100%;margin-top:12px}
  .ax-header img.gwp-brand-icon{width:30px;height:30px}
  .ax-find input[type=search]{font-size:16px}
  .ax-hero{min-height:236px;border-radius:22px}
- .ax-visual{left:0}
  .ax-copy{max-width:76%;padding:22px 18px}
  .ax-hero h2{font-size:52px}
  .ax-hero:not([data-featured="0"]) h2{font-size:32px}
@@ -174,7 +173,10 @@ main:has(>.ax-header)>.ax-nav{flex:none}
 
 /* Cloud Terrace */
 .ax-hero[data-featured]{touch-action:pan-y pinch-zoom;background:#81ceff;color:#321075;aspect-ratio:2.65;min-height:0;container-type:inline-size}
-.ax-hero[data-featured] .ax-visual{inset:0 0 0 auto;aspect-ratio:1.5;background:#84d4ff}
+.ax-hero[data-featured] .ax-visual{inset:0;background:#84d4ff}
+@media(min-width:760px){
+ .ax-hero[data-featured] .ax-visual{left:auto;aspect-ratio:1.5}
+}
 .ax-hero[data-featured]:after{background:linear-gradient(90deg,#cbeaff 8%,#84d4ff 44%,transparent 59%)}
 .ax-hero[data-featured] .ax-label{color:#451d88}
 .ax-hero[data-featured] .ax-desc{color:#31236d}
@@ -233,7 +235,10 @@ main:has(>.ax-header)>.ax-social{order:0}
  .ax-hero[data-featured] h2{font-size:6vw}
 }
 @media(max-width:759px){
- body:has(main>.ax-header){padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));padding-top:env(safe-area-inset-top)}
+ body:has(main>.ax-header){
+  --ax-left:max(14px,env(safe-area-inset-left));--ax-right:max(14px,env(safe-area-inset-right));
+  padding-inline:var(--ax-left) var(--ax-right);padding-top:env(safe-area-inset-top)
+ }
  .ax-header .ax-full{display:none}
  .ax-header{height:60px;flex-wrap:nowrap;gap:5px;position:relative;z-index:3;margin:0}
  .ax-header.ax-sky:not(.ax-searching){margin-bottom:-60px;color:#341073}
@@ -246,7 +251,12 @@ main:has(>.ax-header)>.ax-social{order:0}
  .ax-find input[type=search]{position:absolute;inset:0;width:100%;opacity:0}
  .ax-find:focus-within,.ax-searching .ax-find:has(input:not(:placeholder-shown)){position:absolute;inset:7px 0;z-index:4;width:100%;padding-inline:14px}
  .ax-find:focus-within input[type=search],.ax-searching .ax-find input:not(:placeholder-shown){position:static;opacity:1}
- .ax-hero[data-featured]{margin-inline:-14px;border-radius:0;aspect-ratio:1.5;box-shadow:none}
+ /* Give WebKit the full width before it computes the height of the 3:2 artwork. */
+ .ax-hero[data-featured]{
+  width:calc(100% + var(--ax-left) + var(--ax-right));
+  margin-inline:calc(0px - var(--ax-left)) calc(0px - var(--ax-right));
+  border-radius:0;aspect-ratio:1.5;box-shadow:none
+ }
  .ax-hero[data-featured]:after{background:linear-gradient(transparent 82%,var(--ax-bg))}
  .ax-hero[data-featured] .ax-copy{padding:0 0 0 4%;margin-top:9%}
  .ax-hero[data-featured] :is(.ax-label,.ax-desc,.ax-friend){display:none}
