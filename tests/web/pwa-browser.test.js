@@ -75,9 +75,17 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   assert(cacheURLs.includes(base+'/climb-podium.webp'));
   // Both large files should be requested by the first race, never by the hub.
   assert(!cacheURLs.includes(base+'/three-160.min.js'));
-  assert(!cacheURLs.includes(base+'/velocity-glb.js'));
+  const modelURL=base+'/velocity-glb.js';
+  const revision=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'velocity-glb.js'))).digest('hex').slice(0,12);
+  assert(!cacheURLs.some(url=>url.startsWith(modelURL)));
+  // Simulate an older tab putting its unversioned pack into the new cache.
+  await page.evaluate(async url=>{
+   const key=(await caches.keys()).find(k=>k.startsWith('gameweplay-pwa:'));
+   await (await caches.open(key)).put(url,new Response('/* old motorcycle pack */'));
+  },modelURL);
   await page.goto(base+'/#velocity-x');
   await page.locator('#vx .vx-go').waitFor();
+  assert(await page.evaluate(async url=>!!(await caches.match(url))&&vxParts.has('Crouch'),modelURL+'?v='+revision));
   await page.goto(base+'/');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});

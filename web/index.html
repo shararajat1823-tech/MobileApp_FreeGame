@@ -11483,7 +11483,10 @@ async function vxLoad(){
     document.head.append(tag)
    })
   }
-  await Promise.all([window.THREE||script('./three-160.min.js'),window.vxBinary||script('./velocity-glb.js')])
+  // Use the model pack's SHA-256 prefix on the web. Android bundles
+  // the matching file beside index.html and opens it directly.
+  const pack='./velocity-glb.js'+(location.protocol==='file:'?'':'?v=6a6136362c41')
+  await Promise.all([window.THREE||script('./three-160.min.js'),window.vxBinary||script(pack)])
   const compressed=Uint8Array.from(atob(window.vxBinary),c=>c.charCodeAt(0))
   const raw=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const view=new DataView(raw),size=view.getUint32(12,true)
