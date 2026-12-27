@@ -76,6 +76,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   // Both large files should be requested by the first race, never by the hub.
   assert(!cacheURLs.includes(base+'/three-160.min.js'));
   for(const asset of ['vx-horizon.webp','vx-forest.webp'])assert(!cacheURLs.includes(base+'/'+asset));
+  assert(!cacheURLs.some(url=>url.startsWith(base+'/vx-quay-')));
   const modelURL=base+'/velocity-glb.js';
   const revision=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'velocity-glb.js'))).digest('hex').slice(0,12);
   assert(!cacheURLs.some(url=>url.startsWith(modelURL)));
@@ -87,6 +88,15 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   await page.goto(base+'/#velocity-x');
   await page.locator('#vx .vx-go').waitFor();
   assert(await page.evaluate(async url=>!!(await caches.match(url))&&vxParts.has('Crouch'),modelURL+'?v='+revision));
+  assert(!await page.evaluate(async()=>!!await caches.match('./vx-quay-frame.js')));
+  await page.locator('.vq-link').click();
+  await page.locator('[data-q=ride]').waitFor();
+  await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('.vq-link').click();
+  await page.locator('[data-q=ride]').click();
+  await page.waitForFunction(()=>Number(document.querySelector('.q-speed b')?.textContent)>15);
+  await context.setOffline(false);
   await page.goto(base+'/');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});

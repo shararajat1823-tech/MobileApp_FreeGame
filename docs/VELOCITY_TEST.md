@@ -1,4 +1,48 @@
-# Velocity X Phase 5 on TEST
+# Velocity X on TEST
+
+## Non-negotiable graphics and art direction
+
+**Visual approval is pending.** Keep new work confined to [Quay Circuit](https://gameweplay.com/test/?quay=1#velocity-x). In the existing game, use **City Preview** on the opening screen. The review covers one SPY-HYPERSPORT motorcycle, one skinned rider, one daylight city circuit, one HUD and a continuous move from the grid to the chase camera. Preserve the existing game and its saves. Do not expand this treatment to additional motorcycles, maps or modes until the owner approves the visuals. A separate explicit decision is required for LIVE.
+
+Use RIDE 5, MotoGP, Asphalt Legends Unite and Real Racing 3 as visual quality benchmarks. Use original or properly licensed assets and keep proprietary art and branding out of the game.
+
+- Require authored glTF or GLB motorcycle geometry with mechanical detail and an anatomically proportioned skinned rider. Preserve the rig and use skeletal blending and inverse kinematics. Connect acceleration, suspension, rider movement, camera motion and wheel rotation to the simulation.
+- Use albedo, normal, ambient occlusion, roughness and metallic maps, optimized 2K or 4K surface sources and device-specific texture sizing. Use HDR environment lighting, contact shadows, occlusion and cinematic tone mapping.
+- Require textured asphalt with surface wear, detailed terrain, vegetation, architecture and a purpose-built racing interface. Reject primitive bikes or riders, box buildings, flat roads, artificial or repetitive scenery, generic panels, excessive glow and placeholder art. If assets or a renderer are missing, report the issue and offer a retry.
+- Record the running build, compare it with the supplied racing references and inspect geometry, materials, light and shadow, environment, rider motion, camera, HUD, frame stability and mobile performance. Functional tests alone cannot pass the visual gate.
+
+## Quay review build
+
+The [credits file](../web/vx-quay-credits.txt) lists authors, licenses, source URLs and adaptations. The on-demand JavaScript packs carry binary data for the offline Android WebView. The frame and drive strings concatenate to one Meshopt-compressed GLB. The suit is a gzipped GLB with its bind skeleton. The district contains five consecutive GLBs. The vendored loader bundles Three.js r160's GLTFLoader, RGBELoader and Meshopt decoder under MIT licenses. The light pack is gzipped linear RGBE at 512 × 256 derived from the 2K Shanghai Riverside HDRI. The visible sky uses a 4K source. The 2K road maps are delivered at 1536 px and sampled at 512, 1024 or 1536 depending on the device. The vehicle and rider use the artists' original 1K texture sources, reduced to 704 px for the bike and retained at 1024 for the rider. Materials use WebP. KTX2 is still an option for reducing GPU memory.
+
+Steer with A / D or the arrow controls. The bike accelerates automatically. W or the accelerator overrides the corner speed assist, S or the brake pad slows the bike. Escape pauses and resumes. The preview uses one closed lap and leaves career progress unchanged.
+
+### Comparison with the daylight racing references
+
+| Area | Assessment |
+| --- | --- |
+| Motorcycle and rider | The authored fairings, fork, chain, brake rotors, tyres, visor and leather creases are visible. Fine controls and the contact between fingers and grips still need close-up review. |
+| Texture and lighting | Mapped asphalt and concrete, a physical sky probe, projected rider shadows and a contact mask ground the motorcycle. The roadside lighting lacks the full building and tree shadows visible in the references. |
+| Environment | Glass towers and low-rise facades provide depth. Some buildings repeat and foliage still uses camera-facing cards. The skyline is less varied than in the reference. |
+| Animation and camera | The fitted skeleton blends into a tuck and projects each limb toward the controls. A 120 Hz step drives lean, sprung mass, bank and wheel travel. Steering follows a spline with lateral input. This is an assisted arcade simulation. |
+| HUD | The custom gauge, lap clock and route overlay are drawn separately from the 3D scene. Check their clearance on narrow screens and phones with safe-area insets. |
+| Frame pacing | Local browser results are below. Device heat, GPU presentation, sustained memory use and shimmer on actual phones still need review. |
+
+### Frame pacing and checks
+
+About 15 seconds of real-time animation callbacks on an Apple M5 Mac, from launch through the first bends. Touch emulation used a 430 × 932 viewport at device scale factor 3. The separate 14-second silent 1280 × 720 capture uses scripted input and fixed 60 Hz simulation time.
+
+| Browser | Mean callback rate | 95th percentile | Longest interval | Median triangles including shadow pass |
+| --- | ---: | ---: | ---: | ---: |
+| Chrome touch | 60.0 Hz | 16.7 ms | 16.8 ms | 818,454 |
+| WebKit touch | 60.0 Hz | 18 ms | 30 ms | 818,454 |
+| Chrome desktop | 60.0 Hz | 16.7 ms | 16.8 ms | 985,138 |
+
+One earlier WebKit run had a 299 ms pause. The repeat after shader and texture warm-up had one interval over 25 ms. These are short desktop samples. A physical iPhone and Android WebView remain unverified.
+
+Run `node tests/web/velocity-quay.test.cjs` with Playwright to check the real model and rig, acceleration, steering, braking, pause, lap completion, restart, menu, missing assets and retry. The PWA browser test covers lazy loading and offline re-entry.
+
+## Earlier Phase 5 work on TEST
 
 The Phase 4 baseline is `5bc50b0`. This change keeps the same ten circuits, handling, room protocol, profile key and purchases. The web client and bundled Android WebView load the same files. Only opening Velocity X requests Three.js and the model pack. An initial online load is required for offline web play.
 

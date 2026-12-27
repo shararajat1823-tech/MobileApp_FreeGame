@@ -1,0 +1,46 @@
+Velocity X   /   Quay Circuit   /   Art credits
+
+Models licensed under Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Source GLBs from Sketchfab via the Objaverse 1.0 archive.
+Mesh and material edits, texture conversion, optimization and scene assembly by GameWePlay.
+Wheel and stand edits for the motorcycle. New pose and dynamic skeletal motion for the rider.
+
+SPY-HYPERSPORT by Amvall (https://sketchfab.com/Amvall.Vall)
+https://sketchfab.com/3d-models/spy-hypersport-158b48d550144451a59731720f63650a
+
+Racer Girl by Peter_D (https://sketchfab.com/better_peter)
+https://sketchfab.com/3d-models/racer-girl-c64ba6f76a804c7f99563bfcef225f06
+
+Modern Office Building by CN Entertainment (https://sketchfab.com/cn-entertainment)
+https://sketchfab.com/3d-models/modern-office-building-3f54b8d7a7064b0da523c49187efcf60
+
+Northwestern Mutual Tower by hamma085 (https://sketchfab.com/hamma085)
+https://sketchfab.com/3d-models/northwestern-mutual-tower-0faf24ec0595483f891776c192bdb619
+
+Office Tower by TRYFIELD (https://sketchfab.com/tryfield)
+https://sketchfab.com/3d-models/office-tower-83a2d83e4c7d42de97fa800d025a2bdf
+
+Bank of China Tower by Raise3D (https://sketchfab.com/Raise3D)
+https://sketchfab.com/3d-models/bank-of-china-tower-b99aa9bd3f574287bfb3e208705752de
+
+City Apartment Building by fredbear1211 (https://sketchfab.com/fredbear1211)
+https://sketchfab.com/3d-models/city-apartment-building-7f77793a848643e4818280f17f1629a0
+
+Textures and lighting from Poly Haven (CC0 1.0)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Shanghai Riverside by Alex Radosnov
+https://polyhaven.com/a/shanghai_riverside
+
+Asphalt Track by Dimitrios Savva
+https://polyhaven.com/a/asphalt_track
+
+Concrete Road Barrier by Amal Kumar
+https://polyhaven.com/a/concrete_road_barrier
+
+Kloofendal 48d Partly Cloudy (Pure Sky) by Greg Zaal and Jarod Guest
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+The trackside trees use the GameWePlay forest atlas created with ImageGen.
