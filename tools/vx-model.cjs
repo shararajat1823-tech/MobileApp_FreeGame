@@ -22,6 +22,7 @@ function stream(data,n){
 function finish(name){
  const primitives=[]
  for(const [material,{p,n,uv,ids}] of parts){
+  if(p.length/3>65535||ids.some(i=>i>=p.length/3))throw Error('Invalid GLB index in '+name)
   primitives.push({attributes:{POSITION:stream(new Float32Array(p),3),NORMAL:stream(new Float32Array(n),3),TEXCOORD_0:stream(new Float32Array(uv),2)},indices:stream(new Uint16Array(ids),1),material})
  }
  doc.scenes[0].nodes.push(doc.nodes.length)
@@ -34,7 +35,9 @@ function paint(name,c,m,r){
  const color=new T.Color(c)
  return doc.materials.push({name,doubleSided:true,pbrMetallicRoughness:{baseColorFactor:[...color.toArray(),1],metallicFactor:m,roughnessFactor:r}})-1
 }
-const black=paint('Carbon',0x151922,.42,.31),lacquer=paint('Graphite',0x222a35,.7,.19),accent=paint('Paint',0xff5906,.49,.205),trim=paint('Decal',0xeef4ff,.34,.26),alloy=paint('Titanium',0xabb5c2,.91,.28),gold=paint('Fork',0xd79039,.88,.26),dark=paint('Anodized',0x41464d,.88,.32),motor=paint('Engine',0x666771,.82,.47),brass=paint('Ceramic',0x956749,.8,.34),glass=paint('Visor',0x19344e,.82,.095),seat=paint('Leather',0x10131b,.07,.55),rim=paint('Rim',0xff7208,.65,.25),pipe=paint('Pipe',0x8792a3,.84,.3),rubber=paint('Rubber',0x141416,.02,.66),red=paint('LED',0xff1425,0,.19),white=paint('Lamp',0xd1faff,0,.2),suit=paint('Suit',0xff6300,.18,.41)
+const black=paint('Carbon',0x151922,.42,.31),lacquer=paint('Graphite',0x19202b,.61,.237),accent=paint('Paint',0xff5906,.49,.205),trim=paint('Decal',0xeef4ff,.34,.26),alloy=paint('Titanium',0xabb5c2,.91,.28),gold=paint('Fork',0xd79039,.88,.26),dark=paint('Anodized',0x41464d,.88,.32),motor=paint('Engine',0x666771,.82,.47),brass=paint('Ceramic',0x956749,.8,.34),glass=paint('Visor',0x091321,.78,.12),seat=paint('Leather',0x10141c,.04,.61),rim=paint('Rim',0xff7208,.65,.25),pipe=paint('Pipe',0x8792a3,.84,.3),rubber=paint('Rubber',0x0d0e10,.04,.56),red=paint('LED',0xff1425,0,.19),white=paint('Lamp',0xd1faff,0,.2),suit=paint('Suit',0xff6300,.18,.41)
+const hide=paint('Stretch leather',0x1b2028,.06,.62),armor=paint('Armor',0x151922,.17,.43)
+const edge=paint('Binding',0x393d42,.13,.48),inlet=paint('Inlet',0x030407,.01,.93)
 let detail=1
 function add(mat,g){
  if(!parts.has(mat))parts.set(mat,{p:[],n:[],uv:[],ids:[]})
@@ -62,10 +65,27 @@ function surface(mat,rows,cols,fn,flip=false){
  }
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
- g.setIndex(idx);g.computeVertexNormals();add(mat,g)
+ g.setIndex(idx);g.computeVertexNormals()
+ // Weld the normal at the UV seam without joining hard panel edges.
+ if(cols>3){
+  const normals=g.attributes.normal
+  for(let i=0;i<=rows;i++){
+   const a=i*(cols+1),b=a+cols
+   const n=V().fromBufferAttribute(normals,a).add(V().fromBufferAttribute(normals,b)).normalize()
+   for(const j of [a,b])normals.setXYZ(j,n.x,n.y,n.z)
+  }
+ }
+ add(mat,g)
 }
 // Smooth transverse stations, including camber and variable section exponent.
 function loft(mat,rows,axis='z',ex=.78){
+ // Smooth cross sections while preserving each panel's end points.
+ if(detail)rows=rows.flatMap((a,i)=>{
+  if(!i)return [a]
+  const b=rows[i-1],c=rows[Math.max(0,i-2)],d=rows[Math.min(rows.length-1,i+1)]
+  const mid=a.map((v,j)=>j?(9*(v+b[j])-c[j]-d[j])/16:(v+b[j])*.5)
+  return [mid,a]
+ })
  const n=detail?24:12
  const pow=x=>Math.sign(x)*Math.pow(Math.abs(x),ex)
  surface(mat,rows.length-1,n,(i,j)=>{
@@ -81,7 +101,7 @@ function blade(mat,k,rows){
  },k<0)
 }
 function wheel(rear){
- const w=rear?.115:.074,n=detail?60:32
+ const w=rear?.125:.079,n=detail?60:32
  const profile=[[-.64,.22],[-.93,.237],[-1,.27],[-.97,.307],[-.77,.334],[-.48,.35],[0,.356],[.48,.35],[.77,.334],[.97,.307],[1,.27],[.93,.237],[.64,.22]]
  surface(rubber,profile.length-1,n,(i,j)=>{
   const [x,r]=profile[i],a=j*2*pi/n;return [w*x,r*Math.cos(a),r*Math.sin(a)]
@@ -95,7 +115,7 @@ function wheel(rear){
    for(let i=0;i<24;i++){
     const a=i*pi/12
     const pts=[[.92,.319,0],[.76,.337,.045],[.48,.352,.09],[.17,.357,.11]].map(([x,r,t])=>[k*w*x,Math.cos(a+t)*r,Math.sin(a+t)*r])
-    arc(seat,pts,.0023,4)
+    arc(inlet,pts,.0022,4)
    }
   }
   const radius=rear?.106:.148,x=k*(rear?.103:.081)
@@ -129,20 +149,27 @@ function chassis(){
  loft(motor,[[-.377,.583,.195,.128],[-.26,.59,.218,.181],[-.02,.554,.189,.158],[.105,.535,.142,.1]])
  for(const k of [-1,1]){
   // Upper bodywork, split intake blades, belly pan and rear cowl.
-  blade(accent,k,[[.047,.903,-1.015,.105,.882,-.99],[.162,.951,-.938,.178,.876,-.956],[.216,.982,-.837,.24,.863,-.86],[.224,1.021,-.68,.282,.815,-.684],[.227,.975,-.508,.305,.767,-.538],[.243,.883,-.334,.312,.725,-.39],[.274,.732,-.238,.297,.71,-.276]])
-  blade(lacquer,k,[[.172,.858,-.93,.16,.849,-.92],[.237,.864,-.827,.213,.808,-.838],[.281,.824,-.671,.258,.749,-.678],[.301,.767,-.527,.281,.687,-.537],[.309,.731,-.377,.292,.694,-.385]])
+  blade(lacquer,k,[[.047,.903,-1.015,.105,.882,-.99],[.162,.951,-.938,.178,.876,-.956],[.216,.982,-.837,.24,.863,-.86],[.224,1.021,-.68,.282,.815,-.684],[.227,.975,-.508,.305,.767,-.538],[.243,.883,-.334,.312,.725,-.39],[.274,.732,-.238,.297,.71,-.276]])
+  blade(accent,k,[[.172,.858,-.93,.16,.849,-.92],[.237,.864,-.827,.213,.808,-.838],[.281,.824,-.671,.258,.749,-.678],[.301,.767,-.527,.281,.687,-.537],[.309,.731,-.377,.292,.694,-.385]])
   blade(black,k,[[.224,.805,-.792,.201,.779,-.762],[.266,.75,-.692,.194,.708,-.561],[.29,.723,-.548,.204,.376,-.421],[.308,.708,-.383,.229,.278,-.32],[.281,.738,-.213,.223,.258,-.118],[.219,.611,-.131,.224,.345,.115]])
   blade(lacquer,k,[[.288,.738,-.606,.27,.711,-.571],[.31,.711,-.497,.229,.372,-.393],[.314,.718,-.389,.229,.286,-.26],[.287,.692,-.27,.252,.532,-.24],[.27,.67,-.193,.262,.626,-.172]])
   arc(accent,[[k*.304,.722,-.558],[k*.316,.678,-.411],[k*.276,.52,-.348],[k*.24,.362,-.292]],.009)
   for(let i=0;i<4;i++)arc(black,[[k*.305,.714-i*.026,-.5],[k*.313,.704-i*.026,-.46],[k*.304,.685-i*.026,-.383]],.008)
   blade(trim,k,[[.287,.855,-.662,.286,.847,-.67],[.31,.823,-.505,.31,.801,-.51],[.318,.758,-.371,.317,.74,-.38],[.29,.728,-.275,.298,.718,-.28]])
   blade(lacquer,k,[[.247,.532,-.402,.248,.494,-.407],[.287,.607,-.36,.257,.553,-.381],[.299,.657,-.265,.292,.63,-.279],[.268,.68,-.166,.271,.673,-.17]])
-  blade(accent,k,[[.222,.349,-.44,.193,.294,-.402],[.252,.426,-.331,.225,.227,-.306],[.236,.32,-.082,.212,.223,.027],[.214,.315,.145,.199,.245,.16],[.163,.347,.275,.146,.327,.31]])
-  blade(accent,k,[[.134,.835,.256,.137,.809,.25],[.174,.905,.405,.155,.831,.411],[.199,.957,.58,.188,.888,.625],[.174,1.009,.76,.162,.965,.785],[.119,1.042,.946,.119,1.025,.95]])
+  blade(black,k,[[.222,.349,-.44,.193,.294,-.402],[.252,.426,-.331,.225,.227,-.306],[.236,.32,-.082,.212,.223,.027],[.214,.315,.145,.199,.245,.16],[.163,.347,.275,.146,.327,.31]])
+  blade(black,k,[[.134,.835,.256,.137,.809,.25],[.174,.905,.405,.155,.831,.411],[.199,.957,.58,.188,.888,.625],[.174,1.009,.76,.162,.965,.785],[.119,1.042,.946,.119,1.025,.95]])
   blade(lacquer,k,[[.16,.924,.508,.161,.91,.511],[.169,.999,.6,.2,.938,.62],[.146,1.043,.745,.183,.977,.777],[.107,1.049,.942,.145,1.018,.919]])
-  arc(red,[[k*.009,.991,.939],[k*.08,1.001,.957],[k*.147,1.043,.92],[k*.184,1.037,.755]],.012)
-  arc(red,[[k*.01,.972,.941],[k*.092,.982,.952],[k*.155,1.018,.925]],.005)
-  arc(white,[[k*.063,.893,-1.017],[k*.142,.914,-.998],[k*.211,.946,-.937],[k*.242,.99,-.822]],.011)
+  // Split brake lamps recessed under a carbon lip and pinstriped side intake.
+  arc(black,[[k*.018,.986,.952],[k*.085,1.007,.953],[k*.155,1.029,.906],[k*.171,1.033,.798]],.023)
+  arc(red,[[k*.024,.989,.973],[k*.078,1.008,.977],[k*.149,1.033,.932],[k*.177,1.037,.828]],.008)
+  arc(red,[[k*.047,.978,.971],[k*.098,.993,.968],[k*.122,1.004,.951]],.003)
+  arc(accent,[[k*.185,.916,.503],[k*.197,.952,.612],[k*.177,1.001,.777],[k*.129,1.035,.934]],.007)
+  arc(accent,[[k*.24,.32,-.374],[k*.226,.257,-.22],[k*.219,.254,.048],[k*.19,.298,.199]],.01)
+  arc(accent,[[k*.088,.94,-.981],[k*.173,.955,-.937],[k*.223,.998,-.812],[k*.256,.988,-.668]],.009)
+  arc(inlet,[[k*.059,.896,-1.005],[k*.136,.914,-.989],[k*.202,.957,-.913],[k*.231,.977,-.839]],.025)
+  arc(white,[[k*.052,.889,-1.027],[k*.142,.914,-1.016],[k*.208,.951,-.948],[k*.238,.989,-.843]],.008)
+  arc(white,[[k*.143,.899,-1.012],[k*.18,.915,-.985],[k*.198,.926,-.962]],.006)
   arc(trim,[[k*.217,.932,-.365],[k*.23,.98,-.267],[k*.21,.999,-.112],[k*.176,.935,.016]],.006)
   tube(dark,[k*.156,.802,.24],[k*.196,.728,-.314],.042,.065)
   tube(black,[k*.169,.746,.158],[k*.183,.499,.074],.05)
@@ -161,26 +188,57 @@ function chassis(){
   tube(seat,[k*.229,.946,-.51],[k*.36,.945,-.51],.025)
   tube(black,[k*.216,1.004,-.72],[k*.321,1.104,-.762],.012,.019)
   tube(lacquer,[k*.321,1.104,-.762],[k*.422,1.122,-.788],.048,.033)
-  arc(brass,[[k*.135,.483,-.315],[k*.129,.252,-.262],[k*.172,.251,.04],[k*.224,.359,.375],[k*.239,.42,.484]],.033)
-  tube(pipe,[k*.231,.395,.401],[k*.246,.603,.821],.052,.078,16)
-  tube(dark,[k*.246,.603,.821],[k*.246,.631,.876],.079,.069,16)
-  tube(alloy,[k*.246,.631,.876],[k*.246,.635,.886],.071,.071,16)
-  tube(seat,[k*.246,.635,.886],[k*.246,.637,.892],.057,.057,16)
-  for(let j=0;j<2;j++)tube(dark,[k*.236,.46+j*.109,.535+j*.213],[k*.237,.469+j*.109,.554+j*.213],.065+j*.009,.066+j*.009)
+  // Twin tapered silencers with dark inner sleeves, heat shields and clamps.
+  arc(brass,[[k*.135,.483,-.315],[k*.129,.252,-.262],[k*.171,.251,.041],[k*.205,.313,.297],[k*.213,.364,.405]],.027)
+  const end=(t)=>[k*(.206+.012*t),.342+.247*t,.359+.419*t]
+  tube(pipe,end(.02),end(.22),.032,.059,14)
+  tube(black,end(.22),end(.86),.061,.075,16)
+  tube(pipe,end(.85),end(.94),.076,.063,16)
+  tube(black,end(.94),end(.99),.064,.052,16)
+  tube(motor,end(.99),end(1),.053,.052,16)
+  tube(inlet,end(1),end(1.008),.044,.044,16)
+  for(const t of [.25,.75])tube(dark,end(t),end(t+.038),.062+t*.02,.063+t*.02,16)
+  tube(dark,end(.74),[k*.164,.815,.416],.014)
+  tube(black,[k*.126,.443,.244],[k*.115,.753,.225],.039)
+  if(detail){
+   for(let j=0;j<4;j++)bolt(alloy,k*.282,.456+j*.022,.568+j*.036,.004,.002)
+   for(let j=0;j<3;j++){
+    const z=-.51+j*.035
+    arc(dark,[[k*.259,.796,z],[k*.281,.72,z+.03],[k*.305,.69,z+.014]],.006)
+   }
+  }
  }
+ // Shock body, pivot and rear hugger.
+ tube(motor,[0,.432,.344],[0,.749,.208],.031,.026,14)
+ tube(dark,[0,.416,.35],[0,.45,.336],.056,.056,14)
+ tube(dark,[0,.727,.218],[0,.777,.198],.051,.051,14)
+ loft(black,[[.29,.545,.107,.036],[.445,.645,.132,.022],[.612,.708,.119,.018],[.778,.732,.103,.011],[.851,.72,.08,.006]])
  tube(motor,[0,1.07,-.22],[0,1.085,-.22],.064)
  tube(dark,[0,1.085,-.22],[0,1.088,-.22],.045)
 }
 
 function ridingGear(){
+ detail=1
  // Torso local Y is the spine. The waist is the pivot for braking and tuck.
  loft(seat,[[0,0,.156,.125],[.092,0,.174,.126],[.235,-.008,.16,.112],[.354,-.016,.187,.136],[.463,-.02,.22,.144],[.541,-.018,.231,.126],[.602,-.01,.157,.096],[.637,0,.083,.074]],'y')
  loft(black,[[.145,.113,.066,.015],[.26,.12,.122,.034],[.408,.124,.119,.065],[.504,.113,.107,.062],[.596,.077,.069,.017]],'y')
  for(const k of [-1,1]){
-  arc(suit,[[k*.154,.103,.07],[k*.148,.286,.066],[k*.17,.414,.079],[k*.194,.542,.064],[k*.161,.595,.03]],.019)
+  // Tailored leather panels, rear piping and shoulder sliders.
+  arc(suit,[[k*.14,.073,.081],[k*.147,.24,.062],[k*.151,.346,.091],[k*.204,.442,.066],[k*.217,.519,.054]],.008)
+  arc(edge,[[k*.118,.097,.104],[k*.094,.224,.106],[k*.158,.31,.067],[k*.179,.443,.071]],.004)
+  loft(armor,[[.433,-.004,.048,.065,k*.183],[.489,0,.088,.099,k*.198],[.549,-.006,.091,.104,k*.196],[.592,0,.08,.084,k*.18],[.622,.013,.036,.046,k*.155]],'y')
+  arc(suit,[[k*.127,.614,.046],[k*.188,.588,.072],[k*.234,.558,.086],[k*.265,.527,.068],[k*.26,.482,.026]],.009)
+  arc(edge,[[k*.127,.583,.077],[k*.206,.564,.091],[k*.248,.51,.094],[k*.272,.468,.033]],.004)
   arc(trim,[[k*.11,.23,.121],[k*.119,.376,.142],[k*.15,.479,.113],[k*.173,.552,.064]],.006)
  }
- for(let i=0;i<5;i++)arc(lacquer,[[-.079,.27+i*.034,.16+i*.004],[0,.242+i*.034,.156+i*.009],[.079,.27+i*.034,.16+i*.004]],.009)
+ for(let i=0;i<6;i++){
+  const y=.065+i*.018
+  arc(hide,[[-.14,y,.081],[0,y-.014,.128],[.14,y,.081]],.007)
+ }
+ for(const k of [-1,1]){
+  arc(suit,[[k*.004,.306,.161],[k*.036,.32,.166],[k*.089,.393,.164],[k*.121,.431,.124]],.005)
+  arc(armor,[[k*.007,.252,.143],[k*.053,.31,.157],[k*.114,.412,.14]],.009)
+ }
  finish('Torso')
  loft(lacquer,[[-.17,-.063,.064,.05],[-.133,-.048,.128,.119],[-.066,-.019,.15,.156],[.025,.002,.157,.173],[.096,.027,.145,.144],[.144,.029,.111,.116],[.174,.027,.056,.072],[.181,.027,.003,.008]],'y',.91)
  loft(glass,[[-.065,-.12,.117,.079],[-.028,-.109,.15,.102],[.035,-.095,.161,.106],[.076,-.091,.149,.086],[.085,-.075,.127,.074]],'y',.88)
@@ -190,20 +248,53 @@ function ridingGear(){
   bolt(dark,k*.158,.009,-.056,.027,.004)
  }
  arc(black,[[-.133,.039,.107],[0,.044,.201],[.133,.039,.107]],.013)
+ for(const k of [-1,1]){
+  arc(edge,[[k*.015,.09,-.179],[k*.114,.081,-.152],[k*.153,.05,-.081]],.005)
+  arc(black,[[k*.03,-.072,-.194],[k*.117,-.052,-.16],[k*.154,-.028,-.089]],.009)
+  arc(hide,[[k*.045,-.139,-.154],[k*.106,-.131,-.109],[k*.131,-.111,-.054]],.007)
+  arc(suit,[[k*.028,.1,.17],[k*.068,.077,.184],[k*.138,.018,.094],[k*.153,-.02,.009]],.005)
+ }
+ arc(inlet,[[-.092,.113,-.115],[0,.109,-.13],[.092,.113,-.115]],.007)
  finish('Helmet')
  for(const [name,w,h] of [['Sleeve',.095,.073],['Glove',.081,.052],['Thigh',.134,.096],['Boot',.099,.068]]){
-  const d=seat
-  loft(d,[[0,0,w*.61,w*.61],[.11,0,w,w],[.32,0,w*.98,w*.91],[.68,0,h*1.12,h*1.1],[.94,0,h,h],[1,0,h*.8,h*.78]],'y')
+  const leg=name==='Thigh'||name==='Boot',bent=name==='Sleeve'||name==='Boot'
+  const profile=[[0,.83],[.087,.97],[.14,1],[.3,.98],[.38,.95],[.44,.973],[.48,.936],[.52,.957],[.62,1.01],[.79,1.038],[.88,1],[.96,1.025],[1,.89]]
+  loft(seat,profile.map(([y,r])=>{
+   const size=(w*(1-y)+h*y)*r
+   return [y,(bent?-.009:.012)*Math.sin(y*pi),size,size*(leg?1.09:.97)]
+  }),'y',.9)
+  for(let i=0;i<4;i++){
+   const y=.34+i*.047,r=(w*(1-y)+h*y)*.97
+   arc(hide,[[-.86*r,y,.53*r],[0,y-.026,.99*r],[.86*r,y,.53*r]],.005,6)
+  }
   for(const k of [-1,1]){
    for(let i=0;i<4;i++){
     const y=.15+i*.048
     arc(black,[[k*w*.87,y,-w*.43],[k*w,y+.037,0],[k*w*.85,y+.025,w*.46]],.005,6)
    }
-   arc(suit,[[k*w,.13,0],[k*w*.94,.34,.015],[k*h*1.12,.66,0],[k*h,.95,-.01]],.009)
-   arc(trim,[[k*w*.93,.28,.026],[k*h*1.1,.62,.024],[k*h,.88,.025]],.004)
+   arc(suit,[[k*w,.13,0],[k*w*.94,.34,.015],[k*h*1.12,.66,0],[k*h,.95,-.01]],.005)
+   arc(trim,[[k*w*.93,.28,.026],[k*h*1.1,.62,.024],[k*h,.88,.025]],.0025)
   }
   finish(name)
  }
+}
+// Below about 65 screen pixels the rider's separate fingers and articulated
+// equipment are subpixel. Bake the racing crouch as one low-detail assembly.
+function distantRider(){
+ detail=0
+ loft(seat,[[-.53,1.27,.123,.083],[-.2,1.22,.22,.15],[.01,1.12,.19,.14],[.24,.945,.18,.135],[.375,.922,.095,.06]])
+ loft(lacquer,[[-.599,1.34,.046,.045],[-.502,1.389,.145,.124],[-.403,1.4,.154,.168],[-.284,1.385,.113,.138],[-.245,1.361,.006,.078]])
+ for(const k of [-1,1]){
+  const shoulder=[k*.199,1.236,-.165],elbow=[k*.339,1.02,-.248]
+  const knee=[k*.256,.651,-.132],hip=[k*.1,.933,.264]
+  tube(seat,hip,knee,.117,.098,8)
+  tube(black,knee,[k*.215,.445,.235],.098,.064,8)
+  tube(armor,shoulder,elbow,.099,.074,8)
+  tube(armor,elbow,[k*.294,.951,-.505],.077,.059,8)
+  arc(suit,[[k*.069,1.523,-.495],[k*.076,1.53,-.364],[k*.081,1.43,-.258]],.012,4)
+  arc(suit,[[k*.249,1.283,-.16],[k*.183,1.264,-.025],[k*.121,1.189,.126],[k*.121,1.035,.29]],.015,5)
+ }
+ finish('Crouch')
 }
 for(detail of [1,0]){
  chassis();finish('Chassis'+detail)
@@ -211,6 +302,7 @@ for(detail of [1,0]){
  wheel(true);finish('Rear'+detail)
 }
 ridingGear()
+distantRider()
 // Lossless packed surface texture embedded in the GLB. R and G encode grain
 // slopes, G modulates roughness, and B holds the larger wet/dry variations.
 function packedSurface(size){
