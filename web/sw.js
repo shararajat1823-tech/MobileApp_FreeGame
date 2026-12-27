@@ -86,13 +86,14 @@ self.addEventListener('fetch', event => {
   // Load the 3D engine on demand. Subsequent races work offline.
   if (['three-160.min.js','velocity-glb.js','vx-horizon.webp','vx-forest.webp',
     'vx-quay-credits.txt','vx-quay-district.js','vx-quay-drive.js','vx-quay-frame.js',
+    'vx-quay-desert.js','vx-quay-night.js','vx-quay-rain.js','vx-quay-snow.js',
     'vx-quay-light.js','vx-quay-loaders.js','vx-quay-suit.js','vx-quay-sky.webp',
     'vx-quay-tarmac-arm.webp','vx-quay-tarmac-base.webp','vx-quay-tarmac-normal.webp',
     'vx-quay-wall-arm.webp','vx-quay-wall-base.webp','vx-quay-wall-normal.webp'
   ].some(asset => url.href === new URL(asset, scope).href)) {
     // An open tab from the preceding release can request the old model
     // after activation. Keep it separate from the current pack.
-    if (url.pathname.endsWith('/velocity-glb.js') && /^[a-f0-9]{12}$/.test(requestedRevision)) {
+    if (/\/(velocity-glb|vx-quay-frame|vx-quay-drive)\.js$/.test(url.pathname) && /^[a-f0-9]{12}$/.test(requestedRevision)) {
       url.searchParams.set('v', requestedRevision);
     }
     event.respondWith((async () => {

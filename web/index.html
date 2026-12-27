@@ -2946,6 +2946,55 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #vx.vq .q-map{width:60px;right:6%}
 }
 @media(orientation:landscape) and (max-width:950px){#vx.vq .q-tip{top:calc(var(--top) + 63px)}}
+
+
+
+
+#vx.vq .q-start{cursor:grab}
+#vx.vq .q-start:active{cursor:grabbing}
+#vx.vq .q-copy{bottom:7%}
+#vx.vq .q-start h1{font-size:min(7.6vw,11.7vh);margin:2.2vh 0}
+#vx.vq .q-start p{margin-bottom:3.4vh}
+#vx.vq .q-weather,#vx.vq .q-view{position:absolute;right:var(--inset);display:flex;align-items:center;color:white;background:#061323d9;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);padding:0 8px}
+#vx.vq .q-weather{top:var(--top)}
+#vx.vq .q-weather button,#vx.vq .q-view button{display:flex;gap:7px;align-items:center;justify-content:center;font:italic 900 clamp(11px,1.6vh,15px) Arial;background:none;text-transform:uppercase;height:clamp(40px,6.3vh,62px);padding:0 clamp(11px,1.34vw,26px)}
+#vx.vq .q-weather button[aria-pressed=true],#vx.vq .q-view button[aria-pressed=true]{background:#f6471c;clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+#vx.vq .q-weather svg{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;width:19px}
+#vx.vq .q-status{position:absolute;right:var(--inset);top:calc(var(--top) + max(45px,7vh));font-weight:bold;background:#061323eb;padding:8px}
+#vx.vq .q-status:empty{display:none}
+#vx.vq .q-view{bottom:var(--floor);font:bold 10px Arial;letter-spacing:1.4px;padding-left:22px;gap:14px}
+#vx.vq .q-view button{border-left:1px solid #ffffff46;height:40px}
+#vx.vq .q-colour{font:700 11px Arial;letter-spacing:1.8px;color:#c3cddd}
+#vx.vq .q-colour strong{margin-left:9px;color:white;text-transform:uppercase}
+#vx.vq .q-finish{display:flex;gap:3px;margin:1.1vh 0 3vh}
+#vx.vq .q-finish button{flex:1;background:none;position:relative;padding:0;min-height:38px;height:5.4vh;max-height:56px}
+#vx.vq .q-finish button:before{content:"";position:absolute;inset:4px;background:linear-gradient(150deg,#ffffff77,transparent 42%,#02081746 45%,transparent),var(--paint);transform:skew(-11deg);box-shadow:inset 0 0 0 1px #ffffff42}
+#vx.vq .q-finish button[aria-pressed=true]:before{outline:2px solid white;outline-offset:2px}
+#vx.vq .q-start button:focus-visible{outline:2px solid #ffe289;outline-offset:-3px}
+#vx.vq .q-start button:disabled{opacity:.6}
+@media(orientation:landscape) and (max-height:500px){
+ #vx.vq .q-start .q-copy{bottom:3%;left:4%}
+ #vx.vq .q-start .q-make{display:none}
+ #vx.vq .q-weather button{padding:0 9px;gap:4px}
+ #vx.vq .q-weather svg{width:14px}
+ #vx.vq .q-start .q-launch{height:40px}
+ #vx.vq .q-copy a{margin-top:6px}
+ #vx.vq .q-view{font-size:9px}
+}
+@media(orientation:portrait){
+ #vx.vq .q-start{background:linear-gradient(0deg,#03111c 0%,#071627ed 28%,transparent 47%,transparent 85%,#01162793)}
+ #vx.vq .q-start .q-copy{bottom:max(2vh,env(safe-area-inset-bottom));left:7%;right:7%}
+ #vx.vq .q-start .q-make{display:none}
+ #vx.vq .q-start h1{font-size:min(11.5vw,6.4vh);margin:1.4vh 0}
+ #vx.vq .q-start p{margin-bottom:1.9vh}
+ #vx.vq .q-finish{margin:1vh 0 2vh}
+ #vx.vq .q-weather{left:3%;right:3%;top:calc(var(--top) + 43px)}
+ #vx.vq .q-weather button{flex-direction:column;flex:1;height:54px;font-size:10px;gap:4px;padding:0 2px;letter-spacing:.2px}
+ #vx.vq .q-view{top:var(--top);bottom:auto;font-size:9px}
+ #vx.vq .q-status{top:calc(var(--top) + 99px)}
+ #vx.vq .q-menu{left:6%}
+ #vx.vq .q-copy a{margin-top:1.4vh}
+}
 /* The catalogue exit belongs to the Velocity X launch screen. All nested
    screens provide their own Menu, Resume, room or Back control. */
 body:has(#vx:not(.vx-front),#friends.vx-room)>#game-back{display:none!important}
@@ -13722,7 +13771,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    preview.strokeStyle='white';preview.lineWidth=5;preview.stroke(route)
    find('.vx-strip .chosen').scrollIntoView({block:'nearest',inline:'center'})
   }else if(home){
-   panel.innerHTML=`${wallet}<h1>VELOCITY <em>X</em></h1><small>${spec[0]} &nbsp; / &nbsp; ${title} &nbsp; <button type="button" class="vq-link" data-vx="quay">CITY PREVIEW ↗</button></small>
+   panel.innerHTML=`${wallet}<h1>VELOCITY <em>X</em></h1><small>${spec[0]} &nbsp; / &nbsp; ${title} &nbsp; <button type="button" class="vq-link" data-vx="quay">STRADA 3D ↗</button></small>
     <div class="vx-modes">${modes.map((m,i)=>menuBtn('mode'+i,m,i===mode?'chosen':'')).join('')}${menuBtn('garage','Garage')}${friendsAvailable()?menuBtn('online','Play with friends'):menuBtn('tracks','Tracks')}</div>
     ${options}<p>${controls}</p>${action('Start race')}<div class="vx-links">${menuBtn('progress','Level '+level())}${menuBtn('records','Leaderboard')}${menuBtn('settings','Settings')}</div>`
   }else{
@@ -14195,7 +14244,8 @@ async function vxQuay(){
    const el=document.createElement('script')
    el.onload=()=>{el.remove();res()}
    el.onerror=()=>{el.remove();rej(Error('Cannot load '+name))}
-   el.src='./'+name+'.js'
+   const revision={'vx-quay-frame':'2a42ee3803a5','vx-quay-drive':'7984d5b0618b'}[name]
+   el.src='./'+name+'.js'+(revision&&location.protocol!=='file:'?'?v='+revision:'')
    document.head.appendChild(el)
   })
  }
@@ -14228,10 +14278,11 @@ async function vxQuay(){
    if(length<20||i+length>district.length)throw Error('District pack incomplete')
    blocks.push(model(district.buffer.slice(i,i+length)));i+=length
   }
-  async function surface(name){
+  const imageURL=name=>data.images?.[name]||'./'+name
+  async function surface(name,pack){
    const maps=await Promise.all(['base','normal','arm'].map(async slot=>{
     const im=new Image()
-    im.src='./vx-quay-'+name+'-'+slot+'.webp'
+    im.src=pack?'data:image/webp;base64,'+pack[slot]:imageURL('vx-quay-'+name+'-'+slot+'.webp')
     await im.decode()
     const size=Math.min(im.width,lightDevice?512:compact?1024:1536)
     const c=document.createElement('canvas');c.width=c.height=size
@@ -14245,8 +14296,8 @@ async function vxQuay(){
    const [map,normalMap,arm]=maps
    return {map,normalMap,roughnessMap:arm,metalnessMap:arm,aoMap:arm}
   }
-  async function environment(){
-   const rgb=new Uint8Array(await unpack(data.light)),pixels=new Uint16Array(rgb.length)
+  async function environment(source=data.light){
+   const rgb=new Uint8Array(await unpack(source)),pixels=new Uint16Array(rgb.length)
    for(let i=0;i<pixels.length;i+=4){
     const m=2**(rgb[i+3]-128)/255
     for(let j=0;j<3;j++)pixels[i+j]=T.DataUtils.toHalfFloat(rgb[i+j]*m)
@@ -14257,15 +14308,32 @@ async function vxQuay(){
    texture.flipY=true;texture.needsUpdate=true
    return texture
   }
-  const sky=new Image();sky.src='./vx-quay-sky.webp'
-  const forest=new Image();forest.src='./vx-forest.webp'
+  async function weather(key){
+   if(!data[key])await script('vx-quay-'+key)
+   const src=data[key]
+   const photo=new Image()
+   photo.src='data:image/webp;base64,'+src.sky
+   const [light,bank,rock]=await Promise.all([environment(src.light),src.bank&&surface('',src.bank),src.rock&&surface('',src.rock),photo.decode()])
+   const horizon=own(new T.Texture(skySource(photo)))
+   horizon.colorSpace=T.SRGBColorSpace;horizon.needsUpdate=true;horizon.mapping=T.EquirectangularReflectionMapping
+   return {light,horizon,bank,rock}
+  }
+  function skySource(photo){
+   const width=lightDevice?1536:compact?2048:3072
+   if(photo.width<=width)return photo
+   const c=document.createElement('canvas')
+   c.width=width;c.height=width/2;c.getContext('2d').drawImage(photo,0,0,width,width/2)
+   return c
+  }
+  const sky=new Image();sky.src=imageURL('vx-quay-sky.webp')
+  const forest=new Image();forest.src=imageURL('vx-forest.webp')
   const [bike,rider,towers,asphalt,wall,env]=await Promise.all([
    model(decode(data.frame+data.drive).buffer),unpack(data.suit).then(model),Promise.all(blocks),
    surface('tarmac'),surface('wall'),environment(),forest.decode(),sky.decode()
   ])
   if(closed||!root.isConnected)return
-  if(!rider.getObjectByProperty('isSkinnedMesh',true)||!bike.getObjectByName('Front_9')||towers.length!==5)throw Error('Quay asset mismatch')
-  vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,rider,towers,asphalt,wall,env,forest,sky})
+  if(!rider.getObjectByProperty('isSkinnedMesh',true)||!bike.getObjectByName('Front_Grip')||towers.length!==5)throw Error('Quay asset mismatch')
+  vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,rider,towers,asphalt,wall,env,forest,sky:skySource(sky),weather})
  }catch(error){
   if(!root.isConnected||closed)return
   console.error(error)
@@ -14276,7 +14344,7 @@ async function vxQuay(){
  }
 }
 
-function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,rider,towers,asphalt,wall,env,forest,sky}){
+function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,rider,towers,asphalt,wall,env,forest,sky,weather}){
  const V=(...v)=>new T.Vector3(...v),Q=()=>new T.Quaternion()
  const {clamp,smoothstep,damp,lerp}=T.MathUtils,pi=Math.PI
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(48,1,.14,740)
@@ -14291,7 +14359,12 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  sun.shadow.mapSize.setScalar(lightDevice?512:1024)
  Object.assign(sun.shadow.camera,{left:-2,right:2,bottom:-2,top:2,near:.2,far:24})
  sun.shadow.normalBias=.009;sun.shadow.bias=-.0003;sun.castShadow=true
- own(sun.shadow);scene.add(sun,sun.target,new T.HemisphereLight(0xddecff,0x91867c,.42))
+ const fill=new T.HemisphereLight(0xddecff,0x91867c,.42)
+ own(sun.shadow);scene.add(sun,sun.target,fill)
+ const reflection=own(new T.WebGLRenderTarget(1,1,{minFilter:T.LinearFilter,magFilter:T.LinearFilter}))
+ const mirrorCam=new T.PerspectiveCamera(),viewport=new T.Vector2()
+ const climate={rain:{value:0},night:{value:0},snow:{value:0},desert:{value:0}}
+ let season='day'
  function mesh(g,m,parent=scene){
   const o=new T.Mesh(own(g),own(m));parent.add(o);return o
  }
@@ -14323,13 +14396,15 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   const o=mesh(g,mat);o.receiveShadow=true
   return o
  }
+ cam.layers.enable(1)
  const ground=mesh(new T.PlaneGeometry(1600,1600),new T.MeshStandardMaterial({color:0x6a7556,roughness:1}))
- ground.rotation.x=-pi/2;ground.position.y=-.13
+ ground.layers.set(1);ground.rotation.x=-pi/2;ground.position.y=-.13
  const road=own(new T.MeshStandardMaterial({...asphalt,roughness:.98,color:0xd4e7f9,normalScale:new T.Vector2(.82,.82)}))
  // Paint is evaluated in the asphalt fragment. Antialias with pixel derivatives
  // instead of stacking near-coplanar paint and road meshes at grazing angles.
  road.onBeforeCompile=shader=>{
-  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+  Object.assign(shader.uniforms,climate,{wetSurface:{value:reflection.texture},viewport:{value:viewport}})
+  shader.fragmentShader='uniform float rain,night,snow,desert; uniform sampler2D wetSurface; uniform vec2 viewport;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
    #include <map_fragment>
    float across=(vMapUv.x-1.)*7.6;
    float edge=abs(across);
@@ -14350,10 +14425,32 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
    float footprint=min(.5,fwidth(y)*.32);
    float block=smoothstep(.48-footprint,.52+footprint,abs(mod(y,3.)-1.5)/1.5);
    diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.68,.045,.014),vec3(.64,.62,.6),block),curb);
+   float shoulder=smoothstep(5.25,7.8,edge+aggregate.x*2.+.32*sin(y*.9));
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.76,.85,.93),shoulder*snow);
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.43,.22,.092),shoulder*desert*.7);
+   diffuseColor.rgb*=1.-rain*.31;
+  `).replace('#include <roughnessmap_fragment>',`
+   #include <roughnessmap_fragment>
+   float water=smoothstep(.015,.14,aggregate.r+.04*sin(across*2.2+y*.4));
+   roughnessFactor=mix(roughnessFactor,.34-.20*water,rain*.97+snow*.41+night*.29);
+  `).replace('#include <emissivemap_fragment>',`
+   #include <emissivemap_fragment>
+   float pool=mod(y- (across>0.?19.:5.)+21.5,43.)-21.5;
+   totalEmissiveRadiance+=night*diffuseColor.rgb*vec3(1.5,1.23,.89)*exp(-pool*pool*.026-abs(edge-6.1)*.27);
+  `).replace('#include <opaque_fragment>',`
+   if(rain>.5){
+    vec2 reflected=gl_FragCoord.xy/viewport;
+    reflected.y=1.-reflected.y;
+    vec2 ripple=texture2D(normalMap,vMapUv*.45).xy-.5;
+    vec3 image=texture2D(wetSurface,reflected+ripple*vec2(.019,.056)).rgb;
+    float grazing=1.-abs(dot(normal,normalize(vViewPosition)));
+    outgoingLight=mix(outgoingLight*.58,image,clamp(.064+.19*water+.19*grazing,0.,.58)*(1.-paint*.62));
+   }
+   #include <opaque_fragment>
   `)
  }
  const asphaltMesh=strip([[-7.6,0,0],[7.6,0,2]],road,Math.round(length/7.6))
- road.vertexColors=true
+ asphaltMesh.layers.set(1);road.vertexColors=true
  const shade=[]
  for(let j=0;j<=samples;j++)for(const side of [-1,1]){
   const s=length*j/samples
@@ -14364,7 +14461,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  const concrete=own(new T.MeshStandardMaterial({...wall,color:0xc9c3b7,side:T.DoubleSide}))
  for(const s of [-1,1]){
   strip([[s*7.53,-.02,0],[s*7.56,.19,.14],[s*7.8,.54,.45],[s*7.85,1,.82],[s*8.2,1,1]],concrete,Math.round(length/3.4))
-  strip([[s*7.5,-.045,0],[s*29,-.045,4]],new T.MeshStandardMaterial({...asphalt,side:T.DoubleSide}),Math.round(length/6.7))
+  strip([[s*7.5,-.045,0],[s*29,-.045,4]],new T.MeshStandardMaterial({...asphalt,side:T.DoubleSide}),Math.round(length/6.7)).layers.set(1)
  }
  // Instance the architectural meshes. Separate groups keep distant blocks culled.
  let seed=716
@@ -14415,6 +14512,25 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
    if(i===1){m.roughness=.32;m.metalness=.2}
    if(m.name==='Glass'){m.color.set(0x3a5d73);m.metalness=.6;m.roughness=.2}
    if(i===3&&m.name==='material')m.side=T.FrontSide
+   // Window banks follow world height so they stay fixed during the orbit.
+   if(i!==4&&(m.name==='Glass'||i>0)){
+    m.onBeforeCompile=shader=>{
+     shader.uniforms.night=climate.night
+     shader.vertexShader='varying vec3 facade;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+      #include <project_vertex>
+      facade=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;
+     `)
+     shader.fragmentShader='uniform float night; varying vec3 facade;\n'+shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      #include <emissivemap_fragment>
+      vec2 windowUV=vec2((facade.x+facade.z)/3.,facade.y/3.45);
+      vec2 cell=floor(windowUV);
+      vec2 aa=min(fwidth(windowUV),vec2(.25));
+      vec2 lit=1.-smoothstep(vec2(.38,.27)-aa,vec2(.38,.27)+aa,abs(fract(windowUV)-.5));
+      float bulb=fract(sin(dot(cell,vec2(32.32,5.782)))*2314.);
+      totalEmissiveRadiance+=night*lit.x*lit.y*step(.63,bulb)*mix(vec3(.30,.47,.66),vec3(.91,.54,.22),smoothstep(.75,.93,bulb));
+     `)
+    }
+   }
    const matrices=plans[i].map(t=>t.clone().multiply(base).multiply(o.matrixWorld))
    for(let j=0;j<matrices.length;j+=i===4?1:4){
     const group=instances(o.geometry,m,matrices.slice(j,j+(i===4?1:4)))
@@ -14424,6 +14540,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  }
  const crowns=own(new T.Texture(forest))
  crowns.colorSpace=T.SRGBColorSpace;crowns.needsUpdate=true
+ const treelines=[]
  for(let tile=2;tile<4;tile++){
   const mat=new T.MeshBasicMaterial({map:crowns,alphaTest:.36,alphaToCoverage:true})
   mat.onBeforeCompile=s=>{
@@ -14443,7 +14560,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
    if(random()<(side===-1&&d<145?.48:.33))continue
    trees.push(place(point(d,side*(11+random()*5),-1.5),0,7+random()*7))
   }
-  instances(g,mat,trees)
+  treelines.push(instances(g,mat,trees))
  }
  function artwork(w,h,paint){
   const c=document.createElement('canvas');c.width=w;c.height=h
@@ -14484,12 +14601,13 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  instances(new T.CylinderGeometry(.047,.072,2.23,6),steel,posts)
  const lamp=new T.CatmullRomCurve3([V(),V(0,5,0),V(.08,6.1,0),V(.52,6.6,0),V(2.31,6.86,0)])
  instances(new T.TubeGeometry(lamp,14,.068,7,false),steel,lights)
- instances(new T.CylinderGeometry(.195,.16,1.02,8).rotateZ(pi/2).scale(1,.43,1).translate(2.5,6.85,0),steel,lights)
+ const lampFace=new T.MeshStandardMaterial({color:0x687786,emissive:0xffdeac,emissiveIntensity:0})
+ instances(new T.CylinderGeometry(.195,.16,1.02,8).rotateZ(pi/2).scale(1,.43,1).translate(2.5,6.85,0),lampFace,lights)
  // A transverse timing bridge and start stripe mark the actual timing line.
  const gate=artwork(2048,192,(c,w,h)=>{
   c.fillStyle='#0f2134';c.fillRect(0,0,w,h)
   c.fillStyle='#fc4f29';c.fillRect(0,h-9,w,9)
-  c.fillStyle='#fff';c.font='italic 1000 127px Arial';c.textAlign='center';c.fillText('QUAY   /   CITY GP',w/2,143)
+  c.fillStyle='#fff';c.font='italic 1000 127px Arial';c.textAlign='center';c.fillText('QUAY   /   CIRCUIT',w/2,143)
   for(let x of [0,w-240])for(let i=0;i<5;i++)for(let j=0;j<4;j++)if((i+j)%2===0)c.fillRect(x+i*48,j*48,48,48)
  })
  const arch=mesh(new T.PlaneGeometry(16.8,1.58),new T.MeshStandardMaterial({map:gate}))
@@ -14499,12 +14617,12 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   Array.from({length:o.count},(_,i)=>{const transform=new T.Matrix4();o.getMatrixAt(i,transform);return V().setFromMatrixPosition(transform)})
  )}))
  const check=artwork(128,128,c=>{c.fillStyle='#dedbd3';c.fillRect(0,0,128,128);c.fillStyle='#292d32';c.fillRect(0,0,64,64);c.fillRect(64,64,64,64)})
- strip([[-6.45,.005,0],[6.45,.005,17]],new T.MeshStandardMaterial({map:check,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3}),1,-.38,.38)
+ strip([[-6.45,.005,0],[6.45,.005,17]],new T.MeshStandardMaterial({map:check,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3}),1,-.38,.38).layers.set(1)
  // The two wheel pivots use the axle locations from the straightened GLB.
  const mount=new T.Group(),lean=new T.Group(),sprung=new T.Group()
  scene.add(mount);mount.add(lean);lean.add(sprung)
  const wheels=[]
- for(const [name,r,z] of [['Front',.315,.827],['Rear',.348,-.827]]){
+ for(const [name,r,z] of [['Front',.3066,.7462],['Rear',.315,-.7462]]){
   const hub=new T.Group()
   hub.position.set(0,r,z);lean.add(hub)
   for(const node of [...bike.children])if(node.name.startsWith(name)){
@@ -14513,6 +14631,38 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   wheels.push(hub)
  }
  sprung.add(bike)
+ const paints=new Set()
+ bike.traverse(o=>{if(o.material?.name==='Paint'||o.material?.name==='Welt')paints.add(o.material)})
+ // Print the emblem in the panel material. It follows the dequantized
+ // surface through every camera angle without a coplanar decal mesh.
+ const fairing=bike.getObjectByName('Body_Paint')
+ fairing.updateMatrix()
+ const badge=artwork(512,192,(c,w,h)=>{
+  c.fillStyle='white'
+  c.font='italic 1000 154px Arial';c.fillText('VX',22,154)
+  for(let i=0;i<3;i++){
+   c.beginPath();const x=248+i*72;c.moveTo(x,154);c.lineTo(x+61,39);c.lineTo(x+108,39);c.lineTo(x+48,154);c.fill()
+  }
+ })
+ fairing.material.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,{panel:{value:fairing.matrix},badge:{value:badge}})
+  s.vertexShader='uniform mat4 panel;varying vec3 panelPoint;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+   #include <begin_vertex>
+   panelPoint=(panel*vec4(position,1.)).xyz;
+  `)
+  s.fragmentShader='uniform sampler2D badge;varying vec3 panelPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+   #include <map_fragment>
+   vec2 mark=vec2((.307-panelPoint.z)*sign(panelPoint.x),panelPoint.y-.805+(.307-panelPoint.z)*.14)/vec2(.093,.035)+.5;
+   float ink=texture2D(badge,mark).a*(1.-step(.5,max(abs(mark.x-.5),abs(mark.y-.5))))*step(.208,abs(panelPoint.x));
+   diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.88),vec3(.01),step(.22,dot(diffuseColor.rgb,vec3(.3,.6,.1)))),ink*.94);
+  `)
+ }
+ const brakeLight=bike.getObjectByName('Body_Brake').material
+ const edgeLight=new T.PointLight(0xffefe4,3.8,4.8,2)
+ edgeLight.position.set(1.78,2.05,1.18);mount.add(edgeLight)
+ const headlamp=new T.SpotLight(0xfff2dd,0,28,.34,.65,1.7)
+ headlamp.position.set(0,.9,.77);headlamp.target.position.set(0,.06,10)
+ sprung.add(headlamp,headlamp.target)
  const pivot=new T.Group()
  const scale=.38
  rider.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.pose();o.frustumCulled=false}})
@@ -14587,8 +14737,8 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  }
  const pitchQ=x=>Q().setFromAxisAngle(xAxis,x)
  function pose(bank,tuck,braking,pulse){
-  const shift=bank*.083,fold=1.255+tuck*.187-.075*braking+.008*Math.sin(pulse)
-  pivot.position.set(shift,.994,-.159+.024*tuck)
+  const shift=bank*.083,fold=.885+tuck*.368-.089*braking+.008*Math.sin(pulse)
+  pivot.position.set(shift,.916,-.239+.025*tuck)
   const base=bones['01']
   base.goal.copy(pivot.position);base.delta.identity()
   setBone('Pelvis',pitchQ(.25),'01')
@@ -14601,8 +14751,8 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   for(const [s,k] of [[1,'L_'],[-1,'R_']]){
    setBone(k+'Clavicle',bones.Neck.delta,'Neck')
    const inside=Math.max(0,s*bank)
-   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],V(s*.19,.499,-.355),V(s*(.32+inside*.62),0,1),pitchQ(.17))
-   ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],V(s*.238,.962,.462),V(s*.63,-1,-.38),pitchQ(-1.02))
+   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],V(s*.237,.436,-.327),V(s*(.32+inside*.62),0,1),pitchQ(.17))
+   ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],V(s*.307,1.148,.26),V(s*.63,-1,-.38),pitchQ(-1.02))
   }
  }
  const contact=artwork(128,128,c=>{
@@ -14611,23 +14761,142 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   c.fillStyle=g;c.fillRect(0,0,128,128)
  })
  const ao=own(new T.MeshBasicMaterial({map:contact,transparent:true,depthWrite:false}))
- for(const [z,w,h] of [[0,1.65,3.15],[.827,.46,.72],[-.827,.52,.8]]){
+ for(const [z,w,h] of [[0,1.65,3.15],[.7462,.42,.66],[-.7462,.48,.76]]){
   const s=mesh(new T.PlaneGeometry(w,h),ao,mount)
   s.position.set(0,.014,z);s.rotation.x=-pi/2
+ }
+
+ // The course and its collision line stay fixed. Outlying terrain follows the
+ // spline, with multiple ridgelines built from the same seeded height field.
+ const snowBank=new T.MeshStandardMaterial({side:T.DoubleSide,roughness:1})
+ const cliff=new T.MeshStandardMaterial({side:T.DoubleSide,color:0xb66b40,roughness:.95})
+ const outskirts=[]
+ for(const side of [-1,1]){
+  const verge=strip([[8*side,-.12,0],[9*side,1.06,.17],[11*side,1.42,.46],[14*side,1.15,.8],[19*side,.56,1.5],[31*side,-.09,3.2]],snowBank,Math.round(length/7))
+  const ridge=strip([17,21,26,30,33,35,38,41,47,59,66].map((a,i)=>[side*a,0,i*.25]),cliff,Math.round(length/18))
+  for(const [o,stride] of [[verge,6],[ridge,11]]){
+   const pos=o.geometry.attributes.position
+   for(let i=0;i<pos.count;i++){
+    const k=i%stride,f=Math.floor(i/stride)/samples*2*pi*side,x=pos.getX(i),z=pos.getZ(i)
+    if(o===verge){
+     if(k&&k<5)pos.setY(i,pos.getY(i)+.24*Math.sin(f*37+k*.54)+.075*Math.sin(f*119+k))
+    }else{
+     const noise=Math.sin(f*8)+.78*Math.cos(f*15+side)+.53*Math.cos(f*29)+.17*Math.sin(f*101)
+     const h=Math.max(0,noise+.45)
+     // No cliffs inside tight bends, where an offset curve can fold over itself.
+     const slope=1-smoothstep(Math.abs(bend(Math.floor(i/stride)*length/samples)),.009,.017)
+     const height=[0,.05,.17,.31,.66,.89,.96,1,.93,.36,0][k]
+     pos.setY(i,-.4+height*slope*(h*8+.46*Math.cos(x+z)+.71*Math.sin(x*.58-z*.21)))
+    }
+   }
+   o.geometry.computeVertexNormals();o.visible=false;outskirts.push(o)
+  }
+ }
+ // Rain and snow move in world space. Wrapping happens in the distance
+ // and is faded out at the edges so flakes don't reset at the camera.
+ const count=lightDevice?1250:3100,coords=[]
+ for(let i=0;i<count;i++)coords.push(random(),random(),random())
+ const fall=own(new T.BufferGeometry())
+ fall.setAttribute('position',new T.Float32BufferAttribute(coords,3))
+ const drops=own(new T.ShaderMaterial({
+  transparent:true,depthWrite:false,
+  uniforms:{rain:climate.rain,time:{value:0},scale:{value:1}},
+  vertexShader:`uniform float time,rain,scale;
+   varying float opacity;
+   void main(){
+    vec3 size=vec3(28.,15.,28.);
+    vec3 p=position*size+vec3(time*1.05+sin(time+position.z*80.)*(1.-rain),-time*mix(1.45,16.,rain),time*.52);
+    vec3 local=mod(p-cameraPosition+size*.5,size)-size*.5;
+    vec4 view=viewMatrix*vec4(local+cameraPosition,1.);
+    gl_Position=projectionMatrix*view;
+    gl_PointSize=clamp(scale*mix(23.,93.,rain)/max(1.,-view.z),2.,22.);
+    opacity=smoothstep(.6,2.4,-view.z)*(1.-smoothstep(7.,14.,length(local)));
+   }`,
+  fragmentShader:`uniform float rain;varying float opacity;
+   void main(){
+    vec2 p=gl_PointCoord-.5;
+    p.x=(p.x+p.y*.16)*mix(1.,5.,rain);
+    gl_FragColor=vec4(.87,.93,1.,opacity*(1.-smoothstep(.1,.5,length(p)))*mix(.82,.52,rain));
+   }`
+ }))
+ const particles=new T.Points(fall,drops);particles.layers.set(1);particles.visible=false;particles.frustumCulled=false;scene.add(particles)
+ const skies=new Map([['day',{horizon:dome,light:env}]])
+ async function changeSeason(key){
+  const launch=find('[data-q=ride]'),note=find('.q-status')
+  if(launch.disabled)return
+  launch.disabled=true;note.textContent='Loading '+key+'…'
+  try{
+   const next=skies.get(key)||await weather(key)
+   if(!root.isConnected)return
+   skies.set(key,next)
+   const {light,horizon,bank,rock}=next
+   // Switch the complete set on one frame, including the reflection probe.
+   scene.background=horizon;scene.environment=light
+   season=key
+   const snow=key==='snow',night=key==='night',rain=key==='rain',desert=key==='desert'
+   for(const k in climate)climate[k].value=+(k===key)
+   const [fog,density,colour,power,ambient,exposure]={
+    day:[0xb2cbde,.0047,0xffe1bd,3.4,.42,1.13],
+    desert:[0xe5ad77,.005,0xffd697,4.35,.49,1.06],
+    rain:[0x97a9b9,.012,0xcfe0ff,1.3,.73,1.03],
+    night:[0x12203c,.006,0xaccaff,1.7,.67,1.31],
+    snow:[0xcddce5,.009,0xe4f2ff,1.97,.65,1.14]
+   }[key]
+   sun.color.set(colour);sun.intensity=power;fill.intensity=ambient
+   scene.fog.color.set(fog);scene.fog.density=density
+   renderer.toneMappingExposure=exposure
+   particles.visible=rain||snow
+   if(!rain)reflection.setSize(1,1)
+   headlamp.intensity=night?175:rain?64:0
+   edgeLight.intensity=night?16:rain?5:3.8
+   for(const m of new Set(bike.children.map(n=>n.material)))m.envMapIntensity=night?4.5:1
+   lampFace.emissiveIntensity=night?3:rain?.55:0
+   for(const o of treelines){o.visible=!desert;o.material.color.set(night?0x47506a:rain?0xbfc9ce:0xffffff)}
+   crowns.offset.x=snow?-.5:0
+   if(bank)Object.assign(snowBank,bank,{needsUpdate:true})
+   if(rock)Object.assign(cliff,rock,{needsUpdate:true})
+   for(const o of outskirts)o.visible=o.material===cliff?desert:snow||desert
+   concrete.color.set(snow?0xe5f0ff:desert?0xc4a48c:0xc9c3b7)
+   for(const b of root.querySelectorAll('[data-season]'))b.setAttribute('aria-pressed',String(b.dataset.season===key))
+   note.textContent=''
+   last=performance.now()
+  }catch(e){
+   note.textContent='Theme unavailable. Check connection and retry.'
+  }finally{launch.disabled=false}
  }
  const route=Array.from({length:140},(_,i)=>{const p=mid(i*length/140);return (-p.x)+','+p.z}).join(' ')
  const arc=r=>`M ${-r*.866} ${r*.5} A ${r} ${r} 0 1 1 ${r*.866} ${r*.5}`
  const stripes='<svg viewBox="0 0 58 30" width="48" height="25" fill="currentColor"><path d="M0 2H10L18 18 28 2H39L20 29H13Z M33 14 43 2H56L42 16 51 28H39L35 21 29 28H20Z"/></svg>'
+ const finishes=[
+  ['Rosso','#ed0814',.22],['Volt','#ffb600',.23],['Pacific','#065af5',.18],
+  ['Jade','#00a576',.23],['Pearl','#e9e7de',.21],['Carbon','#2b3039',.31]
+ ]
+ const symbols={
+  day:'M12 6a6 6 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+  night:'M20.7 15A9 9 0 0 1 9 3.3 9.2 9.2 0 1 0 20.7 15ZM18 2v6m-3-3h6',
+  rain:'M6 15a5 5 0 1 1 .6-10A6 6 0 0 1 18 8a3.5 3.5 0 1 1 0 7ZM8 18l-1 3m6-3-1 3m6-3-1 3',
+  snow:'M12 1v22M2 6l20 12M2 18 22 6M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1',
+  desert:'M2 19 10 7l5 7 3-3 5 8ZM14 5a3 3 0 1 0 .1-.1M10 9l1 10'
+ }
  root.innerHTML=`
  <section class="q-start">
   <button class="q-menu" data-q="menu" aria-label="Velocity X menu">‹ <span>MENU</span></button>
+  <div class="q-weather" role="group" aria-label="Track conditions">
+   ${Object.entries(symbols).map(([id,d])=>`<button data-season="${id}" aria-pressed="${id==='day'}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${id}</button>`).join('')}
+  </div>
+  <div class="q-status" role="status"></div>
   <div class="q-copy">
    <div class="q-make">${stripes}<span>VELOCITY X &nbsp; / &nbsp; 01</span></div>
-   <h1>QUAY<br><i>CIRCUIT</i></h1>
-   <p>SPY-HYPERSPORT &nbsp; · &nbsp; ${(length/1000).toFixed(2)} KM</p>
+   <h1>VX<br><i>STRADA</i></h1>
+   <p>QUAY CIRCUIT &nbsp; · &nbsp; ${(length/1000).toFixed(2)} KM</p>
+   <div class="q-colour">PAINT <strong></strong></div>
+   <div class="q-finish" role="group" aria-label="Paint finish">
+    ${finishes.map(([name,c],i)=>`<button data-paint="${i}" style="--paint:${c}" aria-label="${name}" title="${name}"></button>`).join('')}
+   </div>
    <button class="q-launch" data-q="ride">START RUN <span>➜</span></button>
    <a href="./vx-quay-credits.txt" target="_blank" rel="noopener">Art credits ↗</a>
   </div>
+  <div class="q-view"><span>↔ &nbsp; DRAG TO ROTATE</span><button data-q="rider" aria-pressed="false">RIDER</button></div>
  </section>
  <section class="q-ride" hidden>
   <div class="q-timing"><button data-q="pause" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3H10V21H5Z M14 3H19V21H14Z"/></svg></button>
@@ -14647,7 +14916,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  <section class="q-stop" hidden>
   <div class="q-make">${stripes} QUAY CIRCUIT</div><h2>PAUSED</h2><p></p>
   <button class="q-launch" data-q="resume">RESUME</button>
-  <button data-q="again">RESTART</button><button data-q="menu">MENU</button>
+  <button data-q="again">RESTART</button><button data-q="grid">BIKE &amp; THEME</button><button data-q="menu">MENU</button>
  </section>`
  const find=q=>root.querySelector(q),start=find('.q-start'),ride=find('.q-ride'),stop=find('.q-stop')
  const timing=find('.q-timing strong'),needle=find('.q-needle'),numbers=find('.q-speed b'),gear=find('.q-speed small'),dot=find('.q-map circle'),tip=find('.q-tip')
@@ -14675,19 +14944,51 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
    find('[data-q=resume]').hidden=ended
   }
  }
- function begin(){
+ let drag=null,azimuth=null,elevation=.97
+ function paint(i){
+  const [name,hex,rough]=finishes[i]||finishes[0]
+  for(const m of paints){
+   m.color.set(hex)
+   if(m.name==='Welt')m.color.multiplyScalar(.42)
+   else m.roughness=rough
+  }
+  find('.q-colour strong').textContent=name
+  for(const b of root.querySelectorAll('[data-paint]'))b.setAttribute('aria-pressed',String(b.getAttribute('aria-label')===name))
+  try{localStorage.setItem('miniplay.vx.quay.finish',name)}catch{}
+ }
+ let saved
+ try{saved=localStorage.getItem('miniplay.vx.quay.finish')}catch{}
+ paint(finishes.findIndex(([name])=>name===saved))
+ function begin(grid=false){
   clock=elapsed=progress=speed=steer=lateral=lane=roll=tuck=travel=heave=velocity=pitch=wobble=0
-  state('run')
+  drag=null
+  state(grid?'grid':'run')
  }
  const pause=()=>{if(stage==='run')state('paused')}
  listen(window,'blur',pause);listen(document,'visibilitychange',()=>{if(document.hidden)pause()})
  listen(root,'click',e=>{
   const cmd=e.target.closest('[data-q]')?.dataset.q
+  const choice=e.target.closest('button')?.dataset
+  if(choice?.paint!==undefined)paint(+choice.paint)
+  if(choice?.season)changeSeason(choice.season)
+  if(cmd==='rider')riderButton.setAttribute('aria-pressed',String(riderButton.getAttribute('aria-pressed')!=='true'))
   if(cmd==='ride'||cmd==='again')begin()
+  if(cmd==='grid')begin(true)
   if(cmd==='menu')exit()
   if(cmd==='pause')pause()
   if(cmd==='resume')state('run')
  })
+ listen(start,'pointerdown',e=>{
+  if(!e.isPrimary||e.target.closest('button,a'))return
+  start.setPointerCapture(e.pointerId)
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,angle:baseAngle,height:elevation}
+ })
+ listen(start,'pointermove',e=>{
+  if(drag?.id!==e.pointerId)return
+  azimuth=drag.angle+(e.clientX-drag.x)*pi*2/root.clientWidth
+  elevation=clamp(drag.height+(e.clientY-drag.y)*3/root.clientHeight,.24,2.84)
+ })
+ listen(start,'lostpointercapture',()=>{drag=null})
  listen(root,'pointerdown',e=>{
   const b=e.target.closest('[data-q]'),cmd=b?.dataset.q
   if(!['left','right','gas','brake'].includes(cmd))return
@@ -14740,6 +15041,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   wobble*=Math.exp(-8*h)
   if(progress>=length)state('done')
  }
+ const riderButton=find('[data-q=rider]')
  let redraw=true,portrait=false,density=1,sample=0,ticks=0,stable=0,baseAngle=0
  function size(){
   const w=root.clientWidth,h=root.clientHeight
@@ -14747,6 +15049,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   redraw=true;portrait=w<h;cam.aspect=w/h
   const dpr=Math.min(devicePixelRatio,lightDevice?1.28:1.86,Math.sqrt((compact?1400000:2300000)/(w*h)))
   renderer.setDrawingBufferSize(w,h,density*dpr)
+  drops.uniforms.scale.value=h*dpr*density/750
  }
  const resize=new ResizeObserver(size);resize.observe(root);size()
  cleanup.add(()=>{resize.disconnect();cancelAnimationFrame(raf)})
@@ -14775,27 +15078,52 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
    lean.rotation.z=roll
    lean.position.y=.085*(1-Math.cos(roll))
    sprung.position.y=heave;sprung.rotation.x=pitch
-   wheels[0].rotation.x=(travel+speed*lag)/.315;wheels[1].rotation.x=(travel+speed*lag)/.348
+   wheels[0].rotation.x=(travel+speed*lag)/.3066;wheels[1].rotation.x=(travel+speed*lag)/.315
+   pivot.visible=stage!=='grid'||riderButton.getAttribute('aria-pressed')==='true'
+   brakeLight.emissiveIntensity=(held('brake')?2.5:.56)
+   drops.uniforms.time.value=clock
    pose(-roll,tuck,clamp(pitch*24,0,1),clock*2.8)
    sun.target.position.copy(mount.position);sun.position.copy(mount.position).add(V(-5,7,-4))
    const speedRatio=speed/79
-   const radius=portrait?Math.max(4.5,2.41/cam.aspect):3.52
-   if(stage==='grid')baseAngle=calm?.84:.88+.29*Math.sin(clock*.31)
-   const angle=lerp(baseAngle,pi,blend)
-   const back=lerp(radius,portrait?4.18+speedRatio*.48:4.82+speedRatio*.68,blend)
+   const showRider=riderButton.getAttribute('aria-pressed')==='true'
+   const gridHeight=showRider?.79:.69
+   const zoom=Math.hypot(.56*(elevation-.88),showRider?3.54:2.86)
+   const radius=portrait?Math.max(zoom,(showRider?2.6:2.46)/cam.aspect):Math.max(zoom,4.94/cam.aspect)
+   if(stage==='grid')baseAngle=azimuth??(calm?.94:1.04+.21*Math.sin(clock*.34))
+   const angle=baseAngle+Math.atan2(Math.sin(pi-baseAngle),Math.cos(pi-baseAngle))*blend
+   const back=lerp(radius,portrait?4.18+speedRatio*.48:4.82+speedRatio*.68,blend)+(!showRider&&!portrait?.32*Math.sin(pi*blend):0)
    const focus=mount.position.clone()
    cam.position.copy(focus).addScaledVector(r,Math.cos(angle)*back).addScaledVector(side,-Math.sin(angle)*back-roll*.29*blend)
-   cam.position.y=lerp(portrait?1.26:.99,1.36+speedRatio*.13,blend)+(calm?0:heave*.31+wobble)
-   const leftBias=portrait?0:Math.min(cam.aspect*.465,1.12)*(1-blend)
-   const aim=focus.clone().addScaledVector(side,-Math.cos(angle)*leftBias).addScaledVector(r,Math.sin(angle)*leftBias)
-   aim.y=lerp(portrait?.4:.8,.747+speedRatio*.06,blend)
+   cam.position.y=lerp(elevation,1.36+speedRatio*.13,blend)+(calm?0:heave*.31+wobble)
+   const leftBias=portrait?0:Math.min(1.26,Math.max(.72,cam.aspect*.391))*(1-blend)
+   const aim=V()
+   cam.position.addScaledVector(side,Math.cos(angle)*leftBias).addScaledVector(r,Math.sin(angle)*leftBias)
+   aim.copy(cam.position).addScaledVector(r,-Math.cos(angle)*back).addScaledVector(side,Math.sin(angle)*back+roll*.29*blend)
+   aim.y=lerp(portrait?gridHeight-.55:gridHeight,.747+speedRatio*.06,blend)
    const look=point(d+12,x,aim.y)
    aim.addScaledVector(look.sub(aim),blend*.17)
-   cam.fov=lerp(portrait?55:Math.max(39,64/cam.aspect),portrait?61+speedRatio*5:47+speedRatio*9,blend)
-   for(const {o,bounds} of districts)o.visible=bounds.distanceToPoint(cam.position)<o.userData.range
+   cam.fov=lerp(portrait?55:39,portrait?61+speedRatio*5:47+speedRatio*9,blend)
+   for(const {o,bounds} of districts)o.visible=season!=='desert'&&season!=='snow'&&bounds.distanceToPoint(cam.position)<o.userData.range
    cam.lookAt(aim)
    if(!calm)cam.rotateZ(-roll*.067*blend)
    cam.updateProjectionMatrix()
+   if(season==='rain'){
+    renderer.getDrawingBufferSize(viewport)
+    const scale=lightDevice?.25:compact?.36:.5
+    reflection.setSize(Math.max(1,Math.floor(viewport.x*scale)),Math.max(1,Math.floor(viewport.y*scale)))
+    // Reflect the current camera below the road. The asphalt, timing stripe
+    // and rain use layer 1 to avoid feedback into their own reflection.
+    mirrorCam.position.copy(cam.position);mirrorCam.position.y*=-1
+    mirrorCam.projectionMatrix.copy(cam.projectionMatrix)
+    mirrorCam.projectionMatrixInverse.copy(cam.projectionMatrixInverse)
+    aim.y*=-1;mirrorCam.lookAt(aim)
+    if(!calm)mirrorCam.rotateZ(roll*.067*blend)
+    renderer.setRenderTarget(reflection)
+    renderer.shadowMap.autoUpdate=false
+    renderer.render(scene,mirrorCam)
+    renderer.shadowMap.autoUpdate=true
+    renderer.setRenderTarget(null)
+   }
    renderer.render(scene,cam)
    const v=Math.round(speed*3.6),g=1+[59,102,144,185,233].filter(t=>v>t).length
    timing.textContent=stamp(elapsed);numbers.textContent=v;gear.textContent=g
@@ -14815,6 +15143,19 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
    uploaded.add(t);renderer.initTexture(t)
   }
  })
+ // A compile alone leaves the shadow pass and vertex buffers cold on
+ // several drivers. Submit a small draw with all districts before the grid.
+ const warm=[]
+ scene.traverse(o=>{
+  if(o.frustumCulled&&o.isMesh){warm.push(o);o.frustumCulled=false}
+ })
+ pose(0,0,0,0)
+ cam.position.set(3,1.25,-.6);cam.lookAt(0,.81,0)
+ sun.position.set(-5,7,-4)
+ renderer.setScissor(0,0,16,16);renderer.setScissorTest(true)
+ renderer.render(scene,cam)
+ renderer.setScissorTest(false)
+ for(const o of warm)o.frustumCulled=true
  state('grid');frame(last)
 }
 const gameSlugs={ludo:0,snake:1,'2048':2,'memory-match':3,'brick-breaker':4,'tic-tac-toe':5,minesweeper:6,'reaction-test':7,'number-puzzle':8,'tap-challenge':9,'snakes-and-ladders':10,'arrow-escape':11,chess:12,'velocity-x':13}

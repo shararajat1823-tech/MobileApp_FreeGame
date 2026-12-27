@@ -1,3 +1,6 @@
+import java.io.FileOutputStream
+import java.util.Base64
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -114,6 +117,20 @@ abstract class CopyWebGames : DefaultTask() {
         out.deleteRecursively()
         out.mkdirs()
         webFiles.files.forEach { it.copyTo(out.resolve(it.name), overwrite = true) }
+        // file:///android_asset has an opaque origin. Embed Quay's WebGL
+        // textures in its existing on-demand pack so canvases stay readable
+        // without enabling file access in the WebView.
+        val images = webFiles.files.filter {
+            it.name == "vx-forest.webp" || (it.name.startsWith("vx-quay-") && it.extension == "webp")
+        }.sortedBy { it.name }
+        FileOutputStream(out.resolve("vx-quay-light.js"), true).bufferedWriter().use { writer ->
+            writer.write("\n;window.vxQuayData.images = {\n")
+            images.forEach { image ->
+                val data = Base64.getEncoder().encodeToString(image.readBytes())
+                writer.write("'${image.name}':'data:image/webp;base64,$data',\n")
+            }
+            writer.write("};\n")
+        }
     }
 }
 
@@ -133,6 +150,10 @@ val copyWebGames = tasks.register<CopyWebGames>("copyWebGames") {
         rootProject.file("web/vx-horizon.webp"),
         rootProject.file("web/vx-forest.webp"),
         rootProject.file("web/vx-quay-credits.txt"),
+        rootProject.file("web/vx-quay-desert.js"),
+        rootProject.file("web/vx-quay-night.js"),
+        rootProject.file("web/vx-quay-rain.js"),
+        rootProject.file("web/vx-quay-snow.js"),
         rootProject.file("web/vx-quay-district.js"),
         rootProject.file("web/vx-quay-drive.js"),
         rootProject.file("web/vx-quay-frame.js"),

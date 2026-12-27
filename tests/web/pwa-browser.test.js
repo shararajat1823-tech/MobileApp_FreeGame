@@ -91,9 +91,13 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   assert(!await page.evaluate(async()=>!!await caches.match('./vx-quay-frame.js')));
   await page.locator('.vq-link').click();
   await page.locator('[data-q=ride]').waitFor();
+  await page.locator('[data-season=rain]').click();
+  await page.waitForSelector('[data-season=rain][aria-pressed=true]');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('.vq-link').click();
+  await page.locator('[data-season=rain]').click();
+  await page.waitForSelector('[data-season=rain][aria-pressed=true]');
   await page.locator('[data-q=ride]').click();
   await page.waitForFunction(()=>Number(document.querySelector('.q-speed b')?.textContent)>15);
   await context.setOffline(false);

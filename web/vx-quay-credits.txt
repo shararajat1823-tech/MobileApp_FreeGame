@@ -5,10 +5,12 @@ https://creativecommons.org/licenses/by/4.0/
 
 Source GLBs from Sketchfab via the Objaverse 1.0 archive.
 Mesh and material edits, texture conversion, optimization and scene assembly by GameWePlay.
-Wheel and stand edits for the motorcycle. New pose and dynamic skeletal motion for the rider.
+VX Strada uses adapted running gear, controls and drivetrain from the motorcycle below.
+New body panels, lighting, mirrors, seat, wheel pivots, finishes and emblem by GameWePlay.
+New pose and dynamic skeletal motion for the rider.
 
-SPY-HYPERSPORT by Amvall (https://sketchfab.com/Amvall.Vall)
-https://sketchfab.com/3d-models/spy-hypersport-158b48d550144451a59731720f63650a
+Three Cylinder Naked Street Bike by Jamie Hamel-Smith (https://sketchfab.com/jamie3d)
+https://sketchfab.com/3d-models/three-cylinder-naked-street-bike-0897a975845647919728095d117a6255
 
 Racer Girl by Peter_D (https://sketchfab.com/better_peter)
 https://sketchfab.com/3d-models/racer-girl-c64ba6f76a804c7f99563bfcef225f06
@@ -42,5 +44,22 @@ https://polyhaven.com/a/concrete_road_barrier
 
 Kloofendal 48d Partly Cloudy (Pure Sky) by Greg Zaal and Jarod Guest
 https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+Goegap, Shanghai Bund and Kloofendal Overcast (Pure Sky) by Greg Zaal
+https://polyhaven.com/a/goegap
+https://polyhaven.com/a/shanghai_bund
+https://polyhaven.com/a/kloofendal_overcast_puresky
+
+Snowy Hillside by Andreas Mischok
+https://polyhaven.com/a/snowy_hillside
+
+Snow 02 by Rob Tuytel
+https://polyhaven.com/a/snow_02
+
+Red Sand by Rohit Seervi
+https://polyhaven.com/a/red_sand
+
+Quarry Wall 02 by Dimitrios Savva
+https://polyhaven.com/a/quarry_wall_02
 
 The trackside trees use the GameWePlay forest atlas created with ImageGen.
