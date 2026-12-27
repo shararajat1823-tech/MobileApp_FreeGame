@@ -84,7 +84,7 @@ self.addEventListener('fetch', event => {
   url.hash = '';
   if (url.pathname.endsWith('/index.html')) url.pathname = url.pathname.slice(0,-'index.html'.length);
   // Load the 3D engine on demand. Subsequent races work offline.
-  if (url.href === new URL('three-160.min.js', scope).href) {
+  if (['three-160.min.js','velocity-glb.js'].some(asset => url.href === new URL(asset, scope).href)) {
     event.respondWith((async () => {
       const cached = await readCache(url.href);
       if (cached) return cached;

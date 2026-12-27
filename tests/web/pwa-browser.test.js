@@ -28,7 +28,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
  const base='http://127.0.0.1:'+server.address().port;
  // Chrome excludes private profiles from its installability check. Use an isolated temporary profile.
  const context=await chromium.launchPersistentContext('',{
-  headless:true,channel:process.env.PLAYWRIGHT_CHANNEL,viewport:{width:390,height:844},isMobile:true,hasTouch:true
+  headless:true,channel:process.env.PLAYWRIGHT_CHANNEL,args:['--enable-unsafe-swiftshader'],viewport:{width:390,height:844},isMobile:true,hasTouch:true
  });
  try{
   await context.route('https://www.googletagmanager.com/**',r=>r.abort());
@@ -73,7 +73,12 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   assert(!cacheURLs.includes(base+'/snake-game-over.webp'));
   assert(cacheURLs.includes(base+'/climb-setup.webp'));
   assert(cacheURLs.includes(base+'/climb-podium.webp'));
-  await page.evaluate(()=>fetch('./three-160.min.js').then(r=>r.text()));
+  // Both large files should be requested by the first race, never by the hub.
+  assert(!cacheURLs.includes(base+'/three-160.min.js'));
+  assert(!cacheURLs.includes(base+'/velocity-glb.js'));
+  await page.goto(base+'/#velocity-x');
+  await page.locator('#vx .vx-go').waitFor();
+  await page.goto(base+'/');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'Install app'}).waitFor();
@@ -82,6 +87,11 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   for(const slug of slugs){
    await page.goto(base+'/#'+slug);
    await page.waitForFunction(()=>!document.querySelector('main .list')&&document.querySelector('main')?.innerText.trim().length>3);
+   if(slug==='velocity-x'){
+    await page.locator('#vx .vx-go').tap();
+    await page.locator('#vx .vx-world').waitFor();
+    await page.waitForFunction(()=>Number(document.querySelector('#vx .vx-meter span')?.textContent)>5);
+   }
    if(slug==='snake'){
     // The snake's entrance plays as the game opens, then the menu's Play starts at once.
     const backBox={x:12,y:10,width:44,height:44};
