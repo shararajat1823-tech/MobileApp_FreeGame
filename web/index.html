@@ -11860,6 +11860,7 @@ function vxRig(T,bike,rider,artwork,number=1){
  mount.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}})
  return {mount,lean,sprung,wheels,paints,brakeLight,style,trim,pinstripe,...suit}
 }
+const vxSeat={z:-.255,approach:.53,start:.953,sag:.019}
 function vxRider(T,rider,artwork,number){
  const V=(...v)=>new T.Vector3(...v),Q=()=>new T.Quaternion(),{clamp}=T.MathUtils
  const pivot=new T.Group()
@@ -11948,9 +11949,11 @@ function vxRider(T,rider,artwork,number){
   setBone(a,qa,parent);setBone(b,qb,a);setBone(c,tip||qb,b)
  }
  const pitchQ=x=>Q().setFromAxisAngle(xAxis,x)
+ const seatHeight=.96,seatZ=vxSeat.z,pegX=.255,pegY=.48,knee=.76
+ const peg=s=>V(s*pegX,pegY,-.327)
  function pose(bank,tuck,braking,pulse,cheer=0){
-  const shift=bank*.083,fold=.885+tuck*.368-.089*braking+.008*Math.sin(pulse)
-  pivot.position.set(shift,.916,-.239+.025*tuck)
+  const shift=bank*.022,fold=.885+tuck*.368-.089*braking+.008*Math.sin(pulse)
+  pivot.position.set(shift,seatHeight,seatZ+.01*tuck)
   const base=bones['01']
   base.goal.copy(pivot.position);base.delta.identity()
   setBone('Pelvis',pitchQ(.25),'01')
@@ -11963,7 +11966,7 @@ function vxRider(T,rider,artwork,number){
   for(const [s,k] of [[1,'L_'],[-1,'R_']]){
    setBone(k+'Clavicle',bones.Neck.delta,'Neck')
    const inside=Math.max(0,s*bank)
-   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],V(s*.237,.436,-.327),V(s*(.32+inside*.62),0,1),pitchQ(.17))
+   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],peg(s),V(s*(knee+inside*.34),0,1),pitchQ(.17))
    const hand=V(s*.307,1.148,.26)
    if(cheer&&s<0)hand.lerp(V(-.45,1.73,.12),cheer)
    ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,V(s*.63,-1,-.38),pitchQ(-1.02))
@@ -11981,48 +11984,91 @@ function vxRider(T,rider,artwork,number){
    ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],target,V(sign,-.63,-.7))
   }
  }
- // Coordinates below are relative to the hip in the rider's upright frame.
- // Use the same two-bone chains for bracing, regaining footing and mounting.
- function recover({stand,stride,swing,reach,mount,side,release,front,t,phase,age,lean,tuck}){
-  const {lerp,smoothstep}=T.MathUtils,pi=Math.PI
-  const base=bones['01'],ground=1-stand
-  const curl=Math.sin(stand*pi),run=Math.sin(swing)*stride
-  const fold=lerp(.888+tuck*.32,.06+.83*curl+.25*stride+.83*reach,release*(1-mount))
-  base.goal.set(0,0,0);base.delta.identity()
-  setBone('Pelvis',pitchQ(.23*fold),'01')
-  setBone('Spine',pitchQ(fold*.45),'Pelvis')
-  setBone('Spine1',pitchQ(fold*.96),'Spine')
-  setBone('Spine2',pitchQ(fold*1.19),'Spine1')
-  setBone('Neck',pitchQ(fold*.82),'Spine2')
-  setBone('Head',Q().setFromEuler(new T.Euler(fold*.31+.15*ground,-run*.15,0)),'Neck')
+ // Rider and motorcycle share this coordinate system once upright. The
+ // loading boot goes onto the peg first. The other boot clears the high tail
+ // before it crosses the centreline. Knees stay outside the tank on descent.
+ function mountBike(side,u){
+  const {lerp,smoothstep}=T.MathUtils,step=(a,b)=>smoothstep(u,a,b)
+  const load=step(0,.27),rise=step(.18,.49),over=step(.41,.78),settle=step(.71,1)
+  const across=step(.32,.82)
+  const x=-side*(vxSeat.approach-.17*load-.36*across)
+  const y=lerp(vxSeat.start,1.164,rise)-(1.164-seatHeight)*settle
+  const z=seatZ-.038*Math.sin(Math.PI*u)
+  pivot.position.set(x,y,z)
+  const base=bones['01']
+  base.goal.copy(pivot.position);base.delta.identity()
+  const fold=.885+.26*Math.sin(Math.PI*u)
+  setBone('Pelvis',pitchQ(.25),'01')
+  setBone('Spine',pitchQ(.45),'Pelvis')
+  setBone('Spine1',pitchQ(fold-.02),'Spine')
+  setBone('Spine2',pitchQ(fold+.18),'Spine1')
+  setBone('Neck',pitchQ(fold+.14),'Spine2')
+  setBone('Head',pitchQ(.27),'Neck')
   for(const [s,k] of [[1,'L_'],[-1,'R_']]){
    setBone(k+'Clavicle',bones.Neck.delta,'Neck')
-   const forward=s*run
+   const far=s===side,boot=peg(s),pole=V(s*knee,0,1)
+   if(far){
+    const swing=step(.245,.535),lower=step(.69,.96)
+    boot.x=side*(-.405-.065*swing+.94*over-(.47-pegX)*step(.82,1))
+    boot.y=lerp(.108+vxSeat.sag,1.23,swing)-(1.23-pegY)*lower
+    boot.z=lerp(seatZ-.055,-.959,step(.21,.49))+.632*step(.63,.96)-.157*Math.sin(Math.PI*over)**2
+    const arc=Math.sin(Math.PI*step(.24,.91))
+    pole.x=s*(lerp(-.12,knee,step(.4,.79))-1.35*arc*Math.cos(Math.PI*over))
+    pole.y=.76*arc
+    pole.z=1-arc
+   }else{
+    boot.x=lerp(-side*.655,boot.x,step(.055,.27))
+    boot.y=lerp(.108+vxSeat.sag,boot.y,step(0,.22))+.037*Math.sin(Math.PI*load)
+    boot.z=lerp(seatZ-.055,boot.z,load)+.15*Math.sin(Math.PI*load)
+   }
+   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],boot,pole,pitchQ(.17*(far?step(.68,1):load)))
+   const hand=V(s*.307,1.148,.26)
+   if(far)hand.lerp(V(-side*.123,1.037,.044),1-step(.24,.63))
+   ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,V(s*.63,-1,-.38),pitchQ(-1.02))
+  }
+ }
+
+ // During recovery the origin is at the hips, with each foot solved
+ // independently. Only the free boot advances while the other bears weight.
+ function recover({stand,gait,grip,reach,ready,height,side,release,t,phase,tuck}){
+  const {lerp,smoothstep}=T.MathUtils,pi=Math.PI
+  const base=bones['01'],ground=1-stand,ride=1-release
+  const curl=Math.sin(stand*pi),pace=gait?.pace||0
+  const fold=lerp(.885+tuck*.368,.06+.83*curl+.21*pace+.92*reach+.825*ready,release)
+  base.goal.set(0,0,0);base.delta.identity()
+  setBone('Pelvis',pitchQ(lerp(.23*fold,.25,ready)),'01')
+  setBone('Spine',pitchQ(lerp(fold*.45,.45,ready)),'Pelvis')
+  const brace=Q().setFromAxisAngle(V(0,0,1),-side*reach*1.18)
+  const upper=pitch=>pitchQ(pitch).premultiply(brace)
+  setBone('Spine1',upper(lerp(fold*.96,.865,ready)),'Spine')
+  setBone('Spine2',upper(lerp(fold*1.19,1.065,ready)),'Spine1')
+  setBone('Neck',upper(lerp(fold*.82,1.025,ready)),'Spine2')
+  setBone('Head',pitchQ(lerp(fold*.31+.15*ground,.27,ready)),'Neck')
+  for(const [s,k] of [[1,'L_'],[-1,'R_']]){
+   setBone(k+'Clavicle',bones.Neck.delta,'Neck')
    const airborne=(1-smoothstep(t,.36,.83))*release
    const boot=V(s*(.16+.081*ground),-.81+.24*airborne+.056*ground*s+.23*curl,.013-.21*airborne)
    const hand=V(s*(.39+.19*airborne),.48+.36*ground+.08*s,.105+.22*airborne)
-   const aim=V(s*.12,-.849+stride*(.13-.095*s*Math.cos(swing))+.23*reach,.035+.39*forward)
-   boot.lerp(aim,stand)
-   hand.lerp(V(s*.237,.033+stride*.26,.093-.31*forward),stand)
+   const free=gait?.sign===s,advance=gait?(free?gait.swing:gait.support):0
+   const arc=free?gait.arc:0,shuffle=(gait?.spread||0)*s
+   const twist=(gait?.twist||0)*s
+   const turn=Q().setFromAxisAngle(V(0,1,0),twist)
+   boot.lerp(V(s*.125+shuffle,.108-height+arc,advance-.055).applyQuaternion(turn),stand)
+   hand.lerp(V(s*.232,-.095+.25*pace,.16-.77*advance),stand)
    if(phase===1){
     hand.lerp(V(.32*s,-.23,.346),curl)
     boot.z+=s*.23*curl
    }
-   // Plant the near boot and swing the opposite knee over the saddle.
-   if(phase>=3){
-    const lift=Math.sin(pi*mount)
-    boot.x+=side*.23*lift
-    if(s===side){boot.y+=.91*lift;boot.z-=.39*lift}
-    hand.lerp(V(side*.4+s*.18,.021,.4),reach)
-   }
-   const ride=1-release*(1-mount)
-   boot.lerp(V(s*.237,-.48,-.088),ride)
-   hand.lerp(V(s*.307,.232,.499),Math.max(ride,smoothstep(mount,0,.53)))
-   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],boot,V(.26*s,0,1),pitchQ(.12+.34*stride))
-   ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,V(s*.64,-1,-.42),pitchQ(-1.02*ride))
+   if(grip)hand.lerp(s===side?grip.tank:grip.bar,reach+ready)
+   boot.lerp(peg(s).sub(V(0,seatHeight,seatZ)),ride)
+   hand.lerp(V(s*.307,1.148-seatHeight,.26-seatZ),ride)
+   const bend=lerp(.14,s===side?-.12:knee,ready)
+   const pole=V(s*lerp(bend,knee,ride),0,1).applyQuaternion(turn)
+   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],boot,pole,turn.multiply(pitchQ(.17*ride+1.3*arc)))
+   ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,V(s*.63,-1,-.38),pitchQ(lerp(-.7-.57*pace,-1.02,ride+ready)))
   }
  }
- return {pivot,bones,pose,suit,piping,kit,stand,recover,identify}
+ return {pivot,bones,pose,suit,piping,kit,stand,recover,identify,mountBike}
 }
 
 
@@ -14567,7 +14613,17 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    if(r===me||Math.abs(deltaS(me,r))<18)audio.impact(r===me?.88:.37,row[1]*.54)
   }
   const f=r.fall
-  if(first||f.phase!==row[0])f.age=target.age
+  if(first||f.phase!==row[0]){
+   f.age=target.age
+   // Walk continuously between packets. The motorcycle is stationary
+   // during the approach, so guests can reconstruct the same footfalls.
+   if(row[0]===2){
+    f.destination=at(r.targetS+vxSeat.z,r.targetX+f.side*beside)
+    const here=at(r.targetS+target.offset,target.x)
+    f.origin=here.sub(f.destination).setLength(target.run).add(f.destination)
+   }
+   if(row[0]===3)f.angle=target.yaw/Math.max(.01,1-liftProgress(target.age))
+  }
   f.phase=row[0];f.heading=target.heading;f.stride=target.stride;f.run=target.run
   f.target=target;f.s=r.s+f.offset
  }
@@ -14575,6 +14631,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   const f=r.fall,a=f.target
   f.t=Math.min(f.t+dt,a.t+.18);f.age=Math.min(f.age+dt,a.age+.18)
   for(const k of ['x','offset','y','feet','yaw','roll'])f[k]=blend(f[k],a[k],22,dt)
+  if(f.phase===3)liftPose(f)
+  if(f.phase===4)f.yaw=f.roll=0
   f.s=r.s+f.offset
  }
  function publish(end=false){
@@ -14782,27 +14840,32 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   // leaned over leaves less lateral force available for cornering.
   const mu=gripCoefficient*handling*(Math.abs(r.x)>7?.88:1)
   const turn=v*v*curvature
-  const demand=Math.abs(turn)+Math.abs(r.steer)*Math.min(6,v*.2)
+  // Steering into a curve adds load gradually. A correction unwinds it.
+  // Use actual steering response so short taps never demand full grip.
+  const demand=Math.abs(turn+r.controlLean*Math.min(3.6,v*.14))
   const lateral=clamp(demand/(mu*9.81),0,3)
   const available=mu*9.81*Math.sqrt(1-Math.min(.92,lateral*.72)**2)
   const pedal=r.pedal*15.6*brakes
   r.locked=v>4&&pedal>available*1.08&&r.pedal>.87&&(settings.abs===false&&!net&&!bot||Math.sin(elapsed*48)>.18)
-  const excess=clamp(Math.max(0,lateral-1.04)*.76+(r.locked?.46:0),0,1)
-  r.slip=blend(r.slip,excess,excess>r.slip?10:4,h)
+  const overload=Math.max(0,lateral-1.16)
+  const excess=clamp(overload*(.35+.23*overload)+(r.locked?.46:0),0,1)
+  r.slip=blend(r.slip,excess,excess>r.slip?7:8,h)
   const thrust=(r.throttle*Math.min(13.9,560/Math.max(20,v))*throttle*(r.cut>0?.29:1)+(r.boost?6:0))
   const drag=(r.draft?.00151:.00208)*v*v+.47
   const accel=(r.brake?-Math.min(pedal,available)*(r.locked?.77:1):Math.min(thrust,available+(r.boost?4:0))-(1-r.throttle)*2.55)-drag
   r.v=clamp(v+h*accel,0,81);r.accel=(r.v-v)/h
-  r.controlLean=blend(r.controlLean,r.steer,13-6*v/81,h)
+  r.controlLean=blend(r.controlLean,r.steer,r.steer*r.controlLean<=0?18:13-6*v/81,h)
   const balance=clamp(v/12,0,1)
-  const push=clamp(turn*.135+Math.sign(turn)*r.slip*5,-13,13)
+  const push=clamp(turn*.072+Math.sign(turn)*r.slip*3,-9,9)
   const response=(12+4*Math.sin(Math.min(1,v/75)*pi))*handling
   const side=r.controlLean*response*(1-.52*r.slip)-push+r.wobble
-  r.dx+=(side*balance-r.dx*(3.25-.017*v))*h
+  // Dampen residual side travel as the steering returns to centre.
+  const damping=3.35-.012*v+(1-Math.abs(r.steer))*3.7
+  r.dx+=(side*balance-r.dx*damping)*h
   r.x+=r.dx*h;r.wobble*=Math.exp(-5*h)
   const bank=-Math.atan((turn*.62+r.controlLean*11)/9.81)*balance
   r.roll=blend(r.roll,clamp(bank,-1.02,1.02),9-3*v/81,h)
-  r.slide=blend(r.slide,r.slip*(Math.sign(turn)||Math.sign(r.dx))*.22,7,h)
+  r.slide=blend(r.slide,r.slip*(Math.sign(turn)||Math.sign(r.dx))*.125,10,h)
   r.s+=r.v*h/Math.max(.8,1-r.x*curvature)
   r.travel+=r.v*h
   r.frontTravel+=r.v*h*(r.locked?0:1)
@@ -14879,7 +14942,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   const f=r.fall={kind,side,hard,speed,t:0,phase:0,age:0,
    s:r.s-.224,x:r.x-Math.sin(r.roll)*.91,y:.91*Math.cos(r.roll),
    v:speed*.56+(front?2:0),dx:side*(2.26+hard*3.52),vy:front?3.55:1.15+hard,
-   yaw:0,spin:side*(.72+hard*3.4),roll:r.roll,rate:-side*(2.8+hard*2.5),
+   yaw:0,spin:-side*(.12+hard*.24),roll:r.roll,rate:-side*(2.8+hard*2.5),
    lean:r.roll,tuck:r.tuck||0,air:true,feet:0,run:0,heading:0,turn:0}
   r.v*=front?.58:.61;r.dx=side*(.35+hard*1.15)
   r.request=r.boost=r.brake=r.locked=false;r.loss=r.cut=r.slide=r.slip=0
@@ -14895,6 +14958,45 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    b.x=clamp(b.x,-wall,wall)
    if(b.x*b.dx>0)b.dx*=-.34
   }
+ }
+ const turnDuration=.54,liftDuration=1.42,mountDuration=1.48,beside=1.62
+ const stepCount=run=>Math.max(2,Math.ceil(run/.64)+1)
+ // Ease into the first footfall and shorten the last. Subtract hip travel
+ // from both targets so each planted boot stays still in world space.
+ function returnGait(f){
+  const n=stepCount(f.run),length=f.run/(n-1)
+  const cycle=n*clamp(f.age/Math.max(.01,f.stride),0,1)
+  const i=Math.min(n-1,Math.floor(cycle)),u=cycle-i
+  const distance=length*(cycle<1?.5*cycle*cycle:cycle>n-1?n-1-.5*(n-cycle)**2:cycle-.5)
+  const support=i*length-distance
+  const swing=T.MathUtils.lerp(Math.max(0,i-1),Math.min(n-1,i+1),T.MathUtils.smootherstep(u,0,1))*length-distance
+  const scale=Math.min(1,length/.48),arc=.128*scale*Math.sin(pi*u)**2
+  const pace=scale*smooth(Math.min(cycle,n-cycle))
+  const drop=.091*(length/.64)**2*pace*(.46+.54*Math.cos(pi*u)**2)
+  return {distance,sign:i%2?1:-1,support,swing,arc,pace,drop}
+ }
+ // Step toward the bike twice while it rises. Move the foot nearest the
+ // machine first, then bring the outside foot alongside without crossing it.
+ function liftGait(age,side,angle){
+  if(age<turnDuration){
+   // Pivot in three footfalls. The hips bisect the two boot headings.
+   const cycle=3*age/turnDuration,i=Math.floor(cycle),u=cycle-i
+   const leading=angle>0?-1:1,first=.5*(1-smooth(cycle))+.5*(1-smooth(cycle-2))
+   const second=1-smooth(cycle-1)
+   return {offset:beside,sign:i===1?-leading:leading,turn:(first+second)*.5,
+    twist:leading*angle*(first-second)*.5,support:0,swing:0,arc:.064*Math.sin(pi*u)**2}
+  }
+  const cycle=4*clamp((age-turnDuration)/(liftDuration-turnDuration),0,1)
+  const i=Math.min(3,Math.floor(cycle)),u=cycle-i
+  const delta=(beside-vxSeat.approach)/2
+  const spread=delta*.5*(i%2?1-smooth(u):smooth(u))
+  return {offset:beside-delta*.5*(i+smooth(u)),spread,sign:i%2?-side:side,
+   support:0,swing:0,arc:.076*Math.sin(pi*u)**2}
+ }
+ const liftProgress=age=>smooth((age-.45)/.73)
+ function liftPose(f){
+  const down=1-liftProgress(f.age)
+  f.yaw=f.angle*down;f.roll=-f.side*1.34*down
  }
  function downed(r,h){
   const f=r.fall
@@ -14921,30 +15023,29 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    }
    r.frontTravel+=r.v*h*Math.exp(-2*f.t);r.rearTravel+=r.v*h*Math.exp(-1.3*f.t)
    if(f.t>.91+f.hard*.52&&Math.hypot(f.dx,f.v,r.v,r.dx)<.06){
-    f.homeS=r.s-.235*Math.cos(f.yaw)+f.side*.83*Math.sin(f.yaw)
-    f.homeX=r.x+.235*Math.sin(f.yaw)+f.side*.83*Math.cos(f.yaw)
-    const ds=f.homeS-f.s,dx=f.homeX-f.x
-    f.run=Math.hypot(ds,dx);f.heading=Math.atan2(-dx,ds)
+    f.homeS=r.s+vxSeat.z
+    f.homeX=r.x+f.side*beside
+    f.origin=at(f.s,f.x);f.destination=at(f.homeS,f.homeX)
+    const path=f.destination.clone().sub(f.origin)
+    f.run=path.length();f.heading=Math.atan2(path.x,path.z)
     f.fromS=f.s;f.fromX=f.x;f.angle=f.yaw
-    f.stride=Math.max(.28,f.run/4.05)
+    f.stride=stepCount(f.run)*.235
     next()
    }
   }else if(f.phase===1){
    if(f.age>=.63+.22*f.hard)next()
   }else if(f.phase===2){
-   const u=clamp(f.age/f.stride,0,1)
-   // Short acceleration and braking ramps keep the feet moving in phase.
-   const progress=(u-Math.sin(2*pi*u)*.042)
+   f.feet=returnGait(f).distance
+   const progress=f.run?f.feet/f.run:1
    f.s=T.MathUtils.lerp(f.fromS,f.homeS,progress)
    f.x=T.MathUtils.lerp(f.fromX,f.homeX,progress)
-   f.feet=progress*f.run
-   if(u>=1)next()
+   if(f.age>=f.stride)next()
   }else if(f.phase===3){
-   const u=smooth(f.age/.89)
-   f.yaw=f.angle*(1-u);f.roll=-f.side*1.34*(1-u)
-   if(f.age>=.89)next()
-  }else if(f.age>=.86){
-   r.fall=null;r.v=r.dx=r.roll=r.wobble=r.dive=r.squat=r.shockRate=r.forkRate=0
+   liftPose(f)
+   if(f.age>=liftDuration)next()
+  }else if(f.age>=mountDuration){
+   r.fall=null;r.v=r.dx=r.roll=r.wobble=r.pitch=r.pitchRate=r.shockRate=r.forkRate=0
+   r.dive=r.squat=-vxSeat.sag
    r.gear=1;r.grace=1.36;r.tuck=r.shift=r.stop=r.controlLean=0
    if(r===me){followX=r.x;leanCam=0}
   }
@@ -14962,39 +15063,66 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(rider.parent!==runner)runner.add(rider)
   runner.visible=r.bike.visible
   rider.visible=true
+  const roadYaw=r.bike.rotation.y
+  r.bike.rotation.y+=f.yaw
+  lean.rotation.set(0,0,f.roll)
+  lean.position.y=.135*Math.pow(Math.abs(Math.sin(f.roll)),3)
+  body.position.y=-vxSeat.sag;body.rotation.x=0
   const stand=phase===0?0:phase===1?smooth(age/(.63+.22*f.hard)):1
-  const stride=phase===2?Math.min(1,f.run/.84)*clamp(Math.min(age,f.stride-age)*7,0,1):0
-  const mount=phase<4?0:smooth(age/.86)
-  const swing=phase===2?f.feet*2*pi/2.12:0
-  const turn=phase===1?smooth(stand):phase===2?1:phase===3?1-smooth(age/.32):0
   const release=smooth(t/.21)
   const drift=phase===0?Math.min(1,t/.81):1
   const spin=front&&f.speed>23?2*pi*smooth(t/.92):0
   const tilt=(1-stand)*(1.48*drift+(reduced?0:spin))
   const bank=front?0:-side*(1-stand)*((1.08+f.hard*.81)*Math.sin(pi*drift))
-  const reach=phase===3?Math.sin(pi*smooth((age+.22)/1.12)):0
-  const standY=.952-.248*reach+.043*stride*Math.sin(2*swing)
-  const height=T.MathUtils.lerp(f.y,standY,stand)+.19*Math.sin(pi*stand)
-  const adjacent=phase>=3
-  const grip=side*(.69+.14*Math.abs(Math.sin(f.roll)))
-  const lane=adjacent?r.x+(grip*Math.cos(f.yaw)+.235*Math.sin(f.yaw))*(1-mount):f.x
-  const pos=adjacent?r.s-.235*Math.cos(f.yaw)+grip*Math.sin(f.yaw):f.s
-  const dir=at(pos+1,lane).sub(at(pos-1,lane))
-  runner.position.copy(at(pos,lane))
-  runner.rotation.order='YXZ'
-  runner.rotation.y=Math.atan2(dir.x,dir.z)+f.heading*turn+(adjacent?f.yaw*(1-turn):0)
-  runner.rotation.x=-Math.atan2(dir.y,Math.hypot(dir.x,dir.z))
   rider.rotation.order='YXZ'
   rider.rotation.set(tilt,side*(1-stand)*Math.sin(drift*pi)*.47,bank-f.lean*(1-release))
-  rider.position.set(0,T.MathUtils.lerp(height,.897,mount),0)
-  rig.recover({stand,stride,swing,reach,mount,side,release,front,tilt,hard:f.hard,t,phase,age,lean:f.lean,tuck:f.tuck})
-  r.bike.rotation.y+=f.yaw
-  lean.rotation.set(0,0,f.roll)
-  lean.position.y=.135*Math.pow(Math.abs(Math.sin(f.roll)),3)
-  body.position.y=-.019;body.rotation.x=0
+  runner.rotation.order='YXZ'
+  if(phase===4){
+   // Use the same frame as the sprung body, including track gradient.
+   runner.quaternion.copy(r.bike.quaternion).multiply(rig.mount.quaternion)
+   runner.position.copy(r.bike.position).addScaledVector(V(0,1,0).applyQuaternion(runner.quaternion),-vxSeat.sag)
+   rig.mountBike(side,clamp(age/mountDuration,0,1))
+  }else{
+   const lifting=phase===3
+   const dir=at(f.s+1,f.x).sub(at(f.s-1,f.x))
+   const yaw=lifting?roadYaw+pi:Math.atan2(dir.x,dir.z)
+   const angle=Math.atan2(Math.sin(f.heading-yaw),Math.cos(f.heading-yaw))
+   const gait=phase===2?returnGait(f):lifting?liftGait(age,side,angle):null
+   const ready=lifting?smooth((age-.87)/(liftDuration-.87)):0
+   const reach=lifting?smooth((age-.17)/.35)*(1-ready):0
+   // Lower the hips over an extended support leg instead of pulling
+   // that boot off the road when the leg reaches full extension.
+   const drop=gait?.drop??(gait?.spread||0)**2
+   const height=T.MathUtils.lerp(f.y,.966-drop-.243*reach-.032*ready,stand)+.19*Math.sin(pi*stand)
+   const turn=phase===1?smooth(stand):phase===2?1:gait?.turn||0
+   runner.rotation.y=yaw+angle*turn
+   runner.rotation.x=-Math.atan2(dir.y,Math.hypot(dir.x,dir.z))
+   runner.position.copy(at(f.s,f.x))
+   if(phase===2&&f.origin){
+    runner.position.lerpVectors(f.origin,f.destination,f.run?gait.distance/f.run:1)
+   }else if(lifting){
+    runner.rotation.x=-r.bike.rotation.x
+    const aligned=new T.Euler(-runner.rotation.x,roadYaw,0,'YXZ')
+    runner.position.copy(r.bike.position).add(V(side*gait.offset,0,-vxSeat.z).applyEuler(aligned))
+   }
+   rider.position.set(0,height,0)
+   let grip
+   if(lifting){
+    // Transform the grip and tank from the rolling bike to the rider's
+    // hips. Keep one glove braced as the other takes the handlebar.
+    const target=p=>runner.worldToLocal(body.localToWorld(p)).sub(rider.position)
+    const transfer=smooth((age-.69)/.5)
+    grip={
+     tank:target(V(-side*.123*transfer,1.037,.044)),
+     bar:target(V(side*.31,1.148,.26).lerp(V(-side*.307,1.148,.26),transfer))
+    }
+   }
+   rig.recover({stand,gait,grip,reach,ready,height,side,release,t,phase,tuck:f.tuck})
+  }
   r.reflection.visible=false
   r.tail.material.opacity=.15
   r.patch.position.copy(runner.position);r.patch.position.y+=.037
+  if(phase===4)r.patch.position.add(V(rider.position.x,0,rider.position.z).applyQuaternion(runner.quaternion))
   r.patch.rotation.order='YXZ';r.patch.rotation.y=runner.rotation.y
   r.patch.scale.set(.82,.83+1.3*(1-stand),1)
   r.patch.visible=runner.visible
@@ -15012,11 +15140,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   // Catch up along the road even at high speed without an abrupt camera cut.
   eye.addScaledVector(at(me.s+.1).sub(at(me.s)),me.v*.65)
   if(f.phase===4){
-   const u=smooth(f.age/.86)
+   const u=smooth(f.age/mountDuration)
    eye.lerp(camera.position,u);focus.lerp(camera.getWorldDirection(V()).multiplyScalar(4).add(camera.position),u)
   }
   crashEye.lerp(eye,alpha);crashAim.lerp(focus,alpha)
-  const u=f.phase===4?smooth(f.age/.86):0
+  const u=f.phase===4?smooth(f.age/mountDuration):0
   camera.position.copy(crashEye).lerp(eye,u)
   camera.lookAt(crashAim.clone().lerp(focus,u))
   camera.fov=blend(camera.fov,portrait?62:49,8*(1-u),dt)

@@ -16,7 +16,7 @@ const root=path.resolve(__dirname,'../../web')
    const body=fs.readFileSync(file,'utf8')
     .replaceAll('raf=requestAnimationFrame(frame)','window.drawRace=()=>frame(last+16)')
     .replace("if(!ctx||!enabled())return","if(!ctx||!enabled())return;(window.cues??=[]).push([type,from,to]);if(from===3400)window.cranked=true")
-    .replace('const route=new Path2D()',`window.cues=[];window.race={begin,pace,scene,at,nodes,get reveal(){return reveal},get motor(){return audio.ctx?.state},get quality(){return quality},get ghost(){return ghost?.bike.visible},get cockpit(){return cockpit.visible},get podium(){return ceremony?.visible},get model(){return model},get stats(){return stats},bend,keys,track,length,get me(){return me},racers,step(n){while(n-->0)tick(1/120)},get status(){return state},get lap(){return lap},get view(){return view},get disposed(){return disposed}};const route=new Path2D()`)
+    .replace('const route=new Path2D()',`window.cues=[];window.race={begin,pace,drive,limits,scene,at,nodes,get reveal(){return reveal},get motor(){return audio.ctx?.state},get quality(){return quality},get ghost(){return ghost?.bike.visible},get cockpit(){return cockpit.visible},get podium(){return ceremony?.visible},get model(){return model},get stats(){return stats},bend,keys,track,length,get me(){return me},racers,step(n){while(n-->0)tick(1/120)},get status(){return state},get lap(){return lap},get view(){return view},get disposed(){return disposed}};const route=new Path2D()`)
    return route.fulfill({body,contentType:'text/html'})
   })
   await page.goto('http://game.test/#velocity-x')
@@ -386,16 +386,79 @@ const root=path.resolve(__dirname,'../../web')
    drawRace()
    return pass&&clear&&!racers[1].falls
   }),'AI chooses a clear side and passes')
+  // Steer twice into a bend, then steer against it. A correction should
+  // unload the tyres, and letting go should stop lateral travel promptly.
+  const handling=await page.evaluate(()=>{
+   const {me,keys,limits,length,bend,drive}=race
+   const speed=31
+   const i=limits.findIndex((_,i)=>Math.abs(bend(i*length/limits.length))*speed**2>12)
+   const start=i*length/limits.length
+   return [true,false].map(inside=>{
+    race.begin(false);race.step(520)
+    Object.assign(me,{x:0,dx:0,v:speed,s:start,gear:3,grace:5})
+    const key=inside===(bend(start)<0)?'left':'right'
+    keys.add('gas');keys.add(key)
+    let peak=0
+    for(let tick=0;tick<144;tick++){
+     if(tick===36||tick===96)keys.delete(key)
+     if(tick===60)keys.add(key)
+     drive(me,1/120)
+     peak=Math.max(peak,me.slip)
+    }
+    keys.clear()
+    return {peak,drift:Math.abs(me.dx),travel:Math.abs(me.x)}
+   })
+  })
+  assert.ok(handling[0].peak<.32&&handling[1].peak<handling[0].peak,JSON.stringify(handling))
+  assert.ok(handling.every(h=>h.drift<.6&&h.travel>.8),JSON.stringify(handling))
+  // Sample both mirrored swings in motorcycle coordinates. The crossing
+  // ankle has to clear the pillion, then both boots must meet the pegs.
+  const clearance=await page.evaluate(()=>{
+   const {rig}=race.me
+   const foot=s=>rig.bones[s>0?'L_Foot':'R_Foot'].goal
+   return [-1,1].map(side=>{
+    let height=Infinity,crossed=false
+    for(let i=0;i<=120;i++){
+     rig.mountBike(side,i/120)
+     const boot=foot(side)
+     if(Math.abs(boot.x)<.2){
+      crossed=true
+      height=Math.min(height,boot.y)
+     }
+    }
+    const feet=[foot(1).clone(),foot(-1).clone()]
+    rig.pose(0,0,0,0)
+    const seated=feet.every((p,i)=>Math.abs(p.x)>.24&&Math.abs(p.y-.48)<.002&&p.distanceTo(foot(i?-1:1))<.002)
+    return crossed&&height>1.13&&seated
+   })
+  })
+  assert.deepEqual(clearance,[true,true])
   const turn=await page.evaluate(()=>{
    const {me,keys}=race
    race.begin(false);race.step(515)
    Object.assign(me,{s:37,x:7.349,dx:3.6,v:10})
    keys.add('right');race.step(1);keys.clear();drawRace()
    const side=me.fall?.side
-   race.step(565);drawRace()
-   return [side,me.falls,me.fall===null,me.v>0]
+   let last,steps=0,planted=true
+   // Allow time for both the lift and the leg swing, with a hard timeout.
+   for(let i=0;i<200&&me.fall;i++){
+    race.step(4)
+    if(me.fall?.phase!==2)continue
+    drawRace()
+    if(me.fall?.phase!==2)continue
+    const feet=['L_Foot','R_Foot'].map(key=>me.rig.bones[key].joint.getWorldPosition(new THREE.Vector3()))
+    if(last){
+     steps++
+     const travel=feet.map((point,j)=>point.distanceTo(last[j]))
+     const ground=feet.map(point=>me.runner.worldToLocal(point.clone()).y)
+     if(Math.min(...travel)>.018||Math.abs(Math.min(...ground)-.108)>.006)planted=false
+    }
+    last=feet
+   }
+   race.step(15);drawRace()
+   return [side,me.falls,me.fall===null,me.v>0,steps>6&&planted]
   })
-  assert.deepEqual(turn,[-1,1,true,true])
+  assert.deepEqual(turn,[-1,1,true,true,true])
   // Standard browser gamepad mapping. Test analogue pressure and edge events.
   assert.ok(await page.evaluate(()=>{
    const buttons=Array.from({length:17},()=>({value:0}))
@@ -409,11 +472,19 @@ const root=path.resolve(__dirname,'../../web')
    const steering=me.steer<-.4&&me.throttle===.68&&race.view===(view+1)%4
    buttons[3].value=buttons[7].value=0;buttons[6].value=1
    drawRace();race.step(43);drawRace()
-   const weight=me.frontTravel<me.travel&&me.load>.5&&me.dive<me.squat&&me.slip>0&&me.roll>0
+   const weight=me.load>.5&&me.dive<me.squat&&me.roll>0
+   const stable=me.frontTravel===me.travel&&me.slip<.01
+   // The mild bend now holds traction. Brake into a tighter left at speed
+   // to exercise front wheel lock and ABS on the same controller.
+   const {limits,length,bend}=race
+   const tight=limits.findIndex((_,i)=>bend(i*length/limits.length)<-.013)
+   Object.assign(me,{s:tight*length/limits.length,x:1,v:28})
+   race.step(36)
+   const lock=tight>=0&&me.frontTravel<me.travel&&me.slip>0
    buttons[9].value=1;drawRace()
    const paused=race.status==='pause'
    delete navigator.getGamepads
-   return steering&&weight&&paused
+   return steering&&weight&&stable&&lock&&paused
   }))
   await tap('restart')
   await page.evaluate(()=>{race.step(520);drawRace()})
