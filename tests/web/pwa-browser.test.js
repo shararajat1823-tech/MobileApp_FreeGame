@@ -75,6 +75,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   assert(cacheURLs.includes(base+'/climb-podium.webp'));
   // Both large files should be requested by the first race, never by the hub.
   assert(!cacheURLs.includes(base+'/three-160.min.js'));
+  for(const asset of ['vx-horizon.webp','vx-forest.webp'])assert(!cacheURLs.includes(base+'/'+asset));
   const modelURL=base+'/velocity-glb.js';
   const revision=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'velocity-glb.js'))).digest('hex').slice(0,12);
   assert(!cacheURLs.some(url=>url.startsWith(modelURL)));
@@ -97,6 +98,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
    await page.waitForFunction(()=>!document.querySelector('main .list')&&document.querySelector('main')?.innerText.trim().length>3);
    if(slug==='velocity-x'){
     await page.locator('#vx .vx-go').tap();
+    assert(await page.evaluate(()=>vxSkyline?.naturalWidth>0&&vxForest?.naturalWidth>0));
     await page.locator('#vx .vx-world').waitFor();
     await page.waitForFunction(()=>Number(document.querySelector('#vx .vx-meter span')?.textContent)>5);
    }

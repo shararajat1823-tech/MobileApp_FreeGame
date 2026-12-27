@@ -84,7 +84,7 @@ self.addEventListener('fetch', event => {
   url.hash = '';
   if (url.pathname.endsWith('/index.html')) url.pathname = url.pathname.slice(0,-'index.html'.length);
   // Load the 3D engine on demand. Subsequent races work offline.
-  if (['three-160.min.js','velocity-glb.js'].some(asset => url.href === new URL(asset, scope).href)) {
+  if (['three-160.min.js','velocity-glb.js','vx-horizon.webp','vx-forest.webp'].some(asset => url.href === new URL(asset, scope).href)) {
     // An open tab from the preceding release can request the old model
     // after activation. Keep it separate from the current pack.
     if (url.pathname.endsWith('/velocity-glb.js') && /^[a-f0-9]{12}$/.test(requestedRevision)) {
