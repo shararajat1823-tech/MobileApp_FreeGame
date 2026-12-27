@@ -2813,6 +2813,54 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 #friends.vx-room .begin:disabled{opacity:.52}
 @media(max-height:400px){#vx .vx-order div{padding:2px 6px}#vx .vx-panel.vx-result{gap:4px;padding-top:36px}}
 
+#vx .vx-links{position:absolute;right:3%;bottom:max(4vh,env(safe-area-inset-bottom));display:flex;gap:7px}
+#vx .vx-links button{font-size:12px;background:#07182ae3;color:#b5f4ff}
+#vx .vx-book{display:block;overflow:auto;touch-action:pan-y;padding:60px 5% 25px;background:linear-gradient(130deg,#040d21e8,#122844bd);backdrop-filter:blur(9px)}
+#vx .vx-sheet{display:grid;gap:14px;width:min(650px,100%);margin:auto;padding:18px;background:linear-gradient(115deg,#0a192ff7,#0c2240ed);border:1px solid #456380;border-radius:15px;touch-action:pan-y}
+#vx .vx-top,#vx .vx-daily,#vx .vx-pickers{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#vx .vx-sheet h2{font-size:clamp(18px,4vw,31px)}
+#vx .vx-sheet p{max-width:100%;font-size:13px;margin:0}
+#vx .vx-prefs,#vx .vx-awards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#vx .vx-sheet button{font-size:13px;touch-action:pan-y}
+#vx .vx-prefs button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:6px}
+#vx .vx-prefs b{color:#64faff}
+#vx .vx-sheet progress{width:100%;accent-color:#2af3ed;height:8px}
+#vx .vx-awards div,#vx .vx-daily{padding:12px;border:1px solid #40607a;border-radius:9px;background:#102b48}
+#vx .vx-daily{border-color:#ff8836;background:linear-gradient(110deg,#44281b,#16223e)}
+#vx .gold,#vx .vx-rank strong{color:#ffc365}
+#vx .vx-pickers select{width:49%;background:#152f51;color:white;border:1px solid #74afc6;padding:9px 5px;border-radius:7px;font:600 14px system-ui}
+#vx .vx-rank{display:grid;grid-template-columns:.55fr 1.2fr 1fr 1fr;border-bottom:1px solid #497399;padding-bottom:8px;font:600 clamp(11px,2vw,16px) system-ui;font-variant-numeric:tabular-nums}
+#vx .vx-split{position:absolute;top:calc(61px + env(safe-area-inset-top));left:6%;padding:6px 11px;background:#03152cd9;font-size:14px;border-radius:7px}
+#vx .vx-finish{justify-content:safe center;overflow:auto;background:linear-gradient(90deg,#020818fa,#031127bf 34%,transparent 65%);touch-action:pan-y}
+#vx .vx-finish p{max-width:40vw;margin:0}
+#vx .vx-finish .vx-options{flex-wrap:wrap}
+#vx .vx-finish .vx-options button{touch-action:pan-y}
+#vx .vx-finish .vx-order{gap:2px}
+#vx .vx-finish .vx-order div{padding:2px 6px}
+#vx .vx-finish .vx-earned{color:#ffd787}
+#vx .vx-finish h1{font-size:min(6.5vw,13vh)}
+#vx .vx-cockpit .vx-meter{border-radius:75px 75px 18px 18px;border:2px solid #4587ae;background:linear-gradient(#061628,#000b18);box-shadow:0 0 0 5px #0b1426}
+@media(orientation:portrait){
+ #vx .vx-panel.vx-home{gap:7px}
+ #vx .vx-links{position:static;display:grid;grid-template-columns:1fr 1.3fr 1fr;width:100%}
+ #vx .vx-links button{padding:5px 3px;font-size:11px}
+ #vx .vx-finish{justify-content:safe flex-end;background:linear-gradient(transparent 40%,#041021d9 62%,#000916);padding:64px 5vw max(4vh,env(safe-area-inset-bottom));gap:7px}
+ #vx .vx-finish h1{font-size:10vw}
+ #vx .vx-finish p{max-width:90vw}
+ #vx .vx-sheet{padding:12px}
+ #vx .vx-prefs{grid-template-columns:1fr}
+ #vx .vx-awards div{padding:8px}
+ #vx .vx-sheet button{font-size:11px}
+ #vx .vx-book{padding:65px 3vw 16px}
+}
+@media(max-height:430px) and (orientation:landscape){
+ #vx .vx-book{padding:12px 6vw 15px 65px}
+ #vx .vx-links{gap:5px}
+ #vx .vx-links button{padding:5px 7px;font-size:10px}
+ #vx .vx-finish{padding:45px 5vw 8px;gap:5px}
+ #vx .vx-finish .vx-order{font-size:10px}
+ #vx .vx-finish small{font-size:10px}
+}
 </style><link rel="stylesheet" href="./arcade.css"></head><body>
 <div id="gwp-launch"><strong>Game<span>WePlay</span></strong><div role="status">Opening games…</div><button onclick="location.reload()">Retry</button></div>
 <button type="button" id="game-back" class="gwp-back" aria-label="Back to games" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -11435,7 +11483,7 @@ function vxSession(){
    &&Number.isInteger(data.stage)&&data.stage>=0&&data.stage<=10&&vxTracks[data.cup]
    &&Number.isFinite(data.cash)&&Array.isArray(data.points)&&data.points.length===4&&data.mods&&data.best)save=data
  }catch{}
- return {save,mode:0,track:0,model:save.model,page:'home',diff:1,sound:true,auto:true,view:0,
+ return {save,mode:0,track:0,model:save.model,page:'home',diff:1,sound:save.settings?.sound??true,auto:save.settings?.auto??true,view:save.settings?.view??0,
   persist(){try{localStorage.setItem(key,JSON.stringify(save))}catch{this.unsaved=true}}}
 }
 function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})){
@@ -11446,6 +11494,103 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  const stats=mods.levels.map((n,i)=>spec[i+2]+n*2)
  const solo=mode===2,laps=solo?1:3
  const cost=model*450+750,owned=save.owned.includes(model)
+ // Extend existing garage saves without replacing purchases or championship progress.
+ const career=save.rider??={xp:0,starts:0,wins:0,podiums:0,top:0,cups:0,clean:0,badges:[],boards:{}}
+ const settings=save.settings??={units:0,render:0,calm:false,ghost:true}
+ const speedText=v=>Math.round(v*(settings.units?2.23694:3.6))
+ const units=()=>settings.units?'MPH':'KM/H'
+ const badges=[
+  ['First flag','Finish a race',()=>career.starts],
+  ['Front runner','Win a race',()=>career.wins],
+  ['Precision','Finish without hitting a barrier',()=>career.clean],
+  ['Full throttle','Reach 250 km/h',()=>career.top>=250],
+  ['Collector','Own five motorcycles',()=>save.owned.length>=5],
+  ['World tour','Clear all ten career circuits',()=>save.stage===10],
+  ['Cup champion','Win a championship',()=>career.cups],
+  ['Veteran','Finish 25 events',()=>career.starts>=25]
+ ]
+ const day=()=>Math.floor(Date.now()/86400000)
+ const dailyTrack=()=>day()%vxTracks.length
+ let peak=0,impacts=0,earnedXP=0,bonus=0,earned=[],eventDay=0
+ const level=()=>1+Math.floor(career.xp/500)
+ function recordFinish(){
+  career.starts++
+  if(!solo&&place===1)career.wins++
+  if(!solo&&place<=3)career.podiums++
+  if(!net&&!impacts)career.clean++
+  if(cupRank===1)career.cups++
+  career.top=Math.max(career.top,Math.round(peak*3.6))
+  earnedXP=75+(solo?newBest?100:25:(racers.length-place)*35)
+  career.xp+=earnedXP
+  earned=badges.filter(([name,,done])=>!career.badges.includes(name)&&done()).map(b=>b[0])
+  career.badges.push(...earned)
+  bonus=0
+  if(mode===0&&eventDay===day()&&track===dailyTrack()&&place<=2&&career.daily!==eventDay){
+   career.daily=eventDay;bonus=800
+  }
+  award+=bonus+earned.length*250
+  if(!net){
+   const board=career.boards[recordKey]??=[]
+   board.push({time:elapsed,lap:best,bike:model,place,diff})
+   board.sort((a,b)=>a.time-b.time)
+   if(board.length>5)board.length=5
+  }
+  save.cash+=award;session.persist()
+ }
+ function saveControls(){
+  Object.assign(settings,{view,sound,auto})
+  session.persist()
+ }
+ function preferences(){
+  panel.className='vx-panel vx-book'
+  const tally=(n,label)=>n+' '+label+(n===1?'':'s')
+  const name=session.page
+  const records=name==='records',progress=name==='progress'
+  let content=''
+  if(records){
+   const m=session.filter??0,i=session.circuit??track
+   const key=i+'-'+m,board=career.boards[key]||[]
+   const options=(values,selected)=>values.map((v,j)=>`<option value="${j}" ${j===selected?'selected':''}>${v}</option>`).join('')
+   content=`<div class="vx-pickers"><select aria-label="Circuit">${options(vxTracks.map(t=>t[0]),i)}</select><select aria-label="Race type">${options(modes,m)}</select></div>
+    <p>On this device · Personal best ${save.best[key]?clock(save.best[key]):'—'}</p>
+    <div class="vx-rank"><b>Rank</b><b>Bike</b><b>Lap</b><b>Race</b></div>
+    ${board.map((r,j)=>`<div class="vx-rank"><b>${j+1}</b><span>${vxBikes[r.bike][0]}</span><span>${clock(r.lap)}</span><strong>${clock(r.time)}</strong></div>`).join('')||'<p>Finish this event to set a time.</p>'}`
+  }else if(progress){
+   content=`<small>Level ${level()} · ${career.xp%500} / 500 XP</small>
+    <progress value="${career.xp%500}" max="500"></progress>
+    <p>${tally(career.starts,'race')} · ${tally(career.wins,'win')} · ${tally(career.podiums,'podium')} · ${speedText(career.top/3.6)} ${units()}</p>
+    <div class="vx-daily"><div><small>Daily challenge · 800 CR</small><p>Top two at ${vxTracks[dailyTrack()][0]} · Resets at midnight UTC</p></div>${menuBtn('daily',career.daily===day()?'Claimed':'Race','',career.daily===day())}</div>
+    <small>Achievements · ${career.badges.length} / ${badges.length} · 250 CR each</small>
+    <div class="vx-awards">${badges.map(([title,goal])=>`<div class="${career.badges.includes(title)?'gold':''}"><b>${career.badges.includes(title)?'✓ ':''}${title}</b><p>${goal}</p></div>`).join('')}</div>`
+  }else{
+   const setting=(cmd,label,value)=>menuBtn(cmd,label+'<b>'+value+'</b>')
+   content=`<div class="vx-prefs">${setting('sound','Audio',sound?'On':'Off')}${setting('auto','Throttle',auto?'Auto':'Manual')}
+    ${setting('camera','Camera',['Chase','Close','Cockpit'][view])}${setting('units','Speed',units())}
+    ${setting('render','Graphics',['Auto','Battery','High'][settings.render])}${setting('calm','Reduce motion',settings.calm?'On':'Off')}
+    ${setting('ghost','Trial ghost',settings.ghost?'On':'Off')}</div>
+    <p>Steer with A / D or the arrows. W accelerates, Space brakes, Shift boosts and C changes camera. Private races use auto throttle.</p>`
+  }
+  panel.innerHTML=`<div class="vx-sheet"><div class="vx-top">${menuBtn('back','❮ Menu')}<h2>${records?'Leaderboard':progress?'Rider profile':'Settings'}</h2></div>${content}${session.unsaved?'<p>Storage unavailable. Changes last for this session.</p>':''}</div>`
+  if(records){
+   const [circuit,filter]=panel.querySelectorAll('select')
+   circuit.onchange=()=>{session.circuit=Number(circuit.value);preferences()}
+   filter.onchange=()=>{session.filter=Number(filter.value);preferences()}
+  }
+  panel.onclick=e=>{
+   const cmd=e.target.closest('button')?.dataset.vx
+   if(!cmd)return
+   if(cmd==='back')return rebuild({page:'home'})
+   if(cmd==='daily')return rebuild({mode:0,track:dailyTrack(),page:'tracks'})
+   if(cmd==='auto')auto=!auto
+   if(cmd==='sound')sound=!sound
+   if(cmd==='camera')view=(view+1)%3
+   if(cmd==='units')settings.units=1-settings.units
+   if(cmd==='render')settings.render=(settings.render+1)%3
+   if(cmd==='calm'||cmd==='ghost')settings[cmd]=!settings[cmd]
+   saveControls()
+   preferences()
+  }
+ }
  const recordKey=track+'-'+mode
  let award=0,newBest=false,cupRank=0
  function rebuild(options){
@@ -11466,7 +11611,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  root.prepend(renderer.domElement)
  const panel=find('.vx-panel'),hud=find('.vx-hud'),map=find('.vx-map').getContext('2d'),counter=find('.vx-count'),bar=find('.vx-bar b'),speed=find('.vx-meter span'),gear=find('.vx-meter em'),rpm=find('.vx-meter i'),fuel=find('.vx-meter i:last-child')
  const V=(...args)=>new T.Vector3(...args),clamp=T.MathUtils.clamp,pi=Math.PI
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const reduced=settings.calm||matchMedia('(prefers-reduced-motion: reduce)').matches
  let seed=5309
  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
  function texture(w,h,draw){
@@ -11801,6 +11946,148 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   return {bike,body,lean,wheels,rider,jets,id,color,tail,flame,reflection}
  }
  const racers=(net?teamColors.slice(0,net.names.length):solo?[mods.paint]:[mods.paint,0x19cbff,0xff203e,0xffd021]).map(buildBike),me=racers[net?.seat??0]
+ // A distance-indexed trace keeps the ghost small even if a rider stops.
+ const traces=save.traces??={}
+ let trace=[],reference=null,ghost=null
+ const split=document.createElement('div')
+ split.className='vx-split';hud.append(split)
+ function startTrace(){
+  trace=[];reference=null;split.hidden=true
+  if(ghost)ghost.bike.visible=false
+  if(!solo)return
+  const last=traces[track]
+  if(!settings.ghost||!Array.isArray(last)||last.length<Math.floor(length/5)*3)return
+  reference=last
+  if(!ghost){
+   ghost=buildBike(0x5ffaff,1)
+   const shell=new T.MeshBasicMaterial({color:0x45edff,transparent:true,opacity:.27,depthWrite:false})
+   ghost.bike.traverse(o=>{if(o.isMesh)o.material=shell;if(o.isSprite)o.visible=false})
+   ghost.reflection.visible=false
+  }
+  split.hidden=false
+ }
+ function drawTrace(){
+  if(!reference||!ghost)return
+  const last=reference.length-3,t=elapsed*1000
+  let i=0
+  while(i<last&&reference[i+3]<t)i+=3
+  const f=i===last?0:clamp((t-reference[i])/(reference[i+3]-reference[i]),0,1)
+  const s=(i/3+f)*5,x=T.MathUtils.lerp(reference[i+1],reference[Math.min(last,i+3)+1],f)/100
+  const {bike,lean,wheels}=ghost,dir=at(s+2,x).sub(at(s-2,x))
+  bike.visible=t<reference[last]&&elapsed>.4
+  bike.position.copy(at(s,x));bike.rotation.order='YXZ'
+  bike.rotation.y=Math.atan2(-dir.x,-dir.z);bike.rotation.x=Math.atan2(dir.y,Math.hypot(dir.x,dir.z))
+  lean.rotation.z=reference[i+2]/100
+  for(const wheel of wheels)wheel.rotation.x=-s/.356
+  const k=Math.min(last,Math.max(0,trace.length-3))
+  const gap=((trace[k]||0)-reference[k])/1000
+  split.textContent='Ghost  '+(gap>0?'+':'')+gap.toFixed(2)+' s'
+  split.style.color=gap>0?'#ff9c63':'#5afcd8'
+ }
+ // The cockpit follows the lens. The horizon still banks with the rider.
+ const cockpit=new T.Group()
+ camera.add(cockpit);scene.add(camera)
+ for(const k of [-1,1]){
+  rod(cockpit,metal,V(0,-.35,-.67),V(k*.43,-.26,-.58),.028)
+  rod(cockpit,carbon,V(k*.28,-.27,-.59),V(k*.52,-.26,-.58),.047)
+  part(cockpit,sphere,rubber,k*.37,-.25,-.57,.081,.065,.09)
+  part(cockpit,sphere,mods.paint,k*.37,-.216,-.59,.058,.037,.056)
+  rod(cockpit,carbon,V(k*.38,-.23,-.61),V(k*.51,-.084,-.77),.014)
+  part(cockpit,sphere,carbon,k*.54,-.075,-.76,.113,.057,.035).rotation.z=k*.22
+  part(cockpit,sphere,0x5893be,k*.54,-.075,-.745,.098,.045,.03).rotation.z=k*.22
+ }
+ part(cockpit,sphere,carbon,0,-.37,-.72,.36,.15,.17)
+ part(cockpit,sphere,mods.paint,0,-.375,-.70,.33,.135,.14)
+ cockpit.visible=false
+ // Assemble the podium only after a finish. All meshes are reused on retry.
+ let ceremony,champion,confetti,burst,finishTime=0
+ function celebrate(){
+  finishTime=time
+  if(ghost)ghost.bike.visible=false
+  if(!ceremony){
+   ceremony=new T.Group();scene.add(ceremony)
+   ceremony.position.copy(at(38,0,.08))
+   const dir=at(40).sub(at(38))
+   ceremony.rotation.y=Math.atan2(-dir.x,-dir.z)
+   const gold=0xffb524
+   for(const [i,x,h,color] of [[2,-1.85,.66,0xbddeff],[1,0,1.05,gold],[3,1.85,.45,0xff8052]]){
+    if(i>racers.filter(r=>!r.out).length)continue
+    part(ceremony,cube,carbon,x,h/2,0,1.78,h,1.5)
+    part(ceremony,cube,basic(color),x,h,0,1.8,.045,1.52)
+    const number=texture(128,128,c=>{
+     c.fillStyle='#'+color.toString(16);c.font='italic 900 110px Arial';c.textAlign='center';c.fillText(i,62,104)
+    })
+    const face=basic(0xffffff,number);face.transparent=true
+    part(ceremony,new T.PlaneGeometry(),face,x,h*.49,.765,h*.88,h*.88,1)
+    const suit=rankColors[i-1]
+    part(ceremony,sphere,carbon,x,h+.81,0,.253,.189,.173)
+    for(const k of [-1,1]){
+     rod(ceremony,carbon,V(x+k*.15,h+.08,0),V(x+k*.1,h+.84,0),.116)
+     part(ceremony,sphere,suit,x+k*.13,h+.47,.088,.102,.105,.05)
+     part(ceremony,sphere,rubber,x+k*.13,h+.49,.118,.076,.075,.039)
+     rod(ceremony,suit,V(x+k*.175,h+.84,.12),V(x+k*.249,h+1.22,.095),.036)
+     part(ceremony,sphere,suit,x+k*.28,h+1.31,0,.121,.122,.126)
+     part(ceremony,sphere,rubber,x+k*(i===1?.17:.32),h+(i===1?1.98:.8),.1,.093,.093,.095)
+     part(ceremony,sphere,rubber,x+k*.15,h+.08,.06,.12,.095,.2)
+     rod(ceremony,suit,V(x+k*.24,h+1.31,0),V(x+k*.42,h+(i===1?1.63:1.06),0),.093)
+     rod(ceremony,carbon,V(x+k*.42,h+(i===1?1.63:1.06),0),V(x+k*(i===1?.17:.32),h+(i===1?1.98:.8),.1),.08)
+    }
+    part(ceremony,sphere,carbon,x,h+1.08,0,.305,.45,.18)
+    part(ceremony,sphere,suit,x,h+1.24,.05,.33,.245,.15)
+    part(ceremony,sphere,rubber,x,h+1.65,0,.234,.255,.23)
+    part(ceremony,sphere,suit,x,h+1.78,.009,.219,.142,.213)
+    part(ceremony,sphere,0x216898,x,h+1.67,.104,.228,.107,.165)
+   }
+   champion=new T.Group();ceremony.add(champion)
+   part(champion,tube,gold,0,.17,0,.054,.35,.054)
+   part(champion,tube,carbon,0,0,0,.18,.085,.18)
+   part(champion,new T.CylinderGeometry(.255,.088,.345,24),gold,0,.4,0,1,1,1)
+   for(const k of [-1,1])part(champion,ring,gold,k*.217,.42,0,.57,.7,.9)
+   // Ballistic sparks on a single draw call. Store each burst in podium space.
+   const count=384
+   const positions=new T.BufferAttribute(new Float32Array(count*3),3)
+   const colors=new T.BufferAttribute(new Float32Array(count*3),3)
+   const fireworks=new T.BufferGeometry()
+   fireworks.setAttribute('position',positions);fireworks.setAttribute('color',colors)
+   const sparks=new T.Points(fireworks,new T.PointsMaterial({size:.062,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))
+   sparks.frustumCulled=false;sparks.visible=!reduced;ceremony.add(sparks)
+   const vectors=Array.from({length:count},(_,i)=>{
+    const a=rand()*2*pi,s=1+rand()*1.9
+    return [Math.cos(a)*s,Math.sin(a)*s,rand()*2-1]
+   })
+   burst=t=>{
+    if(reduced)return
+    for(let i=0;i<count;i++){
+     const group=Math.floor(i/96),age=(t+group*.47)%1.9
+     const [dx,dy,dz]=vectors[i],x=[-2.9,2.4,-.7,4][group],light=Math.max(0,1-age*.75)
+     positions.setXYZ(i,x+dx*age,3.7+(group%2)*.6+dy*age-1.15*age*age,-3+dz*age)
+     colors.setXYZ(i,group%2?light:.1*light,light*.72,group%2?.2*light:light)
+    }
+    positions.needsUpdate=colors.needsUpdate=true
+   }
+   const paper=new T.PlaneGeometry(.05,.1)
+   confetti=Array.from({length:120},(_,i)=>part(ceremony,paper,basic([gold,0x09dfff,0xff5819][i%3]),rand()*7-3.5,rand()*5,rand()*3-1,1,1,1))
+  }
+  ceremony.visible=true
+ }
+ let rankColors=[]
+ function podium(){
+  const t=time-finishTime
+  const a=reduced?0:.11*Math.sin(t*.9)
+  const zoom=reduced?0:1.5*Math.exp(-t*2)
+  camera.fov=portrait?60:40
+  const d=portrait?6.1/camera.aspect:Math.max(7.6,15/camera.aspect)
+  camera.position.copy(at(38-d-zoom,a*5,2.65))
+  camera.lookAt(at(38,portrait?0:-d*camera.aspect*.14,portrait?1.9-d*.145:1.78))
+  champion.position.set(0,3.03+(reduced?0:.045*Math.sin(t*3)),.1)
+  champion.rotation.y=a*5
+  burst(t)
+  confetti.forEach((p,i)=>{
+   p.visible=!reduced
+   p.position.y=5-(i*.719+t*(.94+i%5*.18))%5
+   p.rotation.set(i+t*4,i+t*2,t+i)
+  })
+ }
  const keys=new Set(),held=new Map(),down=k=>keys.has(k)||[...held.values()].includes(k)
  const code={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',Space:'brake',ShiftLeft:'boost',ShiftRight:'boost'}
  const clock=t=>Math.floor(Math.round(t*100)/6000)+':'+(Math.round(t*100)%6000/100).toFixed(2).padStart(5,'0')
@@ -11856,7 +12143,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     save.cup=0;save.points=[0,0,0,0]
    }
   }
-  save.cash+=award;session.persist()
+  if(solo&&newBest)traces[track]=trace.slice()
+  recordFinish()
+  rankColors=(solo?[me]:[...racers].sort((a,b)=>(a.finished||Infinity)-(b.finished||Infinity)||b.s-a.s)).map(r=>r.color)
+  celebrate()
  }
  function show(){
   clearKeys()
@@ -11867,6 +12157,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   hud.hidden=true;panel.hidden=false
   panel.className='vx-panel '+(garage?'vx-shop':select?'vx-select':home?'vx-home':'vx-result')
   workshop.visible=garage
+  if(home&&['progress','records','settings'].includes(session.page))return preferences()
   const wallet=`<small class="vx-wallet">${session.unsaved?'Session only · ':''}◆ ${save.cash.toLocaleString('en-US')} CR</small>`
   const nav=`<div class="vx-nav">${menuBtn('home','❮ Menu')}${wallet}</div>`
   const options=`<div class="vx-options">${menuBtn('auto',auto?'Auto gas':'Manual · W','vx-auto')}${menuBtn('level',['Rookie','Sport','Expert'][diff],'vx-level',paused||mode===1)}${menuBtn('sound',sound?'Sound on':'Muted','vx-sound')}</div>`
@@ -11926,12 +12217,14 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   }else if(home){
    panel.innerHTML=`${wallet}<h1>VELOCITY <em>X</em></h1><small>${spec[0]} &nbsp; / &nbsp; ${title}</small>
     <div class="vx-modes">${modes.map((m,i)=>menuBtn('mode'+i,m,i===mode?'chosen':'')).join('')}${menuBtn('garage','Garage')}${friendsAvailable()?menuBtn('online','Play with friends'):menuBtn('tracks','Tracks')}</div>
-    ${options}<p>${controls}</p>${action('Start race')}`
+    ${options}<p>${controls}</p>${action('Start race')}<div class="vx-links">${menuBtn('progress','Level '+level())}${menuBtn('records','Leaderboard')}${menuBtn('settings','Settings')}</div>`
   }else{
+   if(done)panel.classList.add('vx-finish')
    const next=mode===3?!cupRank:mode===1&&place<=2&&track<9
    const result=solo?(newBest?'RECORD':'FINISH'):cupRank?'CUP · P'+cupRank:place===1?'VICTORY':'P'+place
    panel.innerHTML=headings+`<h1>${paused?'PAUSED':result}</h1>
     <p>${paused?controls:'Race '+clock(elapsed)+' · Best lap '+clock(best)+'<br>Personal best '+record+' · +'+award+' CR'}</p>
+    ${done?`<p class="vx-earned">+${earnedXP} XP · ${speedText(peak)} ${units()} peak${bonus?' · Daily +800 CR':''}${earned.length?'<br>Unlocked · '+earned.join(' · '):''}</p>`:''}
     ${paused?options:`<small>${mode===3&&!cupRank?'P'+rank()+' · '+save.points[0]+' points':mode===1?'Career · '+save.stage+'/10 cleared':spec[0]}</small>`}
     <div class="vx-options">${action(paused?'Resume':next?'Next race':cupRank?'New cup':'Race again',next||cupRank?'next':'go')}
     ${paused?menuBtn('restart','Restart','vx-restart'):''}${menuBtn('home','Menu')}</div>`
@@ -11940,6 +12233,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    const b=e.target.closest('[data-vx]');if(!b||b.disabled)return
    const cmd=b.dataset.vx
    if(cmd==='home')return rebuild({page:'home',mode:0,track})
+   if(['records','progress','settings'].includes(cmd)){session.page=cmd;show();return}
    if(cmd==='online')return friends()
    if(cmd==='garage')return rebuild({page:'garage',tab:'Bikes'})
    if(cmd==='go'||cmd==='restart')return begin(paused&&cmd==='go')
@@ -11947,6 +12241,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    if(cmd==='auto')auto=!auto
    if(cmd==='sound')sound=!sound
    if(cmd==='level')diff=(diff+1)%3
+   if(cmd==='auto'||cmd==='sound')saveControls()
    if(cmd.startsWith('mode')||cmd.startsWith('map')||cmd==='next'){
     const m=cmd.startsWith('mode')?Number(cmd.slice(4)):mode
     const i=cmd.startsWith('map')?Number(cmd.slice(3)):m===3?save.cup:m===1?Math.min(save.stage,9):track
@@ -11957,7 +12252,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  }
  function begin(resume){
   motorOn()
-  if(!resume){resetGrid();gameAnalytics.start(false);beep(480)}
+  if(!resume){
+   eventDay=day();peak=impacts=0;resetGrid();startTrace()
+   if(ceremony)ceremony.visible=false
+   gameAnalytics.start(false);beep(480)
+  }
   state=count>0?'count':'race'
   panel.hidden=true;hud.hidden=false;last=performance.now();acc=0
  }
@@ -11965,7 +12264,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(net){clearKeys();return}
   if(state==='race'||state==='count'){state='pause';gain?.gain.setTargetAtTime(0,ctx.currentTime,.03);show()}
  }
- function cycle(){view=(view+1)%3}
+ function cycle(){view=(view+1)%3;saveControls()}
  find('.vx-bar button').onclick=pause;find('.vx-bar button:last-child').onclick=cycle
  for(const b of root.querySelectorAll('[data-key]')){
   b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.set(e.pointerId,b.dataset.key);b.classList.add('on')}
@@ -12002,10 +12301,15 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  function finishRoom(){
   if(state==='finish')return
   state='finish';leaderboard();net.finish();clearKeys();beep(place===1?1040:420)
+  rankColors=standings().filter(r=>!r.out).map(r=>r.color)
+  celebrate()
+  award=0
+  if(elapsed>=15)recordFinish()
+  else earnedXP=0
   appResult({score:racers.length-place,won:place===1,ms:Math.round(elapsed*1000),roomPlace:place,roomSize:racers.length,diff:1})
-  hud.hidden=true;panel.hidden=false;panel.className='vx-panel vx-result'
+  hud.hidden=true;panel.hidden=false;panel.className='vx-panel vx-result vx-finish'
   panel.innerHTML=`<small>${title} · Private race</small><h1>${place===1?'VICTORY':'P'+place}</h1>
-   <p>${elapsed?clock(elapsed)+' · ':''}${racers.filter(r=>!r.out).length===1?'Rivals left':'First across the line'}</p>
+   <p>${elapsed?clock(elapsed)+' · ':''}${racers.filter(r=>!r.out).length===1?'Rivals left':'First across the line'}${earnedXP?' · +'+earnedXP+' XP':''}</p>
    <div class="vx-options">${menuBtn('again','Rematch','vx-go')}${menuBtn('exit','All games')}</div>`
   panel.querySelector('.vx-options').before(roster)
   panel.onclick=e=>{
@@ -12127,7 +12431,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    r.impact=Math.max(0,r.impact-dt)
    if(Math.abs(r.x)>7.35){
     r.x=Math.sign(r.x)*7.3;r.dx*=-.35
-    if(!r.impact){r.v*=.67;r.impact=.55;if(r===me)beep(100)}
+    if(!r.impact){r.v*=.67;r.impact=.55;if(r===me){impacts++;beep(100)}}
    }
    if(front&&gap(front)<2.25&&Math.abs(front.x-r.x)<.87){
     r.v=Math.min(r.v,front.v*.96);r.dx=r.x>front.x?7:-7
@@ -12135,6 +12439,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    r.s+=r.v*dt;r.angle-=r.v*dt/.356
    if(!r.finished&&r.s>=length*laps)r.finished=elapsed
   }
+  peak=Math.max(peak,me.v)
+  if(solo&&me.s>=trace.length/3*5)trace.push(Math.round(elapsed*1000),Math.round(me.x*100),Math.round(me.roll*100))
   if(net){
    if(racers.some(r=>!r.out&&r.finished))publish(true)
    return
@@ -12157,7 +12463,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  if(net)connectGrid();else show()
  function drawHud(){
   const km=Math.round(me.v*3.6),g=Math.min(6,1+Math.floor(km/47))
-  speed.textContent=km;gear.textContent=g
+  speed.textContent=speedText(me.v);gear.textContent=g
+  find('.vx-meter small').textContent=units()
+  hud.classList.toggle('vx-cockpit',view===2)
+  if(solo)drawTrace()
   fuel.style.transform='scaleX('+me.nitro+')';rpm.style.transform='scaleX('+Math.min(1,.24+(km-(g-1)*47)/62)+')'
   bar.textContent=(solo?'TIME TRIAL':place+'/'+racers.length+'   LAP '+lap+'/'+laps)+'   '+clock(elapsed)
   counter.textContent=net&&!gridReady?'SYNC':state==='count'?Math.ceil(count):elapsed<.65?'GO':''
@@ -12167,7 +12476,9 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  }
  function size(){
   const w=root.clientWidth,h=root.clientHeight
-  portrait=w<h;camera.aspect=w/h;renderer.setPixelRatio(Math.min(devicePixelRatio,quality*1.5,Math.sqrt(1700000/(w*h))))
+  portrait=w<h;camera.aspect=w/h
+  const ratio=settings.render===1?.8:settings.render===2?2:quality*1.5
+  renderer.setPixelRatio(Math.min(devicePixelRatio,ratio,Math.sqrt((settings.render===2?2600000:1700000)/(w*h))))
   renderer.setSize(w,h,false);camera.updateProjectionMatrix()
  }
  const observer=new ResizeObserver(size);observer.observe(root);size()
@@ -12177,10 +12488,14 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(net&&state!=='finish')roomFrame(dt,now)
   if(state!=='pause')time+=dt
   slow=dt>.026?slow+1:Math.max(0,slow-2)
-  if(slow>38&&quality>.55){quality-=.25;slow=0;size()}
+  if(!settings.render&&slow>38&&quality>.55){quality-=.25;slow=0;size()}
   acc+=dt
   while(acc>=1/120){tick(1/120);acc-=1/120}
   const racing=state==='race'||state==='count'
+  cockpit.visible=view===2&&(racing||state==='pause')
+  cockpit.scale.setScalar(portrait?Math.min(.7,camera.aspect*1.2):1)
+  cockpit.position.y=portrait?-.21:0
+  if(net&&racing)peak=Math.max(peak,me.v)
   if(gain)gain.gain.setTargetAtTime(sound&&racing&&!net?.held()?.045:0,ctx.currentTime,.05)
   for(const r of racers){
    const {bike,body,lean,rider,wheels,jets,s,x,roll}=r
@@ -12202,10 +12517,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    r.reflection.material.opacity=r.boost||braking?.85:.38
    rider.visible=!workshop.visible||session.tab==='Rider'
    if(workshop.visible)bike.position.y+=.13
-   bike.visible=!r.out&&(!workshop.visible||r===me)&&!(r===me&&view===2&&racing)
+   bike.visible=state!=='finish'&&!r.out&&(!workshop.visible||r===me)&&!(r===me&&view===2&&racing)
   }
   const s=me.s,x=me.x
-  if(workshop.visible){
+  if(state==='finish')podium()
+  else if(workshop.visible){
    const a=reduced?1.2:1.23+.62*Math.sin(time*.52)
    camera.fov=portrait?Math.max(62,2*Math.atan(1.56/(3.25*camera.aspect))*180/pi):41
    camera.position.copy(at(s+Math.cos(a)*3.25,x+Math.sin(a)*3.25,1.32))
@@ -12229,7 +12545,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    camera.position.copy(at(s+Math.cos(a)*(portrait?4:3.65),x+Math.sin(a)*(portrait?4:3.65),1.18))
    camera.lookAt(at(s+(portrait?0:-Math.sin(a)*1.24),x+(portrait?0:Math.cos(a)*1.24),portrait?.04:.85))
   }
-  rain.visible=!workshop.visible&&[0,4,9].includes(track)&&!reduced&&!(wrap(s)>500&&wrap(s)<680)
+  rain.visible=state!=='finish'&&!workshop.visible&&[0,4,9].includes(track)&&!reduced&&!(wrap(s)>500&&wrap(s)<680)
   if(rain.visible){
    rain.position.copy(at(s));rain.rotation.y=me.bike.rotation.y
    const streak=me.boost?1.25:me.v*.007
