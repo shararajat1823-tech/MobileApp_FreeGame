@@ -117,11 +117,11 @@ abstract class CopyWebGames : DefaultTask() {
         out.deleteRecursively()
         out.mkdirs()
         webFiles.files.forEach { it.copyTo(out.resolve(it.name), overwrite = true) }
-        // file:///android_asset has an opaque origin. Embed Quay's WebGL
+        // file:///android_asset has an opaque origin. Embed Velocity X WebGL
         // textures in its existing on-demand pack so canvases stay readable
         // without enabling file access in the WebView.
         val images = webFiles.files.filter {
-            it.name == "vx-forest.webp" || (it.name.startsWith("vx-quay-") && it.extension == "webp")
+            it.name == "vx-forest.webp" || it.name == "vx-horizon.webp" || (it.name.startsWith("vx-quay-") && it.extension == "webp")
         }.sortedBy { it.name }
         FileOutputStream(out.resolve("vx-quay-light.js"), true).bufferedWriter().use { writer ->
             writer.write("\n;window.vxQuayData.images = {\n")

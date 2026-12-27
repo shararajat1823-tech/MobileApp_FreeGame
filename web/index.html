@@ -2894,7 +2894,13 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 #vx .vx-shop:active{cursor:grabbing}
 #vx .vx-shop .vx-ignite{position:absolute;left:50%;top:5%;transform:translateX(-50%);border-color:#ff813b;color:#ffcb95;font-size:12px}
 #vx .vx-shop .vx-spec{pointer-events:none}
-#vx .vq-link{color:#ffca87;font:italic 900 .97em Arial;padding:4px 8px;background:#10192399;border:1px solid #ffa965ad;letter-spacing:1px;border-radius:4px;min-height:30px}
+#vx .vx-finishes{display:flex;gap:2px;align-items:center}
+#vx .vx-finishes button{position:relative;padding:0;min-height:0;width:clamp(31px,4vw,42px);height:clamp(31px,4vw,42px);background:none;box-shadow:none;border:0}
+#vx .vx-finishes button:before{content:"";position:absolute;inset:13%;border-radius:50%;border:1px solid #ffffff65;background:linear-gradient(145deg,#fff8,transparent 41%,#0003),var(--paint);box-shadow:0 2px 4px #0008}
+#vx .vx-finishes [aria-pressed=true]:before{outline:2px solid white;outline-offset:2px}
+#vx .vx-finishes strong{font:italic 900 12px Arial;letter-spacing:1px;margin-left:7px;text-transform:uppercase;color:white}
+#vx .vx-art{font:700 10px Arial;color:#cbdaeb}
+
 #vx.vq{background:#0a1723;color:#fff;font-family:Arial,sans-serif;isolation:isolate;touch-action:none;user-select:none}
 #vx.vq [hidden]{display:none!important}
 #vx.vq>canvas,#vx.vq section,#vx.vq .vq-load{position:absolute;inset:0;width:100%;height:100%}
@@ -3003,7 +3009,21 @@ body:has(#vx:not(.vx-front),#friends.vx-room)>#game-back{display:none!important}
 #vx .vx-strip .chosen{animation:none}
 #vx .vx-strip button[data-vx^="wheel"],#vx .vx-strip button[data-vx^="pipe"],#vx .vx-strip button[data-vx^="kit"]{background-image:linear-gradient(135deg,#21466955,#0d234644)}
 #vx .vx-shop .vx-strip button[data-vx^="color"]{min-width:68px}
-#vx .vx-finish.vx-orbit{background:transparent;animation:none}#vx .vx-finish.vx-orbit>:not(.vx-options){visibility:hidden}
+#vx .vx-finish.vx-orbit{background:linear-gradient(transparent 70%,#040911ac);animation:none;justify-content:flex-end;pointer-events:none;overflow:hidden}
+#vx .vx-finish.vx-orbit>:not(h1){display:none}
+#vx .vx-finish.vx-orbit h1{opacity:var(--reveal);transform:translateX(calc((var(--reveal) - 1)*60px));color:white;font:italic 1000 min(10vh,9vw) Arial;text-shadow:0 3px 8px #0009;border-left:.12em solid #ffb322;padding-left:.3em;margin-bottom:5vh}
+#vx .vx-hud.vx-launch :is(.vx-drive,.vx-meter,.vx-map,.vx-bar b,.vx-bar button:last-child){opacity:0;pointer-events:none}
+#vx .vx-hud.vx-launch~.vx-skip{top:calc(15px + env(safe-area-inset-top));left:auto;right:2%;transform:none}
+#vx .vx-hud.vx-launch .vx-count{top:calc(14px + env(safe-area-inset-top));left:50%}
+#vx .vx-count:not(:empty){display:flex;align-items:center;justify-content:center;gap:.22em;top:max(12vh,61px);font:italic 1000 clamp(22px,5.1vh,48px) Arial;padding:.15em .65em .15em .48em;background:linear-gradient(105deg,#0c1520fa,#070c16dd);border-bottom:3px solid #ff6931;transform:translateX(-50%) skew(-9deg);text-shadow:none;border-radius:.12em;pointer-events:none}
+#vx .vx-count:not(:empty)::before{content:"";border-radius:50%;aspect-ratio:1;width:.4em;background:#fc3223;margin-right:1em;box-shadow:0 0 0 .055em #090e18,.46em 0 #283342,.92em 0 #283342}
+#vx .vx-count[data-signal="READY"]::before{background:#57677a}
+#vx .vx-count[data-signal="2"]::before{box-shadow:.46em 0 #fc3223,.92em 0 #283342}
+#vx .vx-count[data-signal="1"]::before{box-shadow:.46em 0 #fc3223,.92em 0 #fc3223}
+#vx .vx-count[data-signal="GO"]{border-color:#27ffad}
+#vx .vx-count[data-signal="GO"]::before{background:#27ffad;box-shadow:.46em 0 #27ffad,.92em 0 #27ffad}
+@media(orientation:portrait){#vx .vx-hud.vx-launch .vx-count{top:12%}}
+@media(orientation:landscape) and (max-height:480px){#vx .vx-hud.vx-launch .vx-count{top:12px;left:31%}}
 #vx .vx-finish:not(.vx-orbit) .vx-earned{animation:vx-enter .65s ease-out}
 @media(orientation:portrait){
  #vx .vx-meter{bottom:max(calc(5vh + 63px),calc(env(safe-area-inset-bottom) + 65px))}
@@ -11579,51 +11599,290 @@ function royalChess(net){
  document.onvisibilitychange=()=>{lastTime=performance.now();save();schedule()}
  leaveGame=()=>{disposed=true;window.removeEventListener('keydown',skipDeal);clearTimeout(dealTimer);clearTimeout(botTimer);clearInterval(timer);save()}
 }
-// Velocity X — Neon Metropolis. Load the renderer only when the race opens.
-let vxEngine,vxParts,vxSurface,vxForest,vxSkyline
+// Velocity X — load the renderer only when the game opens.
+function vxScript(name){
+ return new Promise((res,rej)=>{
+  const el=document.createElement('script')
+  el.onload=()=>{el.remove();res()}
+  el.onerror=()=>{el.remove();rej(Error('Cannot load '+name))}
+  const revision={'velocity-glb':'42a31ecec33b','vx-quay-frame':'2a42ee3803a5','vx-quay-drive':'7984d5b0618b'}[name]
+  el.src='./'+name+'.js'+(revision&&location.protocol!=='file:'?'?v='+revision:'')
+  document.head.appendChild(el)
+ })
+}
+
+async function vxPacks(extra){
+ const keys=['frame','drive','suit','light',extra]
+ await Promise.all([window.THREE||vxScript('three-160.min'),...keys.map(k=>window.vxQuayData?.[k]||vxScript(k==='grid'?'velocity-glb':'vx-quay-'+k))])
+ if(!window.VXLoaders)await vxScript('vx-quay-loaders')
+}
+function vxDecoders(T,own=x=>x){
+ const data=window.vxQuayData
+ const loader=new VXLoaders.GLTFLoader().setMeshoptDecoder(VXLoaders.MeshoptDecoder)
+ const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+ const unpack=s=>new Response(new Blob([decode(s)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+ async function model(buffer){
+  const {scene}=await loader.parseAsync(buffer,'')
+  scene.traverse(o=>{
+   if(o.skeleton)own(o.skeleton)
+   if(o.geometry)own(o.geometry)
+   if(!o.material)return
+   own(o.material)
+   for(const t of Object.values(o.material))if(t?.isTexture)own(t)
+  })
+  return scene
+ }
+ async function environment(source=data.light){
+  const rgb=new Uint8Array(await unpack(source)),pixels=new Uint16Array(rgb.length)
+  for(let i=0;i<pixels.length;i+=4){
+   const m=2**(rgb[i+3]-128)/255
+   for(let j=0;j<3;j++)pixels[i+j]=T.DataUtils.toHalfFloat(rgb[i+j]*m)
+   pixels[i+3]=T.DataUtils.toHalfFloat(1)
+  }
+  const texture=own(new T.DataTexture(pixels,512,256,T.RGBAFormat,T.HalfFloatType))
+  texture.mapping=T.EquirectangularReflectionMapping
+  texture.flipY=true;texture.needsUpdate=true
+  return texture
+ }
+ return {decode,unpack,model,environment}
+}
+// Templates keep decoded geometry and texture sources across circuit changes.
+// Each mounted bike gets its own materials, skeleton and suspension.
+let vxEngine,vxFleet,vxSurface,vxARM,vxForest,vxSkyline
 async function vxLoad(){
  if(!vxEngine)vxEngine=(async()=>{
-  function script(src){
-   return new Promise((resolve,reject)=>{
-    const tag=document.createElement('script')
-    tag.src=src;tag.onload=resolve;tag.onerror=reject
-    document.head.append(tag)
-   })
-  }
-  // Use the model pack's SHA-256 prefix on the web. Android bundles
-  // the matching file beside index.html and opens it directly.
-  const pack='./velocity-glb.js'+(location.protocol==='file:'?'':'?v=3933dfac9cc9')
+  await vxPacks('grid')
+  const data=window.vxQuayData,{decode,unpack,model,environment}=vxDecoders(window.THREE)
   async function landscape(name){
-   const img=new Image()
-   img.src='./vx-'+name+'.webp'
-   try{await img.decode();return img}catch{return null}
+   const img=new Image(),file='vx-'+name+'.webp'
+   img.src=data.images?.[file]||'./'+file
+   await img.decode()
+   return img
   }
-  ;[vxSkyline,vxForest]=await Promise.all([landscape('horizon'),landscape('forest'),window.THREE||script('./three-160.min.js'),window.vxBinary||script(pack)])
-  const compressed=Uint8Array.from(atob(window.vxBinary),c=>c.charCodeAt(0))
-  const raw=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-  const view=new DataView(raw),size=view.getUint32(12,true)
-  if(view.getUint32(0,true)!==0x46546c67||view.getUint32(8,true)!==raw.byteLength)throw Error('Incomplete motorcycle asset')
-  // The bundled GLB uses tightly packed attributes and ushort triangle lists.
-  const gltf=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,20,size)))
-  function read(i){
-   const a=gltf.accessors[i],b=gltf.bufferViews[a.bufferView],type=a.componentType===5123?Uint16Array:Float32Array
-   return new type(raw,28+size+b.byteOffset,b.byteLength/type.BYTES_PER_ELEMENT)
-  }
-  vxParts=new Map(gltf.meshes.map(mesh=>[mesh.name,mesh.primitives.map(p=>({
-   points:read(p.attributes.POSITION),normals:read(p.attributes.NORMAL),uv:read(p.attributes.TEXCOORD_0),
-   indices:read(p.indices),material:gltf.materials[p.material]
-  }))]))
-  const img=gltf.images[0],slice=gltf.bufferViews[img.bufferView]
-  const data=new Uint8Array(raw,28+size+slice.byteOffset,slice.byteLength)
-  const url=URL.createObjectURL(new Blob([data],{type:img.mimeType}))
-  try{
-   vxSurface=new Image();vxSurface.src=url
-   await vxSurface.decode()
-  }finally{URL.revokeObjectURL(url)}
-  delete window.vxBinary
+  const [bike,grid,rider,env,skyline,forest,normal,arm]=await Promise.all([
+   model(decode(data.frame+data.drive).buffer),model(decode(data.grid).buffer),unpack(data.suit).then(model),environment(),
+   ...['horizon','forest','quay-tarmac-normal','quay-tarmac-arm'].map(landscape)
+  ])
+  if(!rider.getObjectByProperty('isSkinnedMesh',true)||[bike,grid].some(m=>!m.getObjectByName('Front_Grip')||!m.getObjectByName('Body_Paint')))throw Error('Velocity X asset mismatch')
+  vxFleet={bike,grid,rider,env};vxSkyline=skyline;vxForest=forest;vxSurface=normal;vxARM=arm
  })()
  try{await vxEngine}catch(error){vxEngine=null;throw error}
 }
+function vxClone(source){
+ const copy=source.clone(),pairs=new Map(),materials=new Map()
+ function pair(a,b){
+  pairs.set(a,b)
+  a.children.forEach((c,i)=>pair(c,b.children[i]))
+ }
+ pair(source,copy)
+ for(const [src,obj] of pairs){
+  if(src.material){
+   if(!materials.has(src.material))materials.set(src.material,src.material.clone())
+   obj.material=materials.get(src.material)
+  }
+  if(src.isSkinnedMesh){
+   const skeleton=src.skeleton.clone()
+   skeleton.bones=src.skeleton.bones.map(b=>pairs.get(b))
+   obj.bind(skeleton,src.bindMatrix)
+  }
+ }
+ return copy
+}
+const vxFinishes=[
+  ['Rosso','#ed0814',.22],['Volt','#ffb600',.23],['Pacific','#065af5',.18],
+  ['Jade','#00a576',.23],['Pearl','#e9e7de',.21],['Carbon','#2b3039',.31]
+ ]
+const vxColour=hex=>parseInt(hex.slice(1),16)
+function vxSavedFinish(){
+ try{
+  const saved=localStorage.getItem('miniplay.vx.quay.finish')
+  return vxFinishes.find(([name])=>name===saved)
+ }catch{}
+}
+function vxPaint(paints,hex,rough=.22){
+ for(const m of paints){
+  m.color.set(hex)
+  if(m.name==='Welt')m.color.multiplyScalar(.42)
+  else m.roughness=rough
+ }
+}
+function vxRig(T,bike,rider,artwork,number=1){
+ // The two wheel pivots use the axle locations from the straightened GLB.
+ const mount=new T.Group(),lean=new T.Group(),sprung=new T.Group()
+ mount.add(lean);lean.add(sprung)
+ const wheels=[]
+ for(const [name,r,z] of [['Front',.3066,.7462],['Rear',.315,-.7462]]){
+  const hub=new T.Group()
+  hub.position.set(0,r,z);lean.add(hub)
+  for(const node of [...bike.children])if(node.name.startsWith(name)){
+   node.position.sub(hub.position);hub.add(node)
+  }
+  wheels.push(hub)
+ }
+ sprung.add(bike)
+ const paints=new Set()
+ bike.traverse(o=>{if(o.material?.name==='Paint'||o.material?.name==='Welt')paints.add(o.material)})
+ // Print the emblem in the panel material. It follows the dequantized
+ // surface through every camera angle without a coplanar decal mesh.
+ const fairing=bike.getObjectByName('Body_Paint')
+ fairing.updateMatrix()
+ const badge=artwork(512,192,(c,w,h)=>{
+  c.fillStyle='white'
+  c.font='italic 1000 154px Arial';c.fillText('VX',22,154)
+  for(let i=0;i<3;i++){
+   c.beginPath();const x=248+i*72;c.moveTo(x,154);c.lineTo(x+61,39);c.lineTo(x+108,39);c.lineTo(x+48,154);c.fill()
+  }
+ })
+ const style={value:0},trim={value:new T.Color(0xffffff)},pinstripe={value:0}
+ fairing.material.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,{style,trim,pinstripe})
+  Object.assign(s.uniforms,{panel:{value:fairing.matrix},badge:{value:badge}})
+  s.vertexShader='uniform mat4 panel;varying vec3 panelPoint;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+   #include <begin_vertex>
+   panelPoint=(panel*vec4(position,1.)).xyz;
+  `)
+  s.fragmentShader='uniform sampler2D badge;uniform float style,pinstripe;uniform vec3 trim;varying vec3 panelPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+   #include <map_fragment>
+   if(style>.5){
+    float stripe=panelPoint.z+panelPoint.y*(.32+.16*mod(style,4.));
+    float mask=abs(fract((stripe-.61)*2.5+style*.05)-.5);
+    float aa=max(.001,fwidth(stripe)*2.);
+    float width=.025+floor(style/4.)*.044;
+    float ink=1.-smoothstep(width,width+aa,mask);
+    if(mod(style,2.)>0.)ink=max(ink,1.-smoothstep(.015,.015+aa,abs(mask-width-.061)));
+    diffuseColor.rgb=mix(diffuseColor.rgb,trim,ink*.9*smoothstep(.14,.19,abs(panelPoint.x)));
+   }
+   float line=abs(panelPoint.y-.756+.23*(panelPoint.z-.31));
+   float edge=(1.-smoothstep(.006,.009,line))*smoothstep(.184,.204,abs(panelPoint.x));
+   diffuseColor.rgb=mix(diffuseColor.rgb,trim,edge*pinstripe);
+   vec2 mark=vec2((.307-panelPoint.z)*sign(panelPoint.x),panelPoint.y-.805+(.307-panelPoint.z)*.14)/vec2(.093,.035)+.5;
+   float ink=texture2D(badge,mark).a*(1.-step(.5,max(abs(mark.x-.5),abs(mark.y-.5))))*step(.208,abs(panelPoint.x));
+   diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.88),vec3(.01),step(.22,dot(diffuseColor.rgb,vec3(.3,.6,.1)))),ink*.94);
+  `)
+ }
+ const brakeLight=bike.getObjectByName('Body_Brake').material
+ const suit=vxRider(T,rider,artwork,number)
+ sprung.add(suit.pivot)
+ mount.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}})
+ return {mount,lean,sprung,wheels,paints,brakeLight,style,trim,pinstripe,...suit}
+}
+function vxRider(T,rider,artwork,number){
+ const V=(...v)=>new T.Vector3(...v),Q=()=>new T.Quaternion(),{clamp}=T.MathUtils
+ const pivot=new T.Group()
+ const scale=.38
+ rider.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.pose();o.frustumCulled=false}})
+ // Bind-space panels and a printed race number flex with the skinned leather.
+ const bib=artwork(512,512,c=>{
+  c.fillStyle='#171e26';c.fillRect(0,0,512,512)
+  c.fillStyle='#ffca24';c.fillRect(0,0,512,24)
+  c.font='italic 900 63px Arial';c.textAlign='center';c.fillText('VX',255,115)
+  c.fillStyle='#ffffff';c.font='italic 1000 305px Arial';c.fillText(String(number).padStart(2,'0'),238,391)
+  c.fillStyle='#e23a27';c.fillRect(0,449,512,42)
+ })
+ const leathers=rider.getObjectByProperty('isSkinnedMesh',true).material
+ const suit={value:new T.Color(0xd91319)},piping={value:new T.Color(0xffbe34)},kit={value:0}
+ leathers.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,{bib:{value:bib},suit,pin:piping,kit})
+  s.vertexShader='varying vec3 bindPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n bindPoint=position;')
+  s.fragmentShader='uniform sampler2D bib;uniform vec3 suit,pin;uniform float kit; varying vec3 bindPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+   #include <map_fragment>
+   float x=abs(bindPoint.x), y=bindPoint.y;
+   float sidePanel=smoothstep(8.,10.,x)*(1.-smoothstep(13.,15.,x));
+   float shoulder=smoothstep(139.,140.,y+.64*x)*(1.-smoothstep(148.,149.,y+.64*x));
+   float gloves=smoothstep(38.,39.,x);
+   float panels=max(gloves,1.-smoothstep(31.,32.,y));
+   panels=max(panels,smoothstep(100.,101.,y)*(1.-smoothstep(118.,119.,y)));
+   panels=max(panels,sidePanel*smoothstep(104.,123.,y)*(1.-smoothstep(143.,147.,y)));
+   panels=max(panels,shoulder*(1.-smoothstep(151.,152.,y)) * smoothstep(7.,8.,x));
+   float fibre=clamp(.36+diffuseColor.r*1.42,.42,1.25);
+   float leather=smoothstep(.026,.105,diffuseColor.r-max(diffuseColor.g,diffuseColor.b));
+   diffuseColor.rgb=mix(diffuseColor.rgb,suit*fibre,leather);
+   if(kit==1.)panels=max(panels,1.-smoothstep(21.,23.,x));
+   if(kit==2.)panels=max(panels,1.-smoothstep(3.,4.,abs(x-6.)));
+   if(kit==3.)panels=max(panels,1.-smoothstep(5.,6.,abs(y+x*.42-135.)));
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.019,.024,.032)*fibre,panels*.98);
+   float piping=1.-smoothstep(.65,1.05,abs(y+.64*x-148.));
+   diffuseColor.rgb=mix(diffuseColor.rgb,pin*fibre,piping*smoothstep(8.,9.,x));
+   vec2 pos=vec2(bindPoint.x/-18.+.5,(y-123.)/20.);
+   float printArea=1.-smoothstep(.481,.5,max(abs(pos.x-.5),abs(pos.y-.5)));
+   diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(bib,pos).rgb*fibre,printArea*(1.-smoothstep(-5.,-3.,bindPoint.z)));
+  `)
+ }
+ rider.scale.setScalar(scale);rider.updateMatrixWorld(true)
+ const bones={}
+ rider.traverse(o=>{
+  if(!o.isBone)return
+  const key=o.name.replace(/^Bip001_/,'').replace(/_0[0-9]+$/,'')
+  bones[key]={joint:o,rest:o.getWorldQuaternion(Q()),pos:o.getWorldPosition(V()),delta:Q(),goal:V()}
+ })
+ const hip=bones['01'].pos
+ rider.position.copy(hip).negate()
+ pivot.add(rider)
+ // Poses are deltas from the bind skeleton in the motorcycle's local frame.
+ // Solve both chains after blending the hips and spine, so a lean never
+ // disconnects a boot from its footrest or a hand from the handlebar.
+ const xAxis=V(1,0,0)
+ function setBone(key,q,parent){
+  const b=bones[key],p=bones[parent]
+  b.delta.copy(q)
+  b.goal.copy(b.pos).sub(p.pos).applyQuaternion(p.delta).add(p.goal)
+  b.joint.quaternion.copy(p.delta).multiply(p.rest).invert().multiply(q).multiply(b.rest)
+ }
+ function pointOf(key,parent){
+  const p=bones[parent]
+  return bones[key].pos.clone().sub(p.pos).applyQuaternion(p.delta).add(p.goal)
+ }
+ function ik(keys,target,pole,tip){
+  const [parent,a,b,c]=keys,A=bones[a].pos,B=bones[b].pos,C=bones[c].pos
+  const start=pointOf(a,parent),axis=target.clone().sub(start),len1=A.distanceTo(B),len2=B.distanceTo(C)
+  const d=clamp(axis.length(),Math.abs(len1-len2)+.001,len1+len2-.0001)
+  axis.normalize()
+  const offset=(d*d+len1*len1-len2*len2)/(2*d)
+  const first=pole.addScaledVector(axis,-axis.dot(pole)).normalize()
+   .multiplyScalar(Math.sqrt(Math.max(0,len1*len1-offset*offset))).addScaledVector(axis,offset)
+  const second=axis.multiplyScalar(d).sub(first)
+  const qa=Q().setFromUnitVectors(B.clone().sub(A).normalize(),first.normalize())
+  const qb=Q().setFromUnitVectors(C.clone().sub(B).normalize(),second.normalize())
+  setBone(a,qa,parent);setBone(b,qb,a);setBone(c,tip||qb,b)
+ }
+ const pitchQ=x=>Q().setFromAxisAngle(xAxis,x)
+ function pose(bank,tuck,braking,pulse,cheer=0){
+  const shift=bank*.083,fold=.885+tuck*.368-.089*braking+.008*Math.sin(pulse)
+  pivot.position.set(shift,.916,-.239+.025*tuck)
+  const base=bones['01']
+  base.goal.copy(pivot.position);base.delta.identity()
+  setBone('Pelvis',pitchQ(.25),'01')
+  const twist=(f,r)=>Q().setFromEuler(new T.Euler(f,-bank*.17,-bank*r,'YXZ'))
+  setBone('Spine',twist(.45,.045),'Pelvis')
+  setBone('Spine1',twist(fold-.02,.14),'Spine')
+  setBone('Spine2',twist(fold+.18,.22),'Spine1')
+  setBone('Neck',twist(fold+.14,.22),'Spine2')
+  setBone('Head',Q().setFromEuler(new T.Euler(.27+tuck*.25,-bank*.47,bank*.25,'YXZ')),'Neck')
+  for(const [s,k] of [[1,'L_'],[-1,'R_']]){
+   setBone(k+'Clavicle',bones.Neck.delta,'Neck')
+   const inside=Math.max(0,s*bank)
+   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],V(s*.237,.436,-.327),V(s*(.32+inside*.62),0,1),pitchQ(.17))
+   const hand=V(s*.307,1.148,.26)
+   if(cheer&&s<0)hand.lerp(V(-.45,1.73,.12),cheer)
+   ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,V(s*.63,-1,-.38),pitchQ(-1.02))
+  }
+ }
+ function stand(winner,lift){
+  // Solve to the two cup handles at the same time as the trophy rises.
+  const base=bones['01'],rest=Q()
+  pivot.position.copy(hip);base.goal.copy(hip);base.delta.identity()
+  for(const [key,parent] of [['Pelvis','01'],['Spine','Pelvis'],['Spine1','Spine'],['Spine2','Spine1'],['Neck','Spine2']])setBone(key,rest,parent)
+  setBone('Head',pitchQ(winner?-.23*lift:.04),'Neck')
+  for(const [sign,k] of [[1,'L_'],[-1,'R_']]){
+   setBone(k+'Clavicle',rest,'Neck')
+   const target=winner?V(sign*.236,1.323+.585*lift,.28-.196*lift):V(sign*.21,.965,.086)
+   ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],target,V(sign,-.63,-.7))
+  }
+ }
+ return {pivot,bones,pose,suit,piping,kit,stand}
+}
+
+
 async function velocityX(){
  if(new URLSearchParams(location.search).get("quay")==="1")return vxQuay()
  main.innerHTML='<div id="vx" class="vx-front"><section class="vx-panel">Starting Velocity X…</section></div>'
@@ -11643,20 +11902,17 @@ async function velocityX(){
 // Shared between the garage, event picker and race. Progress stays on this device.
 const vxBikes=[
  // name, paint, speed, handling, brakes, nitro
- ['Volt R9',0xff590e,78,81,78,75],['Fury GT',0xfb2235,85,71,77,78],
+ ['V4 Street',0xed0814,78,81,78,75],['Fury GT',0xfb2235,85,71,77,78],
  ['Glacier S',0x16bcff,74,90,86,71],['Viper ZX',0x9cf60b,81,79,70,89],
  ['Pulse 6',0xa24aff,76,84,89,76],['Sol RS',0xffbc19,87,77,74,80],
  ['Orion 11',0xf2f6ff,83,84,83,78],['Carbon X',0x546584,91,75,80,82],
  ['Ion TT',0x05e1bc,82,91,84,83],['Mirage R',0xff3182,88,84,85,85],
  ['Apex V4',0x274bff,91,85,88,82],['Nova 12',0xff8132,92,87,86,90]
 ]
-// Nose, tail, wheels, silencer, leather pattern and showroom class.
-// Each build keeps its original profile index, price and handling.
+// Wheel, exhaust and leathers. Retain profile indices, purchases and handling.
 const vxDesigns=[
- [0,0,0,0,0,'Supersport'],[5,1,3,3,1,'Grand tourer'],[1,2,2,0,2,'Café racer'],
- [2,3,1,1,1,'Streetfighter'],[3,2,0,3,3,'Endurance'],[0,3,3,1,2,'Sprint'],
- [5,0,2,2,0,'Sport tourer'],[4,3,1,0,1,'Prototype'],[2,2,2,3,3,'Scrambler'],
- [1,3,3,1,0,'Roadster'],[3,0,1,2,2,'Club racer'],[4,0,3,2,3,'Hyperbike']
+ [0,0,0],[3,3,1],[2,0,2],[1,1,1],[0,3,3],[3,1,2],
+ [2,2,0],[1,0,1],[2,3,3],[3,1,0],[1,2,2],[3,2,3]
 ]
 const vxTracks=[
  // name, sky, horizon, haze, accent, scenery, elevation, route
@@ -11683,6 +11939,96 @@ function vxSession(){
  return {save,mode:0,track:8,model:save.model,page:'home',diff:1,sound:save.settings?.sound??true,auto:save.settings?.auto??true,view:save.settings?.view??0,
   persist(){try{localStorage.setItem(key,JSON.stringify(save))}catch{this.unsaved=true}}}
 }
+function vxAudio(enabled){
+ let ctx,motor,gain,wind
+ // Synthesis runs on the Web Audio clock. Share one noise buffer between
+ // intake air, starter, fly-by and the two podium pyrotechnic salvos.
+ let fx,noiseBed
+ function motorOn(){
+  if(!ctx&&window.AudioContext){
+   ctx=new AudioContext();motor=ctx.createOscillator();gain=ctx.createGain()
+   fx=ctx.createGain();fx.gain.value=enabled()?1:0;fx.connect(ctx.destination)
+   const filter=ctx.createBiquadFilter();filter.frequency.value=860
+   motor.setPeriodicWave(ctx.createPeriodicWave(new Float32Array(10),Float32Array.of(0,.84,.46,.6,.16,.23,.11,.13,.06,.04)))
+   motor.connect(filter);filter.connect(gain);gain.connect(fx)
+   gain.gain.value=0;motor.start()
+   const rumble=ctx.createOscillator(),body=ctx.createGain()
+   rumble.type='triangle';rumble.frequency.value=0;body.gain.value=.61
+   const half=ctx.createGain(),pitch=ctx.createConstantSource()
+   pitch.offset.value=0;half.gain.value=.5;pitch.connect(half);half.connect(rumble.frequency);pitch.start()
+   rumble.connect(body);body.connect(filter);rumble.start();motor.sub=pitch.offset
+   noiseBed=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate)
+   const samples=noiseBed.getChannelData(0)
+   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+   const noise=ctx.createBufferSource()
+   noise.buffer=noiseBed;noise.loop=true;wind=ctx.createGain();wind.gain.value=0
+   const air=ctx.createBiquadFilter();air.frequency.value=1100
+   noise.connect(air);air.connect(wind);wind.connect(fx);noise.start()
+  }
+  ctx?.resume()
+ }
+ function cue(type,from,to,volume,duration,delay=0,attack=.008,pan=0){
+  if(!ctx||!enabled())return
+  const start=ctx.currentTime+delay,end=start+duration
+  const source=type==='air'?ctx.createBufferSource():ctx.createOscillator(),level=ctx.createGain()
+  let pitch
+  if(type==='air'){
+   source.buffer=noiseBed;source.loop=true
+   const band=ctx.createBiquadFilter();band.type='bandpass';band.Q.value=.84
+   source.connect(band);band.connect(level);pitch=band.frequency
+  }else{
+   source.type=type;source.connect(level);pitch=source.frequency
+  }
+  pitch.setValueAtTime(from,start);pitch.exponentialRampToValueAtTime(to,end)
+  level.gain.setValueAtTime(0,start);level.gain.linearRampToValueAtTime(volume,start+attack)
+  level.gain.exponentialRampToValueAtTime(.0001,end)
+  if(pan&&ctx.createStereoPanner){
+   const stereo=ctx.createStereoPanner()
+   stereo.pan.setValueAtTime(pan,start);stereo.pan.linearRampToValueAtTime(-pan,end)
+   level.connect(stereo);stereo.connect(fx)
+  }else level.connect(fx)
+  source.start(start);source.stop(end+.01)
+ }
+ function beep(freq){cue('sine',freq,freq,.09,.29)}
+ function startSound(){
+  cue('air',3400,430,.26,.24)
+  for(let i=0;i<5;i++)cue('triangle',77+i*5,36+i*6,.19,.15,.035+i*.057)
+  cue('sawtooth',42,163,.105,.85,.16,.28)
+  cue('air',180,1900,.19,1,.13,.34,-.52)
+ }
+ function signal(go){
+  cue('sine',go?1080:540,go?1080:540,.16,go?.82:.4)
+  cue('triangle',go?2160:1080,go?2160:1080,.035,go?.68:.28)
+  cue('air',3000,230,.113,.14)
+  if(go){
+   cue('air',2900,185,.33,1.3,0,.099,.85)
+   cue('triangle',132,32,.24,.6)
+  }
+ }
+ function salute(win){
+  cue('air',640,3800,.28,.79,0,.105,-.9)
+  cue('triangle',128,31,.33,.88)
+  if(!win)return
+  // Inharmonic partials of a struck metal bell followed by stadium rockets.
+  for(const [f,level] of [[818,.115],[1639,.057],[2242,.039],[3306,.02],[4276,.016]]){
+   cue('sine',f,f*.998,level,1.87)
+   cue('sine',f*.994,f*.99,level*.31,1.7,.126,.012,.43)
+  }
+  cue('air',410,880,.31,3.5,.04,.51)
+  for(const [i,pan] of [-.72,.82,-.5].entries()){
+   const delay=.34+i*.43
+   cue('triangle',185,35,.17,.65,delay)
+   cue('air',1280,84,.28,1.01,delay,.011,pan)
+   for(let k=0;k<9;k++)cue('air',3800,620,.074,.11,delay+.06+.042*k,.003,pan)
+  }
+ }
+
+ return {
+  start:motorOn,beep,startSound,signal,salute,
+  get ctx(){return ctx},get gain(){return gain},get motor(){return motor},get wind(){return wind},
+  mute(){if(fx)fx.gain.setTargetAtTime(enabled()?1:0,ctx.currentTime,.012)}
+ }
+}
 function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})){
  const {save,track,mode,net}=session,course=vxTracks[track]
  const [title,skyTone,horizon,haze,accent,terrain,heightScale,layout]=course
@@ -11690,10 +12036,23 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  let model,spec,mods,stats,cost,owned
  function selectBike(i){
   model=session.model=i;spec=vxBikes[i];cost=i*450+750;owned=save.owned.includes(i)
-  const [, ,rim,pipe,kit]=vxDesigns[i]
-  const stock={paint:spec[1],rim:spec[1],trim:0xffffff,suit:spec[1],pipe,wheel:rim,kit,levels:[0,0,0,0]}
+  const [rim,pipe,kit]=vxDesigns[i]
+  const stock={matchSuit:true,paint:spec[1],rim:i?spec[1]:0x161921,trim:i?0xffffff:0xffc128,suit:spec[1],pipe,wheel:rim,kit,levels:[0,0,0,0]}
   mods=net?stock:(save.mods[i]??=stock)
   mods.kit??=kit;mods.wheel??=rim
+  // Retain custom colours. Retire only the old factory orange on slot zero.
+  if(!net&&!mods.street){
+   mods.matchSuit??=mods.suit===mods.paint
+   if(i===0){
+    for(const k of ['paint','rim','suit'])if(mods[k]===0xff590e)mods[k]=stock[k]
+   }
+   if(i===save.model&&!save.street){
+    const finish=vxSavedFinish()
+    if(finish)mods.paint=vxColour(finish[1])
+    save.street=true
+   }
+   mods.street=true
+  }
   stats=mods.levels.map((n,i)=>spec[i+2]+n*2)
  }
  selectBike(session.model)
@@ -11743,6 +12102,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   save.cash+=award;session.persist()
  }
  function saveControls(){
+  audio.mute()
   Object.assign(settings,{view,sound,auto})
   session.persist()
  }
@@ -11830,8 +12190,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   tex.anisotropy=4
   return tex
  }
- // Light probe in linear HDR. Narrow strip lights and warm floodlights
- // retain energy above white and resolve at different roughness levels.
+ // Shared linear HDR light probe and filmic tone curve.
  const tier=settings.render===0?(matchMedia('(pointer:coarse)').matches?1:2):[2,0,2,1,3][settings.render]??2
  const wet=[0,4,5,9].includes(track),night=wet||track===7
  // Mobile draws directly into the antialiased canvas. Keeping its native
@@ -11839,25 +12198,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  const postFX=tier>1&&renderer.capabilities.isWebGL2
  const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has('EXT_color_buffer_float')
  const hd=hdr?T.HalfFloatType:T.UnsignedByteType
- function probe(){
-  const w=256,h=128,data=new Uint16Array(w*h*4)
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-   const u=x/w,v=y/h,b=v<.47?.07:.31+v*.33
-   const top=v>.69&&v<.73&&Math.cos(u*34)>.04?6:0
-   const cool=v>.41&&v<.69&&Math.cos(u*48)>.94?9:0
-   const warm=v>.46&&v<.8&&Math.cos(u*19)>.97?13:0
-   const j=(y*w+x)*4
-   const rgb=[b*.62+warm+cool*.23+top,b*.8+warm*.49+cool*.63+top,b+warm*.15+cool+top,1]
-   for(let k=0;k<4;k++)data[j+k]=T.DataUtils.toHalfFloat(rgb[k])
-  }
-  const tex=new T.DataTexture(data,w,h,T.RGBAFormat,T.HalfFloatType)
-  tex.mapping=T.EquirectangularReflectionMapping;tex.needsUpdate=true
-  const pm=new T.PMREMGenerator(renderer),target=pm.fromEquirectangular(tex)
-  tex.dispose();pm.dispose()
-  return target
- }
- const env=hdr?(session.env??=probe()):null
- if(env)scene.environment=env.texture
+ const env=vxFleet.env
+ if(hdr)scene.environment=env
  renderer.toneMapping=T.ACESFilmicToneMapping
  renderer.toneMappingExposure=1.04
  const mirror=new T.PerspectiveCamera(),reflected=new T.WebGLRenderTarget(1,1,{type:hd})
@@ -11869,7 +12211,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   reflected.texture.minFilter=T.LinearMipmapLinearFilter
  }
  const matrix=new T.Matrix4(),reflectors=[]
- const screen=new T.WebGLRenderTarget(1,1,{type:hd,depthTexture:new T.DepthTexture(1,1),samples:tier>=2?2:0})
+ const screen=new T.WebGLRenderTarget(1,1,{type:hd,depthTexture:new T.DepthTexture(1,1),samples:tier>=2?Math.min(4,renderer.capabilities.maxSamples):0})
  const quadCam=new T.OrthographicCamera(-1,1,1,-1,0,1)
  const film=new T.ShaderMaterial({
   uniforms:{picture:{value:screen.texture},zMap:{value:screen.depthTexture},px:{value:new T.Vector2()},rush:{value:0},flare:{value:0},strength:{value:0},focus:{value:0}},
@@ -11913,9 +12255,9 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(cockpit.visible){
    rearCam.position.copy(at(me.s-.5,me.x,1.36))
    rearCam.lookAt(at(me.s-18,me.x,.95))
-   cockpit.visible=false
+   me.bike.visible=false
    renderer.setRenderTarget(rearView);renderer.render(scene,rearCam)
-   cockpit.visible=true
+   me.bike.visible=true
   }
   const reflect=tier>0&&(wet||workshop.visible)
   if(reflect){
@@ -11929,10 +12271,9 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    // Only lit architecture contributes at road roughness. The showroom
    // mirror is close enough to resolve the motorcycle and its controls.
    mirror.layers.set(workshop.visible?0:1)
-   const active=cockpit.visible
-   cockpit.visible=false;reflectors.forEach(m=>m.visible=false)
+   reflectors.forEach(m=>m.visible=false)
    renderer.setRenderTarget(reflected);renderer.render(scene,mirror)
-   reflectors.forEach(m=>m.visible=true);cockpit.visible=active
+   reflectors.forEach(m=>m.visible=true)
   }
   if(!postFX){
    renderer.setRenderTarget(null);renderer.render(scene,camera);return
@@ -12037,12 +12378,13 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
    T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;', 'mapN.z=1.0;mapN.xy *= normalScale;'))
  }
- const grit=new T.Texture(vxSurface)
+ const arm=new T.Texture(vxARM),grit=new T.Texture(vxSurface)
+ arm.wrapS=arm.wrapT=T.RepeatWrapping;arm.anisotropy=4;arm.needsUpdate=true
  grit.wrapS=grit.wrapT=T.RepeatWrapping;grit.anisotropy=4;grit.needsUpdate=true
  grit.colorSpace=T.NoColorSpace
  function surfaceMaterial(showroom){
   const m=new T.MeshStandardMaterial({map:showroom?null:road,color:showroom?0x1f2530:0x999daa,
-   metalness:showroom?.65:.15,roughness:wet||showroom?.43:.86,roughnessMap:grit,metalnessMap:grit,normalMap:grit,normalScale:circuit?new T.Vector2(.012,.018):new T.Vector2(.032,.049),envMapIntensity:circuit?.065:.16})
+   metalness:showroom?.65:.15,roughness:wet||showroom?.43:.86,roughnessMap:arm,metalnessMap:arm,normalMap:grit,normalScale:circuit?new T.Vector2(.012,.018):new T.Vector2(.032,.049),envMapIntensity:circuit?.065:.16})
   m.onBeforeCompile=unpackNormal
   m.customProgramCacheKey=()=>showroom?'floor':'asphalt'
   if(tier>0&&(wet||showroom))m.onBeforeCompile=s=>{
@@ -12915,17 +13257,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(!materials.has(color))materials.set(color,new T.MeshStandardMaterial({color,metalness:.46,roughness:.34}))
   return materials.get(color)
  }
- const sphere=new T.SphereGeometry(1,12,8),tube=new T.CylinderGeometry(1,1,1,10)
  function part(parent,geo,paint,x,y,z,w,h,d){
   const m=new T.Mesh(geo,paint.isMaterial?paint:material(paint))
   m.position.set(x,y,z);m.scale.set(w,h,d);parent.add(m);return m
  }
- const rubber=0x090d16,metal=0x505765,carbon=0x171b22
- function rod(parent,color,a,b,r){
-  const mid=a.clone().lerp(b,.5),m=part(parent,tube,color,mid.x,mid.y,mid.z,r,a.distanceTo(b),r)
-  m.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize())
- }
- // Merge the rigid parts of each assembly once, keeping wheels and rider articulated.
+ // Merge the rigid parts of each city traffic vehicle.
  function weld(group){
   const p=[],n=[],c=[]
   for(const m of [...group.children]){
@@ -12941,7 +13277,6 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   for(const [key,data] of [['position',p],['normal',n],['color',c]])g.setAttribute(key,new T.Float32BufferAttribute(data,3))
   group.add(new T.Mesh(g,bodyMat))
  }
- const tire=new T.TorusGeometry(.258,.098,10,28),ring=new T.TorusGeometry(.202,.014,6,28)
  const shadow=basic(0xffffff,texture(64,64,c=>{
   const g=c.createRadialGradient(32,32,1,32,32,32);g.addColorStop(0,'#000e');g.addColorStop(1,'#0000');c.fillStyle=g;c.fillRect(0,0,64,64)
  }))
@@ -12957,9 +13292,9 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  // Project the wheel, chassis and rider silhouettes together onto a single
  // road patch. One smooth mask avoids overlapping, shimmering shadow edges.
  function sunShadow(bike){
-  const sun=new T.Vector2(),roll={value:0},pitch={value:0}
+  const sun=new T.Vector2(),roll={value:0},pitch={value:0},seated={value:0}
   const mat=new T.ShaderMaterial({
-   uniforms:{sun:{value:sun},roll,pitch},transparent:true,depthWrite:false,
+   uniforms:{sun:{value:sun},roll,pitch,seated},transparent:true,depthWrite:false,
    vertexShader:`varying vec2 road;
     void main(){
      road=vec2(position.x,-position.y);
@@ -12967,7 +13302,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     }`,
    fragmentShader:`varying vec2 road;
     uniform vec2 sun;
-    uniform float roll,pitch;
+    uniform float roll,pitch,seated;
     vec2 projectToRoad(float x,float y,float z){
      float h=y*cos(roll)+(.76-z)*pitch;
      return vec2(x-y*sin(roll),z)+sun*h;
@@ -12989,14 +13324,15 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
      d=min(d,capsule(projectToRoad(0.,.62,-.473),projectToRoad(0.,.44,.3),.261));
      d=min(d,capsule(projectToRoad(0.,.95,-.81),projectToRoad(0.,.924,.84),.191));
      d=min(d,capsule(projectToRoad(0.,.42,-.05),projectToRoad(0.,1.13,-.02),.25));
-     d=min(d,capsule(projectToRoad(0.,1.19,-.19),projectToRoad(0.,1.41,-.42),.181));
+     if(seated>.5)d=min(d,capsule(projectToRoad(0.,1.19,-.19),projectToRoad(0.,1.41,-.42),.181));
      gl_FragColor=vec4(.009,.013,.026,.49*(1.-smoothstep(-.045,.043,d)));
     }`
   })
   const patch=new T.Mesh(new T.PlaneGeometry(5,4.6),mat)
   patch.rotation.x=-pi/2;patch.position.y=.023;bike.add(patch)
   const dir=V(),inverse=new T.Quaternion()
-  return (lean,visible)=>{
+  return (lean,visible,occupied)=>{
+   seated.value=occupied?1:0
    patch.visible=visible
    if(!visible)return
    dir.copy(key.position).applyQuaternion(inverse.copy(bike.quaternion).invert())
@@ -13024,159 +13360,49 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  const rain=new T.LineSegments(rainGeo,new T.LineBasicMaterial({color:0xaadaff,transparent:true,opacity:.21,depthWrite:false}))
  rain.frustumCulled=false;scene.add(rain)
  const drops=Array.from({length:360},()=>[rand()*19-9.5,rand()*9,rand()*26])
- // Batch each moving assembly into one PBR draw. Material factors travel with
- // vertices, so the baked GLB's trim and paint can still be changed independently.
- const assemblies=new Map()
- const enamel=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,metalness:1,roughness:1,roughnessMap:grit,metalnessMap:grit,normalMap:grit,normalScale:new T.Vector2(.029,.034),envMapIntensity:.79})
- enamel.onBeforeCompile=shader=>{
-  unpackNormal(shader)
-  shader.vertexShader='attribute vec3 finish; varying vec3 coating;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ncoating=finish;')
-  shader.fragmentShader='varying vec3 coating;\n'+shader.fragmentShader
-   .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-    float leather=1.-smoothstep(.02,.14,abs(coating.z+1.));
-    float grain=texture2D(roughnessMap,vRoughnessMapUv).g;
-    roughnessFactor=max(.235,coating.y*(.944+.112*grain)+leather*.19*(grain-.45));
-    diffuseColor.rgb*=1.+leather*(grain-.55)*.51;`)
-   .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=coating.x*(.97+.03*metalnessFactor);')
-   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vColor.rgb*max(0.,coating.z);')
- }
- function assembly(name,palette){
-  const key=name+JSON.stringify(palette)
-  if(!assemblies.has(key)){
-   const chassis=name.startsWith('Chassis')
-   const src=name.split('+').flatMap(k=>vxParts.get(k)),n=src.reduce((n,p)=>n+p.points.length/3,0)
-   const geom=new T.BufferGeometry(),p=new Float32Array(n*3),nm=p.slice(),color=p.slice(),finish=p.slice(),uv=new Float32Array(n*2)
-   const ids=[]
-   let offset=0
-   for(const part of src){
-    const {name,pbrMetallicRoughness:f}=part.material
-    const tone=palette[name]===undefined?f.baseColorFactor:new T.Color(palette[name]).toArray()
-    const cloth=name==='Panel'||name==='Leather'||name==='Yoke'||name==='Stretch leather'
-    const bodywork=chassis&&name==='Paint'
-    p.set(part.points,offset*3);nm.set(part.normals,offset*3);uv.set(part.uv,offset*2)
-    for(const j of part.indices)ids.push(j+offset)
-    for(let i=0;i<part.points.length;i+=3){
-     const k=offset*3+i
-     // Bake softer occlusion below the tank and around the seat. Supply
-     // different UV scales for the leather grain and painted panels.
-     const y=p[k+1],z=p[k+2]
-     const shade=chassis&&name!=='LED'&&name!=='Lamp'
-      ?.53+.47*clamp(y+.07,0,1)-.2*clamp(1-Math.abs(z-.16)*3.6,0,1)
-      :cloth?.65+.25*clamp(y*1.7,0,1):1
-     const grain=cloth?3.4:bodywork?1.3:1
-     uv[k/3*2]*=grain;uv[k/3*2+1]*=grain
-     color[k]=tone[0]*shade;color[k+1]=tone[1]*shade;color[k+2]=tone[2]*shade
-     finish[k]=f.metallicFactor;finish[k+1]=f.roughnessFactor;finish[k+2]=name==='LED'?2.7:name==='Lamp'?3.2:cloth?-1:bodywork?-2:0
-    }
-    offset+=part.points.length/3
-   }
-   for(const [name,array] of Object.entries({position:p,normal:nm,color,finish,uv}))geom.setAttribute(name,new T.BufferAttribute(array,name==='uv'?2:3))
-   geom.setIndex(ids);assemblies.set(key,geom)
-  }
-  return new T.Mesh(assemblies.get(key),enamel)
+ // Build only the scene graph once per racer. A garage change edits the
+ // existing materials in place, preserving camera, buffers and animation.
+ const prints=new Set()
+ function print(w,h,draw){
+  const t=texture(w,h,draw);prints.add(t);return t
  }
  function buildBike(color,id){
-  const style=id?[0,5,2,10][id]:model
-  const [nose,tailStyle,spokes,pipe,suit]=vxDesigns[style]
-  const skin=id?color:mods.suit,kit=id?suit:mods.kit
-  const wheelType=id?spokes:mods.wheel,exhaust=id?pipe:mods.pipe
-  const palette={Paint:color,Rim:id?color:mods.rim,Decal:id?0xe0ecff:mods.trim,Pipe:[0xb5c1c9,0x303749,0x7c90be,0xd6b37c][exhaust]}
-  const bike=new T.Group(),lean=new T.Group(),body=new T.Group(),rider=new T.Bone(),wheels=[],swing=[]
-  scene.add(bike);bike.add(lean);lean.add(body);body.add(rider)
-  function modelPart(name,parent){
-   const lod=new T.LOD()
-   const parts=level=>name==='Chassis'
-    ?'Chassis'+level+'+Nose'+nose+'-'+level+'+Tail'+tailStyle+'-'+level+'+Pipe'+exhaust
-    :name+level+'+'+(name==='Front'?'Spoke':'Back')+wheelType
-   if(tier>0)lod.addLevel(assembly(parts(1),palette),0)
-   lod.addLevel(assembly(parts(0),palette),tier>0?(tier===3?22:11):0,.15)
-   parent.add(lod);return lod
+  const player=id===(net?.seat??0)
+  const frame=vxClone(player?vxFleet.bike:vxFleet.grid)
+  const rig=vxRig(T,frame,vxClone(vxFleet.rider),print,id+1)
+  const {wheels,pivot:rider,sprung:body,brakeLight}=rig
+  // The GLB points along +Z. The race advances along local -Z.
+  const bike=new T.Group(),lean=new T.Group()
+  scene.add(bike);bike.add(lean);lean.add(rig.mount);rig.mount.rotation.y=pi
+  for(const [z,w,h] of [[0,1.58,3.4],[-.7462,.49,.73],[.7462,.57,.78]]){
+   part(bike,new T.PlaneGeometry(),shadow,0,.022,z,w,h,1).rotation.x=-pi/2
   }
-  const chassis=modelPart('Chassis',body)
-  chassis.scale.x=[1,1.03,.97,1.04,1.01,1.04][nose]
-  bike.scale.z=.97+Math.floor(style/3)*.021
-  const shade=part(bike,new T.PlaneGeometry(),shadow,0,.026,0,1.4,3.22,1);shade.rotation.x=-pi/2
-  for(const z of [-.76,.76]){
-   const wheel=modelPart(z<0?'Front':'Rear',lean)
-   wheel.position.set(0,.356,z);wheels.push(wheel)
-   const contact=part(bike,new T.PlaneGeometry(),shadow,0,.032,z,.57,.82,1)
-   contact.rotation.x=-pi/2
+  const cast=!night&&session.page!=='garage'?sunShadow(bike):null
+  const jet=new T.Mesh(plume,plumePaint),light=new T.Sprite(glow(0x3cc4ff))
+  jet.position.set(-.175,.31,-.48);jet.rotation.set(.15,pi,0)
+  light.position.copy(jet.position).add(V(0,.012,-.057));light.scale.set(.41,.36,1)
+  jet.visible=light.visible=false;body.add(jet,light)
+  const lamp=new T.Sprite(glow(0xb9e4ff)),tail=new T.Sprite(glow(0xff1024))
+  lamp.position.set(0,.85,.73);lamp.scale.set(.65,.19,1)
+  tail.position.set(0,.918,-.89);body.add(lamp,tail)
+  const reflection=part(bike,new T.PlaneGeometry(),new T.MeshBasicMaterial({map:halo,color:0xff1428,blending:T.AdditiveBlending,transparent:true,depthWrite:false}),0,.045,1.32,.87,2.2,1)
+  reflection.rotation.x=-pi/2
+  const bikePart=name=>rig.mount.getObjectByName(name).material
+  const forged=bikePart('Front_Forged'),titanium=bikePart('Body_Ti')
+  // The rim colour and metal finish stay separate from the paint on the lip.
+  function tune(i,m){
+   const finish=vxFinishes.find(([,hex])=>vxColour(hex)===m.paint)
+   vxPaint(rig.paints,m.paint,finish?.[2])
+   rig.suit.value.set(m.matchSuit?m.paint:m.suit);rig.piping.value.set(m.trim);rig.kit.value=m.kit
+   rig.trim.value.set(m.trim);rig.style.value=i;rig.pinstripe.value=m.striped?1:0
+   forged.color.set(m.rim);forged.roughness=[.28,.15,.46,.24][m.wheel]
+   forged.metalness=[.58,.94,.15,.76][m.wheel]
+   titanium.color.set([0xd1c5b3,0x34383f,0x819dda,0xde9352][m.pipe])
+   titanium.roughness=[.29,.41,.16,.23][m.pipe]
+   Object.assign(entry,{style:i,color:m.paint,wheelType:m.wheel,exhaust:m.pipe,kit:m.kit})
   }
-  // Fork sliders, rear swingarm, rear spring, chain and carbon front mudguard.
-  const lower=new T.Group();lean.add(lower)
-  const guard=new T.CylinderGeometry(.39,.39,.185,32,1,true,-.98,1.95)
-  guard.rotateX(-pi/2);guard.rotateY(pi/2)
-  part(lower,guard,nose===1?metal:color,0,.356,-.76,1,1,1)
-  for(const k of [-1,1]){
-   rod(lower,metal,V(k*.125,.356,-.76),V(k*.125,.76,-.603),.025)
-   rod(body,0xcd9042,V(k*.125,.666,-.64),V(k*.125,1.01,-.509),.033)
-   rod(lower,rubber,V(k*.129,.369,-.749),V(k*.129,.465,-.708),.036)
-   rod(lower,0xc94921,V(k*.112,.356,-.626),V(k*.112,.445,-.655),.032)
-   const arm=new T.Group();arm.position.set(k*.15,.488,.055);body.add(arm);swing.push(arm)
-   rod(arm,carbon,V(),V(0,-.132,.705),.047)
-   rod(arm,metal,V(0,-.017,.15),V(0,-.061,.54),.021)
-   if(k<0)for(const h of [-.085,.09])rod(arm,0x413631,V(0,h,0),V(0,h-.132,.705),.009)
-   weld(arm)
-   if(style===11){
-    rod(body,carbon,V(k*.207,.87,-.536),V(k*.406,.829,-.675),.023)
-    part(body,cube,color,k*.363,.816,-.681,.19,.025,.159).rotation.z=k*.17
-   }
-  }
-  const spring=Array.from({length:72},(_,j)=>V(.044*Math.sin(j*.65),.44+j*.004,.34-j*.0018+.04*Math.cos(j*.65)))
-  part(body,new T.TubeGeometry(new T.CatmullRomCurve3(spring),72,.009,5),0x97682e,0,0,0,1,1,1)
-  // Hinged skeleton. Solve each two-bone arm to the actual clip-on grip.
-  const spine=new T.Bone(),head=new T.Bone(),hips=new T.Group(),arms=[]
-  rider.add(spine,hips);spine.add(head)
-  // Primary leather, spine insert, piping, shell and sliders use independent dyes.
-  const contrast=id?[0xffffff,0xffbd21,0x131b2a,0x153996][id]:mods.trim
-  const gear=[
-   {Panel:skin,Yoke:0x1c2130,Shell:skin,Suit:contrast,Armor:0x222633,Decal:contrast},
-   {Panel:0x182130,Yoke:skin,Shell:0x121a24,Suit:skin,Armor:skin,Decal:contrast},
-   {Panel:skin,Yoke:contrast,Shell:skin,Suit:0x101825,Armor:contrast,Decal:0x192330,Leather:0x25345c},
-   {Panel:contrast,Yoke:skin,Shell:contrast,Suit:skin,Armor:0x131720,Decal:0x252935,Leather:skin}
-  ][kit]
-
-  head.add(assembly('Helmet',gear));head.position.set(0,.798,-.064)
-  // A previous offline model pack can still supply the full skeleton.
-  const farSuit=vxParts.has('Crouch')?assembly('Crouch',gear):null
-  if(farSuit){farSuit.visible=false;body.add(farSuit)}
-  spine.add(assembly('Torso',gear))
-  const legs=[],up=V(0,1,0)
-  function fit(b,a,c){
-   b.position.copy(a);b.scale.y=a.distanceTo(c)
-   b.quaternion.setFromUnitVectors(up,c.clone().sub(a).normalize())
-  }
-  function limb(name,parent){
-   const joint=new T.Bone();parent.add(joint);joint.add(assembly(name,gear));return joint
-  }
-  for(const k of [-1,1]){
-   const upper=limb('Sleeve',rider),fore=limb('Glove',rider)
-   const hand=new T.Group();rider.add(hand)
-   part(hand,sphere,rubber,0,0,0,.066,.048,.074)
-   part(hand,sphere,0x262933,0,.023,.004,.059,.036,.052)
-   for(let j=0;j<4;j++)rod(hand,rubber,V((j-1.5)*.025,.012,-.04),V((j-1.5)*.025,-.027,-.064),.014)
-   weld(hand)
-   // The inside knee opens into the turn while the sole remains on the peg.
-   const thigh=limb('Thigh',hips),shin=limb('Boot',hips),slider=new T.Group()
-   hips.add(slider)
-   part(slider,sphere,0x171b22,0,0,0,.097,.098,.095)
-   part(slider,sphere,skin,k*.066,.008,-.021,.032,.073,.071)
-   part(slider,sphere,0x222832,k*.082,.007,-.027,.027,.063,.061)
-   weld(slider)
-   const boot=new T.Group();hips.add(boot)
-   part(boot,sphere,0x13161a,0,0,-.047,.067,.078,.124)
-   part(boot,sphere,rubber,0,-.045,-.068,.07,.042,.141)
-   part(boot,sphere,metal,k*.039,-.028,-.146,.029,.027,.049)
-   weld(boot)
-   legs.push({k,thigh,shin,slider,boot})
-   const elbowPad=part(rider,sphere,0x171b23,0,0,0,.076,.074,.078)
-   arms.push({k,upper,fore,hand,elbowPad})
-  }
-  part(hips,sphere,0x101319,0,.002,.01,.188,.112,.156)
-  part(spine,sphere,rubber,0,.635,-.005,.095,.125,.102)
-  weld(hips);weld(lower);weld(body);weld(spine)
-  function pose(r,t,dt,braking){
-   const ease=1-Math.exp(-dt*10),intro=state==='count'&&motion
+  function pose(r,t,dt,braking,cheer=0){
+   const ease=1-Math.exp(-dt*10)
    const accel=T.MathUtils.clamp((r.v-(r.prevV??r.v))/Math.max(.008,dt),-26,22)
    r.prevV=r.v
    const road=reduced?0:Math.sin(r.s*1.37)*Math.min(1,r.v*.025)*.004
@@ -13192,71 +13418,20 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    lean.rotation.z=r.roll+hit*.06*Math.sin(impact*21)
    const pulse=reduced?0:Math.sin(t*(r===me&&time-started<3?32:26)+r.id)*.0011
    body.position.y=(back+r.dive)/2+pulse
-   // Allow the leathers to move slightly between the fixed shoulder and elbow.
-   if(farSuit?.visible)return
-   const tension=reduced?0:clamp(r.v*.013,0,1)
-   for(const {upper,k} of arms){
-    upper.scale.x=1+tension*(.022*Math.sin(t*21+k)+.01*Math.sin(t*32+r.id))
-    upper.scale.z=1+tension*.026*Math.sin(t*24-k)
-   }
-   body.rotation.x=(r.dive-back)/1.52
-   for(const arm of swing)arm.rotation.x=back/.7
-   const tuck=clamp(r.v/68,0,1)
-   const setUp=braking?.27:0
-   const upright=nose===1||nose===2||nose===5
-   const target=(upright?-.68:-.819)-tuck*(upright?.276:.218)+setUp-(r.boost?.064:0)
-   const leanTarget=r.roll+(r===me&&!reduced?bend(r.s+9)*r.v*.16:0)
-   r.shift=blend(r.shift??0,clamp(leanTarget,-.88,.88),8,dt)
-   r.posture=(r.posture??-.91)+(target-(r.posture??-.91))*ease
-   const shift=r.shift,stretch=tuck*.024
-   rider.position.set(-shift*.119,.936,.245+stretch)
-   for(const {k,thigh,shin,slider,boot} of legs){
-    const inside=clamp(-k*shift*1.91,0,1)
-    const knee=V(k*(.248+inside*.153),-.288-inside*.06,-.39+inside*.063)
-    const foot=V(k*.224-rider.position.x,-.472,.004-stretch)
-    fit(thigh,V(k*.104,0,0),knee);fit(shin,knee,foot)
-    slider.position.copy(knee);slider.rotation.y=-k*inside*.28
-    boot.position.copy(foot);boot.rotation.x=-.22-inside*.16
-   }
-   spine.rotation.order='ZXY';spine.rotation.set(r.posture+.045*hit,shift*.22,shift*.18)
-   head.rotation.x=-r.posture-.16+(reduced?0:.009*Math.sin(t*3.2))
-   head.rotation.y=shift*.46;head.rotation.z=-shift*.64
-   head.position.z=-.055+(reduced?0:.003*Math.sin(t*5))
-   for(const {k,upper,fore,hand,elbowPad} of arms){
-    const a=V(k*.201,.504,0).applyQuaternion(spine.quaternion)
-    const c=V(k*.305,.956,-.506).sub(rider.position)
-    if(intro&&!skipShot&&k<0)c.lerp(head.position.clone().applyQuaternion(spine.quaternion).add(V(-.14,.01,-.075)),Math.sin(pi*clamp((count-1.25)/1.46,0,1))**2)
-    if(intro&&!skipShot&&k>0)c.y+=.045*Math.sin(clamp((count-.6)*3,0,pi))
-    const dir=c.clone().sub(a),d=dir.length();dir.normalize()
-    const side=V(k*.58,-1,.68);side.addScaledVector(dir,-side.dot(dir)).normalize()
-    const elbow=a.clone().lerp(c,.5).addScaledVector(side,Math.sqrt(Math.max(.004,.331**2-d*d*.25)))
-    fit(upper,a,elbow);fit(fore,elbow,c);hand.position.copy(c);elbowPad.position.copy(elbow)
-   }
+   body.rotation.x=(back-r.dive)/1.52
+   brakeLight.emissiveIntensity=braking?2.5:.56
+   if(!rider.visible)return
+   const turn=r.roll+(r===me&&!reduced?bend(r.s+9)*r.v*.16:0)
+   r.shift=blend(r.shift??0,clamp(turn,-.88,.88),8,dt)
+   const launch=state==='count'&&motion&&!skipShot?smooth((1.33-count)/1.24):0
+   r.tuck=blend(r.tuck??0,clamp(r.v/68+(r.boost?.11:0)+.65*launch,0,1),7,dt)
+   r.stop=blend(r.stop??0,braking?1:0,12,dt)
+   rig.pose(r.shift,r.tuck*(1-cheer),r.stop,reduced?0:t*2.8,cheer)
   }
-  const jetZ=[.782,.577,.922,.946][exhaust],jetY=[.592,.347,.839,.393][exhaust]
-  const jets=(exhaust===0||exhaust===2?[-1,1]:[1]).map(k=>{
-   const jet=new T.Mesh(plume,plumePaint),light=new T.Sprite(glow(0x3cc4ff))
-   jet.position.set(k*(exhaust===2?.11:.261),jetY,jetZ);jet.rotation.x=exhaust===2?-.09:-.275
-   light.position.copy(jet.position).add(V(0,.012,.057));light.scale.set(.53,.48,1)
-   jet.visible=light.visible=false;body.add(jet,light)
-   return {jet,light,k}
-  })
-  const lamp=new T.Sprite(glow(0x96e4ff))
-  lamp.position.set(0,.914,[-1.075,-.916,-.947,-1.09,-1.14,-1.03][nose]);lamp.scale.set(.99,.31,1);body.add(lamp)
-  const tail=new T.Sprite(glow(0xff1024))
-  tail.position.set(0,[1.008,.921,.906,1.06][tailStyle],[1.007,1.164,.978,.807][tailStyle]);body.add(tail)
-  const reflection=part(bike,new T.PlaneGeometry(),new T.MeshBasicMaterial({map:halo,color:0xff1428,blending:T.AdditiveBlending,transparent:true,depthWrite:false}),0,.045,1.32,.87,2.2,1)
-  reflection.rotation.x=-pi/2
-  function cheer(f){
-   const {upper,fore,hand,elbowPad}=arms[0]
-   spine.rotation.x+=f*.42
-   const shoulder=V(-.201,.504,0).applyQuaternion(spine.quaternion)
-   const elbow=elbowPad.position.clone().lerp(V(-.39,.65,-.164),f)
-   hand.position.lerp(V(-.37,.94,-.135),f)
-   if(f>0){fit(upper,shoulder,elbow);fit(fore,elbow,hand.position);elbowPad.position.copy(elbow)}
-  }
-  const cast=!night&&session.page!=='garage'?sunShadow(bike):null
-  return {cast,style,wheelType,exhaust,kit,bike,body,lean,wheels,rider,farSuit,jets,id,color,tail,reflection,pose,lamp,cheer}
+  const entry={cast,bike,body,lean,wheels,rider,jets:[{jet,light,k:1}],id,tail,reflection,pose,lamp,tune}
+  if(player&&!net)tune(model,mods)
+  else tune(id,{paint:color,suit:color,trim:0xffcb4f,rim:0x191c23,wheel:0,kit:id,pipe:0})
+  return entry
  }
 
  const racers=(net?teamColors.slice(0,net.names.length):solo||session.page==='garage'?[mods.paint]:[mods.paint,0x1e8dff,0xd81930,0xffc311]).map(buildBike)
@@ -13294,56 +13469,39 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   bike.position.copy(at(s,x));bike.rotation.order='YXZ'
   bike.rotation.y=Math.atan2(-dir.x,-dir.z);bike.rotation.x=Math.atan2(dir.y,Math.hypot(dir.x,dir.z))
   lean.rotation.z=reference[i+2]/100
-  for(const wheel of wheels)wheel.rotation.x=-s/.356
+  wheels[0].rotation.x=s/.3066;wheels[1].rotation.x=s/.315
   const k=Math.min(last,Math.max(0,trace.length-3))
   const gap=((trace[k]||0)-reference[k])/1000
   split.textContent='Ghost  '+(gap>0?'+':'')+gap.toFixed(2)+' s'
   split.style.color=gap>0?'#ff9c63':'#5afcd8'
  }
- // The cockpit follows the lens. The horizon still banks with the rider.
+ // First person uses the bike itself. Project the live rear view onto the
+ // two mirror faces in the GLB, leaving the headlight glass untouched.
  const rearCam=new T.PerspectiveCamera(52,3.2,.08,400)
  const rearView=new T.WebGLRenderTarget(384,120)
- // A single live wide-angle view feeds the two mirror lenses.
- function rearLens(side){
-  const lens=new T.CircleGeometry(1,32),uv=lens.attributes.uv
-  for(let i=0;i<uv.count;i++)uv.setX(i,(side<0?.99:.54)-uv.getX(i)*.53)
-  return lens
+ const cockpit={visible:false},mirrorFeed={value:0}
+ const glass=me.bike.getObjectByName('Body_Glass')
+ glass.updateMatrix()
+ glass.material.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,{glassFrame:{value:glass.matrix},rear:{value:rearView.texture},mirrorFeed})
+  s.vertexShader='uniform mat4 glassFrame;varying vec3 lens;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n lens=(glassFrame*vec4(position,1.)).xyz;')
+  s.fragmentShader='uniform sampler2D rear;uniform float mirrorFeed;varying vec3 lens;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+   if(mirrorFeed>.5 && lens.y>1.18 && abs(lens.x)>.26){
+    vec2 view=vec2((lens.x>0.?.25:.75)+(lens.x-sign(lens.x)*.37)*3.1,(lens.y-1.26)*10.+.5);
+    outgoingLight=texture2D(rear,clamp(view,vec2(.01),vec2(.99))).rgb;
+   }
+   #include <opaque_fragment>
+  `)
  }
- const cockpit=new T.Group()
- camera.add(cockpit);scene.add(camera)
- for(const k of [-1,1]){
-  rod(cockpit,metal,V(0,-.35,-.67),V(k*.43,-.26,-.58),.028)
-  rod(cockpit,carbon,V(k*.28,-.27,-.59),V(k*.52,-.26,-.58),.047)
-  part(cockpit,sphere,rubber,k*.37,-.25,-.57,.081,.065,.09)
-  part(cockpit,sphere,mods.paint,k*.37,-.216,-.59,.058,.037,.056)
-  rod(cockpit,carbon,V(k*.38,-.23,-.61),V(k*.51,-.084,-.77),.014)
-  part(cockpit,sphere,carbon,k*.54,-.075,-.76,.113,.057,.035).rotation.z=k*.22
-  part(cockpit,rearLens(k),basic(0xc7e3ff,rearView.texture),k*.54,-.075,-.723,.099,.046,1).rotation.z=k*.22
-  for(let j=0;j<4;j++){
-   part(cockpit,sphere,rubber,k*(.313+j*.034),-.231,-.563,.022,.043,.072)
-   part(cockpit,sphere,metal,k*(.313+j*.034),-.211,-.55,.014,.022,.038)
-  }
-  rod(cockpit,metal,V(k*.18,-.237,-.63),V(k*.425,-.204,-.651),.009)
-  part(cockpit,sphere,metal,k*.425,-.204,-.651,.016,.016,.016)
-  part(cockpit,tube,0xc99a4a,k*.162,-.278,-.64,.047,.026,.047)
-  part(cockpit,tube,metal,k*.162,-.259,-.64,.029,.016,.029)
- }
- part(cockpit,sphere,carbon,0,-.37,-.72,.36,.15,.17)
- part(cockpit,sphere,mods.paint,0,-.375,-.70,.33,.135,.14)
- cockpit.visible=false
+
  // Assemble the podium only after a finish. All meshes are reused on retry.
  let ceremony,champion,confetti,burst,finishTime=0
  const finalists=[]
  function celebrate(){
-  finishTime=time;skipShot=false
+  finishTime=time;skipShot=false;salute(solo?newBest:place===1)
   if(ghost)ghost.bike.visible=false
   if(ceremony){
-   for(const f of finalists){
-    const rank=f.userData.rank
-    f.traverse(piece=>{
-     if(piece.userData.gear)piece.geometry=assembly(piece.userData.gear,{Suit:rankColors[rank]}).geometry
-    })
-   }
+   for(const f of finalists)f.userData.tint.set(rankColors[f.userData.rank])
   }else{
    ceremony=new T.Group();scene.add(ceremony)
    ceremony.position.copy(at(38,0,.08))
@@ -13352,46 +13510,35 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    const gold=0xffb524
    for(const [i,x,h,color] of [[2,-1.85,.66,0xbddeff],[1,0,1.05,gold],[3,1.85,.45,0xff8052]]){
     if(i>racers.filter(r=>!r.out).length)continue
-    part(ceremony,cube,carbon,x,h/2,0,1.78,h,1.5)
+    part(ceremony,cube,0x171b22,x,h/2,0,1.78,h,1.5)
     part(ceremony,cube,basic(color),x,h,0,1.8,.045,1.52)
     const number=texture(128,128,c=>{
      c.fillStyle='#'+color.toString(16);c.font='italic 900 110px Arial';c.textAlign='center';c.fillText(i,62,104)
     })
     const face=basic(0xffffff,number);face.transparent=true
     part(ceremony,new T.PlaneGeometry(),face,x,h*.49,.765,h*.88,h*.88,1)
-    const suit=rankColors[i-1]
-    const athlete=new T.Group(),gear={Suit:suit}
-    ceremony.add(athlete);athlete.position.set(x,h,0);finalists.push(athlete);athlete.userData.rank=i-1
-    const torso=assembly('Torso',gear),helmet=assembly('Helmet',gear)
-    torso.userData.gear="Torso";helmet.userData.gear="Helmet"
-    torso.position.y=.87;helmet.position.y=1.64
-    helmet.rotation.y=torso.rotation.y=pi
-    athlete.add(torso,helmet)
-    function segment(name,a,b){
-     const m=assembly(name,gear);m.userData.gear=name
-     m.position.copy(a);m.scale.y=a.distanceTo(b)
-     m.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize())
-     athlete.add(m)
-    }
-    part(athlete,sphere,rubber,0,.85,0,.196,.127,.138)
-    for(const k of [-1,1]){
-     const knee=V(k*.138,.46,.048),elbow=V(k*.39,i===1?1.62:1.09,.016)
-     const glove=V(k*(i===1?.155:.33),i===1?1.96:.843,.108)
-     segment('Boot',V(k*.174,.085,0),knee)
-     segment('Thigh',V(k*.085,.889,0),knee)
-     segment('Sleeve',V(k*.19,1.38,0),elbow)
-     segment('Glove',elbow,glove)
-     part(athlete,sphere,carbon,k*.175,.075,.061,.089,.075,.159)
-     part(athlete,sphere,carbon,elbow.x,elbow.y,elbow.z,.076,.079,.077)
-     part(athlete,sphere,carbon,k*.19,1.385,0,.09,.093,.095)
-     part(athlete,sphere,rubber,glove.x,glove.y,glove.z,.074,.078,.078)
-    }
+    const athlete=new T.Group(),rider=vxClone(vxFleet.rider)
+    const {pivot,suit,stand}=vxRider(T,rider,print,i)
+    athlete.add(pivot);suit.value.set(rankColors[i-1]);stand(i===1,0)
+    athlete.userData={rank:i-1,tint:suit.value,stand}
+    ceremony.add(athlete);athlete.position.set(x,h,0);finalists.push(athlete)
    }
-   champion=new T.Group();ceremony.add(champion)
-   part(champion,tube,gold,0,.17,0,.054,.35,.054)
-   part(champion,tube,carbon,0,0,0,.18,.085,.18)
-   part(champion,new T.CylinderGeometry(.255,.088,.345,24),gold,0,.4,0,1,1,1)
-   for(const k of [-1,1])part(champion,ring,gold,k*.217,.42,0,.57,.7,.9)
+   // Draw the cup from a turned, double-walled profile with swept handles.
+   champion=new T.Group();champion.scale.setScalar(.79);ceremony.add(champion)
+   const goldLeaf=new T.MeshStandardMaterial({color:0xffbb42,metalness:.92,roughness:.19})
+   const dark=new T.MeshStandardMaterial({color:0x171d2a,metalness:.73,roughness:.32})
+   function turn(profile,material){
+    const g=new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),64)
+    champion.add(new T.Mesh(g,material))
+   }
+   turn([[0,0],[.125,0],[.13,.012],[.13,.042],[.118,.052],[.118,.076],[.103,.087],[0,.087]],dark)
+   turn([[.13,.02],[.132,.022],[.132,.03],[.13,.032]],goldLeaf)
+   turn([[0,.083],[.106,.083],[.106,.095],[.08,.1],[.04,.14],[.029,.175],[.033,.19],[.055,.204],[.067,.224],[.088,.232],[.137,.28],[.18,.37],[.202,.46],[.215,.477],[.215,.488],[.199,.488],[.189,.46],[.16,.37],[.126,.29],[.08,.25],[0,.24]],goldLeaf)
+   for(const k of [-1,1]){
+    const arc=new T.CatmullRomCurve3([[.18,.394],[.274,.46],[.317,.42],[.298,.348],[.196,.289],[.124,.263]].map(([x,y])=>V(k*x,y,0)))
+    champion.add(new T.Mesh(new T.TubeGeometry(arc,28,.013,10,false),goldLeaf))
+   }
+
    // Ballistic sparks on a single draw call. Store each burst in podium space.
    const count=384
    const positions=new T.BufferAttribute(new Float32Array(count*3),3)
@@ -13421,10 +13568,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  }
  let rankColors=[]
  function podium(){
-  const t=Math.max(0,time-finishTime-(motion&&!skipShot?1.55:0))
+  const t=Math.max(0,time-finishTime-(motion&&!skipShot?parade:0))
+  const lift=motion&&!skipShot?smooth((t-.18)/1.08)*(.972+.028*Math.cos(t*4)):1
   for(const [i,f] of finalists.entries()){
-   f.rotation.y=reduced?0:.084*Math.sin(t*1.7+i*2.3)
-   f.scale.y=reduced?1:1+.006*Math.sin(3*t+i)
+   if(f.userData.rank===0)f.userData.stand(true,lift)
+   else f.rotation.y=motion?.096*Math.sin(t*1.7+i*2.3):0
   }
   const a=reduced?0:.11*Math.sin(t*.9)
   const zoom=!motion||skipShot?0:1.5*Math.exp(-t*2)
@@ -13432,9 +13580,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   const d=portrait?6.1/camera.aspect:Math.max(7.6,15/camera.aspect)
   camera.position.copy(at(38-d-zoom,a*5,2.65))
   camera.lookAt(at(38,portrait?0:-d*camera.aspect*.14,portrait?1.9-d*.145:1.78))
-  champion.position.set(0,3.03+(reduced?0:.045*Math.sin(t*3)),.1)
-  champion.rotation.y=a*5
-  champion.scale.setScalar(motion&&!skipShot?smooth(t*2.2):1)
+  champion.position.set(0,2.155+.585*lift,.28-.196*lift)
   burst(t)
   confetti.forEach((p,i)=>{
    p.visible=!reduced
@@ -13444,7 +13590,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  }
  // Switch the camera independently of race time. Skip never advances a
  // network clock or simulates any distance on behalf of the player.
- const motion=!reduced&&settings.cinema!==false
+ const motion=!reduced&&settings.cinema!==false,parade=2.72
  let skipShot=false,followX=0,leanCam=0,shake=0,passPulse=0,previousPlace=4
  let turnTo=null,angle=session.angle??1.14,zoom=session.zoom??0,drag=null,inspection=0,started=-10
  const skip=document.createElement('button')
@@ -13476,10 +13622,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   const {v,roll}=me,helmet=view===3,first=view>=2,close=view===1
   followX=blend(followX,x,17,dt);leanCam=blend(leanCam,roll,9,dt)
   const bump=reduced?0:Math.sin(s*.52)*v*.000038+Math.sin(time*36)*shake*.025
-  const distance=helmet?.1:first?.65:close?3.61:portrait?4.86:3.86
+  const distance=helmet?.1:first?.65:close?3.61:portrait?4.86:4.36
   const height=helmet?1.53:first?1.32:close?1.24:portrait?1.92:1.48
   const position=at(s-distance,followX+bump,height+bump)
-  const target=at(s+(first?19:close?6:9),followX*.94,first?1.22:close?.45:portrait?.55:.53)
+  const target=at(s+(first?19:close?6:9),followX*.94,first?1.22:close?.45:portrait?.55:.38)
   let fov=(portrait?65:close?60:54)+(reduced?0:Math.pow(v/70,1.5)*11+boostBlend*8+passPulse*2)
   const intro=state==='count'&&motion&&!skipShot
   if(intro){
@@ -13487,13 +13633,20 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    // One continuous dolly and orbit. End exactly at the chase camera,
    // including the short countdown used for a private room.
    const travel=smooth((4.2-c)/1.32),t=smooth((3.55-c)/3.04)
-   const a=.56+(pi-.56)*t,enter=smooth((t-.56)/.44)
-   const start=portrait?3.91:2.77,dist=start+(Math.max(3,distance)-start)*t
+   const a=.66+(pi-.66)*t,enter=smooth((t-.56)/.44)
+   const start=portrait?4.05:3.21,dist=start+(Math.max(3,distance)-start)*t
    const goal=target.clone(),end=position.clone()
-   position.copy(at(s+Math.cos(a)*dist+2.33*(1-travel),x+Math.sin(a)*dist+2.52*(1-travel),
-    1.12+1.56*(1-travel)+(height-1.12)*t)).lerp(end,enter)
-   target.copy(at(s+.04,x,.883-t*.12)).lerp(goal,enter)
-   fov=(portrait?58:40)*(1-t)+fov*t+7*(1-travel)
+   position.copy(at(s+Math.cos(a)*dist+-.41*(1-travel),x+Math.sin(a)*dist+-.41*(1-travel),
+    1.12-.76*(1-travel)+(height-1.12)*t)).lerp(end,enter)
+   target.copy(at(s+.04,x,.806-t*.12)).lerp(goal,enter)
+   fov=(portrait?58:40)*(1-t)+fov*t+1*(1-travel)
+  }
+  if(cockpit.visible){
+   me.body.updateWorldMatrix(true,false)
+   const eye=V(0,1.47,-.24).applyMatrix4(me.body.matrixWorld)
+   position.copy(eye)
+   target.copy(V(0,1.03,2.6).applyMatrix4(me.body.matrixWorld))
+   fov=portrait?78:67
   }
   camera.position.copy(position);camera.lookAt(target)
   if(!reduced)camera.rotateZ(-leanCam*(helmet?.36:first?.21:.099)+bump*.08)
@@ -13501,10 +13654,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(racing)drawHud()
  }
  function finishOrbit(t){
-  const a=pi-2.28*smooth(t/1.52),s=me.s+t*4
-  camera.fov=portrait?56:39
-  camera.position.copy(at(s+Math.cos(a)*3.76,me.x+Math.sin(a)*3.76,1.19))
-  camera.lookAt(at(s,me.x,.91))
+  const travel=smooth(t/parade),a=pi-2.56*travel,s=me.s+t*4
+  const radius=(portrait?3.95:3.78)-.53*Math.sin(travel*pi)
+  camera.fov=portrait?59:42+6*(1-travel)
+  camera.position.copy(at(s+Math.cos(a)*radius,me.x+Math.sin(a)*radius,1.37-.78*Math.sin(travel*pi)))
+  camera.lookAt(at(s,me.x,.876))
  }
  // Reuse a fixed particle buffer. Spawn from the tyre contact patch or the
  // outside barrier and integrate gravity in world space rather than screen space.
@@ -13579,34 +13733,14 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  let {auto,view,diff,sound}=session
  let state='grid',ctx,motor,gain,wind,elapsed=0,count=3,lap=1,lapStart=0,best=Infinity,place=4
  let raf,last=0,acc=0,time=0,nextMap=0,portrait=false,disposed=false,quality=1,boostBlend=0
+ const audio=vxAudio(()=>sound)
+ const {beep,startSound,signal,salute}=audio
  function motorOn(){
-  if(!ctx&&window.AudioContext){
-   ctx=new AudioContext();motor=ctx.createOscillator();gain=ctx.createGain()
-   const filter=ctx.createBiquadFilter();filter.frequency.value=550
-   motor.type='sawtooth';motor.connect(filter);filter.connect(gain);gain.connect(ctx.destination)
-   gain.gain.value=0;motor.start()
-   const rumble=ctx.createOscillator(),body=ctx.createGain()
-   rumble.type='triangle';rumble.frequency.value=0;body.gain.value=.45
-   const half=ctx.createGain(),pitch=ctx.createConstantSource()
-   pitch.offset.value=0;half.gain.value=.5;pitch.connect(half);half.connect(rumble.frequency);pitch.start()
-   rumble.connect(body);body.connect(filter);rumble.start();motor.sub=pitch.offset
-   const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),noise=ctx.createBufferSource()
-   const samples=buffer.getChannelData(0)
-   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
-   noise.buffer=buffer;noise.loop=true;wind=ctx.createGain();wind.gain.value=0
-   const air=ctx.createBiquadFilter();air.frequency.value=1100
-   noise.connect(air);air.connect(wind);wind.connect(ctx.destination);noise.start()
-  }
-  ctx?.resume()
- }
- function beep(freq){
-  if(!ctx||!sound)return
-  const osc=ctx.createOscillator(),g=ctx.createGain()
-  osc.frequency.value=freq;g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2)
-  osc.connect(g);g.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.22)
+  audio.start()
+  ;({ctx,motor,gain,wind}=audio)
  }
  function resetGrid(){
-  racers.forEach((r,i)=>Object.assign(r,{s:net?0:i*5,x:net?(i-(racers.length-1)/2)*3:i%2?-2:2,v:0,dx:0,roll:0,nitro:1,boost:false,impact:0,angle:0,finished:false}))
+  racers.forEach((r,i)=>Object.assign(r,{s:net?0:i*5,x:net?(i-(racers.length-1)/2)*3:i%2?-2:2,v:0,dx:0,roll:0,nitro:1,boost:false,impact:0,travel:0,finished:false,prevV:0,pitch:0,dive:0,pitchRate:0,tuck:0,shift:0,stop:0}))
   elapsed=lapStart=0;lap=1;best=Infinity;place=4;count=net||!motion?3:4.2
   followX=me.x;leanCam=0;skipShot=false;previousPlace=racers.length;passPulse=shake=0
  }
@@ -13614,22 +13748,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  function clearKeys(){keys.clear();held.clear();root.querySelectorAll('.on').forEach(b=>b.classList.remove('on'))}
  const labels=['Speed','Handling','Braking','Nitro']
  const modes=['Quick race','Career','Time trial','Championship']
- // Swap only the motorcycle. Keep the renderer, light probe, turntable,
- // pointer controls and workshop in place throughout parts selection.
  function previewBike(i){
-  selectBike(i)
-  const old=me.bike
-  scene.remove(old)
-  const shared=new Set([sphere,cube,plume,tube,shadow,plumePaint,...materials.values(),enamel])
-  const release=new Set(assemblies.values())
-  assemblies.clear()
-  old.traverse(o=>{
-   if(o.isMesh)release.add(o.geometry)
-   if(o.material)release.add(o.material)
-  })
-  for(const asset of release)if(!shared.has(asset))asset.dispose()
-  me=racers[0]=buildBike(mods.paint,0)
-  resetGrid();show()
+  selectBike(i);me.tune(i,mods);show()
  }
  function partBadge(part,i){
   const ink='#'+mods.rim.toString(16).padStart(6,'0')
@@ -13642,21 +13762,16 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    const muffler=`<path fill="none" stroke="#b58e6c" stroke-width="3" d="M6 14H12L17 9"/><path fill="${['#acbccc','#151b20','#80a0d5','#dfb88d'][i]}" stroke="#ecf9ff" stroke-width=".8" d="${i===1?'M15 7L30 4L33 10L17 13Z':i===3?'M14 9L42 2L44 11L14 12Z':'M14 7L39 3L41 10L16 14Z'}"/><path d="M19 7L20 12M27 6L28 11" stroke="#3c4655" stroke-width="1.7"/>`
    return `<svg viewBox="0 0 50 34" aria-hidden="true"><g transform="translate(0 ${i===1||i===3?8:0})">${muffler}</g>${i===0||i===2?`<g transform="translate(${i?4:0} 15)">${muffler}</g>`:''}</svg>`
   }
-  const main='#'+mods.suit.toString(16).padStart(6,'0'),trim='#'+mods.trim.toString(16).padStart(6,'0')
+  const main='#'+(mods.matchSuit?mods.paint:mods.suit).toString(16).padStart(6,'0'),trim='#'+mods.trim.toString(16).padStart(6,'0')
   return `<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M15 3L9 5 2 20 7 24 12 15 12 31H28V15L33 24 38 20 31 5 25 3Z" fill="${[main,'#172130',main,trim][i]}" stroke="#abc4d9"/><path d="${['M10 7L20 23L30 7 25 3H15Z','M8 9L12 4H28L32 9L26 11V21H14V11Z','M10 6L19 12V31H13Z M30 6L21 12V31H27Z','M12 9L28 12V22L12 19Z'][i]}" fill="${['#1a202c',main,trim,main][i]}"/><path d="M16 2H24L22 5H18Z" fill="#132035"/></svg>`
  }
 
 
  function bikeBadge(i){
   const paint=(save.mods[i]?.paint??vxBikes[i][1]).toString(16).padStart(6,'0')
-  const [nose,tail,rim]=vxDesigns[i]
-  const front=['M42 18L56 8 69 6 79 17 64 21 55 36 38 35Z','M41 19Q47 5 61 13L57 22Z M66 13a5 5 0 1 0 10 0a5 5 0 1 0-10 0','M41 17L54 9 67 11 60 25Z M67 8L77 13 69 21Z','M39 16Q63 -4 78 16L66 23 56 36 42 32Z','M41 14L59 7 67 10 85 17 68 18 54 35 36 34Z M52 21L77 23 59 25Z','M37 16L61 8 66 1 78 16 65 21 57 36 37 36Z'][nose]
-  const back=['M5 7L38 14 50 13 35 23Z','M1 12H39L51 20H25V27H6Z','M6 15Q9 7 22 12L41 13 46 21H15Z','M14 3L44 15 36 20Z'][tail]
-  const wheel=x=>`<circle cx="${x}" cy="32" r="11" fill="#091325" stroke="#a1b7ca" stroke-width="2"/><circle cx="${x}" cy="32" r="5.5" fill="none" stroke="#${paint}" stroke-width="5" stroke-dasharray="${[3,5,1,2][rim]} 2"/>`
-  return `<svg viewBox="0 0 94 46" aria-hidden="true" fill="#${paint}">
-   ${wheel(16)}${wheel(78)}
-   <path stroke="#b2c6d6" stroke-width="3" fill="none" d="M16 32L44 24 29 14M78 32L62 8M43 14L55 34 34 30Z"/>
-   <path d="${back} ${front}"/><path fill="#ffffffbc" d="M45 16L61 12 53 17Z"/>
+  return `<svg viewBox="0 0 94 44" aria-hidden="true" fill="#${paint}">
+   <path d="M4 32L20 5H90L74 32Z" opacity=".28"/><path d="M4 32L20 5H28L12 32ZM16 32L32 5H37L21 32Z"/>
+   <text x="32" y="32" fill="white" style="font:italic 1000 32px Arial">${String(i+1).padStart(2,'0')}</text>
   </svg>`
  }
 
@@ -13704,7 +13819,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(garage){
    const tabs=['Bikes','Paint','Trim','Wheels','Exhaust','Rider','Upgrades']
    const field=['','paint','trim','rim','pipe','suit'][tabs.indexOf(tab)]
-   const colors=[0xffffff,0xf12832,0xff6400,0xffc900,0x75f426,0x00ccff,0x1859ff,0xbf28ff,0x182131]
+   const colors=[...vxFinishes.map(([,hex])=>vxColour(hex)),0xffffff,0xf12832,0xff6400,0xffc900,0x75f426,0x00ccff,0x1859ff,0xbf28ff,0x182131]
    const bars=stats.map((v,i)=>`<div>${labels[i]} <b>${v}</b><i style="--level:${v}%"></i></div>`).join('')
    let tools=''
    if(tab==='Bikes')tools=vxBikes.map(([name],i)=>menuBtn('model'+i,bikeBadge(i)+name,i===model?'chosen':'')).join('')
@@ -13714,18 +13829,19 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    }).join('')
    else{
     const choices={
-     Wheels:['wheel',['Six spoke','Tri-blade','Wire','Split Y']],
+     Wheels:['wheel',['Satin','Polished','Matte','Anodised']],
      Rider:['kit',['Factory','Stealth','Heritage','Team']],
-     Exhaust:['pipe',['Twin sport','Short carbon','Underseat','Low megaphone']]
+     Exhaust:['pipe',['Titanium','Graphite','Blue steel','Copper']]
     }[tab]
     if(choices){
      const [part,names]=choices
      tools=names.map((l,i)=>menuBtn(part+i,partBadge(part,i)+l,i===mods[part]?'chosen':'')).join('')
     }
-    if(field!=='pipe')tools+=colors.map((c,i)=>menuBtn('color'+c,`<i style="background:#${c.toString(16).padStart(6,'0')}"></i><span>${['White','Red','Orange','Gold','Lime','Cyan','Blue','Purple','Black'][i]}</span>`,mods[field]===c?'chosen':'')).join('')
+    if(field==='suit')tools+=menuBtn('match','Match bike',mods.matchSuit?'chosen':'')
+    if(field!=='pipe')tools+=colors.map((c,i)=>menuBtn('color'+c,`<i style="background:#${c.toString(16).padStart(6,'0')}"></i><span>${[...vxFinishes.map(f=>f[0]),'White','Red','Orange','Gold','Lime','Cyan','Blue','Purple','Black'][i]}</span>`,(field==='suit'&&mods.matchSuit?mods.paint:mods[field])===c?'chosen':'')).join('')
    }
-   panel.innerHTML=nav+`<button class="vx-ignite" data-vx="startEngine">Ignition</button><div class="vx-tabs">${tabs.map(t=>menuBtn(t,t,t===tab?'chosen':'',!owned&&t!=='Bikes')).join('')}</div>
-    <div class="vx-spec"><small>${vxDesigns[model][5]}</small><h2>${spec[0]}</h2>${bars}</div>
+   panel.innerHTML=nav+`<button class="vx-ignite" data-vx="startEngine">Ignition</button><div class="vx-tabs">${tabs.map(t=>menuBtn(t,t==='Bikes'?'Builds':t,t===tab?'chosen':'',!owned&&t!=='Bikes')).join('')}</div>
+    <div class="vx-spec"><small>Street &nbsp; / &nbsp; Tune ${String(model+1).padStart(2,'0')}</small><h2>${spec[0]}</h2>${bars}</div>
     <div class="vx-dock"><div class="vx-strip">${tools}</div>${menuBtn('equip',owned?'Select ❯':'Buy · '+cost+' CR','vx-go',!owned&&save.cash<cost)}</div>`
    find('.vx-tabs .chosen')?.scrollIntoView({block:'nearest',inline:'nearest'})
    find('.vx-strip .chosen')?.scrollIntoView({block:'nearest',inline:'center'})
@@ -13733,7 +13849,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     const b=e.target.closest('[data-vx]');if(!b||b.disabled)return
     const cmd=b.dataset.vx,n=Number(cmd.match(/\d+$/)?.[0])
     if(cmd==='home')return previous()
-    if(cmd==='startEngine'){motorOn();started=time;beep(255);return}
+    if(cmd==='startEngine'){motorOn();started=time;startSound();return}
     if(cmd==='equip'){
      if(!owned){if(save.cash<cost)return;save.cash-=cost;save.owned.push(model)}
      save.model=model;session.persist();return previous()
@@ -13752,9 +13868,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
      save.cash-=price;mods.levels[n]++
      selectBike(model);session.persist();show();return
     }
-    if(cmd.startsWith('kit'))mods.kit=n
+    if(cmd==='match')mods.matchSuit=true
+    else if(cmd.startsWith('kit'))mods.kit=n
     else if(cmd.startsWith('wheel'))mods.wheel=n
-    else mods[field]=n
+    else{mods[field]=n;if(field==='suit')mods.matchSuit=false;if(field==='trim')mods.striped=true}
     session.persist();previewBike(model)
    }
    return
@@ -13762,7 +13879,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(select){
    const goal=mode===1?(save.stage===10?'Career complete':track<save.stage?'Cleared':'Finish in the top two to advance'):mode===3?'Round '+(track+1)+'/10 · '+save.points[0]+' pts · P'+rank():solo?'Solo · Beat your best time':'Four riders'
    panel.innerHTML=nav+`<div class="vx-event">${headings}<h2>${title}</h2><canvas width="300" height="152"></canvas>
-    <p>${goal}<br>${(length/1000).toFixed(2)} km × ${laps} · Best ${record}</p></div>
+    <p>${goal}<br>${(length/1000).toFixed(2)} km × ${laps} · Best ${record}</p>${mode===0||solo?menuBtn('quay','Quay Circuit · 5 themes'):''}</div>
     <div class="vx-dock"><div class="vx-strip">${vxTracks.map(([name,sky,light],i)=>{
      const locked=mode===1&&i>save.stage||mode===3&&i!==save.cup
      return menuBtn('map'+i,`<svg viewBox="-40 -215 640 480" style="background:linear-gradient(115deg,${sky},${light})" aria-hidden="true"><polygon points="${vxTracks[i][7].join(' ')}" stroke="white" stroke-linejoin="round" stroke-width="26" fill="#02122b80"/></svg>${locked?'Locked · ':i<save.stage&&mode===1?'✓ ':''}${name}`,track===i?'chosen':'',locked)
@@ -13771,9 +13888,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    preview.strokeStyle='white';preview.lineWidth=5;preview.stroke(route)
    find('.vx-strip .chosen').scrollIntoView({block:'nearest',inline:'center'})
   }else if(home){
-   panel.innerHTML=`${wallet}<h1>VELOCITY <em>X</em></h1><small>${spec[0]} &nbsp; / &nbsp; ${title} &nbsp; <button type="button" class="vq-link" data-vx="quay">STRADA 3D ↗</button></small>
+   panel.innerHTML=`${wallet}<h1>VELOCITY <em>X</em></h1><small>${spec[0]} &nbsp; / &nbsp; ${title}</small>
+    <div class="vx-finishes" role="group" aria-label="Paint finish">${vxFinishes.map(([name,hex],i)=>`<button data-vx="paint${i}" style="--paint:${hex}" title="${name}" aria-label="${name}" aria-pressed="${vxColour(hex)===mods.paint}"></button>`).join('')}<strong>${vxFinishes.find(([,h])=>vxColour(h)===mods.paint)?.[0]||'Custom'}</strong></div>
+
     <div class="vx-modes">${modes.map((m,i)=>menuBtn('mode'+i,m,i===mode?'chosen':'')).join('')}${menuBtn('garage','Garage')}${friendsAvailable()?menuBtn('online','Play with friends'):menuBtn('tracks','Tracks')}</div>
-    ${options}<p>${controls}</p>${action('Start race')}<div class="vx-links">${menuBtn('progress','Level '+level())}${menuBtn('records','Leaderboard')}${menuBtn('settings','Settings')}</div>`
+    ${options}<p>${controls} · <a class="vx-art" href="./vx-quay-credits.txt" target="_blank" rel="noopener">Art credits</a></p>${action('Start race')}<div class="vx-links">${menuBtn('progress','Level '+level())}${menuBtn('records','Leaderboard')}${menuBtn('settings','Settings')}</div>`
   }else{
    if(done)panel.classList.add('vx-finish')
    const next=mode===3?!cupRank:mode===1&&place<=2&&track<9
@@ -13792,6 +13911,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    if(['records','progress','settings'].includes(cmd)){session.page=cmd;show();return}
    if(cmd==='online')return friends()
    if(cmd==='quay')return vxQuay()
+   if(/^paint[0-5]$/.test(cmd)){
+    mods.paint=vxColour(vxFinishes[+cmd.slice(5)][1])
+    me.tune(model,mods);session.persist();show();return
+   }
    if(cmd==='garage')return rebuild({page:'garage',tab:'Bikes'})
    if(cmd==='go'||cmd==='restart')return begin(paused&&cmd==='go')
    if(cmd==='tracks'){session.page='tracks';show();return}
@@ -13813,7 +13936,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(!resume){
    eventDay=day();peak=impacts=0;resetGrid();startTrace()
    if(ceremony)ceremony.visible=false
-   gameAnalytics.start(false);beep(480)
+   gameAnalytics.start(false);startSound()
   }
   state=count>0?'count':'race'
   panel.hidden=true;hud.hidden=false;last=performance.now();acc=0
@@ -13858,7 +13981,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  }
  function finishRoom(){
   if(state==='finish')return
-  state='finish';leaderboard();net.finish();clearKeys();beep(place===1?1040:420)
+  state='finish';leaderboard();net.finish();clearKeys()
   rankColors=standings().filter(r=>!r.out).map(r=>r.color)
   celebrate()
   award=0
@@ -13944,7 +14067,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     const old=r.s
     r.targetS+=delta*r.v;r.targetX=clamp(r.targetX+delta*r.dx,-7.35,7.35)
     r.s+=(r.targetS-r.s)*Math.min(1,dt*15);r.x+=(r.targetX-r.x)*Math.min(1,dt*18)
-    r.roll+=(r.targetRoll-r.roll)*Math.min(1,dt*16);r.angle-=(r.s-old)/.356
+    r.roll+=(r.targetRoll-r.roll)*Math.min(1,dt*16);r.travel+=r.s-old
    }
   }
   lap=Math.min(laps,Math.floor(me.s/length)+1)
@@ -13956,7 +14079,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(net&&(net.seat||!gridReady||net.held()))return
   if(state==='count'){
    const prev=Math.ceil(count);count-=dt
-   if(Math.ceil(count)!==prev)beep(count<=0?960:480)
+   if(Math.ceil(count)!==prev&&count<=3)signal(count<=0)
    if(count<=0)state='race'
    return
   }
@@ -13994,7 +14117,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    if(front&&gap(front)<2.25&&Math.abs(front.x-r.x)<.87){
     r.v=Math.min(r.v,front.v*.96);r.dx=r.x>front.x?7:-7
    }
-   r.s+=r.v*dt;r.angle-=r.v*dt/.356
+   r.s+=r.v*dt;r.travel+=r.v*dt
    if(!r.finished&&r.s>=length*laps)r.finished=elapsed
   }
   peak=Math.max(peak,me.v)
@@ -14008,7 +14131,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    best=Math.min(best,elapsed-lapStart);lapStart=elapsed
    if(lap<laps){lap++;beep(780)}
    else{
-    state='finish';beep(place===1?1040:420)
+    state='finish'
     reward()
     appResult({score:solo?Math.round(1000000/elapsed):4-place,won:solo?newBest:place===1,ms:Math.round(elapsed*1000),diff})
     show()
@@ -14031,10 +14154,13 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(solo)drawTrace()
   fuel.style.transform='scaleX('+me.nitro+')';rpm.style.transform='scaleX('+Math.min(1,.24+(km-(g-1)*47)/62)+')'
   bar.textContent=(solo?'TIME TRIAL':place+'/'+racers.length+'   LAP '+lap+'/'+laps)+'   '+clock(elapsed)
-  const label=net&&!gridReady?'SYNC':state==='count'?count>3?'':String(Math.ceil(count)):elapsed<.65?'GO':''
+  hud.classList.toggle('vx-launch',state==='count'&&motion&&!skipShot&&count>.65)
+  const label=net&&!gridReady?'SYNC':state==='count'?count>3?'READY':String(Math.ceil(count)):elapsed<.65?'GO':''
   if(counter.textContent!==label){
+   if(net?.seat&&gridReady&&['3','2','1','GO'].includes(label))signal(label==='GO')
    counter.textContent=label
-   if(!reduced&&label)counter.animate([{scale:'1.5',opacity:0},{scale:'1',opacity:1,offset:.4},{scale:'.92',opacity:1}],{duration:380})
+   counter.dataset.signal=label
+   if(motion&&label)counter.animate([{scale:'.9'},{scale:'1.05',offset:.34},{scale:'1'}],{duration:240})
   }
   if(time>=nextMap){
    nextMap=time+.05
@@ -14042,7 +14168,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    for(let i=racers.length-1;i>=0;i--){if(racers[i].out)continue;map.fillStyle=net?'#'+racers[i].color.toString(16).padStart(6,'0'):i?'white':'#ff6900';map.beginPath();map.arc(...point(at(racers[i].s)),racers[i]===me?9:5,0,2*pi);map.fill()}
   }
   if(motor){
-   const rpm=state==='count'?56+68*Math.sin(count*3)**4:45+km*.41+(km-(g-1)*47)*1.4+boostBlend*33
+   const rpm=state==='count'?48+133*Math.sin(count*3)**4+14*Math.cos(count*7):45+km*.41+(km-(g-1)*47)*1.4+boostBlend*33
    motor.frequency.setTargetAtTime(rpm,ctx.currentTime,.045);motor.sub.setTargetAtTime(rpm,ctx.currentTime,.075)
   }
  }
@@ -14052,9 +14178,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   portrait=w<h;camera.aspect=w/h
   const ratio=[1.22,1.78,2,2.5][tier]*quality
   const pixels=[640000,1320000,2280000,3400000][tier]
-  const dpr=Math.min(devicePixelRatio,ratio,Math.sqrt(pixels/(w*h))*quality)
-  if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr)
-  renderer.setSize(w,h,false);camera.updateProjectionMatrix()
+  const dpr=Math.min(Math.max(devicePixelRatio,tier>1?1.34:1),ratio,Math.sqrt(pixels/(w*h))*quality)
+  renderer.setDrawingBufferSize(w,h,dpr);camera.updateProjectionMatrix()
   const {width,height}=renderer.domElement
   if(postFX){
    screen.setSize(width,height);film.uniforms.px.value.set(1/width,1/height)
@@ -14076,12 +14201,14 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   else if(fps>55&&late<windowFrames*.04){
    if(++stable>=4){quality=Math.min(1,quality+.0575);stable=0}
   }else stable=0
-  if(prior!==quality)size()
+  if(prior!==quality)resized=true
   windowTime=windowFrames=late=0
  }
- const observer=new ResizeObserver(size);observer.observe(root);size()
+ let resized=true
+ const observer=new ResizeObserver(()=>{resized=true});observer.observe(root)
  function frame(now){
   if(disposed)return
+  if(resized){size();resized=false}
   const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now
   if(net&&state!=='finish')roomFrame(dt,now)
   if(state!=='pause')time+=dt
@@ -14089,17 +14216,18 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   acc+=dt
   while(acc>=1/120){tick(1/120);acc-=1/120}
   const racing=state==='race'||state==='count'
-  const orbit=state==='finish'&&motion&&!skipShot&&time-finishTime<1.55
+  const orbit=state==='finish'&&motion&&!skipShot&&time-finishTime<parade
   panel.classList.toggle('vx-orbit',orbit)
+  if(orbit)panel.style.setProperty('--reveal',smooth((time-finishTime)/.42))
   if(ceremony)ceremony.visible=state==='finish'&&!orbit
   skip.hidden=!motion||skipShot||!(orbit||state==='count')
   cockpit.visible=view===2&&(state==='race'||state==='pause'||state==='count'&&(!motion||skipShot||count<.5))
-  cockpit.scale.setScalar(portrait?Math.min(.7,camera.aspect*1.2):1)
-  cockpit.position.y=portrait?-.21:0
+  mirrorFeed.value=cockpit.visible?1:0
   if(net&&racing)peak=Math.max(peak,me.v)
   const ignition=workshop.visible&&time-started<3
   if(gain){
-   gain.gain.setTargetAtTime(sound&&(racing||ignition)&&!net?.held()?.041:0,ctx.currentTime,.06)
+   gain.gain.setTargetAtTime(sound&&(racing||ignition||orbit)&&!net?.held()?(orbit?.036:state==='count'?.095:.082):0,ctx.currentTime,.06)
+   if(orbit)motor.frequency.setTargetAtTime(120-24*(time-finishTime),ctx.currentTime,.14)
    if(ignition)motor.frequency.setTargetAtTime(57+156*Math.sin((time-started)*pi/3)**4,ctx.currentTime,.045)
    wind.gain.setTargetAtTime(sound&&racing?Math.pow(me.v/80,2)*.092:0,ctx.currentTime,.1)
   }
@@ -14110,7 +14238,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   // camera, wheels and rider now advance together on irregular refresh rates.
   const partial=state==='race'&&!net?.seat&&!net?.held()?acc:0
   for(const r of racers){
-   const {bike,rider,wheels,jets,farSuit}=r
+   const {bike,rider,wheels,jets}=r
    const s=r.s+r.v*partial,x=r.x+r.dx*partial
    if(r!==me&&(workshop.visible||state==='grid'||r.out||Math.abs(wrap(s-me.s+length/2)-length/2)>245)){
     bike.visible=false;continue
@@ -14120,19 +14248,13 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    bike.rotation.order='YXZ'
    bike.rotation.y=Math.atan2(-dir.x,-dir.z)-r.dx*.012
    bike.rotation.x=Math.atan2(dir.y,Math.hypot(dir.x,dir.z))
-   if(farSuit){
-    const limit=tier>1?23:16
-    const dist=Math.abs(wrap(s-me.s+length/2)-length/2)
-    farSuit.visible=r!==me&&dist>limit-(farSuit.visible?2:0)
-   }
    const braking=r===me?down('brake'):r.brake
-   r.pose(r,time,dt,braking)
-   r.cast?.(r.lean,Math.abs(wrap(s-me.s+length/2)-length/2)<75)
-   if(orbit){
-    const end=time-finishTime
-    if(r===me&&place===1)r.cheer(smooth(end*1.4))
-    for(const wheel of wheels)wheel.rotation.x=r.angle-end*4/.356
-   }else for(const wheel of wheels)wheel.rotation.x=r.angle-r.v*partial/.356
+   rider.visible=workshop.visible?session.tab==='Rider':state!=='grid'&&!(r===me&&cockpit.visible)
+   const end=orbit?time-finishTime:0
+   r.pose(r,time,state==='pause'?0:dt,braking,r===me&&place===1?smooth(end*1.4):0)
+   r.cast?.(r.lean,Math.abs(wrap(s-me.s+length/2)-length/2)<75,rider.visible||cockpit.visible)
+   const travel=r.travel+(orbit?end*4:r.v*partial)
+   wheels[0].rotation.x=travel/.3066;wheels[1].rotation.x=travel/.315
    r.lamp.visible=!workshop.visible||ignition
    r.lamp.material.opacity=ignition?.71:night?.29:.12
    r.thrust=blend(r.thrust||0,r.boost?1:0,20,dt)
@@ -14145,9 +14267,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    r.tail.scale.set(braking?.98:.68,braking?.47:.31,1)
    r.reflection.material.color.set(r.boost?0x009bff:0xff1428)
    r.reflection.material.opacity=(wet?.89:.35)*(r.boost||braking?.7:.29)
-   rider.visible=(!workshop.visible||session.tab==='Rider')&&!farSuit?.visible
    if(workshop.visible)bike.position.y+=.13
-   bike.visible=(state!=='finish'||orbit)&&!r.out&&(!workshop.visible||r===me)&&!(r===me&&view>=2&&(racing||state==='pause')&&(!motion||skipShot||count<.5))
+   bike.visible=(state!=='finish'||orbit)&&!r.out&&(!workshop.visible||r===me)&&!(r===me&&view===3&&(racing||state==='pause')&&(!motion||skipShot||count<.5))
   }
   const s=me.s+me.v*partial,x=me.x+me.dx*partial
   boostBlend+=((me.boost?1:0)-boostBlend)*(1-Math.exp(-dt*6))
@@ -14169,11 +14290,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    camera.fov=63;camera.position.copy(at(fly,3,16));camera.lookAt(at(fly+42,-5,1))
   }else if(racing||state==='pause'){follow(dt,racing,s,x)
   }else{
-   const a=reduced?.72:.67+.41*Math.sin(time*.27)
+   const a=reduced?.9:.92+.29*Math.sin(time*.27)
    const radius=portrait?4:4.09,offset=portrait?0:Math.min(1.24,camera.aspect*.64)
    camera.fov=portrait?Math.max(54,2*Math.atan(1.4/(4*camera.aspect))*180/pi):Math.max(39,2*Math.atan(.51/camera.aspect)*180/pi)
    camera.position.copy(at(s+Math.cos(a)*radius,x+Math.sin(a)*radius,1.18))
-   camera.lookAt(at(s-Math.sin(a)*offset,x+Math.cos(a)*offset,portrait?.13:.85))
+   camera.lookAt(at(s-Math.sin(a)*offset,x+Math.cos(a)*offset,portrait?-.49:.686))
   }
   rain.visible=state!=='finish'&&!workshop.visible&&[0,4,9].includes(track)&&!reduced&&!(wrap(s)>500&&wrap(s)<680)
   if(rain.visible){
@@ -14203,16 +14324,23 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   window.removeEventListener('keydown',keyEvent);window.removeEventListener('keyup',keyEvent);window.removeEventListener('blur',pause)
   if(net){net.onDrive=null;net.onleave=null}
   ctx?.close()
-  const assets=new Set([sky,cube,sphere,tube,tire,ring,...materials.values()])
-  scene.traverse(m=>{if(m.geometry)assets.add(m.geometry);if(m.material){assets.add(m.material);for(const t of [m.material.map,m.material.normalMap,m.material.metalnessMap,m.material.roughnessMap])if(t)assets.add(t)}if(m.isInstancedMesh)m.dispose()})
+  const assets=new Set([sky,cube,bodyMat,...materials.values(),...prints])
+  scene.traverse(m=>{
+   if(m.skeleton)assets.add(m.skeleton)
+   if(m.geometry)assets.add(m.geometry)
+   if(m.material){
+    assets.add(m.material)
+    for(const t of Object.values(m.material))if(t?.isTexture)assets.add(t)
+   }
+   if(m.isInstancedMesh)m.dispose()
+  })
   for(const a of assets)a.dispose()
-  for(const a of assemblies.values())a.dispose()
   rearView.dispose();grit.dispose();quad.geometry.dispose();film.dispose();screen.dispose();reflected.dispose()
   if(!reuse){env?.dispose();renderer.dispose();renderer.forceContextLoss()}
  }
 }
 
-// Quay Circuit is isolated from the career, multiplayer and garage profiles.
+// Quay shares the active paint with the garage and keeps its own lap records.
 // The asset scripts wrap binary data for file:// Android WebViews as well as HTTPS.
 async function vxQuay(){
  leaveGame?.()
@@ -14239,39 +14367,14 @@ async function vxQuay(){
   else owned.add(item)
   return item
  }
- function script(name){
-  return new Promise((res,rej)=>{
-   const el=document.createElement('script')
-   el.onload=()=>{el.remove();res()}
-   el.onerror=()=>{el.remove();rej(Error('Cannot load '+name))}
-   const revision={'vx-quay-frame':'2a42ee3803a5','vx-quay-drive':'7984d5b0618b'}[name]
-   el.src='./'+name+'.js'+(revision&&location.protocol!=='file:'?'?v='+revision:'')
-   document.head.appendChild(el)
-  })
- }
  try{
-  const pack=['frame','drive','suit','district','light']
-  await Promise.all([window.THREE||script('three-160.min'),...pack.map(k=>window.vxQuayData?.[k]||script('vx-quay-'+k))])
-  if(!window.VXLoaders)await script('vx-quay-loaders')
+  await vxPacks('district')
   if(closed||!root.isConnected)return
   const T=window.THREE,data=window.vxQuayData
   const renderer=own(new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false}))
   const lightDevice=(navigator.deviceMemory||8)<=4||renderer.capabilities.maxTextureSize<8192
   const compact=lightDevice||matchMedia('(pointer:coarse)').matches
-  const loader=new VXLoaders.GLTFLoader().setMeshoptDecoder(VXLoaders.MeshoptDecoder)
-  const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
-  const unpack=s=>new Response(new Blob([decode(s)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-  async function model(buffer){
-   const {scene}=await loader.parseAsync(buffer,'')
-   scene.traverse(o=>{
-    if(o.skeleton)own(o.skeleton)
-    if(o.geometry)own(o.geometry)
-    if(!o.material)return
-    own(o.material)
-    for(const t of Object.values(o.material))if(t?.isTexture)own(t)
-   })
-   return scene
-  }
+  const {decode,unpack,model,environment}=vxDecoders(T,own)
   const district=decode(data.district),blocks=[]
   for(let i=0;i<district.length;){
    const length=new DataView(district.buffer,i).getUint32(8,true)
@@ -14296,20 +14399,8 @@ async function vxQuay(){
    const [map,normalMap,arm]=maps
    return {map,normalMap,roughnessMap:arm,metalnessMap:arm,aoMap:arm}
   }
-  async function environment(source=data.light){
-   const rgb=new Uint8Array(await unpack(source)),pixels=new Uint16Array(rgb.length)
-   for(let i=0;i<pixels.length;i+=4){
-    const m=2**(rgb[i+3]-128)/255
-    for(let j=0;j<3;j++)pixels[i+j]=T.DataUtils.toHalfFloat(rgb[i+j]*m)
-    pixels[i+3]=T.DataUtils.toHalfFloat(1)
-   }
-   const texture=own(new T.DataTexture(pixels,512,256,T.RGBAFormat,T.HalfFloatType))
-   texture.mapping=T.EquirectangularReflectionMapping
-   texture.flipY=true;texture.needsUpdate=true
-   return texture
-  }
   async function weather(key){
-   if(!data[key])await script('vx-quay-'+key)
+   if(!data[key])await vxScript('vx-quay-'+key)
    const src=data[key]
    const photo=new Image()
    photo.src='data:image/webp;base64,'+src.sky
@@ -14618,143 +14709,13 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  )}))
  const check=artwork(128,128,c=>{c.fillStyle='#dedbd3';c.fillRect(0,0,128,128);c.fillStyle='#292d32';c.fillRect(0,0,64,64);c.fillRect(64,64,64,64)})
  strip([[-6.45,.005,0],[6.45,.005,17]],new T.MeshStandardMaterial({map:check,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3}),1,-.38,.38).layers.set(1)
- // The two wheel pivots use the axle locations from the straightened GLB.
- const mount=new T.Group(),lean=new T.Group(),sprung=new T.Group()
- scene.add(mount);mount.add(lean);lean.add(sprung)
- const wheels=[]
- for(const [name,r,z] of [['Front',.3066,.7462],['Rear',.315,-.7462]]){
-  const hub=new T.Group()
-  hub.position.set(0,r,z);lean.add(hub)
-  for(const node of [...bike.children])if(node.name.startsWith(name)){
-   node.position.sub(hub.position);hub.add(node)
-  }
-  wheels.push(hub)
- }
- sprung.add(bike)
- const paints=new Set()
- bike.traverse(o=>{if(o.material?.name==='Paint'||o.material?.name==='Welt')paints.add(o.material)})
- // Print the emblem in the panel material. It follows the dequantized
- // surface through every camera angle without a coplanar decal mesh.
- const fairing=bike.getObjectByName('Body_Paint')
- fairing.updateMatrix()
- const badge=artwork(512,192,(c,w,h)=>{
-  c.fillStyle='white'
-  c.font='italic 1000 154px Arial';c.fillText('VX',22,154)
-  for(let i=0;i<3;i++){
-   c.beginPath();const x=248+i*72;c.moveTo(x,154);c.lineTo(x+61,39);c.lineTo(x+108,39);c.lineTo(x+48,154);c.fill()
-  }
- })
- fairing.material.onBeforeCompile=s=>{
-  Object.assign(s.uniforms,{panel:{value:fairing.matrix},badge:{value:badge}})
-  s.vertexShader='uniform mat4 panel;varying vec3 panelPoint;\n'+s.vertexShader.replace('#include <begin_vertex>',`
-   #include <begin_vertex>
-   panelPoint=(panel*vec4(position,1.)).xyz;
-  `)
-  s.fragmentShader='uniform sampler2D badge;varying vec3 panelPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`
-   #include <map_fragment>
-   vec2 mark=vec2((.307-panelPoint.z)*sign(panelPoint.x),panelPoint.y-.805+(.307-panelPoint.z)*.14)/vec2(.093,.035)+.5;
-   float ink=texture2D(badge,mark).a*(1.-step(.5,max(abs(mark.x-.5),abs(mark.y-.5))))*step(.208,abs(panelPoint.x));
-   diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.88),vec3(.01),step(.22,dot(diffuseColor.rgb,vec3(.3,.6,.1)))),ink*.94);
-  `)
- }
- const brakeLight=bike.getObjectByName('Body_Brake').material
+ const {mount,lean,sprung,wheels,paints,brakeLight,pivot,bones,pose,suit}=vxRig(T,bike,rider,artwork)
+ scene.add(mount)
  const edgeLight=new T.PointLight(0xffefe4,3.8,4.8,2)
  edgeLight.position.set(1.78,2.05,1.18);mount.add(edgeLight)
  const headlamp=new T.SpotLight(0xfff2dd,0,28,.34,.65,1.7)
  headlamp.position.set(0,.9,.77);headlamp.target.position.set(0,.06,10)
  sprung.add(headlamp,headlamp.target)
- const pivot=new T.Group()
- const scale=.38
- rider.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.pose();o.frustumCulled=false}})
- // Bind-space panels and a printed race number flex with the skinned leather.
- const bib=artwork(512,512,c=>{
-  c.fillStyle='#171e26';c.fillRect(0,0,512,512)
-  c.fillStyle='#ffca24';c.fillRect(0,0,512,24)
-  c.font='italic 900 63px Arial';c.textAlign='center';c.fillText('QUAY',255,115)
-  c.fillStyle='#ffffff';c.font='italic 1000 305px Arial';c.fillText('01',238,391)
-  c.fillStyle='#e23a27';c.fillRect(0,449,512,42)
- })
- const leathers=rider.getObjectByProperty('isSkinnedMesh',true).material
- leathers.onBeforeCompile=s=>{
-  s.uniforms.bib={value:bib}
-  s.vertexShader='varying vec3 bindPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n bindPoint=position;')
-  s.fragmentShader='uniform sampler2D bib; varying vec3 bindPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`
-   #include <map_fragment>
-   float x=abs(bindPoint.x), y=bindPoint.y;
-   float sidePanel=smoothstep(8.,10.,x)*(1.-smoothstep(13.,15.,x));
-   float shoulder=smoothstep(139.,140.,y+.64*x)*(1.-smoothstep(148.,149.,y+.64*x));
-   float gloves=smoothstep(38.,39.,x);
-   float panels=max(gloves,1.-smoothstep(31.,32.,y));
-   panels=max(panels,smoothstep(100.,101.,y)*(1.-smoothstep(118.,119.,y)));
-   panels=max(panels,sidePanel*smoothstep(104.,123.,y)*(1.-smoothstep(143.,147.,y)));
-   panels=max(panels,shoulder*(1.-smoothstep(151.,152.,y)) * smoothstep(7.,8.,x));
-   float fibre=clamp(.36+diffuseColor.r*1.42,.42,1.25);
-   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.019,.024,.032)*fibre,panels*.98);
-   float piping=1.-smoothstep(.65,1.05,abs(y+.64*x-148.));
-   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.92,.53,.045)*fibre,piping*smoothstep(8.,9.,x));
-   vec2 pos=vec2(bindPoint.x/-18.+.5,(y-123.)/20.);
-   float printArea=1.-smoothstep(.481,.5,max(abs(pos.x-.5),abs(pos.y-.5)));
-   diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(bib,pos).rgb*fibre,printArea*(1.-smoothstep(-5.,-3.,bindPoint.z)));
-  `)
- }
- rider.scale.setScalar(scale);rider.updateMatrixWorld(true)
- const bones={}
- rider.traverse(o=>{
-  if(!o.isBone)return
-  const key=o.name.replace(/^Bip001_/,'').replace(/_0[0-9]+$/,'')
-  bones[key]={joint:o,rest:o.getWorldQuaternion(Q()),pos:o.getWorldPosition(V()),delta:Q(),goal:V()}
- })
- const hip=bones['01'].pos
- rider.position.copy(hip).negate()
- pivot.add(rider);sprung.add(pivot)
- mount.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}})
- // Poses are deltas from the bind skeleton in the motorcycle's local frame.
- // Solve both chains after blending the hips and spine, so a lean never
- // disconnects a boot from its footrest or a hand from the handlebar.
- const xAxis=V(1,0,0)
- function setBone(key,q,parent){
-  const b=bones[key],p=bones[parent]
-  b.delta.copy(q)
-  b.goal.copy(b.pos).sub(p.pos).applyQuaternion(p.delta).add(p.goal)
-  b.joint.quaternion.copy(p.delta).multiply(p.rest).invert().multiply(q).multiply(b.rest)
- }
- function pointOf(key,parent){
-  const p=bones[parent]
-  return bones[key].pos.clone().sub(p.pos).applyQuaternion(p.delta).add(p.goal)
- }
- function ik(keys,target,pole,tip){
-  const [parent,a,b,c]=keys,A=bones[a].pos,B=bones[b].pos,C=bones[c].pos
-  const start=pointOf(a,parent),axis=target.clone().sub(start),len1=A.distanceTo(B),len2=B.distanceTo(C)
-  const d=clamp(axis.length(),Math.abs(len1-len2)+.001,len1+len2-.0001)
-  axis.normalize()
-  const offset=(d*d+len1*len1-len2*len2)/(2*d)
-  const first=pole.addScaledVector(axis,-axis.dot(pole)).normalize()
-   .multiplyScalar(Math.sqrt(Math.max(0,len1*len1-offset*offset))).addScaledVector(axis,offset)
-  const second=axis.multiplyScalar(d).sub(first)
-  const qa=Q().setFromUnitVectors(B.clone().sub(A).normalize(),first.normalize())
-  const qb=Q().setFromUnitVectors(C.clone().sub(B).normalize(),second.normalize())
-  setBone(a,qa,parent);setBone(b,qb,a);setBone(c,tip||qb,b)
- }
- const pitchQ=x=>Q().setFromAxisAngle(xAxis,x)
- function pose(bank,tuck,braking,pulse){
-  const shift=bank*.083,fold=.885+tuck*.368-.089*braking+.008*Math.sin(pulse)
-  pivot.position.set(shift,.916,-.239+.025*tuck)
-  const base=bones['01']
-  base.goal.copy(pivot.position);base.delta.identity()
-  setBone('Pelvis',pitchQ(.25),'01')
-  const twist=(f,r)=>Q().setFromEuler(new T.Euler(f,-bank*.17,-bank*r,'YXZ'))
-  setBone('Spine',twist(.45,.045),'Pelvis')
-  setBone('Spine1',twist(fold-.02,.14),'Spine')
-  setBone('Spine2',twist(fold+.18,.22),'Spine1')
-  setBone('Neck',twist(fold+.14,.22),'Spine2')
-  setBone('Head',Q().setFromEuler(new T.Euler(.27+tuck*.25,-bank*.47,bank*.25,'YXZ')),'Neck')
-  for(const [s,k] of [[1,'L_'],[-1,'R_']]){
-   setBone(k+'Clavicle',bones.Neck.delta,'Neck')
-   const inside=Math.max(0,s*bank)
-   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],V(s*.237,.436,-.327),V(s*(.32+inside*.62),0,1),pitchQ(.17))
-   ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],V(s*.307,1.148,.26),V(s*.63,-1,-.38),pitchQ(-1.02))
-  }
- }
  const contact=artwork(128,128,c=>{
   const g=c.createRadialGradient(64,64,0,64,64,64)
   g.addColorStop(0,'#000d');g.addColorStop(.4,'#0007');g.addColorStop(1,'#0000')
@@ -14867,10 +14828,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  const route=Array.from({length:140},(_,i)=>{const p=mid(i*length/140);return (-p.x)+','+p.z}).join(' ')
  const arc=r=>`M ${-r*.866} ${r*.5} A ${r} ${r} 0 1 1 ${r*.866} ${r*.5}`
  const stripes='<svg viewBox="0 0 58 30" width="48" height="25" fill="currentColor"><path d="M0 2H10L18 18 28 2H39L20 29H13Z M33 14 43 2H56L42 16 51 28H39L35 21 29 28H20Z"/></svg>'
- const finishes=[
-  ['Rosso','#ed0814',.22],['Volt','#ffb600',.23],['Pacific','#065af5',.18],
-  ['Jade','#00a576',.23],['Pearl','#e9e7de',.21],['Carbon','#2b3039',.31]
- ]
+ const finishes=vxFinishes
  const symbols={
   day:'M12 6a6 6 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
   night:'M20.7 15A9 9 0 0 1 9 3.3 9.2 9.2 0 1 0 20.7 15ZM18 2v6m-3-3h6',
@@ -14887,7 +14845,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   <div class="q-status" role="status"></div>
   <div class="q-copy">
    <div class="q-make">${stripes}<span>VELOCITY X &nbsp; / &nbsp; 01</span></div>
-   <h1>VX<br><i>STRADA</i></h1>
+   <h1>VELOCITY <i>X</i></h1>
    <p>QUAY CIRCUIT &nbsp; · &nbsp; ${(length/1000).toFixed(2)} KM</p>
    <div class="q-colour">PAINT <strong></strong></div>
    <div class="q-finish" role="group" aria-label="Paint finish">
@@ -14932,7 +14890,17 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   const ms=Math.round(t*1000)
   return Math.floor(ms/60000)+':'+(ms%60000/1000).toFixed(3).padStart(6,'0')
  }
+ const audio=vxAudio(()=>profile.sound)
+ cleanup.add(()=>audio.ctx?.close())
  function state(next){
+  if(next==='run'&&profile.sound){
+   audio.start()
+   if(stage!=='paused')audio.startSound()
+  }
+  if(audio.ctx){
+   audio.gain.gain.setTargetAtTime(next==='run'?.082:0,audio.ctx.currentTime,.054)
+   if(next==='done')audio.salute(true)
+  }
   input.clear();pointers.clear()
   for(const b of root.querySelectorAll('.q-held'))b.classList.remove('q-held')
   stage=next;last=performance.now();lag=0
@@ -14945,20 +14913,29 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   }
  }
  let drag=null,azimuth=null,elevation=.97
- function paint(i){
+ function paint(i,persist=true){
   const [name,hex,rough]=finishes[i]||finishes[0]
-  for(const m of paints){
-   m.color.set(hex)
-   if(m.name==='Welt')m.color.multiplyScalar(.42)
-   else m.roughness=rough
-  }
+  vxPaint(paints,hex,rough)
+  const mods=profile.save.mods[profile.model]
+  suit.value.set(mods&&!mods.matchSuit?mods.suit:hex)
   find('.q-colour strong').textContent=name
   for(const b of root.querySelectorAll('[data-paint]'))b.setAttribute('aria-pressed',String(b.getAttribute('aria-label')===name))
-  try{localStorage.setItem('miniplay.vx.quay.finish',name)}catch{}
+  if(persist&&i>=0){
+   const selected=profile.save.mods[profile.model]
+   if(selected&&profile.save.street){selected.paint=vxColour(hex);profile.persist()}
+   try{localStorage.setItem('miniplay.vx.quay.finish',name)}catch{}
+  }
  }
- let saved
- try{saved=localStorage.getItem('miniplay.vx.quay.finish')}catch{}
- paint(finishes.findIndex(([name])=>name===saved))
+ const profile=vxSession()
+ const selected=profile.save.mods[profile.model]?.paint
+ const initial=profile.save.street?vxFinishes.find(f=>vxColour(f[1])===selected):vxSavedFinish()
+ paint(vxFinishes.indexOf(initial),false)
+ if(!initial&&profile.save.street&&selected!=null){
+  vxPaint(paints,selected)
+  if(profile.save.mods[profile.model].matchSuit)suit.value.set(selected)
+  find('.q-colour strong').textContent='Custom'
+  root.querySelectorAll('[data-paint]').forEach(b=>b.setAttribute('aria-pressed','false'))
+ }
  function begin(grid=false){
   clock=elapsed=progress=speed=steer=lateral=lane=roll=tuck=travel=heave=velocity=pitch=wobble=0
   drag=null
@@ -15084,6 +15061,11 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
    drops.uniforms.time.value=clock
    pose(-roll,tuck,clamp(pitch*24,0,1),clock*2.8)
    sun.target.position.copy(mount.position);sun.position.copy(mount.position).add(V(-5,7,-4))
+   if(audio.motor&&stage==='run'){
+    const rpm=53+speed*1.55+(speed%14)*4.2
+    audio.motor.frequency.setTargetAtTime(rpm,audio.ctx.currentTime,.046)
+    audio.motor.sub.setTargetAtTime(rpm,audio.ctx.currentTime,.066)
+   }
    const speedRatio=speed/79
    const showRider=riderButton.getAttribute('aria-pressed')==='true'
    const gridHeight=showRider?.79:.69

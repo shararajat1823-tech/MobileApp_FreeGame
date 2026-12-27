@@ -2,7 +2,7 @@
 
 ## Non-negotiable graphics and art direction
 
-**Visual approval is pending.** Keep new work confined to [Quay Circuit](https://gameweplay.com/test/?quay=1#velocity-x). In the existing game, use **Strada 3D** on the opening screen. The review covers one VX Strada motorcycle with six paint finishes, one skinned rider, one circuit with five weather and scenery presets, one HUD and a continuous move from the grid to the chase camera. Preserve the existing game and its saves. Do not expand this treatment to additional motorcycles, maps or modes until the owner approves the visuals. A separate explicit decision is required for LIVE.
+**TEST only.** Open [Velocity X](https://gameweplay.com/test/#velocity-x). The motorcycle and rider reviewed on Quay now run in the main game. Use the six paint swatches to change the bike on the grid, or open Garage to tune a build and choose an independent suit colour. Quick Race → Quay Circuit still offers five conditions. Existing bookmarks work. Keep further bikes, maps and modes on hold for visual review. LIVE needs separate owner approval.
 
 Use RIDE 5, MotoGP, Asphalt Legends Unite and Real Racing 3 as visual quality benchmarks. Use original or properly licensed assets and keep proprietary art and branding out of the game.
 
@@ -11,11 +11,11 @@ Use RIDE 5, MotoGP, Asphalt Legends Unite and Real Racing 3 as visual quality be
 - Require textured asphalt with surface wear, detailed terrain, vegetation, architecture and a purpose-built racing interface. Reject primitive bikes or riders, box buildings, flat roads, artificial or repetitive scenery, generic panels, excessive glow and placeholder art. If assets or a renderer are missing, report the issue and offer a retry.
 - Record the running build, compare it with the supplied racing references and inspect geometry, materials, light and shadow, environment, rider motion, camera, HUD, frame stability and mobile performance. Functional tests alone cannot pass the visual gate.
 
-## Quay review build
+## Shared motorcycle and Quay Circuit
 
 The [credits file](../web/vx-quay-credits.txt) lists authors, licenses, source URLs and adaptations. The on-demand JavaScript packs carry binary data for the offline Android WebView. The frame and drive strings concatenate to one Meshopt-compressed GLB. The suit is a gzipped GLB with its bind skeleton. The district contains five consecutive GLBs. The vendored loader bundles Three.js r160's GLTFLoader, RGBELoader and Meshopt decoder under MIT licenses. The light pack is gzipped linear RGBE at 512 × 256 derived from the 2K Shanghai Riverside HDRI. Each optional theme loads a separate sky and matching 512 × 256 probe from 2K or 4K sources. The Android build embeds WebGL images in its copy of the light pack to support the WebView's opaque file origin. The 2K road maps are delivered at 1536 px and sampled at 512, 1024 or 1536 depending on the device. The bike uses tiled 512 px detail maps and the rider retains its 1024 px texture. Materials use WebP. KTX2 is still an option for reducing GPU memory.
 
-The Strada uses licensed mechanical meshes by Jamie Hamel-Smith with new bodywork, split lighting, twin winglets, mirrors, stepped saddle and wheel accents. It has about 246,000 triangles. It is an original design based on the supplied views. Drag across the bike to inspect it and tap **Rider** to see the riding position. The paint is saved separately in `miniplay.vx.quay.finish`. To change conditions during a session, pause and choose **Bike & Theme** to return to the grid.
+The V4 Street uses licensed mechanical meshes by Jamie Hamel-Smith with new bodywork, split lighting, twin winglets, mirrors, stepped saddle and wheel accents. It has about 246,000 triangles. Drag in the garage to inspect it and tap **Rider** to see the riding position. The garage stores paint on the selected build in `gameweplay.velocity.v1`. Existing players inherit their earlier `miniplay.vx.quay.finish` selection on first use. Pause on Quay and choose **Bike & Theme** to change the conditions.
 
 Day, Night and Rain share the city. Rain draws a reflection from below the road at reduced resolution. Snow and Desert replace the city with snowy trees or rocky terrain on the same racing line. The web app caches each theme after first use. The APK bundles all five.
 
@@ -47,23 +47,35 @@ Initial touch runs hit a 300–348 ms stall during the orbit. The table shows re
 
 Run `node tests/web/velocity-quay.test.cjs` with Playwright to check the real model and rig, six finishes, orbit, five themes, failed weather loading, acceleration, steering, braking, pause, lap completion, restart, menu, missing assets and retry. The PWA browser test covers lazy loading and offline re-entry with rain.
 
-## Earlier Phase 5 work on TEST
+## Main Velocity X race
 
-The Phase 4 baseline is `5bc50b0`. This change keeps the same ten circuits, handling, room protocol, profile key and purchases. The web client and bundled Android WebView load the same files. Only opening Velocity X requests Three.js and the model pack. An initial online load is required for offline web play.
+The ten original circuits, handling, room protocol, profile key, purchase indices and upgrade values are preserved. Website and Android WebView load the same models. The initial online load caches the core game for offline web play. Quay and its weather packs load on demand.
 
 ## Art and rendering
 
-The original bike and rider are generated by `node tools/vx-model.cjs` with Node 22.15+ or Node 24. Supply a path as the first argument to also export a standalone binary GLB. The generated `web/velocity-glb.js` wraps the gzip-compressed binary for offline WebView loading. It includes a losslessly compressed PNG surface texture. Decoded textures consume GPU memory. There is no device-specific GPU texture compression.
+Both environments use a shared rig with skinned leathers, two-bone limb solvers, sprung bodywork and separate front and rear axle pivots. The player uses the full mesh. Other racers and the time trial ghost use a lighter version of the same GLB in `web/velocity-glb.js`. To regenerate it, install the dependencies pinned in `tools/vx-model.cjs`, run `node tools/vx-model.cjs` from the repository root with Node 22.15+, and copy the printed revision into `vxScript` in `web/index.html`.
 
-The twelve stock builds combine six front ends, four tails, four wheels and four exhaust layouts on a shared chassis. Each has a different combination of meshes. The garage swaps the bike in the existing workshop so that changing a part keeps the same renderer, controls and camera. Existing purchases and upgrades use the same model indices. The rider has four leather designs, articulated joints, procedural arm IK and a separate distant crouch. Different entry and exit distances keep riders from switching detail repeatedly near the threshold.
+The garage retains twelve selectable tuning packages for one bike. Changes update the current frame materials and rider shader in place. The opening screen and standard garage view show the bike by itself. During a race, switch to cockpit view for the actual bars and GLB mirrors. Sound On enables engine ignition, the red-light countdown, launch, finish and victory effects through Web Audio. With Cinematics on and reduced motion off, the camera moves from a low front view to the chase view, follows the finisher and cuts to the podium. Skip leaves race timing intact.
 
 On supported hardware the renderer uses a linear HDR probe, projected planar reflections, screen-space ambient occlusion, bloom, depth and speed effects. The Low preset bypasses the reflection and postprocessing passes. Daylight bikes cast a single soft shadow mask that moves with lean, pitch and sun direction.
 
-Start Race opens on Skyline GP. Quick Race still offers all ten circuits and career progression is unchanged. Skyline GP, Alpine Rush and Polar Ridge use two original ImageGen texture atlases for distant panoramas and trees. The trees occupy camera-facing planes at fixed positions along the 3D course. The road, barriers, bikes and riders remain geometry. The game falls back to procedural scenery if a texture fails to decode. Both WebP assets are loaded on demand, cached for offline play and included in the Android bundle.
+Start Race opens on Skyline GP. Quick Race still offers all ten circuits and career progression is unchanged. Skyline GP, Alpine Rush and Polar Ridge use two original ImageGen texture atlases for distant panoramas and trees. The trees occupy camera-facing planes at fixed positions along the 3D course. The road, barriers, bikes and riders remain geometry. An incomplete asset load offers Retry. Both WebP assets are loaded on demand, cached for offline play and included in the Android bundle.
 
 The catalogue back button is visible on the Velocity X opening screen. Use the local navigation in submenus and Pause → Menu during a race.
 
-## Garage and circuit measurements
+## Main game measurements
+
+Approximately 12.7 seconds per run with Auto graphics on Skyline GP in local Mac browsers. The samples cover the introduction and first acceleration with four racers. The first three callbacks were excluded. Touch layouts used an emulated screen. These timings measure animation callbacks. Physical GPU frame delivery, battery use and thermal throttling remain open.
+
+| Browser | Viewport | Buffer width | Median triangles | Mean callback rate | 95th percentile interval | Longest interval |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Chrome touch | 430 × 932 | 765 | 641,515 | 60.0 Hz | 16.7 ms | 16.8 ms |
+| WebKit touch | 430 × 932 | 765 | 641,515 | 60.0 Hz | 18 ms | 26 ms |
+| Chrome desktop | 1366 × 768 | 1,830 | 653,811 | 60.0 Hz | 16.8 ms | 16.8 ms |
+
+The short review recording uses the actual WebGL canvas and in-game audio. The harness advances to the final straight to exercise a first-place finish. HUD and menu layers are visible in the accompanying browser screenshots.
+
+## Historical garage and circuit measurements
 
 Local Apple M5 Mac samples used Auto graphics and four riders, from the opening shot through the first turn for about 13 seconds. Touch viewports simulated 430 × 932 at device scale factor 3. The desktop viewport was 1280 × 720. Draw calls and triangles are medians across complete frames including reflections.
 
@@ -107,7 +119,7 @@ The first Neon-only check measured 60.0 FPS with a 16.7 ms 95th percentile befor
 
 The matching gameplay captures use scripted steering and boost, with the clock advanced at a fixed frame rate. The 1152 × 532 comparison covers 13 seconds on Phase 4 and 14.2 seconds on Phase 5, allowing for the new opening shot. The capture rate is separate from the measurements above.
 
-## Regression checks
+## Previous regression checks
 
 All checks below passed locally.
 

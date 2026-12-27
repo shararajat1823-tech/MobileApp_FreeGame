@@ -15,7 +15,8 @@ const root=path.resolve(__dirname,'../../web')
    if(file!==path.join(root,'index.html'))return route.fulfill({path:file})
    const body=fs.readFileSync(file,'utf8')
     .replaceAll('raf=requestAnimationFrame(frame)','window.drawRace=()=>frame(last+16)')
-    .replace('const route=new Path2D()',`window.race={pace,get quality(){return quality},get ghost(){return ghost?.bike.visible},get cockpit(){return cockpit.visible},get podium(){return ceremony?.visible},get model(){return model},get stats(){return stats},bend,keys,track,length,get me(){return me},racers,step(n){while(n-->0)tick(1/120)},get status(){return state},get lap(){return lap},get view(){return view},get disposed(){return disposed}};const route=new Path2D()`)
+    .replace("if(!ctx||!enabled())return","if(!ctx||!enabled())return;window.cues.push([type,from,to])")
+    .replace('const route=new Path2D()',`window.cues=[];window.race={pace,get quality(){return quality},get ghost(){return ghost?.bike.visible},get cockpit(){return cockpit.visible},get podium(){return ceremony?.visible},get model(){return model},get stats(){return stats},bend,keys,track,length,get me(){return me},racers,step(n){while(n-->0)tick(1/120)},get status(){return state},get lap(){return lap},get view(){return view},get disposed(){return disposed}};const route=new Path2D()`)
    return route.fulfill({body,contentType:'text/html'})
   })
   await page.goto('http://game.test/#velocity-x')
@@ -27,7 +28,35 @@ const root=path.resolve(__dirname,'../../web')
   const exit=page.locator('#game-back')
   assert.ok(await exit.isVisible())
   assert.ok(await page.evaluate(()=>vxForest?.naturalWidth>0&&vxSkyline?.naturalWidth>0))
-  assert.ok(await page.evaluate(()=>vxSurface.naturalWidth>0&&['Chassis0','Chassis1','Helmet','Torso','Crouch'].every(k=>vxParts.has(k))))
+  assert.equal(await page.locator('.vq-link').count(),0)
+  assert.equal(await page.locator('.vx-finishes button').count(),6)
+  assert.ok(await page.evaluate(()=>{
+   drawRace()
+   const {me,racers}=race
+   const rider=r=>r.rider.getObjectByProperty('isSkinnedMesh',true)
+   const paint=r=>r.bike.getObjectByName('Body_Paint')
+   window.stockFrame=paint(me).geometry
+   return !me.rider.visible&&vxSurface.naturalWidth&&vxARM.naturalWidth&&me.color===0xed0814&&
+    paint(me).geometry===vxFleet.bike.getObjectByName('Body_Paint').geometry&&
+    paint(racers[1]).geometry.index.count<paint(me).geometry.index.count&&
+    racers.every(r=>rider(r).skeleton.bones.length>20)&&
+    new Set(racers.map(r=>rider(r).skeleton.bones[0])).size===4
+  }))
+  for(const [i,hex] of [0xed0814,0xffb600,0x065af5,0x00a576,0xe9e7de,0x2b3039].entries()){
+   await tap('paint'+i)
+   assert.equal(await page.evaluate(()=>{
+    const mesh=race.me.bike.getObjectByName('Body_Paint')
+    return mesh.geometry===stockFrame&&mesh.material.color.getHex()
+   }),hex)
+  }
+  await tap('paint2')
+  await tap('sound')
+  await tap('go')
+  await page.evaluate(()=>{race.step(545);drawRace()})
+  assert.equal(await page.evaluate(()=>cues.length),0)
+  await page.locator('#vx [aria-label="Pause"]').tap()
+  await tap('home')
+  await tap('sound')
   // Stable 30 Hz and an isolated stall should not lower resolution. Sustained
   // overload should reduce it within bounds, then recover after a stable run.
   const pace=(n,dt)=>page.evaluate(([n,dt])=>{
@@ -43,12 +72,14 @@ const root=path.resolve(__dirname,'../../web')
   await tap('go')
   assert.ok(await exit.isHidden())
   await page.evaluate(()=>drawRace())
+  assert.ok(await page.evaluate(()=>race.me.rider.visible&&race.me.bike.getObjectByName('Body_Paint').material.color.getHex()===0x065af5))
   await page.locator('.vx-skip').tap()
   await page.evaluate(()=>drawRace())
   assert.ok(await page.locator('.vx-skip').isHidden())
   assert.equal(await page.evaluate(()=>race.status),'count')
   await page.evaluate(()=>{race.step(520);drawRace()})
   assert.equal(await page.evaluate(()=>race.me.v),0)
+  assert.ok(await page.evaluate(()=>cues.some(c=>c[0]==='sawtooth')&&cues.filter(c=>c[1]===540).length===3&&cues.some(c=>c[0]==='sine'&&c[1]===1080)))
   assert.equal(await page.locator('[data-key=gas].vx-hold').count(),1)
   await page.keyboard.down('w')
   await page.evaluate(()=>{race.step(60);drawRace()})
@@ -61,7 +92,21 @@ const root=path.resolve(__dirname,'../../web')
   await page.evaluate(()=>drawRace())
   assert.equal(await page.evaluate(()=>race.podium),true)
   assert.ok(await exit.isHidden())
-  await page.evaluate(()=>localStorage.removeItem('gameweplay.velocity.v1'))
+  await page.evaluate(()=>localStorage.setItem('gameweplay.velocity.v1',JSON.stringify({
+   model:0,cash:2350,stage:4,owned:[0,2],points:[0,0,0,0],best:{},cup:1,
+   mods:{0:{paint:0xff590e,rim:0xff590e,trim:0xffffff,suit:0xff590e,levels:[1,0,0,0],pipe:0}}
+  })))
+  await page.evaluate(()=>localStorage.setItem('miniplay.vx.quay.finish','Jade'))
+  await page.reload()
+  await page.waitForSelector('.vx-go')
+  assert.equal(await page.evaluate(()=>race.me.color),0x00a576)
+  await tap('paint1')
+  const converted=await profile()
+  assert.deepEqual([converted.cash,converted.stage,converted.owned,converted.mods[0].levels],[2350,4,[0,2],[1,0,0,0]])
+  await page.evaluate(()=>{
+   localStorage.removeItem('gameweplay.velocity.v1')
+   localStorage.removeItem('miniplay.vx.quay.finish')
+  })
   await page.reload()
   await tap('settings')
   assert.ok(await exit.isHidden())
@@ -87,19 +132,16 @@ const root=path.resolve(__dirname,'../../web')
   await tap('garage')
   assert.ok(await exit.isHidden())
   assert.equal(await page.locator('[data-vx^=model]').count(),12)
-  // Each stock configuration must change real geometry, and selecting one
-  // must not discard the running scene or start a second frame loop.
-  await page.evaluate(()=>window.showroom=race)
+  // The 12 upgrade slots share the same rig. Editing the finish must not
+  // recreate the GLB, renderer, animation loop or skeleton.
+  await page.evaluate(()=>{window.showroom=race;window.chassis=race.me.bike})
   const models=new Set()
   for(let i=0;i<12;i++){
    await tap('model'+i)
    const data=await page.evaluate(()=>{
     drawRace()
-    const parts=[]
-    race.me.bike.traverse(o=>{
-     if(o.isLOD)parts.push(o.levels[0].object.geometry.index.count)
-    })
-    return [race===showroom,race.me.style,parts.join('/')]
+    const mesh=race.me.bike.getObjectByName('Body_Paint')
+    return [race===showroom&&race.me.bike===chassis&&!race.me.rider.visible,race.me.style,mesh.material.color.getHex()]
    })
    assert.equal(data[0],true)
    assert.equal(data[1],i)
@@ -149,6 +191,7 @@ const root=path.resolve(__dirname,'../../web')
   await page.evaluate(()=>drawRace())
   assert.equal(await page.evaluate(()=>race.podium),true)
   assert.equal((await profile()).stage,1)
+  assert.ok(await page.evaluate(()=>cues.some(c=>c[0]==='air'&&c[1]===640)))
   assert.ok((await profile()).rider.badges.includes('First flag'))
   assert.ok((await profile()).rider.xp>0)
   await tap('next')
