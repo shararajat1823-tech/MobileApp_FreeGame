@@ -27,7 +27,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   clock:'M12 3a9 9 0 1 0 .1 0M12 7v5l4 2'
  }
  const svg=id=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`
- const titles=['Race all four pawns home.','Chase apples. Dodge your tail.','Merge tiles to reach 2048.','Find every matching pair.','Clear the wall with precision.','Line up three to win.','Flag the mines. Clear the board.','Tap the moment it turns green.','Slide the tiles into order.','Hit targets and build a combo.','Climb to 100 before your rivals.','Clear a path for each arrow.','Checkmate the opposing king.','Race through Neon Metropolis.']
+ const titles=['Race all four pawns home.','Chase apples. Dodge your tail.','Merge tiles to reach 2048.','Find every matching pair.','Clear the wall with precision.','Line up three to win.','Flag the mines. Clear the board.','Tap the moment it turns green.','Slide the tiles into order.','Hit targets and build a combo.','Climb to 100 before your rivals.','Clear a path for each arrow.','Checkmate the opposing king.','Race motorcycles at Skyline GP.']
  const {rounds,history,recent,bonus,day,quest,tasks,done}=profile
  const total=rounds.reduce((n,r)=>n+r.played,0)
  const wins=rounds.reduce((n,r)=>n+r.wins,0)
@@ -116,7 +116,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   if(!e.isPrimary||e.button!==0)return
   drag={x:e.clientX,y:e.clientY,id:e.pointerId}
   clearTimeout(timer)
-  e.target.setPointerCapture(e.pointerId)
+  if(e.target instanceof Element)e.target.setPointerCapture(e.pointerId)
  }
  hero.onpointercancel=hero.onpointerup=e=>{
   if(drag?.id!==e.pointerId)return
@@ -167,7 +167,8 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   let found=0
   for(const b of cards){
    const [title,,type]=games[+b.dataset.game]
-   b.hidden=!((category==='All'||category===type)&&title.toLowerCase().includes(search))
+   const terms=+b.dataset.game===13?title+' bike motorcycle racing velocity x':title
+   b.hidden=!((category==='All'||category===type)&&terms.toLowerCase().includes(search))
    if(!b.hidden)found++
   }
   for(const b of all('.ax-filters button'))b.setAttribute('aria-pressed',String(category===b.textContent))

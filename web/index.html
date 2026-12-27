@@ -2728,7 +2728,7 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #vx .vx-bar button{padding:4px;min-width:37px}
 }
 @media(max-height:420px){#vx .vx-panel{gap:7px;padding:55px 7vw 10px}#vx p{font-size:12px}}
-/* Velocity X event and workshop overlays */
+/* Moto Apex event and workshop overlays */
 #vx .vx-panel{padding:58px 6vw 14px;gap:clamp(5px,1.5vh,14px);overflow:auto;touch-action:pan-y;animation:vx-enter .32s ease-out}
 @keyframes vx-enter{from{opacity:0;transform:translateX(-12px)}}
 #vx .vx-panel button{font:italic 760 clamp(12px,1.55vw,18px)/1.15 system-ui;min-height:39px;letter-spacing:.015em;text-transform:uppercase;border-radius:7px;padding:8px 13px;transform:skew(-7deg);transition:background .2s,box-shadow .2s;touch-action:manipulation}
@@ -2737,9 +2737,6 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 #vx .vx-panel .vx-go{min-height:44px;font-size:clamp(16px,2.2vw,23px)}
 #vx .vx-panel h2{margin:3px 0;color:white;text-transform:uppercase;font:italic 900 clamp(22px,3.5vw,46px)/1.1 system-ui;letter-spacing:-.04em}
 #vx .vx-wallet{position:absolute;top:17px;right:max(4vw,env(safe-area-inset-right));padding:8px 16px;color:#ffd675;background:#0b1329dd;border-radius:6px;letter-spacing:1px}
-#vx .vx-modes{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:min(365px,45vw)}
-#vx .vx-home p{font-size:11px}
-#vx .vx-panel.vx-home{justify-content:safe center}
 #vx .vx-panel.vx-shop,#vx .vx-panel.vx-select{display:block;background:linear-gradient(90deg,#010b1dc9,transparent 38%,transparent 62%,#010b1dcc),linear-gradient(0deg,#03152ce8,transparent 37%);padding:0;overflow:hidden}
 #vx .vx-nav{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(70px,calc(env(safe-area-inset-left) + 60px));right:0}
 #vx .vx-nav .vx-wallet{top:4px}
@@ -2761,25 +2758,17 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #vx .vx-tabs{bottom:25%;gap:2px}
  #vx .vx-tabs button{font-size:10px;padding:3px 1px}
  #vx .vx-event canvas{height:16vh}
- #vx .vx-home p{margin:0;line-height:1.2}
 }
 #vx .vx-event{position:absolute;left:6%;top:20%;text-shadow:0 2px 8px #001}
 #vx .vx-event canvas{display:block;width:auto;height:22vh;background:#041226ae;border-radius:12px;padding:4px;margin:6px 0}
 #vx .vx-event p{font-weight:700}
 @media(orientation:landscape) and (max-height:470px){
- #vx .vx-home{padding:30px 5vw 6px;gap:5px}
- #vx .vx-home h1{font-size:10vh}
- #vx .vx-home .vx-modes button,#vx .vx-options button{min-height:32px;padding:6px}
- #vx .vx-home h1{margin-left:30px}
+ #vx .vx-options button{min-height:32px;padding:6px}
  #vx .vx-panel .vx-go{min-width:135px}
- #vx .vx-home p{max-width:47vw}
  #vx .vx-event{top:17%}
  #vx .vx-panel .vx-strip button{font-size:11px}
 }
 @media(orientation:portrait){
- #vx .vx-panel.vx-home{justify-content:safe flex-end;padding-bottom:max(3vh,env(safe-area-inset-bottom))}
- #vx .vx-home .vx-modes{width:100%}
- #vx .vx-home .vx-go{width:100%}
  #vx .vx-options button{padding:6px}
  #vx .vx-tabs{top:10%;bottom:auto;left:2%;width:96%;flex-direction:row;touch-action:pan-x}
  #vx .vx-tabs button{flex:none;min-height:40px;padding:4px 9px;touch-action:pan-x}
@@ -2800,7 +2789,6 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 #vx .vx-order{display:grid;gap:4px;font:italic 750 clamp(11px,1.6vw,16px) system-ui;text-align:left}
 #vx .vx-hud .vx-order{position:absolute;top:calc(64px + env(safe-area-inset-top));left:max(2vw,env(safe-area-inset-left));pointer-events:none}
 #vx .vx-order div{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#061023c9;border-left:4px solid;padding:4px 9px;border-radius:3px}
-#vx .vx-modes [data-vx=online]{color:#8cffff;border-color:#58dfff}
 #friends.vx-room{background:linear-gradient(105deg,#020817fa,#0c2557b8),url(./velocity.webp) center/cover;color:#f6fbff}
 #friends.vx-room section{background:#071329e8;border:1px solid #4279a7;box-shadow:0 8px 28px #0008;color:white}
 #friends.vx-room h1,#friends.vx-room .game{font-style:italic;text-transform:uppercase;color:white}
@@ -2813,8 +2801,6 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 #friends.vx-room .begin:disabled{opacity:.52}
 @media(max-height:400px){#vx .vx-order div{padding:2px 6px}#vx .vx-panel.vx-result{gap:4px;padding-top:36px}}
 
-#vx .vx-links{position:absolute;right:3%;bottom:max(4vh,env(safe-area-inset-bottom));display:flex;gap:7px}
-#vx .vx-links button{font-size:12px;background:#07182ae3;color:#b5f4ff}
 #vx .vx-book{display:block;overflow:auto;touch-action:pan-y;padding:60px 5% 25px;background:linear-gradient(130deg,#040d21e8,#122844bd);backdrop-filter:blur(9px)}
 #vx .vx-sheet{display:grid;gap:14px;width:min(650px,100%);margin:auto;padding:18px;background:linear-gradient(115deg,#0a192ff7,#0c2240ed);border:1px solid #456380;border-radius:15px;touch-action:pan-y}
 #vx .vx-top,#vx .vx-daily,#vx .vx-pickers{display:flex;gap:10px;align-items:center;justify-content:space-between}
@@ -2841,9 +2827,6 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 #vx .vx-finish h1{font-size:min(6.5vw,13vh)}
 #vx .vx-cockpit .vx-meter{border-radius:75px 75px 18px 18px;border:2px solid #4587ae;background:linear-gradient(#061628,#000b18);box-shadow:0 0 0 5px #0b1426}
 @media(orientation:portrait){
- #vx .vx-panel.vx-home{gap:7px}
- #vx .vx-links{position:static;display:grid;grid-template-columns:1fr 1.3fr 1fr;width:100%}
- #vx .vx-links button{padding:5px 3px;font-size:11px}
  #vx .vx-finish{justify-content:safe flex-end;background:linear-gradient(transparent 40%,#041021d9 62%,#000916);padding:64px 5vw max(4vh,env(safe-area-inset-bottom));gap:7px}
  #vx .vx-finish h1{font-size:10vw}
  #vx .vx-finish p{max-width:90vw}
@@ -2855,13 +2838,11 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 }
 @media(max-height:430px) and (orientation:landscape){
  #vx .vx-book{padding:12px 6vw 15px 65px}
- #vx .vx-links{gap:5px}
- #vx .vx-links button{padding:5px 7px;font-size:10px}
  #vx .vx-finish{padding:45px 5vw 8px;gap:5px}
  #vx .vx-finish .vx-order{font-size:10px}
  #vx .vx-finish small{font-size:10px}
 }
-/* Velocity X · graphite instrument panel */
+/* Moto Apex · graphite instrument panel */
 #vx .vx-panel button,#vx .vx-bar button,#vx .vx-bar b{
  background:linear-gradient(154deg,#293848dd,#040911e8);border:1px solid #d5edff6b;
  box-shadow:inset 0 1px 2px #ffffff30,0 3px 8px #01061250;border-radius:6px;
@@ -2869,9 +2850,7 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 }
 #vx .vx-panel button:active,#vx .vx-bar button:active{scale:.96}
 #vx .vx-panel h1{font-family:Arial,sans-serif;letter-spacing:-.055em;transform:skew(-13deg) scaleX(1.08);transform-origin:left;text-shadow:0 4px 16px #001631}
-#vx .vx-home h1{background:linear-gradient(#fff 20%,#b3c8d9 54%,white 56%);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 5px #030812);padding-right:10px}
 #vx .vx-panel .vx-go,#vx .vx-panel button.chosen{background:linear-gradient(160deg,#ff8b14,#d64103 65%,#ed6b06);box-shadow:inset 0 0 8px #ffcb48,0 0 20px #fc5b095c;border-color:#ffa946}
-#vx .vx-panel .vx-modes button{white-space:nowrap;font-size:clamp(11px,1.48vw,16px);padding-inline:7px}
 #vx .vx-bar svg,#vx .vx-drive svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;display:block;margin:auto;height:55%;pointer-events:none}
 #vx .vx-bar svg{height:22px}
 #vx .vx-bar{gap:6px;transform:skew(-8deg)}
@@ -2894,11 +2873,6 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 #vx .vx-shop:active{cursor:grabbing}
 #vx .vx-shop .vx-ignite{position:absolute;left:50%;top:5%;transform:translateX(-50%);border-color:#ff813b;color:#ffcb95;font-size:12px}
 #vx .vx-shop .vx-spec{pointer-events:none}
-#vx .vx-finishes{display:flex;gap:2px;align-items:center}
-#vx .vx-finishes button{position:relative;padding:0;min-height:0;width:clamp(31px,4vw,42px);height:clamp(31px,4vw,42px);background:none;box-shadow:none;border:0}
-#vx .vx-finishes button:before{content:"";position:absolute;inset:13%;border-radius:50%;border:1px solid #ffffff65;background:linear-gradient(145deg,#fff8,transparent 41%,#0003),var(--paint);box-shadow:0 2px 4px #0008}
-#vx .vx-finishes [aria-pressed=true]:before{outline:2px solid white;outline-offset:2px}
-#vx .vx-finishes strong{font:italic 900 12px Arial;letter-spacing:1px;margin-left:7px;text-transform:uppercase;color:white}
 #vx .vx-art{font:700 10px Arial;color:#cbdaeb}
 
 #vx.vq{background:#0a1723;color:#fff;font-family:Arial,sans-serif;isolation:isolate;touch-action:none;user-select:none}
@@ -3001,7 +2975,105 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #vx.vq .q-menu{left:6%}
  #vx.vq .q-copy a{margin-top:1.4vh}
 }
-/* The catalogue exit belongs to the Velocity X launch screen. All nested
+/* Moto Apex launch and paddock */
+#vx .vx-boot{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;background:radial-gradient(ellipse at 50% 35%,#253240,#090d13 71%);font:800 11px system-ui;text-transform:uppercase;letter-spacing:.19em;color:#c1cdd9}
+#vx .vx-boot .vx-wordmark{width:min(72vw,55vh,500px);color:white}
+#vx .vx-dial{width:min(65vw,49vh,360px)}
+#vx .vx-arm{transform-origin:180px 179px}
+#vx .vx-boot button{position:absolute;bottom:max(6vh,env(safe-area-inset-bottom));letter-spacing:.05em}
+body:has(#vx.vx-front) #game-back{background:#161d25;color:white;border:0;box-shadow:none}
+#vx .vx-panel.vx-home{
+ --pad:clamp(16px,5vw,32px);--red:#ff3544;--line:#ffffff29;
+ padding:0;gap:0;display:grid;align-items:stretch;justify-content:stretch;grid-template-columns:100%;
+ grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;animation:none;
+ background:linear-gradient(transparent 42%,#0b111a26 50%,#0d141deb 63%,#0b1017 76%);font:600 14px/1.1 system-ui
+}
+#vx .vx-home button{border:0;box-shadow:none;border-radius:0;background:none;transform:none;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:0;gap:6px;font:700 12px/1 system-ui;letter-spacing:.03em}
+#vx .vx-home button:focus-visible{outline:2px solid #ff3544;outline-offset:1px}
+#vx .vx-home button svg{display:block;height:21px;width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#vx .vx-toolbar{display:flex;align-items:center;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 8px) max(12px,env(safe-area-inset-right)) 0 calc(env(safe-area-inset-left) + 62px);gap:6px;color:#111923}
+#vx .vx-toolbar button{width:42px;height:44px;color:inherit}
+#vx .vx-toolbar button:first-child{width:auto;font-weight:900;gap:3px}
+#vx .vx-toolbar span{margin:0 7px 0 4px;padding-left:12px;border-left:1px solid #19243945;font-size:13px;font-variant-numeric:tabular-nums;font-weight:850;white-space:nowrap}
+#vx .vx-toolbar b{font-size:10px;color:#a81426}
+#vx .vx-home h1{align-self:center;justify-self:center;width:min(70vw,34vh);margin:clamp(5px,2.5vh,32px) 0 0;padding:0;color:#10151c;transform:none;background:none;text-shadow:none;filter:none}
+#vx .vx-home h1 .vx-wordmark{width:100%;display:block}
+#vx .vx-home h1 span{display:block;text-align:center;font:800 clamp(9px,1.17vh,13px) system-ui;letter-spacing:.36em;text-transform:uppercase;margin-top:5px}
+#vx .vx-preview{position:relative;cursor:grab;touch-action:none;margin:0 1vw;min-height:0}
+#vx .vx-preview:active{cursor:grabbing}
+#vx .vx-preview .vx-unlock{position:absolute;right:4%;bottom:0;z-index:1;background:#111923eb;color:white;font-size:10px;letter-spacing:.07em;border-radius:20px;padding:0 14px;height:35px}
+#vx .vx-unlock svg{height:16px;width:16px}
+#vx .vx-console{padding:0 var(--pad) max(10px,env(safe-area-inset-bottom));display:grid;gap:clamp(6px,1.35vh,15px);background:linear-gradient(#0c121b00,#0c121b 28%,#080d13)}
+#vx .vx-build{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#vx .vx-build h2{margin:0;font:italic 1000 clamp(22px,7.4vw,38px)/1 system-ui;letter-spacing:-.04em;text-shadow:0 2px 6px #0004}
+#vx .vx-build button{height:40px;letter-spacing:.09em;font-size:11px}
+#vx .vx-build button svg:last-child,#vx .vx-entry button svg:last-child{height:16px;width:16px;color:var(--red);stroke-width:3}
+#vx .vx-finishes{display:flex;align-items:center;gap:2px;margin:-6px 0 0 -3px}
+#vx .vx-finishes button{position:relative;width:clamp(30px,10vw,44px);height:42px}
+#vx .vx-finishes button:before{content:"";position:absolute;inset:18% 12%;border-radius:4px;transform:skew(-12deg);border:1px solid #ffffff40;background:linear-gradient(155deg,#fff6,transparent 48%,#0001 48%,#0003),var(--paint)}
+#vx .vx-finishes [aria-pressed=true]:before{outline:2px solid white;outline-offset:2px}
+#vx .vx-finishes strong{font:700 11px system-ui;letter-spacing:.08em;margin-left:auto;text-transform:uppercase;color:#dee5ec}
+#vx .vx-entry{display:flex;align-items:stretch;justify-content:space-between;border-block:1px solid var(--line);min-height:clamp(58px,8.4vh,90px)}
+#vx .vx-entry>button{font:800 clamp(14px,4.4vw,20px) system-ui;text-align:left;text-transform:none;letter-spacing:-.02em;gap:9px;justify-content:flex-start;flex:1}
+#vx .vx-entry small{display:block;font:800 10px system-ui;letter-spacing:.13em;color:#a8b7c6}
+#vx .vx-entry button .vx-outline{width:clamp(43px,15vw,80px);height:48px;stroke-width:25;color:#f6f8fc}
+#vx .vx-outline circle{stroke:none;fill:var(--red)}
+#vx .vx-entry>div{display:grid;width:26%;border-left:1px solid var(--line)}
+#vx .vx-entry>div button{font-size:10px;color:#ccd5df}
+#vx .vx-entry>div button+button{border-top:1px solid var(--line)}
+#vx .vx-home .vx-go{box-shadow:none;justify-content:space-between;width:100%;min-width:0;padding:0 6%;height:clamp(50px,7.3vh,76px);font:italic 950 clamp(21px,3vh,33px) system-ui;letter-spacing:-.025em;background:linear-gradient(117deg,#e70f29,#ff3945 75%,#db1028 75.2%);clip-path:polygon(0 0,100% 0,100% 74%,96% 100%,0 100%)}
+#vx .vx-home .vx-go svg{height:25px;width:25px;stroke-width:3}
+#vx .vx-destinations{display:flex;align-items:stretch;margin-inline:-3%;height:clamp(55px,7.4vh,79px)}
+#vx .vx-destinations button{flex:1;flex-direction:column;font:650 clamp(10px,2.8vw,12px)/1 system-ui;text-transform:none;letter-spacing:0;color:#c2cfdf;gap:7px}
+#vx .vx-destinations svg{color:white;height:23px;width:23px}
+@media(hover:hover){#vx .vx-home button:hover{color:#ff5060}#vx .vx-home .vx-go:hover{color:white;filter:brightness(1.15)}}
+@media(orientation:portrait) and (max-height:740px){
+ #vx .vx-home h1{margin-top:3px;width:55vw}
+ #vx .vx-console{gap:5px}
+ #vx .vx-entry{min-height:54px}
+ #vx .vx-build button{height:32px}
+ #vx .vx-finishes button{height:35px}
+ #vx .vx-destinations{height:48px}
+ #vx .vx-home .vx-go{height:46px}
+}
+@media(orientation:landscape){
+ #vx .vx-panel.vx-home{--col:min(41vw,540px);grid-template-columns:var(--col) 1fr;grid-template-rows:auto 1fr auto 1fr;
+  background:linear-gradient(103deg,#101820 3%,#080e16 calc(var(--col) - 6vw),#0c141ec7 var(--col),transparent calc(var(--col) + 12vw))}
+ #vx .vx-toolbar{grid-column:1/-1;grid-row:1}
+ #vx .vx-home h1{margin:0;grid-area:2/1;width:73%;color:white}
+ #vx .vx-home h1 span{font-size:clamp(8px,1.5vh,13px)}
+ #vx .vx-console{grid-area:3/1;padding:0 6% 0 max(8%,env(safe-area-inset-left));background:none}
+ #vx .vx-preview{grid-area:2/2/5/3;margin:0 2vw 7vh 0}
+ #vx .vx-finishes button{width:min(4vw,46px)}
+ #vx .vx-entry>button{font-size:clamp(12px,1.45vw,21px)}
+ #vx .vx-entry button .vx-outline{width:min(6vw,84px)}
+ #vx .vx-build h2{font-size:clamp(19px,2.5vw,40px)}
+}
+@media(min-width:2400px) and (min-height:1250px){
+ #vx .vx-panel.vx-home,#vx .vx-hud,#vx .vx-skip,#vx .vx-boot{zoom:1.5}
+}
+@media(min-width:3200px) and (min-height:1680px){
+ #vx .vx-panel.vx-home,#vx .vx-hud,#vx .vx-skip,#vx .vx-boot{zoom:2}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #vx .vx-panel.vx-home{--col:45vw;grid-template-rows:55px 1fr auto max(8px,env(safe-area-inset-bottom))}
+ #vx .vx-home h1{width:min(72%,60vh)}
+ #vx .vx-home h1 span{display:none}
+ #vx .vx-console{gap:3px}
+ #vx .vx-build button{height:30px;font-size:10px}
+ #vx .vx-finishes{margin:0}
+ #vx .vx-finishes button{height:34px}
+ #vx .vx-finishes strong{font-size:9px}
+ #vx .vx-entry{min-height:52px}
+ #vx .vx-entry>div button{font-size:9px}
+ #vx .vx-home .vx-go{height:42px;min-height:38px;font-size:20px}
+ #vx .vx-destinations{height:47px}
+ #vx .vx-destinations button{font-size:10px;gap:4px}
+ #vx .vx-destinations button svg{height:18px}
+}
+
+
+/* The catalogue exit belongs to the Moto Apex launch screen. All nested
    screens provide their own Menu, Resume, room or Back control. */
 body:has(#vx:not(.vx-front),#friends.vx-room)>#game-back{display:none!important}
 #vx .vx-nav,#vx .vx-bar{left:calc(14px + env(safe-area-inset-left))}
@@ -3029,7 +3101,6 @@ body:has(#vx:not(.vx-front),#friends.vx-room)>#game-back{display:none!important}
  #vx .vx-meter{bottom:max(calc(5vh + 63px),calc(env(safe-area-inset-bottom) + 65px))}
  #vx .vx-skip{top:calc(22vh + env(safe-area-inset-top))}
  #vx .vx-shop .vx-ignite{top:18%;min-height:31px}
- #vx .vx-home h1{font-size:10vw}
 }
 @media(orientation:landscape) and (max-width:880px){#vx .vx-skip{left:64%;padding-inline:10px}}
 @media(orientation:landscape) and (max-width:640px){#vx .vx-skip{top:calc(62px + env(safe-area-inset-top));left:16%}}
@@ -3083,7 +3154,7 @@ const games=[
 ['Snakes & Ladders','🪜','Board','Race to 100 with an exact roll.',snakesAndLadders],
 ['Arrow Escape',arrowLogo,'Puzzle','Free the arrows in 200 levels.',arrowEscape],
 ['Royal Chess','♞','Strategy','Checkmate the opposing king.',royalChess],
-['Velocity X','🏍️','Racing','Race through Neon Metropolis.',velocityX]]
+['Moto Apex','🏍️','Racing','Race motorcycles at Skyline GP.',velocityX]]
 let area,statusBar,foot,timers=[],current,ended,mode=0,records={}
 try{records=JSON.parse(localStorage.miniPlay||'{}')}catch{}
 let leaveGame
@@ -11599,7 +11670,7 @@ function royalChess(net){
  document.onvisibilitychange=()=>{lastTime=performance.now();save();schedule()}
  leaveGame=()=>{disposed=true;window.removeEventListener('keydown',skipDeal);clearTimeout(dealTimer);clearTimeout(botTimer);clearInterval(timer);save()}
 }
-// Velocity X — load the renderer only when the game opens.
+// Moto Apex — load the renderer only when the game opens.
 function vxScript(name){
  return new Promise((res,rej)=>{
   const el=document.createElement('script')
@@ -11663,7 +11734,7 @@ async function vxLoad(){
    model(decode(data.frame+data.drive).buffer),model(decode(data.grid).buffer),unpack(data.suit).then(model),environment(),
    ...['horizon','forest','quay-tarmac-normal','quay-tarmac-arm'].map(landscape)
   ])
-  if(!rider.getObjectByProperty('isSkinnedMesh',true)||[bike,grid].some(m=>!m.getObjectByName('Front_Grip')||!m.getObjectByName('Body_Paint')))throw Error('Velocity X asset mismatch')
+  if(!rider.getObjectByProperty('isSkinnedMesh',true)||[bike,grid].some(m=>!m.getObjectByName('Front_Grip')||!m.getObjectByName('Body_Paint')))throw Error('Moto Apex asset mismatch')
   vxFleet={bike,grid,rider,env};vxSkyline=skyline;vxForest=forest;vxSurface=normal;vxARM=arm
  })()
  try{await vxEngine}catch(error){vxEngine=null;throw error}
@@ -11728,7 +11799,7 @@ function vxRig(T,bike,rider,artwork,number=1){
  fairing.updateMatrix()
  const badge=artwork(512,192,(c,w,h)=>{
   c.fillStyle='white'
-  c.font='italic 1000 154px Arial';c.fillText('VX',22,154)
+  c.font='italic 1000 154px Arial';c.fillText('MA',22,154)
   for(let i=0;i<3;i++){
    c.beginPath();const x=248+i*72;c.moveTo(x,154);c.lineTo(x+61,39);c.lineTo(x+108,39);c.lineTo(x+48,154);c.fill()
   }
@@ -11775,7 +11846,7 @@ function vxRider(T,rider,artwork,number){
  const bib=artwork(512,512,c=>{
   c.fillStyle='#171e26';c.fillRect(0,0,512,512)
   c.fillStyle='#ffca24';c.fillRect(0,0,512,24)
-  c.font='italic 900 63px Arial';c.textAlign='center';c.fillText('VX',255,115)
+  c.font='italic 900 63px Arial';c.textAlign='center';c.fillText('MA',255,115)
   c.fillStyle='#ffffff';c.font='italic 1000 305px Arial';c.fillText(String(number).padStart(2,'0'),238,391)
   c.fillStyle='#e23a27';c.fillRect(0,449,512,42)
  })
@@ -11883,22 +11954,78 @@ function vxRider(T,rider,artwork,number){
 }
 
 
-async function velocityX(){
+// One outlined wordmark across the first paint, bike reveal and menu.
+function vxLogo(){
+ return `<svg class="vx-wordmark" role="img" aria-label="Moto Apex" viewBox="0 0 478 64">
+  <g transform="translate(17 4) skewX(-16)" fill-rule="evenodd">
+   <path fill="currentColor" d="M0 56V0H20L31 26 43 0H62V56H46V25L35 49H26L16 25V56Z
+    M79 0H109Q121 0 121 12V44Q121 56 109 56H79Q67 56 67 44V12Q67 0 79 0M84 14V42H104V14Z
+    M124 0H175V14H158V56H141V14H124Z
+    M190 0H220Q232 0 232 12V44Q232 56 220 56H190Q178 56 178 44V12Q178 0 190 0M195 14V42H215V14Z"/>
+   <path fill="#ef2937" d="M238 56L260 0H282L303 56H284L281 47H258L255 56ZM263 34H277L270 13Z
+    M305 56V0H344Q356 0 356 12V25Q356 38 344 38H322V56ZM322 13V25H339V13Z
+    M360 56V0H404L396 13H377V21H394L386 34H377V43H398L406 56Z"/>
+   <path fill="#ef2937" d="M382 0H401L410 16 420 0H438L420 27 438 56H419L409 39 399 56H381L400 27Z" transform="translate(23)"/>
+  </g>
+ </svg>`
+}
+async function velocityX(enter=true){
  if(new URLSearchParams(location.search).get("quay")==="1")return vxQuay()
- main.innerHTML='<div id="vx" class="vx-front"><section class="vx-panel">Starting Velocity X…</section></div>'
- const root=main.firstChild
+ const session=vxSession(),audio=vxAudio(()=>session.sound)
+ const calm=session.save.settings?.calm||matchMedia('(prefers-reduced-motion: reduce)').matches
+ const intro=enter&&session.save.settings?.cinema!==false
+ main.innerHTML=`<div id="vx" class="vx-front"><div class="vx-boot">
+  <svg viewBox="0 0 360 202" aria-hidden="true" class="vx-dial">
+   <path d="M20 179A160 160 0 0 1 340 179" stroke="#34424c" fill="none" stroke-width="14" stroke-dasharray="3 4"/>
+   <path class="vx-sweep" d="M20 179A160 160 0 0 1 340 179" pathLength="100" stroke="white" stroke-dasharray="100" stroke-width="7" fill="none"/>
+   <path d="M296 69A160 160 0 0 1 340 179" stroke="#fa2639" fill="none" stroke-width="14" stroke-dasharray="4 3"/>
+   <path class="vx-arm" d="M180 176L24 179L180 182Z" fill="#ff3544"/>
+   <circle cx="180" cy="179" r="10" fill="#fbfbff"/><circle cx="180" cy="179" r="6" fill="#171f28"/>
+  </svg>
+  ${vxLogo()}<span role="status">Preparing motorcycle</span>
+  <button hidden>Tap for sound</button>
+ </div></div>`
+ const root=main.firstChild,boot=root.firstChild,unlock=boot.querySelector('button')
+ let closed=false
+ leaveGame=()=>{closed=true;audio.ctx?.close()}
+ const ready=()=>!closed&&root.isConnected
+ function crank(){
+  audio.start()
+  if(!audio.ctx)return
+  unlock.hidden=true
+  audio.ctx?.resume().then(()=>{
+   if(ready()&&boot.isConnected)audio.startSound()
+  }).catch(()=>{unlock.hidden=false})
+ }
+ unlock.onclick=crank
+ if(intro&&session.sound){
+  // The hub's tap can unlock audio now. Awaiting the asset pack first
+  // loses that gesture on phones. A direct URL can open without a gesture.
+  if(navigator.userActivation?.isActive)crank()
+  else unlock.hidden=false
+ }
+ if(!calm&&intro){
+  const rev=[0,145,55,170,22]
+  const opts={duration:1980,iterations:Infinity,easing:'ease-in-out'}
+  boot.querySelector('.vx-arm').animate(rev.map(v=>({transform:'rotate('+v+'deg)'})),opts)
+  boot.querySelector('.vx-sweep').animate(rev.map(v=>({strokeDashoffset:100-v/1.8})),opts)
+ }
  try{
-  await vxLoad()
-  if(root.isConnected)vxRace(root,window.THREE)
+  await Promise.all([vxLoad(),intro&&!calm?new Promise(done=>setTimeout(done,780)):null])
+  if(!ready())return
+  boot.querySelector('span').textContent='Starting engine'
+  vxRace(root,window.THREE,session,undefined,{intro,audio,boot})
  }catch(error){
   vxEngine=null
   console.error(error)
-  if(root.isConnected){
-   root.innerHTML='<section class="vx-panel"><h1>Velocity X</h1><p>Enable WebGL and connect for the first load.</p><button>Retry</button></section>'
+  if(ready()){
+   leaveGame?.()
+   root.innerHTML='<section class="vx-panel"><h1>Moto Apex</h1><p>Enable WebGL and connect for the first load.</p><button>Retry</button></section>'
    root.querySelector('button').onclick=()=>velocityX()
   }
  }
 }
+
 // Shared between the garage, event picker and race. Progress stays on this device.
 const vxBikes=[
  // name, paint, speed, handling, brakes, nitro
@@ -11920,13 +12047,26 @@ const vxTracks=[
  ['Alpine Rush','#3181cc','#fffffb',0xafcee7,0x9aeaff,'Alpine',2.3,[[0,130],[0,-80],[85,-184],[210,-105],[331,-172],[472,-120],[535,12],[416,79],[296,20],[191,169],[90,213]]],
  ['Coastal Paradise','#119dd5','#fff6ce',0x92d3e7,0x08e6ce,'Coast',.6,[[0,90],[0,-90],[110,-167],[262,-52],[450,-126],[530,-28],[486,118],[302,195],[210,71],[74,192]]],
  ['Desert Storm','#f07830','#ffdc98',0xdf9f64,0xff9d0a,'Canyon',1.7,[[0,100],[0,-125],[142,-162],[163,-19],[275,51],[371,-118],[497,-135],[525,97],[414,199],[156,216]]],
- ['Sakura Nights','#5d217f','#ff70be',0x713e93,0xff46bc,'Blossom',1.2,[[0,120],[0,-99],[112,-166],[265,-129],[398,-169],[525,-58],[460,49],[318,-3],[248,96],[427,180],[265,235],[75,210]]],
+ ['Sakura Nights','#5d217f','#ff70be',0x713e93,0xff46bc,'Blossom',1.2,[[0,120],[0,-99],[112,-166],[265,-129],[398,-169],[525,-58],[460,49],[308,-15],[243,78],[380,178],[256,258],[75,210]]],
  ['Pacific Sunset','#713782','#ffae62',0xe98a75,0xffb331,'Coast',1.1,[[0,145],[0,-53],[77,-147],[191,-34],[360,-147],[523,-70],[480,122],[369,222],[307,97],[161,80],[89,204]]],
  ['Polar Ridge','#215da1','#cdfaff',0xadc8f3,0x26caff,'Alpine',3,[[0,95],[0,-113],[108,-175],[199,-78],[139,37],[288,80],[357,-104],[462,-184],[548,-49],[472,162],[304,225],[96,181]]],
  ['Ember Pass','#461639','#ff5c1c',0xa34f40,0xff530e,'Canyon',2.5,[[0,105],[0,-95],[158,-166],[331,-67],[457,-154],[548,-33],[466,70],[529,177],[376,221],[265,60],[142,202]]],
- ['Skyline GP','#328fee','#fcf9ff',0x92c2df,0xcffa28,'City',1.5,[[0,92],[0,-103],[117,-177],[258,-106],[407,-188],[541,-96],[461,13],[301,51],[481,148],[370,239],[181,164],[77,214]]],
+ ['Skyline GP','#328fee','#fcf9ff',0x92c2df,0xcffa28,'City',1.5,[[0,92],[0,-103],[117,-177],[258,-106],[407,-188],[541,-96],[452,-30],[322,52],[450,173],[355,255],[181,164],[77,214]]],
  ['Midnight Circuit','#090e42','#346dd8',0x223872,0x438fff,'City',1.9,[[0,102],[0,-115],[123,-171],[245,-30],[320,-157],[502,-165],[538,-40],[387,43],[510,167],[348,228],[223,85],[93,224]]]
 ]
+// Test the full crown against the closed road, including the opposite side
+// of a hairpin. Run at placement time only, never in the frame loop.
+function vxClearOfRoad(nodes,p,clearance){
+ const limit=clearance*clearance
+ let a=nodes[nodes.length-1]
+ for(const b of nodes){
+  const x=p.x-a.x,z=p.z-a.z,dx=b.x-a.x,dz=b.z-a.z
+  const t=Math.max(0,Math.min(1,(x*dx+z*dz)/(dx*dx+dz*dz||1)))
+  if((x-t*dx)**2+(z-t*dz)**2<limit)return false
+  a=b
+ }
+ return true
+}
 function vxSession(){
  const key='gameweplay.velocity.v1'
  let save={cash:1500,owned:[0],model:0,stage:0,best:{},mods:{},cup:0,points:[0,0,0,0]}
@@ -11965,7 +12105,7 @@ function vxAudio(enabled){
    const air=ctx.createBiquadFilter();air.frequency.value=1100
    noise.connect(air);air.connect(wind);wind.connect(fx);noise.start()
   }
-  ctx?.resume()
+  ctx?.resume().catch(()=>{})
  }
  function cue(type,from,to,volume,duration,delay=0,attack=.008,pan=0){
   if(!ctx||!enabled())return
@@ -12029,7 +12169,16 @@ function vxAudio(enabled){
   mute(){if(fx)fx.gain.setTargetAtTime(enabled()?1:0,ctx.currentTime,.012)}
  }
 }
-function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})){
+// Native resolution on dense phones. Bound GPU memory by pixel area and
+// let sustained frame times scale from this base, even on desktop at 1x.
+function vxDensity(w,h,render,limited){
+ const pixels=[limited?2200000:4300000,850000,5400000,2300000,3840*2160][render]
+ const cap=[limited?2.35:3,1.5,3,2,4][render]
+ const floor=render===4?2:render===2?1.5:render===0&&!limited?1.4:1
+ const native=Math.max(devicePixelRatio||1,floor)
+ return Math.min(native,cap,Math.sqrt(pixels/(w*h)))
+}
+function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),opening){
  const {save,track,mode,net}=session,course=vxTracks[track]
  const [title,skyTone,horizon,haze,accent,terrain,heightScale,layout]=course
  const teamColors=[0xff620c,0x18caff,0xff2456,0xa772ff]
@@ -12061,6 +12210,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  // Extend existing garage saves without replacing purchases or championship progress.
  const career=save.rider??={xp:0,starts:0,wins:0,podiums:0,top:0,cups:0,clean:0,badges:[],boards:{}}
  const settings=save.settings??={units:0,render:0,calm:false,ghost:true}
+ if(![0,1,2,3,4].includes(settings.render))settings.render=0
  const speedText=v=>Math.round(v*(settings.units?2.23694:3.6))
  const units=()=>settings.units?'MPH':'KM/H'
  const badges=[
@@ -12102,7 +12252,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   save.cash+=award;session.persist()
  }
  function saveControls(){
-  audio.mute()
+  session.sound=sound;audio.mute()
   Object.assign(settings,{view,sound,auto})
   session.persist()
  }
@@ -12133,7 +12283,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     ${setting('camera','Camera',['Chase','Close','Cockpit','Helmet'][view])}${setting('units','Speed',units())}
     ${setting('render','Graphics',['Auto','Low','High','Medium','Ultra'][settings.render])}${setting('calm','Reduce motion',settings.calm?'On':'Off')}
     ${setting('ghost','Trial ghost',settings.ghost?'On':'Off')}${setting('cinema','Cinematics',settings.cinema===false?'Off':'On')}</div>
-    <p>Steer with A / D or the arrows. W accelerates, Space brakes, Shift boosts and C changes camera. Private races use auto throttle.</p>`
+    <p>Steer with A / D or the arrows. W accelerates, Space brakes, Shift boosts and C changes camera. Private races use auto throttle.</p>
+    <a class="vx-art" href="./vx-quay-credits.txt" target="_blank" rel="noopener">Art credits</a>`
   }
   panel.innerHTML=`<div class="vx-sheet"><div class="vx-top">${menuBtn('back','❮ Menu')}<h2>${records?'Leaderboard':progress?'Rider profile':'Settings'}</h2></div>${content}${session.unsaved?'<p>Storage unavailable. Changes last for this session.</p>':''}</div>`
   if(records){
@@ -12171,11 +12322,12 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  const find=s=>root.querySelector(s)
  root.innerHTML=`<div class="vx-hud" hidden>
  <div class="vx-bar"><button aria-label="Pause">Ⅱ</button><b></b><button aria-label="Switch camera"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9H10L13 5H19L22 9H28V26H4Z"/><circle cx="16" cy="17" r="5"/></svg></button></div>
- <canvas class="vx-map" width="300" height="152"></canvas>
+ <canvas class="vx-map" width="600" height="304"></canvas>
  <div class="vx-drive vx-left"><button data-key="left" aria-label="Left">❮</button><button data-key="right" aria-label="Right">❯</button></div>
  <div class="vx-drive vx-right"><button data-key="boost" class="vx-boost" aria-label="Nitro">ϟ</button><button data-key="brake" aria-label="Brake"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="4"/><circle cx="16" cy="16" r="8" stroke-dasharray="1 4"/><path fill="#a2afba" d="M4 13Q6 5 14 4L13 10L8 14Z"/></svg></button><button data-key="gas" aria-label="Accelerate"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(24 16 16)"><rect x="8" y="3" width="16" height="26" rx="4"/><path d="M12 7V25M16 7V25M20 7V25"/></g></svg></button></div>
  <div class="vx-meter"><i></i><span></span> <small>KM/H</small> <em></em><i></i></div>
  <div class="vx-count"></div></div><section class="vx-panel"></section>`
+ if(opening)root.append(opening.boot)
  renderer.domElement.className='vx-world'
  root.prepend(renderer.domElement)
  const panel=find('.vx-panel'),hud=find('.vx-hud'),map=find('.vx-map').getContext('2d'),counter=find('.vx-count'),bar=find('.vx-bar b'),speed=find('.vx-meter span'),gear=find('.vx-meter em'),rpm=find('.vx-meter i'),fuel=find('.vx-meter i:last-child')
@@ -12195,7 +12347,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  const wet=[0,4,5,9].includes(track),night=wet||track===7
  // Mobile draws directly into the antialiased canvas. Keeping its native
  // multisampling avoids a high-bandwidth half-float fullscreen pass.
- const postFX=tier>1&&renderer.capabilities.isWebGL2
+ const limited=(navigator.deviceMemory||8)<=4||renderer.capabilities.maxTextureSize<8192
+ const postFX=tier>1&&!matchMedia('(pointer:coarse)').matches&&renderer.capabilities.isWebGL2
+ let useFilm=false
+ const filtering=Math.min(tier?8:2,renderer.capabilities.getMaxAnisotropy())
  const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has('EXT_color_buffer_float')
  const hd=hdr?T.HalfFloatType:T.UnsignedByteType
  const env=vxFleet.env
@@ -12211,7 +12366,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   reflected.texture.minFilter=T.LinearMipmapLinearFilter
  }
  const matrix=new T.Matrix4(),reflectors=[]
- const screen=new T.WebGLRenderTarget(1,1,{type:hd,depthTexture:new T.DepthTexture(1,1),samples:tier>=2?Math.min(4,renderer.capabilities.maxSamples):0})
+ const screen=new T.WebGLRenderTarget(1,1,{type:hd,depthTexture:new T.DepthTexture(1,1),samples:postFX?Math.min(2,renderer.capabilities.maxSamples):0})
  const quadCam=new T.OrthographicCamera(-1,1,1,-1,0,1)
  const film=new T.ShaderMaterial({
   uniforms:{picture:{value:screen.texture},zMap:{value:screen.depthTexture},px:{value:new T.Vector2()},rush:{value:0},flare:{value:0},strength:{value:0},focus:{value:0}},
@@ -12275,11 +12430,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    renderer.setRenderTarget(reflected);renderer.render(scene,mirror)
    reflectors.forEach(m=>m.visible=true)
   }
-  if(!postFX){
+  if(!useFilm){
    renderer.setRenderTarget(null);renderer.render(scene,camera);return
   }
   const u=film.uniforms
-  u.rush.value=racing&&!reduced?clamp((me.v-18)/60+passPulse*.28,0,1):0
+  u.rush.value=racing&&!reduced?clamp((me.v-18)/60+passPulse*.28,0,1)*.54:0
   u.flare.value=u.rush.value*boostBlend
   u.strength.value=!racing&&state==='grid'&&session.page!=='tracks'&&tier>1?.74:0
   u.focus.value=3.1
@@ -12347,7 +12502,9 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(y>=1||h>=1)ribbon.layers.enable(1)
   scene.add(ribbon)
  }
- const road=texture(1024,1024,(c,w,h)=>{
+ const grainSize=tier&&!limited?2048:1024
+ const road=texture(grainSize,grainSize,(c,w,h)=>{
+  c.scale(w/1024,h/1024);w=h=1024
   c.fillStyle=winter?'#465062':wet?'#2d3542':gp?'#5a5a58':'#545862';c.fillRect(0,0,w,h)
   for(let i=0;i<90000;i++){
    c.fillStyle=circuit?(rand()<.5?'#110f1b24':'#efe9dd18'):(rand()<.5?'#04091a37':'#abcaff21')
@@ -12357,6 +12514,17 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    const x=rand()*w,g=c.createLinearGradient(x-55,0,x+55,0)
    g.addColorStop(0,'transparent');g.addColorStop(.5,j%3?'#6abaff22':'#ff944d22');g.addColorStop(1,'transparent')
    c.fillStyle=g;c.fillRect(x-55,0,110,h)
+  }
+  if(grainSize>1024){
+   // Add aggregate at the source resolution, preserving the layout seed.
+   const image=c.getImageData(0,0,grainSize,grainSize),data=image.data
+   let noise=7981
+   for(let i=0;i<data.length;i+=4){
+    noise=(Math.imul(noise,1664525)+1013904223)>>>0
+    const v=(noise>>>27)-15
+    data[i]+=v;data[i+1]+=v;data[i+2]+=v
+   }
+   c.putImageData(image,0,0)
   }
   // Soft tyre paths and a darker shoulder anchor the road to the barriers.
   const worn=c.createLinearGradient(0,0,w,0)
@@ -12378,9 +12546,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
    T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;', 'mapN.z=1.0;mapN.xy *= normalScale;'))
  }
+ road.anisotropy=filtering
  const arm=new T.Texture(vxARM),grit=new T.Texture(vxSurface)
- arm.wrapS=arm.wrapT=T.RepeatWrapping;arm.anisotropy=4;arm.needsUpdate=true
- grit.wrapS=grit.wrapT=T.RepeatWrapping;grit.anisotropy=4;grit.needsUpdate=true
+ arm.wrapS=arm.wrapT=T.RepeatWrapping;arm.anisotropy=filtering;arm.needsUpdate=true
+ grit.wrapS=grit.wrapT=T.RepeatWrapping;grit.anisotropy=filtering;grit.needsUpdate=true
  grit.colorSpace=T.NoColorSpace
  function surfaceMaterial(showroom){
   const m=new T.MeshStandardMaterial({map:showroom?null:road,color:showroom?0x1f2530:0x999daa,
@@ -12651,9 +12820,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    const matrices=[]
    for(const k of [-1,1])for(let s=0;s<length;s+=gp?8:6){
     if(s<71&&s>2&&k<0||rand()<(gp?.42:.2))continue
-    const lane=tile===first?23+rand()*14:15+rand()*8
+    const lane=tile===first?25+rand()*18:18+rand()*10
     const h=(tile===first?11:8)+(gp?5:10)*rand()
     dummy.position.copy(at(s+rand()*4,k*lane,-2.2))
+    if(!vxClearOfRoad(nodes,dummy.position,13+h*.26))continue
     dummy.rotation.set(0,0,0);dummy.scale.setScalar(h);dummy.updateMatrix()
     matrices.push(dummy.matrix.clone())
    }
@@ -12753,7 +12923,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(!canyon&&!(circuit&&vxForest))for(let s=0;s<length;s+=snow?3.8:9){
    for(const k of [-1,1]){
     if(coast&&k<0||s<50||rand()<.22)continue
-    const x=k*(12+rand()*(snow?23:10)),p=at(s,x),h=snow?4+rand()**2*10:4+rand()*6
+    const x=k*(18+rand()*(snow?23:10)),p=at(s,x),h=snow?4+rand()**2*10:4+rand()*6
+    if(!vxClearOfRoad(nodes,p,18))continue
     if(snow){
      const top=h*.79-1
      dummy.position.copy(p);dummy.position.y+=(top-4)*.5
@@ -13001,8 +13172,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  const adverts=texture(512,128,c=>{
   c.fillStyle='#080f1d';c.fillRect(0,0,512,128)
   c.fillStyle='#fe700c';c.beginPath();c.moveTo(0,0);c.lineTo(103,0);c.lineTo(63,128);c.lineTo(0,128);c.fill()
-  c.fillStyle='white';c.font='italic 900 60px Arial';c.fillText('VELOCITY',105,84)
-  c.fillStyle='#ff780d';c.fillText('X',427,84)
+  c.fillStyle='white';c.font='italic 900 60px Arial';c.fillText('MOTO',105,84)
+  c.fillStyle='#ff780d';c.fillText('APEX',291,84)
   c.fillStyle='#16233877';for(let j=0;j<128;j+=4)c.fillRect(0,j,512,1)
  })
  const panelLED=basic(new T.Color(2.5,2.5,2.5),adverts)
@@ -13136,7 +13307,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  if(circuit){
   // Local event boards follow the outside of each corner. Place their
   // boards behind the barrier so the whole racing line remains clear.
-  const boards=['SUMMIT','V X   RACING','APEX','GRAND PRIX'].map((word,i)=>basic(0xffffff,texture(512,128,(c,w,h)=>{
+  const boards=['SUMMIT','MA RACING','APEX','GRAND PRIX'].map((word,i)=>basic(0xffffff,texture(512,128,(c,w,h)=>{
    c.fillStyle=['#c13312','#142330','#126088','#e3b345'][i];c.fillRect(0,0,w,h)
    c.fillStyle=i===3?'#172229':'#f7f9f9';c.textAlign='center'
    c.font='italic 900 66px Arial';c.fillText(word,267,87)
@@ -13165,7 +13336,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   for(let x=64;x<512;x+=96){c.beginPath();c.moveTo(x-dir*24,16);c.lineTo(x+dir*20,64);c.lineTo(x-dir*24,112);c.stroke()}
  })))
  const banner=basic(0xffffff,texture(1024,128,c=>{
-  c.fillStyle='#081531';c.fillRect(0,0,1024,128);c.fillStyle='#f4fcff';c.font='italic 900 94px Arial';c.textAlign='center';c.fillText('VELOCITY',460,97);c.fillStyle='#ff7212';c.fillText('X',750,97)
+  c.fillStyle='#081531';c.fillRect(0,0,1024,128);c.fillStyle='#f4fcff';c.font='italic 900 94px Arial';c.textAlign='center';c.fillText('MOTO',362,97);c.fillStyle='#ff7212';c.fillText('APEX',655,97)
   for(let j=0;j<4;j++)for(let i=0;i<6;i++)if((i+j)%2===0)for(const x of [0,832])c.fillRect(x+32*i,j*32,32,32)
  }))
  for(let s=0;s<length-12;s+=20){
@@ -13446,7 +13617,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(ghost)ghost.bike.visible=false
   if(!solo)return
   const last=traces[track]
-  if(!settings.ghost||!Array.isArray(last)||last.length<Math.floor(length/5)*3)return
+  if(!settings.ghost||!Array.isArray(last)||Math.abs(last.length/3-Math.ceil(length/5))>1)return
   reference=last
   if(!ghost){
    ghost=buildBike(0x5ffaff,1)
@@ -13478,7 +13649,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  // First person uses the bike itself. Project the live rear view onto the
  // two mirror faces in the GLB, leaving the headlight glass untouched.
  const rearCam=new T.PerspectiveCamera(52,3.2,.08,400)
- const rearView=new T.WebGLRenderTarget(384,120)
+ const rearView=new T.WebGLRenderTarget(tier?768:384,tier?240:120)
  const cockpit={visible:false},mirrorFeed={value:0}
  const glass=me.bike.getObjectByName('Body_Glass')
  glass.updateMatrix()
@@ -13596,6 +13767,72 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  const skip=document.createElement('button')
  skip.className='vx-skip';skip.textContent='Skip ›';skip.hidden=true;root.append(skip)
  skip.onclick=()=>{skipShot=true;skip.hidden=true}
+ // Use the actual race motorcycle for the introduction and paint booth.
+ // A separate light rig keeps the finish comparable across every course.
+ let studio,softbox,deck,backdrop,framing,heroAngle=1.09,grip=null,coastUntil=0
+ const enterSound=opening?.intro
+ let reveal=enterSound&&motion?0:1,revAt=-10
+ function studioSet(){
+  studio=new T.Scene()
+  studio.environment=scene.environment
+  backdrop=texture(1024,1024,(c,w,h)=>{
+   const tone=c.createLinearGradient(0,0,0,h)
+   for(const [y,col] of [[0,'#bdc8d1'],[.21,'#e9eef2'],[.37,'#fafbfc'],[.42,'#f1f3f5'],[.53,'#c4cdd5'],[.81,'#808c98'],[1,'#46505d']])tone.addColorStop(y,col)
+   c.fillStyle=tone;c.fillRect(0,0,w,h)
+   const edge=c.createRadialGradient(480,420,90,540,470,690)
+   edge.addColorStop(0,'#d5efff00');edge.addColorStop(1,'#2537504d')
+   c.fillStyle=edge;c.fillRect(0,0,w,h)
+   // The two cut lines continue behind the motorcycle.
+   for(const [x,width] of [[790,26],[840,140]]){
+    const light=c.createLinearGradient(0,0,0,h*.42)
+    light.addColorStop(0,'#ffffff75');light.addColorStop(1,'#ffffff00')
+    c.fillStyle=light;c.beginPath();c.moveTo(x,0);c.lineTo(x+width,0)
+    c.lineTo(x+width-311,450);c.lineTo(x-311,450);c.fill()
+   }
+  })
+  backdrop.wrapS=backdrop.wrapT=T.ClampToEdgeWrapping
+  studio.background=backdrop
+  softbox=new T.DirectionalLight(0xfff7ed,3.05)
+  softbox.position.set(4,6,-3);softbox.castShadow=true
+  Object.assign(softbox.shadow.camera,{left:-1.65,right:1.65,top:1.65,bottom:-1.65,near:1,far:12})
+  softbox.shadow.mapSize.setScalar(limited||!tier?1024:2048)
+  softbox.shadow.bias=-.00032;softbox.shadow.normalBias=.004
+  softbox.shadow.autoUpdate=false;softbox.shadow.needsUpdate=true
+  const strip=new T.DirectionalLight(0xe5efff,2.5)
+  strip.position.set(-3,2,1)
+  deck=new T.Mesh(new T.PlaneGeometry(16,16),new T.ShadowMaterial({color:0x172134,opacity:.36}))
+  deck.rotation.x=-pi/2;deck.receiveShadow=true
+  studio.add(new T.HemisphereLight(0xf5faff,0xadb0bb,1.37),softbox,strip,deck)
+ }
+ function revealBike(dt){
+  if(!studio)studioSet()
+  if(!framing){
+   const box=find('.vx-preview').getBoundingClientRect()
+   framing={x:box.left+box.width/2,y:box.top+box.height/2,w:box.width,h:box.height}
+  }
+  const {w,h,x,y}=framing
+  const u=smooth(reveal)
+  if(!reduced&&!grip&&time>coastUntil&&u===1)heroAngle+=.045*dt*Math.cos(time*.36)
+  const a=.26+(heroAngle-.26)*u
+  const distance=2.92+.85*u
+  const centre=.66-.07*u
+  const height=.46+.8*u+.28*Math.sin(u*pi)
+  const extent=Math.max(2.36*root.clientHeight/w,1.55*root.clientHeight/h)
+  camera.fov=2*Math.atan(extent/(2*3.77))*180/pi
+  camera.position.set(Math.sin(a)*distance,height,-Math.cos(a)*distance)
+  camera.lookAt(0,centre,0)
+  camera.setViewOffset(root.clientWidth,root.clientHeight,root.clientWidth/2-x,root.clientHeight/2-y,root.clientWidth,root.clientHeight)
+  me.bike.position.set(0,0,0);me.bike.rotation.set(0,0,0)
+  me.cast?.(me.lean,false,false)
+  me.lamp.material.opacity=.16+.52*Math.sin(pi*u)**4
+  studio.add(me.bike)
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+  renderer.render(studio,camera)
+  renderer.shadowMap.enabled=false
+  scene.add(me.bike);camera.clearViewOffset()
+  reveal=Math.min(1,reveal+dt/2.18)
+ }
+
  const blend=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-dt*k))
  const smooth=(v)=>{v=clamp(v,0,1);return v*v*(3-2*v)}
  panel.onpointerdown=e=>{
@@ -13626,6 +13863,16 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   const height=helmet?1.53:first?1.32:close?1.24:portrait?1.92:1.48
   const position=at(s-distance,followX+bump,height+bump)
   const target=at(s+(first?19:close?6:9),followX*.94,first?1.22:close?.45:portrait?.55:.38)
+  if(!first){
+   // Limit the amount of look-ahead on a switchback. Follow the road
+   // vertically while keeping the rider inside the central third.
+   const anchor=at(s,x),dx=anchor.x-position.x,dz=anchor.z-position.z
+   const forward=Math.atan2(dx,dz),to=Math.atan2(target.x-position.x,target.z-position.z)
+   const limit=Math.min(.19,camera.aspect*.18)
+   const yaw=forward+limit*Math.tanh(Math.atan2(Math.sin(to-forward),Math.cos(to-forward))/limit)
+   const span=Math.hypot(target.x-position.x,target.z-position.z)
+   target.x=position.x+span*Math.sin(yaw);target.z=position.z+span*Math.cos(yaw)
+  }
   let fov=(portrait?65:close?60:54)+(reduced?0:Math.pow(v/70,1.5)*11+boostBlend*8+passPulse*2)
   const intro=state==='count'&&motion&&!skipShot
   if(intro){
@@ -13733,7 +13980,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  let {auto,view,diff,sound}=session
  let state='grid',ctx,motor,gain,wind,elapsed=0,count=3,lap=1,lapStart=0,best=Infinity,place=4
  let raf,last=0,acc=0,time=0,nextMap=0,portrait=false,disposed=false,quality=1,boostBlend=0
- const audio=vxAudio(()=>sound)
+ const audio=opening?.audio??vxAudio(()=>session.sound)
  const {beep,startSound,signal,salute}=audio
  function motorOn(){
   audio.start()
@@ -13888,11 +14135,61 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    preview.strokeStyle='white';preview.lineWidth=5;preview.stroke(route)
    find('.vx-strip .chosen').scrollIntoView({block:'nearest',inline:'center'})
   }else if(home){
-   panel.innerHTML=`${wallet}<h1>VELOCITY <em>X</em></h1><small>${spec[0]} &nbsp; / &nbsp; ${title}</small>
-    <div class="vx-finishes" role="group" aria-label="Paint finish">${vxFinishes.map(([name,hex],i)=>`<button data-vx="paint${i}" style="--paint:${hex}" title="${name}" aria-label="${name}" aria-pressed="${vxColour(hex)===mods.paint}"></button>`).join('')}<strong>${vxFinishes.find(([,h])=>vxColour(h)===mods.paint)?.[0]||'Custom'}</strong></div>
+   const glyph={
+    garage:'M2 21V8L12 3l10 5v13h-4V11H6v10zM7 15h10M7 19h10',
+    next:'m9 5 7 7-7 7',
+    profile:'M16 8a4 4 0 1 0-8 0 4 4 0 1 0 8 0M4 21v-2q0-5 8-5t8 5v2',
+    sound:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14',
+    mute:'M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6',
+    settings:'M10 2h4l.7 2.7 2.4 1.4 2.9-.6 2 3.4-2 2v2.2l2 2-2 3.4-2.9-.6-2.4 1.4L14 22h-4l-.7-2.7-2.4-1.4-2.9.6-2-3.4 2-2v-2.2l-2-2 2-3.4 2.9.6 2.4-1.4ZM15.5 12a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0',
+    career:'M4 22V3c6-4 10 4 17 0v11c-7 4-11-4-17 0M5 7l3-.5 1 4 4 .8-1-4 4 1 1 4 3-.6',
+    timer:'M20 14a8 8 0 1 0-16 0 8 8 0 1 0 16 0M9 2h6M12 2v4m0 8 3-4m3-2 2-2',
+    cup:'M6 3h12v6a6 6 0 1 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 15v6m-5 0h10',
+    people:'M12 8a4 4 0 1 0-8 0 4 4 0 1 0 8 0M2 20v-2q0-4 6-4t6 4v2M16 5a3.5 3.5 0 0 1 0 7M17 15q5 0 5 4v1',
+    rank:'M2 21V11h6v10zM9 21V4h6v17zM16 21v-7h6v7z',
+    arrow:'m4 4 8 8-8 8m9-16 8 8-8 8'
+   }
+   const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${glyph[name]}"/></svg>`
+   const swatches=vxFinishes.map(([name,hex],i)=>`<button data-vx="paint${i}" style="--paint:${hex}" title="${name}" aria-label="${name}" aria-pressed="${vxColour(hex)===mods.paint}"></button>`).join('')
+   const quick=`<svg class="vx-outline" viewBox="-40 -224 650 520" aria-hidden="true"><path d="M${nodes.filter((p,i)=>i%8===0).map(p=>Math.round(p.x)+','+Math.round(p.z)).join('L')}Z"/><circle cx="0" cy="0" r="27"/></svg>`
+   const name=vxFinishes.find(([,h])=>vxColour(h)===mods.paint)?.[0]||'Custom'
+   const locked=enterSound&&sound&&audio.ctx?.state!=='running'&&revAt<0
+   panel.innerHTML=`<div class="vx-toolbar">
+    ${menuBtn('progress',icon('profile')+' LV '+level())}
+    <span>${session.unsaved?'Session only':save.cash.toLocaleString('en-US')+' <b>CR</b>'}</span>
+    <button class="vx-sound" data-vx="sound" aria-label="${sound?'Mute sound':'Enable sound'}" aria-pressed="${sound}">${icon(sound?'sound':'mute')}</button>
+    <button data-vx="settings" aria-label="Settings">${icon('settings')}</button>
+   </div>
+   <h1>${vxLogo()}<span>Motorcycle racing</span></h1>
+   <div class="vx-preview" aria-label="Drag to rotate the motorcycle">
+    ${locked?menuBtn('rev',icon('sound')+' Tap for sound','vx-unlock'):''}
+   </div>
+   <div class="vx-console">
+    <div class="vx-build"><h2>${spec[0]}</h2>${menuBtn('garage',icon('garage')+' Garage '+icon('next'))}</div>
+    <div class="vx-finishes" role="group" aria-label="Paint finish">${swatches}<strong>${name}</strong></div>
+    <div class="vx-entry">
+     <button data-vx="mode0">${quick}<span><small>Quick race</small>${title}</span>${icon('next')}</button>
+     <div>${menuBtn('auto',auto?'Auto gas':touch?'Manual':'Manual · W','vx-auto')}${menuBtn('level',['Rookie','Sport','Expert'][diff],'vx-level')}</div>
+    </div>
+    ${menuBtn('go','Start race '+icon('arrow'),'vx-go')}
+    <div class="vx-destinations">
+     ${menuBtn('mode1',icon('career')+'Career')}
+     ${menuBtn('mode2',icon('timer')+'Time trial')}
+     <button aria-label="Championship" data-vx="mode3">${icon('cup')}Cup</button>
+     ${friendsAvailable()?`<button aria-label="Play with friends" data-vx="online">${icon('people')}Friends</button>`:''}
+     <button aria-label="Leaderboard" data-vx="records">${icon('rank')}Ranks</button>
+    </div>
+   </div>`
+   const preview=find('.vx-preview')
+   preview.onpointerdown=e=>{
+    if(e.target.closest('button'))return
+    reveal=1;grip={x:e.clientX,a:heroAngle}
+    preview.setPointerCapture(e.pointerId)
+   }
+   preview.onpointermove=e=>{if(grip)heroAngle=grip.a-(e.clientX-grip.x)*.012}
+   preview.onlostpointercapture=()=>{grip=null;coastUntil=time+6}
+   framing=null
 
-    <div class="vx-modes">${modes.map((m,i)=>menuBtn('mode'+i,m,i===mode?'chosen':'')).join('')}${menuBtn('garage','Garage')}${friendsAvailable()?menuBtn('online','Play with friends'):menuBtn('tracks','Tracks')}</div>
-    ${options}<p>${controls} · <a class="vx-art" href="./vx-quay-credits.txt" target="_blank" rel="noopener">Art credits</a></p>${action('Start race')}<div class="vx-links">${menuBtn('progress','Level '+level())}${menuBtn('records','Leaderboard')}${menuBtn('settings','Settings')}</div>`
   }else{
    if(done)panel.classList.add('vx-finish')
    const next=mode===3?!cupRank:mode===1&&place<=2&&track<9
@@ -13909,6 +14206,12 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    const cmd=b.dataset.vx
    if(cmd==='home')return rebuild({page:'home',mode:0,track})
    if(['records','progress','settings'].includes(cmd)){session.page=cmd;show();return}
+   if(cmd==='rev'||cmd==='sound'&&!sound){
+    if(!sound){sound=true;saveControls()}
+    motorOn();startSound();revAt=time
+    if(cmd==='rev'&&motion)reveal=0
+    show();return
+   }
    if(cmd==='online')return friends()
    if(cmd==='quay')return vxQuay()
    if(/^paint[0-5]$/.test(cmd)){
@@ -14139,6 +14442,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   }
  }
  const speedUnit=find('.vx-meter small'),gasButton=find('[data-key=gas]')
+ map.scale(2,2)
  const route=new Path2D()
  const point=p=>[150+(p.x-265)*.45,75+(p.z-30)*.31]
  nodes.forEach((p,i)=>{if(i%6===0)route.lineTo(...point(p))});route.closePath()
@@ -14175,13 +14479,13 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  function size(){
   const w=root.clientWidth,h=root.clientHeight
   if(!w||!h)return
-  portrait=w<h;camera.aspect=w/h
-  const ratio=[1.22,1.78,2,2.5][tier]*quality
-  const pixels=[640000,1320000,2280000,3400000][tier]
-  const dpr=Math.min(Math.max(devicePixelRatio,tier>1?1.34:1),ratio,Math.sqrt(pixels/(w*h))*quality)
-  renderer.setDrawingBufferSize(w,h,dpr);camera.updateProjectionMatrix()
+  portrait=w<h;camera.aspect=w/h;framing=null
+  const dpr=vxDensity(w,h,settings.render,limited)
+  renderer.setDrawingBufferSize(w,h,dpr*quality);camera.updateProjectionMatrix()
   const {width,height}=renderer.domElement
-  if(postFX){
+  // A temporary resolution drop must never turn on a more expensive pass.
+  useFilm=postFX&&w*h*dpr*dpr<=4200000
+  if(useFilm){
    screen.setSize(width,height);film.uniforms.px.value.set(1/width,1/height)
   }
   const scale=tier===3?.62:tier===2?.47:.36
@@ -14191,7 +14495,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  // resolution collapse. Sample sustained misses and recover in small steps.
  let windowTime=0,windowFrames=0,late=0,stable=0
  function pace(dt){
-  if(!dt||dt>=.1||document.hidden||state==='pause')return
+  if(!dt||document.hidden||state==='pause')return
   windowTime+=dt;windowFrames++;if(dt>.022)late++
   if(windowTime<1.5)return
   const fps=windowFrames/windowTime
@@ -14224,10 +14528,18 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   cockpit.visible=view===2&&(state==='race'||state==='pause'||state==='count'&&(!motion||skipShot||count<.5))
   mirrorFeed.value=cockpit.visible?1:0
   if(net&&racing)peak=Math.max(peak,me.v)
+  const showcase=state==='grid'&&session.page==='home'&&!net
+  const rev=showcase&&sound&&time-revAt<2.32
   const ignition=workshop.visible&&time-started<3
   if(gain){
-   gain.gain.setTargetAtTime(sound&&(racing||ignition||orbit)&&!net?.held()?(orbit?.036:state==='count'?.095:.082):0,ctx.currentTime,.06)
+   gain.gain.setTargetAtTime(sound&&(racing||ignition||orbit||rev)&&!net?.held()?(orbit?.036:state==='count'?.095:.082):0,ctx.currentTime,.06)
    if(orbit)motor.frequency.setTargetAtTime(120-24*(time-finishTime),ctx.currentTime,.14)
+   if(rev){
+    const t=time-revAt
+    const rpm=55+144*Math.exp(-((t-.63)**2)*7)+96*Math.exp(-((t-1.57)**2)*12)
+    motor.frequency.setTargetAtTime(rpm,ctx.currentTime,.042)
+    motor.sub.setTargetAtTime(rpm,ctx.currentTime,.065)
+   }
    if(ignition)motor.frequency.setTargetAtTime(57+156*Math.sin((time-started)*pi/3)**4,ctx.currentTime,.045)
    wind.gain.setTargetAtTime(sound&&racing?Math.pow(me.v/80,2)*.092:0,ctx.currentTime,.1)
   }
@@ -14270,6 +14582,17 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    if(workshop.visible)bike.position.y+=.13
    bike.visible=(state!=='finish'||orbit)&&!r.out&&(!workshop.visible||r===me)&&!(r===me&&view===3&&(racing||state==='pause')&&(!motion||skipShot||count<.5))
   }
+  if(showcase){
+   revealBike(dt)
+   if(opening){
+    opening.boot.remove()
+    if(opening.intro&&sound&&audio.ctx?.state==='running'){motorOn();revAt=time}
+    opening=null
+   }
+   raf=requestAnimationFrame(frame)
+   return
+  }
+  if(opening){opening.boot.remove();opening=null}
   const s=me.s+me.v*partial,x=me.x+me.dx*partial
   boostBlend+=((me.boost?1:0)-boostBlend)*(1-Math.exp(-dt*6))
   if(night&&!reduced&&!workshop.visible){
@@ -14290,7 +14613,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    camera.fov=63;camera.position.copy(at(fly,3,16));camera.lookAt(at(fly+42,-5,1))
   }else if(racing||state==='pause'){follow(dt,racing,s,x)
   }else{
-   const a=reduced?.9:.92+.29*Math.sin(time*.27)
+   const a=.92
    const radius=portrait?4:4.09,offset=portrait?0:Math.min(1.24,camera.aspect*.64)
    camera.fov=portrait?Math.max(54,2*Math.atan(1.4/(4*camera.aspect))*180/pi):Math.max(39,2*Math.atan(.51/camera.aspect)*180/pi)
    camera.position.copy(at(s+Math.cos(a)*radius,x+Math.sin(a)*radius,1.18))
@@ -14318,12 +14641,15 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   }
   raf=requestAnimationFrame(frame)
  }
- raf=requestAnimationFrame(frame)
  leaveGame=(reuse=false)=>{
   disposed=true;cancelAnimationFrame(raf);observer.disconnect()
   window.removeEventListener('keydown',keyEvent);window.removeEventListener('keyup',keyEvent);window.removeEventListener('blur',pause)
   if(net){net.onDrive=null;net.onleave=null}
-  ctx?.close()
+  audio.ctx?.close()
+  if(studio){
+   softbox.shadow.dispose();backdrop.dispose()
+   deck.geometry.dispose();deck.material.dispose()
+  }
   const assets=new Set([sky,cube,bodyMat,...materials.values(),...prints])
   scene.traverse(m=>{
    if(m.skeleton)assets.add(m.skeleton)
@@ -14338,6 +14664,9 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   rearView.dispose();grit.dispose();quad.geometry.dispose();film.dispose();screen.dispose();reflected.dispose()
   if(!reuse){env?.dispose();renderer.dispose();renderer.forceContextLoss()}
  }
+ // Hand over from the loader only when the first 3D frame has been drawn.
+ if(opening){last=performance.now();frame(last)}
+ else raf=requestAnimationFrame(frame)
 }
 
 // Quay shares the active paint with the garage and keeps its own lap records.
@@ -14351,7 +14680,7 @@ async function vxQuay(){
   const url=new URL(location.href)
   url.searchParams.delete('quay')
   if(url.href!==location.href)history.replaceState(history.state,'',url.href)
-  velocityX()
+  velocityX(false)
  }
  root.querySelector('button').onclick=exit
  const cleanup=new Set(),owned=new Set()
@@ -14387,7 +14716,7 @@ async function vxQuay(){
     const im=new Image()
     im.src=pack?'data:image/webp;base64,'+pack[slot]:imageURL('vx-quay-'+name+'-'+slot+'.webp')
     await im.decode()
-    const size=Math.min(im.width,lightDevice?512:compact?1024:1536)
+    const size=Math.min(im.width,lightDevice?1024:2048)
     const c=document.createElement('canvas');c.width=c.height=size
     c.getContext('2d').drawImage(im,0,0,size,size)
     const t=own(new T.CanvasTexture(c))
@@ -14410,7 +14739,7 @@ async function vxQuay(){
    return {light,horizon,bank,rock}
   }
   function skySource(photo){
-   const width=lightDevice?1536:compact?2048:3072
+   const width=lightDevice?2048:4096
    if(photo.width<=width)return photo
    const c=document.createElement('canvas')
    c.width=width;c.height=width/2;c.getContext('2d').drawImage(photo,0,0,width,width/2)
@@ -14631,7 +14960,10 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  }
  const crowns=own(new T.Texture(forest))
  crowns.colorSpace=T.SRGBColorSpace;crowns.needsUpdate=true
- const treelines=[]
+ const treelines=[],centreline=Array.from({length:samples},(_,i)=>mid(i*length/samples))
+ function plant(trees,p,h){
+  if(vxClearOfRoad(centreline,p,8.6+h*.28))trees.push(place(p,0,h))
+ }
  for(let tile=2;tile<4;tile++){
   const mat=new T.MeshBasicMaterial({map:crowns,alphaTest:.36,alphaToCoverage:true})
   mat.onBeforeCompile=s=>{
@@ -14645,11 +14977,11 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   const trees=[]
   for(let d=0;d<length;d+=7+random()*9){
    const side=random()>.58?1:-1
-   trees.push(place(point(d,side*(26+random()*17),-1.83),0,9+random()*12))
+   plant(trees,point(d,side*(26+random()*17),-1.83),9+random()*12)
   }
   for(let side of [-1,1])for(let d=0;d<length;d+=10+random()*7){
    if(random()<(side===-1&&d<145?.48:.33))continue
-   trees.push(place(point(d,side*(11+random()*5),-1.5),0,7+random()*7))
+   plant(trees,point(d,side*(13+random()*6),-1.5),7+random()*7)
   }
   treelines.push(instances(g,mat,trees))
  }
@@ -14663,7 +14995,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  const signage=artwork(2048,128,(c,w,h)=>{
   c.fillStyle='#142737';c.fillRect(0,0,w,h);c.fillStyle='#df4224';c.fillRect(w/2,0,w/2,h)
   c.fillStyle='#fff';c.font='italic 950 84px Arial';c.textAlign='center'
-  c.fillText('VELOCITY  /  X',500,95);c.fillText('QUAY   CIRCUIT',1536,95)
+  c.fillText('MOTO APEX',500,95);c.fillText('QUAY   CIRCUIT',1536,95)
   for(let j of [33,1057])for(let i=0;i<3;i++){c.beginPath();const x=j+i*32;c.moveTo(x,109);c.lineTo(x+42,19);c.lineTo(x+63,19);c.lineTo(x+21,109);c.fill()}
  })
  const advert=own(new T.MeshStandardMaterial({map:signage,side:T.DoubleSide}))
@@ -14838,14 +15170,14 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  }
  root.innerHTML=`
  <section class="q-start">
-  <button class="q-menu" data-q="menu" aria-label="Velocity X menu">‹ <span>MENU</span></button>
+  <button class="q-menu" data-q="menu" aria-label="Moto Apex menu">‹ <span>MENU</span></button>
   <div class="q-weather" role="group" aria-label="Track conditions">
    ${Object.entries(symbols).map(([id,d])=>`<button data-season="${id}" aria-pressed="${id==='day'}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${id}</button>`).join('')}
   </div>
   <div class="q-status" role="status"></div>
   <div class="q-copy">
-   <div class="q-make">${stripes}<span>VELOCITY X &nbsp; / &nbsp; 01</span></div>
-   <h1>VELOCITY <i>X</i></h1>
+   <div class="q-make">${stripes}<span>MOTO APEX &nbsp; / &nbsp; 01</span></div>
+   <h1>MOTO <i>APEX</i></h1>
    <p>QUAY CIRCUIT &nbsp; · &nbsp; ${(length/1000).toFixed(2)} KM</p>
    <div class="q-colour">PAINT <strong></strong></div>
    <div class="q-finish" role="group" aria-label="Paint finish">
@@ -15024,7 +15356,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
   const w=root.clientWidth,h=root.clientHeight
   if(!w||!h)return
   redraw=true;portrait=w<h;cam.aspect=w/h
-  const dpr=Math.min(devicePixelRatio,lightDevice?1.28:1.86,Math.sqrt((compact?1400000:2300000)/(w*h)))
+  const dpr=vxDensity(w,h,profile.save.settings?.render??0,lightDevice)
   renderer.setDrawingBufferSize(w,h,density*dpr)
   drops.uniforms.scale.value=h*dpr*density/750
  }

@@ -85,6 +85,10 @@ async function captureArcade(browser,url){
   assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth),width)
   await view.getByRole('searchbox').fill('2048')
   assert.equal(await view.locator('.list .card:visible').count(),1)
+  for(const term of ['motorcycle','bike','Velocity X','Moto Apex']){
+   await view.getByRole('searchbox').fill(term)
+   assert.deepEqual(await view.locator('.list .card:visible .ax-title').allTextContents(),['Moto Apex'])
+  }
   await view.getByRole('searchbox').fill('')
   await view.locator('.ax-filters button').filter({hasText:'Puzzle'}).click()
   assert.equal(await view.locator('.list .card:visible').count(),4)
@@ -94,7 +98,7 @@ async function captureArcade(browser,url){
   await view.getByRole('button',{name:'Close',exact:true}).click()
   await view.locator('[data-view="people"]').click()
   const gallery=view.locator('.ax-gallery-grid')
-  assert.deepEqual(await gallery.locator('strong').allTextContents(),['Ludo','Royal Chess','Arrow Escape','Snakes & Ladders','Velocity X'])
+  assert.deepEqual(await gallery.locator('strong').allTextContents(),['Ludo','Royal Chess','Arrow Escape','Snakes & Ladders','Moto Apex'])
   assert.deepEqual(await gallery.locator('small').allTextContents(),['2–4 players','2 players','2–4 players','2–4 players','2–4 players'])
   assert(await gallery.locator('button, strong').evaluateAll(items=>items.every(b=>b.scrollWidth<=b.clientWidth+1)))
   assert(await view.locator('.ax-gallery-voice').isVisible())

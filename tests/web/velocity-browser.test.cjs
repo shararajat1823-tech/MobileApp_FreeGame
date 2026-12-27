@@ -15,8 +15,8 @@ const root=path.resolve(__dirname,'../../web')
    if(file!==path.join(root,'index.html'))return route.fulfill({path:file})
    const body=fs.readFileSync(file,'utf8')
     .replaceAll('raf=requestAnimationFrame(frame)','window.drawRace=()=>frame(last+16)')
-    .replace("if(!ctx||!enabled())return","if(!ctx||!enabled())return;window.cues.push([type,from,to])")
-    .replace('const route=new Path2D()',`window.cues=[];window.race={pace,get quality(){return quality},get ghost(){return ghost?.bike.visible},get cockpit(){return cockpit.visible},get podium(){return ceremony?.visible},get model(){return model},get stats(){return stats},bend,keys,track,length,get me(){return me},racers,step(n){while(n-->0)tick(1/120)},get status(){return state},get lap(){return lap},get view(){return view},get disposed(){return disposed}};const route=new Path2D()`)
+    .replace("if(!ctx||!enabled())return","if(!ctx||!enabled())return;(window.cues??=[]).push([type,from,to]);if(from===3400)window.cranked=true")
+    .replace('const route=new Path2D()',`window.cues=[];window.race={pace,scene,at,nodes,get reveal(){return reveal},get motor(){return audio.ctx?.state},get quality(){return quality},get ghost(){return ghost?.bike.visible},get cockpit(){return cockpit.visible},get podium(){return ceremony?.visible},get model(){return model},get stats(){return stats},bend,keys,track,length,get me(){return me},racers,step(n){while(n-->0)tick(1/120)},get status(){return state},get lap(){return lap},get view(){return view},get disposed(){return disposed}};const route=new Path2D()`)
    return route.fulfill({body,contentType:'text/html'})
   })
   await page.goto('http://game.test/#velocity-x')
@@ -25,6 +25,10 @@ const root=path.resolve(__dirname,'../../web')
   const profile=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('gameweplay.velocity.v1')))
   // Check the real compressed model, intro, finish orbit and both skip actions.
   await page.waitForSelector('.vx-go')
+  assert.ok(await page.locator('.vx-home [aria-label="Moto Apex"]').isVisible())
+  assert.ok(await page.locator('[data-vx="rev"]').isVisible())
+  assert.equal(await page.locator('.vx-boot').count(),0)
+  assert.equal(await page.evaluate(()=>vxDensity(3840,2160,4,false)),1)
   const exit=page.locator('#game-back')
   assert.ok(await exit.isVisible())
   assert.ok(await page.evaluate(()=>vxForest?.naturalWidth>0&&vxSkyline?.naturalWidth>0))
@@ -245,6 +249,35 @@ const root=path.resolve(__dirname,'../../web')
   const paths=new Set()
   for(let i=0;i<10;i++){
    assert.equal(await page.evaluate(()=>race.track),i)
+   // Check both outside edges for folds. The old Skyline GP hairpin
+   // reversed direction on the inside edge and a neighbouring grove
+   // intersected the road even though it was clear of its own segment.
+   const clearance=await page.evaluate(()=>{
+    const {nodes,length,at,scene,track}=race
+    const forest=[1,6,8].includes(track),half=forest?12.42:8.3
+    const step=length/nodes.length
+    for(let i=0;i<nodes.length;i++){
+     const along=nodes[(i+1)%nodes.length].clone().sub(nodes[i])
+     for(const x of [-half,half]){
+      if(at((i+1)*step,x).sub(at(i*step,x)).dot(along)<=0)return 'Reversed edge at '+i
+     }
+    }
+    if(!forest)return 'clear'
+    let trees=0
+    const matrix=new THREE.Matrix4(),p=new THREE.Vector3()
+    for(const group of scene.children){
+     if(!group.isInstancedMesh||group.material.map?.image!==vxForest)continue
+     for(let j=0;j<group.count;j++){
+      group.getMatrixAt(j,matrix)
+      p.setFromMatrixPosition(matrix)
+      const limit=half+matrix.elements[5]*group.geometry.parameters.width/2
+      if(nodes.some(n=>(p.x-n.x)**2+(p.z-n.z)**2<limit**2))return 'Crown intersects track'
+      trees++
+     }
+    }
+    return trees?'clear':'Missing forest'
+   })
+   assert.equal(clearance,'clear','Track '+i+' '+clearance)
    paths.add(await page.evaluate(()=>Math.round(race.length)))
    await tap('go')
    await page.evaluate(()=>{race.step(50000);drawRace()})
@@ -287,7 +320,18 @@ const root=path.resolve(__dirname,'../../web')
   assert.ok(await exit.isVisible())
   await exit.tap()
   await page.waitForFunction(()=>race.disposed)
+  await page.evaluate(()=>{localStorage.removeItem('gameweplay.velocity.v1');window.cranked=false})
+  await page.locator('[data-game="13"]').first().tap()
+  assert.ok(await page.locator('.vx-boot .vx-dial').isVisible())
+  await page.waitForSelector('.vx-home')
+  assert.deepEqual(await page.evaluate(()=>{
+   const angle=race.reveal
+   drawRace()
+   return [window.cranked,race.motor,angle<race.reveal]
+  }),[true,'running',true])
+  await exit.tap()
+  await page.waitForFunction(()=>race.disposed)
   assert.deepEqual(errors,[])
-  console.log('Velocity X controls, pause, three laps, finish, retry and cleanup passed')
+  console.log('Moto Apex startup, track clearance, controls, pause, three laps, finish, retry and cleanup passed')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

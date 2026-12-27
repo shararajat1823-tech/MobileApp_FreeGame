@@ -1,11 +1,11 @@
-Velocity X   /   Quay Circuit   /   Art credits
+Moto Apex   /   Quay Circuit   /   Art credits
 
 Models licensed under Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
 
 Source GLBs from Sketchfab via the Objaverse 1.0 archive.
 Mesh and material edits, texture conversion, optimization and scene assembly by GameWePlay.
-VX Strada uses adapted running gear, controls and drivetrain from the motorcycle below.
+The V4 Street uses adapted running gear, controls and drivetrain from the motorcycle below.
 New body panels, lighting, mirrors, seat, wheel pivots, finishes and emblem by GameWePlay.
 New pose and dynamic skeletal motion for the rider.
 

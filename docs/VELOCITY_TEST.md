@@ -1,8 +1,12 @@
-# Velocity X on TEST
+# Moto Apex on TEST
 
 ## Non-negotiable graphics and art direction
 
-**TEST only.** Open [Velocity X](https://gameweplay.com/test/#velocity-x). The motorcycle and rider reviewed on Quay now run in the main game. Use the six paint swatches to change the bike on the grid, or open Garage to tune a build and choose an independent suit colour. Quick Race → Quay Circuit still offers five conditions. Existing bookmarks work. Keep further bikes, maps and modes on hold for visual review. LIVE needs separate owner approval.
+**TEST only.** Open [Moto Apex](https://gameweplay.com/test/#velocity-x). The catalogue also accepts searches for “bike”, “motorcycle” and “Velocity X”. Bookmarks, saved progress and online rooms keep the original identifiers. Keep further bikes, maps and modes on hold for visual review. LIVE needs separate owner approval.
+
+For the full opening, tap the game tile in the [TEST catalogue](https://gameweplay.com/test/). With sound and cinematics enabled, the starter plays as the rev counter sweeps, followed by two revs during a 3D reveal. If a bookmark opens without a user gesture, **Tap for sound** enables audio and replays the reveal. Reduced motion keeps the camera still during the reveal.
+
+Drag the motorcycle to rotate it, choose one of six finishes, or open Garage to tune a build and choose a separate suit colour. Start Race uses the displayed circuit. Tap its name to choose another circuit. Quick Race → Quay Circuit still offers five conditions.
 
 Use RIDE 5, MotoGP, Asphalt Legends Unite and Real Racing 3 as visual quality benchmarks. Use original or properly licensed assets and keep proprietary art and branding out of the game.
 
@@ -47,9 +51,9 @@ Initial touch runs hit a 300–348 ms stall during the orbit. The table shows re
 
 Run `node tests/web/velocity-quay.test.cjs` with Playwright to check the real model and rig, six finishes, orbit, five themes, failed weather loading, acceleration, steering, braking, pause, lap completion, restart, menu, missing assets and retry. The PWA browser test covers lazy loading and offline re-entry with rain.
 
-## Main Velocity X race
+## Main Moto Apex race
 
-The ten original circuits, handling, room protocol, profile key, purchase indices and upgrade values are preserved. Website and Android WebView load the same models. The initial online load caches the core game for offline web play. Quay and its weather packs load on demand.
+The ten original circuits retain their indices. The Skyline GP and Sakura Nights hairpins have wider radii to prevent the inside edge folding back. Tree placement checks canopy width against every segment of the closed course. The chase camera limits its turn ahead of the bike. Personal records remain saved. Ghosts with a mismatched route length are skipped. Website and Android WebView load the same models. The initial online load caches the core game for offline web play. Quay and its weather packs load on demand.
 
 ## Art and rendering
 
@@ -61,7 +65,7 @@ On supported hardware the renderer uses a linear HDR probe, projected planar ref
 
 Start Race opens on Skyline GP. Quick Race still offers all ten circuits and career progression is unchanged. Skyline GP, Alpine Rush and Polar Ridge use two original ImageGen texture atlases for distant panoramas and trees. The trees occupy camera-facing planes at fixed positions along the 3D course. The road, barriers, bikes and riders remain geometry. An incomplete asset load offers Retry. Both WebP assets are loaded on demand, cached for offline play and included in the Android bundle.
 
-The catalogue back button is visible on the Velocity X opening screen. Use the local navigation in submenus and Pause → Menu during a race.
+The catalogue back button is visible on the Moto Apex opening screen. Use the local navigation in submenus and Pause → Menu during a race.
 
 ## Main game measurements
 
@@ -69,11 +73,13 @@ Approximately 12.7 seconds per run with Auto graphics on Skyline GP in local Mac
 
 | Browser | Viewport | Buffer width | Median triangles | Mean callback rate | 95th percentile interval | Longest interval |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Chrome touch | 430 × 932 | 765 | 641,515 | 60.0 Hz | 16.7 ms | 16.8 ms |
-| WebKit touch | 430 × 932 | 765 | 641,515 | 60.0 Hz | 18 ms | 26 ms |
-| Chrome desktop | 1366 × 768 | 1,830 | 653,811 | 60.0 Hz | 16.8 ms | 16.8 ms |
+| Chrome touch | 430 × 932 | 1,290 | 640,579 | 60.0 Hz | 16.7 ms | 16.8 ms |
+| WebKit touch | 430 × 932 | 1,290 | 640,605 | 60.0 Hz | 18 ms | 30 ms |
+| Chrome desktop | 1366 × 768 | 1,912 | 652,867 | 60.0 Hz | 16.7 ms | 16.8 ms |
 
-The short review recording uses the actual WebGL canvas and in-game audio. The harness advances to the final straight to exercise a first-place finish. HUD and menu layers are visible in the accompanying browser screenshots.
+Both touch runs used 3× display scale. Chrome also rendered a 3840 × 2160 drawing buffer in the studio and during a race on Ultra. Auto reduces its pixel budget on memory-constrained devices. Sustained slow frames can lower the internal resolution on any preset.
+
+The short review recording captures the page and in-game audio. The harness advances to the final straight to exercise a first-place finish.
 
 ## Historical garage and circuit measurements
 
