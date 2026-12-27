@@ -20,8 +20,11 @@ export function roomFailureReason(message){
  if(/lost connection|could not connect/i.test(message))return 'connection_lost'
  return null
 }
-export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,prepareAudio,onFailure,profileName,arrowRoom}){
- if(!['ludo','snakes-and-ladders','chess','arrow-escape'].includes(slug))throw Error('Unsupported game')
+export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,prepareAudio,onFailure,profileName,arrowRoom,circuits}){
+ if(!['ludo','snakes-and-ladders','chess','arrow-escape','velocity-x'].includes(slug))throw Error('Unsupported game')
+ const bikes=slug==='velocity-x'
+ let circuit=0,ready=false,finalGrid
+ const validCircuit=i=>Number.isInteger(i)&&i>=0&&i<circuits.length
  const chess=slug==='chess',limit=chess?2:4,joinLimit=10000,slowJoinLimit=25000
  const race=slug==='arrow-escape',streamRoom=chess||race
  const arrowLimit=arrowRoom?.limit
@@ -38,7 +41,16 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
  const key=token(24),again=new Set()
  // held: the room is waiting for a player to reconnect, so nobody can play.
  // onleave(seat) is set by the game. A friend left: drop them, then offer the turn again.
- const net={seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting||closed,info,again:rematch,onleave:null,
+ // Driving inputs are transient. Only the host publishes race snapshots.
+ function drive(value){
+  if(!bikes||closed||!playing||finished||waiting)return
+  const msg={t:'drive',round:net.round,value}
+  if(host){
+   if(value.end)finalGrid=msg
+   broadcast(msg)
+  }else write(link,msg)
+ }
+ const net={drive,skipMissing(seats){if(host&&bikes&&playing&&!finished)seats.forEach(drop)},seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting||closed,info,again:rematch,onleave:null,
   listen,submit,pending:()=>!!request||!!pendingTaps.length,now:()=>Math.round((waiting?pausedAt:performance.now())-startedAt),finish(){
   finished=true;prompt=null;hideNotice()
   // With everyone else gone, there's nobody to play again with.
@@ -125,10 +137,12 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   leave.className='secondary';leave.textContent=host?'End game for everyone':'Leave game'
   leave.onclick=()=>{hideNotice();home()};d.append(leave)
  }
+ if(bikes)page.classList.add('vx-room')
  function entry(error=''){
   page.innerHTML=`<section><div class="game"></div><div class="people" aria-hidden="true"><i></i><i></i><i></i></div>
    <h1>Play with friends</h1><p>${chess?'1 vs 1 · Random colors':'2–4 players'} · Separate devices · Voice chat</p>
    ${race?'<p>Two players share one board. Only your own colour blocks you. Clear your arrows first or outlast your rival’s three hearts. With 3–4 players, race on separate boards.</p>':''}
+   ${bikes?'<p>Three laps · Equal performance · First across the line wins</p>':''}
    <form><label>Your name<input maxlength="16" placeholder="Enter your name" autocomplete="nickname" required></label>
    <div class="tabs"><button type="button" class="create">Create room</button><button type="button" class="join">Join room</button></div>
    <label class="code-field">Room code<input maxlength="16" autocapitalize="characters" spellcheck="false" placeholder="XXXX XXXX XXXX"></label>
@@ -181,6 +195,21 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   one('.return').onclick=()=>{if(!confirmExit(exit))exit()}
   one('.share').hidden=!host
   one('.begin').hidden=!host
+  if(bikes){
+   one('.begin').insertAdjacentHTML('beforebegin',host?
+    '<label>Track<select class="vx-circuit"></select></label>':
+    '<p class="vx-course"></p><button class="vx-ready">Ready to race</button>')
+   if(host){
+    const select=one('.vx-circuit')
+    circuits.forEach((name,i)=>select.add(new Option(name,String(i))))
+    select.value=String(circuit)
+    select.onchange=()=>{
+     circuit=Number(select.value)
+     for(const member of members)member.ready=false
+     update()
+    }
+   }else one('.vx-ready').onclick=()=>write(link,{t:'grid',circuit,ready:!ready})
+  }
   if(chess&&host)one('.begin').insertAdjacentHTML('beforebegin','<label>Minutes per player <select><option>5</option><option selected>10</option><option>15</option></select></label>')
   if(race){
    one('.begin').insertAdjacentHTML('beforebegin',host
@@ -192,7 +221,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    }
   }
   one('.begin').onclick=()=>{
-   if(!host||members.length<2||playing||confirmation)return
+   if(!host||members.length<2||playing||confirmation||bikes&&!members.slice(1).every(m=>m.ready))return
    prepareAudio?.()
    begin()
   }
@@ -214,7 +243,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    catch(e){if(e.name!=='AbortError')copy()}
   }
  }
- function list(names,seat){
+ function list(names,seat,grid=[]){
   net.names=names;net.seat=seat
   one('.roster').setAttribute('aria-label','Connected players')
   const roster=one('.roster'),icons=pawns?.(Math.max(2,names.length))
@@ -224,16 +253,29 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    badge.textContent=i+1
    if(race){badge.style.background=(names.length<=2?arrowRoom.duelColors:arrowRoom.colors)[i];badge.style.color='white'}
    label.textContent=n;tag.textContent=[i===0?'Host':'',i===seat?'You':''].filter(Boolean).join(' · ')
+   if(bikes){
+    badge.style.background=['#ff670d','#0099db','#db1854','#9871e9'][i];badge.style.color='white'
+    if(i)tag.textContent+=(i===seat?' · ':'')+(grid[i]?'Ready':'Waiting')
+   }
    row.append(badge,label,tag);roster.append(row)
    if(icons)badge.outerHTML=icons[i]
   })
-  one('.begin').disabled=names.length<2
+  one('.begin').disabled=names.length<2||bikes&&grid.slice(1).some(v=>!v)
+  if(bikes&&!host){
+   ready=!!grid[seat]
+   one('.vx-course').textContent=circuits[circuit]+' · 3 laps'
+   one('.vx-ready').textContent=ready?'Ready ✓ · Cancel':'Ready to race'
+  }
   if(voice)voice.decorate(roster)
   lobbyStatus()
  }
  function lobbyStatus(){
   if(closed||playing||!one('.roster'))return
   const count=net.names.length
+  if(bikes&&host&&count>1&&peer?.open){
+   one('.message').textContent=(1+members.slice(1).filter(m=>m.ready).length)+' of '+count+' riders ready'
+   return
+  }
   one('.message').textContent=!host?'Connected · Waiting for the host to start…':
    !peer?.open?'Reconnecting your room… Keep this tab open.':
    count===1?'Room ready · After sharing, return here so friends can join.':count+' of '+limit+' players ready'
@@ -250,8 +292,9 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
  }
  function update(){
   const names=members.map(m=>m.name)
-  list(names,0)
-  members.forEach((m,i)=>{if(i)write(m.conn,{t:'lobby',names,seat:i})})
+  const grid=members.map((m,i)=>!i||!!m.ready)
+  list(names,0,grid)
+  members.forEach((m,i)=>{if(i)write(m.conn,{t:'lobby',names,seat:i,...(bikes?{grid,circuit}:{})})})
   if(race&&!playing)syncLevel()
   shareVoice()
  }
@@ -312,6 +355,11 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
  // Only the host accepts moves. Engines offer the current seat and legal choices
  // when their animations finish. A null choices list means a request to roll.
  function begin(msg){
+  if(bikes){
+   if(!host&&!validCircuit(msg.circuit))return fail('Invalid track.')
+   net.track=host?circuit:msg.circuit
+   finalGrid=null
+  }
   if(chess){
    net.white=host?(net.round?1-net.white:crypto.getRandomValues(new Uint8Array(1))[0]%2):msg.white
    net.minutes=host?Number(one('select').value):msg.minutes
@@ -326,7 +374,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    net.level=level
    pendingTaps.length=0
   }
-  if(host)broadcast({t:'start',round:net.round+1,...(chess?{white:net.white,minutes:net.minutes}:race?{level:net.level,independent:true}:{})})
+  if(host)broadcast({t:'start',round:net.round+1,...(bikes?{circuit}:chess?{white:net.white,minutes:net.minutes}:race?{level:net.level,independent:true}:{})})
   counts=net.names.map(()=>0);startedAt=performance.now()
   net.round++;seq=0;grant=-1;queue=[];history=[];leaving=[];prompt=null;request=null
   playing=true;finished=false;waiting=false;again.clear();hideNotice()
@@ -506,6 +554,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   if(conn){conn.lost=true;conn.close()}
   again.delete(i);shareVoice()
   if(waiting&&everyoneBack()){resume();broadcast({t:'resume'})}
+  if(bikes&&!finished)return net.onleave?.(i)
   if(!finished){leaving.push(i);return leaveStep()}
   if(present()<2)return fail('Everyone else left the room.')
   // The friends still here may all have asked for a rematch already.
@@ -545,6 +594,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    if(i<1||msg.round!==net.round||!Number.isInteger(msg.next)||msg.next<0||msg.next>seq)return write(conn,{t:'reject'})
    const old=members[i].conn
    members[i].conn=conn;clearTimeout(members[i].drop);old?.close()
+   if(bikes&&finalGrid)write(conn,finalGrid)
    for(const step of history.slice(msg.next))write(conn,step)
    if(prompt)write(conn,{t:'ready',round:net.round,seq})
    if(everyoneBack()){
@@ -572,13 +622,19 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   if(seat<1)return admit(conn,msg)
   // A retried request must only resend this seat's lobby, never add another player.
   if(!playing&&msg.t==='join'&&msg.key===members[seat].key){
+   if(bikes)return update()
    return write(conn,{t:'lobby',names:members.map(m=>m.name),seat})
+  }
+  if(bikes&&!playing&&msg.t==='grid'&&msg.circuit===circuit&&typeof msg.ready==='boolean'){
+   members[seat].ready=msg.ready;return update()
   }
   if(msg.t==='leave'){
    if(playing)return drop(seat)
    lost(conn);conn.close();return
   }
   if(!playing||msg.round!==net.round)return
+  if(bikes&&msg.t==='drive'&&!finished&&!waiting)return net.onDrive?.(seat,msg.value)
+  if(bikes&&msg.t!=='again')return
   if(msg.t==='action')commitAction(seat,msg)
   if(msg.t==='input'&&msg.seq===seq)commit(seat,msg.value)
   if(msg.t==='again')vote(seat)
@@ -595,7 +651,11 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
       !Number.isInteger(msg.seat)||msg.seat<1||msg.seat>=a.length)return fail('Invalid room.')
    clearTimeout(deadline);clearTimeout(link.retryJoin);dialAttempts=0;link.accepted=true
    if(!net.seat)lobby()
-   list(a,msg.seat)
+   if(bikes){
+    if(!validCircuit(msg.circuit)||!Array.isArray(msg.grid)||msg.grid.length!==a.length)return fail('Invalid grid.')
+    circuit=msg.circuit
+   }
+   list(a,msg.seat,msg.grid)
    if(voice)write(link,{t:'v',k:'hi',v:voice.id})
    else startVoice()
   }
@@ -612,6 +672,10 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    return
   }
   if(msg.round!==net.round)return
+  if(bikes){
+   if(msg.t==='drive'&&!finished)net.onDrive?.(0,msg.value)
+   return
+  }
   if(msg.t==='ready'&&Number.isInteger(msg.seq)){grant=msg.seq;flush()}
   if(msg.t==='step'&&msg.seq===seq+queue.length){
    if(queue.length>=128)return fail('The boards are out of sync.')

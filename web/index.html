@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <script>
 // Keep the invite out of analytics, requests and the permanent game URL.
-let roomInvite=/^#(ludo|snakes-and-ladders|chess|arrow-escape)\/room(?:\/([A-Z2-9]{12}))?$/i.exec(location.hash)
+let roomInvite=/^#(ludo|snakes-and-ladders|chess|arrow-escape|velocity-x)\/room(?:\/([A-Z2-9]{12}))?$/i.exec(location.hash)
 if(roomInvite)history.replaceState(null,'','#'+roomInvite[1].toLowerCase())
 // Retired Tic Tac Toe invitations open the local game without the old code.
 else if(/^#tic-tac-toe\/room(?:\/|$)/i.test(location.hash))history.replaceState(null,'','#tic-tac-toe')
@@ -2793,6 +2793,26 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #vx .vx-panel.vx-shop{background:linear-gradient(transparent 42%,#02112bf5 68%)}
 }
 @media(prefers-reduced-motion:reduce){#vx .vx-panel{animation:none}}
+#vx .room-mic{position:absolute;right:max(3vw,env(safe-area-inset-right));top:calc(14px + min(9.2vw,90px) + env(safe-area-inset-top))}
+@media(orientation:portrait){#vx .room-mic{top:calc(75px + 13vw + env(safe-area-inset-top))}}
+#vx .vx-tag{position:absolute;transform:translate(-50%,-100%);background:#031023d9;border-bottom:2px solid;padding:2px 6px;max-width:19vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:white;font:italic 700 11px system-ui;pointer-events:none}
+#friends.vx-room section .message,#friends.vx-room .gwp-mic-hint{color:#adceed}
+#vx .vx-order{display:grid;gap:4px;font:italic 750 clamp(11px,1.6vw,16px) system-ui;text-align:left}
+#vx .vx-hud .vx-order{position:absolute;top:calc(64px + env(safe-area-inset-top));left:max(2vw,env(safe-area-inset-left));pointer-events:none}
+#vx .vx-order div{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#061023c9;border-left:4px solid;padding:4px 9px;border-radius:3px}
+#vx .vx-modes [data-vx=online]{color:#8cffff;border-color:#58dfff}
+#friends.vx-room{background:linear-gradient(105deg,#020817fa,#0c2557b8),url(./velocity.webp) center/cover;color:#f6fbff}
+#friends.vx-room section{background:#071329e8;border:1px solid #4279a7;box-shadow:0 8px 28px #0008;color:white}
+#friends.vx-room h1,#friends.vx-room .game{font-style:italic;text-transform:uppercase;color:white}
+#friends.vx-room .game,#friends.vx-room .code{color:#55ecff}
+#friends.vx-room p,#friends.vx-room label,#friends.vx-room .roster small{color:#cae2fb}
+#friends.vx-room .roster>div,#friends.vx-room button.secondary,#friends.vx-room .tabs{background:#132943;color:#f3f9ff}
+#friends.vx-room .tabs button{color:white}
+#friends.vx-room .tabs [aria-pressed=true],#friends.vx-room .submit,#friends.vx-room .invite,#friends.vx-room .begin,#friends.vx-room .vx-ready{background:linear-gradient(120deg,#df4700,#f77d00);color:white}
+#friends.vx-room .vx-circuit{max-width:72%;font-size:14px}
+#friends.vx-room .begin:disabled{opacity:.52}
+@media(max-height:400px){#vx .vx-order div{padding:2px 6px}#vx .vx-panel.vx-result{gap:4px;padding-top:36px}}
+
 </style><link rel="stylesheet" href="./arcade.css"></head><body>
 <div id="gwp-launch"><strong>Game<span>WePlay</span></strong><div role="status">Opening games…</div><button onclick="location.reload()">Retry</button></div>
 <button type="button" id="game-back" class="gwp-back" aria-label="Back to games" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -3115,7 +3135,7 @@ function renderHome(){
 }
 const friendsAvailable=()=>!inApp()&&/^https?:$/.test(location.protocol)
 async function friends(code='',join=false){
- if(!friendsAvailable()||![gameSlugs.ludo,gameSlugs['snakes-and-ladders'],gameSlugs.chess,gameSlugs['arrow-escape']].includes(current))return
+ if(!friendsAvailable()||![gameSlugs.ludo,gameSlugs['snakes-and-ladders'],gameSlugs.chess,gameSlugs['arrow-escape'],gameSlugs['velocity-x']].includes(current))return
  const id=current,slug=Object.keys(gameSlugs).find(k=>gameSlugs[k]===id)
  reset()
  const page=document.createElement('div')
@@ -3131,16 +3151,26 @@ async function friends(code='',join=false){
   if(activeRoom)activeRoom.opponent=net.names.length===2?net.names[1-net.seat]:undefined
   leaveGame=null
   if(id===0)ludo({mode:net.names.length-1,difficulty:1,playerNames:net.names},net)
-  else games[id][4](net)
+  else if(slug==='velocity-x'){
+   main.innerHTML='<div id="vx"></div>'
+   vxRace(main.firstChild,window.THREE,{...vxSession(),net,track:net.track,model:0,mode:4})
+  }else games[id][4](net)
   cleanup=leaveGame
   leaveGame=leave
  }
  try{
+  if(slug==='velocity-x'){
+   await vxLoad()
+   const canvas=document.createElement('canvas')
+   const gl=canvas.getContext('webgl2')||canvas.getContext('webgl')
+   if(!gl){page.textContent='Enable WebGL to join a 3D race.';return}
+   gl.getExtension('WEBGL_lose_context')?.loseContext()
+  }
   const {openRoom}=await import('./friends.js')
   if(!page.isConnected)return
   const pawns=id===0?count=>ludoColors(count).map(ludoPawn):null
   const arrowRoom=slug==='arrow-escape'?{limit:arrowLimit(arrowProgress().cleared),colors:arrowColors,duelColors}:null
-  activeRoom=openRoom({page,slug,arrowRoom,profileName:playerProfile.read().name,title:games[id][0],code,join,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,prepareAudio:id===0?prepareLudoAudio:undefined,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
+  activeRoom=openRoom({page,slug,arrowRoom,circuits:slug==='velocity-x'?vxTracks.map(t=>t[0]):null,profileName:playerProfile.read().name,title:games[id][0],code,join,home,start,pawns,exit:()=>play(id),duck:duckGameSounds,prepareAudio:id===0?prepareLudoAudio:undefined,onFailure:reason=>gameAnalytics.emit('multiplayer_failure',{game:slug,reason})})
  }catch{
   gameAnalytics.emit('multiplayer_failure',{game:slug,reason:'room_module'});
   page.textContent='Could not open rooms. Check your connection. '
@@ -11348,9 +11378,7 @@ function royalChess(net){
 }
 // Velocity X — Neon Metropolis. Load the renderer only when the race opens.
 let vxEngine
-async function velocityX(){
- main.innerHTML='<div id="vx"><section class="vx-panel">Starting Velocity X…</section></div>'
- const root=main.firstChild
+async function vxLoad(){
  try{
   if(!window.THREE)await(vxEngine??=new Promise((resolve,reject)=>{
    const script=document.createElement('script')
@@ -11358,13 +11386,20 @@ async function velocityX(){
    script.onload=resolve;script.onerror=reject
    document.head.append(script)
   }))
+ }catch(error){vxEngine=null;throw error}
+}
+async function velocityX(){
+ main.innerHTML='<div id="vx"><section class="vx-panel">Starting Velocity X…</section></div>'
+ const root=main.firstChild
+ try{
+  await vxLoad()
   if(root.isConnected)vxRace(root,window.THREE)
  }catch(error){
   vxEngine=null
   console.error(error)
   if(root.isConnected){
    root.innerHTML='<section class="vx-panel"><h1>Velocity X</h1><p>Enable WebGL and connect for the first load.</p><button>Retry</button></section>'
-   root.querySelector('button').onclick=velocityX
+   root.querySelector('button').onclick=()=>velocityX()
   }
  }
 }
@@ -11404,9 +11439,10 @@ function vxSession(){
   persist(){try{localStorage.setItem(key,JSON.stringify(save))}catch{this.unsaved=true}}}
 }
 function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})){
- const {save,model,track,mode}=session,spec=vxBikes[model],course=vxTracks[track]
+ const {save,model,track,mode,net}=session,spec=vxBikes[model],course=vxTracks[track]
  const [title,skyTone,horizon,haze,accent,terrain,heightScale,layout]=course
- const mods=save.mods[model]??={paint:spec[1],trim:0xffffff,rim:spec[1],suit:spec[1],pipe:0,levels:[0,0,0,0]}
+ const teamColors=[0xff620c,0x18caff,0xff2456,0xa772ff]
+ const mods=net?{paint:teamColors[0],rim:teamColors[0],trim:0xffffff,suit:teamColors[0],pipe:0,levels:[0,0,0,0]}:save.mods[model]??={paint:spec[1],trim:0xffffff,rim:spec[1],suit:spec[1],pipe:0,levels:[0,0,0,0]}
  const stats=mods.levels.map((n,i)=>spec[i+2]+n*2)
  const solo=mode===2,laps=solo?1:3
  const cost=model*450+750,owned=save.owned.includes(model)
@@ -11764,7 +11800,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   reflection.rotation.x=-pi/2
   return {bike,body,lean,wheels,rider,jets,id,color,tail,flame,reflection}
  }
- const racers=(solo?[mods.paint]:[mods.paint,0x19cbff,0xff203e,0xffd021]).map(buildBike),me=racers[0]
+ const racers=(net?teamColors.slice(0,net.names.length):solo?[mods.paint]:[mods.paint,0x19cbff,0xff203e,0xffd021]).map(buildBike),me=racers[net?.seat??0]
  const keys=new Set(),held=new Map(),down=k=>keys.has(k)||[...held.values()].includes(k)
  const code={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',Space:'brake',ShiftLeft:'boost',ShiftRight:'boost'}
  const clock=t=>Math.floor(Math.round(t*100)/6000)+':'+(Math.round(t*100)%6000/100).toFixed(2).padStart(5,'0')
@@ -11787,7 +11823,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   osc.connect(g);g.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.22)
  }
  function resetGrid(){
-  racers.forEach((r,i)=>Object.assign(r,{s:i*5,x:i%2?-2:2,v:0,dx:0,roll:0,nitro:1,boost:false,impact:0,angle:0,finished:false}))
+  racers.forEach((r,i)=>Object.assign(r,{s:net?0:i*5,x:net?(i-(racers.length-1)/2)*3:i%2?-2:2,v:0,dx:0,roll:0,nitro:1,boost:false,impact:0,angle:0,finished:false}))
   elapsed=lapStart=0;lap=1;best=Infinity;place=4;count=3
  }
  resetGrid()
@@ -11889,7 +11925,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    find('.vx-strip .chosen').scrollIntoView({block:'nearest',inline:'center'})
   }else if(home){
    panel.innerHTML=`${wallet}<h1>VELOCITY <em>X</em></h1><small>${spec[0]} &nbsp; / &nbsp; ${title}</small>
-    <div class="vx-modes">${modes.map((m,i)=>menuBtn('mode'+i,m,i===mode?'chosen':'')).join('')}${menuBtn('garage','Garage') }${menuBtn('tracks','Tracks')}</div>
+    <div class="vx-modes">${modes.map((m,i)=>menuBtn('mode'+i,m,i===mode?'chosen':'')).join('')}${menuBtn('garage','Garage')}${friendsAvailable()?menuBtn('online','Play with friends'):menuBtn('tracks','Tracks')}</div>
     ${options}<p>${controls}</p>${action('Start race')}`
   }else{
    const next=mode===3?!cupRank:mode===1&&place<=2&&track<9
@@ -11904,6 +11940,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    const b=e.target.closest('[data-vx]');if(!b||b.disabled)return
    const cmd=b.dataset.vx
    if(cmd==='home')return rebuild({page:'home',mode:0,track})
+   if(cmd==='online')return friends()
    if(cmd==='garage')return rebuild({page:'garage',tab:'Bikes'})
    if(cmd==='go'||cmd==='restart')return begin(paused&&cmd==='go')
    if(cmd==='tracks'){session.page='tracks';show();return}
@@ -11925,6 +11962,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   panel.hidden=true;hud.hidden=false;last=performance.now();acc=0
  }
  function pause(){
+  if(net){clearKeys();return}
   if(state==='race'||state==='count'){state='pause';gain?.gain.setTargetAtTime(0,ctx.currentTime,.03);show()}
  }
  function cycle(){view=(view+1)%3}
@@ -11942,9 +11980,118 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  }
  window.addEventListener('keydown',keyEvent);window.addEventListener('keyup',keyEvent);window.addEventListener('blur',pause)
  document.onvisibilitychange=()=>{if(document.hidden)pause()}
+ // A private race is simulated by the host only. The other screens predict
+ // motion between compact snapshots and ease small corrections over a few frames.
+ let frameId=0,nextSync=0,lastDrive=-1,gridReady=false,lastInputAt=0,hostTime=-3
+ const mask=()=>Number(down('left'))+2*down('right')+4*down('brake')+8*down('boost')
+ const standings=()=>racers.slice().sort((a,b)=>Number(!!a.out)-Number(!!b.out)||b.s-a.s||a.id-b.id)
+ const roster=document.createElement('div')
+ function leaderboard(){
+  const order=standings()
+  place=order.indexOf(me)+1
+  const key=order.map(r=>r.id+':'+!!r.out).join()
+  if(roster.dataset.order===key)return
+  roster.dataset.order=key;roster.replaceChildren()
+  order.forEach((r,i)=>{
+   const row=document.createElement('div')
+   row.style.borderColor='#'+r.color.toString(16).padStart(6,'0')
+   row.textContent=(r.out?'Left':i+1)+' · '+net.names[r.id]+(r===me?' (you)':'')
+   roster.append(row)
+  })
+ }
+ function finishRoom(){
+  if(state==='finish')return
+  state='finish';leaderboard();net.finish();clearKeys();beep(place===1?1040:420)
+  appResult({score:racers.length-place,won:place===1,ms:Math.round(elapsed*1000),roomPlace:place,roomSize:racers.length,diff:1})
+  hud.hidden=true;panel.hidden=false;panel.className='vx-panel vx-result'
+  panel.innerHTML=`<small>${title} · Private race</small><h1>${place===1?'VICTORY':'P'+place}</h1>
+   <p>${elapsed?clock(elapsed)+' · ':''}${racers.filter(r=>!r.out).length===1?'Rivals left':'First across the line'}</p>
+   <div class="vx-options">${menuBtn('again','Rematch','vx-go')}${menuBtn('exit','All games')}</div>`
+  panel.querySelector('.vx-options').before(roster)
+  panel.onclick=e=>{
+   const cmd=e.target.closest('button')?.dataset.vx
+   if(cmd==='again')net.again()
+   if(cmd==='exit')home()
+  }
+ }
+ function publish(end=false){
+  if(net.held())return
+  const bikes=racers.map(r=>[Math.round(r.s*100),Math.round(r.x*100),Math.round(r.v*100),Math.round(r.dx*100),Math.round(r.roll*100),Math.round(r.nitro*1000),+!!r.boost,+!!r.out,+!!r.brake])
+  net.drive({id:++frameId,ms:Math.round((count>0?-count:elapsed)*1000),bikes,end})
+  if(end)finishRoom()
+ }
+ function receiveGrid(seat,data){
+  if(disposed||state==='finish'||!data)return
+  if(!net.seat){
+   const r=racers[seat]
+   if(!r||r.out||!Number.isInteger(data.mask)||data.mask<0||data.mask>15)return
+   r.control=data.mask;r.inputTime=performance.now();r.ready=true
+   return
+  }
+  if(!Number.isSafeInteger(data.id)||data.id<=frameId||!Number.isInteger(data.ms)||data.ms< -3000||
+     !Array.isArray(data.bikes)||data.bikes.length!==racers.length||!data.bikes.every(a=>Array.isArray(a)&&a.length===9&&a.every(Number.isSafeInteger)&&a[0]>=0&&a[0]<length*400&&Math.abs(a[1])<=800&&a[2]>=0&&a[2]<=8100))return
+  frameId=data.id;gridReady=true;hostTime=data.ms/1000
+  count=Math.max(0,-hostTime);elapsed=Math.max(0,hostTime)
+  state=count?'count':'race'
+  data.bikes.forEach(([s,x,v,dx,roll,nitro,boost,out,brake],i)=>{
+   const r=racers[i]
+   r.targetS=s/100;r.targetX=x/100;r.v=v/100;r.dx=dx/100;r.targetRoll=roll/100
+   r.nitro=nitro/1000;r.boost=!!boost;r.out=!!out;r.brake=!!brake
+   if(data.end||Math.abs(r.s-r.targetS)>12){r.s=r.targetS;r.x=r.targetX}
+  })
+  if(data.end)finishRoom()
+ }
+ function connectGrid(){
+  workshop.visible=false
+  roster.className='vx-order';hud.append(roster)
+  hud.insertAdjacentHTML('beforeend','<div class="room-mic"></div>')
+  net.onDrive=receiveGrid
+  for(const r of racers)if(r!==me){
+   r.tag=document.createElement('span')
+   r.tag.className='vx-tag';r.tag.textContent=net.names[r.id]
+   r.tag.style.borderColor='#'+r.color.toString(16).padStart(6,'0')
+   hud.append(r.tag)
+  }
+  net.onleave=i=>{racers[i].out=true;racers[i].ready=true;nextSync=0}
+  const info=find('.vx-bar button')
+  info.textContent='☰';info.setAttribute('aria-label','Room options')
+  info.onclick=()=>{clearKeys();net.info()}
+  find('[data-key="gas"]').hidden=true
+  begin(false)
+  racers[0].ready=true
+ }
+ function roomFrame(dt,now){
+  if(net.held()){clearKeys();lastDrive=-1;return}
+  if(!net.seat){
+   if(racers.filter(r=>!r.out).length===1)return publish(true)
+   if(!gridReady){
+    gridReady=racers.every(r=>r.ready)
+    if(!gridReady){if(time>25)net.skipMissing(racers.filter(r=>!r.ready).map(r=>r.id));return}
+   }
+   if(now>=nextSync){publish();nextSync=now+120}
+  }else{
+   const input=mask()
+   if((input!==lastDrive&&now-lastInputAt>=32)||now-lastInputAt>450){
+    net.drive({mask:input});lastDrive=input;lastInputAt=now
+   }
+   if(!gridReady)return
+   const delta=Math.min(dt,Math.max(0,hostTime+.24-(elapsed-count)))
+   if(count>0)count=Math.max(0,count-delta)
+   else elapsed+=delta
+   for(const r of racers){
+    const old=r.s
+    r.targetS+=delta*r.v;r.targetX=clamp(r.targetX+delta*r.dx,-7.35,7.35)
+    r.s+=(r.targetS-r.s)*Math.min(1,dt*15);r.x+=(r.targetX-r.x)*Math.min(1,dt*18)
+    r.roll+=(r.targetRoll-r.roll)*Math.min(1,dt*16);r.angle-=(r.s-old)/.356
+   }
+  }
+  lap=Math.min(laps,Math.floor(me.s/length)+1)
+  leaderboard()
+ }
  // Fixed 120 Hz arcade handling in track coordinates. Curves push the rider
  // outward at speed. Braking or leaning into a bend keeps the racing line.
  function tick(dt){
+  if(net&&(net.seat||!gridReady||net.held()))return
   if(state==='count'){
    const prev=Math.ceil(count);count-=dt
    if(Math.ceil(count)!==prev)beep(count<=0?960:480)
@@ -11954,11 +12101,16 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(state!=='race')return
   elapsed+=dt
   for(const r of racers){
-   const curve=bend(r.s),ahead=bend(r.s+28),bot=r.id!==0
+   if(r.out)continue
+   const curve=bend(r.s),ahead=bend(r.s+28),bot=!net&&r.id!==0
    const gap=other=>wrap(other.s-r.s+length/2)-length/2
-   const front=racers.find(o=>o!==r&&gap(o)>0&&gap(o)<19&&Math.abs(o.x-r.x)<1.7)
+   const front=racers.find(o=>!o.out&&o!==r&&gap(o)>0&&gap(o)<19&&Math.abs(o.x-r.x)<1.7)
    let steer,gas,brake,nitro
-   if(bot){
+   if(net){
+    const input=r===me?mask():performance.now()-r.inputTime<1500?r.control:0
+    steer=Number(!!(input&2))-Number(!!(input&1))
+    gas=true;brake=!!(input&4);nitro=!!(input&8);r.brake=brake
+   }else if(bot){
     const target=front?(front.x>=0?-3.6:3.6):clamp(200*ahead+(r.id-2)*2+Math.sin(r.s*.027+r.id),-5,5)
     steer=clamp((target-r.x)*.34-r.dx*.042,-1,1)
     const limit=40+diff*9+r.id*1.3-Math.min(22,Math.abs(ahead)*1150)
@@ -11975,13 +12127,17 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    r.impact=Math.max(0,r.impact-dt)
    if(Math.abs(r.x)>7.35){
     r.x=Math.sign(r.x)*7.3;r.dx*=-.35
-    if(!r.impact){r.v*=.67;r.impact=.55;if(!bot)beep(100)}
+    if(!r.impact){r.v*=.67;r.impact=.55;if(r===me)beep(100)}
    }
    if(front&&gap(front)<2.25&&Math.abs(front.x-r.x)<.87){
     r.v=Math.min(r.v,front.v*.96);r.dx=r.x>front.x?7:-7
    }
    r.s+=r.v*dt;r.angle-=r.v*dt/.356
    if(!r.finished&&r.s>=length*laps)r.finished=elapsed
+  }
+  if(net){
+   if(racers.some(r=>!r.out&&r.finished))publish(true)
+   return
   }
   place=1+racers.filter(r=>r!==me&&(r.finished&&r.finished<elapsed||r.s>me.s)).length
   if(me.s>=lap*length){
@@ -11998,15 +12154,15 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  const route=new Path2D()
  const point=p=>[150+(p.x-265)*.45,75+(p.z-30)*.31]
  nodes.forEach((p,i)=>{if(i%6===0)route.lineTo(...point(p))});route.closePath()
- show()
+ if(net)connectGrid();else show()
  function drawHud(){
   const km=Math.round(me.v*3.6),g=Math.min(6,1+Math.floor(km/47))
   speed.textContent=km;gear.textContent=g
   fuel.style.transform='scaleX('+me.nitro+')';rpm.style.transform='scaleX('+Math.min(1,.24+(km-(g-1)*47)/62)+')'
-  bar.textContent=(solo?'TIME TRIAL':place+'/4   LAP '+lap+'/'+laps)+'   '+clock(elapsed)
-  counter.textContent=state==='count'?Math.ceil(count):elapsed<.65?'GO':''
+  bar.textContent=(solo?'TIME TRIAL':place+'/'+racers.length+'   LAP '+lap+'/'+laps)+'   '+clock(elapsed)
+  counter.textContent=net&&!gridReady?'SYNC':state==='count'?Math.ceil(count):elapsed<.65?'GO':''
   map.clearRect(0,0,300,152);map.strokeStyle='#e2f3ff';map.lineWidth=5;map.stroke(route)
-  for(let i=racers.length-1;i>=0;i--){map.fillStyle=i?'white':'#ff6900';map.beginPath();map.arc(...point(at(racers[i].s)),i?5:9,0,2*pi);map.fill()}
+  for(let i=racers.length-1;i>=0;i--){if(racers[i].out)continue;map.fillStyle=net?'#'+racers[i].color.toString(16).padStart(6,'0'):i?'white':'#ff6900';map.beginPath();map.arc(...point(at(racers[i].s)),racers[i]===me?9:5,0,2*pi);map.fill()}
   if(motor)motor.frequency.setTargetAtTime(45+km*.41+(km-(g-1)*47)*1.4+(me.boost?33:0),ctx.currentTime,.045)
  }
  function size(){
@@ -12018,13 +12174,14 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  function frame(now){
   if(disposed)return
   const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now
+  if(net&&state!=='finish')roomFrame(dt,now)
   if(state!=='pause')time+=dt
   slow=dt>.026?slow+1:Math.max(0,slow-2)
   if(slow>38&&quality>.55){quality-=.25;slow=0;size()}
   acc+=dt
   while(acc>=1/120){tick(1/120);acc-=1/120}
   const racing=state==='race'||state==='count'
-  if(gain)gain.gain.setTargetAtTime(sound&&racing?.045:0,ctx.currentTime,.05)
+  if(gain)gain.gain.setTargetAtTime(sound&&racing&&!net?.held()?.045:0,ctx.currentTime,.05)
   for(const r of racers){
    const {bike,body,lean,rider,wheels,jets,s,x,roll}=r
    bike.position.copy(at(s,x))
@@ -12038,14 +12195,14 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    body.position.y=.007*Math.sin(time*24+r.id)-.03*Math.abs(roll)
    for(const wheel of wheels)wheel.rotation.x=r.angle
    for(const jet of jets){jet.visible=r.boost;jet.scale.z=.25+.1*Math.sin(time*58)}
-   const braking=r===me&&down('brake')
+   const braking=r===me?down('brake'):r.brake
    r.tail.scale.set(braking?1.7:.95,braking?.95:.48,1)
    r.flame.visible=r.boost;r.flame.scale.set(1.6,.9,1)
    r.reflection.material.color.set(r.boost?0x009bff:0xff1428)
    r.reflection.material.opacity=r.boost||braking?.85:.38
    rider.visible=!workshop.visible||session.tab==='Rider'
    if(workshop.visible)bike.position.y+=.13
-   bike.visible=(!workshop.visible||r===me)&&!(r===me&&view===2&&racing)
+   bike.visible=!r.out&&(!workshop.visible||r===me)&&!(r===me&&view===2&&racing)
   }
   const s=me.s,x=me.x
   if(workshop.visible){
@@ -12083,12 +12240,22 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    rainPos.needsUpdate=true
   }
   camera.updateProjectionMatrix();renderer.render(scene,camera)
+  if(net&&racing)for(const r of racers){
+   if(!r.tag)continue
+   const p=r.bike.position.clone().add(V(0,1.94,0)).project(camera)
+   r.tag.hidden=r.out||p.z>1||p.z<0||Math.abs(p.x)>.92||Math.abs(p.y)>.78||Math.abs(r.s-me.s)>65
+   if(!r.tag.hidden){
+    r.tag.style.left=(50+50*p.x)+'%'
+    r.tag.style.top=(50-50*p.y)+'%'
+   }
+  }
   raf=requestAnimationFrame(frame)
  }
  raf=requestAnimationFrame(frame)
  leaveGame=(reuse=false)=>{
   disposed=true;cancelAnimationFrame(raf);observer.disconnect()
   window.removeEventListener('keydown',keyEvent);window.removeEventListener('keyup',keyEvent);window.removeEventListener('blur',pause)
+  if(net){net.onDrive=null;net.onleave=null}
   ctx?.close()
   const assets=new Set([sky,cube,sphere,tube,tire,ring,...materials.values()])
   scene.traverse(m=>{if(m.geometry)assets.add(m.geometry);if(m.material){assets.add(m.material);if(m.material.map)assets.add(m.material.map)}if(m.isInstancedMesh)m.dispose()})

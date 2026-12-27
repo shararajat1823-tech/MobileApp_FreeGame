@@ -382,3 +382,5 @@ body .ax-panel.ax-gallery:focus-visible{outline:none}
  .ax-gallery-art:before{transition:transform .4s var(--ax-ease)}
  .ax-gallery-grid button:is(:focus-visible,:active) .ax-gallery-art:before{transform:scale(1.05)}
 }
+
+.ax-gallery-grid [data-game="13"] .ax-gallery-art:before{background:url(./velocity.webp) center/cover}

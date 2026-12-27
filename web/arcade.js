@@ -206,7 +206,7 @@ function mountArcade({root,games,profile,play,room,records,savedMatch,local,refr
   ids.forEach(i=>row.lastElementChild.append(mini(i,verb(i),()=>play(i))))
   root.insertBefore(row,first)
  }
- const roomGames=[0,12,11,10]
+ const roomGames=[0,12,11,10,13]
  get('.ax-social h2 button').onclick=social
  for(const i of roomGames)get('.ax-social div').append(mini(i,'',()=>room(i)))
  const resume=recent.find(i=>saved.includes(i))??saved[0]

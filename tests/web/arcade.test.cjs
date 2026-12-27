@@ -94,13 +94,13 @@ async function captureArcade(browser,url){
   await view.getByRole('button',{name:'Close',exact:true}).click()
   await view.locator('[data-view="people"]').click()
   const gallery=view.locator('.ax-gallery-grid')
-  assert.deepEqual(await gallery.locator('strong').allTextContents(),['Ludo','Royal Chess','Arrow Escape','Snakes & Ladders'])
-  assert.deepEqual(await gallery.locator('small').allTextContents(),['2–4 players','2 players','2–4 players','2–4 players'])
+  assert.deepEqual(await gallery.locator('strong').allTextContents(),['Ludo','Royal Chess','Arrow Escape','Snakes & Ladders','Velocity X'])
+  assert.deepEqual(await gallery.locator('small').allTextContents(),['2–4 players','2 players','2–4 players','2–4 players','2–4 players'])
   assert(await gallery.locator('button, strong').evaluateAll(items=>items.every(b=>b.scrollWidth<=b.clientWidth+1)))
   assert(await view.locator('.ax-gallery-voice').isVisible())
   for(const selector of ['.ax-panel','.ax-social']){
    const choices=await view.locator(selector+' .ax-mini').allTextContents()
-   assert.equal(choices.length,4)
+   assert.equal(choices.length,5)
    assert(choices.some(s=>s.includes('Royal Chess'))&&choices.some(s=>s.includes('Arrow Escape')))
   }
   await view.getByRole('button',{name:'Close',exact:true}).click()
