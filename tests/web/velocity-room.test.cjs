@@ -85,6 +85,14 @@ const server=http.createServer((req,res)=>{
   await host.waitForFunction(()=>grid.racers[1].boost)
   await guest.keyboard.up('Shift')
   assert.ok(await guest.evaluate(()=>grid.racers[0].s>0))
+  // A guest sees the same detached rider and recovery as the host.
+  await host.evaluate(()=>Object.assign(grid.racers[2],{v:29,x:7.349,dx:5.2,impact:0,grace:0}))
+  for(const p of [host,third,guest])await p.waitForFunction(()=>{
+   const r=grid.racers[2]
+   return r.fall&&r.runner.visible&&r.rider.parent===r.runner
+  })
+  await third.waitForFunction(()=>grid.racers[2].fall?.phase===3)
+  await third.waitForFunction(()=>{const r=grid.racers[2];return !r.fall&&r.rider.parent===r.body&&r.v>1})
   await guest.evaluate(()=>window.breakLink())
   await host.getByText('Reconnecting players…').waitFor()
   const paused=await host.evaluate(()=>grid.racers[0].s)

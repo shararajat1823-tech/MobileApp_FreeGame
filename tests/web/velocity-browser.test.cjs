@@ -16,7 +16,7 @@ const root=path.resolve(__dirname,'../../web')
    const body=fs.readFileSync(file,'utf8')
     .replaceAll('raf=requestAnimationFrame(frame)','window.drawRace=()=>frame(last+16)')
     .replace("if(!ctx||!enabled())return","if(!ctx||!enabled())return;(window.cues??=[]).push([type,from,to]);if(from===3400)window.cranked=true")
-    .replace('const route=new Path2D()',`window.cues=[];window.race={pace,scene,at,nodes,get reveal(){return reveal},get motor(){return audio.ctx?.state},get quality(){return quality},get ghost(){return ghost?.bike.visible},get cockpit(){return cockpit.visible},get podium(){return ceremony?.visible},get model(){return model},get stats(){return stats},bend,keys,track,length,get me(){return me},racers,step(n){while(n-->0)tick(1/120)},get status(){return state},get lap(){return lap},get view(){return view},get disposed(){return disposed}};const route=new Path2D()`)
+    .replace('const route=new Path2D()',`window.cues=[];window.race={begin,pace,scene,at,nodes,get reveal(){return reveal},get motor(){return audio.ctx?.state},get quality(){return quality},get ghost(){return ghost?.bike.visible},get cockpit(){return cockpit.visible},get podium(){return ceremony?.visible},get model(){return model},get stats(){return stats},bend,keys,track,length,get me(){return me},racers,step(n){while(n-->0)tick(1/120)},get status(){return state},get lap(){return lap},get view(){return view},get disposed(){return disposed}};const route=new Path2D()`)
    return route.fulfill({body,contentType:'text/html'})
   })
   await page.goto('http://game.test/#velocity-x')
@@ -168,6 +168,8 @@ const root=path.resolve(__dirname,'../../web')
   await tap('Wheels')
   await tap('wheel2')
   await tap('Rider')
+  await tap('athlete2')
+  assert.equal(await page.evaluate(()=>race.me.athlete.number),36)
   await tap('kit3')
   await tap('Exhaust')
   await tap('pipe1')
@@ -178,6 +180,7 @@ const root=path.resolve(__dirname,'../../web')
   await page.waitForSelector('.vx-go')
   assert.deepEqual(await page.evaluate(()=>[race.model,race.me.color,race.stats[0]]),[1,0x00ccff,87])
   assert.deepEqual(await page.evaluate(()=>[race.me.wheelType,race.me.kit,race.me.exhaust,race.me.jets.length]),[2,3,1,1])
+  assert.equal(await page.evaluate(()=>race.me.athlete.number),36)
   await tap('mode1')
   assert.ok(await exit.isHidden())
   assert.ok(await page.locator('[data-vx=map1]').isDisabled())
@@ -329,6 +332,98 @@ const root=path.resolve(__dirname,'../../web')
    drawRace()
    return [window.cranked,race.motor,angle<race.reveal]
   }),[true,'running',true])
+  // Force contact through the actual collision solver. Both racers must
+  // separate, then finish each recovery phase before either can drive again.
+  await tap('go')
+  await page.evaluate(()=>{
+   const {me,racers}=race
+   race.step(520)
+   Object.assign(me,{s:54,x:0,v:43})
+   Object.assign(racers[1],{s:55.9,x:0,v:14})
+   race.step(2);drawRace()
+  })
+  assert.equal(await page.locator('.vx-hud .vx-order div').count(),4)
+  assert.ok(await page.evaluate(()=>race.me.fall?.kind==='front'&&race.racers[1].fall?.kind==='side'))
+  assert.ok(await page.evaluate(()=>race.racers.slice(0,2).every(r=>r.runner.visible&&r.rider.parent===r.runner)))
+  await page.keyboard.press('Escape')
+  assert.ok(await page.evaluate(()=>{
+   const t=race.me.fall.t
+   race.step(120)
+   return race.status==='pause'&&race.me.fall.t===t
+  }))
+  await page.keyboard.press('Escape')
+  const recovery=await page.evaluate(()=>{
+   const pair=race.racers.slice(0,2),steps=[new Set(),new Set()]
+   let gap=0,remount=0
+   for(let n=0;n<155&&pair.some(r=>r.fall);n++){
+    const before=race.me.s
+    race.step(9)
+    if(n%4===0)drawRace()
+    pair.forEach((r,i)=>{
+     if(r.fall)steps[i].add(r.fall.phase)
+    })
+    const f=race.me.fall
+    if(f)gap=Math.max(gap,f.s-race.me.s)
+    else remount=race.me.s-before
+   }
+   drawRace()
+   return [steps.map(s=>Array.from(s)),gap,remount,pair.every(r=>!r.fall&&r.rider.parent===r.body&&r.falls===1)]
+  })
+  assert.deepEqual(recovery[0],[[0,1,2,3,4],[0,1,2,3,4]])
+  assert.ok(recovery[1]>3&&recovery[2]<.5&&recovery[3])
+  assert.ok(await page.evaluate(()=>{
+   const {me,racers}=race
+   race.begin(false);race.step(520)
+   Object.assign(me,{s:48,x:0,v:8})
+   Object.assign(racers[1],{s:35,x:0,v:28})
+   let pass=false
+   let clear=false
+   for(let i=0;i<360;i++){
+    race.step(1)
+    if(racers[1].pass)pass=true
+    if(racers[1].s>me.s&&Math.abs(racers[1].x-me.x)>1){clear=true;break}
+   }
+   drawRace()
+   return pass&&clear&&!racers[1].falls
+  }),'AI chooses a clear side and passes')
+  const turn=await page.evaluate(()=>{
+   const {me,keys}=race
+   race.begin(false);race.step(515)
+   Object.assign(me,{s:37,x:7.349,dx:3.6,v:10})
+   keys.add('right');race.step(1);keys.clear();drawRace()
+   const side=me.fall?.side
+   race.step(565);drawRace()
+   return [side,me.falls,me.fall===null,me.v>0]
+  })
+  assert.deepEqual(turn,[-1,1,true,true])
+  // Standard browser gamepad mapping. Test analogue pressure and edge events.
+  assert.ok(await page.evaluate(()=>{
+   const buttons=Array.from({length:17},()=>({value:0}))
+   const pad={buttons,mapping:'standard',axes:[-.72],connected:true}
+   Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[pad]})
+   const {me}=race
+   race.begin(false);race.step(520)
+   Object.assign(me,{s:55,x:1,v:21})
+   const view=race.view
+   buttons[7].value=.68;buttons[3].value=1;drawRace();drawRace()
+   const steering=me.steer<-.4&&me.throttle===.68&&race.view===(view+1)%4
+   buttons[3].value=buttons[7].value=0;buttons[6].value=1
+   drawRace();race.step(43);drawRace()
+   const weight=me.frontTravel<me.travel&&me.load>.5&&me.dive<me.squat&&me.slip>0&&me.roll>0
+   buttons[9].value=1;drawRace()
+   const paused=race.status==='pause'
+   delete navigator.getGamepads
+   return steering&&weight&&paused
+  }))
+  await tap('restart')
+  await page.evaluate(()=>{race.step(520);drawRace()})
+  assert.equal(await page.locator('.vx-recovery').isVisible(),false)
+  assert.match(await page.locator('.vx-times').innerText(),/BEST/)
+  assert.ok(await page.evaluate(()=>race.racers.every(r=>r.falls===0&&!r.runner.visible)))
+  console.log('Moto Apex contact, AI pass, independent slides, lift, remount, suspension and gamepad passed')
+  await page.keyboard.press('Escape')
+  await tap('home')
+
   await exit.tap()
   await page.waitForFunction(()=>race.disposed)
   assert.deepEqual(errors,[])

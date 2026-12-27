@@ -1,8 +1,8 @@
 # Moto Apex on TEST
 
-## Non-negotiable graphics and art direction
+## Opening and garage
 
-**TEST only.** Open [Moto Apex](https://gameweplay.com/test/#velocity-x). The catalogue also accepts searches for “bike”, “motorcycle” and “Velocity X”. Bookmarks, saved progress and online rooms keep the original identifiers. Keep further bikes, maps and modes on hold for visual review. LIVE needs separate owner approval.
+**TEST only.** Open [Moto Apex](https://gameweplay.com/test/#velocity-x). The catalogue also accepts searches for “bike”, “motorcycle” and “Velocity X”. Bookmarks, saved progress and online rooms keep the original identifiers. LIVE needs separate owner approval.
 
 For the full opening, tap the game tile in the [TEST catalogue](https://gameweplay.com/test/). With sound and cinematics enabled, the starter plays as the rev counter sweeps, followed by two revs during a 3D reveal. If a bookmark opens without a user gesture, **Tap for sound** enables audio and replays the reveal. Reduced motion keeps the camera still during the reveal.
 
@@ -67,19 +67,48 @@ Start Race opens on Skyline GP. Quick Race still offers all ten circuits and car
 
 The catalogue back button is visible on the Moto Apex opening screen. Use the local navigation in submenus and Pause → Menu during a race.
 
+## Race and recovery upgrade
+
+The changes apply to the main Moto Apex circuits under the existing `velocity-x` identifier. The separate Quay time trial retains its own riding model. No changes to the live release, account data or signing configuration are required.
+
+### What to try
+
+1. Enter from the TEST catalogue with sound on. Watch the starter dial, hear the engine and rotate the bike. From a bookmark, tap **Tap for sound** if the browser requires it.
+2. Open **Garage → Rider**. Choose Alex 01, Rey 17, Kai 36 or Noor 82, a suit pattern and a colour. These profiles change the bib, helmet detail and riding posture. They share the same human rig. Switch builds to preview any of the twelve bike setups.
+3. In **Settings**, try ABS, automatic braking and adaptive opponents. Automatic braking works with auto throttle in solo and AI races. W or the accelerator overrides the brake assist. Private rooms use one host-controlled ruleset.
+4. Start a race. Check the grid orbit, position list, moving name tags, lap timer, best lap, progress line, rev counter, speed, gear, nitro and map. C or the camera button cycles chase, close, cockpit and helmet views. Automatic crash framing returns to the selected camera.
+5. In the game, steer hard into the side barrier at speed. Watch the separate paths, slide, stand, return, lift and remount. A gentle scrape should only unsettle the bike. Pause freezes recovery. Restart clears it. The normal race clock runs while a rider is down.
+6. Cross the finish for the orbit, sound effects, results and podium. Select the next race or retry. Check saved progress and the time trial ghost after reopening.
+
+The steering arrows or A and D steer. W accelerates, S or Space brakes, and Shift boosts. Touch uses independent pointers. A browser with a standard gamepad mapping supports the left stick or D-pad, RT or A for gas, LT or B for braking, RB or X for boost, Y for the camera and Start for pause and resume. Controller menu navigation depends on the browser.
+
+### Implementation and assets
+
+The existing Three.js scene, GLB fleet, joint chains, circuits, Web Audio graph, private rooms and saves remain in place. No new runtime library was added. `web/vx-stands.js` contains the new generated crowd cheer. It loads on demand, caches for offline use and ships with the Android web bundle. The engine, shifts, sliding tyres, impacts, starter and celebration use the game's audio graph. Model sources and licences are in [the art credits](../web/vx-quay-credits.txt).
+
+The 120 Hz simulation now tracks tyre slip, braking limits, load transfer, spring compression, wheel travel and lean. A fall separates the rider and motorcycle into independent moving bodies. Gravity, bounce, friction, yaw and roll determine the landing sites. Joint targets animate the rider back to the fallen bike. The host sends compact fall poses to guests. A fixed pool of 128 spark segments and 56 smoke particles is reused across the field.
+
+Each opponent uses a braking profile calculated backwards from the corners, individual pace and risk, nearby riders, available passing space and bounded difficulty adjustments. A ten-event championship with automatic throttle completed all thirty laps. Computer riders passed other racers, fell and returned to the race. The player finished second at Alpine Rush and Desert Storm and first on the eight other courses in this run.
+
+### Scope and verification
+
+This is a track-guided motorcycle simulation. It uses authored skeletal motion and contact rules in road coordinates. It has no general-purpose ragdoll solver, injury model or deformation. At extreme contact angles, limbs and motorcycle parts can intersect. The detailed motorcycle has twelve setups on a shared chassis. The four rider profiles share one mesh. Adaptive resolution can lower the drawing buffer under sustained load. A screen's physical resolution still limits visible detail.
+
+The browser suite exercises a real front contact, independent bike and rider travel, both AI and player recovery phases, pause while down, a low-speed side fall, passing, controller inputs, suspension, wheel locking, live timing and restart. The four-player room test includes a remote rider falling and remounting, followed by reconnect, a departure, a finish and a rematch. Standard gamepad input and room transport were simulated. Offline file loading used a Chrome test with the Android asset list and app bridge. Physical gamepads, real mobile hardware, long battery runs and public network conditions still need testing.
+
 ## Main game measurements
 
 Approximately 12.7 seconds per run with Auto graphics on Skyline GP in local Mac browsers. The samples cover the introduction and first acceleration with four racers. The first three callbacks were excluded. Touch layouts used an emulated screen. These timings measure animation callbacks. Physical GPU frame delivery, battery use and thermal throttling remain open.
 
 | Browser | Viewport | Buffer width | Median triangles | Mean callback rate | 95th percentile interval | Longest interval |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Chrome touch | 430 × 932 | 1,290 | 640,579 | 60.0 Hz | 16.7 ms | 16.8 ms |
-| WebKit touch | 430 × 932 | 1,290 | 640,605 | 60.0 Hz | 18 ms | 30 ms |
+| Chrome touch | 430 × 932 | 1,290 | 636,337 | 60.0 Hz | 16.7 ms | 16.8 ms |
+| WebKit touch | 430 × 932 | 1,290 | 636,337 | 60.0 Hz | 18 ms | 28 ms |
 | Chrome desktop | 1366 × 768 | 1,912 | 652,867 | 60.0 Hz | 16.7 ms | 16.8 ms |
 
-Both touch runs used 3× display scale. Chrome also rendered a 3840 × 2160 drawing buffer in the studio and during a race on Ultra. Auto reduces its pixel budget on memory-constrained devices. Sustained slow frames can lower the internal resolution on any preset.
+Before preloading the particle effects the longest sampled WebKit interval was 113 ms. The new grid shot prepares the buffers and shaders before the first skid. The repeat recorded one 28 ms interval in WebKit. Both touch runs used 3× display scale. Chrome also rendered a 3840 × 2160 drawing buffer in the studio and during a race on Ultra. Auto reduces its pixel budget on memory-constrained devices. Sustained slow frames can lower the internal resolution on any preset.
 
-The short review recording captures the page and in-game audio. The harness advances to the final straight to exercise a first-place finish.
+The review recording captures the game and its audio, including a crash triggered by held steering, the complete recovery and re-acceleration. The test harness advances to the final straight to show victory in the same short clip. The full races and championship checks run separately without that jump.
 
 ## Historical garage and circuit measurements
 
@@ -125,7 +154,7 @@ The first Neon-only check measured 60.0 FPS with a 16.7 ms 95th percentile befor
 
 The matching gameplay captures use scripted steering and boost, with the clock advanced at a fixed frame rate. The 1152 × 532 comparison covers 13 seconds on Phase 4 and 14.2 seconds on Phase 5, allowing for the new opening shot. The capture rate is separate from the measurements above.
 
-## Previous regression checks
+## Regression checks
 
 All checks below passed locally.
 

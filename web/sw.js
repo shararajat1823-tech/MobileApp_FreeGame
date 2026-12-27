@@ -85,7 +85,7 @@ self.addEventListener('fetch', event => {
   if (url.pathname.endsWith('/index.html')) url.pathname = url.pathname.slice(0,-'index.html'.length);
   // Load the 3D engine on demand. Subsequent races work offline.
   if (['three-160.min.js','velocity-glb.js','vx-horizon.webp','vx-forest.webp',
-    'vx-quay-credits.txt','vx-quay-district.js','vx-quay-drive.js','vx-quay-frame.js',
+    'vx-stands.js','vx-quay-credits.txt','vx-quay-district.js','vx-quay-drive.js','vx-quay-frame.js',
     'vx-quay-desert.js','vx-quay-night.js','vx-quay-rain.js','vx-quay-snow.js',
     'vx-quay-light.js','vx-quay-loaders.js','vx-quay-suit.js','vx-quay-sky.webp',
     'vx-quay-tarmac-arm.webp','vx-quay-tarmac-base.webp','vx-quay-tarmac-normal.webp',
