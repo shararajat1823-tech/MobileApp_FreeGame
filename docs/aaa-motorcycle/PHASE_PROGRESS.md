@@ -1,0 +1,12 @@
+# Roadmap and gates
+
+| Phase | Scope | Implementation | Verification | Exit condition |
+| --- | --- | --- | --- | --- |
+| 000 | Permanent project memory, continuous checkpoints and recovery | Partial | UNTESTED | Recover the instructions, latest checkpoint and next action from verified remote test, with unchanged game files. |
+| 00 | Existing game audit and cross-platform game engine evaluation | Not started | BLOCKED | Await the owner's Phase 00 brief and authorization. No engine choice has been approved. |
+| 01–80 | AAA motorcycle development | Not started | BLOCKED | Detailed specifications pending. No individual scope or acceptance criteria have been approved. |
+| Final release | Website, iOS and Android validation and approved release | Not started | BLOCKED | Require platform evidence and explicit release approval. |
+
+The previous [Phase 01 audit](../bike-racing/qa/phase-01/README.md) and [inspector](../bike-racing/qa/phase-01/inspection.md) are historical inputs. They do not complete Phase 00 or any phase in 01–80.
+
+Keep implementation (not started, partial, implemented) separate from verification (PASS, FAIL, BLOCKED, UNTESTED, NOT APPLICABLE with a reason). PASS requires evidence for the actual criteria. A failed mandatory check means FAIL. Missing prerequisites mean BLOCKED. A check with no evidence is UNTESTED.

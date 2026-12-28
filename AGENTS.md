@@ -15,3 +15,14 @@ The main ones:
   website (see "For now, players get the web app, not the APK" in CLAUDE.md).
 - The Android app shows the website's games. A game's UI and logic live only in
   `web/index.html`; never restyle a game in Kotlin.
+
+## AAA motorcycle work and account handoff
+
+For Moto Apex, Velocity X or the AAA motorcycle project, follow the rules above and
+read [PROJECT_MEMORY.md](docs/aaa-motorcycle/PROJECT_MEMORY.md) before editing.
+Verify the repository and the latest remote `test`, then read the current task,
+live checkpoint and handover at that revision. Follow the checkpoint procedure
+in project memory after each recoverable subtask and before changing accounts.
+Keep edits and checkpoints on the existing `test` branch. Never overwrite another
+session's work. If the remote moved, preserve local changes and reconcile with the
+owner before publishing. Never infer phase approval from a roadmap entry.

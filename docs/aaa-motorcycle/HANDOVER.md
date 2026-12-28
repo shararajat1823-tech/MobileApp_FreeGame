@@ -1,0 +1,16 @@
+# Account handover
+
+Phase: 000
+Checkpoint: 000-A
+
+The first recovery checkpoint contains the entry point, workflow, current task and preliminary roadmap. It is partial. Follow [project memory](PROJECT_MEMORY.md) and [the checkpoint](LIVE_CHECKPOINT.md). Complete the missing registers and verify remote recovery before closing Phase 000. Do not begin Phase 00.
+
+## Switch accounts
+
+1. The outgoing session saves the smallest safe change, its tests and the unfinished step. Publish on test, verify the remote SHA and hand off the checkpoint ID, SHA and any limitations. Stop concurrent writing. Never transfer tokens, cookies, private keys or chat exports.
+2. The incoming account uses its own authorized GitHub connection. Open the same repository on test, or make a fresh full-history clone. Follow the startup checks, compare the remote checkout, read the checkpoint and review commits since the handoff. The repository is sufficient if no handoff message survived.
+3. For a lost session, trust the last verified remote state. If the expected SHA is absent, investigate an existing review or preserved checkout before repeating work. A prior session may have been interrupted between a push and writing a receipt. Recheck only uncertain claims and state the precise remaining task before resuming.
+
+## Universal prompt
+
+Open shararajat1823-tech/MobileApp_FreeGame on the existing test branch. Read AGENTS.md, CLAUDE.md and docs/aaa-motorcycle/PROJECT_MEMORY.md. Verify origin/test, read CURRENT_TASK, LIVE_CHECKPOINT and HANDOVER, review newer commits and resume only the next authorized unfinished step. Save and verify small checkpoints on test. Stop at pending approval. Never deploy production.
