@@ -1,0 +1,1077 @@
+{
+  "files": {
+    "three-160.min.js": {
+      "bytes": 670972,
+      "sha256": "065e0c72c029fdc6f8056fcb911e6407e45636701aba29b85c720f38d905113b"
+    },
+    "velocity-glb.js": {
+      "bytes": 875293,
+      "sha256": "42a31ecec33b7cf30d470b9aaef643bb578cf42a3fa3d211bb518972f2e660a1"
+    },
+    "velocity.webp": {
+      "bytes": 84672,
+      "sha256": "00fe02ef370a053fa118f71002c0a88eb237a39dc0192a917039cd0d7a3d228f"
+    },
+    "vx-forest.webp": {
+      "bytes": 880380,
+      "sha256": "3301f8a69a3f734b04707797ca5e80c3c3978a26842d5bc3bad863a7b7e0540a"
+    },
+    "vx-horizon.webp": {
+      "bytes": 312344,
+      "sha256": "8ad8476ac327f4b9bf452c1fb393ec1377a087a69ed70fff58be8987bac995e6"
+    },
+    "vx-quay-credits.txt": {
+      "bytes": 2654,
+      "sha256": "bc84559a263e3dc1885190895230d0035001d084c49afe0dae61ad46f6b7ab14"
+    },
+    "vx-quay-desert.js": {
+      "bytes": 1516835,
+      "sha256": "e65f6fadf41a59ea078c450cf102aaa700ba8c13886015443f50663f9038be8b"
+    },
+    "vx-quay-district.js": {
+      "bytes": 1456717,
+      "sha256": "6788ebf841e28fdb3bc43a8f15461090794db4e5196002623b3b1dfd69e85fd8"
+    },
+    "vx-quay-drive.js": {
+      "bytes": 1477378,
+      "sha256": "7984d5b0618bc7871a7df1a3f9f3590e999b191450cc8853b31daf10df4c5975"
+    },
+    "vx-quay-frame.js": {
+      "bytes": 1477378,
+      "sha256": "2a42ee3803a585fc911b21e08580d2bf94b05d07933119a9cac213397edf92b4"
+    },
+    "vx-quay-light.js": {
+      "bytes": 452654,
+      "sha256": "5eeb3ec0d8a56204a0bdde2035795d8e8e478125605208f2d7e1ec63e0174502"
+    },
+    "vx-quay-loaders.js": {
+      "bytes": 73907,
+      "sha256": "205d90eb4216faf908a74e73baed572c5e3b107ab425dd7461269598d078c20f"
+    },
+    "vx-quay-night.js": {
+      "bytes": 651478,
+      "sha256": "16084c091fbad6b6feb4542d7773254b6549c9d544045a75421355e3611d9f56"
+    },
+    "vx-quay-rain.js": {
+      "bytes": 344057,
+      "sha256": "ca527738c334293ea948cd84d121e7dc7f7f3fff392becb28604b5c867540239"
+    },
+    "vx-quay-sky.webp": {
+      "bytes": 106674,
+      "sha256": "c5606f558f44042d48f607b21fadaf08f58326bcaa0202680da596e7f5c0f790"
+    },
+    "vx-quay-snow.js": {
+      "bytes": 982081,
+      "sha256": "ad854190b3d8c6245317335e69e67bde23f8e7f9086e7cf8689cfae8172b419f"
+    },
+    "vx-quay-suit.js": {
+      "bytes": 1539817,
+      "sha256": "381ae9691be4585deb083ca354f8ea9df5e7a1f60b7ae2a844ea5bf97d60ffb5"
+    },
+    "vx-quay-tarmac-arm.webp": {
+      "bytes": 19852,
+      "sha256": "a3cc5dd8318b0e60095bcf5b1dbd6219d5813dd2a690ffa79915b1a9412ff864"
+    },
+    "vx-quay-tarmac-base.webp": {
+      "bytes": 365446,
+      "sha256": "0cb20df9a6a15f0eb8f12386efcaa512911979a3cf09075d4264e786d8f3e6ab"
+    },
+    "vx-quay-tarmac-normal.webp": {
+      "bytes": 203236,
+      "sha256": "56974204f21b73d7ac9c2bd3e9b25a89953fd23d2889e4e321c7ec5256079088"
+    },
+    "vx-quay-wall-arm.webp": {
+      "bytes": 11960,
+      "sha256": "3eda10eb027830e4caf7a233c8f11f5d04518e0d962dbbff752bd477efa2cd08"
+    },
+    "vx-quay-wall-base.webp": {
+      "bytes": 37396,
+      "sha256": "73435ea5a44ae988a91a1a0cdcdfa426a4030d338323ecba8b1988581e2fb3d4"
+    },
+    "vx-quay-wall-normal.webp": {
+      "bytes": 36012,
+      "sha256": "f6f9ef8112b5a537f401e39ac772dde37c48b1447a705e95eafeccf24c0af68a"
+    },
+    "vx-stands.js": {
+      "bytes": 62545,
+      "sha256": "7e22d46996d7da13e586c0567bd14c13d2af67044cb086b5d4d09ec204e67d16"
+    }
+  },
+  "models": [
+    {
+      "id": "frame+drive",
+      "author": "Jamie Hamel-Smith (https://sketchfab.com/jamie3d)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/three-cylinder-naked-street-bike-0897a975845647919728095d117a6255",
+      "title": "Three Cylinder Naked Street Bike",
+      "generator": "glTF-Transform v4.2.1",
+      "bytes": 2215896,
+      "sha256": "6372fd39ed5b36fcf530ac54cf6d9cc45b7a74a29e465f2e7a7d14ac968d474c",
+      "meshes": 31,
+      "triangles": 245754,
+      "lines": 0,
+      "animations": 0,
+      "bones": [],
+      "extensions": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_mesh_quantization"
+      ],
+      "images": [
+        {
+          "i": 0,
+          "name": "HideORM",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 1,
+          "name": "HideColor",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 2,
+          "name": "HideNormal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 3,
+          "name": "PaintORM",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 4,
+          "name": "PaintNormal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 5,
+          "name": "GripORM",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 6,
+          "name": "GripColor",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 7,
+          "name": "GripNormal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 8,
+          "name": "GraphiteORM",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 9,
+          "name": "GraphiteColor",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "materials": [
+        {
+          "name": "Paint",
+          "maps": {
+            "normalTexture": 4,
+            "occlusionTexture": 3,
+            "metallicRoughnessTexture": 3
+          },
+          "extensions": []
+        },
+        {
+          "name": "Hide",
+          "maps": {
+            "normalTexture": 2,
+            "occlusionTexture": 0,
+            "baseColorTexture": 1,
+            "metallicRoughnessTexture": 0
+          },
+          "extensions": []
+        },
+        {
+          "name": "Welt",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Onyx",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Graphite",
+          "maps": {
+            "occlusionTexture": 8,
+            "baseColorTexture": 9,
+            "metallicRoughnessTexture": 8
+          },
+          "extensions": []
+        },
+        {
+          "name": "Alloy",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Cast",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Oxide",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Grip",
+          "maps": {
+            "normalTexture": 7,
+            "occlusionTexture": 5,
+            "baseColorTexture": 6,
+            "metallicRoughnessTexture": 5
+          },
+          "extensions": []
+        },
+        {
+          "name": "Forged",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Glass",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Ti",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Fork",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "DRL",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Brake",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Reflector",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Shock",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Blue",
+          "maps": {},
+          "extensions": []
+        }
+      ]
+    },
+    {
+      "id": "grid",
+      "author": "Jamie Hamel-Smith (https://sketchfab.com/jamie3d)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/three-cylinder-naked-street-bike-0897a975845647919728095d117a6255",
+      "title": "Three Cylinder Naked Street Bike",
+      "generator": "glTF-Transform v4.2.1",
+      "bytes": 656400,
+      "sha256": "11d96b2714a0d62e38fe695a1d8a03352722d57acea0717978f1426dc4854155",
+      "meshes": 31,
+      "triangles": 69799,
+      "lines": 0,
+      "animations": 0,
+      "bones": [],
+      "extensions": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_mesh_quantization"
+      ],
+      "images": [
+        {
+          "i": 0,
+          "name": "HideORM",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 1,
+          "name": "HideColor",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 2,
+          "name": "HideNormal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 3,
+          "name": "PaintORM",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 4,
+          "name": "PaintNormal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 5,
+          "name": "GripORM",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 6,
+          "name": "GripColor",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 7,
+          "name": "GripNormal",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 8,
+          "name": "GraphiteORM",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "i": 9,
+          "name": "GraphiteColor",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "materials": [
+        {
+          "name": "Paint",
+          "maps": {
+            "normalTexture": 4,
+            "occlusionTexture": 3,
+            "metallicRoughnessTexture": 3
+          },
+          "extensions": []
+        },
+        {
+          "name": "Hide",
+          "maps": {
+            "normalTexture": 2,
+            "occlusionTexture": 0,
+            "baseColorTexture": 1,
+            "metallicRoughnessTexture": 0
+          },
+          "extensions": []
+        },
+        {
+          "name": "Welt",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Onyx",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Graphite",
+          "maps": {
+            "occlusionTexture": 8,
+            "baseColorTexture": 9,
+            "metallicRoughnessTexture": 8
+          },
+          "extensions": []
+        },
+        {
+          "name": "Alloy",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Cast",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Oxide",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Grip",
+          "maps": {
+            "normalTexture": 7,
+            "occlusionTexture": 5,
+            "baseColorTexture": 6,
+            "metallicRoughnessTexture": 5
+          },
+          "extensions": []
+        },
+        {
+          "name": "Forged",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Glass",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Ti",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Fork",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "DRL",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Brake",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Reflector",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Shock",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Blue",
+          "maps": {},
+          "extensions": []
+        }
+      ]
+    },
+    {
+      "id": "suit",
+      "author": "Peter_D (https://sketchfab.com/better_peter)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/racer-girl-c64ba6f76a804c7f99563bfcef225f06",
+      "title": "Racer Girl",
+      "generator": "glTF-Transform v4.2.1",
+      "bytes": 1683056,
+      "sha256": "435a59eeb44b1cff632fd679d4c3c1f3caec543463807c5e836030eb7f139beb",
+      "meshes": 1,
+      "triangles": 21039,
+      "lines": 0,
+      "animations": 0,
+      "bones": [
+        "_rootJoint",
+        "Bip001_01",
+        "Bip001 Pelvis_02",
+        "Bip001 Spine_03",
+        "Bip001 Spine1_04",
+        "Bip001 Spine2_05",
+        "Bip001 Neck_06",
+        "Bip001 Head_07",
+        "Bip001 L Clavicle_08",
+        "Bip001 L UpperArm_00",
+        "Bip001 L Forearm_09",
+        "Bip001 L Hand_010",
+        "Bip001 L Finger0_011",
+        "Bip001 L Finger01_012",
+        "Bip001 L Finger02_013",
+        "Bip001 L Finger4_014",
+        "Bip001 L Finger41_015",
+        "Bip001 L Finger42_016",
+        "Bip001 L Finger1_017",
+        "Bip001 L Finger11_018",
+        "Bip001 L Finger12_019",
+        "Bip001 L Finger3_020",
+        "Bip001 L Finger31_021",
+        "Bip001 L Finger32_022",
+        "Bip001 L Finger2_023",
+        "Bip001 L Finger21_024",
+        "Bip001 L Finger22_025",
+        "Bip001 R Clavicle_026",
+        "Bip001 R UpperArm_027",
+        "Bip001 R Forearm_028",
+        "Bip001 R Hand_029",
+        "Bip001 R Finger0_030",
+        "Bip001 R Finger01_031",
+        "Bip001 R Finger02_032",
+        "Bip001 R Finger4_033",
+        "Bip001 R Finger41_034",
+        "Bip001 R Finger42_035",
+        "Bip001 R Finger3_036",
+        "Bip001 R Finger31_037",
+        "Bip001 R Finger32_038",
+        "Bip001 R Finger2_039",
+        "Bip001 R Finger21_040",
+        "Bip001 R Finger22_041",
+        "Bip001 R Finger1_042",
+        "Bip001 R Finger11_043",
+        "Bip001 R Finger12_044",
+        "Bip001 R Thigh_045",
+        "Bip001 R Calf_046",
+        "Bip001 R Foot_047",
+        "Bip001 R Toe0_048",
+        "Bip001 L Thigh_049",
+        "Bip001 L Calf_050",
+        "Bip001 L Foot_051",
+        "Bip001 L Toe0_052"
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_materials_clearcoat"
+      ],
+      "images": [
+        {
+          "i": 0,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "i": 1,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "i": 2,
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "materials": [
+        {
+          "name": "mat_racer_girl",
+          "maps": {
+            "normalTexture": 2,
+            "occlusionTexture": 1,
+            "baseColorTexture": 0,
+            "metallicRoughnessTexture": 1,
+            "clearcoatRoughnessTexture": 1
+          },
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "district-0",
+      "author": "CN Entertainment (https://sketchfab.com/cn-entertainment)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/modern-office-building-3f54b8d7a7064b0da523c49187efcf60",
+      "title": "Modern Office Building",
+      "generator": "glTF-Transform v4.2.1",
+      "bytes": 59612,
+      "sha256": "c5af0ac1a4dbce96b4df9eecf4ec62a62c4d60c9b849feacffe4d9420041c194",
+      "meshes": 8,
+      "triangles": 2923,
+      "lines": 0,
+      "animations": 0,
+      "bones": [],
+      "extensions": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_materials_transmission",
+        "KHR_mesh_quantization"
+      ],
+      "images": [
+        {
+          "i": 0,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "materials": [
+        {
+          "name": "material_0",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Grey",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "White",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Black",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Paving",
+          "maps": {
+            "baseColorTexture": 0
+          },
+          "extensions": []
+        },
+        {
+          "name": "Behind_Glass",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Glass",
+          "maps": {},
+          "extensions": [
+            "KHR_materials_transmission"
+          ]
+        },
+        {
+          "name": "DarkGrey",
+          "maps": {},
+          "extensions": []
+        }
+      ]
+    },
+    {
+      "id": "district-1",
+      "author": "hamma085 (https://sketchfab.com/hamma085)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/northwestern-mutual-tower-0faf24ec0595483f891776c192bdb619",
+      "title": "Northwestern Mutual Tower",
+      "generator": "glTF-Transform v4.2.1",
+      "bytes": 130464,
+      "sha256": "4b8890bae6dbd27df8e02ed0129984b09c74a9f6b222b548fbcb31f599b99e75",
+      "meshes": 2,
+      "triangles": 2792,
+      "lines": 1,
+      "animations": 0,
+      "bones": [],
+      "extensions": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "images": [
+        {
+          "i": 0,
+          "width": 1024,
+          "height": 256
+        },
+        {
+          "i": 1,
+          "width": 1024,
+          "height": 256
+        }
+      ],
+      "materials": [
+        {
+          "name": "Material",
+          "maps": {
+            "normalTexture": 1,
+            "baseColorTexture": 0
+          },
+          "extensions": []
+        }
+      ]
+    },
+    {
+      "id": "district-2",
+      "author": "TRYFIELD (https://sketchfab.com/tryfield)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/office-tower-83a2d83e4c7d42de97fa800d025a2bdf",
+      "title": "Office Tower",
+      "generator": "glTF-Transform v4.2.1",
+      "bytes": 100420,
+      "sha256": "ec8167640dc1ef400bc87115e38bb001d5504eab9ef6a02209616e42fac6952f",
+      "meshes": 4,
+      "triangles": 7329,
+      "lines": 0,
+      "animations": 0,
+      "bones": [],
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_mesh_quantization"
+      ],
+      "images": [],
+      "materials": [
+        {
+          "name": "02_-_Defaultww",
+          "maps": {},
+          "extensions": [
+            "KHR_materials_clearcoat",
+            "KHR_materials_transmission"
+          ]
+        },
+        {
+          "name": "02_-_Default",
+          "maps": {},
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "material",
+          "maps": {},
+          "extensions": [
+            "KHR_materials_clearcoat"
+          ]
+        },
+        {
+          "name": "top2",
+          "maps": {},
+          "extensions": []
+        }
+      ]
+    },
+    {
+      "id": "district-3",
+      "author": "Raise3D (https://sketchfab.com/Raise3D)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/bank-of-china-tower-b99aa9bd3f574287bfb3e208705752de",
+      "title": "Bank of China Tower",
+      "generator": "glTF-Transform v4.2.1",
+      "bytes": 59836,
+      "sha256": "acc8bd1fc5b73a9b623cd4b30a199ae99501bad6549f921398eb02f7afba51f1",
+      "meshes": 8,
+      "triangles": 5805,
+      "lines": 0,
+      "animations": 0,
+      "bones": [],
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "images": [],
+      "materials": [
+        {
+          "name": "Lisanne_Hammer",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "material",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Color_A06",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Lisanne_Bracelet1",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "15_1",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "FrontColor",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "Lisanne_Tool_Bag_01",
+          "maps": {},
+          "extensions": []
+        },
+        {
+          "name": "M_39edc65a7f5bf97f5ce3382baf6761f6",
+          "maps": {},
+          "extensions": []
+        }
+      ]
+    },
+    {
+      "id": "district-4",
+      "author": "fredbear1211 (https://sketchfab.com/fredbear1211)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/city-apartment-building-7f77793a848643e4818280f17f1629a0",
+      "title": "City Apartment Building",
+      "generator": "glTF-Transform v4.2.1",
+      "bytes": 742116,
+      "sha256": "102a02af0662bc47059cdd48d3fa5e1d555aae48d768caa7c33e9d20ca40ed30",
+      "meshes": 6,
+      "triangles": 25612,
+      "lines": 0,
+      "animations": 0,
+      "bones": [],
+      "extensions": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "images": [
+        {
+          "i": 0,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 1,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 2,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 3,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 4,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 5,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 6,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 7,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 8,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 9,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 10,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 11,
+          "width": 384,
+          "height": 384
+        },
+        {
+          "i": 12,
+          "width": 384,
+          "height": 384
+        }
+      ],
+      "materials": [
+        {
+          "name": "material_0",
+          "maps": {
+            "normalTexture": 1,
+            "baseColorTexture": 0
+          },
+          "extensions": []
+        },
+        {
+          "name": "material_1",
+          "maps": {
+            "normalTexture": 3,
+            "baseColorTexture": 2
+          },
+          "extensions": []
+        },
+        {
+          "name": "material_2",
+          "maps": {
+            "normalTexture": 5,
+            "baseColorTexture": 4
+          },
+          "extensions": []
+        },
+        {
+          "name": "material_3",
+          "maps": {
+            "normalTexture": 7,
+            "baseColorTexture": 6
+          },
+          "extensions": []
+        },
+        {
+          "name": "material_4",
+          "maps": {
+            "normalTexture": 9,
+            "occlusionTexture": 10,
+            "baseColorTexture": 8
+          },
+          "extensions": []
+        },
+        {
+          "name": "material_5",
+          "maps": {
+            "normalTexture": 12,
+            "baseColorTexture": 11
+          },
+          "extensions": []
+        }
+      ]
+    }
+  ],
+  "surfaces": {
+    "velocity.webp": [
+      480,
+      480
+    ],
+    "vx-forest.webp": [
+      1774,
+      887
+    ],
+    "vx-horizon.webp": [
+      1774,
+      887
+    ],
+    "vx-quay-sky.webp": [
+      3072,
+      1536
+    ],
+    "vx-quay-tarmac-arm.webp": [
+      1536,
+      1536
+    ],
+    "vx-quay-tarmac-base.webp": [
+      1536,
+      1536
+    ],
+    "vx-quay-tarmac-normal.webp": [
+      1536,
+      1536
+    ],
+    "vx-quay-wall-arm.webp": [
+      512,
+      512
+    ],
+    "vx-quay-wall-base.webp": [
+      512,
+      512
+    ],
+    "vx-quay-wall-normal.webp": [
+      512,
+      512
+    ],
+    "default.light": [
+      512,
+      256
+    ],
+    "night.light": [
+      512,
+      256
+    ],
+    "night.sky": [
+      2048,
+      1024
+    ],
+    "rain.light": [
+      512,
+      256
+    ],
+    "rain.sky": [
+      3072,
+      1536
+    ],
+    "snow.light": [
+      512,
+      256
+    ],
+    "snow.sky": [
+      3072,
+      1536
+    ],
+    "snow.bank.base": [
+      1024,
+      1024
+    ],
+    "snow.bank.normal": [
+      512,
+      512
+    ],
+    "snow.bank.arm": [
+      512,
+      512
+    ],
+    "desert.light": [
+      512,
+      256
+    ],
+    "desert.sky": [
+      3072,
+      1536
+    ],
+    "desert.bank.base": [
+      1024,
+      1024
+    ],
+    "desert.bank.normal": [
+      512,
+      512
+    ],
+    "desert.bank.arm": [
+      512,
+      512
+    ],
+    "desert.rock.base": [
+      1024,
+      1024
+    ],
+    "desert.rock.normal": [
+      512,
+      512
+    ],
+    "desert.rock.arm": [
+      512,
+      512
+    ]
+  }
+}

@@ -1,0 +1,743 @@
+{
+  "source": "7d3e8a562317e3c0627d18b91107c1300b05000f",
+  "testRelease": "test-7d3e8a562317e3c0627d18b91107c1300b05000f-7be03b7",
+  "raceSHA256": "ff0e93be2fdd7507156a0ee18c0fbdae3fbb51ef2914f2637a4ffa6a2024fd53",
+  "chrome": "159.0.8154.113",
+  "device": {
+    "version": "160",
+    "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "css": [
+      1280,
+      720
+    ],
+    "buffer": [
+      1792,
+      1007
+    ],
+    "quality": 1,
+    "film": true,
+    "track": "Skyline GP",
+    "lengthM": 1897.926484,
+    "preset": 0,
+    "tier": 2,
+    "anisotropy": 8,
+    "maxAnisotropy": 16,
+    "racers": 4,
+    "seeds": [
+      3275,
+      3316,
+      3357,
+      3398
+    ],
+    "context": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": true,
+      "xrCompatible": false
+    }
+  },
+  "shots": [
+    [
+      "menu",
+      0,
+      "61eaaadf6c6c46b2504481428cb3106470d4951c3f9a6c98799ef909c6f21c1a"
+    ],
+    [
+      "garage",
+      0,
+      "71b0dd4ceea8577790baeae7cdf9d0a6cc0e0ee4937fcb5809ea77476ffb1617"
+    ],
+    [
+      "grid",
+      0,
+      "4dfd4c6f4900ebcc354bb0d2aee9456b36627b233695aafff3db28d590d5960d"
+    ],
+    [
+      "boost",
+      1.725,
+      "2fdcae3bfb33cfade0a4871f107e809f5eb743f3b8695104c18fc692c7375d27"
+    ],
+    [
+      "chase",
+      4.025,
+      "dd4f98bb50d9ae772fc6ebf90428ee4dcc120a45c4f0bccefcb97be5eaa49096"
+    ],
+    [
+      "corner",
+      4.8583,
+      "ec1b930802f517ca53f143d0dca2af7fc7ee60eb0d563bdb7efaee3fd1aee42e"
+    ],
+    [
+      "line",
+      156.375,
+      "b4d0ec0cb6eccebf9ddc069bc49b16ca2f3fbe4f2b7493bce8fb19095b318377"
+    ],
+    [
+      "orbit",
+      156.375,
+      "5898c48d14635559caf82646d81b09025a976c02366ebb5b13e4e389c76b853b"
+    ],
+    [
+      "podium",
+      156.375,
+      "ada4881c50639f8e4053d4e6e83cc3996af5c079ff25ab64a59766db7d19e457"
+    ],
+    [
+      "separation",
+      0.325,
+      "28897cf6e7f45827c64621e133ed7c486ba835ef63003a7ca794b220999ca972"
+    ],
+    [
+      "slide",
+      1.1917,
+      "a630ab2636f395b2dd674a825b6d73e326fbff0865ba0619e7d9a2b01241d863"
+    ],
+    [
+      "rise",
+      2.625,
+      "e647737d944d6f8e156c38fa2cfe1016930d6f43fb42bf1b9025f3d70dae45a8"
+    ],
+    [
+      "run",
+      3.725,
+      "ff98de7bd9b2e641e6a9a268e460f8591b4ab870134ca5ae997a0175d0cf4fa1"
+    ],
+    [
+      "lift",
+      8.525,
+      "f6f97c23ba884969a4e4844aec20bc422cfeb9d4c906da3ea2692658b196c2c8"
+    ],
+    [
+      "mount",
+      10.0917,
+      "1757056356527dc0b92c8d4e1193c6308f601abde2b697a3cd4af3ae31b7abfc"
+    ],
+    [
+      "walk",
+      2.525,
+      "daddc81a688500f16e6b67665320b522eac5dee82985bdaa11144dfb4f875e4a"
+    ]
+  ],
+  "clips": [
+    {
+      "key": "launch",
+      "frames": 450,
+      "captureWallSeconds": 15.818,
+      "fps": 30,
+      "testTelemetryMatches": true,
+      "mp4SHA256": "3640bce7cdd2886622ea457c5c6dd6f054727b7fb6a7b004285427663667a7f8"
+    },
+    {
+      "key": "finish",
+      "frames": 174,
+      "captureWallSeconds": 6.348,
+      "fps": 30,
+      "testTelemetryMatches": true,
+      "mp4SHA256": "2c3fb0886163c6510db3bcd354fe2e39083e138a7ed3c36231ce4f76ec7ab580"
+    },
+    {
+      "key": "impact-left",
+      "frames": 352,
+      "captureWallSeconds": 12.931,
+      "fps": 30,
+      "testTelemetryMatches": true,
+      "mp4SHA256": "79e6a7e339996da922296243ea649edac978b24efd34229644af16f69e92f4c6"
+    },
+    {
+      "key": "impact-right",
+      "frames": 352,
+      "captureWallSeconds": 13.029,
+      "fps": 30,
+      "testTelemetryMatches": true,
+      "mp4SHA256": "6c2b297c0e9776c6bb25bdd5fd581521b9b9167e38da2fd5a3915ed2fc143d16"
+    },
+    {
+      "key": "wall-right",
+      "frames": 226,
+      "captureWallSeconds": 8.73,
+      "fps": 30,
+      "testTelemetryMatches": true,
+      "mp4SHA256": "1aa052fcd8149b8005abbab50e2199ba558faa44d95bec5c0a60e587ad8584c3"
+    },
+    {
+      "key": "wall-left",
+      "frames": 226,
+      "captureWallSeconds": 8.065,
+      "fps": 30,
+      "testTelemetryMatches": true,
+      "mp4SHA256": "96bd04b1f2e49f056f6045f952b6f4d414fb68b530f27f302d41b91a285d0cae"
+    },
+    {
+      "key": "rear",
+      "frames": 352,
+      "captureWallSeconds": 12.994,
+      "fps": 30,
+      "testTelemetryMatches": true,
+      "mp4SHA256": "14fc0f8f5bb1ca68bbb4d9f3de9799722aa2c8c49887aca0b8774333a6bc44cf"
+    },
+    {
+      "key": "lateral",
+      "frames": 244,
+      "captureWallSeconds": 9.494,
+      "fps": 30,
+      "testTelemetryMatches": true,
+      "mp4SHA256": "9543f94d566b2eeed4c5351f463b75c1a24a2c894b9d09edfb6a37b520377b47"
+    }
+  ],
+  "contacts": [
+    {
+      "key": "impact-left",
+      "sampled": 321,
+      "vertices": 12474,
+      "belowMinus50mm": 47,
+      "worst": {
+        "sim": 1.358333,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.253941,
+        "vertex": 8798,
+        "bone": "Bip001_L_Calf_050",
+        "missing": 0
+      }
+    },
+    {
+      "key": "wall-right",
+      "sampled": 195,
+      "vertices": 12474,
+      "belowMinus50mm": 32,
+      "worst": {
+        "sim": 1.325,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.188552,
+        "vertex": 1025,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      }
+    },
+    {
+      "key": "wall-left",
+      "sampled": 195,
+      "vertices": 12474,
+      "belowMinus50mm": 33,
+      "worst": {
+        "sim": 1.325,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.190702,
+        "vertex": 9681,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      }
+    }
+  ],
+  "performance": [
+    {
+      "kind": "clean-desktop",
+      "viewport": [
+        1280,
+        720
+      ],
+      "cold": {
+        "firstDrawMs": 1060.6,
+        "readyMs": 1111.4,
+        "heapBytes": 34129219,
+        "gpuTimer": true
+      },
+      "events": [
+        {
+          "ms": 11.4,
+          "state": "grid",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 44.7,
+          "state": "count",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 4427.8,
+          "state": "race",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        }
+      ],
+      "duration": 60,
+      "frames": 3600,
+      "meanFPS": 60.0024,
+      "medianFPS": 59.88024,
+      "gpuMs": {
+        "min": 3.580166,
+        "median": 5.682,
+        "p95": 8.297,
+        "p99": 9.378,
+        "max": 9.441625
+      },
+      "stats": {
+        "intervalMs": {
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "tickMs": {
+          "min": 0,
+          "median": 0.1,
+          "p95": 0.2,
+          "p99": 0.3,
+          "max": 0.5
+        },
+        "submitMs": {
+          "min": 0.4,
+          "median": 1.1,
+          "p95": 1.6,
+          "p99": 1.9,
+          "max": 2.3
+        },
+        "calls": {
+          "min": 72,
+          "median": 92,
+          "p95": 133,
+          "p99": 153,
+          "max": 188
+        },
+        "triangles": {
+          "min": 443476,
+          "median": 444124,
+          "p95": 529732,
+          "p99": 578165,
+          "max": 647800
+        },
+        "geometries": {
+          "min": 122,
+          "median": 122,
+          "p95": 122,
+          "p99": 122,
+          "max": 122
+        },
+        "textures": {
+          "min": 59,
+          "median": 59,
+          "p95": 59,
+          "p99": 59,
+          "max": 59
+        },
+        "width": {
+          "min": 1792,
+          "median": 1792,
+          "p95": 1792,
+          "p99": 1792,
+          "max": 1792
+        },
+        "height": {
+          "min": 1007,
+          "median": 1007,
+          "p95": 1007,
+          "p99": 1007,
+          "max": 1007
+        },
+        "quality": {
+          "min": 1,
+          "median": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "heapBytes": {
+          "min": 39103185,
+          "median": 53919625,
+          "p95": 66086192,
+          "p99": 67690313,
+          "max": 68718535
+        }
+      },
+      "samplesSHA256": "c046969b25c3e9e97c18b9b549067bcf8071e9e02c1cb4d63fec0f8d5c46a589"
+    },
+    {
+      "kind": "clean-touch",
+      "viewport": [
+        844,
+        390
+      ],
+      "cold": {
+        "firstDrawMs": 1054,
+        "readyMs": 1102.6,
+        "heapBytes": 85510931,
+        "gpuTimer": true
+      },
+      "events": [
+        {
+          "ms": 12,
+          "state": "grid",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 45.3,
+          "state": "count",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 4428.5,
+          "state": "race",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        }
+      ],
+      "duration": 60,
+      "frames": 3600,
+      "meanFPS": 60.0024,
+      "medianFPS": 59.88024,
+      "gpuMs": {
+        "min": 2.0395,
+        "median": 3.901,
+        "p95": 6.208,
+        "p99": 6.436,
+        "max": 6.684875
+      },
+      "stats": {
+        "intervalMs": {
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "tickMs": {
+          "min": 0,
+          "median": 0.1,
+          "p95": 0.2,
+          "p99": 0.3,
+          "max": 0.5
+        },
+        "submitMs": {
+          "min": 0.3,
+          "median": 1.6,
+          "p95": 2.5,
+          "p99": 2.8,
+          "max": 3.4
+        },
+        "calls": {
+          "min": 71,
+          "median": 94,
+          "p95": 134,
+          "p99": 163,
+          "max": 191
+        },
+        "triangles": {
+          "min": 443474,
+          "median": 444152,
+          "p95": 508690,
+          "p99": 578899,
+          "max": 647978
+        },
+        "geometries": {
+          "min": 121,
+          "median": 121,
+          "p95": 121,
+          "p99": 121,
+          "max": 121
+        },
+        "textures": {
+          "min": 57,
+          "median": 57,
+          "p95": 57,
+          "p99": 57,
+          "max": 57
+        },
+        "width": {
+          "min": 1181,
+          "median": 1181,
+          "p95": 1181,
+          "p99": 1181,
+          "max": 1181
+        },
+        "height": {
+          "min": 546,
+          "median": 546,
+          "p95": 546,
+          "p99": 546,
+          "max": 546
+        },
+        "quality": {
+          "min": 1,
+          "median": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "heapBytes": {
+          "min": 37547045,
+          "median": 50589248,
+          "p95": 64423792,
+          "p99": 81834285,
+          "max": 94306759
+        }
+      },
+      "samplesSHA256": "0891ae2902d5ddd0bbf107807a6f19b7d6913421e678abbc8a529e4d8683953a"
+    },
+    {
+      "kind": "stress",
+      "viewport": [
+        1280,
+        720
+      ],
+      "cold": {
+        "firstDrawMs": 1054.2,
+        "readyMs": 1105.7,
+        "heapBytes": 33898211,
+        "gpuTimer": true
+      },
+      "events": [
+        {
+          "ms": 4.3,
+          "state": "grid",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 37.6,
+          "state": "count",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 4487.4,
+          "state": "race",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 161147.9,
+          "state": "finish",
+          "sim": 156.666667,
+          "gates": 9,
+          "falls": 0
+        },
+        {
+          "ms": 165180.9,
+          "state": "count",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 169380.8,
+          "state": "race",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 326041.2,
+          "state": "finish",
+          "sim": 156.658333,
+          "gates": 9,
+          "falls": 0
+        },
+        {
+          "ms": 330074.4,
+          "state": "count",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 334274.2,
+          "state": "race",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 490934.6,
+          "state": "finish",
+          "sim": 156.658333,
+          "gates": 9,
+          "falls": 0
+        },
+        {
+          "ms": 494967.8,
+          "state": "count",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        },
+        {
+          "ms": 499167.6,
+          "state": "race",
+          "sim": 0,
+          "gates": 0,
+          "falls": 0
+        }
+      ],
+      "duration": 600,
+      "frames": 36001,
+      "meanFPS": 60.002397,
+      "medianFPS": 59.88024,
+      "gpuMs": {
+        "min": 1.8815,
+        "median": 6.262,
+        "p95": 11.316,
+        "p99": 14.168,
+        "max": 17.609
+      },
+      "stats": {
+        "intervalMs": {
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "tickMs": {
+          "min": 0,
+          "median": 0.1,
+          "p95": 0.2,
+          "p99": 0.2,
+          "max": 4.6
+        },
+        "submitMs": {
+          "min": 0.2,
+          "median": 0.8,
+          "p95": 2.2,
+          "p99": 2.6,
+          "max": 7.7
+        },
+        "calls": {
+          "min": 65,
+          "median": 90,
+          "p95": 139,
+          "p99": 212,
+          "max": 217
+        },
+        "triangles": {
+          "min": 266923,
+          "median": 444556,
+          "p95": 530264,
+          "p99": 738393,
+          "max": 739141
+        },
+        "geometries": {
+          "min": 122,
+          "median": 132,
+          "p95": 132,
+          "p99": 132,
+          "max": 132
+        },
+        "textures": {
+          "min": 59,
+          "median": 68,
+          "p95": 68,
+          "p99": 68,
+          "max": 68
+        },
+        "width": {
+          "min": 1792,
+          "median": 1792,
+          "p95": 1792,
+          "p99": 1792,
+          "max": 1792
+        },
+        "height": {
+          "min": 1007,
+          "median": 1007,
+          "p95": 1007,
+          "p99": 1007,
+          "max": 1007
+        },
+        "quality": {
+          "min": 1,
+          "median": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "heapBytes": {
+          "min": 35478947,
+          "median": 51209012,
+          "p95": 64082966,
+          "p99": 66798416,
+          "max": 70668560
+        }
+      },
+      "samplesSHA256": "054777667019d70710d709e14d0e8c775c1c6f264d8de1e8aad2b81d3f582dcf"
+    }
+  ],
+  "shotFields": [
+    "name",
+    "raceSeconds",
+    "localPNG_SHA256"
+  ],
+  "handling": [
+    {
+      "name": "straight",
+      "s": 12,
+      "v": 0,
+      "finalSpeed": 27.604785,
+      "travel": 30.008194,
+      "lean": 0.113945,
+      "assist": 0,
+      "lane": 0.011208,
+      "falls": 0
+    },
+    {
+      "name": "slalom",
+      "s": 12,
+      "v": 28,
+      "finalSpeed": 44.657126,
+      "travel": 84.628097,
+      "lean": 0.666423,
+      "assist": 0,
+      "lane": 1.273063,
+      "falls": 0
+    },
+    {
+      "name": "hairpin",
+      "s": 840.740496,
+      "v": 56,
+      "finalSpeed": 51.009549,
+      "travel": 112.057312,
+      "lean": 0.992815,
+      "assist": 0.999969,
+      "lane": 2.98496,
+      "falls": 0
+    },
+    {
+      "name": "braking",
+      "s": 12,
+      "v": 56,
+      "finalSpeed": 17.688863,
+      "travel": 80.741072,
+      "lean": 0.433383,
+      "assist": 0,
+      "lane": 0.081566,
+      "falls": 0
+    }
+  ]
+}
