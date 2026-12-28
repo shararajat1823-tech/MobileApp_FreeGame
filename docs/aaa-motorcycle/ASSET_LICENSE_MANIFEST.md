@@ -1,0 +1,18 @@
+# Asset and license register
+
+Phase 000 introduced **no game assets or dependencies**. The inherited [machine-readable inventory](../bike-racing/qa/phase-01/assets.json) records runtime files, hashes, model metadata and available technical details. Keep [the game credits](../../web/vx-quay-credits.txt) with the distribution. The register summarizes those records without independently certifying rights.
+
+| Scope | Recorded provenance | Evidence and outstanding review |
+| --- | --- | --- |
+| V4 Street and AI bike | Adaptation of Three Cylinder Naked Street Bike by Jamie Hamel-Smith, listed as CC BY 4.0 | Credits include source, license link and modifications. Verify source rights and keep attribution for each target. |
+| Helmeted rider | Racer Girl by Peter_D, listed as CC BY 4.0 | Inventory describes the imported rig. Confirm modification, animation and retargeting rights before expanding it. |
+| Quay buildings | Five credited creators, listed as CC BY 4.0 | Source URLs and names appear in the credits. Preserve attribution and distinguish Quay from the main race. |
+| Lighting and materials | Poly Haven maps and probes listed as CC0 1.0 | Verify each source, export and variant against the credits. |
+| Other visuals and sound | Forest atlas described as generated, panorama and spectator recording described as project work, synthesized race audio | Provenance and redistribution evidence need review before additional use. |
+| Renderer and loader | Existing bundled Three.js and loader notices | Preserve notices and review licenses when changing distribution. |
+
+## Intake record for every new or modified asset
+
+Record asset ID, category, phase, provenance URL or author, license name and version, dated evidence, attribution, modifications and rights for source storage, public repository distribution, embedding, offline use, web, iOS and Android. Record animation and likeness permissions where relevant. Include runtime file path and SHA-256, editable source location if allowed, units, axes, LOD triangle counts, texture sets and dimensions, rig mapping, export tool and version, compatibility tests and acceptance status.
+
+Treat unknown rights as unresolved. Keep restricted source and private contracts outside this repository. Link an authorized evidence reference without credentials. Do not purchase, import or redistribute material while required permissions are missing.

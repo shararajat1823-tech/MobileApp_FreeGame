@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-28 · 000-B · Recovery records and verification
+
+Recovered 000-A at `9619396f7fde99e1698ee11f9d5cb4842e992979` in a clean checkout. Completed the directive and registers, added intake and evidence guidance and implemented the read-only consistency and remote checks. [The receipt](qa/REMOTE_RECEIPT.md) identifies the confirmed checkpoint. No game, dependency, CI or deployment configuration changes. Phase 00 remains pending owner direction.
+
 ## 2026-12-28 · 000-A · Recovery foundation
 
 Appended motorcycle-specific instructions to the root agent guide and created project memory, context, status, progress, handover and checkpoint records. Verification and supporting registers are pending. The remote base was `081902cc545b3494839bf27b78c6a29f01a31686`. No runtime change.

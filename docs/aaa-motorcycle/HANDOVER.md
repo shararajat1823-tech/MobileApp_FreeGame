@@ -1,9 +1,12 @@
 # Account handover
 
 Phase: 000
-Checkpoint: 000-A
+Checkpoint: 000-B
+State: implemented
 
-The first recovery checkpoint contains the entry point, workflow, current task and preliminary roadmap. It is partial. Follow [project memory](PROJECT_MEMORY.md) and [the checkpoint](LIVE_CHECKPOINT.md). Complete the missing registers and verify remote recovery before closing Phase 000. Do not begin Phase 00.
+Next action: Wait for the owner to supply the Phase 00 brief and explicitly authorize its start.
+
+Read [project memory](PROJECT_MEMORY.md) first. The project is paused after recovery setup. The next account can use a fresh authorized clone on test. [The current task](CURRENT_TASK.md) and [checkpoint](LIVE_CHECKPOINT.md) describe the boundary. If the [receipt](qa/REMOTE_RECEIPT.md) is older, reconcile the verified checkpoint before continuing. Never count the historical Phase 01 baseline as work on the current roadmap.
 
 ## Switch accounts
 
