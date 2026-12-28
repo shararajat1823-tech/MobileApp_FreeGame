@@ -1,19 +1,17 @@
 # Live checkpoint
 
 Phase: 00
-Checkpoint: 00-B
+Checkpoint: 00-C
 State: partial
-Last confirmed remote SHA: 678a8eb85a7c16bbbd6f4b3fb8182333e2f25d15
+Last confirmed remote SHA: d0f1e03dca0b9e608cdae4f892a7339f0551163e
 
-Collected the original game inventory, seven synthetic rig poses, controlled race and six recovery sequences. Confirmed road penetration and static fingers. Captured Auto and touch-layout performance.
+Verified Ultra, rain and published TEST against the unchanged game. Indexed 79 external evidence files and documented replay and test commands.
 
-**Files.** CURRENT_TASK, LIVE_CHECKPOINT, HANDOVER, CHANGELOG, PHASE_PROGRESS, KNOWN_DEFECTS and qa/phase-00/{mesh-probe.cjs,profiles.cjs,mesh.json,runs.json}. This is evidence collection only. See [decoded meshes](qa/phase-00/mesh.json) and [run summary](qa/phase-00/runs.json). All game assets and code match the pre-audit checkout.
+**Files.** CURRENT_TASK, LIVE_CHECKPOINT, HANDOVER, CHANGELOG, PHASE_PROGRESS, qa/EVIDENCE_00.md and qa/phase-00/{profiles.cjs,ultra.json,wet.json,test-parity.json,test-smoke.json,media.sha256}. See [evidence](qa/EVIDENCE_00.md) for commands and results.
 
-**Observed.** At revision 678a8eb, Chrome 159 local, `node tools/bike-audit/assets.cjs` matched the earlier inventory. `node tools/bike-audit/measure.cjs OUT 60` and a second run with `--touch` sampled 3,600 frames each on the same Mac. `smoke.cjs`, `capture.cjs OUT --motion` and `contacts.cjs` passed their harness checks. Six crashes recovered, but an impact put the calf 253.9 mm below the asphalt. `node docs/aaa-motorcycle/qa/phase-00/mesh-probe.cjs OUT` found zero finger rotation changes after normalizing quaternions. All five tests/web/velocity suites passed, including 1,440 assisted steering cases. The optional local videos require regeneration from the capture sequence if unavailable. No real mobile hardware result or comparative engine build is available. No engine selected.
+**Results.** `profiles.cjs OUT ultra` and `profiles.cjs OUT wet` each recorded 3,600 frames. The first wet menu selector failed. Corrected the QA button to `mode0` and reran successfully. `smoke.cjs OUT --test` verified the TEST release and keyboard boost, and the remote browser fixture matched the main race code and 12 loaded assets. All nine external MP4s decoded. Mobile hardware remains untested. No game changes or deployment. Asset clearance, engine choice and future work remain open.
 
-**Pending.** Verify the added profiles.cjs variants with external output directories and final arguments `ultra` and `wet`. Complete technical review, sources, production requirements, feasibility and proof-of-concept criteria.
-
-Next action: Complete the Ultra and wet measurements, review the visuals and platform constraints, then write the engine comparison, evidence and recommendation in qa/PHASE_00.md.
+Next action: Complete the technical report, compare all five architecture options, record the owner approval gate and verify the final handover.
 
 Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
 

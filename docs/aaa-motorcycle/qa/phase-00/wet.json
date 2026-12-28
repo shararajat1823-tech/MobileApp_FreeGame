@@ -1,0 +1,197 @@
+{
+  "commit": "d0f1e03dca0b9e608cdae4f892a7339f0551163e",
+  "chrome": "159.0.8154.113",
+  "initial": {
+    "version": "160",
+    "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "css": [
+      1280,
+      720
+    ],
+    "buffer": [
+      1792,
+      1007
+    ],
+    "quality": 1,
+    "film": true,
+    "track": "Neon Metropolis",
+    "lengthM": 1957.9592826685102,
+    "preset": 0,
+    "tier": 2,
+    "anisotropy": 8,
+    "maxAnisotropy": 16,
+    "racers": 4,
+    "seeds": [
+      2227,
+      2268,
+      2309,
+      2350
+    ],
+    "context": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": true,
+      "xrCompatible": false
+    }
+  },
+  "final": {
+    "version": "160",
+    "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "css": [
+      1280,
+      720
+    ],
+    "buffer": [
+      1792,
+      1007
+    ],
+    "quality": 1,
+    "film": true,
+    "track": "Neon Metropolis",
+    "lengthM": 1957.9592826685102,
+    "preset": 0,
+    "tier": 2,
+    "anisotropy": 8,
+    "maxAnisotropy": 16,
+    "racers": 4,
+    "seeds": [
+      2227,
+      1847068034,
+      595522057,
+      2818902082
+    ],
+    "context": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": true,
+      "xrCompatible": false
+    }
+  },
+  "frames": 3600,
+  "meanFPS": 60.00240009600383,
+  "full4K": 0,
+  "stats": {
+    "intervalMs": [
+      16.5,
+      16.7,
+      16.7,
+      16.8,
+      16.8
+    ],
+    "width": [
+      1792,
+      1792,
+      1792,
+      1792,
+      1792
+    ],
+    "height": [
+      1007,
+      1007,
+      1007,
+      1007,
+      1007
+    ],
+    "scale": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "roll": [
+      -0.8708,
+      -0.5891,
+      0.7712,
+      0.8656,
+      0.8708
+    ],
+    "tuck": [
+      0.2802,
+      0.513,
+      0.7741,
+      0.8716,
+      0.924
+    ],
+    "gear": [
+      1,
+      3,
+      4,
+      4,
+      4
+    ],
+    "brake": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "dive": [
+      -0.0542,
+      -0.0114,
+      0.0089,
+      0.0132,
+      0.0139
+    ],
+    "squat": [
+      -0.0405,
+      -0.0231,
+      0.0025,
+      0.0057,
+      0.006
+    ],
+    "look": [
+      -0.8923,
+      0.1394,
+      0.5248,
+      0.7246,
+      0.8456
+    ],
+    "boost": [
+      0,
+      0,
+      0.9999,
+      1,
+      1
+    ],
+    "speed": [
+      19.8111,
+      36.1439,
+      49.9712,
+      53.8658,
+      54.6799
+    ],
+    "falls": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

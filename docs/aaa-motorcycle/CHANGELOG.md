@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-28 · 00-C
+
+Verified Ultra, rain and published TEST against the unchanged game. Indexed 79 external evidence files and documented replay and test commands. Base `d0f1e03dca0b9e608cdae4f892a7339f0551163e`.
+
 ## 2026-12-28 · 00-B
 
 Collected the original game inventory, seven synthetic rig poses, controlled race and six recovery sequences. Confirmed road penetration and static fingers. Captured Auto and touch-layout performance. Base `678a8eb85a7c16bbbd6f4b3fb8182333e2f25d15`.

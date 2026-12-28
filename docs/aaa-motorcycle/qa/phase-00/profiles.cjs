@@ -38,7 +38,7 @@ run(async open=>{
     await click('back')
   }else{
     assert.equal(name,'wet')
-    await click('tracks')
+    await click('mode0')
     await click('map0')
   }
   await click('go')
