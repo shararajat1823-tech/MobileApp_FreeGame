@@ -104,7 +104,7 @@ const server=http.createServer((req,res)=>{
   await last.getByRole('button',{name:'Leave game'}).click()
   await host.locator('.vx-order',{hasText:'Left · Maya'}).waitFor()
   await guest.locator('.vx-order',{hasText:'Left · Maya'}).waitFor()
-  await host.evaluate(()=>{grid.racers[1].s=grid.length*3-.01;grid.racers[1].v=50})
+  await host.evaluate(()=>{grid.racers[1].gates=8;grid.racers[1].s=grid.length*3-.01;grid.racers[1].v=50})
   for(const p of [host,guest,third]){
    await p.locator('[data-vx=again]').waitFor()
    assert.match(await p.locator('.vx-order div').first().textContent(),/1 · Ravi/)

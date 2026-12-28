@@ -2710,6 +2710,9 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
 #vx .vx-right{right:max(3vw,env(safe-area-inset-right))}
 #vx .vx-drive button{width:clamp(55px,9vw,102px);aspect-ratio:1;border-radius:24%;font:800 clamp(22px,4vw,45px) system-ui;padding:0;line-height:1;background-color:#06122878}
 #vx .vx-right button{border-radius:50%}
+#vx .vx-boost::after{content:attr(data-stage);position:absolute;bottom:100%;margin-bottom:5px;left:50%;transform:translateX(-50%);background:#071423df;border-radius:4px;padding:3px 6px;font:800 clamp(9px,1.1vw,12px)/1 system-ui;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+#vx .vx-drive .vx-boost[data-live=true]{background:#0d628aaf;color:white;border-color:#d6ffff;box-shadow:0 0 18px #00d4ff99,inset 0 0 22px #12dcff}
+#vx .vx-drive .vx-boost[data-stage=Cooling],#vx .vx-drive .vx-boost[data-stage=Standby]{color:#c3cfdb;border-color:#c3cfdb99;box-shadow:none}
 #vx .vx-drive .vx-boost{position:absolute;bottom:112%;left:4%;width:clamp(46px,7vw,74px);color:#42faff;border-color:currentColor;box-shadow:0 0 16px #0bf5,inset 0 0 14px #00daff55}
 #vx .vx-drive button.on{background:#0090afba}
 #vx .vx-meter{position:absolute;left:50%;bottom:max(3vh,env(safe-area-inset-bottom));width:min(26vw,240px);transform:translateX(-50%);background:#030c1fd9;border:1px solid #9ac7e87d;border-radius:32px 32px 9px 9px;text-align:center;padding:6px 14px;font-size:clamp(22px,4vw,46px);font-variant-numeric:tabular-nums}
@@ -3096,6 +3099,12 @@ body:has(#vx:not(.vx-front),#friends.vx-room)>#game-back{display:none!important}
 #vx .vx-down .vx-drive{opacity:.2}
 #vx .vx-down .vx-meter{visibility:hidden}
 #vx .vx-down .vx-tag{visibility:hidden}
+#vx .vx-replay{position:absolute;z-index:9;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,560px);padding:12px;background:#07111fed;box-sizing:border-box;border-radius:12px;color:white}
+#vx .vx-replay div{display:flex;align-items:center;justify-content:space-between;gap:6px;font:italic 700 13px system-ui;font-variant-numeric:tabular-nums}
+#vx .vx-replay b{color:#66ecff;letter-spacing:.14em}
+#vx .vx-replay input{width:100%;height:30px;margin:3px 0;accent-color:#ff3747;touch-action:none}
+#vx .vx-replay button{flex:auto;min-height:42px;font-size:clamp(11px,2.8vw,15px);padding:6px 4px}
+#vx .vx-replay button:last-child{background:#cf1830}
 @media(max-width:620px){
  #vx .vx-times{top:calc(74px + 13.2vw + env(safe-area-inset-top));min-width:26vw;padding:4px}
  #vx .vx-tag{font-size:9px;padding:2px 3px;max-width:23vw}
@@ -11743,7 +11752,7 @@ function vxDecoders(T,own=x=>x){
 // Templates keep decoded geometry and texture sources across circuit changes.
 // Each mounted bike gets its own materials, skeleton and suspension.
 let vxEngine,vxFleet,vxSurface,vxARM,vxForest,vxSkyline
-async function vxLoad(){
+async function vxLoad(progress){
  if(!vxEngine)vxEngine=(async()=>{
   await vxPacks('grid')
   const data=window.vxQuayData,{decode,unpack,model,environment}=vxDecoders(window.THREE)
@@ -11753,10 +11762,16 @@ async function vxLoad(){
    await img.decode()
    return img
   }
-  const [bike,grid,rider,env,skyline,forest,normal,arm]=await Promise.all([
+  let decoded=0
+  const packs=[
    model(decode(data.frame+data.drive).buffer),model(decode(data.grid).buffer),unpack(data.suit).then(model),environment(),
    ...['horizon','forest','quay-tarmac-normal','quay-tarmac-arm'].map(landscape)
-  ])
+  ]
+  const [bike,grid,rider,env,skyline,forest,normal,arm]=await Promise.all(packs.map(async task=>{
+   const asset=await task
+   progress?.(++decoded,packs.length)
+   return asset
+  }))
   if(!rider.getObjectByProperty('isSkinnedMesh',true)||[bike,grid].some(m=>!m.getObjectByName('Front_Grip')||!m.getObjectByName('Body_Paint')))throw Error('Moto Apex asset mismatch')
   vxFleet={bike,grid,rider,env};vxSkyline=skyline;vxForest=forest;vxSurface=normal;vxARM=arm
  })()
@@ -11951,7 +11966,7 @@ function vxRider(T,rider,artwork,number){
  const pitchQ=x=>Q().setFromAxisAngle(xAxis,x)
  const seatHeight=.96,seatZ=vxSeat.z,pegX=.255,pegY=.48,knee=.76
  const peg=s=>V(s*pegX,pegY,-.327)
- function pose(bank,tuck,braking,pulse,cheer=0){
+ function pose(bank,tuck,braking,pulse,cheer=0,look=0,change=0){
   const shift=bank*.022,fold=.885+tuck*.368-.089*braking+.008*Math.sin(pulse)
   pivot.position.set(shift,seatHeight,seatZ+.01*tuck)
   const base=bones['01']
@@ -11962,11 +11977,11 @@ function vxRider(T,rider,artwork,number){
   setBone('Spine1',twist(fold-.02,.14),'Spine')
   setBone('Spine2',twist(fold+.18,.22),'Spine1')
   setBone('Neck',twist(fold+.14,.22),'Spine2')
-  setBone('Head',Q().setFromEuler(new T.Euler(.27+tuck*.25,-bank*.47,bank*.25,'YXZ')),'Neck')
+  setBone('Head',Q().setFromEuler(new T.Euler(.27+tuck*.25,-bank*.39+look*.33,bank*.29,'YXZ')),'Neck')
   for(const [s,k] of [[1,'L_'],[-1,'R_']]){
    setBone(k+'Clavicle',bones.Neck.delta,'Neck')
    const inside=Math.max(0,s*bank)
-   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],peg(s),V(s*(knee+inside*.34),0,1),pitchQ(.17))
+   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],peg(s),V(s*(knee+inside*.34),0,1),pitchQ(.17+(s>0?.092*change:0)))
    const hand=V(s*.307,1.148,.26)
    if(cheer&&s<0)hand.lerp(V(-.45,1.73,.12),cheer)
    ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,V(s*.63,-1,-.38),pitchQ(-1.02))
@@ -12030,15 +12045,16 @@ function vxRider(T,rider,artwork,number){
 
  // During recovery the origin is at the hips, with each foot solved
  // independently. Only the free boot advances while the other bears weight.
- function recover({stand,gait,grip,reach,ready,height,side,release,t,phase,tuck}){
+ function recover({stand,gait,grip,reach,ready,height,side,release,t,phase,tuck,rag,tilt}){
   const {lerp,smoothstep}=T.MathUtils,pi=Math.PI
   const base=bones['01'],ground=1-stand,ride=1-release
   const curl=Math.sin(stand*pi),pace=gait?.pace||0
+  const weight=rag?1-smoothstep(stand,0,.45):0,sway=(gait?.sway||0)*.068
   const fold=lerp(.885+tuck*.368,.06+.83*curl+.21*pace+.92*reach+.825*ready,release)
   base.goal.set(0,0,0);base.delta.identity()
-  setBone('Pelvis',pitchQ(lerp(.23*fold,.25,ready)),'01')
+  setBone('Pelvis',Q().setFromEuler(new T.Euler(lerp(.23*fold,.25,ready),sway,0)),'01')
   setBone('Spine',pitchQ(lerp(fold*.45,.45,ready)),'Pelvis')
-  const brace=Q().setFromAxisAngle(V(0,0,1),-side*reach*1.18)
+  const brace=Q().setFromEuler(new T.Euler(0,-sway*.75,-side*reach*1.18))
   const upper=pitch=>pitchQ(pitch).premultiply(brace)
   setBone('Spine1',upper(lerp(fold*.96,.865,ready)),'Spine')
   setBone('Spine2',upper(lerp(fold*1.19,1.065,ready)),'Spine1')
@@ -12056,16 +12072,28 @@ function vxRider(T,rider,artwork,number){
    boot.lerp(V(s*.125+shuffle,.108-height+arc,advance-.055).applyQuaternion(turn),stand)
    hand.lerp(V(s*.232,-.095+.25*pace,.16-.77*advance),stand)
    if(phase===1){
-    hand.lerp(V(.32*s,-.23,.346),curl)
-    boot.z+=s*.23*curl
+    // Plant behind the hips when sitting up, ahead when pushing up.
+    const braceZ=rag.face<0?-.135:.39
+    hand.lerp(V(.297*s,.065-height,braceZ).applyQuaternion(pitchQ(-tilt)),smoothstep(stand,0,.23)*(1-smoothstep(stand,.48,.79)))
+    const forward=rag.face<0?.42:-.33
+    const step=forward*(1-stand)+s*.19*curl-.055*stand
+    const sole=V(s*(.125+.047*curl),.108-height,step).applyQuaternion(pitchQ(-tilt))
+    boot.lerp(sole,smoothstep(stand,0,.28))
+    turn.premultiply(pitchQ(-tilt*smoothstep(stand,0,.28)))
    }
    if(grip)hand.lerp(s===side?grip.tank:grip.bar,reach+ready)
    boot.lerp(peg(s).sub(V(0,seatHeight,seatZ)),ride)
    hand.lerp(V(s*.307,1.148-seatHeight,.26-seatZ),ride)
    const bend=lerp(.14,s===side?-.12:knee,ready)
    const pole=V(s*lerp(bend,knee,ride),0,1).applyQuaternion(turn)
-   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],boot,pole,turn.multiply(pitchQ(.17*ride+1.3*arc)))
-   ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,V(s*.63,-1,-.38),pitchQ(lerp(-.7-.57*pace,-1.02,ride+ready)))
+   const elbow=V(s*.63,-1,-.38)
+   if(weight){
+    const i=s<0?0:2,leg=rag.chains[i],arm=rag.chains[i+1]
+    boot.lerp(leg.tip,weight);hand.lerp(arm.tip,weight)
+    pole.lerp(leg.pole,weight);elbow.lerp(arm.pole,weight)
+   }
+   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],boot,pole,turn.multiply(pitchQ(.17*ride+1.3*arc+(free?gait.toe||0:0))))
+   ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,elbow,pitchQ(lerp(-.7-.57*pace,-1.02,ride+ready)))
   }
  }
  return {pivot,bones,pose,suit,piping,kit,stand,recover,identify,mountBike}
@@ -12129,7 +12157,8 @@ async function velocityX(enter=true){
   boot.querySelector('.vx-sweep').animate(rev.map(v=>({strokeDashoffset:100-v/1.8})),opts)
  }
  try{
-  await Promise.all([vxLoad(),intro&&!calm?new Promise(done=>setTimeout(done,780)):null])
+  const loading=(done,total)=>{if(ready())boot.querySelector('span').textContent='Loading race assets · '+done+' / '+total}
+  await Promise.all([vxLoad(loading),intro&&!calm?new Promise(done=>setTimeout(done,780)):null])
   if(!ready())return
   boot.querySelector('span').textContent='Starting engine'
   vxRace(root,window.THREE,session,undefined,{intro,audio,boot})
@@ -12335,12 +12364,51 @@ function vxAudio(enabled){
   cue('air',metal?4200:2300,270,a,.32,0,.002,side)
   for(let j=0;j<4;j++)cue('sine',574+j*405,404+j*366,.022*power,.16+j*.08,j*.023,.002,side)
  }
+ // One persistent voice per rival. Filtered load, lateral pan and small
+ // Doppler shifts use relative speed and the shortest arc along the circuit.
+ const voices=new Map()
+ function rival(id,dist,across,closing,rpm,load){
+  if(!ctx)return
+  let channel=voices.get(id)
+  if(!channel&&dist<44){
+   const osc=ctx.createOscillator(),level=ctx.createGain()
+   const pan=ctx.createStereoPanner?.()
+   osc.type='triangle';osc.connect(level);level.gain.value=0
+   if(pan){level.connect(pan);pan.connect(fx)}else level.connect(fx)
+   osc.start()
+   channel={osc,level,pan};voices.set(id,channel)
+  }
+  if(!channel)return
+  const t=ctx.currentTime,{osc,level,pan}=channel
+  const proximity=Math.max(0,1-dist/44)**2
+  level.gain.setTargetAtTime(proximity*(.018+.028*load),t,.04)
+  if(!proximity)return
+  const range=Math.hypot(across,dist*.46,1.3)
+  pan?.pan.setTargetAtTime(across/range,t,.033)
+  osc.frequency.setTargetAtTime((rpm/36+16)*(1+Math.max(-.14,Math.min(.14,closing/341))),t,.048)
+ }
+ function ground(event,side){
+  const pan=side*.21
+  if(event==='restart'){
+   cue('air',1250,210,.16,.16,0,.008,pan);cue('sawtooth',45,139,.07,.41,.055,.035,pan)
+  }else if(event==='step'){
+   cue('air',990,170,.13,.103,0,.007,pan);cue('triangle',131,52,.071,.128,0,.004,pan)
+  }else if(event==='lift'){
+   cue('air',260,1000,.08,.61,0,.19,pan);cue('triangle',322,183,.043,.285,.11,.028,pan)
+  }else{
+   cue('air',2010,185,.18,.89,0,.004,pan);cue('triangle',134,38,.128,.22,0,.004,pan)
+  }
+ }
+ function surge(){
+  cue('air',240,2700,.21,.66,0,.085)
+  cue('triangle',76,184,.085,.46,0,.13)
+ }
  function shift(up){
   cue('air',1490,180,.18,.142,0,.003)
   cue('triangle',up?87:138,up?31:255,.11,.18,.018,.01)
  }
  return {
-  start:motorOn,beep,startSound,signal,salute,tyres,impact,shift,prepare,grandstand,
+  start:motorOn,beep,startSound,signal,salute,tyres,impact,shift,prepare,grandstand,surge,ground,rival,
   get ctx(){return ctx},get gain(){return gain},get motor(){return motor},get wind(){return wind},
   mute(){if(fx)fx.gain.setTargetAtTime(enabled()?1:0,ctx.currentTime,.012)}
  }
@@ -12460,7 +12528,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     ${setting('render','Graphics',['Auto','Low','High','Medium','Ultra'][settings.render])}${setting('calm','Reduce motion',settings.calm?'On':'Off')}
     ${setting('ghost','Trial ghost',settings.ghost?'On':'Off')}${setting('cinema','Cinematics',settings.cinema===false?'Off':'On')}
     ${setting('adapt','Adaptive AI',settings.adapt===false?'Off':'On')}${setting('abs','ABS',settings.abs===false?'Off':'On')}
-    ${setting('assist','Auto braking',settings.assist===false?'Off':'On')}</div>
+    ${setting('assist','Auto braking',settings.assist===false?'Off':'On')}
+    ${setting('response','Steering',['Soft','Sport','Quick'][settings.response??1])}
+    ${setting('pro','Grip',settings.pro?'Pro':'Assisted')}</div>
+    <p>Assisted keeps the bike balanced in turns. Pro allows falls from wheelspin and brake lock. Collisions can cause falls in both. Private races use Assisted.</p>
     <p>Auto braking works with auto throttle. Hold the accelerator to override it.</p>
     <p>Gamepad · Steer with the left stick, accelerate with RT, brake with LT, boost with X, change view with Y and pause with Start.</p>
     <p>Steer with A / D or the arrows. W accelerates, Space brakes, Shift boosts and C changes camera. Private races use auto throttle.</p>
@@ -12481,6 +12552,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    if(cmd==='sound')sound=!sound
    if(cmd==='camera')view=(view+1)%4
    if(['cinema','adapt','assist','abs'].includes(cmd))settings[cmd]=settings[cmd]===false
+   if(cmd==='response')settings.response=((settings.response??1)+1)%3
+   if(cmd==='pro')settings.pro=!settings.pro
    if(cmd==='units')settings.units=1-settings.units
    if(cmd==='render')settings.render=[1,3,4,2,0][settings.render]
    if(cmd==='calm'||cmd==='ghost')settings[cmd]=!settings[cmd]
@@ -13693,18 +13766,51 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   }
  }
 
- // Local +Z points out of the exhaust. Keep the light at the two outlets
- // as the suspension compresses and the rider leans into a bend.
- const plume=new T.CylinderGeometry(.004,.039,1,14,1,true)
+ // Single right-side outlet on the V4 mesh, in sprung chassis coordinates.
+ // +Z in the socket frame points along the pipe. No per-frame allocations.
+ const exhausts=[{name:'Exhaust_Right',position:[-.16,.324,-.474],pitch:.17,yaw:pi+.12,radius:.037}]
+ const plume=new T.CylinderGeometry(.04,1,1,tier?18:10,tier?10:4,true)
  plume.translate(0,.5,0).rotateX(pi/2)
- const plumePaint=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-  vertexShader:`varying float travel;
-   void main(){travel=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`varying float travel;
-   void main(){
-    float fade=1.-smoothstep(.04,1.,travel);
-    gl_FragColor=vec4(mix(vec3(.02,.28,1.),vec3(.48,.94,1.),fade*fade),fade*.84);
-   }`})
+ function exhaust(body,id){
+  return exhausts.map(({name,position,pitch,yaw,radius},k)=>{
+   const socket=new T.Group()
+   socket.name=name;socket.position.fromArray(position);socket.rotation.set(pitch,yaw,0,'YXZ')
+   body.add(socket)
+   const fire=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+    side:T.DoubleSide,forceSinglePass:true,
+    uniforms:{phase:{value:0},flow:{value:0}},
+    vertexShader:`uniform float phase,flow;
+     varying vec2 st;
+     varying float rim;
+     void main(){
+      st=uv;float t=position.z;
+      vec3 p=position;
+      float wave=phase-13.0*t;
+      p.xy*=1.0+.14*sin(wave+uv.x*12.566)*t;
+      p.xy+=t*t*vec2(.16*cos(wave*.61)+flow,.3*sin(wave*.82));
+      p.z*=1.+.09*sin(wave*.7+uv.x*18.85)*t;
+      vec4 point=modelViewMatrix*vec4(p,1.);
+      rim=abs(dot(normalize(normalMatrix*normal),normalize(-point.xyz)));
+      gl_Position=projectionMatrix*point;
+     }`,
+    fragmentShader:`uniform float phase;
+     varying vec2 st;varying float rim;
+     void main(){
+      float t=st.y;
+      float ripple=sin(phase-t*17.+cos(6.283*st.x+phase*.3)*3.);
+      float edge=smoothstep(.02,.62,rim);
+      float core=(1.-smoothstep(.14,.67,t+.08*ripple))*edge;
+      vec3 cold=mix(vec3(.017,.32,1.),vec3(.55,.88,1.),1.-smoothstep(.0,.32,t));
+      vec3 gas=mix(vec3(1.,.16,.017),cold,core);
+      float fade=(.24+.76*edge)*(1.-smoothstep(.21,1.,t+.08*ripple));
+      gl_FragColor=vec4(gas,fade*(.45+.16*ripple));
+     }`})
+   const jet=new T.Mesh(plume,fire),light=new T.Sprite(glow(0x58baff))
+   light.position.z=.028;light.scale.set(.32,.27,1)
+   jet.visible=light.visible=false;socket.add(jet,light)
+   return {jet,light,k:id*2.27+k*3.7,radius}
+  })
+ }
  const rainData=new Float32Array(360*6),rainGeo=new T.BufferGeometry()
  const rainPos=new T.BufferAttribute(rainData,3).setUsage(T.DynamicDrawUsage)
  rainGeo.setAttribute('position',rainPos)
@@ -13736,10 +13842,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    part(bike,new T.PlaneGeometry(),shadow,0,.022,z,w,h,1).rotation.x=-pi/2
   }
   const cast=!night&&session.page!=='garage'?sunShadow(bike):null
-  const jet=new T.Mesh(plume,plumePaint),light=new T.Sprite(glow(0x3cc4ff))
-  jet.position.set(-.175,.31,-.48);jet.rotation.set(.15,pi,0)
-  light.position.copy(jet.position).add(V(0,.012,-.057));light.scale.set(.41,.36,1)
-  jet.visible=light.visible=false;body.add(jet,light)
+  const jets=exhaust(body,id)
   const lamp=new T.Sprite(glow(0xb9e4ff)),tail=new T.Sprite(glow(0xff1024))
   lamp.position.set(0,.85,.73);lamp.scale.set(.65,.19,1)
   tail.position.set(0,.918,-.89);body.add(lamp,tail)
@@ -13751,7 +13854,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   function tune(i,m){
    const profile=player&&!net?save.athlete:id
    entry.athlete=athletes[profile]
-   rig.identify(player&&!net?entry.athlete.number:id+1,profile)
+   entry.profile=profile;entry.number=player&&!net?entry.athlete.number:id+1
+   rig.identify(entry.number,profile)
    const finish=vxFinishes.find(([,hex])=>vxColour(hex)===m.paint)
    vxPaint(rig.paints,m.paint,finish?.[2])
    rig.suit.value.set(m.matchSuit?m.paint:m.suit);rig.piping.value.set(m.trim);rig.kit.value=m.kit
@@ -13762,36 +13866,44 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    titanium.roughness=[.29,.41,.16,.23][m.pipe]
    Object.assign(entry,{style:i,color:m.paint,wheelType:m.wheel,exhaust:m.pipe,kit:m.kit})
   }
-  function pose(r,t,dt,braking,cheer=0){
+  function pose(r,t,dt,braking,cheer=0,runout=0){
+   const settle=smooth(runout/1.2),speed=runout?Math.max(4,r.v-9*runout):r.v
    const accel=T.MathUtils.clamp((r.v-(r.prevV??r.v))/Math.max(.008,dt),-26,22)
    r.prevV=r.v
    const road=reduced?0:Math.sin(r.s*1.37)*Math.min(1,r.v*.025)*.004
    if(r.squat==null)r.dive=-.016+road
    const back=r.squat??(-.022-accel*.00072-.5*road)
-   wheels[0].rotation.y=-(r.controlLean||0)*(.025+.18*Math.exp(-r.v/10))
-   const lift=!reduced&&r.boost&&r.v<43&&Math.abs(r.roll)<.23?.115:0
+   wheels[0].rotation.y=-(r.controlLean||0)*(.025+.18*Math.exp(-r.v/10))-(r.rollRate||0)*.012
+   const lift=!reduced&&r.v<43&&Math.abs(r.roll)<.23?.012*r.delivery:0
    const old=r.pitch||0
    r.pitchRate=(r.pitchRate||0)+((lift-old)*182-19*(r.pitchRate||0))*Math.min(.04,dt)
    r.pitch=Math.max(-.011,old+r.pitchRate*Math.min(dt,.04))
    const impact=r.impact||0,hit=Math.sin(pi*impact/.55)
    lean.rotation.x=r.pitch;lean.position.y=.76*r.pitch+.04*Math.abs(r.roll)
-   lean.rotation.z=r.roll+hit*.06*Math.sin(impact*21)
+   lean.rotation.z=r.roll*(1-settle)+hit*.06*Math.sin(impact*21)
    const pulse=reduced?0:Math.sin(t*(r===me&&time-started<3?32:26)+r.id)*.0011
    body.position.y=(back+r.dive)/2+pulse
    body.rotation.x=(back-r.dive)/1.52
    brakeLight.emissiveIntensity=braking?2.5:.56
    if(!rider.visible)return
-   const turn=r.roll+(r===me&&!reduced?bend(r.s+9)*r.v*.16:0)
+   const gridMount=state==='count'&&!net&&!skipShot&&count>2.74
+   const previewMount=workshop.visible&&session.tab==='Rider'&&time-started<mountDuration
+   if(motion&&(gridMount||previewMount)){
+    body.position.y=-vxSeat.sag
+    rig.mountBike(-1,clamp((gridMount?4.2-count:time-started)/mountDuration,0,1))
+    return
+   }
+   const turn=(r.roll-(reduced?0:.24*r.anticipate))*(1-settle)
    r.shift=blend(r.shift??0,clamp(turn*entry.athlete.lean,-.88,.88),8,dt)
    const launch=state==='count'&&motion&&!skipShot?smooth((1.33-count)/1.24):0
-   r.tuck=blend(r.tuck??0,clamp(r.v*entry.athlete.tuck/68+(r.boost?.11:0)+.65*launch,0,1),7,dt)
+   r.tuck=blend(r.tuck??0,clamp(speed*entry.athlete.tuck/72+.23*r.delivery*(1-settle)+.65*launch,0,1),7,dt)
    r.stop=blend(r.stop??0,braking?1:0,12,dt)
-   rig.pose(r.shift,r.tuck*(1-cheer),r.stop,reduced?0:t*2.8,cheer)
+   rig.pose(r.shift,r.tuck*(1-cheer),r.stop,reduced?0:t*2.8,cheer,r.look*(1-settle),Math.sin(pi*r.cut/.087))
   }
   const runner=new T.Group()
   const patch=part(scene,new T.PlaneGeometry(),shadow,0,.024,0,1,1,1)
   patch.rotation.x=-pi/2;runner.visible=patch.visible=false;scene.add(runner)
-  const entry={runner,rig,patch,cast,bike,body,lean,wheels,rider,jets:[{jet,light,k:1}],id,tail,reflection,pose,lamp,tune}
+  const entry={runner,rig,patch,cast,bike,body,lean,wheels,rider,jets,id,tail,reflection,pose,lamp,tune}
   if(player&&!net)tune(model,mods)
   else tune(id,{paint:color,suit:color,trim:0xffcb4f,rim:0x191c23,wheel:0,kit:id,pipe:0})
   return entry
@@ -13826,7 +13938,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   while(i<last&&reference[i+3]<t)i+=3
   const f=i===last?0:clamp((t-reference[i])/(reference[i+3]-reference[i]),0,1)
   const s=(i/3+f)*5,x=T.MathUtils.lerp(reference[i+1],reference[Math.min(last,i+3)+1],f)/100
-  ghost.pose({roll:0,v:34,id:1},elapsed,.016,false)
+  ghost.pose({roll:reference[i+2]/100,v:34,id:1,anticipate:0,look:0,cut:0,delivery:0},elapsed,.016,false)
   const {bike,lean,wheels}=ghost,dir=at(s+2,x).sub(at(s-2,x))
   bike.visible=t<reference[last]&&elapsed>.4
   bike.position.copy(at(s,x));bike.rotation.order='YXZ'
@@ -13881,9 +13993,9 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     const face=basic(0xffffff,number);face.transparent=true
     part(ceremony,new T.PlaneGeometry(),face,x,h*.49,.765,h*.88,h*.88,1)
     const athlete=new T.Group(),rider=vxClone(vxFleet.rider)
-    const {pivot,suit,stand}=vxRider(T,rider,print,i)
+    const rig=vxRider(T,rider,print,i),{pivot,suit,stand}=rig
     athlete.add(pivot);suit.value.set(rankColors[i-1]);stand(i===1,0)
-    athlete.userData={rank:i-1,tint:suit.value,stand}
+    athlete.userData={rank:i-1,tint:suit.value,stand,rig}
     ceremony.add(athlete);athlete.position.set(x,h,0);finalists.push(athlete)
    }
    // Draw the cup from a turned, double-walled profile with swept handles.
@@ -13927,9 +14039,19 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    const paper=new T.PlaneGeometry(.05,.1)
    confetti=Array.from({length:120},(_,i)=>part(ceremony,paper,basic([gold,0x09dfff,0xff5819][i%3]),rand()*7-3.5,rand()*5,rand()*3-1,1,1,1))
   }
+  const podiumOrder=standings().filter(r=>!r.out)
+  victor=podiumOrder[0]||me
+  for(const athlete of finalists){
+   const {rank,rig}=athlete.userData,r=podiumOrder[rank]
+   athlete.visible=!!r
+   if(!r)continue
+   rig.identify(r.number,r.profile)
+   rig.kit.value=r.rig.kit.value;rig.piping.value.copy(r.rig.piping.value)
+   rig.suit.value.copy(r.rig.suit.value)
+  }
   ceremony.visible=true
  }
- let rankColors=[]
+ let rankColors=[],victor=me
  function podium(){
   const t=Math.max(0,time-finishTime-(motion&&!skipShot?parade:0))
   const lift=motion&&!skipShot?smooth((t-.18)/1.08)*(.972+.028*Math.cos(t*4)):1
@@ -14092,12 +14214,18 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   camera.fov=intro?fov:blend(camera.fov,fov,8,dt)
   if(racing)drawHud()
  }
+ // Integrate constant braking down to walking pace. Same distance for
+ // wheel rotation, the winner and the orbit camera, outside race time.
+ function rollout(t){
+  const coast=Math.min(t,Math.max(0,(victor.v-4)/9))
+  return victor.v*coast-4.5*coast**2+(t-coast)*Math.min(4,victor.v)
+ }
  function finishOrbit(t){
-  const travel=smooth(t/parade),a=pi-2.56*travel,s=me.s+t*4
-  const radius=(portrait?3.95:3.78)-.53*Math.sin(travel*pi)
+  const travel=smooth(t/parade),a=pi-2.56*travel,s=victor.s+rollout(t)
+  const radius=(portrait?Math.max(4.54,2.04/camera.aspect):3.78)-.32*Math.sin(travel*pi)
   camera.fov=portrait?59:42+6*(1-travel)
-  camera.position.copy(at(s+Math.cos(a)*radius,me.x+Math.sin(a)*radius,1.37-.78*Math.sin(travel*pi)))
-  camera.lookAt(at(s,me.x,.876))
+  camera.position.copy(at(s+Math.cos(a)*radius,victor.x+Math.sin(a)*radius,1.37-.78*Math.sin(travel*pi)))
+  camera.lookAt(at(s,victor.x,.876))
  }
  // Reuse a fixed particle buffer. Spawn from the tyre contact patch or the
  // outside barrier and integrate gravity in world space rather than screen space.
@@ -14156,6 +14284,31 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  })
  const dustBatch=new T.Points(dustBatchGeo,new T.PointsMaterial({map:smokeMap,size:.93,vertexColors:true,transparent:true,depthWrite:false}))
  dustBatch.frustumCulled=false;scene.add(dustBatch)
+ // Lay down short contact ribbons on the sampled road, one shared draw
+ // call. Overwrite the oldest mark when the fixed buffer fills.
+ const markLimit=tier>1?1024:384,marks=new T.BufferGeometry()
+ const rubber=new T.BufferAttribute(new Float32Array(markLimit*18),3).setUsage(T.DynamicDrawUsage)
+ marks.setAttribute('position',rubber);marks.setDrawRange(0,0)
+ const tracks=new T.Mesh(marks,new T.MeshBasicMaterial({color:0x090b12,side:T.DoubleSide,transparent:true,opacity:wet?.13:.28,
+  depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}))
+ tracks.frustumCulled=false;scene.add(tracks)
+ let markCount=0
+ function contactPrint(r){
+  if(r.fall||r.v<6||Math.abs(r.x)>7.1||!(r.locked||r.rearSlip>.24||r.slip>.19&&r.brake)){
+   r.contact=null;return
+  }
+  const s=r.s+(r.locked?.746:-.746),x=r.x
+  const prev=r.contact
+  if(prev&&s-prev.s<.22&&s>=prev.s)return
+  const a=at(s,x-.057,.014),b=at(s,x+.057,.014)
+  if(prev&&s>prev.s&&s-prev.s<1.2&&prev.front===r.locked){
+   let j=markCount++%markLimit*6
+   for(const p of [prev.a,prev.b,a,prev.b,b,a])rubber.setXYZ(j++,p.x,p.y,p.z)
+   marks.setDrawRange(0,Math.min(markCount,markLimit)*6)
+   rubber.needsUpdate=true
+  }
+  r.contact={s,a,b,front:r.locked}
+ }
  let hotIndex=0,dustBatchIndex=0,primeEffects=true
  function particles(dt,racing){
   tyreSpray(racing)
@@ -14164,6 +14317,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   // Allocate the smoke texture and link both programs before the first skid.
   if(primeEffects&&state==='count'&&!reduced){
    primeEffects=false
+   // Submit a subpixel exhaust mesh on the grid. The first actual boost
+   // no longer has to compile and link the flame shader in a moving shot.
+   for(const {jet,light} of me.jets){
+    jet.visible=light.visible=true;jet.scale.setScalar(.00001);light.material.opacity=0
+   }
    mist.visible=dustBatch.visible=true
    mistGeo.setDrawRange(0,2);dustBatchGeo.setDrawRange(0,1)
    return
@@ -14235,10 +14393,112 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   audio.start()
   ;({ctx,motor,gain,wind}=audio)
  }
+ // Store up to six minutes of 20 Hz physics samples. Record the dynamic
+ // fields only, never graphs, materials, saved progress or input handlers.
+ const tape=[],sampleKeys='s x v dx roll rollRate slide controlLean steer throttle dive squat brake pedal slip gear cut rpm delivery boost nitro impact look anticipate frontTravel rearTravel shift tuck stop pitch pitchRate finished'.split(' ')
+ let replay=null,sampleTick=0
+ function snapshot(){
+  return {at:elapsed,pack:racers.map(r=>{
+   const values=Float32Array.from(sampleKeys,k=>Number(r[k])||0)
+   let fall=null
+   if(r.fall){
+    const f=r.fall
+    // World-space paths and the destination remain fixed once planned.
+    // The moving chain endpoints need independent copies.
+    const chains=f.rag.chains.map(c=>({tip:c.tip.clone(),pole:c.pole.clone()}))
+    fall={...f,rag:{pitch:f.rag.pitch,bank:f.rag.bank,face:f.rag.face,chains}}
+   }
+   return {values,fall}
+  })}
+ }
+ function sampleRace(){
+  if(net||sampleTick++%6)return
+  if(tape.length>=7200)tape.shift()
+  tape.push(snapshot())
+ }
+ function samplePose(a,b,t){
+  racers.forEach((r,i)=>{
+   const left=a.pack[i],right=b.pack[i],p=left.values,q=right.values
+   for(let j=0;j<sampleKeys.length;j++){
+    const key=sampleKeys[j]
+    r[key]=(key==='gear'||key==='boost'||key==='brake'||key==='finished')?p[j]:p[j]+t*(q[j]-p[j])
+   }
+   if(left.fall&&right.fall&&left.fall.phase===right.fall.phase){
+    const f={...left.fall},g=right.fall
+    for(const k of ['t','age','s','x','y','yaw','roll','feet','heading'])f[k]+=t*(g[k]-f[k])
+    const rag={...f.rag}
+    for(const k of ['pitch','bank'])rag[k]+=t*(g.rag[k]-rag[k])
+    rag.chains=rag.chains.map((c,j)=>({tip:c.tip.clone().lerp(g.rag.chains[j].tip,t),pole:c.pole.clone().lerp(g.rag.chains[j].pole,t)}))
+    f.rag=rag;r.fall=f
+   }else r.fall=left.fall
+   r.thrust=r.delivery
+  })
+ }
+ function openReplay(){
+  if(net||state!=='finish'||tape.length<2)return
+  const first=tape[0].at,end=tape.at(-1).at
+  const box=document.createElement('div')
+  box.className='vx-replay'
+  box.innerHTML=`<div><b>REPLAY</b><output></output></div>
+   <input aria-label="Race timeline" type="range" min="${first}" max="${end}" step="0.001" value="${first}">
+   <div><button>Pause</button><button>1×</button><button>Chase</button><button>Results</button></div>`
+  root.append(box)
+  const [play,speed,cam,exit]=box.querySelectorAll('button')
+  const data=replay={first,end,box,clock:first,seek:box.querySelector('input'),label:box.querySelector('output'),
+   saved:racers.map(r=>({...r})),view,cam:0,playing:true,speed:1,play}
+  function toggle(on){
+   data.playing=on;play.textContent=on?'Pause':'Play'
+   if(on&&data.clock>=end)data.clock=first
+  }
+  play.onclick=()=>toggle(!data.playing)
+  data.seek.oninput=()=>{toggle(false);data.clock=Number(data.seek.value)}
+  speed.onclick=()=>{data.speed=data.speed===1?.5:data.speed===.5?.25:1;speed.textContent=data.speed+'×'}
+  cam.onclick=()=>{data.cam=(data.cam+1)%4;cam.textContent=['Chase','Trackside','Onboard','Orbit'][data.cam];view=data.cam===2?2:0}
+  exit.onclick=closeReplay
+  panel.hidden=true;state='replay';view=0
+ }
+ function closeReplay(){
+  if(!replay)return
+  racers.forEach((r,i)=>Object.assign(r,replay.saved[i]))
+  view=replay.view;replay.box.remove();replay=null
+  state='finish';skipShot=true;panel.hidden=false
+ }
+ function playFrame(dt){
+  const d=replay
+  if(d.playing)d.clock=Math.min(d.end,d.clock+dt*d.speed)
+  if(d.clock>=d.end){d.playing=false;d.play.textContent='Play'}
+  const index=Math.min(tape.length-2,Math.max(0,Math.floor((d.clock-d.first)*20)))
+  const a=tape[index],b=tape[index+1]
+  samplePose(a,b,clamp((d.clock-a.at)/(b.at-a.at),0,1))
+  d.seek.value=d.clock;d.label.textContent=clock(d.clock)+' / '+clock(d.end)
+  followX=me.x;leanCam=me.roll
+ }
+ function replayCamera(s,x){
+  const d=replay
+  if(me.fall){
+   follow(0,false,s,x);crashView(me.fall,1)
+  }else if(d.cam===1){
+   const gate=Math.floor(s/48)*48+31
+   camera.position.copy(at(gate,bend(gate)>0?-7:7,2.26))
+   camera.lookAt(at(s,x,.86))
+   camera.fov=clamp(790/camera.position.distanceTo(at(s,x)),19,portrait?68:46)
+  }else if(d.cam===3){
+   const a=pi+.94*Math.sin(.68*d.clock)
+   camera.position.copy(at(s+Math.cos(a)*5.2,x+Math.sin(a)*5.2,1.51+.57*Math.cos(a*2)))
+   camera.lookAt(at(s,x,.84));camera.fov=portrait?55:37
+  }else{
+   camera.fov=view===2?78:portrait?65:54
+   follow(0,false,s,x)
+  }
+ }
+
  function resetGrid(){
+  tape.length=sampleTick=markCount=0;marks.setDrawRange(0,0);boostBlend=0
   for(const pool of [sprays,puffs])for(const p of pool)p.life=0
   racers.forEach((r,i)=>Object.assign(r,{fall:null,falls:0,grace:0,draft:false,locked:false,gear:1,cut:0,
-   steer:0,brake:false,pedal:0,slip:0,load:.49,loss:0,request:false,boost:false,wobble:0,slide:0,
+   steer:0,throttle:0,brake:false,pedal:0,slip:0,load:.49,loss:0,request:false,wobble:0,slide:0,
+   rpm:1550,power:0,thrust:0,delivery:0,cool:0,spent:false,boostState:'Standby',assistance:0,rearSlip:0,rollRate:0,
+   contact:null,gates:0,stamp:0,splits:[],anticipate:0,look:0,settle:0,crashCause:'',rejoin:0,
    accel:0,controlLean:0,frontTravel:0,rearTravel:0,forkRate:0,shockRate:0,squat:0,
    judge:110+i*19,mistake:0,pass:0,commit:0,seed:(track+17)*131+i*41,
    s:net?0:i*5,x:net?(i-(racers.length-1)/2)*3:i%2?-2:2,v:0,dx:0,roll:0,nitro:1,boost:false,impact:0,travel:0,finished:false,prevV:0,pitch:0,dive:0,pitchRate:0,tuck:0,shift:0,stop:0}))
@@ -14298,8 +14558,39 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   rankColors=(solo?[me]:[...racers].sort((a,b)=>(a.finished||Infinity)-(b.finished||Infinity)||b.s-a.s)).map(r=>r.color)
   celebrate()
  }
+ // Trace the selected centreline and vertical profile, not the control polygon.
+ let courseCard=null
+ function plotCourse(t){
+  if(!courseCard)return
+  const ctx=courseCard
+  ctx.clearRect(0,0,300,152)
+  const route=Array.from({length:181},(_,i)=>at(i*length/180))
+  const range=key=>{
+   const values=route.map(p=>p[key]),min=Math.min(...values)
+   const span=Math.max(.1,Math.max(...values)-min)
+   return p=>(p[key]-min)/span
+  }
+  const x=range('x'),y=range('y'),z=range('z')
+  const u=p=>20+260*x(p),v=p=>11+103*z(p)
+  ctx.lineCap='round';ctx.lineJoin='round'
+  for(let i=0;i<3;i++){
+   ctx.strokeStyle=['#ff3444','#ffcc57','#65ebff'][i]
+   const pts=route.slice(i*60,i*60+61)
+   ctx.beginPath();ctx.lineWidth=4
+   pts.forEach(p=>ctx.lineTo(u(p),v(p)));ctx.stroke()
+   ctx.beginPath();ctx.lineWidth=1.8
+   pts.forEach((p,j)=>ctx.lineTo(13+(i*60+j)*274/180,147-19*y(p)));ctx.stroke()
+  }
+  const p=route[0],d=reduced?0:(t/10)%1,m=at(d*length)
+  for(let i=0;i<4;i++)for(let j=0;j<3;j++){
+   ctx.fillStyle=(i+j)%2?'#070c1e':'#fff';ctx.fillRect(u(p)+i*3-6,v(p)+j*3-6,3,3)
+  }
+  ctx.fillStyle='white';ctx.beginPath();ctx.arc(u(m),v(m),4,0,2*pi);ctx.fill()
+  ctx.fillRect(12+d*274,122,1.5,26)
+ }
+
  function show(){
-  clearKeys()
+  clearKeys();courseCard=null
   root.classList.toggle('vx-front',session.page==='home'&&state==='grid'&&!net)
   const paused=state==='pause',done=state==='finish',garage=session.page==='garage'&&!paused&&!done
   const select=session.page==='tracks'&&!paused&&!done
@@ -14383,14 +14674,14 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   }
   if(select){
    const goal=mode===1?(save.stage===10?'Career complete':track<save.stage?'Cleared':'Finish in the top two to advance'):mode===3?'Round '+(track+1)+'/10 · '+save.points[0]+' pts · P'+rank():solo?'Solo · Beat your best time':'Four riders'
-   panel.innerHTML=nav+`<div class="vx-event">${headings}<h2>${title}</h2><canvas width="300" height="152"></canvas>
+   panel.innerHTML=nav+`<div class="vx-event">${headings}<h2>${title}</h2><canvas width="900" height="456" aria-label="Track sectors and elevation"></canvas>
     <p>${goal}<br>${(length/1000).toFixed(2)} km × ${laps} · Best ${record}</p>${mode===0||solo?menuBtn('quay','Quay Circuit · 5 themes'):''}</div>
     <div class="vx-dock"><div class="vx-strip">${vxTracks.map(([name,sky,light],i)=>{
      const locked=mode===1&&i>save.stage||mode===3&&i!==save.cup
      return menuBtn('map'+i,`<svg viewBox="-40 -215 640 480" style="background:linear-gradient(115deg,${sky},${light})" aria-hidden="true"><polygon points="${vxTracks[i][7].join(' ')}" stroke="white" stroke-linejoin="round" stroke-width="26" fill="#02122b80"/></svg>${locked?'Locked · ':i<save.stage&&mode===1?'✓ ':''}${name}`,track===i?'chosen':'',locked)
     }).join('')}</div>${action('Race')}</div>`
-   const preview=panel.querySelector('canvas').getContext('2d')
-   preview.strokeStyle='white';preview.lineWidth=5;preview.stroke(route)
+   courseCard=panel.querySelector('canvas').getContext('2d')
+   courseCard.scale(3,3);plotCourse(time)
    find('.vx-strip .chosen').scrollIntoView({block:'nearest',inline:'center'})
   }else if(home){
    const glyph={
@@ -14457,7 +14748,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     ${done?`<p class="vx-earned">+${earnedXP} XP · ${speedText(peak)} ${units()} peak${bonus?' · Daily +800 CR':''}${earned.length?'<br>Unlocked · '+earned.join(' · '):''}</p>`:''}
     ${paused?options:`<small>${mode===3&&!cupRank?'P'+rank()+' · '+save.points[0]+' points':mode===1?'Career · '+save.stage+'/10 cleared':spec[0]}</small>`}
     <div class="vx-options">${action(paused?'Resume':next?'Next race':cupRank?'New cup':'Race again',next||cupRank?'next':'go')}
-    ${paused?menuBtn('restart','Restart','vx-restart'):''}${menuBtn('home','Menu')}</div>`
+    ${paused?menuBtn('restart','Restart','vx-restart'):tape.length>1?menuBtn('review','Replay'):''}${menuBtn('home','Menu')}</div>`
   }
   panel.onclick=e=>{
    const b=e.target.closest('[data-vx]');if(!b||b.disabled)return
@@ -14470,6 +14761,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     if(cmd==='rev'&&motion)reveal=0
     show();return
    }
+   if(cmd==='review')return openReplay()
    if(cmd==='online')return friends()
    if(cmd==='quay')return vxQuay()
    if(/^paint[0-5]$/.test(cmd)){
@@ -14503,8 +14795,9 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   panel.hidden=true;hud.hidden=false;last=performance.now();acc=0
  }
  function pause(){
+  if(replay){replay.playing=false;replay.play.textContent='Play';return}
   if(net){clearKeys();return}
-  if(state==='race'||state==='count'){state='pause';gain?.gain.setTargetAtTime(0,ctx.currentTime,.03);show()}
+  if(state==='race'||state==='count'){state='pause';clearKeys();gain?.gain.setTargetAtTime(0,ctx.currentTime,.03);ctx?.suspend().catch(()=>{});show()}
  }
  function cycle(){view=(view+1)%4;saveControls()}
  find('.vx-bar button').onclick=pause;find('.vx-bar button:last-child').onclick=cycle
@@ -14515,6 +14808,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  function keyEvent(e){
   if(code[e.code]){e.preventDefault();if(e.type==='keydown')keys.add(code[e.code]);else keys.delete(code[e.code])}
   if(e.type==='keydown'&&!e.repeat){
+   if(replay){if(e.code==='Escape')closeReplay();return}
    if(e.code==='KeyC')cycle()
    if(e.code==='Escape')state==='pause'?begin(true):pause()
   }
@@ -14564,10 +14858,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(!solo)leaderboard()
   const top=Math.min(best,recordLap)
   lapTime.textContent='LAP  '+clock(elapsed-lapStart)
-  fastest.textContent='BEST  '+(Number.isFinite(top)?clock(top):'–:––.––')
+  fastest.textContent=me.gates&&elapsed-me.stamp<4?'S'+((me.gates-1)%3+1)+'  '+clock(me.splits.at(-1)):'BEST  '+(Number.isFinite(top)?clock(top):'–:––.––')
   progress.style.transform='scaleX('+clamp(me.s/(length*laps),0,1)+')'
   hud.classList.toggle('vx-down',!!me.fall)
-  const message=me.fall?stages[me.fall.phase]:''
+  const message=me.fall?me.fall.stage||stages[me.fall.phase]:lap===laps&&laps>1&&elapsed-lapStart<1.8?'Final lap':''
   if(recovery.textContent!==message){
    recovery.textContent=message
    if(message&&motion)recovery.animate([{opacity:.18},{opacity:1}],{duration:170})
@@ -14600,7 +14894,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  function packFall(r){
   const f=r.fall
   if(!f)return null
-  return [f.phase,f.side,+(f.kind==='front'),...poseKeys.map(k=>Math.round((k==='offset'?f.s-r.s:f[k]||0)*1000))]
+  return [f.phase,f.side,['side','front','rear','high','slide'].indexOf(f.kind),...poseKeys.map(k=>Math.round((k==='offset'?f.s-r.s:f[k]||0)*1000))]
  }
  function unpackFall(r,row){
   if(!Array.isArray(row)||row.length!==poseKeys.length+3||!row.every(n=>Number.isSafeInteger(n)&&Math.abs(n)<=300000)||
@@ -14609,7 +14903,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   poseKeys.forEach((k,i)=>target[k]=row[i+3]/1000)
   const first=!r.fall
   if(first){
-   r.fall={...target,side:row[1],kind:row[2]?'front':'side',hard:clamp(target.speed/54,0,1)}
+   r.fall={...target,side:row[1],kind:['side','front','rear','high','slide'][row[2]]||'side',vy:0,hard:clamp(target.speed/54,0,1)}
+   releaseBody(r,r.fall,18)
    if(r===me||Math.abs(deltaS(me,r))<18)audio.impact(r===me?.88:.37,row[1]*.54)
   }
   const f=r.fall
@@ -14631,6 +14926,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   const f=r.fall,a=f.target
   f.t=Math.min(f.t+dt,a.t+.18);f.age=Math.min(f.age+dt,a.age+.18)
   for(const k of ['x','offset','y','feet','yaw','roll'])f[k]=blend(f[k],a[k],22,dt)
+  if(f.phase===0){
+   f.air=f.y>.22
+   for(let i=0;i<Math.min(12,Math.round(dt*120));i++)bodyStep(f,1/120)
+  }
   if(f.phase===3)liftPose(f)
   if(f.phase===4)f.yaw=f.roll=0
   f.s=r.s+f.offset
@@ -14658,6 +14957,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    const r=racers[i]
    r.targetS=s/100;r.targetX=x/100;r.v=v/100;r.dx=dx/100;r.targetRoll=roll/100
    r.nitro=nitro/1000;r.boost=!!boost;r.out=!!out;r.brake=!!brake
+   r.delivery=r.boost?1:0;r.boostState=r.boost?'Boost':r.nitro<1?'Charge':'Ready';r.rpm=clamp(1600+v*1.43,1550,14900)
    r.pedal=+r.brake
    const next=clamp(1+Math.floor(r.v*3.6/47),1,6)
    if(next!==r.gear&&r===me&&!r.fall)audio.shift(next>r.gear)
@@ -14770,6 +15070,15 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   for(const o of racers){
    if(o===r||o.out||o.finished)continue
    const d=deltaS(r,o),dx=o.x-r.x
+   if(o.fall){
+    for(const obstacle of [o,o.fall]){
+     const ds=deltaS(r,obstacle)
+     if(ds< -2||ds>Math.max(26,r.v*1.45)||Math.abs(lane-obstacle.x)>2.2)continue
+     const avoid=obstacle.x+(obstacle.x>0?-3.5:3.5)
+     lane=clamp(avoid,-5.3,5.3)
+     if(Math.abs(r.x-obstacle.x)<2)target=Math.min(target,Math.sqrt(Math.max(0,22*(ds-2))))
+    }
+   }
    if(d>0&&d<dist&&Math.abs(dx+(o.dx-r.dx)*.2)<(o.fall?2.35:1.68)){dist=d;front=o}
    if(d> -4&&d<12){
     if(dx>0&&dx<3.4)right++
@@ -14805,6 +15114,52 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   r.shockRate+=((rear-r.squat)*304-r.shockRate*23)*h
   r.dive+=r.forkRate*h;r.squat+=r.shockRate*h
  }
+ // SI units. Six gearbox ratios, primary reduction and chain drive.
+ const gears=[2.64,2.01,1.66,1.45,1.29,1.17]
+ const boostSpec={torque:6,threshold:8,rise:.16,decay:.13,lockout:1.35,refill:.082,capacity:2.8,maxSpeed:81}
+ function powerUnit(r,v){
+  const final=1.86*2.72,ratio=gears[r.gear-1]*final
+  const rpm=clamp(v*ratio*30/(pi*.315),1550,14900)
+  const load=r.throttle*(1-r.assistance)
+  r.rpm=blend(r.rpm,rpm+Math.max(0,1-v/16)*load*3100,16,1/120)
+  const torque=80+32*Math.exp(-((rpm-9500)**2)/19000000)-Math.max(0,rpm-12400)*.007
+  return torque*ratio*.93/(.315*(198+77))
+ }
+ function boostDrive(r,h,rate,grip){
+  const b=boostSpec,old=r.power
+  r.cool=Math.max(0,r.cool-h)
+  if(r.nitro>=.16)r.spent=false
+  const allowed=r.request&&!r.spent&&!r.cool&&!r.brake&&r.v>b.threshold&&r.v<b.maxSpeed&&r.nitro>0
+  if(allowed){
+   r.power=Math.min(1,old+h/b.rise)
+   r.nitro=Math.max(0,r.nitro-h*r.power/(b.capacity*rate))
+   r.boostState=old===0?'Ignition':r.power<1?'Spool':'Boost'
+   if(!r.nitro){r.spent=true;r.cool=b.lockout;r.boostState='Empty'}
+   if(!old&&r===me)audio.surge()
+  }else{
+   r.power=Math.max(0,old-h/b.decay)
+   if(!r.cool&&!r.power)r.nitro=Math.min(1,r.nitro+h*(r.draft?.17:b.refill))
+   r.boostState=r.cool?'Cooling':r.power?'Release':r.v<=b.threshold?'Standby':r.nitro<1?'Charge':'Ready'
+  }
+  r.delivery=r.brake||r.cool||r.v>=b.maxSpeed?0:r.power*grip
+  r.boost=!!allowed&&r.delivery>0
+ }
+ // The assist manages longitudinal force, never the player's steering.
+ // Only actual impacts can eject an assisted rider. Pro grip loss needs
+ // sustained wheel slip under power or a locked wheel, not a lean angle.
+ function traction(r,h,bot,limit,lateral){
+  const manualRisk=!net&&!bot&&settings.pro===true
+  const protect=!manualRisk&&!bot
+  const excess=clamp((lateral-.88)*1.55,0,1)
+  const approach=clamp((r.v-limit-1.6)/6,0,1)
+  r.assistance=blend(r.assistance,protect?Math.max(excess,approach):0,excess>r.assistance?14:6,h)
+  const brake=protect?Math.max(approach*.8,clamp((lateral-1.22)*.54,0,.74)):0
+  r.pedal=Math.max(r.pedal,brake)
+  r.brake=r.pedal>.05
+  const rate=bot||net?1:1+(stats[3]-75)*.015
+  boostDrive(r,h,rate,clamp(1-.77*r.assistance-.4*excess,.08,1))
+  return manualRisk||bot&&r.mistake>0
+ }
  function drive(r,h){
   const bot=!net&&r!==me,skill=skills[r.id],v=r.v
   const curvature=sample(bends,r.s),limit=sample(limits,r.s+2)
@@ -14826,16 +15181,15 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    r.throttle=action('gas')?1:pad.gas||Number(auto)
    r.request=down('boost')
    if(auto&&!down('gas')&&settings.assist!==false){
-    // Cut boost at the braking point, even if the button is still held.
-    if(v>limit*.96)r.request=false
-    const target=limit*(diff===0?.99:1.025)
+    const target=limit*(r.request?1.065:diff===0?.99:1.025)
     r.throttle=clamp((target-v)*.5+.49,0,1)
     r.pedal=Math.max(r.pedal,clamp((v-target)*.48,0,.84))
    }
   }
-  r.brake=r.pedal>.05
-  r.boost=!!r.request&&!r.brake&&r.nitro>h*.45&&v>8
-  r.nitro=clamp(r.nitro+h*(r.boost?-(bot||net?.36:.36-(stats[3]-75)*.005):r.request?0:r.draft?.17:.066),0,1)
+  if(r.rejoin>0){
+   r.rejoin=Math.max(0,r.rejoin-h)
+   r.throttle*=.19+.81*smooth(1-r.rejoin/.85);r.request=false
+  }
   // Friction ellipse, with ABS cycling on a locked wheel. Braking while
   // leaned over leaves less lateral force available for cornering.
   const mu=gripCoefficient*handling*(Math.abs(r.x)>7?.88:1)
@@ -14844,53 +15198,72 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   // Use actual steering response so short taps never demand full grip.
   const demand=Math.abs(turn+r.controlLean*Math.min(3.6,v*.14))
   const lateral=clamp(demand/(mu*9.81),0,3)
+  const risk=traction(r,h,bot,limit,lateral)
   const available=mu*9.81*Math.sqrt(1-Math.min(.92,lateral*.72)**2)
   const pedal=r.pedal*15.6*brakes
   r.locked=v>4&&pedal>available*1.08&&r.pedal>.87&&(settings.abs===false&&!net&&!bot||Math.sin(elapsed*48)>.18)
   const overload=Math.max(0,lateral-1.16)
-  const excess=clamp(overload*(.35+.23*overload)+(r.locked?.46:0),0,1)
+  // In assisted mode an overloaded tyre runs wide. Keep wheel lock
+  // distinct from the residual lateral slip after traction control.
+  const scrub=overload*(.35+.23*overload)
+  const residual=risk?scrub:.31*Math.tanh(scrub/.31)
+  const excess=clamp(residual+(r.locked?(risk?.46:.22):0),0,1)
   r.slip=blend(r.slip,excess,excess>r.slip?7:8,h)
-  const thrust=(r.throttle*Math.min(13.9,560/Math.max(20,v))*throttle*(r.cut>0?.29:1)+(r.boost?6:0))
-  const drag=(r.draft?.00151:.00208)*v*v+.47
-  const accel=(r.brake?-Math.min(pedal,available)*(r.locked?.77:1):Math.min(thrust,available+(r.boost?4:0))-(1-r.throttle)*2.55)-drag
+  const mass=198+77
+  const torque=powerUnit(r,v)*throttle
+  const thrust=(1-.9*r.assistance)*r.throttle*torque*(r.cut>0?.29:1)+r.delivery*boostSpec.torque
+  const drag=(.5*1.21*(r.draft?.686:.945)*v*v+mass*9.81*.0048)/mass
+  const driveForce=Math.min(thrust,available+4*r.delivery)
+  const accel=(r.brake?-Math.min(pedal,available)*(r.locked?.77:1):driveForce-(1-r.throttle)*2.55)-drag
+  const rear=risk?clamp((thrust-available)/8,0,1):0
+  r.rearSlip=blend(r.rearSlip,rear,rear>r.rearSlip?9:4,h)
   r.v=clamp(v+h*accel,0,81);r.accel=(r.v-v)/h
-  r.controlLean=blend(r.controlLean,r.steer,r.steer*r.controlLean<=0?18:13-6*v/81,h)
+  const sensitivity=bot||net?1:[.77,1,1.24][settings.response??1]||1
+  r.controlLean=blend(r.controlLean,r.steer,(r.steer*r.controlLean<=0?18:13-6*v/81)*sensitivity,h)
   const balance=clamp(v/12,0,1)
-  const push=clamp(turn*.072+Math.sign(turn)*r.slip*3,-9,9)
+  const push=clamp(turn*.072+Math.sign(turn)*(r.slip*3+Math.min(overload,1.25)*.42),-9,9)
   const response=(12+4*Math.sin(Math.min(1,v/75)*pi))*handling
   const side=r.controlLean*response*(1-.52*r.slip)-push+r.wobble
   // Dampen residual side travel as the steering returns to centre.
   const damping=3.35-.012*v+(1-Math.abs(r.steer))*3.7
   r.dx+=(side*balance-r.dx*damping)*h
   r.x+=r.dx*h;r.wobble*=Math.exp(-5*h)
-  const bank=-Math.atan((turn*.62+r.controlLean*11)/9.81)*balance
-  r.roll=blend(r.roll,clamp(bank,-1.02,1.02),9-3*v/81,h)
-  r.slide=blend(r.slide,r.slip*(Math.sign(turn)||Math.sign(r.dx))*.125,10,h)
+  const lateralForce=clamp(turn*.76+r.controlLean*11,-mu*10.4,mu*10.4)
+  const bank=-Math.atan(lateralForce/9.81)*balance
+  const inertia=12-4*v/81
+  r.rollRate=clamp(r.rollRate+((bank-r.roll)*inertia**2-1.92*inertia*r.rollRate)*h,-3.4,3.4)
+  r.roll+=r.rollRate*h
+  const entry=sample(bends,r.s+v*.38+3),exit=sample(bends,r.s+v*.83+5)
+  r.anticipate=blend(r.anticipate,clamp((entry*v*v*.054+r.controlLean*.43)*balance,-1,1),7,h)
+  r.look=blend(r.look,clamp(exit*v*.72+r.steer*.29,-1,1)*balance,6,h)
+  r.slide=blend(r.slide,r.slip*(Math.sign(turn)||Math.sign(r.dx))*(risk?.125:.086),10,h)
   r.s+=r.v*h/Math.max(.8,1-r.x*curvature)
   r.travel+=r.v*h
   r.frontTravel+=r.v*h*(r.locked?0:1)
-  r.rearTravel+=r.v*h*(r.locked?.18:1+(r.boost?.052:0)+.17*r.slip)
+  r.rearTravel+=r.v*h*(1+.17*r.rearSlip)
   suspension(r,h)
   r.cut=Math.max(0,r.cut-h)
-  const gear=clamp(1+Math.floor((r.v*3.6+(r.gear-1)*.3)/47),1,6)
+  const gear=r.cut? r.gear:clamp(r.gear+(r.rpm>12600?1:r.rpm<7900&&r.gear>1?-1:0),1,6)
   if(gear!==r.gear){
    if(r===me&&r.cut===0)audio.shift(gear>r.gear)
    r.cut=.087;r.gear=gear
   }
-  const unstable=r.slip>.81&&Math.abs(r.roll)>.71&&v>20
+  const unstable=risk&&v>20&&(r.rearSlip>.52||r.locked&&r.slip>.38||bot&&r.slip>.69)
   r.loss=clamp(r.loss+(unstable?1:-1.9)*h,0,1)
   if(Math.abs(r.x)>7.35){
    const sign=Math.sign(r.x),normal=Math.abs(r.dx)
    r.x=sign*7.35
-   if(!r.grace&&!r.impact&&((normal>4.2&&v>21)||(normal>2.95&&v>37)||(normal>2.72&&v>6&&v<14&&Math.abs(r.steer)>.9))){
-    fall(r,'side',-sign);return
+   if(!r.grace&&!r.impact&&((normal>4.2&&v>21)||(normal>2.95&&v>37)||(normal>2.72&&v>6&&v<14))){
+    fall(r,'side',-sign,normal*2);return
    }
    if(!r.impact&&normal>.6){
     r.v*=.83;r.impact=.55;r.wobble=-sign*8
     if(r===me){impacts++;audio.impact(.48,sign)}
    }
    r.dx=-normal*.32*sign
-  }else if(!r.grace&&r.loss>(bot&&r.mistake?.33:.46))fall(r,'slide',Math.abs(r.x)>4?-Math.sign(r.x):Math.sign(turn)||1)
+   }else if(!r.grace&&risk&&r.rearSlip>.57&&rear<.1&&r.loss>.14&&v>18){
+   fall(r,'high',-Math.sign(turn||r.controlLean||1))
+  }else if(!r.grace&&risk&&r.loss>.46)fall(r,'slide',Math.sign(turn||r.controlLean||1))
  }
  // Resolve unordered contacts once. Compare velocity along the contact
  // normal so matching speed in a pack never causes a rear-end ejection.
@@ -14910,8 +15283,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(closing<=0)return
   const hit=clamp(closing/17,0,1)
   if(front&&closing>10||!front&&closing>4.9&&Math.max(a.v,b.v)>12){
-   if(!a.fall)fall(a,front?'front':'side',-dir)
-   if(!b.fall&&(b.v>6||closing>13))fall(b,'side',dir)
+   if(!a.fall)fall(a,front?'front':'side',-dir,closing)
+   if(!b.fall&&(b.v>6||closing>13))fall(b,front?'rear':'side',dir,closing)
   }else{
    if(a===me||b===me){impacts++;if(closing>1)audio.impact(hit,dir)}
    for(const r of [a,b])if(!r.fall){
@@ -14925,27 +15298,152 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   for(const r of racers){
    if(r.out||r.finished)continue
    r.grace=Math.max(0,r.grace-dt);r.impact=Math.max(0,r.impact-dt)
+   const from=r.s
    if(r.fall)downed(r,dt)
    else drive(r,dt)
+   contactPrint(r)
+   // Only forward crossings from a physics step count. A slide across
+   // the stripe is timed, but a downed bike cannot yet finish.
+   const line=(r.gates+1)*length/3
+   if(from<line&&r.s>=line&&r.gates<laps*3){
+    const crossing=elapsed-dt*(r.s-line)/(r.s-from)
+    r.gates++;r.splits.push(crossing-r.stamp);r.stamp=crossing
+   }
    r.draft=false
   }
   for(let i=0;i<racers.length;i++)for(let j=i+1;j<racers.length;j++)contactPair(racers[i],racers[j])
-  for(const r of racers)if(!r.out&&!r.fall&&!r.finished&&r.s>=length*laps)r.finished=elapsed
+  for(const r of racers)if(!r.out&&!r.fall&&!r.finished&&r.gates===laps*3&&r.s>=length*laps)r.finished=elapsed
  }
 
  // Two bodies in the local road frame. The bike has roll and yaw inertia.
  // The rider has a separate ballistic arc, ground bounce and sliding friction.
- function fall(r,kind,side){
+ // Angular torso with four two-link chains. Solve in the local road
+ // frame, X left, Z forward. The skeleton uses these constrained endpoints
+ // as IK targets. Distances are from the suit bind pose in metres.
+ function releaseBody(r,f,impulse){
+  const high=f.kind==='high',front=f.kind==='front',rear=f.kind==='rear'
+  const speed=f.speed,severity=clamp(impulse/24,.08,1)
+  const tumble=!reduced&&(front||high)&&speed>32&&severity>.54
+  const pitch=(rear||high?-1:1)*(1.47+(tumble?pi*2:0))
+  const rag=f.rag={pitch:0,spin:(front?2.2:high?-2:.6)*severity,bank:-r.roll,rate:f.side*(1.2+severity*2.3),
+   target:pitch,face:pitch<0?-1:1,chains:[],q:new T.Quaternion(),impact:0}
+  for(const s of [-1,1])for(const arm of [false,true]){
+   const bone=r.rig.bones[(s>0?'L_':'R_')+(arm?'Hand':'Foot')]
+   const tip=arm?V(s*.307,.19,.515):V(s*.255,-.48,-.072)
+   if(r.rider.parent===r.body&&bone.goal.y>0&&bone.goal.length()<2)tip.copy(bone.goal).sub(r.rider.position)
+   const root=arm?V(s*.156,.395,.045):V(s*.111,0,0)
+   const joint=arm?V(s*.315,.13,.21):V(s*.34,-.24,.19)
+   const node=(v,kg)=>({p:v,old:v.clone().add(V(f.side*severity*.009,-f.vy*.002,-severity*.008)),w:1/kg})
+   rag.chains.push({s,arm,root,mid:node(joint,arm?2.3:7.4),end:node(tip,arm?1.6:4.3),
+    lengths:arm?[.285,.25]:[.45,.427],tip:tip.clone(),pole:joint.clone()})
+  }
+ }
+ function bodyStep(f,h){
+  const a=f.rag
+  if(!a)return
+  const airborne=f.air,spinLimit=Math.abs(a.target)>4?11:4
+  const ground=airborne?0:1
+  const duration=Math.abs(a.target)>4?1.1:.8
+  const aim=a.target*smooth(f.t/duration)
+  a.spin=clamp(a.spin+((aim-a.pitch)*136-18*a.spin)*h,-spinLimit,spinLimit)
+  a.pitch+=a.spin*h
+  const bank=airborne?f.side*(f.kind==='high'?1.18:.71):f.side*.12
+  a.rate+=((bank-a.bank)*46-(7+ground*4)*a.rate)*h
+  a.bank=clamp(a.bank+a.rate*h,-1.36,1.36)
+  a.q.setFromEuler(new T.Euler(a.pitch,0,a.bank,'YXZ'))
+  // Ground contact for the head and shoulders during inversion.
+  f.y=Math.max(f.y,.155-.74*Math.cos(a.pitch)*Math.cos(a.bank))
+  const inv=a.q.clone().invert(),tmp=V(),axis=V()
+  function length(p,q,d,w){
+   axis.subVectors(q,p)
+   axis.multiplyScalar(1-d/Math.max(.00001,axis.length()))
+   p.addScaledVector(axis,w);q.addScaledVector(axis,w-1)
+  }
+  function integrate(node,neutral,radius){
+   const {p,old}=node
+   tmp.subVectors(p,old).multiplyScalar(Math.exp(-h*(p.y<=radius-f.y+.002?16:5)))
+   old.copy(p)
+   p.add(tmp);p.y-=9.81*h*h
+   p.lerp(neutral,Math.min(.06,h*h*(airborne?96:185)))
+  }
+  for(const c of a.chains){
+   const {arm,s,mid,end,lengths:[l1,l2]}=c
+   const root=c.root.clone().applyQuaternion(a.q)
+   const goal=(arm?V(s*.39,.58,.12):V(s*.21,-.8,-.04)).applyQuaternion(a.q)
+   const hinge=(arm?V(s*.39,.34,.16):V(s*.22,-.36,.15)).applyQuaternion(a.q)
+   integrate(mid,hinge,.08);integrate(end,goal,.1)
+   for(let j=0;j<5;j++){
+    // Restrict extension and flexion, and keep the limbs on their own
+    // side of the pelvis. The pole drives the elbow/knee bend plane.
+    length(root,mid.p,l1,0)
+    length(mid.p,end.p,l2,mid.w/(mid.w+end.w))
+    const d=end.p.distanceTo(root)
+    length(root,end.p,clamp(d,arm?.19:.36,l1+l2-.009),0)
+    for(const b of [mid,end]){
+     const p=b.p.applyQuaternion(inv)
+     p.x=s*clamp(s*p.x,.085,arm?.62:.54)
+     p.y=clamp(p.y,arm?-.09:-.88,arm?.96:-.04)
+     p.applyQuaternion(a.q)
+     p.y=Math.max(p.y,(b===mid?.08:.106)-f.y)
+    }
+   }
+   c.tip.copy(end.p).applyQuaternion(inv)
+   c.pole.copy(mid.p).applyQuaternion(inv).sub(c.root)
+  }
+ }
+ function recoveryStage(f){
+  if(!f)return 'Riding'
+  if(f.phase===0)return f.air?(f.t<.09?'Destabilizing':'Separated'):f.v>1?(f.t-f.landed<.12?'Impact':'Sliding'):'Settling'
+  if(f.phase===1)return f.age<.36?'Ground recovery':f.age<.68?'Kneeling':f.age<.89?'Standing':'Locating bike'
+  if(f.phase===2)return f.run>3?'Running':'Walking'
+  if(f.phase===3)return f.age<.29?'Aligning':f.age<.49?'Gripping':f.age<1.18?'Lifting':'Stabilizing'
+  return f.age<mountDuration*.92?'Mounting':'Restarting'
+ }
+ // Walk around stationary hazards instead of cutting through the chassis.
+ // Store the route in metres so each step has the same support duration.
+ function approachPath(r,f){
+  const path=[f.origin],ds=f.homeS-f.s,dx=f.homeX-f.x
+  const obstacles=[]
+  for(const other of racers){
+   if(other.out||other.finished||other.v>1)continue
+   const s=f.s+deltaS(f,other),u=clamp(((s-f.s)*ds+(other.x-f.x)*dx)/Math.max(.001,ds*ds+dx*dx),0,1)
+   const gap=Math.hypot(f.s+u*ds-s,f.x+u*dx-other.x)
+   if(gap<(other===r?1.37:1.2)&&u>.06&&u<.96){
+    const side=other===r?f.side:Math.sign(f.x+u*dx-other.x)||f.side
+    obstacles.push({u,p:at(s-Math.sign(ds)*1.47,clamp(other.x+side*1.92,-7.05,7.05))})
+   }
+  }
+  for(const o of obstacles.sort((a,b)=>a.u-b.u))path.push(o.p)
+  path.push(f.destination)
+  f.path=path;f.run=0
+  for(let i=1;i<path.length;i++)f.run+=path[i].distanceTo(path[i-1])
+  const dir=path[1].clone().sub(path[0])
+  f.heading=Math.atan2(dir.x,dir.z)
+ }
+ function walkingPoint(f,dist){
+  const p=f.path
+  for(let i=1;i<p.length;i++){
+   const v=p[i].clone().sub(p[i-1]),len=v.length()
+   if(dist<=len||i===p.length-1)return p[i-1].clone().addScaledVector(v,clamp(dist/Math.max(.001,len),0,1))
+   dist-=len
+  }
+ }
+
+ const riseTime=f=>1.08+.26*f.hard
+ function fall(r,kind,side,impulse=18){
   if(r.fall||r.grace)return
   const front=kind==='front',speed=r.v,hard=clamp(speed/54,0,1)
   if(Math.abs(r.x)>4.9)side=-Math.sign(r.x)
   const f=r.fall={kind,side,hard,speed,t:0,phase:0,age:0,
    s:r.s-.224,x:r.x-Math.sin(r.roll)*.91,y:.91*Math.cos(r.roll),
-   v:speed*.56+(front?2:0),dx:side*(2.26+hard*3.52),vy:front?3.55:1.15+hard,
+   v:speed*.56+(front?2:0),dx:side*(2.26+hard*3.52),vy:front||kind==='high'?3.18+.023*Math.min(impulse,32):kind==='slide'?.28:1.15+hard,
    yaw:0,spin:-side*(.12+hard*.24),roll:r.roll,rate:-side*(2.8+hard*2.5),
    lean:r.roll,tuck:r.tuck||0,air:true,feet:0,run:0,heading:0,turn:0}
+  releaseBody(r,f,impulse)
+  f.stage=recoveryStage(f);r.crashCause=kind
+  r.power=r.delivery=r.thrust=0;r.boostState='Standby'
   r.v*=front?.58:.61;r.dx=side*(.35+hard*1.15)
-  r.request=r.boost=r.brake=r.locked=false;r.loss=r.cut=r.slide=r.slip=0
+  r.request=r.boost=r.brake=r.locked=false;r.loss=r.cut=r.slide=r.slip=r.throttle=0
   r.impact=.55;r.falls++;r.pedal=0
   if(r===me)impacts++
   if(r===me||Math.abs(deltaS(me,r))<18)audio.impact((.45+hard*.5)*(r===me?1:.48),side*.68)
@@ -14973,7 +15471,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   const scale=Math.min(1,length/.48),arc=.128*scale*Math.sin(pi*u)**2
   const pace=scale*smooth(Math.min(cycle,n-cycle))
   const drop=.091*(length/.64)**2*pace*(.46+.54*Math.cos(pi*u)**2)
-  return {distance,sign:i%2?1:-1,support,swing,arc,pace,drop}
+  return {distance,sign:i%2?1:-1,support,swing,arc,pace,drop,sway:Math.cos(cycle*pi)*pace,toe:.17*Math.sin(2*pi*u)*pace}
  }
  // Step toward the bike twice while it rises. Move the foot nearest the
  // machine first, then bring the outside foot alongside without crossing it.
@@ -15006,10 +15504,15 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    skidBody(r,h,11.8,7.35)
    f.vy-=9.81*h;f.y+=f.vy*h
    if(f.y<.205){
+    if(f.air){
+     f.landed=f.t
+     if(r===me)audio.ground('suit',f.side)
+    }
     f.air=false
     f.y=.205;f.vy=f.vy< -1.2?-f.vy*.21:0
    }
    skidBody(f,h,f.air?1.4:13.6,7.34)
+   bodyStep(f,h)
    f.yaw+=f.spin*h;f.spin*=Math.exp(-1.66*h)
    f.rate+=(-f.side*14-f.rate*1.8)*h
    f.roll+=f.rate*h
@@ -15022,33 +15525,46 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     f.rate=Math.abs(f.rate)>.7?-f.rate*.18:0
    }
    r.frontTravel+=r.v*h*Math.exp(-2*f.t);r.rearTravel+=r.v*h*Math.exp(-1.3*f.t)
-   if(f.t>.91+f.hard*.52&&Math.hypot(f.dx,f.v,r.v,r.dx)<.06){
+   if(f.hit&&!f.air&&Math.abs(f.rag.spin)<.32&&f.t>.91+f.hard*.52&&Math.hypot(f.dx,f.v,r.v,r.dx)<.06){
     f.homeS=r.s+vxSeat.z
     f.homeX=r.x+f.side*beside
     f.origin=at(f.s,f.x);f.destination=at(f.homeS,f.homeX)
-    const path=f.destination.clone().sub(f.origin)
-    f.run=path.length();f.heading=Math.atan2(path.x,path.z)
+    approachPath(r,f)
     f.fromS=f.s;f.fromX=f.x;f.angle=f.yaw
-    f.stride=stepCount(f.run)*.235
+    f.stride=stepCount(f.run)*(f.run>3?.232:.29)
     next()
    }
   }else if(f.phase===1){
-   if(f.age>=.63+.22*f.hard)next()
+   if(f.age>=riseTime(f))next()
   }else if(f.phase===2){
+   const step=Math.floor(stepCount(f.run)*f.age/f.stride)
+   if(step!==f.contact&&r===me)audio.ground('step',step%2?1:-1)
+   f.contact=step
    f.feet=returnGait(f).distance
+   if(f.path.length>2){
+    const dir=walkingPoint(f,f.feet+.37).sub(walkingPoint(f,f.feet-.13))
+    const yaw=Math.atan2(dir.x,dir.z)-f.heading
+    f.heading+=clamp(Math.atan2(Math.sin(yaw),Math.cos(yaw)),-5*h,5*h)
+   }
    const progress=f.run?f.feet/f.run:1
    f.s=T.MathUtils.lerp(f.fromS,f.homeS,progress)
    f.x=T.MathUtils.lerp(f.fromX,f.homeX,progress)
    if(f.age>=f.stride)next()
   }else if(f.phase===3){
    liftPose(f)
+   if(f.age>=.48&&!f.lifting){f.lifting=true;if(r===me)audio.ground('lift',f.side)}
    if(f.age>=liftDuration)next()
+  }else if(f.age>=mountDuration*.92&&!f.ignition){
+   f.ignition=true
+   if(r===me)audio.ground('restart',f.side)
   }else if(f.age>=mountDuration){
    r.fall=null;r.v=r.dx=r.roll=r.wobble=r.pitch=r.pitchRate=r.shockRate=r.forkRate=0
    r.dive=r.squat=-vxSeat.sag
-   r.gear=1;r.grace=1.36;r.tuck=r.shift=r.stop=r.controlLean=0
+   r.gear=1;r.grace=1.36;r.rejoin=.85;r.rpm=1550
+   r.tuck=r.shift=r.stop=r.controlLean=r.rollRate=r.rearSlip=r.assistance=r.anticipate=r.look=0
    if(r===me){followX=r.x;leanCam=0}
   }
+  f.stage=recoveryStage(f)
  }
  function riderVisual(r){
   const f=r.fall,{rider,runner,body,lean,rig}=r
@@ -15068,14 +15584,13 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   lean.rotation.set(0,0,f.roll)
   lean.position.y=.135*Math.pow(Math.abs(Math.sin(f.roll)),3)
   body.position.y=-vxSeat.sag;body.rotation.x=0
-  const stand=phase===0?0:phase===1?smooth(age/(.63+.22*f.hard)):1
+  const stand=phase===0?0:phase===1?smooth(age/riseTime(f)):1
   const release=smooth(t/.21)
-  const drift=phase===0?Math.min(1,t/.81):1
-  const spin=front&&f.speed>23?2*pi*smooth(t/.92):0
-  const tilt=(1-stand)*(1.48*drift+(reduced?0:spin))
-  const bank=front?0:-side*(1-stand)*((1.08+f.hard*.81)*Math.sin(pi*drift))
+  const rag=f.rag
+  const tilt=phase===0?rag.pitch:rag.face*1.47*(1-stand)
+  const bank=rag.bank*(1-stand)
   rider.rotation.order='YXZ'
-  rider.rotation.set(tilt,side*(1-stand)*Math.sin(drift*pi)*.47,bank-f.lean*(1-release))
+  rider.rotation.set(tilt,0,bank)
   runner.rotation.order='YXZ'
   if(phase===4){
    // Use the same frame as the sprung body, including track gradient.
@@ -15093,13 +15608,15 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    // Lower the hips over an extended support leg instead of pulling
    // that boot off the road when the leg reaches full extension.
    const drop=gait?.drop??(gait?.spread||0)**2
-   const height=T.MathUtils.lerp(f.y,.966-drop-.243*reach-.032*ready,stand)+.19*Math.sin(pi*stand)
+   const rise=phase===1&&rag.face<0?smooth((stand-.16)/.84):stand
+   const height=T.MathUtils.lerp(f.y,.966-drop-.243*reach-.032*ready,rise)+.075*Math.sin(pi*rise)
    const turn=phase===1?smooth(stand):phase===2?1:gait?.turn||0
    runner.rotation.y=yaw+angle*turn
    runner.rotation.x=-Math.atan2(dir.y,Math.hypot(dir.x,dir.z))
    runner.position.copy(at(f.s,f.x))
    if(phase===2&&f.origin){
-    runner.position.lerpVectors(f.origin,f.destination,f.run?gait.distance/f.run:1)
+    if(f.path)runner.position.copy(walkingPoint(f,gait.distance))
+    else runner.position.lerpVectors(f.origin,f.destination,f.run?gait.distance/f.run:1)
    }else if(lifting){
     runner.rotation.x=-r.bike.rotation.x
     const aligned=new T.Euler(-runner.rotation.x,roadYaw,0,'YXZ')
@@ -15117,7 +15634,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
      bar:target(V(side*.31,1.148,.26).lerp(V(-side*.307,1.148,.26),transfer))
     }
    }
-   rig.recover({stand,gait,grip,reach,ready,height,side,release,t,phase,tuck:f.tuck})
+   rig.recover({stand,gait,grip,reach,ready,height,side,release,t,phase,tuck:f.tuck,rag,tilt})
   }
   r.reflection.visible=false
   r.tail.material.opacity=.15
@@ -15128,13 +15645,13 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   r.patch.visible=runner.visible
  }
  function crashView(f,dt){
-  const t=f.t,focus=at((me.s+f.s)*.5,(me.x+f.x)*.5,.56)
+  const t=f.t,focus=at((me.s+f.s)*.5,(me.x+f.x)*.5,.56+.52*Math.max(0,f.y-.45))
   if(f.phase>=3)focus.lerp(at(me.s,me.x,.86),smooth(f.age/.3+f.phase-3))
   const sep=Math.hypot(me.x-f.x,me.s-f.s)
   const side=f.side
   const reveal=reduced?0:Math.sin(Math.min(pi,t*.76))
   const lane=clamp((me.x+f.x)*.5+side*(1.28*reveal),-6.8,6.8)
-  const distance=3.27+Math.min(6,sep*.35)+(portrait?1.03+1.57*Math.abs(me.x-f.x):.13)
+  const distance=3.27+1.26*Math.max(0,f.y-.46)+Math.min(6,sep*.35)+(portrait?1.03+1.57*Math.abs(me.x-f.x):.13)
   const eye=at(Math.min(me.s,f.s)-distance,lane,1.46+reveal*1.27+.28*sep)
   const alpha=1-Math.exp(-dt*11)
   // Catch up along the road even at high speed without an abrupt camera cut.
@@ -15164,6 +15681,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   if(state!=='race')return
   elapsed+=dt
   advancePack(dt)
+  sampleRace()
   peak=Math.max(peak,me.v)
   if(solo&&me.s>=trace.length/3*5)trace.push(Math.round(elapsed*1000),Math.round(me.x*100),Math.round(me.roll*100))
   if(net){
@@ -15171,10 +15689,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    return
   }
   place=1+racers.filter(r=>r!==me&&(r.finished&&r.finished<elapsed||r.s>me.s)).length
-  if(!me.fall&&me.s>=lap*length){
+  if(!me.fall&&me.gates>=lap*3&&me.s>=lap*length){
    best=Math.min(best,elapsed-lapStart);lapStart=elapsed
    if(lap<laps){lap++;beep(780)}
    else{
+    if(tape.at(-1)?.at!==elapsed)tape.push(snapshot())
     state='finish'
     reward()
     appResult({score:solo?Math.round(1000000/elapsed):4-place,won:solo?newBest:place===1,ms:Math.round(elapsed*1000),diff})
@@ -15182,7 +15701,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    }
   }
  }
- const speedUnit=find('.vx-meter small'),gasButton=find('[data-key=gas]')
+ const speedUnit=find('.vx-meter small'),gasButton=find('[data-key=gas]'),boostButton=find('[data-key=boost]')
  map.scale(2,2)
  const route=new Path2D()
  const point=p=>[150+(p.x-265)*.45,75+(p.z-30)*.31]
@@ -15197,7 +15716,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   hud.classList.toggle('vx-cockpit',view===2)
   gasButton.classList.toggle('vx-hold',!auto&&!net&&state==='race'&&me.v<1&&!down('gas'))
   if(solo)drawTrace()
-  fuel.style.transform='scaleX('+me.nitro+')';rpm.style.transform='scaleX('+(me.fall?.06:clamp((.24+(km-(g-1)*47)/62)*(me.cut>0?.77:1),.12,1))+')'
+  if(boostButton.dataset.stage!==me.boostState)boostButton.dataset.stage=me.boostState
+  if(boostButton.dataset.live!==String(me.boost))boostButton.dataset.live=String(me.boost)
+  fuel.style.transform='scaleX('+me.nitro+')'
+  rpm.style.transform='scaleX('+(me.fall?.06:clamp(me.rpm/13500,.12,1))+')'
   bar.textContent=(solo?'TIME TRIAL':place+'/'+racers.length+'   LAP '+lap+'/'+laps)+'   '+clock(elapsed)
   hud.classList.toggle('vx-launch',state==='count'&&motion&&!skipShot&&count>.65)
   const label=net&&!gridReady?'SYNC':state==='count'?count>3?'READY':String(Math.ceil(count)):elapsed<.65&&!me.fall?'GO':''
@@ -15213,7 +15735,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    for(let i=racers.length-1;i>=0;i--){if(racers[i].out)continue;map.fillStyle=net?'#'+racers[i].color.toString(16).padStart(6,'0'):i?'white':'#ff6900';map.beginPath();map.arc(...point(at(racers[i].s)),racers[i]===me?9:5,0,2*pi);map.fill()}
   }
   if(motor){
-   const rpm=state==='count'?48+133*Math.sin(count*3)**4+14*Math.cos(count*7):me.fall?38:(45+km*.41+(km-(g-1)*47)*1.4+boostBlend*33)*(me.cut>0?.66:1)
+   const rpm=state==='count'?48+133*Math.sin(count*3)**4+14*Math.cos(count*7):me.fall?38:(me.rpm/33+boostBlend*23)*(me.cut>0?.66:1)
    if(!net?.held())audio.tyres(me.fall?.phase===0?.72:me.slip,me.pedal,me.v)
    motor.frequency.setTargetAtTime(rpm,ctx.currentTime,.045);motor.sub.setTargetAtTime(rpm,ctx.currentTime,.075)
   }
@@ -15262,24 +15784,25 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    if(buttons&2&&state==='race')cycle()
   }
   if(net&&state!=='finish')roomFrame(dt,now)
-  if(state!=='pause')time+=dt
+  if(state!=='pause'&&(!replay||replay.playing))time+=dt*(replay?.speed||1)
   pace(dt)
   acc+=dt
   while(acc>=1/120){tick(1/120);acc-=1/120}
+  if(replay)playFrame(dt)
   const racing=state==='race'||state==='count'
   const orbit=state==='finish'&&motion&&!skipShot&&time-finishTime<parade
   panel.classList.toggle('vx-orbit',orbit)
   if(orbit)panel.style.setProperty('--reveal',smooth((time-finishTime)/.42))
   if(ceremony)ceremony.visible=state==='finish'&&!orbit
   skip.hidden=!motion||skipShot||!(orbit||state==='count')
-  cockpit.visible=!me.fall&&view===2&&(state==='race'||state==='pause'||state==='count'&&(!motion||skipShot||count<.5))
+  cockpit.visible=!me.fall&&view===2&&(!!replay||state==='race'||state==='pause'||state==='count'&&(!motion||skipShot||count<.5))
   mirrorFeed.value=cockpit.visible?1:0
   if(net&&racing)peak=Math.max(peak,me.v)
   const showcase=state==='grid'&&session.page==='home'&&!net
   const rev=showcase&&sound&&time-revAt<2.32
   const ignition=workshop.visible&&time-started<3
   if(gain){
-   gain.gain.setTargetAtTime(sound&&(racing||ignition||orbit||rev)&&!net?.held()?(orbit?.036:state==='count'?.095:.082):0,ctx.currentTime,.06)
+   gain.gain.setTargetAtTime(sound&&(racing||ignition||orbit||rev)&&!net?.held()?(orbit?.036:state==='count'?.095:me.fall?0:.049+.032*me.throttle+.031*me.delivery):0,ctx.currentTime,.06)
    if(orbit)motor.frequency.setTargetAtTime(120-24*(time-finishTime),ctx.currentTime,.14)
    if(rev){
     const t=time-revAt
@@ -15291,6 +15814,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    wind.gain.setTargetAtTime(sound&&racing?Math.pow(me.v/80,2)*.092:0,ctx.currentTime,.1)
   }
   if((!racing||net?.held())&&ctx)audio.tyres(0,0,0)
+  if(ctx)for(const r of racers)if(r!==me){
+   const gap=deltaS(me,r),dx=r.x-me.x
+   const audible=racing&&!net?.held()&&!r.out&&!r.fall&&!r.finished
+   audio.rival(r.id,audible?Math.hypot(gap,dx):Infinity,dx,Math.sign(gap)*(me.v-r.v),r.rpm,r.throttle)
+  }
   if(state==='race'&&place<previousPlace&&elapsed>.4)passPulse=1
   previousPlace=place;passPulse*=Math.exp(-dt*3.8)
   shake=blend(shake,Math.max(0,me.impact||0)*2,15,dt)
@@ -15299,32 +15827,40 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   const partial=state==='race'&&!net?.seat&&!net?.held()?acc:0
   for(const r of racers){
    const {bike,rider,wheels,jets}=r
-   const s=r.s+r.v*partial,x=r.x+r.dx*partial
-   if(r!==me&&(workshop.visible||state==='grid'||r.out||r.finished&&!net||Math.abs(wrap(s-me.s+length/2)-length/2)>245)){
+   const end=orbit?time-finishTime:0
+   const extra=orbit?rollout(end):r.v*partial
+   const s=r.s+extra,x=r.x+r.dx*partial
+   if(orbit?r!==victor:r!==me&&(workshop.visible||state==='grid'||r.out||r.finished&&!net||Math.abs(wrap(s-me.s+length/2)-length/2)>245)){
     bike.visible=r.runner.visible=r.patch.visible=false;continue
    }
-   bike.position.copy(at(s+(orbit?(time-finishTime)*4:0),x))
+   bike.position.copy(at(s,x))
    const dir=at(s+2,x).sub(at(s-2,x))
    bike.rotation.order='YXZ'
    bike.rotation.y=Math.atan2(-dir.x,-dir.z)-r.dx*.012
    bike.rotation.x=Math.atan2(dir.y,Math.hypot(dir.x,dir.z))
-   const braking=r.brake||r===me&&down('brake')
+   const braking=r.brake||r===me&&racing&&down('brake')
    r.patch.visible=false;r.reflection.visible=true
    if(!r.fall)riderVisual(r)
    bike.rotation.y+=r.slide
    rider.visible=workshop.visible?session.tab==='Rider':state!=='grid'&&!(r===me&&cockpit.visible)
-   const end=orbit?time-finishTime:0
-   if(!r.fall)r.pose(r,time,state==='pause'?0:dt,braking,r===me&&place===1?smooth(end*1.4):0)
-   r.cast?.(r.lean,Math.abs(wrap(s-me.s+length/2)-length/2)<75,!r.fall&&(rider.visible||cockpit.visible))
-   const extra=orbit?end*4:r.v*partial
+   const celebrate=orbit&&Math.abs(r.roll)<.2&&(!solo||newBest)?smooth(end*1.2)*smooth((19-r.v+9*end)/8):0
+   if(!r.fall)r.pose(r,replay?.clock??time,state==='pause'||replay?0:dt,braking,celebrate,end)
+   r.cast?.(r.lean,orbit||Math.abs(wrap(s-me.s+length/2)-length/2)<75,!r.fall&&(rider.visible||cockpit.visible))
    wheels[0].rotation.x=(r.frontTravel+extra)/.3066;wheels[1].rotation.x=(r.rearTravel+extra)/.315
    r.lamp.visible=!workshop.visible||ignition
    r.lamp.material.opacity=ignition?.71:night?.29:.12
-   r.thrust=blend(r.thrust||0,r.boost?1:0,20,dt)
-   for(const {jet,light,k} of jets){
-    jet.visible=light.visible=r.thrust>.03
-    jet.scale.z=r.thrust*(.46+(reduced?0:.052*Math.sin(time*24+r.id+k)))
-    light.material.opacity=r.thrust*.88
+   const firing=(replay||state==='race')&&!net?.held()&&!r.fall&&!r.finished
+   r.thrust=firing?blend(r.thrust||0,r.delivery,26,dt):0
+   for(const {jet,light,k,radius} of jets){
+    jet.visible=light.visible=r.thrust>.025
+    if(!jet.visible)continue
+    const phase=reduced?k:(replay?.clock??time)*28+k
+    const intensity=r.thrust*(.71+.17*r.rpm/14900+.12*(r.throttle||0))
+    const width=radius*(.6+.4*intensity)
+    jet.material.uniforms.phase.value=phase
+    jet.material.uniforms.flow.value=clamp(r.dx*.086,-.44,.44)
+    jet.scale.set(width,width,intensity*(.42+(reduced?0:.031*Math.sin(phase*.72)+.017*Math.sin(phase))))
+    light.material.opacity=intensity*(reduced?.32:.67)
    }
    r.tail.material.opacity=braking?.91:night?.69:.32
    r.tail.scale.set(braking?.98:.68,braking?.47:.31,1)
@@ -15345,8 +15881,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    return
   }
   if(opening){opening.boot.remove();opening=null}
-  const s=me.s+me.v*partial,x=me.x+me.dx*partial
-  boostBlend+=((me.boost?1:0)-boostBlend)*(1-Math.exp(-dt*6))
+  const s=orbit?victor.s+rollout(time-finishTime):me.s+me.v*partial,x=me.x+me.dx*partial
+  boostBlend+=((racing?me.delivery:0)-boostBlend)*(1-Math.exp(-dt*6))
   if(night&&!reduced&&!workshop.visible){
    // Broad transitions below street lamps, fixed to distance along the road.
    const lights=.5+.5*Math.cos(s*pi*.1)
@@ -15356,11 +15892,14 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   liveCity(s)
   breeze.value=reduced?0:time;for(const move of animated)move(breeze.value)
   stands.visible=!workshop.visible&&(wrap(s)<61||wrap(s)>length-175||state==='finish')
+  tracks.visible=markCount>0&&(racing||state==='pause')
   particles(dt,racing)
-  if(orbit)finishOrbit(time-finishTime)
+  if(replay)replayCamera(s,x)
+  else if(orbit)finishOrbit(time-finishTime)
   else if(state==='finish')podium()
   else if(workshop.visible){inspect(dt)
   }else if(state==='grid'&&session.page==='tracks'){
+   if(!reduced&&courseCard&&time>=nextMap){plotCourse(time);nextMap=time+.05}
    const fly=length*.13+(reduced?0:time*12)
    camera.fov=63;camera.position.copy(at(fly,3,16));camera.lookAt(at(fly+42,-5,1))
   }else if(racing||state==='pause'){
@@ -15385,6 +15924,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    rainPos.needsUpdate=true
   }
   camera.updateProjectionMatrix();renderWorld(racing)
+  if(state==='count')for(const {jet,light} of me.jets)jet.visible=light.visible=false
   if(!solo&&racing)for(const r of racers){
    if(!r.tag)continue
    const p=r.bike.position.clone().add(V(0,1.94,0)).project(camera)

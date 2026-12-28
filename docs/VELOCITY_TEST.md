@@ -1,5 +1,83 @@
 # Moto Apex on TEST
 
+## Assisted handling, recovery and replay build
+
+This is a TEST candidate for the main Moto Apex game. The game still uses the Velocity X URL and saves. Open it from [the TEST catalogue](https://gameweplay.com/test/) for sound on the initial tap. A [direct link](https://gameweplay.com/test/#velocity-x) may require tapping for sound. The separate Quay Circuit remains available.
+
+### What changed
+
+The earlier build could lose grip from steering alone, used one dominant fall pose and switched its exhaust effect on immediately. The race loop now computes drive torque, gear changes, steering response and contact forces at 120 Hz. The existing Three.js scene and skinned models stay in the single web entry point. There is no extra runtime download or native game code.
+
+- Assisted grip is the default. Throttle reduction, brake intervention, speed-sensitive steering, capped roll rate and a wider line manage overload. Actual barrier strikes and closing-speed contacts can still cause a fall. Pro is a separate local setting for wheelspin, lock and abrupt traction recovery. Private rooms use Assisted.
+- The road frame constrains two separate moving bodies after an impact. Angular springs drive the torso. Four damped two-link chains and ground constraints guide elbows, wrists, knees and ankles. An impulse and impact direction select motion. The lift waits for a grounded, settled rider and motorcycle.
+- The local race stores up to six minutes at 20 samples per second. Replay interpolates actual values, including crash endpoints. It does not run collisions, score the race again or write rewards. The final state and camera return on exit. Private rooms do not retain replay data.
+- Three forward crossings per lap validate distance. The HUD displays sector splits and the last lap. The actual leading competitor supplies the finish camera, bib, suit and podium. The short runout integrates braking and wheel travel outside the scored time.
+- The code is in [web/index.html](../web/index.html). Tests are in [velocity-browser](../tests/web/velocity-browser.test.cjs), [velocity-room](../tests/web/velocity-room.test.cjs) and [velocity-handling](../tests/web/velocity-handling.test.cjs). The room finish fixture now supplies the eight preceding sector crossings.
+
+### Assets and scope
+
+| Target | Delivered on this route | Remaining |
+| --- | --- | --- |
+| Five distinct motorcycles | One adapted V4 Street chassis, a lower-detail grid version, 12 tuning setups and one right-side exhaust | Four distinct models and other outlet layouts need compatible licensed artwork and individual fit tests |
+| Six liveries per bike | Six paint finishes plus trim, stripes, rim and pipe finishes | Six bespoke full graphics sets per chassis are still open |
+| Multiple riders | One skinned rider, four profiles, four suit designs, race numbers, helmet stripe and colour options | Separate bodies, size retargeting, helmet internals, operable visors, finger articulation and independent equipment meshes are outstanding |
+| Five environments | Ten courses in five scenery families, with different heights and surface settings | Shared props, tree cards and lighting are visible. Independent photoreal environments and arbitrary weather selection remain open |
+| Production motion and sound | Authored skeletal poses, analytic IK, physically driven secondary movement, procedural Web Audio and the bundled crowd | No dedicated motion capture or recorded multichannel motorcycle engine library was integrated |
+
+[Asset manifest and attribution](../web/vx-quay-credits.txt) lists sources and modifications. The CC BY 4.0 mechanical meshes by Jamie Hamel-Smith and GameWePlay bodywork are packed in `vx-quay-frame.js` and `vx-quay-drive.js`. Peter_D's CC BY 4.0 rider is in `vx-quay-suit.js`. The existing Poly Haven lighting and road maps are CC0. The in-house forest atlas and panorama remain in `vx-forest.webp` and `vx-horizon.webp`. The changes introduce no third-party assets or new dependencies.
+
+### Motion and acceptance matrix
+
+All motorcycle rows use the same V4 and all human rows use the same skeleton. Times are simulation seconds unless noted. “Sampled” means selected poses or runs, without exhaustive collision validation.
+
+| Screen or state | Trigger, transition, contacts and sound | Evidence and limits |
+| --- | --- | --- |
+| Boot and home | Tile tap, starter and dial, eight decoded assets, reveal and orbit. Browser sound unlock on direct entry | Chrome recording and intro checks. A cached pack can skip the counter |
+| Garage, paint, tuning and rider | Six materials, profile and kit on the real rig. Drag orbit. Ignition on the Rider tab previews the 1.48 s mount | Saved build, colour, rider and ignition checked. No separate helmet-fitting clip |
+| Circuit selection | Three sector colours, height trace, start marker and 10 s dot loop from the selected curve. Reduced motion holds the marker | Ten lap runs and preview navigation. No weather editor |
+| Grid and launch | 4.2 s local shot includes a peg-supported swing, engine pulses and final three timed tones. Skip changes camera only | Captured. Network grid stays at 3 s. Pit walk, grid personnel and visor close are outstanding |
+| Riding and cameras | Speed, load, braking, gear cut, anticipation and roll blend spine, knee, shoulder and gaze. Peg and bar IK. RPM, wind, shifts, passing engine pan and contact marks | Chase, close, cockpit and helmet tested in a browser. Gamepad input simulated. No physical tilt or haptics test |
+| AI and traffic | Independent planning, braking, passing and avoidance of the rider and chassis using the same stepping loop | Pass and contact tests. Stationary obstacles get a detour, moving crowds have no general path planner |
+| Assisted sharp turns | Balance at low speed and progressive steering with a 3.4 rad/s roll rate cap. Braking and throttle vary with demand | 1,440 simulated reversal cases passed. Peak slip proxy 0.3084 with the final assisted tuning. No steering falls |
+| Boost | Above 8 m/s, 0.16 s rise, 0.13 s release, 2.8 s nominal energy at stock rate, 1.35 s depletion lock and minimum refill. RPM, tuck, field of view, HUD, surge sound and socket shader share delivery | Six finishes × four camera settings checked for socket alignment, ignition and brake extinction. Up to three simultaneous visible flames sampled. Other exhaust layouts unavailable |
+| Separation, impact and slide | Impact, side, speed and tyre state select front, rear, side, low-side or high-side. Gravity, damping, separate rolling and sliding, ground thud, scrape and sparks | Actual barrier and two-bike contacts tested. Five controlled fall entries recorded at half speed. The solver uses assisted orientation and partial body dynamics. Full rigid-body ragdoll remains open |
+| Recovery and approach | Front or back rise in 1.08–1.34 s after settling. Palms, staggered knees and alternating support targets lead into a walk or run. Step sounds follow contact changes | Sampled on slopes and both sides. Support foot travel checked. No unique side-rest clip. Palms, boots and elbows still need exhaustive contact review |
+| Lift, mount and rejoin | 1.42 s alignment and lift uses moving tank and bar anchors. Opposite leg clears tail in 1.48 s. Restart at 92% then throttle ramps over 0.85 s | Leg scan sampled 27 seated poses and 18 approaches with 6,048 total poses, no flagged intersections on the tested mesh. No guarantee for future models or arbitrary multi-bike piles |
+| Pause, restart and reconnect | Local pause suspends the audio context and clock. Retry resets sectors, tape, particles and boost. Guest motion uses host snapshots | Pause mid-fall, rematch and reconnect checked with the in-memory transport. Physical network disruption testing is outstanding |
+| Finish, podium and results | 2.72 s winner runout, then trophy grip IK, suit, bib, confetti and result sound. Skip permitted | Recorded a complete three-lap win in 159.32 s. Short runout only. No full cooldown lap, podium walk, helmet removal or complete DNF presentation |
+| Replay | Result button, four cameras, drag timeline, 1×, 0.5× and 0.25×, return to results | Browser checked camera transforms, scrub, pause and saved progress. Silent playback. Particles and tyre marks are excluded |
+
+### Reproduction and measurements
+
+Run `node tests/web/velocity-handling.test.cjs` with Playwright and Chromium. Set `MOTO_APEX_CSV` to a local output path for the steering data. The test injects a clock in memory and runs each track at 6, 28 and 56 m/s with both initial directions, six alternating full-lock holds of 45 ticks, a brake interval and boost on or off. Each of the 12 stock setups is exercised on all ten tracks. The full time-trial lap uses the first setup and scripted controls. It completed with all three sectors and no falls on each circuit.
+
+| Circuit | Family | Timed lap |
+| --- | --- | ---: |
+| Neon Metropolis | City | 56.17 s |
+| Alpine Rush | Alpine | 47.12 s |
+| Coastal Paradise | Coast | 45.46 s |
+| Desert Storm | Canyon | 45.39 s |
+| Sakura Nights | Blossom | 54.15 s |
+| Pacific Sunset | Coast | 52.88 s |
+| Polar Ridge | Alpine | 53.16 s |
+| Ember Pass | Canyon | 54.60 s |
+| Skyline GP | City | 53.48 s |
+| Midnight Circuit | City | 66.12 s |
+
+Local Apple M5 Mac, 16 GB memory, 430 × 932 touch emulation at 3×, Auto, Skyline GP. The 12.7 s runs include the grid, launch and boost. These are callback intervals, with no physical phone, battery or thermal measurements.
+
+| Browser | Output | Average | p95 / maximum interval | Median / peak calls | Median / peak triangles |
+| --- | --- | ---: | --- | --- | --- |
+| Chrome before | 1290 × 2796 | 60.0 fps | 16.8 / 16.8 ms | 169 / 206 | 640,605 / 703,929 |
+| Chrome after | 1290 × 2796 | 60.0 fps | 16.8 / 16.8 ms | 116 / 210 | 513,165 / 704,997 |
+| WebKit after | 1290 × 2796 | 59.8 fps | 18 / 33 ms | 116 / 210 | 513,165 / 704,997 |
+
+The two drives used different inputs. Counts vary with visibility and cannot establish a speedup. Chrome reported a peak JS heap of about 71 MB. Both engines reported up to 121 geometries and 57 textures. GPU memory was not measured. WebKit's earlier 116 ms outlier was absent on the repeat with the exhaust material primed during countdown. Ultra uses an 8.29 megapixel ceiling subject to display density and load. The measured phone-sized buffer is below 4K.
+
+The review files are local and excluded from the site and offline app. `Moto-Apex-Full-Race.mp4` covers the catalogue, showroom, grid, passing, three uninterrupted laps, podium and replay. `Moto-Apex-Handling.mp4` includes the actual exhaust, barrier, return and restart. `Moto-Apex-Recovery-05x.mp4` shows the five isolated simulation entries without audio. The earlier normal-speed captures predate the final slip, sound, framing and shader warm-up refinements. Physical iPhone, Android WebView, long-session memory, external human QA, real multiplayer latency and full 4K playback remain unverified. These are open acceptance items before a production decision.
+
+## Earlier build notes
+
 ## Opening and garage
 
 **TEST only.** Open [Moto Apex](https://gameweplay.com/test/#velocity-x). The catalogue also accepts searches for “bike”, “motorcycle” and “Velocity X”. Bookmarks, saved progress and online rooms keep the original identifiers. LIVE needs separate owner approval.

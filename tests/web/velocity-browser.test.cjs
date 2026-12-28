@@ -16,7 +16,7 @@ const root=path.resolve(__dirname,'../../web')
    const body=fs.readFileSync(file,'utf8')
     .replaceAll('raf=requestAnimationFrame(frame)','window.drawRace=()=>frame(last+16)')
     .replace("if(!ctx||!enabled())return","if(!ctx||!enabled())return;(window.cues??=[]).push([type,from,to]);if(from===3400)window.cranked=true")
-    .replace('const route=new Path2D()',`window.cues=[];window.race={begin,pace,drive,limits,scene,at,nodes,get reveal(){return reveal},get motor(){return audio.ctx?.state},get quality(){return quality},get ghost(){return ghost?.bike.visible},get cockpit(){return cockpit.visible},get podium(){return ceremony?.visible},get model(){return model},get stats(){return stats},bend,keys,track,length,get me(){return me},racers,step(n){while(n-->0)tick(1/120)},get status(){return state},get lap(){return lap},get view(){return view},get disposed(){return disposed}};const route=new Path2D()`)
+    .replace('const route=new Path2D()',`window.cues=[];window.race={begin,pace,drive,limits,get replay(){return replay},get winner(){return victor},get shots(){return tape.length},get camera(){return camera},boostDrive,settings,fall,scene,at,nodes,get reveal(){return reveal},get motor(){return audio.ctx?.state},get quality(){return quality},get ghost(){return ghost?.bike.visible},get cockpit(){return cockpit.visible},get podium(){return ceremony?.visible},get model(){return model},get stats(){return stats},bend,keys,track,length,get me(){return me},racers,step(n){while(n-->0)tick(1/120)},get status(){return state},get lap(){return lap},get view(){return view},get disposed(){return disposed}};const route=new Path2D()`)
    return route.fulfill({body,contentType:'text/html'})
   })
   await page.goto('http://game.test/#velocity-x')
@@ -95,6 +95,28 @@ const root=path.resolve(__dirname,'../../web')
   await page.locator('.vx-skip').tap()
   await page.evaluate(()=>drawRace())
   assert.equal(await page.evaluate(()=>race.podium),true)
+  const beforeReplay=await profile()
+  assert.ok(await page.evaluate(()=>race.me.gates===9&&race.me.splits.every(t=>t>0)&&race.shots>1200))
+  await tap('review')
+  const transport=page.locator('.vx-replay button')
+  await transport.nth(0).tap()
+  await transport.nth(1).tap()
+  for(let i=0;i<4;i++){
+   await page.getByLabel('Race timeline').evaluate((slider,part)=>{
+    slider.value=slider.max*part;slider.dispatchEvent(new Event('input'))
+   },(i+1)/6)
+   assert.ok(await page.evaluate(i=>{
+    drawRace()
+    const s=race.me.s
+    race.step(100);drawRace()
+    return race.status==='replay'&&race.replay.cam===i&&!race.replay.playing&&race.replay.speed===.5&&s===race.me.s&&s>0&&
+     race.camera.position.toArray().every(Number.isFinite)&&race.cockpit===(i===2)
+   },i))
+   await transport.nth(2).tap()
+  }
+  await transport.nth(3).tap()
+  assert.deepEqual(await profile(),beforeReplay)
+  assert.ok(await page.evaluate(()=>race.status==='finish'&&!race.replay&&race.me.gates===9))
   assert.ok(await exit.isHidden())
   await page.evaluate(()=>localStorage.setItem('gameweplay.velocity.v1',JSON.stringify({
    model:0,cash:2350,stage:4,owned:[0,2],points:[0,0,0,0],best:{},cup:1,
@@ -236,9 +258,7 @@ const root=path.resolve(__dirname,'../../web')
   const daily=async()=>{
    await tap('go')
    await page.evaluate(()=>{
-    race.step(500)
-    race.me.s=race.length*3
-    race.step(6)
+    race.step(60000)
     drawRace()
    })
   }
@@ -343,7 +363,7 @@ const root=path.resolve(__dirname,'../../web')
    race.step(2);drawRace()
   })
   assert.equal(await page.locator('.vx-hud .vx-order div').count(),4)
-  assert.ok(await page.evaluate(()=>race.me.fall?.kind==='front'&&race.racers[1].fall?.kind==='side'))
+  assert.ok(await page.evaluate(()=>race.me.fall?.kind==='front'&&race.racers[1].fall?.kind==='rear'))
   assert.ok(await page.evaluate(()=>race.racers.slice(0,2).every(r=>r.runner.visible&&r.rider.parent===r.runner)))
   await page.keyboard.press('Escape')
   assert.ok(await page.evaluate(()=>{
@@ -441,7 +461,7 @@ const root=path.resolve(__dirname,'../../web')
    const side=me.fall?.side
    let last,steps=0,planted=true
    // Allow time for both the lift and the leg swing, with a hard timeout.
-   for(let i=0;i<200&&me.fall;i++){
+   for(let i=0;i<280&&me.fall;i++){
     race.step(4)
     if(me.fall?.phase!==2)continue
     drawRace()
@@ -491,6 +511,32 @@ const root=path.resolve(__dirname,'../../web')
   assert.equal(await page.locator('.vx-recovery').isVisible(),false)
   assert.match(await page.locator('.vx-times').innerText(),/BEST/)
   assert.ok(await page.evaluate(()=>race.racers.every(r=>r.falls===0&&!r.runner.visible)))
+  // A missed checkpoint, a boost lockout and a brake input cannot
+  // fabricate a result or leave an exhaust effect switched on.
+  assert.ok(await page.evaluate(()=>{
+   const {me:r,boostDrive:boost}=race
+   race.begin(false);race.step(520)
+   r.s=race.length*3;race.step(1)
+   if(race.status!=='race'||r.gates!==0)return false
+   r.v=25;r.request=true;r.brake=false
+   const tick=()=>boost(r,1/120,1,1)
+   tick()
+   if(r.delivery<=0||r.delivery>=1||r.boostState!=='Ignition')return false
+   for(let i=0;i<42;i++)tick()
+   if(r.delivery!==1||r.nitro>=1||r.boostState!=='Boost')return false
+   r.brake=true;tick()
+   if(r.boost||r.delivery!==0)return false
+   r.brake=false
+   for(let i=0;i<450&&!r.cool;i++)tick()
+   if(!r.cool||r.nitro||r.delivery)return false
+   for(let i=0;i<160;i++){r.request=!r.request;tick();if(r.delivery!==0)return false}
+   r.request=false
+   for(let i=0;i<310;i++)tick()
+   if(r.nitro<.16||r.boostState!=='Charge')return false
+   race.begin(false)
+   return r.gates===0&&race.shots===0&&!r.fall&&!r.delivery&&r.nitro===1
+  }))
+  console.log('Moto Apex sector validation, replay cameras, boost and lockout passed')
   console.log('Moto Apex contact, AI pass, independent slides, lift, remount, suspension and gamepad passed')
   await page.keyboard.press('Escape')
   await tap('home')
