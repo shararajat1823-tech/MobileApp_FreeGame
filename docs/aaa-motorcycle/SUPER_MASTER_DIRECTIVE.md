@@ -1,12 +1,12 @@
 # AAA motorcycle directive
 
-**Status.** The Phase 000 record is active. The Phase 00 evaluation brief, detailed Phases 01–80, final release criteria and any future consolidated master specification are **pending owner input**. The owner has not authorized starting the evaluation. See [progress](PHASE_PROGRESS.md).
+**Status.** The owner authorized [Phase 00](phases/phase-00.md) on 28 December 2026. Phase 000 is complete. Detailed Phases 01–80 and release criteria remain pending. Stop for approval after the audit.
 
 ## Scope already supplied
 
 GameWePlay is a multi-game platform. The target distribution channels are gameweplay.com, Apple App Store and Google Play Store. Improve the existing 3D motorcycle game from first frame to podium. Preserve accessible assisted handling, avoid falls caused by steering alone and retain boost. Prioritize visual fidelity and coherent movement of rider, bike and environment. Use MotoGP, RIDE 6 and The Crew Motorfest as quality references. Preserve original or licensed designs and music. Do not extract proprietary assets, circuits, interfaces or motion.
 
-The current task is durable repository memory and multi-account recovery. Preserve previous audit evidence, unresolved defects and working code. A preliminary technical evaluation will precede detailed development. Do not infer an engine, platform packaging solution, delivery date, approved budget, device guarantee or individual phase scope.
+The authorized scope is technical audit and cross-platform evaluation with continuous remote checkpoints. Preserve previous audit evidence, unresolved defects and working code. A preliminary technical evaluation will precede detailed development. Do not infer an engine, platform packaging solution, delivery date, approved budget, device guarantee or individual phase scope.
 
 ## Standing rules
 

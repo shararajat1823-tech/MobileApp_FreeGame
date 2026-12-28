@@ -1,18 +1,18 @@
 # Live checkpoint
 
-Phase: 000
-Checkpoint: 000-B
-State: implemented
-Last confirmed remote SHA: 9619396f7fde99e1698ee11f9d5cb4842e992979
+Phase: 00
+Checkpoint: 00-A
+State: partial
+Last confirmed remote SHA: ac07642e7762da4e8b7413ce6d0f1a9742a04468
 
-The SHA above is the confirmed parent used when writing this checkpoint. Read the [saved checkpoint SHA and verification receipt](qa/REMOTE_RECEIPT.md) and resolve `git log -1 --format=%H origin/test -- docs/aaa-motorcycle/LIVE_CHECKPOINT.md` after fetching. Inspect work after it.
+Archived the complete Phase 00 technical audit and engine evaluation brief before analysis. Recovery verified at 000-B with its current receipt.
 
-**Completed.** Recovered checkpoint 000-A in an independent clone and verified the pending step using only repository records. Added the directive, remaining registers, phase intake, evidence guide, read-only verifier and receipt process. The old Phase 01 remains historical. No engine selection, feature implementation or change to deployment configuration.
+**Verification.** `git fetch origin test` and `node docs/aaa-motorcycle/qa/verify.mjs --remote` passed at the base above. Both counts zero. Read the root rules and all memory records. The owner supplied and authorized this audit on 28 December 2026. The 5,868-byte original was copied exactly, SHA-256 `b8573710bea1eba1c59b2e5c4eaf6bb4e6518cb8c9d001d27cd082c09f875f43`.
 
-**Changed paths.** Under `docs/aaa-motorcycle/` this checkpoint updates PROJECT_MEMORY.md, CURRENT_TASK.md, PHASE_PROGRESS.md, LIVE_CHECKPOINT.md, HANDOVER.md and CHANGELOG.md. It adds SUPER_MASTER_DIRECTIVE.md, TECHNICAL_DECISIONS.md, KNOWN_DEFECTS.md, ASSET_LICENSE_MANIFEST.md, phases/README.md, qa/README.md, qa/PHASE_000.md, qa/REMOTE_RECEIPT.md and qa/verify.mjs. Checkpoint 000-A added the context file and appended the root instructions.
+**Paths.** phases/phase-00.md, phases/README.md, CURRENT_TASK, LIVE_CHECKPOINT, HANDOVER, CONVERSATION_CONTEXT, CHANGELOG, PHASE_PROGRESS and SUPER_MASTER_DIRECTIVE in this directory. Analysis and evidence are pending. Preserve local, remote, QA and release status separately.
 
-**Verification.** See [the command and result record](qa/PHASE_000.md). The first checkpoint was recovered cleanly at 9619396f7fde99e1698ee11f9d5cb4842e992979. The local validation checks required records, links and consistency. Use the receipt for post-publication evidence. Publication of this record alone cannot prove its own verification.
+Next action: Inspect the existing repository and shipped meshes, then capture and measure the unchanged test build for sections A–I.
 
-**Open work.** No unfinished implementation in Phase 000. If the receipt names 000-A, run the remote check for 000-B and complete the receipt before handoff. Physical-device checks and historical defects remain open. No active authorization to enter Phase 00. No new numbered development briefs exist.
+Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
 
-Next action: Wait for the owner to supply the Phase 00 brief and explicitly authorize its start.
+Resolve the checkpoint itself with the path-specific Git log in [project memory](PROJECT_MEMORY.md). The [receipt](qa/REMOTE_RECEIPT.md) records the most recent verified handoff and can trail a working checkpoint.

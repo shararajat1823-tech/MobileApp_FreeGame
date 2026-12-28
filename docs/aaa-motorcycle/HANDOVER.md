@@ -1,12 +1,12 @@
 # Account handover
 
-Phase: 000
-Checkpoint: 000-B
-State: implemented
+Phase: 00
+Checkpoint: 00-A
+State: partial
 
-Next action: Wait for the owner to supply the Phase 00 brief and explicitly authorize its start.
+Next action: Inspect the existing repository and shipped meshes, then capture and measure the unchanged test build for sections A–I.
 
-Read [project memory](PROJECT_MEMORY.md) first. The project is paused after recovery setup. The next account can use a fresh authorized clone on test. [The current task](CURRENT_TASK.md) and [checkpoint](LIVE_CHECKPOINT.md) describe the boundary. If the [receipt](qa/REMOTE_RECEIPT.md) is older, reconcile the verified checkpoint before continuing. Never count the historical Phase 01 baseline as work on the current roadmap.
+Archived the complete Phase 00 technical audit and engine evaluation brief before analysis. Recovery verified at 000-B with its current receipt. See [checkpoint](LIVE_CHECKPOINT.md) for verification and outstanding work. Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
 
 ## Switch accounts
 

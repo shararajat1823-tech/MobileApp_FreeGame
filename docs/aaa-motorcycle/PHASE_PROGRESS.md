@@ -3,7 +3,7 @@
 | Phase | Scope | Implementation | Verification | Exit condition |
 | --- | --- | --- | --- | --- |
 | 000 | Permanent project memory, continuous checkpoints and recovery | Implemented | PASS | [Recovered the first checkpoint](qa/PHASE_000.md) from GitHub and validated the document set. Confirm the current saved revision via the [receipt](qa/REMOTE_RECEIPT.md) and Git history. |
-| 00 | Existing game audit and cross-platform game engine evaluation | Not started | BLOCKED | Await the owner's Phase 00 brief and authorization. No engine choice has been approved. |
+| 00 | Existing game audit and cross-platform game engine evaluation | Partial | UNTESTED | [Audit brief received](phases/phase-00.md). Technical assessment only. No engine choice approved. |
 | 01–80 | AAA motorcycle development | Not started | BLOCKED | Detailed specifications pending. No individual scope or acceptance criteria have been approved. |
 | Final release | Website, iOS and Android validation and approved release | Not started | BLOCKED | Require platform evidence and explicit release approval. |
 

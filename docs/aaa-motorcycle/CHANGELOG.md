@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-28 · 00-A
+
+Archived the complete Phase 00 technical audit and engine evaluation brief before analysis. Recovery verified at 000-B with its current receipt. Base `ac07642e7762da4e8b7413ce6d0f1a9742a04468`.
+
 ## 2026-12-28 · 000-B · Recovery records and verification
 
 Recovered 000-A at `9619396f7fde99e1698ee11f9d5cb4842e992979` in a clean checkout. Completed the directive and registers, added intake and evidence guidance and implemented the read-only consistency and remote checks. [The receipt](qa/REMOTE_RECEIPT.md) identifies the confirmed checkpoint. No game, dependency, CI or deployment configuration changes. Phase 00 remains pending owner direction.

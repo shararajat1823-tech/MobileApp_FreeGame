@@ -1,6 +1,6 @@
 # Phase register
 
-The [roadmap](../PHASE_PROGRESS.md) controls phase numbering. Keep 000 (project memory) distinct from 00 (future technical evaluation). The [Phase 000 record](../LIVE_CHECKPOINT.md) and [directive](../SUPER_MASTER_DIRECTIVE.md) cover the current assignment. Phase 00 and all 80 development briefs are pending. Do not create speculative specifications.
+The [roadmap](../PHASE_PROGRESS.md) controls phase numbering. Keep 000 (project memory) distinct from 00 (future technical evaluation). The [Phase 000 record](../LIVE_CHECKPOINT.md) and [directive](../SUPER_MASTER_DIRECTIVE.md) cover the current assignment. The [Phase 00 brief](phase-00.md) was supplied on 28 December 2026 and is preserved verbatim. All 80 development briefs are pending. Do not create speculative specifications.
 
 After the owner supplies a brief, create `phases/phase-<exact number>.md`. Preserve leading zeros. Link the source instructions without embedding private conversations or sensitive information. Include the following sections.
 
