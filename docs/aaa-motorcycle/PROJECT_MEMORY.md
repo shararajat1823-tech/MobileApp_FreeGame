@@ -6,7 +6,7 @@ Start here for any account working on Moto Apex (route `velocity-x`). Shared sta
 
 - [Owner scope and standing rules](SUPER_MASTER_DIRECTIVE.md) · [Phase briefs](phases/README.md) · [Technical decisions](TECHNICAL_DECISIONS.md)
 - [Defects and verification gaps](KNOWN_DEFECTS.md) · [Asset and license register](ASSET_LICENSE_MANIFEST.md) · [QA guide](qa/README.md)
-- [Last remote verification receipt](qa/REMOTE_RECEIPT.md) · [Phase 000 evidence](qa/PHASE_000.md)
+- [Last remote verification receipt](qa/REMOTE_RECEIPT.md) · [Phase 000 evidence](qa/PHASE_000.md) · [Phase 00 audit and approval gate](qa/PHASE_00.md)
 
 ## Resume before editing
 

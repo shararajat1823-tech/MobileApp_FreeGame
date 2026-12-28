@@ -11,7 +11,13 @@
 
 ## Pending decisions
 
-Engine retention versus migration, renderer targets, mobile budgets, iOS architecture, store packaging, asset procurement and phase-specific technical choices await evidence and owner direction. Phase 00 has not started. No migration has been approved.
+Engine retention versus migration, renderer targets, mobile budgets, iOS architecture, store packaging, asset procurement and phase-specific technical choices await evidence and owner direction. Phase 00 is recorded below. No migration has been approved.
+
+### 00-R1 · 28 December 2026 · Proposed, awaiting owner review
+
+[Audit and comparative evidence](qa/PHASE_00.md) · checkpoint 00-E. Keep the current renderer and assisted handling as the control for a possible one-rider contact benchmark. Evaluate iOS hosting separately. Compare a native engine only under a new authorization with matching assets, hardware and test inputs. The current game ran at a full 4K drawing buffer on the measured desktop with the optional film pass off. Grip and road contact still failed.
+
+The options were the current game, a native web container, Unity, Unreal and separate web/native clients. Reuse preserves current delivery, while custom animation tooling, hardware coverage and iOS delivery remain open costs. There is no client migration or proposed rollback to execute. Any future experiment needs an isolated, reversible test change with owner approval. No product files were changed by this recommendation.
 
 ## Record future decisions
 

@@ -1,6 +1,6 @@
 # AAA motorcycle directive
 
-**Status.** The owner authorized [Phase 00](phases/phase-00.md) on 28 December 2026. Phase 000 is complete. Detailed Phases 01–80 and release criteria remain pending. Stop for approval after the audit.
+**Status.** The owner authorized [Phase 00](phases/phase-00.md) on 28 December 2026. Phase 000 is complete. Detailed Phases 01–80 and release criteria remain pending. The [audit](qa/PHASE_00.md) is complete. Wait for owner review and explicit approval before further development.
 
 ## Scope already supplied
 

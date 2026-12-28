@@ -11,6 +11,10 @@ Phase 000 introduced **no game assets or dependencies**. The inherited [machine-
 | Other visuals and sound | Forest atlas described as generated, panorama and spectator recording described as project work, synthesized race audio | Provenance and redistribution evidence need review before additional use. |
 | Renderer and loader | Existing bundled Three.js and loader notices | Preserve notices and review licenses when changing distribution. |
 
+## Phase 00 · Audit evidence only
+
+No new playable art or dependency. The [decoded geometry record](qa/phase-00/mesh.json) and [TEST comparison](qa/phase-00/test-parity.json) cover the original files. The separate [evidence archive](qa/PHASE_00.md) includes unedited runtime views, encoded clips and the existing credits. It does not contain source GLBs or third-party reference footage. License clearance for new distributions, editable sources and new capture performances remains open.
+
 ## Intake record for every new or modified asset
 
 Record asset ID, category, phase, provenance URL or author, license name and version, dated evidence, attribution, modifications and rights for source storage, public repository distribution, embedding, offline use, web, iOS and Android. Record animation and likeness permissions where relevant. Include runtime file path and SHA-256, editable source location if allowed, units, axes, LOD triangle counts, texture sets and dimensions, rig mapping, export tool and version, compatibility tests and acceptance status.

@@ -11,6 +11,10 @@ The local check validates required files, links and consistency. The remote chec
 
 For Phase 000 only, add `--setup` to compare the tracked tree with the pre-memory baseline. This option intentionally fails after game development changes the tree. Use the normal checks for ongoing sessions. See [Phase 000 checks](PHASE_000.md) and [remote receipt](REMOTE_RECEIPT.md).
 
+## Phase 00 technical audit
+
+Read the [main report and engine comparison](PHASE_00.md), [engineering appendix](TECHNICAL_00.md) and [capture and benchmark guide](EVIDENCE_00.md). Hardware and approval limits are part of the record. Use the separate media archive for the exact runtime captures.
+
 ## Repeatable verification
 
 Use a fresh authorized full-history checkout on test for handoff rehearsal. Do not copy local caches, untracked files or old session messages. Run the remote helper, identify the active task and checkpoint from disk, inspect recent commits and confirm the exact next authorized action. Check the previous SHA against Git history. If the last push occurred before a receipt was written, verify the newer checkpoint first. A receipt-only update must never change task state.

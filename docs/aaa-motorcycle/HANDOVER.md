@@ -1,12 +1,12 @@
 # Account handover
 
 Phase: 00
-Checkpoint: 00-D
-State: partial
+Checkpoint: 00-E
+State: implemented
 
-Next action: Finish the five-option comparison, asset feasibility, proposed benchmark, owner approval gate and final verification receipt.
+Next action: Wait for owner review, an explicit authorization and the applicable new brief before any development. Do not begin Phase 01.
 
-Completed the technical findings for the unchanged motorcycle game, including mechanical and skeletal limits, crash depth, rendering and current mobile delivery. See [checkpoint](LIVE_CHECKPOINT.md) for verification and outstanding work. Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
+Completed the [Phase 00 audit](qa/PHASE_00.md), including the five-option comparison and proposed benchmark. The current game remains unchanged. Owner review is pending. See [checkpoint](LIVE_CHECKPOINT.md) for verification and outstanding work. Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
 
 ## Switch accounts
 
