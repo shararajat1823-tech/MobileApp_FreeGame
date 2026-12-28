@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-28 · 00-F
+
+Rechecked the deployed game for the requested Phase 00 TEST audit. Added a [read-only comparison](qa/phase-00/verify-test.mjs) and [recorded the replicated contact failures and recovery](qa/phase-00/TEST_RECHECK.md). No game or workflow change. Base `40f1a09627b4f82dd780d1e9312b7c7840526be7`.
+
 ## 2026-12-28 · 00-E
 
 Completed the [Phase 00 audit](qa/PHASE_00.md), including the five-option comparison and proposed benchmark. The current game remains unchanged. Owner review is pending. Base `218e6b10c7172bd01967597d8d2ba740d9030806`.

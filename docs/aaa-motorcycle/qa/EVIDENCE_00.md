@@ -2,6 +2,8 @@
 
 28 December 2026 · Moto Apex, `velocity-x` · [owner's brief](../phases/phase-00.md)
 
+The [00-F TEST recheck](phase-00/TEST_RECHECK.md) adds a browser-free deployment check, a second set of geometry measurements and a separate recovery clip.
+
 ## What was measured
 
 The [local game and timings](phase-00/runs.json), [decoded geometry](phase-00/mesh.json) and [Ultra sample](phase-00/ultra.json) reference `678a8eb85a7c16bbbd6f4b3fb8182333e2f25d15`. The [wet sample](phase-00/wet.json) and TEST inspection reference runner `d0f1e03dca0b9e608cdae4f892a7339f0551163e`. Both have identical `web/` tree `13b677707507259e931b34ede4198f734595285a`. The benchmark is the baseline. There is no changed game to compare.
