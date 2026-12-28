@@ -2,7 +2,7 @@
 
 **Audit implemented · PASS for baseline collection · 28 December 2026.** The existing game launched locally and on [TEST](https://gameweplay.com/test/#velocity-x). The visual and motion targets remain open. A front impact put part of the left calf **25.4 cm below the asphalt**. The same test suite passes the current checks for returning to the bike. Both outcomes matter for future changes.
 
-This phase adds measurement tools and evidence only. No change to game code, assets, saves, Android, CI, deployment or production. The owner will supply Phase 02 separately. The supplied directive ended at Phase 01. Appendix A and the detailed later phases were unavailable.
+The first audit commit `b640745` added measurement tools and evidence. A follow-up adds [interactive inspection on TEST](https://gameweplay.com/test/?inspect=1#velocity-x) to review those same assets. See the [inspection checks](inspection.md). The measurements and line references below describe the baseline before that viewer. The ordinary race, assets, saves, Android, CI and production remain unchanged. The owner will supply Phase 02 separately. Appendix A and the detailed later phases were unavailable.
 
 ## Source and delivery
 

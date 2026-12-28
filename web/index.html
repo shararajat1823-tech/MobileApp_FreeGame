@@ -2978,6 +2978,79 @@ body:has(#royal .rc-lobby:not([hidden])) #game-back{background:#051933aa;border:
  #vx.vq .q-menu{left:6%}
  #vx.vq .q-copy a{margin-top:1.4vh}
 }
+/* The optical and pose controls are confined to the TEST inspection link. */
+#vx .vx-inspection{
+ --line:#ffffff20;--dim:#9ca9bd;--hot:#ff454e;
+ position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(318px,25vw,390px);
+ grid-template-rows:auto minmax(0,1fr);background:#10151d;color:#f8faff;
+ font:600 14px/1.3 system-ui;font-variant-numeric:tabular-nums
+}
+#vx .vx-inspection header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 10px max(22px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:#0c1017}
+#vx .vx-inspection .vx-wordmark{display:block;width:clamp(148px,17vw,215px);color:white}
+#vx .vx-inspection button{display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px;padding:6px 10px;font:650 13px/1 system-ui;color:#ced5df;background:#1d2530;border:1px solid transparent;border-radius:8px;box-shadow:none;white-space:nowrap;touch-action:manipulation}
+#vx .vx-inspection button:focus-visible,#vx .vx-inspection input:focus-visible,#vx .vx-inspection canvas:focus-visible{outline:3px solid #54c6ff;outline-offset:-3px}
+#vx .vx-inspection button[aria-pressed=true]{background:#f1f5fb;color:#101722}
+#vx .vx-inspection button:disabled{opacity:.4}
+#vx .vx-inspection button:not(:disabled):hover{border-color:#8592a6}
+#vx .vx-inspection [data-check=exit]{background:#ed283a;color:white;padding-inline:18px}
+#vx .vx-inspection .vi-stage{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;position:relative;background:#dce2e7;color:#17202a;min-width:0}
+#vx .vx-inspection canvas{display:block;min-width:0;min-height:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#vx .vx-inspection canvas:active{cursor:grabbing}
+#vx .vx-inspection .vi-tip{position:absolute;pointer-events:none;left:max(16px,env(safe-area-inset-left));top:17px;font-size:12px;letter-spacing:.02em}
+#vx .vx-inspection .vi-zoom{position:absolute;right:16px;top:12px;display:flex;gap:3px}
+#vx .vi-zoom button{background:#ffffffd9;color:#131c27;font-size:20px}
+#vx .vi-zoom [data-check=reset]{font-size:12px}
+#vx .vx-inspection footer{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#10151d}
+#vx .vx-inspection footer button{flex:1 1 0;max-width:135px}
+#vx .vx-inspection aside{display:flex;flex-direction:column;gap:20px;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;text-align:left;padding:clamp(18px,2.2vw,36px) max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom));border-left:1px solid var(--line)}
+#vx .vx-inspection aside>*{flex:none;touch-action:pan-y}
+#vx .vx-inspection h1{margin:6px 0 0;color:white;font:italic 1000 clamp(28px,2.6vw,42px)/1 system-ui;letter-spacing:-.06em;text-transform:uppercase}
+#vx .vx-inspection small{display:block;color:var(--dim);font:700 11px/1.25 system-ui;letter-spacing:.12em;margin-bottom:8px}
+#vx .vx-inspection .vi-heading small{color:#ff6974}
+#vx .vx-inspection .vi-options{display:flex;gap:5px}
+#vx .vx-inspection .vi-options button{flex:1 1 0;min-width:0}
+#vx .vx-inspection .vi-range{display:flex;align-items:center;gap:10px;min-height:44px;margin-block:5px}
+#vx .vx-inspection .vi-range button{min-width:52px;padding-inline:5px}
+#vx .vx-inspection input{width:100%;height:40px;min-width:0;margin:0;accent-color:var(--hot);cursor:pointer;touch-action:none}
+#vx .vx-inspection output{min-width:56px;text-align:right;font-size:13px}
+#vx .vx-inspection .vi-metrics{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+#vx .vi-metrics b{font-weight:650;color:#f5f8fc;text-align:right}
+#vx .vi-metrics a{color:#bfd5ef;justify-self:start;text-decoration:underline;text-underline-offset:3px}
+@media(max-height:690px),(max-width:970px){
+ #vx .vx-inspection{grid-template-columns:minmax(0,1fr) 292px}
+ #vx .vx-inspection header{padding-block:calc(4px + env(safe-area-inset-top)) 4px}
+ #vx .vx-inspection aside{gap:12px;padding:14px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom))}
+ #vx .vx-inspection .vi-heading small{margin:0}
+ #vx .vx-inspection .vi-tip{top:12px;left:10px;font-size:10px}
+ #vx .vx-inspection .vi-zoom{right:8px;top:6px}
+ #vx .vx-inspection footer{gap:4px;padding:5px max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ #vx .vx-inspection button{font-size:12px;padding-inline:6px}
+ #vx .vx-inspection .vi-zoom button:not([data-check=reset]){font-size:18px}
+}
+@media(max-width:680px) and (orientation:portrait),(max-width:560px){
+ #vx .vx-inspection{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) min(42%,325px)}
+ #vx .vx-inspection header{padding-inline:12px}
+ #vx .vx-inspection .vx-wordmark{width:126px}
+ #vx .vx-inspection .vi-heading{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+ #vx .vx-inspection h1{font-size:clamp(18px,5.9vw,23px);white-space:nowrap;margin:0}
+ #vx .vx-inspection .vi-heading small{font-size:clamp(8px,2.55vw,10px)}
+ #vx .vx-inspection aside{border:0;border-top:1px solid var(--line);padding:12px 12px max(16px,env(safe-area-inset-bottom));gap:10px}
+ #vx .vx-inspection footer{padding:5px 6px}
+ #vx .vx-inspection small{font-size:10px;margin-bottom:5px}
+ #vx .vx-inspection .vi-compact{display:grid;grid-template-columns:1fr 1.22fr;gap:10px}
+ #vx .vx-inspection footer button{font-size:11px}
+ #vx .vx-inspection .vi-compact button{padding-inline:3px;font-size:11px}
+ #vx .vx-inspection .vi-metrics{grid-template-columns:auto 1fr auto 1fr;align-items:center;padding-top:10px;font-size:11px;gap:6px}
+ #vx .vx-inspection .vi-metrics [data-metric=buffer]{white-space:nowrap}
+}
+@media(min-width:681px),(min-width:561px) and (orientation:landscape){
+ #vx .vx-inspection .vi-compact{display:contents}
+}
+@media(min-width:561px) and (max-width:640px) and (orientation:landscape){
+ #vx .vx-inspection{grid-template-columns:minmax(0,1fr) 260px}
+ #vx .vx-inspection footer button{font-size:11px;padding-inline:3px}
+}
+
 /* Moto Apex launch and paddock */
 #vx .vx-boot{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;background:radial-gradient(ellipse at 50% 35%,#253240,#090d13 71%);font:800 11px system-ui;text-transform:uppercase;letter-spacing:.19em;color:#c1cdd9}
 #vx .vx-boot .vx-wordmark{width:min(72vw,55vh,500px);color:white}
@@ -12115,11 +12188,304 @@ function vxLogo(){
   </g>
  </svg>`
 }
+// Phase 01 inspection is opt-in on Pages TEST. Use isolated material and bone
+// instances so reviewing a pose cannot change a bike, a race or a saved build.
+function vxInspect(root,T){
+ const button=(id,label,attrs='')=>'<button type="button" data-check="'+id+'" '+attrs+'>'+label+'</button>'
+ const buttons=(keys,labels)=>keys.map((k,i)=>button(k,labels[i])).join('')
+ const section=(name,body)=>'<div><small>'+name+'</small><div class="vi-options" role="group" aria-label="'+name+'">'+body+'</div></div>'
+ const views=['whole','side','hands','peg','front']
+ const poses=['lean','tuck','mount']
+ const pane=document.createElement('div')
+ pane.className='vx-inspection'
+ pane.innerHTML=`
+  <header>${vxLogo()}${button('exit','Race menu &nbsp; ›')}</header>
+  <div class="vi-stage">
+   <canvas tabindex="0" aria-label="3D motorcycle. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+   <span class="vi-tip">Drag to orbit</span>
+   <div class="vi-zoom">${button('reset','Reset')}${button('out','−','aria-label="Zoom out"')}${button('in','+','aria-label="Zoom in"')}</div>
+   <footer aria-label="Camera angles">${buttons(views,['Full','Side','Hands','Peg','Fork'])}</footer>
+  </div>
+  <aside aria-label="Inspection controls">
+   <div class="vi-heading"><small>Phase 01 &nbsp; / &nbsp; 3D inspection</small><h1>V4 Street</h1></div>
+   <div class="vi-compact">
+    ${section('Bike mesh',buttons(['hero','grid'],['Player','AI grid']))}
+    ${section('Subject',buttons(['bike','rider'],['Bike only','With rider']))}
+   </div>
+   <div>
+    ${section('Rider pose',buttons(poses,['Lean','Tuck','Mount']))}
+    <div class="vi-range">${button('play','Play')}${button('rate','1×','title="Change playback speed"')}<input type="range" step="1"><output></output></div>
+    <div class="vi-options" role="group" aria-label="Mount side" hidden>${buttons(['left','right'],['From left','From right'])}</div>
+   </div>
+   ${section('Overlays',buttons(['wire','bones'],['Wireframe','Skeleton']))}
+   <div class="vi-metrics">
+    <span>Triangles</span><b data-metric="triangles"></b>
+    <span>Joints</span><b data-metric="joints"></b>
+    <span>Buffer</span><b data-metric="buffer"></b>
+    <a href="./vx-quay-credits.txt" target="_blank" rel="noopener">Art credits</a>
+   </div>
+  </aside>`
+ const read=s=>pane.querySelector(s),control=id=>read('[data-check="'+id+'"]')
+ const metric=(id,value)=>{read('[data-metric="'+id+'"]').textContent=value}
+ const canvas=read('canvas'),range=read('input'),output=read('output')
+ const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
+ const gl=renderer.getContext(),scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.025,40)
+ const profile=new T.OrthographicCamera(-1,1,1,-1,.025,40)
+ const V=(...args)=>new T.Vector3(...args),clamp=T.MathUtils.clamp
+ const limited=(navigator.deviceMemory||8)<=4||renderer.capabilities.maxTextureSize<8192
+ const owned=new Set(),pointers=new Map()
+ let disposed=false,raf=0,observer
+ function own(item){owned.add(item);return item}
+ function close(){
+  if(disposed)return
+  disposed=true;cancelAnimationFrame(raf);observer?.disconnect()
+  document.removeEventListener('visibilitychange',stop)
+  for(const item of owned)item.dispose()
+  renderer.dispose();renderer.forceContextLoss()
+ }
+ leaveGame=close
+ function exit(){
+  close()
+  const url=new URL(location.href)
+  url.searchParams.delete('inspect')
+  history.replaceState(history.state,'',url.href)
+  velocityX(false)
+ }
+ function artwork(w,h,draw){
+  const c=document.createElement('canvas');c.width=w;c.height=h
+  draw(c.getContext('2d'),w,h)
+  const map=own(new T.CanvasTexture(c))
+  map.colorSpace=T.SRGBColorSpace
+  return map
+ }
+ // Keep the probe, exposure and key/fill levels comparable with the menu.
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04
+ if(renderer.capabilities.isWebGL2&&renderer.extensions.has('EXT_color_buffer_float'))scene.environment=vxFleet.env
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+ const key=new T.DirectionalLight(0xfff7ed,3.05),fill=new T.DirectionalLight(0xe5efff,2.5)
+ key.position.set(-4,6,3);fill.position.set(3,2,-1)
+ key.castShadow=true;own(key.shadow)
+ Object.assign(key.shadow.camera,{left:-2,right:2,bottom:-2,top:2,near:1,far:13})
+ key.shadow.mapSize.setScalar(limited?1024:2048)
+ key.shadow.normalBias=.003;key.shadow.bias=-.0003;key.shadow.autoUpdate=false
+ scene.add(key,fill,new T.HemisphereLight(0xf5faff,0xadb0bb,1.37))
+ scene.background=artwork(512,512,(c,w,h)=>{
+  const g=c.createLinearGradient(0,0,0,h)
+  for(const [y,color] of [[0,'#c7d0d9'],[.39,'#f4f6f7'],[.52,'#e5e9ed'],[1,'#98a7b6']])g.addColorStop(y,color)
+  c.fillStyle=g;c.fillRect(0,0,w,h)
+ })
+ const deck=new T.Mesh(own(new T.PlaneGeometry(30,30)),own(new T.ShadowMaterial({color:0x15222f,opacity:.25})))
+ deck.rotation.x=-Math.PI/2;deck.receiveShadow=true;scene.add(deck)
+ const shade=artwork(128,128,c=>{
+  const g=c.createRadialGradient(64,64,0,64,64,64)
+  g.addColorStop(0,'#0c131fcc');g.addColorStop(.55,'#14202a55');g.addColorStop(1,'#14202a00')
+  c.fillStyle=g;c.fillRect(0,0,128,128)
+ })
+ const patch=own(new T.PlaneGeometry(1,1)),tint=own(new T.MeshBasicMaterial({map:shade,transparent:true,depthWrite:false,toneMapped:false}))
+ for(const [z,w,h] of [[0,1.6,3.25],[.7462,.29,.64],[-.7462,.34,.64]]){
+  const plane=new T.Mesh(patch,tint);plane.rotation.x=-Math.PI/2
+  plane.position.set(0,.002,z);plane.scale.set(w,h,1);scene.add(plane)
+ }
+ function variant(source){
+  const suit=vxClone(vxFleet.rider)
+  const rig=vxRig(T,vxClone(source),suit,artwork)
+  const skinned=suit.getObjectByProperty('isSkinnedMesh',true)
+  const helper=own(new T.SkeletonHelper(suit))
+  helper.renderOrder=20;helper.frustumCulled=false
+  helper.material.vertexColors=false;helper.material.color.setHex(0x00ffeb)
+  helper.material.toneMapped=false
+  // The helper updates these endpoints in the rider's local frame every draw.
+  const markers=new T.Points(helper.geometry,own(new T.PointsMaterial({
+   color:0xeaffff,size:4,sizeAttenuation:false,toneMapped:false,
+   depthTest:false,depthWrite:false,transparent:true
+  })))
+  markers.renderOrder=21;markers.frustumCulled=false;helper.add(markers)
+  let bikeFaces=0,riderFaces=0
+  const materials=new Set()
+  rig.mount.traverse(m=>{
+   if(!m.isMesh)return
+   const count=(m.geometry.index||m.geometry.attributes.position).count/3
+   if(m.isSkinnedMesh){riderFaces+=count;own(m.skeleton)}
+   else bikeFaces+=count
+   materials.add(own(m.material))
+  })
+  // Geometry and imported maps are shared with vxFleet, never dispose them here.
+  vxPaint(rig.paints,0xed0814)
+  rig.suit.value.set(0xed0814);rig.trim.value.set(0xffc128)
+  rig.sprung.position.y=-vxSeat.sag
+  scene.add(rig.mount,helper)
+  return {rig,helper,bikeFaces,riderFaces,materials,joints:skinned.skeleton.bones.length}
+ }
+ const models={hero:variant(vxFleet.bike),grid:variant(vxFleet.grid)}
+ let model='hero',rider=true,wire=false,bones=false,pose='lean',side=-1,playing=false
+ let last=0,progress=0,rate=1,view='whole',yaw,pitch,zoom
+ const target=V(),duration=1.48
+ const presets={
+  // x, y, z, horizontal extent, vertical extent, azimuth and elevation
+  whole:[0,.84,0,2.92,2.19,1.02,.17],
+  side:[0,.83,0,2.62,2.1,Math.PI/2,0],
+  hands:[0,1.232,.26,1.28,.95,.72,.26],
+  peg:[-.2,.48,-.32,1.08,.87,-1.98,.14],
+  front:[0,.56,.76,1.17,1.34,.84,.04]
+ }
+ function frameView(name){
+  view=name
+  const p=presets[view]
+  yaw=p[5];pitch=p[6];zoom=1
+ }
+ function aim(){
+  const [x,y,z,w,h]=presets[view]
+  const wide=view==='whole'||view==='side'
+  // Leave space for the helmet and trailing boot through the whole mount.
+  const mounting=wide&&rider&&pose==='mount'
+  const alone=wide&&!rider
+  target.set(x,mounting?1:alone?.65:y,z)
+  const span=Math.max(w/camera.aspect,mounting?2.54:alone?h*.83:h)/zoom
+  const lens=view==='side'?profile:camera
+  if(lens===profile){
+   const half=span/2
+   profile.top=half;profile.bottom=-half
+   profile.right=half*camera.aspect;profile.left=-profile.right
+   profile.updateProjectionMatrix()
+  }
+  const d=lens===profile?5:span/(2*Math.tan(camera.fov*Math.PI/360))
+  lens.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
+  lens.position.multiplyScalar(d).add(target);lens.lookAt(target)
+  return lens
+ }
+ function draw(){
+  if(disposed||!canvas.width||!canvas.height)return
+  renderer.render(scene,aim())
+ }
+ function resize(){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  renderer.setDrawingBufferSize(w,h,vxDensity(w,h,0,limited))
+  camera.aspect=w/h;camera.updateProjectionMatrix()
+  metric('buffer',gl.drawingBufferWidth+' × '+gl.drawingBufferHeight)
+  draw()
+ }
+ function applyPose(){
+  const {rig}=models[model]
+  const value=Number(range.value),bank=pose==='lean'&&rider?value*Math.PI/180:0
+  rig.lean.rotation.z=bank
+  rig.lean.position.y=.04*Math.abs(bank)
+  if(pose==='mount'){
+   rig.mountBike(side,progress)
+   output.value=(progress*duration).toFixed(2)+' s'
+  }else{
+   rig.pose(bank,pose==='tuck'?value/100:.25,0,0)
+   output.value=pose==='lean'?value+'°':value+'%'
+  }
+  key.shadow.needsUpdate=true
+  draw()
+ }
+ function sync(){
+  for(const [id,item] of Object.entries(models)){
+   const visible=id===model
+   item.rig.mount.visible=visible;item.rig.pivot.visible=rider
+   item.helper.visible=visible&&rider&&bones
+   for(const m of item.materials)if(m.wireframe!==wire){m.wireframe=wire;m.needsUpdate=true}
+  }
+  const m=models[model]
+  metric('triangles',(m.bikeFaces+(rider?m.riderFaces:0)).toLocaleString('en-US'))
+  metric('joints',rider?m.joints:0)
+  const active=[model,rider?'rider':'bike',pose,side===-1?'left':'right',view,wire?'wire':'',bones&&rider?'bones':'']
+  for(const id of ['hero','grid','bike','rider','left','right','wire','bones',...views,...poses]){
+   control(id).setAttribute('aria-pressed',String(active.includes(id)))
+  }
+  for(const id of ['bones',...poses])control(id).disabled=!rider
+  range.disabled=!rider
+  range.setAttribute('aria-label',pose==='mount'?'Mount progress':pose==='lean'?'Lean angle':'Rider tuck')
+  control('rate').textContent=rate+'×'
+  control('rate').hidden=control('play').hidden=control('left').parentElement.hidden=pose!=='mount'||!rider
+  applyPose()
+ }
+ function stop(){
+  playing=false;cancelAnimationFrame(raf);control('play').textContent='Play'
+ }
+ function animate(now){
+  if(!playing||disposed)return
+  progress=Math.min(1,progress+clamp((now-last)/1000,0,.1)*rate/duration)
+  last=now;range.value=Math.round(progress*100)
+  applyPose()
+  if(progress<1)raf=requestAnimationFrame(animate)
+  else stop()
+ }
+ function setPose(name){
+  pose=name;progress=0
+  range.min=pose==='lean'?-50:0;range.max=pose==='lean'?50:100
+  range.value=0
+ }
+ function magnify(factor){zoom=clamp(zoom*factor,.62,3.6);draw()}
+ function orbit(dx,dy){
+  yaw-=dx;pitch=clamp(pitch+dy,-.14,1.33);draw()
+ }
+ pane.onclick=e=>{
+  const id=e.target.closest('button')?.dataset.check
+  if(!id)return
+  if(id==='exit')return exit()
+  if(id==='rate'){
+   rate=rate===.25?1:rate/2
+   control('rate').textContent=rate+'×'
+   return
+  }
+  if(id==='play'){
+   if(playing)return stop()
+   if(progress>=1)progress=0
+   playing=true;last=performance.now();control('play').textContent='Pause'
+   raf=requestAnimationFrame(animate);return
+  }
+  if(id==='in'||id==='out')return magnify(id==='in'?1.2:1/1.2)
+  if(views.includes(id))frameView(id)
+  if(id==='wire')wire=!wire
+  if(id==='bones')bones=!bones
+  if(id==='hero'||id==='grid')model=id
+  if(id==='rider'||id==='bike'){stop();rider=id==='rider'}
+  if(id==='left'||id==='right')side=id==='left'?-1:1
+  if(poses.includes(id)){stop();setPose(id)}
+  if(id==='reset'){
+   stop();model='hero';rider=true;bones=wire=false;side=-1;rate=1
+   frameView('whole');setPose('lean')
+  }
+  sync()
+ }
+ range.oninput=()=>{stop();progress=Number(range.value)/100;applyPose()}
+ canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-clamp(e.deltaY,-120,120)*.002))}
+ canvas.onkeydown=e=>{
+  const steps={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.09],ArrowDown:[0,-.09]}
+  if(steps[e.key])orbit(...steps[e.key])
+  else if(['+','=','-'].includes(e.key))magnify(e.key==='-'?1/1.2:1.2)
+  else return
+  e.preventDefault()
+ }
+ canvas.onpointerdown=e=>{
+  if(pointers.size>=2)return
+  canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])
+ }
+ canvas.onpointermove=e=>{
+  if(!pointers.has(e.pointerId))return
+  const [x,y]=pointers.get(e.pointerId)
+  pointers.set(e.pointerId,[e.clientX,e.clientY])
+  if(pointers.size===1)return orbit((e.clientX-x)*.009,(e.clientY-y)*.007)
+  const [,other]=[...pointers].find(([id])=>id!==e.pointerId)
+  const distance=(a,b)=>Math.max(1,Math.hypot(a-other[0],b-other[1]))
+  magnify(distance(e.clientX,e.clientY)/distance(x,y))
+ }
+ canvas.onlostpointercapture=canvas.onpointercancel=e=>pointers.delete(e.pointerId)
+ root.classList.remove('vx-front');root.replaceChildren(pane)
+ frameView('whole');setPose('lean')
+ observer=new ResizeObserver(resize);observer.observe(canvas)
+ document.addEventListener('visibilitychange',stop)
+ sync();resize()
+}
+
 async function velocityX(enter=true){
  if(new URLSearchParams(location.search).get("quay")==="1")return vxQuay()
+ const inspection=window.GAMEWEPLAY_ENV==='test'&&new URLSearchParams(location.search).get('inspect')==='1'
  const session=vxSession(),audio=vxAudio(()=>session.sound)
  const calm=session.save.settings?.calm||matchMedia('(prefers-reduced-motion: reduce)').matches
- const intro=enter&&session.save.settings?.cinema!==false
+ const intro=!inspection&&enter&&session.save.settings?.cinema!==false
  main.innerHTML=`<div id="vx" class="vx-front"><div class="vx-boot">
   <svg viewBox="0 0 360 202" aria-hidden="true" class="vx-dial">
    <path d="M20 179A160 160 0 0 1 340 179" stroke="#34424c" fill="none" stroke-width="14" stroke-dasharray="3 4"/>
@@ -12161,6 +12527,7 @@ async function velocityX(enter=true){
   await Promise.all([vxLoad(loading),intro&&!calm?new Promise(done=>setTimeout(done,780)):null])
   if(!ready())return
   boot.querySelector('span').textContent='Starting engine'
+  if(inspection)return vxInspect(root,window.THREE)
   vxRace(root,window.THREE,session,undefined,{intro,audio,boot})
  }catch(error){
   vxEngine=null
