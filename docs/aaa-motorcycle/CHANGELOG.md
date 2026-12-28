@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-28 · 00-D
+
+Completed the technical findings for the unchanged motorcycle game, including mechanical and skeletal limits, crash depth, rendering and current mobile delivery. Base `88d8366b934dfa17793f60ed750bb34aaac20f9e`.
+
 ## 2026-12-28 · 00-C
 
 Verified Ultra, rain and published TEST against the unchanged game. Indexed 79 external evidence files and documented replay and test commands. Base `d0f1e03dca0b9e608cdae4f892a7339f0551163e`.

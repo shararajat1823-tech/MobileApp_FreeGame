@@ -1,11 +1,11 @@
 # Current task
 
 Phase: 00
-Checkpoint: 00-C
+Checkpoint: 00-D
 State: partial
 
-Verified Ultra, rain and published TEST against the unchanged game. Indexed 79 external evidence files and documented replay and test commands.
+Completed the technical findings for the unchanged motorcycle game, including mechanical and skeletal limits, crash depth, rendering and current mobile delivery.
 
-Next action: Complete the technical report, compare all five architecture options, record the owner approval gate and verify the final handover.
+Next action: Finish the five-option comparison, asset feasibility, proposed benchmark, owner approval gate and final verification receipt.
 
 Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
