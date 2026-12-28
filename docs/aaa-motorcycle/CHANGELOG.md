@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-28 · 00-B
+
+Collected the original game inventory, seven synthetic rig poses, controlled race and six recovery sequences. Confirmed road penetration and static fingers. Captured Auto and touch-layout performance. Base `678a8eb85a7c16bbbd6f4b3fb8182333e2f25d15`.
+
 ## 2026-12-28 · 00-A
 
 Archived the complete Phase 00 technical audit and engine evaluation brief before analysis. Recovery verified at 000-B with its current receipt. Base `ac07642e7762da4e8b7413ce6d0f1a9742a04468`.

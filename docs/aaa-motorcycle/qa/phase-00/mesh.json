@@ -1,0 +1,1905 @@
+{
+  "commit": "678a8eb85a7c16bbbd6f4b3fb8182333e2f25d15",
+  "chrome": "159.0.8154.113",
+  "caps": {
+    "MAX_TEXTURE_SIZE": 16384,
+    "MAX_RENDERBUFFER_SIZE": 16384,
+    "MAX_SAMPLES": 8,
+    "MAX_VERTEX_UNIFORM_VECTORS": 1024,
+    "MAX_TEXTURE_IMAGE_UNITS": 16
+  },
+  "extensions": [
+    "EXT_clip_control",
+    "EXT_color_buffer_float",
+    "EXT_color_buffer_half_float",
+    "EXT_conservative_depth",
+    "EXT_depth_clamp",
+    "EXT_disjoint_timer_query_webgl2",
+    "EXT_float_blend",
+    "EXT_polygon_offset_clamp",
+    "EXT_render_snorm",
+    "EXT_texture_compression_bptc",
+    "EXT_texture_compression_rgtc",
+    "EXT_texture_filter_anisotropic",
+    "EXT_texture_mirror_clamp_to_edge",
+    "EXT_texture_norm16",
+    "KHR_parallel_shader_compile",
+    "NV_shader_noperspective_interpolation",
+    "OES_draw_buffers_indexed",
+    "OES_sample_variables",
+    "OES_shader_multisample_interpolation",
+    "OES_texture_float_linear",
+    "WEBGL_blend_func_extended",
+    "WEBGL_clip_cull_distance",
+    "WEBGL_compressed_texture_astc",
+    "WEBGL_compressed_texture_etc",
+    "WEBGL_compressed_texture_etc1",
+    "WEBGL_compressed_texture_pvrtc",
+    "WEBGL_compressed_texture_s3tc",
+    "WEBGL_compressed_texture_s3tc_srgb",
+    "WEBGL_debug_renderer_info",
+    "WEBGL_debug_shaders",
+    "WEBGL_lose_context",
+    "WEBGL_multi_draw",
+    "WEBGL_polygon_mode",
+    "WEBGL_provoking_vertex",
+    "WEBGL_render_shared_exponent",
+    "WEBGL_shader_pixel_local_storage",
+    "WEBGL_stencil_texturing"
+  ],
+  "inventory": {
+    "bike": {
+      "vertices": 186202,
+      "triangles": 245754,
+      "uv": {
+        "vertices": 38054,
+        "triangles": 66798
+      },
+      "meshes": [
+        {
+          "name": "Body_Alloy",
+          "material": "Alloy",
+          "type": "MeshStandardMaterial",
+          "vertices": 51156,
+          "triangles": 56971,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Onyx",
+          "material": "Onyx",
+          "type": "MeshStandardMaterial",
+          "vertices": 30281,
+          "triangles": 49873,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Ti",
+          "material": "Ti",
+          "type": "MeshStandardMaterial",
+          "vertices": 4394,
+          "triangles": 5417,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Grip",
+          "material": "Grip",
+          "type": "MeshStandardMaterial",
+          "vertices": 5555,
+          "triangles": 9574,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Cast",
+          "material": "Cast",
+          "type": "MeshStandardMaterial",
+          "vertices": 26139,
+          "triangles": 21078,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Graphite",
+          "material": "Graphite",
+          "type": "MeshStandardMaterial",
+          "vertices": 19332,
+          "triangles": 31378,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Reflector",
+          "material": "Reflector",
+          "type": "MeshStandardMaterial",
+          "vertices": 383,
+          "triangles": 522,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Grip",
+          "material": "Grip",
+          "type": "MeshStandardMaterial",
+          "vertices": 4477,
+          "triangles": 8800,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Forged",
+          "material": "Forged",
+          "type": "MeshStandardMaterial",
+          "vertices": 2404,
+          "triangles": 3393,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Alloy",
+          "material": "Alloy",
+          "type": "MeshStandardMaterial",
+          "vertices": 4583,
+          "triangles": 5231,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Onyx",
+          "material": "Onyx",
+          "type": "MeshStandardMaterial",
+          "vertices": 3627,
+          "triangles": 6379,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Graphite",
+          "material": "Graphite",
+          "type": "MeshStandardMaterial",
+          "vertices": 573,
+          "triangles": 1122,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Shock",
+          "material": "Shock",
+          "type": "MeshStandardMaterial",
+          "vertices": 345,
+          "triangles": 656,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Oxide",
+          "material": "Oxide",
+          "type": "MeshStandardMaterial",
+          "vertices": 73,
+          "triangles": 142,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Grip",
+          "material": "Grip",
+          "type": "MeshStandardMaterial",
+          "vertices": 4552,
+          "triangles": 8866,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Front_Forged",
+          "material": "Forged",
+          "type": "MeshStandardMaterial",
+          "vertices": 1816,
+          "triangles": 3726,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Onyx",
+          "material": "Onyx",
+          "type": "MeshStandardMaterial",
+          "vertices": 1808,
+          "triangles": 2318,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Alloy",
+          "material": "Alloy",
+          "type": "MeshStandardMaterial",
+          "vertices": 17677,
+          "triangles": 17802,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Graphite",
+          "material": "Graphite",
+          "type": "MeshStandardMaterial",
+          "vertices": 953,
+          "triangles": 1906,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Fork",
+          "material": "Fork",
+          "type": "MeshStandardMaterial",
+          "vertices": 753,
+          "triangles": 1426,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Ti",
+          "material": "Ti",
+          "type": "MeshStandardMaterial",
+          "vertices": 64,
+          "triangles": 64,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Alloy",
+          "material": "Alloy",
+          "type": "MeshStandardMaterial",
+          "vertices": 866,
+          "triangles": 1429,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Blue",
+          "material": "Blue",
+          "type": "MeshStandardMaterial",
+          "vertices": 1011,
+          "triangles": 1025,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Paint",
+          "material": "Paint",
+          "type": "MeshStandardMaterial",
+          "vertices": 1958,
+          "triangles": 3868,
+          "attributes": [
+            "position",
+            "normal",
+            "uv"
+          ],
+          "maps": [
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Hide",
+          "material": "Hide",
+          "type": "MeshStandardMaterial",
+          "vertices": 590,
+          "triangles": 1172,
+          "attributes": [
+            "position",
+            "normal",
+            "uv"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Welt",
+          "material": "Welt",
+          "type": "MeshStandardMaterial",
+          "vertices": 169,
+          "triangles": 334,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Brake",
+          "material": "Brake",
+          "type": "MeshStandardMaterial",
+          "vertices": 118,
+          "triangles": 232,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_DRL",
+          "material": "DRL",
+          "type": "MeshStandardMaterial",
+          "vertices": 189,
+          "triangles": 370,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Glass",
+          "material": "Glass",
+          "type": "MeshStandardMaterial",
+          "vertices": 292,
+          "triangles": 568,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Paint",
+          "material": "Paint",
+          "type": "MeshStandardMaterial",
+          "vertices": 31,
+          "triangles": 54,
+          "attributes": [
+            "position",
+            "normal",
+            "uv"
+          ],
+          "maps": [
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Front_Paint",
+          "material": "Paint",
+          "type": "MeshStandardMaterial",
+          "vertices": 33,
+          "triangles": 58,
+          "attributes": [
+            "position",
+            "normal",
+            "uv"
+          ],
+          "maps": [
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        }
+      ]
+    },
+    "grid": {
+      "vertices": 52971,
+      "triangles": 69799,
+      "uv": {
+        "vertices": 6052,
+        "triangles": 8768
+      },
+      "meshes": [
+        {
+          "name": "Body_Alloy",
+          "material": "Alloy",
+          "type": "MeshStandardMaterial",
+          "vertices": 17030,
+          "triangles": 21943,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Onyx",
+          "material": "Onyx",
+          "type": "MeshStandardMaterial",
+          "vertices": 5222,
+          "triangles": 6477,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Ti",
+          "material": "Ti",
+          "type": "MeshStandardMaterial",
+          "vertices": 1458,
+          "triangles": 1616,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Grip",
+          "material": "Grip",
+          "type": "MeshStandardMaterial",
+          "vertices": 1004,
+          "triangles": 1155,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Cast",
+          "material": "Cast",
+          "type": "MeshStandardMaterial",
+          "vertices": 9186,
+          "triangles": 15491,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Graphite",
+          "material": "Graphite",
+          "type": "MeshStandardMaterial",
+          "vertices": 3177,
+          "triangles": 4075,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Reflector",
+          "material": "Reflector",
+          "type": "MeshStandardMaterial",
+          "vertices": 81,
+          "triangles": 66,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Grip",
+          "material": "Grip",
+          "type": "MeshStandardMaterial",
+          "vertices": 597,
+          "triangles": 1143,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Forged",
+          "material": "Forged",
+          "type": "MeshStandardMaterial",
+          "vertices": 638,
+          "triangles": 858,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Alloy",
+          "material": "Alloy",
+          "type": "MeshStandardMaterial",
+          "vertices": 1024,
+          "triangles": 1142,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Onyx",
+          "material": "Onyx",
+          "type": "MeshStandardMaterial",
+          "vertices": 449,
+          "triangles": 826,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Graphite",
+          "material": "Graphite",
+          "type": "MeshStandardMaterial",
+          "vertices": 95,
+          "triangles": 166,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Shock",
+          "material": "Shock",
+          "type": "MeshStandardMaterial",
+          "vertices": 320,
+          "triangles": 624,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Oxide",
+          "material": "Oxide",
+          "type": "MeshStandardMaterial",
+          "vertices": 54,
+          "triangles": 104,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Grip",
+          "material": "Grip",
+          "type": "MeshStandardMaterial",
+          "vertices": 604,
+          "triangles": 1151,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Front_Forged",
+          "material": "Forged",
+          "type": "MeshStandardMaterial",
+          "vertices": 266,
+          "triangles": 612,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Onyx",
+          "material": "Onyx",
+          "type": "MeshStandardMaterial",
+          "vertices": 465,
+          "triangles": 623,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Alloy",
+          "material": "Alloy",
+          "type": "MeshStandardMaterial",
+          "vertices": 9885,
+          "triangles": 9556,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Graphite",
+          "material": "Graphite",
+          "type": "MeshStandardMaterial",
+          "vertices": 188,
+          "triangles": 376,
+          "attributes": [
+            "uv",
+            "position",
+            "normal"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Fork",
+          "material": "Fork",
+          "type": "MeshStandardMaterial",
+          "vertices": 110,
+          "triangles": 185,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Ti",
+          "material": "Ti",
+          "type": "MeshStandardMaterial",
+          "vertices": 16,
+          "triangles": 16,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Alloy",
+          "material": "Alloy",
+          "type": "MeshStandardMaterial",
+          "vertices": 238,
+          "triangles": 329,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Blue",
+          "material": "Blue",
+          "type": "MeshStandardMaterial",
+          "vertices": 339,
+          "triangles": 319,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Paint",
+          "material": "Paint",
+          "type": "MeshStandardMaterial",
+          "vertices": 275,
+          "triangles": 502,
+          "attributes": [
+            "position",
+            "normal",
+            "uv"
+          ],
+          "maps": [
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Hide",
+          "material": "Hide",
+          "type": "MeshStandardMaterial",
+          "vertices": 80,
+          "triangles": 152,
+          "attributes": [
+            "position",
+            "normal",
+            "uv"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Welt",
+          "material": "Welt",
+          "type": "MeshStandardMaterial",
+          "vertices": 23,
+          "triangles": 42,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Brake",
+          "material": "Brake",
+          "type": "MeshStandardMaterial",
+          "vertices": 18,
+          "triangles": 32,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_DRL",
+          "material": "DRL",
+          "type": "MeshStandardMaterial",
+          "vertices": 53,
+          "triangles": 98,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Glass",
+          "material": "Glass",
+          "type": "MeshStandardMaterial",
+          "vertices": 44,
+          "triangles": 72,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "maps": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Paint",
+          "material": "Paint",
+          "type": "MeshStandardMaterial",
+          "vertices": 16,
+          "triangles": 24,
+          "attributes": [
+            "position",
+            "normal",
+            "uv"
+          ],
+          "maps": [
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Front_Paint",
+          "material": "Paint",
+          "type": "MeshStandardMaterial",
+          "vertices": 16,
+          "triangles": 24,
+          "attributes": [
+            "position",
+            "normal",
+            "uv"
+          ],
+          "maps": [
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap"
+          ],
+          "morphs": []
+        }
+      ]
+    },
+    "rider": {
+      "vertices": 12474,
+      "triangles": 21039,
+      "uv": {
+        "vertices": 12474,
+        "triangles": 21039
+      },
+      "meshes": [
+        {
+          "name": "Object_7",
+          "material": "mat_racer_girl",
+          "type": "MeshPhysicalMaterial",
+          "vertices": 12474,
+          "triangles": 21039,
+          "attributes": [
+            "skinIndex",
+            "normal",
+            "position",
+            "tangent",
+            "uv",
+            "skinWeight"
+          ],
+          "maps": [
+            "map",
+            "aoMap",
+            "normalMap",
+            "roughnessMap",
+            "metalnessMap",
+            "clearcoatRoughnessMap"
+          ],
+          "morphs": []
+        }
+      ]
+    }
+  },
+  "rider": {
+    "segments": {
+      "shoulders": 0.30774,
+      "hips": 0.22171,
+      "upperArm": 0.2716,
+      "forearm": 0.25209,
+      "thigh": 0.44912,
+      "shin": 0.42703
+    },
+    "bindDimensionsM": [
+      0.99758,
+      1.80254,
+      0.33722
+    ],
+    "bonesM": {
+      "_rootJoint": [
+        0,
+        0,
+        0
+      ],
+      "01": [
+        0.00174,
+        0.96849,
+        0.01228
+      ],
+      "Pelvis": [
+        0.01802,
+        1.07847,
+        0.01219
+      ],
+      "Spine": [
+        0.00174,
+        1.07967,
+        0.01219
+      ],
+      "Spine1": [
+        0.00174,
+        1.18799,
+        0.00797
+      ],
+      "Spine2": [
+        0.00174,
+        1.29669,
+        -0.0218
+      ],
+      "Neck": [
+        0.00174,
+        1.44598,
+        -0.05084
+      ],
+      "Head": [
+        0.00174,
+        1.5227,
+        -0.06827
+      ],
+      "L_Clavicle": [
+        0.02861,
+        1.44598,
+        -0.05153
+      ],
+      "L_UpperArm": [
+        0.15561,
+        1.40733,
+        -0.08002
+      ],
+      "L_Forearm": [
+        0.30274,
+        1.17905,
+        -0.08234
+      ],
+      "L_Hand": [
+        0.43905,
+        0.97819,
+        -0.01432
+      ],
+      "L_Finger0": [
+        0.43327,
+        0.95205,
+        0.03065
+      ],
+      "L_Finger01": [
+        0.43617,
+        0.93087,
+        0.04442
+      ],
+      "L_Finger02": [
+        0.44038,
+        0.90603,
+        0.04978
+      ],
+      "L_Finger4": [
+        0.47049,
+        0.87945,
+        -0.03594
+      ],
+      "L_Finger41": [
+        0.46384,
+        0.86745,
+        -0.03376
+      ],
+      "L_Finger42": [
+        0.45375,
+        0.85893,
+        -0.03191
+      ],
+      "L_Finger1": [
+        0.48904,
+        0.88542,
+        0.03527
+      ],
+      "L_Finger11": [
+        0.48664,
+        0.86653,
+        0.03993
+      ],
+      "L_Finger12": [
+        0.48098,
+        0.84942,
+        0.04345
+      ],
+      "L_Finger3": [
+        0.48293,
+        0.87215,
+        -0.01548
+      ],
+      "L_Finger31": [
+        0.47859,
+        0.85552,
+        -0.01566
+      ],
+      "L_Finger32": [
+        0.46755,
+        0.84074,
+        -0.01416
+      ],
+      "L_Finger2": [
+        0.49146,
+        0.87801,
+        0.00871
+      ],
+      "L_Finger21": [
+        0.49015,
+        0.85806,
+        0.01145
+      ],
+      "L_Finger22": [
+        0.48484,
+        0.83904,
+        0.01441
+      ],
+      "R_Clavicle": [
+        -0.02513,
+        1.44598,
+        -0.05153
+      ],
+      "R_UpperArm": [
+        -0.15213,
+        1.40733,
+        -0.08002
+      ],
+      "R_Forearm": [
+        -0.29926,
+        1.17905,
+        -0.08234
+      ],
+      "R_Hand": [
+        -0.43558,
+        0.97819,
+        -0.01432
+      ],
+      "R_Finger0": [
+        -0.4298,
+        0.95205,
+        0.03065
+      ],
+      "R_Finger01": [
+        -0.43269,
+        0.93087,
+        0.04443
+      ],
+      "R_Finger02": [
+        -0.4369,
+        0.90603,
+        0.04978
+      ],
+      "R_Finger4": [
+        -0.46701,
+        0.87945,
+        -0.03594
+      ],
+      "R_Finger41": [
+        -0.46036,
+        0.86745,
+        -0.03376
+      ],
+      "R_Finger42": [
+        -0.45028,
+        0.85894,
+        -0.03191
+      ],
+      "R_Finger3": [
+        -0.47945,
+        0.87215,
+        -0.01548
+      ],
+      "R_Finger31": [
+        -0.47511,
+        0.85552,
+        -0.01566
+      ],
+      "R_Finger32": [
+        -0.46407,
+        0.84074,
+        -0.01416
+      ],
+      "R_Finger2": [
+        -0.48798,
+        0.87801,
+        0.00871
+      ],
+      "R_Finger21": [
+        -0.48667,
+        0.85806,
+        0.01145
+      ],
+      "R_Finger22": [
+        -0.48136,
+        0.83904,
+        0.01441
+      ],
+      "R_Finger1": [
+        -0.48556,
+        0.88542,
+        0.03527
+      ],
+      "R_Finger11": [
+        -0.48316,
+        0.86653,
+        0.03994
+      ],
+      "R_Finger12": [
+        -0.47751,
+        0.84942,
+        0.04345
+      ],
+      "R_Thigh": [
+        -0.10912,
+        0.96849,
+        0.01228
+      ],
+      "R_Calf": [
+        -0.11713,
+        0.52229,
+        -0.03825
+      ],
+      "R_Foot": [
+        -0.12394,
+        0.1025,
+        -0.11621
+      ],
+      "R_Toe0": [
+        -0.14126,
+        0.00669,
+        -0.01236
+      ],
+      "L_Thigh": [
+        0.11259,
+        0.96849,
+        0.01228
+      ],
+      "L_Calf": [
+        0.12061,
+        0.52229,
+        -0.03825
+      ],
+      "L_Foot": [
+        0.12742,
+        0.1025,
+        -0.11621
+      ],
+      "L_Toe0": [
+        0.15288,
+        0.0141,
+        -0.01037
+      ]
+    },
+    "byBone": [
+      {
+        "name": "_rootJoint",
+        "parent": -1,
+        "influenced": 0,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_01",
+        "parent": 0,
+        "influenced": 227,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_Pelvis_02",
+        "parent": 1,
+        "influenced": 891,
+        "dominant": 359
+      },
+      {
+        "name": "Bip001_Spine_03",
+        "parent": 2,
+        "influenced": 556,
+        "dominant": 123
+      },
+      {
+        "name": "Bip001_Spine1_04",
+        "parent": 3,
+        "influenced": 665,
+        "dominant": 157
+      },
+      {
+        "name": "Bip001_Spine2_05",
+        "parent": 4,
+        "influenced": 3222,
+        "dominant": 1693
+      },
+      {
+        "name": "Bip001_Neck_06",
+        "parent": 5,
+        "influenced": 1161,
+        "dominant": 765
+      },
+      {
+        "name": "Bip001_Head_07",
+        "parent": 6,
+        "influenced": 4285,
+        "dominant": 3284
+      },
+      {
+        "name": "Bip001_L_Clavicle_08",
+        "parent": 6,
+        "influenced": 324,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_UpperArm_00",
+        "parent": 8,
+        "influenced": 794,
+        "dominant": 376
+      },
+      {
+        "name": "Bip001_L_Forearm_09",
+        "parent": 9,
+        "influenced": 931,
+        "dominant": 551
+      },
+      {
+        "name": "Bip001_L_Hand_010",
+        "parent": 10,
+        "influenced": 721,
+        "dominant": 387
+      },
+      {
+        "name": "Bip001_L_Finger0_011",
+        "parent": 11,
+        "influenced": 16,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger01_012",
+        "parent": 12,
+        "influenced": 295,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger02_013",
+        "parent": 13,
+        "influenced": 222,
+        "dominant": 48
+      },
+      {
+        "name": "Bip001_L_Finger4_014",
+        "parent": 11,
+        "influenced": 70,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger41_015",
+        "parent": 15,
+        "influenced": 0,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger42_016",
+        "parent": 16,
+        "influenced": 85,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger1_017",
+        "parent": 11,
+        "influenced": 62,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger11_018",
+        "parent": 18,
+        "influenced": 24,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger12_019",
+        "parent": 19,
+        "influenced": 89,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger3_020",
+        "parent": 11,
+        "influenced": 190,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger31_021",
+        "parent": 21,
+        "influenced": 101,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger32_022",
+        "parent": 22,
+        "influenced": 80,
+        "dominant": 25
+      },
+      {
+        "name": "Bip001_L_Finger2_023",
+        "parent": 11,
+        "influenced": 100,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger21_024",
+        "parent": 24,
+        "influenced": 89,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_L_Finger22_025",
+        "parent": 25,
+        "influenced": 61,
+        "dominant": 16
+      },
+      {
+        "name": "Bip001_R_Clavicle_026",
+        "parent": 6,
+        "influenced": 137,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_UpperArm_027",
+        "parent": 27,
+        "influenced": 704,
+        "dominant": 362
+      },
+      {
+        "name": "Bip001_R_Forearm_028",
+        "parent": 28,
+        "influenced": 862,
+        "dominant": 545
+      },
+      {
+        "name": "Bip001_R_Hand_029",
+        "parent": 29,
+        "influenced": 724,
+        "dominant": 391
+      },
+      {
+        "name": "Bip001_R_Finger0_030",
+        "parent": 30,
+        "influenced": 9,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger01_031",
+        "parent": 31,
+        "influenced": 288,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger02_032",
+        "parent": 32,
+        "influenced": 223,
+        "dominant": 49
+      },
+      {
+        "name": "Bip001_R_Finger4_033",
+        "parent": 30,
+        "influenced": 74,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger41_034",
+        "parent": 34,
+        "influenced": 0,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger42_035",
+        "parent": 35,
+        "influenced": 78,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger3_036",
+        "parent": 30,
+        "influenced": 183,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger31_037",
+        "parent": 37,
+        "influenced": 94,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger32_038",
+        "parent": 38,
+        "influenced": 74,
+        "dominant": 19
+      },
+      {
+        "name": "Bip001_R_Finger2_039",
+        "parent": 30,
+        "influenced": 106,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger21_040",
+        "parent": 40,
+        "influenced": 94,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger22_041",
+        "parent": 41,
+        "influenced": 69,
+        "dominant": 22
+      },
+      {
+        "name": "Bip001_R_Finger1_042",
+        "parent": 30,
+        "influenced": 73,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger11_043",
+        "parent": 43,
+        "influenced": 27,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Finger12_044",
+        "parent": 44,
+        "influenced": 106,
+        "dominant": 0
+      },
+      {
+        "name": "Bip001_R_Thigh_045",
+        "parent": 3,
+        "influenced": 897,
+        "dominant": 429
+      },
+      {
+        "name": "Bip001_R_Calf_046",
+        "parent": 46,
+        "influenced": 1305,
+        "dominant": 923
+      },
+      {
+        "name": "Bip001_R_Foot_047",
+        "parent": 47,
+        "influenced": 483,
+        "dominant": 180
+      },
+      {
+        "name": "Bip001_R_Toe0_048",
+        "parent": 48,
+        "influenced": 261,
+        "dominant": 144
+      },
+      {
+        "name": "Bip001_L_Thigh_049",
+        "parent": 3,
+        "influenced": 892,
+        "dominant": 500
+      },
+      {
+        "name": "Bip001_L_Calf_050",
+        "parent": 50,
+        "influenced": 1203,
+        "dominant": 832
+      },
+      {
+        "name": "Bip001_L_Foot_051",
+        "parent": 51,
+        "influenced": 402,
+        "dominant": 177
+      },
+      {
+        "name": "Bip001_L_Toe0_052",
+        "parent": 52,
+        "influenced": 246,
+        "dominant": 117
+      }
+    ],
+    "influences": [
+      0,
+      5926,
+      2484,
+      2275,
+      1789
+    ],
+    "invalid": 0,
+    "negative": 0,
+    "maxError": 4.470348358154297e-8,
+    "uniquePositions": 10548,
+    "indexed": {
+      "edges": 33458,
+      "one": 3799,
+      "moreThanTwo": 0
+    },
+    "weldedExact": {
+      "edges": 31585,
+      "one": 53,
+      "moreThanTwo": 0
+    },
+    "poses": {
+      "upright": {
+        "sampled": 32998,
+        "p01": 0.57024,
+        "p99": 1.84231,
+        "outside30": 2597,
+        "hotspots": [
+          [
+            "Bip001_Spine2_05",
+            384
+          ],
+          [
+            "Bip001_R_Calf_046",
+            247
+          ],
+          [
+            "Bip001_L_Thigh_049",
+            239
+          ],
+          [
+            "Bip001_L_Calf_050",
+            207
+          ]
+        ],
+        "changedFingerLocals": 0,
+        "targetErrorM": {
+          "L_Hand": 0,
+          "L_Foot": 0,
+          "R_Hand": 0,
+          "R_Foot": 0
+        },
+        "kneeCentresM": [
+          0.73408,
+          0.73408
+        ]
+      },
+      "tucked": {
+        "sampled": 32998,
+        "p01": 0.5365,
+        "p99": 1.99537,
+        "outside30": 3030,
+        "hotspots": [
+          [
+            "Bip001_Spine2_05",
+            446
+          ],
+          [
+            "Bip001_R_Calf_046",
+            249
+          ],
+          [
+            "Bip001_L_Thigh_049",
+            239
+          ],
+          [
+            "Bip001_L_UpperArm_00",
+            227
+          ]
+        ],
+        "changedFingerLocals": 0,
+        "targetErrorM": {
+          "L_Hand": 0,
+          "L_Foot": 0,
+          "R_Hand": 0,
+          "R_Foot": 0
+        },
+        "kneeCentresM": [
+          0.72859,
+          0.72859
+        ]
+      },
+      "left": {
+        "sampled": 32998,
+        "p01": 0.55238,
+        "p99": 1.99743,
+        "outside30": 2930,
+        "hotspots": [
+          [
+            "Bip001_Spine2_05",
+            428
+          ],
+          [
+            "Bip001_Neck_06",
+            271
+          ],
+          [
+            "Bip001_L_Thigh_049",
+            244
+          ],
+          [
+            "Bip001_R_Calf_046",
+            233
+          ]
+        ],
+        "changedFingerLocals": 0,
+        "targetErrorM": {
+          "L_Hand": 0,
+          "L_Foot": 0,
+          "R_Hand": 0,
+          "R_Foot": 0
+        },
+        "kneeCentresM": [
+          0.85052,
+          0.24655
+        ]
+      },
+      "right": {
+        "sampled": 32998,
+        "p01": 0.54581,
+        "p99": 1.99151,
+        "outside30": 2885,
+        "hotspots": [
+          [
+            "Bip001_Spine2_05",
+            421
+          ],
+          [
+            "Bip001_R_Calf_046",
+            251
+          ],
+          [
+            "Bip001_Neck_06",
+            249
+          ],
+          [
+            "Bip001_L_Thigh_049",
+            233
+          ]
+        ],
+        "changedFingerLocals": 0,
+        "targetErrorM": {
+          "L_Hand": 0,
+          "L_Foot": 0,
+          "R_Hand": 0,
+          "R_Foot": 0
+        },
+        "kneeCentresM": [
+          0.24655,
+          0.85052
+        ]
+      },
+      "braking": {
+        "sampled": 32998,
+        "p01": 0.57935,
+        "p99": 1.81725,
+        "outside30": 2521,
+        "hotspots": [
+          [
+            "Bip001_Spine2_05",
+            378
+          ],
+          [
+            "Bip001_R_Calf_046",
+            247
+          ],
+          [
+            "Bip001_L_Thigh_049",
+            239
+          ],
+          [
+            "Bip001_L_Calf_050",
+            209
+          ]
+        ],
+        "changedFingerLocals": 0,
+        "targetErrorM": {
+          "L_Hand": 0,
+          "L_Foot": 0,
+          "R_Hand": 0,
+          "R_Foot": 0
+        },
+        "kneeCentresM": [
+          0.73326,
+          0.73326
+        ]
+      },
+      "mountL": {
+        "sampled": 32998,
+        "p01": 0.53354,
+        "p99": 2.0036,
+        "outside30": 2958,
+        "hotspots": [
+          [
+            "Bip001_Spine2_05",
+            492
+          ],
+          [
+            "Bip001_R_Calf_046",
+            292
+          ],
+          [
+            "Bip001_L_UpperArm_00",
+            272
+          ],
+          [
+            "Bip001_R_Thigh_045",
+            254
+          ]
+        ],
+        "changedFingerLocals": 0,
+        "targetErrorM": {},
+        "kneeCentresM": []
+      },
+      "mountR": {
+        "sampled": 32998,
+        "p01": 0.55371,
+        "p99": 2.03153,
+        "outside30": 2920,
+        "hotspots": [
+          [
+            "Bip001_Spine2_05",
+            498
+          ],
+          [
+            "Bip001_R_UpperArm_027",
+            268
+          ],
+          [
+            "Bip001_L_Thigh_049",
+            259
+          ],
+          [
+            "Bip001_L_UpperArm_00",
+            253
+          ]
+        ],
+        "changedFingerLocals": 0,
+        "targetErrorM": {},
+        "kneeCentresM": []
+      }
+    }
+  }
+}

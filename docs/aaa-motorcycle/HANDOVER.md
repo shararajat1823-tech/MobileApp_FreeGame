@@ -1,12 +1,12 @@
 # Account handover
 
 Phase: 00
-Checkpoint: 00-A
+Checkpoint: 00-B
 State: partial
 
-Next action: Inspect the existing repository and shipped meshes, then capture and measure the unchanged test build for sections A–I.
+Next action: Complete the Ultra and wet measurements, review the visuals and platform constraints, then write the engine comparison, evidence and recommendation in qa/PHASE_00.md.
 
-Archived the complete Phase 00 technical audit and engine evaluation brief before analysis. Recovery verified at 000-B with its current receipt. See [checkpoint](LIVE_CHECKPOINT.md) for verification and outstanding work. Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
+Collected the original game inventory, seven synthetic rig poses, controlled race and six recovery sequences. Confirmed road penetration and static fingers. Captured Auto and touch-layout performance. See [checkpoint](LIVE_CHECKPOINT.md) for verification and outstanding work. Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
 
 ## Switch accounts
 

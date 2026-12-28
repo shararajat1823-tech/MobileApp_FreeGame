@@ -1,17 +1,19 @@
 # Live checkpoint
 
 Phase: 00
-Checkpoint: 00-A
+Checkpoint: 00-B
 State: partial
-Last confirmed remote SHA: ac07642e7762da4e8b7413ce6d0f1a9742a04468
+Last confirmed remote SHA: 678a8eb85a7c16bbbd6f4b3fb8182333e2f25d15
 
-Archived the complete Phase 00 technical audit and engine evaluation brief before analysis. Recovery verified at 000-B with its current receipt.
+Collected the original game inventory, seven synthetic rig poses, controlled race and six recovery sequences. Confirmed road penetration and static fingers. Captured Auto and touch-layout performance.
 
-**Verification.** `git fetch origin test` and `node docs/aaa-motorcycle/qa/verify.mjs --remote` passed at the base above. Both counts zero. Read the root rules and all memory records. The owner supplied and authorized this audit on 28 December 2026. The 5,868-byte original was copied exactly, SHA-256 `b8573710bea1eba1c59b2e5c4eaf6bb4e6518cb8c9d001d27cd082c09f875f43`.
+**Files.** CURRENT_TASK, LIVE_CHECKPOINT, HANDOVER, CHANGELOG, PHASE_PROGRESS, KNOWN_DEFECTS and qa/phase-00/{mesh-probe.cjs,profiles.cjs,mesh.json,runs.json}. This is evidence collection only. See [decoded meshes](qa/phase-00/mesh.json) and [run summary](qa/phase-00/runs.json). All game assets and code match the pre-audit checkout.
 
-**Paths.** phases/phase-00.md, phases/README.md, CURRENT_TASK, LIVE_CHECKPOINT, HANDOVER, CONVERSATION_CONTEXT, CHANGELOG, PHASE_PROGRESS and SUPER_MASTER_DIRECTIVE in this directory. Analysis and evidence are pending. Preserve local, remote, QA and release status separately.
+**Observed.** At revision 678a8eb, Chrome 159 local, `node tools/bike-audit/assets.cjs` matched the earlier inventory. `node tools/bike-audit/measure.cjs OUT 60` and a second run with `--touch` sampled 3,600 frames each on the same Mac. `smoke.cjs`, `capture.cjs OUT --motion` and `contacts.cjs` passed their harness checks. Six crashes recovered, but an impact put the calf 253.9 mm below the asphalt. `node docs/aaa-motorcycle/qa/phase-00/mesh-probe.cjs OUT` found zero finger rotation changes after normalizing quaternions. All five tests/web/velocity suites passed, including 1,440 assisted steering cases. The optional local videos require regeneration from the capture sequence if unavailable. No real mobile hardware result or comparative engine build is available. No engine selected.
 
-Next action: Inspect the existing repository and shipped meshes, then capture and measure the unchanged test build for sections A–I.
+**Pending.** Verify the added profiles.cjs variants with external output directories and final arguments `ultra` and `wet`. Complete technical review, sources, production requirements, feasibility and proof-of-concept criteria.
+
+Next action: Complete the Ultra and wet measurements, review the visuals and platform constraints, then write the engine comparison, evidence and recommendation in qa/PHASE_00.md.
 
 Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
 
