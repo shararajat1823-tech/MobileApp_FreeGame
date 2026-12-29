@@ -1,0 +1,1236 @@
+{
+  "inventory": {
+    "rider": {
+      "vertices": 12474,
+      "triangles": 21039,
+      "meshes": [
+        {
+          "name": "Object_7",
+          "vertices": 12474,
+          "triangles": 21039,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 1024,
+              "heightPx": 1024
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 1024,
+              "heightPx": 1024
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 1024,
+              "heightPx": 1024
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 1024,
+              "heightPx": 1024
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 1024,
+              "heightPx": 1024
+            },
+            {
+              "slot": "clearcoatRoughnessMap",
+              "widthPx": 1024,
+              "heightPx": 1024
+            }
+          ],
+          "morphs": []
+        }
+      ]
+    },
+    "bike": {
+      "vertices": 186202,
+      "triangles": 245754,
+      "meshes": [
+        {
+          "name": "Body_Alloy",
+          "vertices": 51156,
+          "triangles": 56971,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Onyx",
+          "vertices": 30281,
+          "triangles": 49873,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Ti",
+          "vertices": 4394,
+          "triangles": 5417,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Grip",
+          "vertices": 5555,
+          "triangles": 9574,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Cast",
+          "vertices": 26139,
+          "triangles": 21078,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Graphite",
+          "vertices": 19332,
+          "triangles": 31378,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Reflector",
+          "vertices": 383,
+          "triangles": 522,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Grip",
+          "vertices": 4477,
+          "triangles": 8800,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Forged",
+          "vertices": 2404,
+          "triangles": 3393,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Alloy",
+          "vertices": 4583,
+          "triangles": 5231,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Onyx",
+          "vertices": 3627,
+          "triangles": 6379,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Graphite",
+          "vertices": 573,
+          "triangles": 1122,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Shock",
+          "vertices": 345,
+          "triangles": 656,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Oxide",
+          "vertices": 73,
+          "triangles": 142,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Grip",
+          "vertices": 4552,
+          "triangles": 8866,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Front_Forged",
+          "vertices": 1816,
+          "triangles": 3726,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Onyx",
+          "vertices": 1808,
+          "triangles": 2318,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Alloy",
+          "vertices": 17677,
+          "triangles": 17802,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Graphite",
+          "vertices": 953,
+          "triangles": 1906,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Fork",
+          "vertices": 753,
+          "triangles": 1426,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Ti",
+          "vertices": 64,
+          "triangles": 64,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Alloy",
+          "vertices": 866,
+          "triangles": 1429,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Blue",
+          "vertices": 1011,
+          "triangles": 1025,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Paint",
+          "vertices": 1958,
+          "triangles": 3868,
+          "textures": [
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Hide",
+          "vertices": 590,
+          "triangles": 1172,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Welt",
+          "vertices": 169,
+          "triangles": 334,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Brake",
+          "vertices": 118,
+          "triangles": 232,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_DRL",
+          "vertices": 189,
+          "triangles": 370,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Glass",
+          "vertices": 292,
+          "triangles": 568,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Paint",
+          "vertices": 31,
+          "triangles": 54,
+          "textures": [
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Front_Paint",
+          "vertices": 33,
+          "triangles": 58,
+          "textures": [
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        }
+      ]
+    },
+    "grid": {
+      "vertices": 52971,
+      "triangles": 69799,
+      "meshes": [
+        {
+          "name": "Body_Alloy",
+          "vertices": 17030,
+          "triangles": 21943,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Onyx",
+          "vertices": 5222,
+          "triangles": 6477,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Ti",
+          "vertices": 1458,
+          "triangles": 1616,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Grip",
+          "vertices": 1004,
+          "triangles": 1155,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Cast",
+          "vertices": 9186,
+          "triangles": 15491,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Graphite",
+          "vertices": 3177,
+          "triangles": 4075,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Reflector",
+          "vertices": 81,
+          "triangles": 66,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Grip",
+          "vertices": 597,
+          "triangles": 1143,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Forged",
+          "vertices": 638,
+          "triangles": 858,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Alloy",
+          "vertices": 1024,
+          "triangles": 1142,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Onyx",
+          "vertices": 449,
+          "triangles": 826,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Graphite",
+          "vertices": 95,
+          "triangles": 166,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Shock",
+          "vertices": 320,
+          "triangles": 624,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Oxide",
+          "vertices": 54,
+          "triangles": 104,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Grip",
+          "vertices": 604,
+          "triangles": 1151,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Front_Forged",
+          "vertices": 266,
+          "triangles": 612,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Onyx",
+          "vertices": 465,
+          "triangles": 623,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Alloy",
+          "vertices": 9885,
+          "triangles": 9556,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Front_Graphite",
+          "vertices": 188,
+          "triangles": 376,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Fork",
+          "vertices": 110,
+          "triangles": 185,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Ti",
+          "vertices": 16,
+          "triangles": 16,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Suspension_Alloy",
+          "vertices": 238,
+          "triangles": 329,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Blue",
+          "vertices": 339,
+          "triangles": 319,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Paint",
+          "vertices": 275,
+          "triangles": 502,
+          "textures": [
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Hide",
+          "vertices": 80,
+          "triangles": 152,
+          "textures": [
+            {
+              "slot": "map",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Body_Welt",
+          "vertices": 23,
+          "triangles": 42,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Brake",
+          "vertices": 18,
+          "triangles": 32,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_DRL",
+          "vertices": 53,
+          "triangles": 98,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Body_Glass",
+          "vertices": 44,
+          "triangles": 72,
+          "textures": [],
+          "morphs": []
+        },
+        {
+          "name": "Rear_Paint",
+          "vertices": 16,
+          "triangles": 24,
+          "textures": [
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        },
+        {
+          "name": "Front_Paint",
+          "vertices": 16,
+          "triangles": 24,
+          "textures": [
+            {
+              "slot": "aoMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "normalMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "roughnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            },
+            {
+              "slot": "metalnessMap",
+              "widthPx": 512,
+              "heightPx": 512
+            }
+          ],
+          "morphs": []
+        }
+      ]
+    }
+  },
+  "hierarchy": [
+    {
+      "name": "_rootJoint",
+      "parent": -1
+    },
+    {
+      "name": "Bip001_01",
+      "parent": 0
+    },
+    {
+      "name": "Bip001_Pelvis_02",
+      "parent": 1
+    },
+    {
+      "name": "Bip001_Spine_03",
+      "parent": 2
+    },
+    {
+      "name": "Bip001_Spine1_04",
+      "parent": 3
+    },
+    {
+      "name": "Bip001_Spine2_05",
+      "parent": 4
+    },
+    {
+      "name": "Bip001_Neck_06",
+      "parent": 5
+    },
+    {
+      "name": "Bip001_Head_07",
+      "parent": 6
+    },
+    {
+      "name": "Bip001_L_Clavicle_08",
+      "parent": 6
+    },
+    {
+      "name": "Bip001_L_UpperArm_00",
+      "parent": 8
+    },
+    {
+      "name": "Bip001_L_Forearm_09",
+      "parent": 9
+    },
+    {
+      "name": "Bip001_L_Hand_010",
+      "parent": 10
+    },
+    {
+      "name": "Bip001_L_Finger0_011",
+      "parent": 11
+    },
+    {
+      "name": "Bip001_L_Finger01_012",
+      "parent": 12
+    },
+    {
+      "name": "Bip001_L_Finger02_013",
+      "parent": 13
+    },
+    {
+      "name": "Bip001_L_Finger4_014",
+      "parent": 11
+    },
+    {
+      "name": "Bip001_L_Finger41_015",
+      "parent": 15
+    },
+    {
+      "name": "Bip001_L_Finger42_016",
+      "parent": 16
+    },
+    {
+      "name": "Bip001_L_Finger1_017",
+      "parent": 11
+    },
+    {
+      "name": "Bip001_L_Finger11_018",
+      "parent": 18
+    },
+    {
+      "name": "Bip001_L_Finger12_019",
+      "parent": 19
+    },
+    {
+      "name": "Bip001_L_Finger3_020",
+      "parent": 11
+    },
+    {
+      "name": "Bip001_L_Finger31_021",
+      "parent": 21
+    },
+    {
+      "name": "Bip001_L_Finger32_022",
+      "parent": 22
+    },
+    {
+      "name": "Bip001_L_Finger2_023",
+      "parent": 11
+    },
+    {
+      "name": "Bip001_L_Finger21_024",
+      "parent": 24
+    },
+    {
+      "name": "Bip001_L_Finger22_025",
+      "parent": 25
+    },
+    {
+      "name": "Bip001_R_Clavicle_026",
+      "parent": 6
+    },
+    {
+      "name": "Bip001_R_UpperArm_027",
+      "parent": 27
+    },
+    {
+      "name": "Bip001_R_Forearm_028",
+      "parent": 28
+    },
+    {
+      "name": "Bip001_R_Hand_029",
+      "parent": 29
+    },
+    {
+      "name": "Bip001_R_Finger0_030",
+      "parent": 30
+    },
+    {
+      "name": "Bip001_R_Finger01_031",
+      "parent": 31
+    },
+    {
+      "name": "Bip001_R_Finger02_032",
+      "parent": 32
+    },
+    {
+      "name": "Bip001_R_Finger4_033",
+      "parent": 30
+    },
+    {
+      "name": "Bip001_R_Finger41_034",
+      "parent": 34
+    },
+    {
+      "name": "Bip001_R_Finger42_035",
+      "parent": 35
+    },
+    {
+      "name": "Bip001_R_Finger3_036",
+      "parent": 30
+    },
+    {
+      "name": "Bip001_R_Finger31_037",
+      "parent": 37
+    },
+    {
+      "name": "Bip001_R_Finger32_038",
+      "parent": 38
+    },
+    {
+      "name": "Bip001_R_Finger2_039",
+      "parent": 30
+    },
+    {
+      "name": "Bip001_R_Finger21_040",
+      "parent": 40
+    },
+    {
+      "name": "Bip001_R_Finger22_041",
+      "parent": 41
+    },
+    {
+      "name": "Bip001_R_Finger1_042",
+      "parent": 30
+    },
+    {
+      "name": "Bip001_R_Finger11_043",
+      "parent": 43
+    },
+    {
+      "name": "Bip001_R_Finger12_044",
+      "parent": 44
+    },
+    {
+      "name": "Bip001_R_Thigh_045",
+      "parent": 3
+    },
+    {
+      "name": "Bip001_R_Calf_046",
+      "parent": 46
+    },
+    {
+      "name": "Bip001_R_Foot_047",
+      "parent": 47
+    },
+    {
+      "name": "Bip001_R_Toe0_048",
+      "parent": 48
+    },
+    {
+      "name": "Bip001_L_Thigh_049",
+      "parent": 3
+    },
+    {
+      "name": "Bip001_L_Calf_050",
+      "parent": 50
+    },
+    {
+      "name": "Bip001_L_Foot_051",
+      "parent": 51
+    },
+    {
+      "name": "Bip001_L_Toe0_052",
+      "parent": 52
+    }
+  ],
+  "weights": {
+    "invalid": 0,
+    "maxSumError": 4.470348358154297e-8,
+    "influences": [
+      0,
+      5926,
+      2484,
+      2275,
+      1789
+    ]
+  },
+  "digits": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "jointEdges": {
+    "LKnee": 589,
+    "LElbow": 464,
+    "LWrist": 1172,
+    "LAnkle": 337,
+    "RKnee": 614,
+    "RElbow": 530,
+    "RWrist": 1091,
+    "RAnkle": 384
+  },
+  "edges": 32998,
+  "poseFields": [
+    "worldXM",
+    "worldYM",
+    "worldZM",
+    "localQx",
+    "localQy",
+    "localQz",
+    "localQw",
+    "bindDeltaRad"
+  ]
+}

@@ -99,4 +99,4 @@ async function run(fn) {
     assert.deepEqual(errors,[])
   } finally {await browser.close()}
 }
-module.exports={run,write,out,device}
+module.exports={run,write,out,device,instrument}

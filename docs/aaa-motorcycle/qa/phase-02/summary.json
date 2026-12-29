@@ -1,0 +1,2090 @@
+{
+  "source": {
+    "commit": "ba823ac0886a872fa38419caf3e60171c4b0a962",
+    "url": "http://game.test/#velocity-x",
+    "mode": "manual",
+    "chrome": "156.0.8078.79",
+    "assets": {
+      "vx-stands.js": {
+        "bytes": 62545,
+        "sha256": "7e22d46996d7da13e586c0567bd14c13d2af67044cb086b5d4d09ec204e67d16"
+      },
+      "three-160.min.js": {
+        "bytes": 670972,
+        "sha256": "065e0c72c029fdc6f8056fcb911e6407e45636701aba29b85c720f38d905113b"
+      },
+      "vx-quay-frame.js": {
+        "bytes": 1477378,
+        "sha256": "2a42ee3803a585fc911b21e08580d2bf94b05d07933119a9cac213397edf92b4"
+      },
+      "vx-quay-drive.js": {
+        "bytes": 1477378,
+        "sha256": "7984d5b0618bc7871a7df1a3f9f3590e999b191450cc8853b31daf10df4c5975"
+      },
+      "vx-quay-suit.js": {
+        "bytes": 1539817,
+        "sha256": "381ae9691be4585deb083ca354f8ea9df5e7a1f60b7ae2a844ea5bf97d60ffb5"
+      },
+      "vx-quay-light.js": {
+        "bytes": 452654,
+        "sha256": "5eeb3ec0d8a56204a0bdde2035795d8e8e478125605208f2d7e1ec63e0174502"
+      },
+      "velocity-glb.js": {
+        "bytes": 875293,
+        "sha256": "42a31ecec33b7cf30d470b9aaef643bb578cf42a3fa3d211bb518972f2e660a1"
+      },
+      "vx-quay-loaders.js": {
+        "bytes": 73907,
+        "sha256": "205d90eb4216faf908a74e73baed572c5e3b107ab425dd7461269598d078c20f"
+      },
+      "vx-horizon.webp": {
+        "bytes": 312344,
+        "sha256": "8ad8476ac327f4b9bf452c1fb393ec1377a087a69ed70fff58be8987bac995e6"
+      },
+      "vx-forest.webp": {
+        "bytes": 880380,
+        "sha256": "3301f8a69a3f734b04707797ca5e80c3c3978a26842d5bc3bad863a7b7e0540a"
+      },
+      "vx-quay-tarmac-normal.webp": {
+        "bytes": 203236,
+        "sha256": "56974204f21b73d7ac9c2bd3e9b25a89953fd23d2889e4e321c7ec5256079088"
+      },
+      "vx-quay-tarmac-arm.webp": {
+        "bytes": 19852,
+        "sha256": "a3cc5dd8318b0e60095bcf5b1dbd6219d5813dd2a690ffa79915b1a9412ff864"
+      }
+    },
+    "raceSHA256": "2332a4846a00a97eedf86f5e7f87988ee4d99b8a373a338d6c0ae3b1f8ad81ae",
+    "device": {
+      "version": "160",
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "viewport": [
+        768,
+        432
+      ],
+      "dpr": 1,
+      "css": [
+        768,
+        432
+      ],
+      "buffer": [
+        768,
+        432
+      ],
+      "quality": 1,
+      "film": false,
+      "track": "Skyline GP",
+      "lengthM": 1897.9264843943592,
+      "preset": 1,
+      "tier": 0,
+      "anisotropy": 2,
+      "maxAnisotropy": 16,
+      "racers": 4,
+      "seeds": [
+        3275,
+        3316,
+        3357,
+        3398
+      ],
+      "context": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": true,
+        "xrCompatible": false
+      }
+    }
+  },
+  "tickHz": 120,
+  "scenarios": {
+    "drive": {
+      "ticks": 480,
+      "fallTicks": 0,
+      "changes": [
+        {
+          "tick": 1,
+          "simS": 0.13333333333333333,
+          "stage": "Riding",
+          "hipStepMm": null,
+          "maxJointStepRad": null,
+          "stepBone": null
+        }
+      ],
+      "contacts": {
+        "LPalmMm": {
+          "n": 480,
+          "min": 31.96115734299069,
+          "p95": 32.189552219534306,
+          "max": 32.193757054312584
+        },
+        "RPalmMm": {
+          "n": 480,
+          "min": 29.28558699641847,
+          "p95": 29.476734349428124,
+          "max": 29.47726338773633
+        },
+        "LBootMm": {
+          "n": 480,
+          "min": 65.53613794190028,
+          "p95": 65.91131324174691,
+          "max": 66.12268512739469
+        },
+        "RBootMm": {
+          "n": 480,
+          "min": 50.26849437110555,
+          "p95": 51.07496257803012,
+          "max": 51.08065388871326
+        },
+        "hipSeatMm": {
+          "n": 480,
+          "min": 110.10798828220399,
+          "p95": 115.41509898663111,
+          "max": 115.55428570181647
+        },
+        "LWristMm": {
+          "n": 480,
+          "min": 0.00026174988380557194,
+          "p95": 0.00031893774964516765,
+          "max": 0.0003219875741442834
+        },
+        "RWristMm": {
+          "n": 480,
+          "min": 0.00024927242782109976,
+          "p95": 0.00026636405221033756,
+          "max": 0.0002671810124443475
+        },
+        "LAnkleMm": {
+          "n": 480,
+          "min": 0.00016386822414612398,
+          "p95": 0.00020022514965529838,
+          "max": 0.00020079853175728978
+        },
+        "RAnkleMm": {
+          "n": 480,
+          "min": 0.00014340417466890886,
+          "p95": 0.00015688434024378525,
+          "max": 0.00015689861009536704
+        }
+      },
+      "worst": {
+        "tick": 371,
+        "simS": 3.216666666666658,
+        "stage": "Riding",
+        "minMm": -44.57341342325787,
+        "vertex": 1663,
+        "region": "Bip001_R_Toe0_048"
+      },
+      "depthMm": {
+        "n": 480,
+        "min": 0,
+        "p95": 40.68605210792237,
+        "max": 44.57341342325787
+      },
+      "over10Ticks": 83,
+      "over10S": 0.6916666666666667,
+      "driftMm": null,
+      "maxJointStepRad": {
+        "n": 479,
+        "min": 0.00017462915895968194,
+        "p95": 0.019860585659557256,
+        "max": 0.02876337543813841
+      },
+      "strainedEdges": {
+        "n": 480,
+        "min": 2597,
+        "p95": 2933,
+        "max": 2955
+      },
+      "digitMaxRad": {
+        "n": 480,
+        "min": 2.9802322387695312e-8,
+        "p95": 2.9802322387695312e-8,
+        "max": 2.9802322387695312e-8
+      },
+      "separationTrackM": null,
+      "before": "9b31c0bf8287cd2ed7216235490c0db8e5d90bf48400520f7afeaf796fb46c11",
+      "after": "9b31c0bf8287cd2ed7216235490c0db8e5d90bf48400520f7afeaf796fb46c11"
+    },
+    "sharp": {
+      "ticks": 312,
+      "fallTicks": 0,
+      "changes": [
+        {
+          "tick": 1,
+          "simS": 0.13333333333333333,
+          "stage": "Riding",
+          "hipStepMm": null,
+          "maxJointStepRad": null,
+          "stepBone": null
+        }
+      ],
+      "contacts": {
+        "LPalmMm": {
+          "n": 312,
+          "min": 31.97951696174048,
+          "p95": 32.161204386996594,
+          "max": 32.16585843519963
+        },
+        "RPalmMm": {
+          "n": 312,
+          "min": 29.287892294731247,
+          "p95": 29.478529494318447,
+          "max": 29.48177192303027
+        },
+        "LBootMm": {
+          "n": 312,
+          "min": 65.64789474461666,
+          "p95": 65.97323713166567,
+          "max": 66.07766669012251
+        },
+        "RBootMm": {
+          "n": 312,
+          "min": 50.27121311392842,
+          "p95": 50.89737225621675,
+          "max": 50.918898889261314
+        },
+        "hipSeatMm": {
+          "n": 312,
+          "min": 110.17185454667062,
+          "p95": 113.00586074866,
+          "max": 113.27605295575243
+        },
+        "LWristMm": {
+          "n": 312,
+          "min": 0.00026349491497827475,
+          "p95": 0.00030130477533734035,
+          "max": 0.00032184649652760655
+        },
+        "RWristMm": {
+          "n": 312,
+          "min": 0.00025023649048836757,
+          "p95": 0.00026702512332301093,
+          "max": 0.00026712218689755945
+        },
+        "LAnkleMm": {
+          "n": 312,
+          "min": 0.00016391365552235885,
+          "p95": 0.00018583873130540002,
+          "max": 0.00018785023920207838
+        },
+        "RAnkleMm": {
+          "n": 312,
+          "min": 0.00014339757330662038,
+          "p95": 0.00015681563769712455,
+          "max": 0.0001568389352625426
+        }
+      },
+      "worst": {
+        "tick": 94,
+        "simS": 0.9083333333333325,
+        "stage": "Riding",
+        "minMm": -64.31116846958159,
+        "vertex": 9667,
+        "region": "Bip001_R_Toe0_048"
+      },
+      "depthMm": {
+        "n": 312,
+        "min": 0,
+        "p95": 60.64424341610782,
+        "max": 64.31116846958159
+      },
+      "over10Ticks": 68,
+      "over10S": 0.5666666666666667,
+      "driftMm": null,
+      "maxJointStepRad": {
+        "n": 311,
+        "min": 0.0006044657991663671,
+        "p95": 0.01917724025317423,
+        "max": 0.02824833666148048
+      },
+      "strainedEdges": {
+        "n": 312,
+        "min": 2594,
+        "p95": 2912,
+        "max": 2920
+      },
+      "digitMaxRad": {
+        "n": 312,
+        "min": 2.9802322387695312e-8,
+        "p95": 2.9802322387695312e-8,
+        "max": 2.9802322387695312e-8
+      },
+      "separationTrackM": null,
+      "before": "440c5dd616c4deadf429de85f40b62819bf7e99d6e83cea6a7bd6139e60c97af",
+      "after": "440c5dd616c4deadf429de85f40b62819bf7e99d6e83cea6a7bd6139e60c97af"
+    },
+    "impact-left": {
+      "ticks": 1406,
+      "fallTicks": 1286,
+      "changes": [
+        {
+          "tick": 1,
+          "simS": 0.13333333333333333,
+          "stage": "Destabilizing",
+          "hipStepMm": null,
+          "maxJointStepRad": null,
+          "stepBone": null
+        },
+        {
+          "tick": 12,
+          "simS": 0.22499999999999998,
+          "stage": "Separated",
+          "hipStepMm": 215.25992384909898,
+          "maxJointStepRad": 0.1351114685839657,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 113,
+          "simS": 1.0666666666666653,
+          "stage": "Impact",
+          "hipStepMm": 158.4993691241025,
+          "maxJointStepRad": 0.15380638605434416,
+          "stepBone": "Bip001_L_Foot_051"
+        },
+        {
+          "tick": 128,
+          "simS": 1.1916666666666649,
+          "stage": "Sliding",
+          "hipStepMm": 134.84264337367802,
+          "maxJointStepRad": 0.22393092596478795,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 245,
+          "simS": 2.1666666666666616,
+          "stage": "Settling",
+          "hipStepMm": 9.22462017743156,
+          "maxJointStepRad": 0.0025386554926392544,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 254,
+          "simS": 2.2416666666666614,
+          "stage": "Ground recovery",
+          "hipStepMm": 0.6125404613013515,
+          "maxJointStepRad": 0.0038332851607205468,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 298,
+          "simS": 2.6083333333333267,
+          "stage": "Kneeling",
+          "hipStepMm": 8.940252457045895,
+          "maxJointStepRad": 0.06849974064483072,
+          "stepBone": "Bip001_L_Hand_010"
+        },
+        {
+          "tick": 336,
+          "simS": 2.9249999999999923,
+          "stage": "Standing",
+          "hipStepMm": 8.58341990453143,
+          "maxJointStepRad": 0.022798812642123783,
+          "stepBone": "Bip001_L_Thigh_049"
+        },
+        {
+          "tick": 361,
+          "simS": 3.133333333333325,
+          "stage": "Locating bike",
+          "hipStepMm": 5.472236373272133,
+          "maxJointStepRad": 0.03066674596712665,
+          "stepBone": "Bip001_L_Thigh_049"
+        },
+        {
+          "tick": 409,
+          "simS": 3.5333333333333234,
+          "stage": "Running",
+          "hipStepMm": 0.01574306290693697,
+          "maxJointStepRad": 0.0001830888109639171,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 938,
+          "simS": 7.941666666666851,
+          "stage": "Aligning",
+          "hipStepMm": 1.3694501383044977,
+          "maxJointStepRad": 0.02089916675289398,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 973,
+          "simS": 8.233333333333507,
+          "stage": "Gripping",
+          "hipStepMm": 7.898447354976298,
+          "maxJointStepRad": 0.10285091788864843,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 997,
+          "simS": 8.433333333333495,
+          "stage": "Lifting",
+          "hipStepMm": 2.9994291605316126,
+          "maxJointStepRad": 0.07101081078386134,
+          "stepBone": "Bip001_L_UpperArm_00"
+        },
+        {
+          "tick": 1080,
+          "simS": 9.125000000000123,
+          "stage": "Stabilizing",
+          "hipStepMm": 5.634445546154977,
+          "maxJointStepRad": 0.04984802524273882,
+          "stepBone": "Bip001_R_UpperArm_027"
+        },
+        {
+          "tick": 1109,
+          "simS": 9.366666666666775,
+          "stage": "Mounting",
+          "hipStepMm": 0.1872184329439536,
+          "maxJointStepRad": 0.0014868092729589122,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 1273,
+          "simS": 10.733333333333364,
+          "stage": "Restarting",
+          "hipStepMm": 4.768882158278815,
+          "maxJointStepRad": 0.02208826033761319,
+          "stepBone": "Bip001_R_Foot_047"
+        },
+        {
+          "tick": 1287,
+          "simS": 10.850000000000025,
+          "stage": "Riding",
+          "hipStepMm": 1.1796333745820011,
+          "maxJointStepRad": 0.01356154664418299,
+          "stepBone": "Bip001_L_Forearm_09"
+        }
+      ],
+      "contacts": {
+        "LPalmMm": {
+          "n": 120,
+          "min": 31.973785780681016,
+          "p95": 32.00534788999721,
+          "max": 32.00808885478124
+        },
+        "RPalmMm": {
+          "n": 120,
+          "min": 29.278859320276865,
+          "p95": 29.30774622953851,
+          "max": 29.310319833102934
+        },
+        "LBootMm": {
+          "n": 120,
+          "min": 65.74361747516784,
+          "p95": 65.74759515072478,
+          "max": 65.74759553365622
+        },
+        "RBootMm": {
+          "n": 120,
+          "min": 50.787566800057476,
+          "p95": 50.793857426794844,
+          "max": 50.79385789417848
+        },
+        "hipSeatMm": {
+          "n": 120,
+          "min": 111.17753757656844,
+          "p95": 111.17946337082074,
+          "max": 111.17946341858735
+        },
+        "LWristMm": {
+          "n": 120,
+          "min": 0.0003156058482997184,
+          "p95": 0.000323610739096018,
+          "max": 0.0003236160982936671
+        },
+        "RWristMm": {
+          "n": 120,
+          "min": 0.0002495459677699693,
+          "p95": 0.00025169967549018633,
+          "max": 0.00025188248779064776
+        },
+        "LAnkleMm": {
+          "n": 120,
+          "min": 0.0001688458030796957,
+          "p95": 0.00016885148777736,
+          "max": 0.0001688514900711505
+        },
+        "RAnkleMm": {
+          "n": 120,
+          "min": 0.00014346138560725907,
+          "p95": 0.00014347219811755452,
+          "max": 0.00014347881642056876
+        }
+      },
+      "worst": {
+        "tick": 148,
+        "simS": 1.358333333333331,
+        "stage": "Sliding",
+        "minMm": -253.94087708837904,
+        "vertex": 8798,
+        "region": "Bip001_L_Calf_050"
+      },
+      "depthMm": {
+        "n": 1406,
+        "min": 0,
+        "p95": 161.27058936763288,
+        "max": 253.94087708837904
+      },
+      "over10Ticks": 237,
+      "over10S": 1.975,
+      "driftMm": {
+        "n": 728,
+        "min": 0,
+        "p95": 39.54545981699822,
+        "max": 120.84055643695663
+      },
+      "maxJointStepRad": {
+        "n": 1405,
+        "min": 0.0000012693130635647303,
+        "p95": 0.4178332587155443,
+        "max": 2.893956345552086
+      },
+      "strainedEdges": {
+        "n": 1406,
+        "min": 377,
+        "p95": 3201,
+        "max": 3842
+      },
+      "digitMaxRad": {
+        "n": 1406,
+        "min": 2.9802322387695312e-8,
+        "p95": 2.9802322387695312e-8,
+        "max": 2.9802322387695312e-8
+      },
+      "separationTrackM": {
+        "n": 1286,
+        "min": 0.21336123010569272,
+        "p95": 11.625618432825197,
+        "max": 11.625618432825197
+      },
+      "before": "89738ecdbe49450b37a801a2c229ac5fc1e07c3d7c59b77d86b9ed1f5d7bb667",
+      "after": "89738ecdbe49450b37a801a2c229ac5fc1e07c3d7c59b77d86b9ed1f5d7bb667",
+      "reference": {
+        "simS": 1.358333333333331,
+        "oldMm": -253.94087708835633,
+        "nowMm": -253.94087708837904,
+        "vertex": 8798
+      }
+    },
+    "impact-right": {
+      "ticks": 1406,
+      "fallTicks": 1286,
+      "changes": [
+        {
+          "tick": 1,
+          "simS": 0.13333333333333333,
+          "stage": "Destabilizing",
+          "hipStepMm": null,
+          "maxJointStepRad": null,
+          "stepBone": null
+        },
+        {
+          "tick": 12,
+          "simS": 0.22499999999999998,
+          "stage": "Separated",
+          "hipStepMm": 215.0697454291179,
+          "maxJointStepRad": 0.13699403221482448,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 113,
+          "simS": 1.0666666666666653,
+          "stage": "Impact",
+          "hipStepMm": 157.32184838954186,
+          "maxJointStepRad": 0.15379871366511152,
+          "stepBone": "Bip001_R_Foot_047"
+        },
+        {
+          "tick": 128,
+          "simS": 1.1916666666666649,
+          "stage": "Sliding",
+          "hipStepMm": 132.59960885474396,
+          "maxJointStepRad": 0.18343977129894334,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 245,
+          "simS": 2.1666666666666616,
+          "stage": "Settling",
+          "hipStepMm": 8.998230696483782,
+          "maxJointStepRad": 0.0025402678880651307,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 254,
+          "simS": 2.2416666666666614,
+          "stage": "Ground recovery",
+          "hipStepMm": 0.5993648950799326,
+          "maxJointStepRad": 0.003833681342167493,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 298,
+          "simS": 2.6083333333333267,
+          "stage": "Kneeling",
+          "hipStepMm": 9.000342163671766,
+          "maxJointStepRad": 0.06831531973436906,
+          "stepBone": "Bip001_L_Hand_010"
+        },
+        {
+          "tick": 336,
+          "simS": 2.9249999999999923,
+          "stage": "Standing",
+          "hipStepMm": 8.747924944849387,
+          "maxJointStepRad": 0.022798812642123783,
+          "stepBone": "Bip001_L_Thigh_049"
+        },
+        {
+          "tick": 361,
+          "simS": 3.133333333333325,
+          "stage": "Locating bike",
+          "hipStepMm": 5.629465152935668,
+          "maxJointStepRad": 0.03066674596712665,
+          "stepBone": "Bip001_L_Thigh_049"
+        },
+        {
+          "tick": 409,
+          "simS": 3.5333333333333234,
+          "stage": "Running",
+          "hipStepMm": 0.01563740357762062,
+          "maxJointStepRad": 0.0001830888109639171,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 938,
+          "simS": 7.941666666666851,
+          "stage": "Aligning",
+          "hipStepMm": 1.9957615733201748,
+          "maxJointStepRad": 0.020778979058014176,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 973,
+          "simS": 8.233333333333507,
+          "stage": "Gripping",
+          "hipStepMm": 7.891362736312264,
+          "maxJointStepRad": 0.10183583686483137,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 997,
+          "simS": 8.433333333333495,
+          "stage": "Lifting",
+          "hipStepMm": 2.9962233002712773,
+          "maxJointStepRad": 0.07058249427488274,
+          "stepBone": "Bip001_R_UpperArm_027"
+        },
+        {
+          "tick": 1080,
+          "simS": 9.125000000000123,
+          "stage": "Stabilizing",
+          "hipStepMm": 5.634445546154101,
+          "maxJointStepRad": 0.04984773851364369,
+          "stepBone": "Bip001_L_UpperArm_00"
+        },
+        {
+          "tick": 1109,
+          "simS": 9.366666666666775,
+          "stage": "Mounting",
+          "hipStepMm": 0.18721843294367255,
+          "maxJointStepRad": 0.0014868063748049404,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 1273,
+          "simS": 10.733333333333364,
+          "stage": "Restarting",
+          "hipStepMm": 4.768882158278573,
+          "maxJointStepRad": 0.0220882793285724,
+          "stepBone": "Bip001_L_Foot_051"
+        },
+        {
+          "tick": 1287,
+          "simS": 10.850000000000025,
+          "stage": "Riding",
+          "hipStepMm": 0.9109540398953252,
+          "maxJointStepRad": 0.00326735764480064,
+          "stepBone": "Bip001_R_Forearm_028"
+        }
+      ],
+      "contacts": {
+        "LPalmMm": {
+          "n": 120,
+          "min": 31.98368479194582,
+          "p95": 32.000874681191654,
+          "max": 32.00223545028329
+        },
+        "RPalmMm": {
+          "n": 120,
+          "min": 29.2878558214536,
+          "p95": 29.30367198674048,
+          "max": 29.304994542726853
+        },
+        "LBootMm": {
+          "n": 120,
+          "min": 65.74361747966736,
+          "p95": 65.74759515072557,
+          "max": 65.7475955336543
+        },
+        "RBootMm": {
+          "n": 120,
+          "min": 50.78758573210169,
+          "p95": 50.79387658509096,
+          "max": 50.79387701097479
+        },
+        "hipSeatMm": {
+          "n": 120,
+          "min": 111.17753751428303,
+          "p95": 111.17946337082047,
+          "max": 111.17946341858752
+        },
+        "LWristMm": {
+          "n": 120,
+          "min": 0.0003170169685530336,
+          "p95": 0.00032129685134957563,
+          "max": 0.00032148338536508594
+        },
+        "RWristMm": {
+          "n": 120,
+          "min": 0.0002501771633568016,
+          "p95": 0.000251454864893952,
+          "max": 0.00025156746321977787
+        },
+        "LAnkleMm": {
+          "n": 120,
+          "min": 0.00016884580129239625,
+          "p95": 0.00016885148751504236,
+          "max": 0.00016885148935660399
+        },
+        "RAnkleMm": {
+          "n": 120,
+          "min": 0.00014346138371908307,
+          "p95": 0.00014347220127629653,
+          "max": 0.00014347881871917026
+        }
+      },
+      "worst": {
+        "tick": 148,
+        "simS": 1.358333333333331,
+        "stage": "Sliding",
+        "minMm": -256.0146466992318,
+        "vertex": 9087,
+        "region": "Bip001_R_Calf_046"
+      },
+      "depthMm": {
+        "n": 1406,
+        "min": 0,
+        "p95": 161.5037564462547,
+        "max": 256.0146466992318
+      },
+      "over10Ticks": 244,
+      "over10S": 2.033333333333333,
+      "driftMm": {
+        "n": 728,
+        "min": 0,
+        "p95": 38.32478057997782,
+        "max": 118.12468049698286
+      },
+      "maxJointStepRad": {
+        "n": 1405,
+        "min": 0.0001830888109639171,
+        "p95": 0.4013481422667612,
+        "max": 2.894188447772811
+      },
+      "strainedEdges": {
+        "n": 1406,
+        "min": 377,
+        "p95": 3273,
+        "max": 3811
+      },
+      "digitMaxRad": {
+        "n": 1406,
+        "min": 2.9802322387695312e-8,
+        "p95": 2.9802322387695312e-8,
+        "max": 2.9802322387695312e-8
+      },
+      "separationTrackM": {
+        "n": 1286,
+        "min": 0.2144758606121162,
+        "p95": 11.627178906447005,
+        "max": 11.627178906447005
+      },
+      "before": "ebd8b4844954d1ea1a20a5b56edbb01731eaed84628b905d810d8546b5f4c30a",
+      "after": "ebd8b4844954d1ea1a20a5b56edbb01731eaed84628b905d810d8546b5f4c30a"
+    },
+    "wall-right": {
+      "ticks": 901,
+      "fallTicks": 781,
+      "changes": [
+        {
+          "tick": 1,
+          "simS": 0.13333333333333333,
+          "stage": "Destabilizing",
+          "hipStepMm": null,
+          "maxJointStepRad": null,
+          "stepBone": null
+        },
+        {
+          "tick": 12,
+          "simS": 0.22499999999999998,
+          "stage": "Separated",
+          "hipStepMm": 52.42583997200543,
+          "maxJointStepRad": 0.1030698723453773,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 66,
+          "simS": 0.675,
+          "stage": "Impact",
+          "hipStepMm": 45.32345050976221,
+          "maxJointStepRad": 0.3567765815859435,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 81,
+          "simS": 0.7999999999999996,
+          "stage": "Sliding",
+          "hipStepMm": 31.35728378688775,
+          "maxJointStepRad": 0.259195455035181,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 103,
+          "simS": 0.9833333333333323,
+          "stage": "Settling",
+          "hipStepMm": 9.46966577768821,
+          "maxJointStepRad": 0.05810500267339257,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 122,
+          "simS": 1.141666666666665,
+          "stage": "Ground recovery",
+          "hipStepMm": 0.5345438231316287,
+          "maxJointStepRad": 0.03164725727169574,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 166,
+          "simS": 1.5083333333333304,
+          "stage": "Kneeling",
+          "hipStepMm": 10.91485898045074,
+          "maxJointStepRad": 0.07715372422415041,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 204,
+          "simS": 1.824999999999996,
+          "stage": "Standing",
+          "hipStepMm": 8.268550907755369,
+          "maxJointStepRad": 0.040929961324796975,
+          "stepBone": "Bip001_R_UpperArm_027"
+        },
+        {
+          "tick": 229,
+          "simS": 2.0333333333333288,
+          "stage": "Locating bike",
+          "hipStepMm": 4.37661234835828,
+          "maxJointStepRad": 0.10085050552695297,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 258,
+          "simS": 2.2749999999999946,
+          "stage": "Walking",
+          "hipStepMm": 0.017024350196897794,
+          "maxJointStepRad": 0.00019766947221740904,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 433,
+          "simS": 3.7333333333333227,
+          "stage": "Aligning",
+          "hipStepMm": 3.1695652665704226,
+          "maxJointStepRad": 5.16191365590357e-8,
+          "stepBone": "Bip001_L_Hand_010"
+        },
+        {
+          "tick": 468,
+          "simS": 4.02499999999999,
+          "stage": "Gripping",
+          "hipStepMm": 7.928460307659017,
+          "maxJointStepRad": 0.109990009554126,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 492,
+          "simS": 4.225,
+          "stage": "Lifting",
+          "hipStepMm": 3.013076859294354,
+          "maxJointStepRad": 0.07751554233928928,
+          "stepBone": "Bip001_L_UpperArm_00"
+        },
+        {
+          "tick": 575,
+          "simS": 4.916666666666701,
+          "stage": "Stabilizing",
+          "hipStepMm": 5.634445546155089,
+          "maxJointStepRad": 0.049853159976564705,
+          "stepBone": "Bip001_R_UpperArm_027"
+        },
+        {
+          "tick": 604,
+          "simS": 5.158333333333379,
+          "stage": "Mounting",
+          "hipStepMm": 0.1872184329451538,
+          "maxJointStepRad": 0.0014868092729589122,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 768,
+          "simS": 6.525000000000114,
+          "stage": "Restarting",
+          "hipStepMm": 4.768882158278849,
+          "maxJointStepRad": 0.02208826033761319,
+          "stepBone": "Bip001_R_Foot_047"
+        },
+        {
+          "tick": 782,
+          "simS": 6.6416666666667865,
+          "stage": "Riding",
+          "hipStepMm": 0.7827057013132843,
+          "maxJointStepRad": 0.004770520978413793,
+          "stepBone": "Bip001_Spine1_04"
+        }
+      ],
+      "contacts": {
+        "LPalmMm": {
+          "n": 120,
+          "min": 31.97518795715635,
+          "p95": 31.998684050608794,
+          "max": 32.00185688786849
+        },
+        "RPalmMm": {
+          "n": 120,
+          "min": 29.280090173223662,
+          "p95": 29.301648487362748,
+          "max": 29.304616745739096
+        },
+        "LBootMm": {
+          "n": 120,
+          "min": 65.74361788710696,
+          "p95": 65.74759515071885,
+          "max": 65.74759553365178
+        },
+        "RBootMm": {
+          "n": 120,
+          "min": 50.788005564947625,
+          "p95": 50.794318544415454,
+          "max": 50.79431887889812
+        },
+        "hipSeatMm": {
+          "n": 120,
+          "min": 111.17753187330165,
+          "p95": 111.17946337082054,
+          "max": 111.17946341858762
+        },
+        "LWristMm": {
+          "n": 120,
+          "min": 0.00031708908561221935,
+          "p95": 0.0003232906183043897,
+          "max": 0.00032329884554615254
+        },
+        "RWristMm": {
+          "n": 120,
+          "min": 0.0002496503686869637,
+          "p95": 0.00025133651702920033,
+          "max": 0.0002515507738117049
+        },
+        "LAnkleMm": {
+          "n": 120,
+          "min": 0.00016884579369773626,
+          "p95": 0.00016885148801602942,
+          "max": 0.00016885148962272732
+        },
+        "RAnkleMm": {
+          "n": 120,
+          "min": 0.000143461392482599,
+          "p95": 0.00014347225421426602,
+          "max": 0.00014347885679935463
+        }
+      },
+      "worst": {
+        "tick": 144,
+        "simS": 1.3249999999999977,
+        "stage": "Ground recovery",
+        "minMm": -188.5518842642836,
+        "vertex": 1025,
+        "region": "Bip001_L_Toe0_052"
+      },
+      "depthMm": {
+        "n": 901,
+        "min": 0,
+        "p95": 169.711610485274,
+        "max": 188.5518842642836
+      },
+      "over10Ticks": 190,
+      "over10S": 1.5833333333333333,
+      "driftMm": {
+        "n": 240,
+        "min": 0,
+        "p95": 15.867321284366826,
+        "max": 81.7854573026386
+      },
+      "maxJointStepRad": {
+        "n": 900,
+        "min": 5.16191365590357e-8,
+        "p95": 0.21019433015910705,
+        "max": 2.233780228869034
+      },
+      "strainedEdges": {
+        "n": 901,
+        "min": 377,
+        "p95": 3421,
+        "max": 3807
+      },
+      "digitMaxRad": {
+        "n": 901,
+        "min": 2.9802322387695312e-8,
+        "p95": 2.9802322387695312e-8,
+        "max": 2.9802322387695312e-8
+      },
+      "separationTrackM": {
+        "n": 781,
+        "min": 0.22400003708466296,
+        "p95": 2.608340658352434,
+        "max": 2.608340658352434
+      },
+      "before": "7447673a5a19ef7e35017ce58beb76a645ea6273f1f23054d0e58f5424119c3f",
+      "after": "7447673a5a19ef7e35017ce58beb76a645ea6273f1f23054d0e58f5424119c3f",
+      "reference": {
+        "simS": 1.3249999999999977,
+        "oldMm": -188.5518842642836,
+        "nowMm": -188.5518842642836,
+        "vertex": 1025
+      }
+    },
+    "wall-left": {
+      "ticks": 901,
+      "fallTicks": 781,
+      "changes": [
+        {
+          "tick": 1,
+          "simS": 0.13333333333333333,
+          "stage": "Destabilizing",
+          "hipStepMm": null,
+          "maxJointStepRad": null,
+          "stepBone": null
+        },
+        {
+          "tick": 12,
+          "simS": 0.22499999999999998,
+          "stage": "Separated",
+          "hipStepMm": 53.833275186962624,
+          "maxJointStepRad": 0.10370910043440172,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 66,
+          "simS": 0.675,
+          "stage": "Impact",
+          "hipStepMm": 46.57428510494803,
+          "maxJointStepRad": 0.356885168084409,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 81,
+          "simS": 0.7999999999999996,
+          "stage": "Sliding",
+          "hipStepMm": 31.73299691106452,
+          "maxJointStepRad": 0.2598428228761857,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 103,
+          "simS": 0.9833333333333323,
+          "stage": "Settling",
+          "hipStepMm": 9.34331124777302,
+          "maxJointStepRad": 0.05810124969276632,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 122,
+          "simS": 1.141666666666665,
+          "stage": "Ground recovery",
+          "hipStepMm": 0.5406741255242401,
+          "maxJointStepRad": 0.03154932916080576,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 166,
+          "simS": 1.5083333333333304,
+          "stage": "Kneeling",
+          "hipStepMm": 11.00327111156118,
+          "maxJointStepRad": 0.07715282301022701,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 204,
+          "simS": 1.824999999999996,
+          "stage": "Standing",
+          "hipStepMm": 8.462669579408228,
+          "maxJointStepRad": 0.040929961324796975,
+          "stepBone": "Bip001_R_UpperArm_027"
+        },
+        {
+          "tick": 229,
+          "simS": 2.0333333333333288,
+          "stage": "Locating bike",
+          "hipStepMm": 4.463029227152565,
+          "maxJointStepRad": 0.10085050552695297,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 258,
+          "simS": 2.2749999999999946,
+          "stage": "Walking",
+          "hipStepMm": 0.016865025424695413,
+          "maxJointStepRad": 0.00019766947221740904,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 433,
+          "simS": 3.7333333333333227,
+          "stage": "Aligning",
+          "hipStepMm": 3.2011787118175965,
+          "maxJointStepRad": 5.16191365590357e-8,
+          "stepBone": "Bip001_L_Hand_010"
+        },
+        {
+          "tick": 468,
+          "simS": 4.02499999999999,
+          "stage": "Gripping",
+          "hipStepMm": 7.918169138834953,
+          "maxJointStepRad": 0.10991740596631353,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 492,
+          "simS": 4.225,
+          "stage": "Lifting",
+          "hipStepMm": 3.008703335569059,
+          "maxJointStepRad": 0.0774800985571608,
+          "stepBone": "Bip001_R_UpperArm_027"
+        },
+        {
+          "tick": 575,
+          "simS": 4.916666666666701,
+          "stage": "Stabilizing",
+          "hipStepMm": 5.63444554615588,
+          "maxJointStepRad": 0.049852878755125424,
+          "stepBone": "Bip001_L_UpperArm_00"
+        },
+        {
+          "tick": 604,
+          "simS": 5.158333333333379,
+          "stage": "Mounting",
+          "hipStepMm": 0.18721843294447418,
+          "maxJointStepRad": 0.0014868063748049404,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 768,
+          "simS": 6.525000000000114,
+          "stage": "Restarting",
+          "hipStepMm": 4.768882158278959,
+          "maxJointStepRad": 0.0220882793285724,
+          "stepBone": "Bip001_L_Foot_051"
+        },
+        {
+          "tick": 782,
+          "simS": 6.6416666666667865,
+          "stage": "Riding",
+          "hipStepMm": 1.185834950816714,
+          "maxJointStepRad": 0.005653075332829972,
+          "stepBone": "Bip001_L_Forearm_09"
+        }
+      ],
+      "contacts": {
+        "LPalmMm": {
+          "n": 120,
+          "min": 31.98493981957039,
+          "p95": 31.99922761945641,
+          "max": 32.00062051755567
+        },
+        "RPalmMm": {
+          "n": 120,
+          "min": 29.289058739145844,
+          "p95": 29.30223598976603,
+          "max": 29.303588024491635
+        },
+        "LBootMm": {
+          "n": 120,
+          "min": 65.74361792823227,
+          "p95": 65.74759515072185,
+          "max": 65.74759553365509
+        },
+        "RBootMm": {
+          "n": 120,
+          "min": 50.78786251843273,
+          "p95": 50.79417477063589,
+          "max": 50.79417512114361
+        },
+        "hipSeatMm": {
+          "n": 120,
+          "min": 111.17753130398175,
+          "p95": 111.17946337082076,
+          "max": 111.1794634185874
+        },
+        "LWristMm": {
+          "n": 120,
+          "min": 0.00031736997164254487,
+          "p95": 0.00032102252816352785,
+          "max": 0.0003211806257754081
+        },
+        "RWristMm": {
+          "n": 120,
+          "min": 0.000250262145025963,
+          "p95": 0.00025136991345083427,
+          "max": 0.00025148512499072087
+        },
+        "LAnkleMm": {
+          "n": 120,
+          "min": 0.00016884579496210484,
+          "p95": 0.00016885148785426252,
+          "max": 0.0001688514910796258
+        },
+        "RAnkleMm": {
+          "n": 120,
+          "min": 0.0001434613918671467,
+          "p95": 0.00014347225334010883,
+          "max": 0.0001434788578834149
+        }
+      },
+      "worst": {
+        "tick": 144,
+        "simS": 1.3249999999999977,
+        "stage": "Ground recovery",
+        "minMm": -190.70215558653078,
+        "vertex": 9681,
+        "region": "Bip001_R_Toe0_048"
+      },
+      "depthMm": {
+        "n": 901,
+        "min": 0,
+        "p95": 170.2403082942803,
+        "max": 190.70215558653078
+      },
+      "over10Ticks": 193,
+      "over10S": 1.6083333333333334,
+      "driftMm": {
+        "n": 240,
+        "min": 0,
+        "p95": 16.493333843968774,
+        "max": 84.73083999066736
+      },
+      "maxJointStepRad": {
+        "n": 900,
+        "min": 5.16191365590357e-8,
+        "p95": 0.21721274959185327,
+        "max": 2.23373853759053
+      },
+      "strainedEdges": {
+        "n": 901,
+        "min": 377,
+        "p95": 3429,
+        "max": 3786
+      },
+      "digitMaxRad": {
+        "n": 901,
+        "min": 2.9802322387695312e-8,
+        "p95": 2.9802322387695312e-8,
+        "max": 2.9802322387695312e-8
+      },
+      "separationTrackM": {
+        "n": 781,
+        "min": 0.22400003708466296,
+        "p95": 2.6085163816606762,
+        "max": 2.6085163816606762
+      },
+      "before": "ddb2add8f8b5409cc2575771bac13256f477a0f43026e148b9f851cf2df253ab",
+      "after": "ddb2add8f8b5409cc2575771bac13256f477a0f43026e148b9f851cf2df253ab",
+      "reference": {
+        "simS": 1.3249999999999977,
+        "oldMm": -190.70215558653078,
+        "nowMm": -190.70215558653078,
+        "vertex": 9681
+      }
+    },
+    "rear": {
+      "ticks": 1405,
+      "fallTicks": 824,
+      "changes": [
+        {
+          "tick": 1,
+          "simS": 0.13333333333333333,
+          "stage": "Destabilizing",
+          "hipStepMm": null,
+          "maxJointStepRad": null,
+          "stepBone": null
+        },
+        {
+          "tick": 12,
+          "simS": 0.22499999999999998,
+          "stage": "Separated",
+          "hipStepMm": 70.41248453233071,
+          "maxJointStepRad": 0.11025745788646658,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 67,
+          "simS": 0.6833333333333333,
+          "stage": "Impact",
+          "hipStepMm": 59.278794959016516,
+          "maxJointStepRad": 0.21801327586872912,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 82,
+          "simS": 0.8083333333333329,
+          "stage": "Sliding",
+          "hipStepMm": 43.7101271459921,
+          "maxJointStepRad": 0.12134946640153108,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 120,
+          "simS": 1.1249999999999984,
+          "stage": "Settling",
+          "hipStepMm": 9.08504827546858,
+          "maxJointStepRad": 0.05687591403179213,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 129,
+          "simS": 1.1999999999999982,
+          "stage": "Ground recovery",
+          "hipStepMm": 1.0104411687806927,
+          "maxJointStepRad": 0.03652393560326959,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 173,
+          "simS": 1.5666666666666635,
+          "stage": "Kneeling",
+          "hipStepMm": 7.4984190720779305,
+          "maxJointStepRad": 0.21293808095330363,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 211,
+          "simS": 1.883333333333329,
+          "stage": "Standing",
+          "hipStepMm": 13.790857171056206,
+          "maxJointStepRad": 0.043001037187511575,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 236,
+          "simS": 2.091666666666662,
+          "stage": "Locating bike",
+          "hipStepMm": 4.1586063967128855,
+          "maxJointStepRad": 0.07861589600553022,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 267,
+          "simS": 2.3499999999999943,
+          "stage": "Walking",
+          "hipStepMm": 0.014405026773269526,
+          "maxJointStepRad": 0.00013515974538316308,
+          "stepBone": "Bip001_L_Thigh_049"
+        },
+        {
+          "tick": 476,
+          "simS": 4.09166666666666,
+          "stage": "Aligning",
+          "hipStepMm": 1.3972074938970038,
+          "maxJointStepRad": 0.009099216678224302,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 511,
+          "simS": 4.383333333333341,
+          "stage": "Gripping",
+          "hipStepMm": 7.905838978471604,
+          "maxJointStepRad": 0.1065047400421564,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 535,
+          "simS": 4.583333333333351,
+          "stage": "Lifting",
+          "hipStepMm": 3.003112994073598,
+          "maxJointStepRad": 0.07562399169288885,
+          "stepBone": "Bip001_R_UpperArm_027"
+        },
+        {
+          "tick": 618,
+          "simS": 5.275000000000052,
+          "stage": "Stabilizing",
+          "hipStepMm": 5.634445546155432,
+          "maxJointStepRad": 0.04985237510847167,
+          "stepBone": "Bip001_L_UpperArm_00"
+        },
+        {
+          "tick": 647,
+          "simS": 5.516666666666731,
+          "stage": "Mounting",
+          "hipStepMm": 0.18721843294338059,
+          "maxJointStepRad": 0.0014868063748049404,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 811,
+          "simS": 6.883333333333465,
+          "stage": "Restarting",
+          "hipStepMm": 4.768882158278134,
+          "maxJointStepRad": 0.0220882793285724,
+          "stepBone": "Bip001_L_Foot_051"
+        },
+        {
+          "tick": 825,
+          "simS": 7.000000000000138,
+          "stage": "Riding",
+          "hipStepMm": 1.0751937053755956,
+          "maxJointStepRad": 0.012260758375545865,
+          "stepBone": "Bip001_L_Forearm_09"
+        }
+      ],
+      "contacts": {
+        "LPalmMm": {
+          "n": 581,
+          "min": 31.974631992577088,
+          "p95": 32.07271466682515,
+          "max": 32.07306133295858
+        },
+        "RPalmMm": {
+          "n": 581,
+          "min": 29.279622483619395,
+          "p95": 29.460673661754978,
+          "max": 29.47285651186505
+        },
+        "LBootMm": {
+          "n": 581,
+          "min": 65.74151483028227,
+          "p95": 65.87779799030005,
+          "max": 66.04268568730096
+        },
+        "RBootMm": {
+          "n": 581,
+          "min": 50.30988527071179,
+          "p95": 50.79394541020578,
+          "max": 50.794030263246135
+        },
+        "hipSeatMm": {
+          "n": 581,
+          "min": 110.1356119650306,
+          "p95": 111.17945630482168,
+          "max": 111.17946341858733
+        },
+        "LWristMm": {
+          "n": 581,
+          "min": 0.00027314743703888686,
+          "p95": 0.0003226113175554229,
+          "max": 0.0003234302240831419
+        },
+        "RWristMm": {
+          "n": 581,
+          "min": 0.00024960326244415727,
+          "p95": 0.0002628870506201923,
+          "max": 0.0002650084942283098
+        },
+        "LAnkleMm": {
+          "n": 581,
+          "min": 0.00016442921677674375,
+          "p95": 0.00016885147042847122,
+          "max": 0.00016885149086628975
+        },
+        "RAnkleMm": {
+          "n": 581,
+          "min": 0.000143461360329177,
+          "p95": 0.00015440524840868296,
+          "max": 0.0001561002808981142
+        }
+      },
+      "worst": {
+        "tick": 167,
+        "simS": 1.5166666666666637,
+        "stage": "Ground recovery",
+        "minMm": -139.61999705815933,
+        "vertex": 9525,
+        "region": "Bip001_R_Foot_047"
+      },
+      "depthMm": {
+        "n": 1405,
+        "min": 0,
+        "p95": 11.787693850533117,
+        "max": 139.61999705815933
+      },
+      "over10Ticks": 77,
+      "over10S": 0.6416666666666667,
+      "driftMm": {
+        "n": 286,
+        "min": 0,
+        "p95": 17.476445202055427,
+        "max": 91.47017948599493
+      },
+      "maxJointStepRad": {
+        "n": 1404,
+        "min": 0.00013515974538316308,
+        "p95": 0.21293808095330363,
+        "max": 2.241470008457768
+      },
+      "strainedEdges": {
+        "n": 1405,
+        "min": 377,
+        "p95": 3284,
+        "max": 3790
+      },
+      "digitMaxRad": {
+        "n": 1405,
+        "min": 2.9802322387695312e-8,
+        "p95": 2.9802322387695312e-8,
+        "max": 2.9802322387695312e-8
+      },
+      "separationTrackM": {
+        "n": 824,
+        "min": 0.22400016757150187,
+        "p95": 3.24768787807599,
+        "max": 3.24768787807599
+      },
+      "before": "2b13930a7df8b9db2f03d9ac6587c85cbc8d86cfde8d3db6cccfe9fe4d0de827",
+      "after": "2b13930a7df8b9db2f03d9ac6587c85cbc8d86cfde8d3db6cccfe9fe4d0de827"
+    },
+    "lateral": {
+      "ticks": 975,
+      "fallTicks": 855,
+      "changes": [
+        {
+          "tick": 1,
+          "simS": 0.13333333333333333,
+          "stage": "Destabilizing",
+          "hipStepMm": null,
+          "maxJointStepRad": null,
+          "stepBone": null
+        },
+        {
+          "tick": 12,
+          "simS": 0.22499999999999998,
+          "stage": "Separated",
+          "hipStepMm": 115.02605362440238,
+          "maxJointStepRad": 0.10751787093104005,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 70,
+          "simS": 0.7083333333333333,
+          "stage": "Impact",
+          "hipStepMm": 100.40008845967299,
+          "maxJointStepRad": 0.3668003776765062,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 85,
+          "simS": 0.8333333333333328,
+          "stage": "Sliding",
+          "hipStepMm": 83.79429231588871,
+          "maxJointStepRad": 0.13053273014287414,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 159,
+          "simS": 1.4499999999999973,
+          "stage": "Settling",
+          "hipStepMm": 9.17840524101993,
+          "maxJointStepRad": 0.006240981712039362,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 168,
+          "simS": 1.524999999999997,
+          "stage": "Ground recovery",
+          "hipStepMm": 0.6116155784543648,
+          "maxJointStepRad": 0.0048445836031401545,
+          "stepBone": "Bip001_L_Forearm_09"
+        },
+        {
+          "tick": 212,
+          "simS": 1.8916666666666624,
+          "stage": "Kneeling",
+          "hipStepMm": 9.971816407085988,
+          "maxJointStepRad": 0.0691719227486246,
+          "stepBone": "Bip001_L_Hand_010"
+        },
+        {
+          "tick": 250,
+          "simS": 2.208333333333328,
+          "stage": "Standing",
+          "hipStepMm": 8.438151351320883,
+          "maxJointStepRad": 0.03153521908778078,
+          "stepBone": "Bip001_R_UpperArm_027"
+        },
+        {
+          "tick": 275,
+          "simS": 2.4166666666666607,
+          "stage": "Locating bike",
+          "hipStepMm": 4.903962388984145,
+          "maxJointStepRad": 0.05884158199593799,
+          "stepBone": "Bip001_R_Forearm_028"
+        },
+        {
+          "tick": 312,
+          "simS": 2.724999999999993,
+          "stage": "Running",
+          "hipStepMm": 0.022594590232760343,
+          "maxJointStepRad": 0.0002627869931529011,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 507,
+          "simS": 4.350000000000006,
+          "stage": "Aligning",
+          "hipStepMm": 1.2958425422246076,
+          "maxJointStepRad": 0.01766741192238185,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 542,
+          "simS": 4.641666666666687,
+          "stage": "Gripping",
+          "hipStepMm": 7.895161285398006,
+          "maxJointStepRad": 0.10124383631228843,
+          "stepBone": "Bip001_R_Calf_046"
+        },
+        {
+          "tick": 566,
+          "simS": 4.841666666666697,
+          "stage": "Lifting",
+          "hipStepMm": 2.997664174435888,
+          "maxJointStepRad": 0.07235447141819619,
+          "stepBone": "Bip001_L_UpperArm_00"
+        },
+        {
+          "tick": 649,
+          "simS": 5.533333333333398,
+          "stage": "Stabilizing",
+          "hipStepMm": 5.634445546154558,
+          "maxJointStepRad": 0.049851012271196836,
+          "stepBone": "Bip001_R_UpperArm_027"
+        },
+        {
+          "tick": 678,
+          "simS": 5.775000000000077,
+          "stage": "Mounting",
+          "hipStepMm": 0.18721843294362878,
+          "maxJointStepRad": 0.0014868092729589122,
+          "stepBone": "Bip001_L_Calf_050"
+        },
+        {
+          "tick": 842,
+          "simS": 7.141666666666811,
+          "stage": "Restarting",
+          "hipStepMm": 4.768882158278648,
+          "maxJointStepRad": 0.02208826033761319,
+          "stepBone": "Bip001_R_Foot_047"
+        },
+        {
+          "tick": 856,
+          "simS": 7.258333333333484,
+          "stage": "Riding",
+          "hipStepMm": 0.4051038134095658,
+          "maxJointStepRad": 0.009801770093381405,
+          "stepBone": "Bip001_L_Forearm_09"
+        }
+      ],
+      "contacts": {
+        "LPalmMm": {
+          "n": 120,
+          "min": 31.98357021344341,
+          "p95": 31.993948512972345,
+          "max": 31.996117475822572
+        },
+        "RPalmMm": {
+          "n": 120,
+          "min": 29.287763983599522,
+          "p95": 29.297387407037043,
+          "max": 29.299443972150616
+        },
+        "LBootMm": {
+          "n": 120,
+          "min": 65.74361121095842,
+          "p95": 65.74759515072539,
+          "max": 65.7475955336549
+        },
+        "RBootMm": {
+          "n": 120,
+          "min": 50.787696456352094,
+          "p95": 50.793982682346716,
+          "max": 50.793983127090385
+        },
+        "hipSeatMm": {
+          "n": 120,
+          "min": 111.17762430557853,
+          "p95": 111.17946337082087,
+          "max": 111.17946341858757
+        },
+        "LWristMm": {
+          "n": 120,
+          "min": 0.00031844400288962867,
+          "p95": 0.0003214699423980395,
+          "max": 0.000321476260263018
+        },
+        "RWristMm": {
+          "n": 120,
+          "min": 0.00025020308699473705,
+          "p95": 0.000251062334880112,
+          "max": 0.00025122519861852744
+        },
+        "LAnkleMm": {
+          "n": 120,
+          "min": 0.00016884591646601404,
+          "p95": 0.00016885148727562062,
+          "max": 0.0001688514890434416
+        },
+        "RAnkleMm": {
+          "n": 120,
+          "min": 0.00014346136088669935,
+          "p95": 0.00014347180129093995,
+          "max": 0.00014347822399981766
+        }
+      },
+      "worst": {
+        "tick": 191,
+        "simS": 1.716666666666663,
+        "stage": "Ground recovery",
+        "minMm": -180.39234299141467,
+        "vertex": 1025,
+        "region": "Bip001_L_Toe0_052"
+      },
+      "depthMm": {
+        "n": 975,
+        "min": 0,
+        "p95": 167.51630841352846,
+        "max": 180.39234299141467
+      },
+      "over10Ticks": 227,
+      "over10S": 1.8916666666666666,
+      "driftMm": {
+        "n": 267,
+        "min": 0,
+        "p95": 24.801280864405193,
+        "max": 105.38413565122276
+      },
+      "maxJointStepRad": {
+        "n": 974,
+        "min": 0.00007711331194026242,
+        "p95": 0.28375180305192893,
+        "max": 2.234506695568651
+      },
+      "strainedEdges": {
+        "n": 975,
+        "min": 377,
+        "p95": 3418,
+        "max": 3823
+      },
+      "digitMaxRad": {
+        "n": 975,
+        "min": 2.9802322387695312e-8,
+        "p95": 2.9802322387695312e-8,
+        "max": 2.9802322387695312e-8
+      },
+      "separationTrackM": {
+        "n": 855,
+        "min": 0.22400118107498487,
+        "p95": 4.362775578184435,
+        "max": 4.362775578184435
+      },
+      "before": "30498e66afd831dc8f4107e8dbed84713a580528b159ad2010fc2ce2ce895a86",
+      "after": "30498e66afd831dc8f4107e8dbed84713a580528b159ad2010fc2ce2ce895a86"
+    }
+  },
+  "joints": [
+    {
+      "name": "_rootJoint",
+      "parent": -1,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_01",
+      "parent": 0,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_Pelvis_02",
+      "parent": 1,
+      "maxBindDeltaRad": 0.24999999170949008
+    },
+    {
+      "name": "Bip001_Spine_03",
+      "parent": 2,
+      "maxBindDeltaRad": 0.24450522922719914
+    },
+    {
+      "name": "Bip001_Spine1_04",
+      "parent": 3,
+      "maxBindDeltaRad": 1.2698058063096802
+    },
+    {
+      "name": "Bip001_Spine2_05",
+      "parent": 4,
+      "maxBindDeltaRad": 0.22540000062291976
+    },
+    {
+      "name": "Bip001_Neck_06",
+      "parent": 5,
+      "maxBindDeltaRad": 0.3626000002639092
+    },
+    {
+      "name": "Bip001_Head_07",
+      "parent": 6,
+      "maxBindDeltaRad": 1.2698058263477172
+    },
+    {
+      "name": "Bip001_L_Clavicle_08",
+      "parent": 6,
+      "maxBindDeltaRad": 1.490116119384766e-7
+    },
+    {
+      "name": "Bip001_L_UpperArm_00",
+      "parent": 8,
+      "maxBindDeltaRad": 3.1401262873835694
+    },
+    {
+      "name": "Bip001_L_Forearm_09",
+      "parent": 9,
+      "maxBindDeltaRad": 3.121983647769306
+    },
+    {
+      "name": "Bip001_L_Hand_010",
+      "parent": 10,
+      "maxBindDeltaRad": 3.1290652200505593
+    },
+    {
+      "name": "Bip001_L_Finger0_011",
+      "parent": 11,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger01_012",
+      "parent": 12,
+      "maxBindDeltaRad": 2.9802322387695312e-8
+    },
+    {
+      "name": "Bip001_L_Finger02_013",
+      "parent": 13,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger4_014",
+      "parent": 11,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger41_015",
+      "parent": 15,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger42_016",
+      "parent": 16,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger1_017",
+      "parent": 11,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger11_018",
+      "parent": 18,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger12_019",
+      "parent": 19,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger3_020",
+      "parent": 11,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger31_021",
+      "parent": 21,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger32_022",
+      "parent": 22,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger2_023",
+      "parent": 11,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger21_024",
+      "parent": 24,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Finger22_025",
+      "parent": 25,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Clavicle_026",
+      "parent": 6,
+      "maxBindDeltaRad": 1.1151007970493858e-7
+    },
+    {
+      "name": "Bip001_R_UpperArm_027",
+      "parent": 27,
+      "maxBindDeltaRad": 3.1371206060197583
+    },
+    {
+      "name": "Bip001_R_Forearm_028",
+      "parent": 28,
+      "maxBindDeltaRad": 3.081065572523421
+    },
+    {
+      "name": "Bip001_R_Hand_029",
+      "parent": 29,
+      "maxBindDeltaRad": 3.1309631409036554
+    },
+    {
+      "name": "Bip001_R_Finger0_030",
+      "parent": 30,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger01_031",
+      "parent": 31,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger02_032",
+      "parent": 32,
+      "maxBindDeltaRad": 2.9802322387695312e-8
+    },
+    {
+      "name": "Bip001_R_Finger4_033",
+      "parent": 30,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger41_034",
+      "parent": 34,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger42_035",
+      "parent": 35,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger3_036",
+      "parent": 30,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger31_037",
+      "parent": 37,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger32_038",
+      "parent": 38,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger2_039",
+      "parent": 30,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger21_040",
+      "parent": 40,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger22_041",
+      "parent": 41,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger1_042",
+      "parent": 30,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger11_043",
+      "parent": 43,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Finger12_044",
+      "parent": 44,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_R_Thigh_045",
+      "parent": 3,
+      "maxBindDeltaRad": 2.3258039837988966
+    },
+    {
+      "name": "Bip001_R_Calf_046",
+      "parent": 46,
+      "maxBindDeltaRad": 3.0007134388258128
+    },
+    {
+      "name": "Bip001_R_Foot_047",
+      "parent": 47,
+      "maxBindDeltaRad": 2.655070923247672
+    },
+    {
+      "name": "Bip001_R_Toe0_048",
+      "parent": 48,
+      "maxBindDeltaRad": 0
+    },
+    {
+      "name": "Bip001_L_Thigh_049",
+      "parent": 3,
+      "maxBindDeltaRad": 2.326040503292155
+    },
+    {
+      "name": "Bip001_L_Calf_050",
+      "parent": 50,
+      "maxBindDeltaRad": 3.0006503446833066
+    },
+    {
+      "name": "Bip001_L_Foot_051",
+      "parent": 51,
+      "maxBindDeltaRad": 2.6551098568976657
+    },
+    {
+      "name": "Bip001_L_Toe0_052",
+      "parent": 52,
+      "maxBindDeltaRad": 2.9802322387695312e-8
+    }
+  ],
+  "staticDigits": 30
+}

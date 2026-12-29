@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 2026-12-29 · 02-C · Defect instrumentation
+
+All fixtures exceeded the road flag. Mirrored front calf reached 256.01 mm. 114 of 237 scans showed intersections. Browser file navigation blocked. [QA](qa/phase-02/MEASUREMENTS.md).
+
 ## 2026-12-29 · 02-B · Defect instrumentation
 
 Reproduced M-01 and M-02. Drive and sharp also showed toe clipping. Desktop benchmark failed gate progress under software GL. [QA](qa/phase-02/PROBES.md).

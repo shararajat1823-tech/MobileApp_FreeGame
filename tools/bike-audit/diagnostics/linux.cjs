@@ -17,6 +17,19 @@ chromium.launch = async options => {
     page.setDefaultTimeout(240000)
     const wait = page.waitForSelector.bind(page)
     page.waitForSelector = (selector,options) => wait(selector, {...options, timeout:240000})
+    if (process.env.MOTO_SLOW_UI==='1') {
+      // Some existing fixtures explicitly cap the cold menu at 45 s or taps at 6 s.
+      // Change only the waiting budget on software GL, never an assertion or input.
+      const locator=page.locator.bind(page)
+      page.locator=(...args)=>{
+        const target=locator(...args)
+        for (const method of ['tap','waitFor']) {
+          const call=target[method].bind(target)
+          target[method]=options=>call({...options,timeout:240000})
+        }
+        return target
+      }
+    }
     if (process.env.MOTO_LOW === '1') {
       await page.addInitScript(() => localStorage.setItem('gameweplay.velocity.v1', JSON.stringify({
         cash:1500, owned:[0], model:0, stage:0, best:{}, mods:{}, cup:0, points:[0,0,0,0],

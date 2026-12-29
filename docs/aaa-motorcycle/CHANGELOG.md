@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-29 · 02-C · Defect instrumentation
+
+Verified all 7,786 paired ticks, six crash fixtures, static fingers, JSON and CSV, mechanical scans, TEST source and the browser bridge contract. Parent 79ec77f386e32d062e987446eb82dc016760bcb7. Verify the rendered evidence and complete timing and regression checks. [QA](qa/phase-02/MEASUREMENTS.md).
+
 ## 2026-12-29 · 02-B · Defect instrumentation
 
 Added isolated skin, joint, contact and control capture with CSV export. Unit checks and first three paired traces passed. Parent ba823ac0886a872fa38419caf3e60171c4b0a962. Complete six-case validation and measure mechanical and rider surface intersections. [QA](qa/phase-02/PROBES.md).

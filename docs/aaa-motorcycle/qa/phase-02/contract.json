@@ -1,0 +1,32 @@
+{
+  "files": 50,
+  "embedded": 9,
+  "chrome": "156.0.8078.79",
+  "htmlSha256": "ab65e4b017b0cf924eda660fce8e50601b77e0457042460337fe73a1dead9ce7",
+  "initial": [
+    "#velocity-x",
+    false,
+    false,
+    false
+  ],
+  "paint": 416501,
+  "input": {
+    "state": "race",
+    "roll": 0.615322004657401,
+    "nitro": 0.9199528769841272
+  },
+  "final": {
+    "state": "finish",
+    "gates": 9,
+    "results": [
+      {
+        "game": 13,
+        "score": 3,
+        "won": true,
+        "ms": 156642,
+        "diff": 1
+      }
+    ],
+    "exits": 1
+  }
+}
