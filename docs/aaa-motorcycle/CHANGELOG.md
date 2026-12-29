@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-29 · 01-E · Baseline reconciliation
+
+[Phase 01 report](qa/phase-01/REPORT.md) delivered for review. Reproduction passed. Grip, road clearance, mechanical motion, framing and the tested desktop frame budget failed. License and device evidence remain incomplete. Preserve 00-R1. No gameplay changes, release or Phase 02 authorized. Base 73e92c658d151a5f297c3854fb5a9cb75f7cc32d. Wait for owner review of Phase 01 and separate explicit authorization before starting Phase 02.
+
 ## 2026-12-29 · 01-D · Baseline reconciliation
 
 [Measured the unchanged game](qa/phase-01/MEASUREMENTS.md). TEST and local motion matched at 311 samples. Desktop p95 was 50.1 ms. M-02 now includes a roughly 20 mm boot proximity concern. Contact, real devices, licensing and independent visual acceptance remain open. Base 2dd27cde49caf6127c192da429e0da91195b15bd. Compile the Phase 01 gap matrix and verify the final handoff in a fresh checkout.

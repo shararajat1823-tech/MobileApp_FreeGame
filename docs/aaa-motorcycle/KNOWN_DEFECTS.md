@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 2026-12-29 · 01-E · Baseline reconciliation
+
+[Phase 01 report](qa/phase-01/REPORT.md) delivered for review. Reproduction passed. Grip, road clearance, mechanical motion, framing and the tested desktop frame budget failed. License and device evidence remain incomplete. Preserve 00-R1. No gameplay changes, release or Phase 02 authorized.
+
 ## 2026-12-29 · 01-D · Baseline reconciliation
 
 [Measured the unchanged game](qa/phase-01/MEASUREMENTS.md). TEST and local motion matched at 311 samples. Desktop p95 was 50.1 ms. M-02 now includes a roughly 20 mm boot proximity concern. Contact, real devices, licensing and independent visual acceptance remain open.
