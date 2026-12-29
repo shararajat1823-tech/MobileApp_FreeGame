@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-29 · 01-A · Baseline reconciliation
+
+Verified the [source and deployment comparison](qa/phase-01/SCOPE.md). No game or asset delta. The published TEST stamp matches the last web commit. Base `5a716e4c54807e1eb8091986c10d2157cd7cc04e`. Reproduce the seven pose and crash fixtures on the unchanged game in the cloud browser.
+
 ## 2026-12-29 · 00-H · Super Master v3.0 registration
 
 Registered the [owner's package](super-master-v3/README.md) on `test` from verified base `4dedb6e7b0fd2abc597892193f3737c0d7cf538c`, the receipt for 00-G. Preserved the 90 files as supplied, including the 80 individual specifications, both standards, V2 with Appendix A, indexes, templates, baseline, registration instructions and checksum manifest. Updated [project memory](PROJECT_MEMORY.md) and [recovery checks](qa/README.md). See the [checkpoint](LIVE_CHECKPOINT.md) and [publication receipt](qa/REMOTE_RECEIPT.md).

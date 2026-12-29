@@ -1,6 +1,6 @@
 # AAA motorcycle directive
 
-**29 December 2026 · Phase 00 accepted as a technical audit only.** The [owner’s decision](CONVERSATION_CONTEXT.md) establishes [00-R1](TECHNICAL_DECISIONS.md). Three.js remains the primary candidate subject to controlled visual quality and performance benchmarks. All [failed, blocked and untested findings](KNOWN_DEFECTS.md) carry forward. Phase 01 has not started.
+**29 December 2026 · Phase 00 accepted as a technical audit only.** The [owner’s decision](CONVERSATION_CONTEXT.md) establishes [00-R1](TECHNICAL_DECISIONS.md). Three.js remains the primary candidate subject to controlled visual quality and performance benchmarks. All [failed, blocked and untested findings](KNOWN_DEFECTS.md) carry forward. Phase 01 was subsequently authorized for baseline reconciliation only.
 
 **00-H · 29 December 2026.** The owner supplied [Super Master v3.0](super-master-v3/README.md). Apply the complete [technical standards](super-master-v3/standards/TECHNICAL_STANDARDS.md) and [execution protocol](super-master-v3/standards/EXECUTION_PROTOCOL.md) to each explicitly authorized phase. Retain all substantive [original requirements](super-master-v3/reference/ORIGINAL_MASTER_V2.txt), including Appendix A sections 28–29 on assisted steering and boost. V3 replaces historical phase numbering and automatic kickoff or continuation. Stop for owner approval after every phase.
 

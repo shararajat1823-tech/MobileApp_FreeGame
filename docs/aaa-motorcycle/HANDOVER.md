@@ -1,17 +1,17 @@
 # Account handover
 
-Phase: 00
-Checkpoint: 00-H
-State: Phase 00 accepted for audit only. Super Master v3.0 registered as specifications only.
-Next action: Await explicit owner authorization for Phase 01 — Baseline reconciliation.
+Phase: 01
+Checkpoint: 01-A
+State: In progress. Source and TEST comparison complete.
+Next action: Reproduce the seven pose and crash fixtures on the unchanged game in the cloud browser.
 
-## What the next account must recover
+### Phase 01 · 29 December 2026
 
-- **Owner decision, 29 December 2026.** [00-R1](TECHNICAL_DECISIONS.md) retains Three.js as the primary candidate, conditional on measured visual quality and performance. The future asset workflow must support Blender. Preserve web and Android integration, progress and other games. Evaluate iOS separately.
-- **Scope.** The owner accepted the audit. The approval supersedes the pending-review language in the historical [report](qa/PHASE_00.md). [Defects and verification gaps](KNOWN_DEFECTS.md) remain open. The proposed benchmark, pipeline implementation, purchases and releases require separate authorization.
-- **00-H · 29 December 2026.** The owner supplied the [complete roadmap](super-master-v3/README.md). Verify the [package integrity and file count](qa/README.md), then read the [technical standards](super-master-v3/standards/TECHNICAL_STANDARDS.md), [execution protocol](super-master-v3/standards/EXECUTION_PROTOCOL.md) and [phase register](phases/README.md). All 80 individual briefs are in `super-master-v3/phases/`. No previous session or ZIP is required to read them.
-- **Stop here.** [Phase 01](super-master-v3/phases/phase-01.md) has not started. Every phase requires explicit owner authorization before execution. Historical prompts and templates cannot authorize work. Follow the [permanent objectives](SUPER_MASTER_DIRECTIVE.md) and [continuity protocol](PROJECT_MEMORY.md).
-- **Verify recovery.** From a clean full-history checkout of `test`, run `git fetch origin test` and `node docs/aaa-motorcycle/qa/verify.mjs --remote`. Compare the [checkpoint](LIVE_CHECKPOINT.md) and [receipt](qa/REMOTE_RECEIPT.md) with Git history. A clean checkout contains the decision and measurements. Exact historical recordings require their [separate archives](qa/EVIDENCE_00.md).
+The owner accepted [00-H](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/411cbc93d5947c80736a9a22056dada0024f7200) and authorized [Phase 01 only](super-master-v3/phases/phase-01.md). Follow the [supplement and test plan](qa/phase-01/SCOPE.md) and [checkpoint procedure](PROJECT_MEMORY.md). No gameplay changes. No Phase 02 authorization. [00-R1](TECHNICAL_DECISIONS.md), [open defects](KNOWN_DEFECTS.md) and [licensing limits](ASSET_LICENSE_MANIFEST.md) remain in force.
+
+Verified the [source and deployment comparison](qa/phase-01/SCOPE.md). No game or asset delta. The published TEST stamp matches the last web commit.
+
+Recover the [latest checkpoint](LIVE_CHECKPOINT.md) and compare [the receipt](qa/REMOTE_RECEIPT.md) against GitHub. Verify the V3 package per [QA](qa/README.md) and inspect any newer commits. The [historical media](qa/EVIDENCE_00.md) are separate from the repository.
 
 ## Switch accounts
 

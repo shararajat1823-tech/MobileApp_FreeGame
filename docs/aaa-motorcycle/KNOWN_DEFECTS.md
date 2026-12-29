@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 01-A · 29 December 2026
+
+[Baseline reconciliation](qa/phase-01/SCOPE.md) confirms unchanged product bytes. All prior results retain their scope. Blender 4.3.2 and Java 21 were already present on this cloud host. The earlier host limitations remain historical. Neither availability establishes editable source, motion rights or a usable native build setup.
+
 ## 00-H · 29 December 2026 · No status changes
 
 The [V3 baseline](super-master-v3/reference/BASELINE.md) points back to the original evidence. Preserve M-01, M-02, V-01, QA-01 and L-01 below. The [technical standards](super-master-v3/standards/TECHNICAL_STANDARDS.md) set future review criteria. Registration supplies no repairs, license clearances or physical iOS or Android measurements.

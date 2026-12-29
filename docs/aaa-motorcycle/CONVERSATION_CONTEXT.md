@@ -25,3 +25,7 @@ Apply the [continuity protocol](PROJECT_MEMORY.md) to every future phase. Stop f
 The owner supplied [Super Master v3.0](super-master-v3/README.md) and authorized permanent registration and recovery checks on `test` only. This fulfills the wait at 00-G. Preserve [the earlier directive](super-master-v3/reference/ORIGINAL_MASTER_V2.txt), the original Phase 00 evidence and 00-R1. The [standards](super-master-v3/standards/TECHNICAL_STANDARDS.md) and [protocol](super-master-v3/standards/EXECUTION_PROTOCOL.md) apply across the roadmap. No defect, rights issue or untested result has changed status.
 
 Each phase needs explicit owner authorization before execution. Stop at its end for owner review. No automatic continuation from older prompts or templates. Phase 01 has not started. Await explicit owner authorization for Phase 01 — Baseline reconciliation.
+
+## 29 December 2026 · Owner acceptance of 00-H and Phase 01 authorization
+
+The owner accepted the complete registration and authorized only [Phase 01](super-master-v3/phases/phase-01.md), including the [additional baseline evidence](qa/phase-01/SCOPE.md). This fulfills the previous wait. Preserve 00-R1 and the original specifications. No fixes or Phase 02 work. Stop for owner review and separate approval.

@@ -4,7 +4,8 @@
 | --- | --- | --- | --- | --- |
 | 000 | Project memory and recovery | Implemented | PASS for the [document and recovery checks](qa/PHASE_000.md) | Historical setup. V3 recognizes this preparation milestone. |
 | 00 | Technical audit and cross-platform engine evaluation | Implemented | PASS for the [audit deliverables](qa/PHASE_00.md). Product failures remain open in the [register](KNOWN_DEFECTS.md). | **Accepted by the owner on 29 December 2026 as a technical audit only.** [00-R1](TECHNICAL_DECISIONS.md) registered at 00-G. |
-| 01–80 | [Super Master v3.0](super-master-v3/README.md) registered at 00-H | Not started | Package checks only. Development UNTESTED. | Await explicit owner authorization for Phase 01 — Baseline reconciliation. Each phase requires separate authorization. |
+| 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | In progress. Source and TEST comparison complete. | [Evidence and status](LIVE_CHECKPOINT.md) · 01-A | Owner acceptance pending. Reproduce the seven pose and crash fixtures on the unchanged game in the cloud browser. |
+| 02–80 | [Super Master v3.0](super-master-v3/README.md) | Not started | UNTESTED | Each requires separate owner authorization. |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 
 ## Development gates · 00-H · 29 December 2026
@@ -20,6 +21,6 @@ The [80 linked specifications](super-master-v3/README.md) and [CSV](super-master
 
 No content expansion until the hero gates pass. Independent human art and animation review is required. Missing mandatory evidence means **NOT READY**. Numerical budgets remain proposals. Follow the [execution protocol](super-master-v3/standards/EXECUTION_PROTOCOL.md) and stop for owner review after each phase.
 
-The [technical findings](qa/TECHNICAL_00.md), [runtime evidence](qa/EVIDENCE_00.md) and [00-F TEST recheck](qa/phase-00/TEST_RECHECK.md) retain their original status. The earlier [Phase 01 audit](../bike-racing/qa/phase-01/README.md) and [inspector](../bike-racing/qa/phase-01/inspection.md) belong to a previous numbering scheme. **Phase 01 of the new roadmap has not started.**
+The [technical findings](qa/TECHNICAL_00.md), [runtime evidence](qa/EVIDENCE_00.md) and [00-F TEST recheck](qa/phase-00/TEST_RECHECK.md) retain their original status. The earlier [Phase 01 audit](../bike-racing/qa/phase-01/README.md) and [inspector](../bike-racing/qa/phase-01/inspection.md) belong to a previous numbering scheme. The owner accepted package registration 00-H and authorized V3 Phase 01 only on 29 December 2026.
 
 Follow the [phase continuity protocol](PROJECT_MEMORY.md). Keep implementation, verification, owner acceptance and deployment separate. A failed mandatory check remains FAIL. A missing prerequisite is BLOCKED. A check with no result is UNTESTED. Document any inapplicable check with a reason. Stop for explicit approval at the end of every phase.

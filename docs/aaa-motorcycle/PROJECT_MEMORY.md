@@ -6,7 +6,9 @@ Start here for any account working on Moto Apex (route `velocity-x`). Shared sta
 
 **00-G · 29 December 2026.** The owner accepted Phase 00 as a technical audit only. [Decision 00-R1](TECHNICAL_DECISIONS.md) retains Three.js as the primary candidate pending controlled benchmarks, establishes a Blender-compatible production direction and keeps iOS evaluation separate. Preserve the existing website, Android integration, saves and unrelated games. The pending-review text in the [dated audit](qa/PHASE_00.md) records its original delivery status. The [owner approval](CONVERSATION_CONTEXT.md) supersedes that review request while preserving the findings.
 
-**00-H · 29 December 2026.** The owner supplied the complete [Super Master v3.0 roadmap](super-master-v3/README.md) for documentation-only registration. This fulfills the wait recorded at [00-G](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/aaad9147355810f430744ada626835c106d0a26c). **Phase 01 has not started. Await explicit owner authorization for Phase 01 — Baseline reconciliation.** Every phase needs its own authorization before execution and owner acceptance at its end.
+**00-H · 29 December 2026.** The owner supplied the complete [Super Master v3.0 roadmap](super-master-v3/README.md) for documentation-only registration. This fulfills the wait recorded at [00-G](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/aaad9147355810f430744ada626835c106d0a26c). The owner subsequently accepted registration at 00-H. Every phase needs its own authorization before execution and owner acceptance at its end.
+
+**29 December 2026 · Phase 01 only.** The owner authorized [baseline reconciliation](super-master-v3/phases/phase-01.md) with an [evidence supplement](qa/phase-01/SCOPE.md). Read [current task](CURRENT_TASK.md) for the active boundary. Do not start Phase 02.
 
 ## Registered development package
 

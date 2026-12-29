@@ -6,7 +6,7 @@ The [roadmap](../PHASE_PROGRESS.md) controls phase numbering. Keep 000 (project 
 
 The owner supplied [all 80 individual briefs](../super-master-v3/README.md) and a [CSV index](../super-master-v3/PHASE_INDEX.csv). Use `../super-master-v3/phases/phase-NN.md` from this directory, from [01](../super-master-v3/phases/phase-01.md) through [80](../super-master-v3/phases/phase-80.md). Keep each supplied file intact. Do not duplicate the briefs here.
 
-Read the [technical standards](../super-master-v3/standards/TECHNICAL_STANDARDS.md) and [execution protocol](../super-master-v3/standards/EXECUTION_PROTOCOL.md) before any authorized work. Each phase requires explicit owner authorization before execution. Phase 01 has not started.
+Read the [technical standards](../super-master-v3/standards/TECHNICAL_STANDARDS.md) and [execution protocol](../super-master-v3/standards/EXECUTION_PROTOCOL.md) before any authorized work. Each phase requires explicit owner authorization before execution. Phase 01 was subsequently authorized for baseline reconciliation only.
 
 Apply the [phase continuity protocol](../PROJECT_MEMORY.md) to every phase. Check previous instructions, results and unresolved requirements before recording new work. Record implementation, verification and explicit owner acceptance separately. Stop for approval at each phase end.
 
