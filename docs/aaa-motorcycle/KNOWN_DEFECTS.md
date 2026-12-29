@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 2026-12-29 · 02-B · Defect instrumentation
+
+Reproduced M-01 and M-02. Drive and sharp also showed toe clipping. Desktop benchmark failed gate progress under software GL. [QA](qa/phase-02/PROBES.md).
+
 ## 2026-12-29 · 02-A · Defect instrumentation
 
 M-01, M-02, V-01, QA-01 and L-01 remain open. Local lint and type checking remain blocked. [QA](qa/phase-02/SCOPE.md).

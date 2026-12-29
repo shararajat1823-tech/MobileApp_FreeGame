@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-29 · 02-B · Defect instrumentation
+
+Added isolated skin, joint, contact and control capture with CSV export. Unit checks and first three paired traces passed. Parent ba823ac0886a872fa38419caf3e60171c4b0a962. Complete six-case validation and measure mechanical and rider surface intersections. [QA](qa/phase-02/PROBES.md).
+
 ## 2026-12-29 · 02-A · Defect instrumentation
 
 Confirmed 01-E, both Android CI runs and the unchanged product. Recorded D1–D6 before implementation. Parent 1ac4aa46c2d2913a8547087a9f650c120febb917. Implement isolated tick and surface probes against the six existing fixtures. [QA](qa/phase-02/SCOPE.md).
