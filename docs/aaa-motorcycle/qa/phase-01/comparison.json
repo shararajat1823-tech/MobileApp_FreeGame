@@ -1,0 +1,1347 @@
+{
+  "test": {
+    "commit": "cbd5b6b14c9d66e5d6be22b8c58ee3974116dd64",
+    "url": "https://gameweplay.com/test/#velocity-x",
+    "mode": "manual",
+    "chrome": "159.0.8154.113",
+    "assets": {
+      "vx-stands.js": {
+        "bytes": 62545,
+        "sha256": "7e22d46996d7da13e586c0567bd14c13d2af67044cb086b5d4d09ec204e67d16"
+      },
+      "three-160.min.js": {
+        "bytes": 670972,
+        "sha256": "065e0c72c029fdc6f8056fcb911e6407e45636701aba29b85c720f38d905113b"
+      },
+      "vx-quay-light.js": {
+        "bytes": 452654,
+        "sha256": "5eeb3ec0d8a56204a0bdde2035795d8e8e478125605208f2d7e1ec63e0174502"
+      },
+      "vx-quay-suit.js": {
+        "bytes": 1539817,
+        "sha256": "381ae9691be4585deb083ca354f8ea9df5e7a1f60b7ae2a844ea5bf97d60ffb5"
+      },
+      "velocity-glb.js": {
+        "bytes": 875293,
+        "sha256": "42a31ecec33b7cf30d470b9aaef643bb578cf42a3fa3d211bb518972f2e660a1"
+      },
+      "vx-quay-frame.js": {
+        "bytes": 1477378,
+        "sha256": "2a42ee3803a585fc911b21e08580d2bf94b05d07933119a9cac213397edf92b4"
+      },
+      "vx-quay-drive.js": {
+        "bytes": 1477378,
+        "sha256": "7984d5b0618bc7871a7df1a3f9f3590e999b191450cc8853b31daf10df4c5975"
+      },
+      "vx-quay-loaders.js": {
+        "bytes": 73907,
+        "sha256": "205d90eb4216faf908a74e73baed572c5e3b107ab425dd7461269598d078c20f"
+      },
+      "vx-quay-tarmac-normal.webp": {
+        "bytes": 203236,
+        "sha256": "56974204f21b73d7ac9c2bd3e9b25a89953fd23d2889e4e321c7ec5256079088"
+      },
+      "vx-forest.webp": {
+        "bytes": 880380,
+        "sha256": "3301f8a69a3f734b04707797ca5e80c3c3978a26842d5bc3bad863a7b7e0540a"
+      },
+      "vx-horizon.webp": {
+        "bytes": 312344,
+        "sha256": "8ad8476ac327f4b9bf452c1fb393ec1377a087a69ed70fff58be8987bac995e6"
+      },
+      "vx-quay-tarmac-arm.webp": {
+        "bytes": 19852,
+        "sha256": "a3cc5dd8318b0e60095bcf5b1dbd6219d5813dd2a690ffa79915b1a9412ff864"
+      }
+    },
+    "raceSHA256": "2332a4846a00a97eedf86f5e7f87988ee4d99b8a373a338d6c0ae3b1f8ad81ae",
+    "device": {
+      "version": "160",
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GT 610 (0x0000104A) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        768,
+        432
+      ],
+      "dpr": 1,
+      "css": [
+        768,
+        432
+      ],
+      "buffer": [
+        1075,
+        604
+      ],
+      "quality": 1,
+      "film": false,
+      "track": "Skyline GP",
+      "lengthM": 1897.9264843943592,
+      "preset": 0,
+      "tier": 1,
+      "anisotropy": 8,
+      "maxAnisotropy": 16,
+      "racers": 4,
+      "seeds": [
+        3275,
+        3316,
+        3357,
+        3398
+      ],
+      "context": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": true,
+        "xrCompatible": false
+      }
+    }
+  },
+  "playwright": "1.62.1",
+  "desktop": {
+    "commit": "cbd5b6b14c9d66e5d6be22b8c58ee3974116dd64",
+    "url": "http://game.test/#velocity-x",
+    "mode": "bench",
+    "chrome": "159.0.8154.113",
+    "assets": {
+      "vx-stands.js": {
+        "bytes": 62545,
+        "sha256": "7e22d46996d7da13e586c0567bd14c13d2af67044cb086b5d4d09ec204e67d16"
+      },
+      "three-160.min.js": {
+        "bytes": 670972,
+        "sha256": "065e0c72c029fdc6f8056fcb911e6407e45636701aba29b85c720f38d905113b"
+      },
+      "vx-quay-frame.js": {
+        "bytes": 1477378,
+        "sha256": "2a42ee3803a585fc911b21e08580d2bf94b05d07933119a9cac213397edf92b4"
+      },
+      "vx-quay-drive.js": {
+        "bytes": 1477378,
+        "sha256": "7984d5b0618bc7871a7df1a3f9f3590e999b191450cc8853b31daf10df4c5975"
+      },
+      "vx-quay-suit.js": {
+        "bytes": 1539817,
+        "sha256": "381ae9691be4585deb083ca354f8ea9df5e7a1f60b7ae2a844ea5bf97d60ffb5"
+      },
+      "vx-quay-light.js": {
+        "bytes": 452654,
+        "sha256": "5eeb3ec0d8a56204a0bdde2035795d8e8e478125605208f2d7e1ec63e0174502"
+      },
+      "velocity-glb.js": {
+        "bytes": 875293,
+        "sha256": "42a31ecec33b7cf30d470b9aaef643bb578cf42a3fa3d211bb518972f2e660a1"
+      },
+      "vx-quay-loaders.js": {
+        "bytes": 73907,
+        "sha256": "205d90eb4216faf908a74e73baed572c5e3b107ab425dd7461269598d078c20f"
+      },
+      "vx-horizon.webp": {
+        "bytes": 312344,
+        "sha256": "8ad8476ac327f4b9bf452c1fb393ec1377a087a69ed70fff58be8987bac995e6"
+      },
+      "vx-forest.webp": {
+        "bytes": 880380,
+        "sha256": "3301f8a69a3f734b04707797ca5e80c3c3978a26842d5bc3bad863a7b7e0540a"
+      },
+      "vx-quay-tarmac-normal.webp": {
+        "bytes": 203236,
+        "sha256": "56974204f21b73d7ac9c2bd3e9b25a89953fd23d2889e4e321c7ec5256079088"
+      },
+      "vx-quay-tarmac-arm.webp": {
+        "bytes": 19852,
+        "sha256": "a3cc5dd8318b0e60095bcf5b1dbd6219d5813dd2a690ffa79915b1a9412ff864"
+      }
+    },
+    "raceSHA256": "2332a4846a00a97eedf86f5e7f87988ee4d99b8a373a338d6c0ae3b1f8ad81ae",
+    "device": {
+      "version": "160",
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GT 610 (0x0000104A) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "css": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1792,
+        1007
+      ],
+      "quality": 1,
+      "film": true,
+      "track": "Skyline GP",
+      "lengthM": 1897.9264843943592,
+      "preset": 0,
+      "tier": 2,
+      "anisotropy": 8,
+      "maxAnisotropy": 16,
+      "racers": 4,
+      "seeds": [
+        3275,
+        3316,
+        3357,
+        3398
+      ],
+      "context": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": true,
+        "xrCompatible": false
+      }
+    },
+    "cold": {
+      "firstDrawMs": 3335.2000000476837,
+      "readyMs": 3888.600000023842,
+      "heapBytes": 34649578,
+      "gpuTimer": true
+    },
+    "events": [
+      {
+        "ms": 10.999999976158051,
+        "state": "grid",
+        "sim": 0,
+        "gates": 0,
+        "falls": 0
+      },
+      {
+        "ms": 94.69999997615832,
+        "state": "count",
+        "sim": 0,
+        "gates": 0,
+        "falls": 0
+      },
+      {
+        "ms": 6885.199999976157,
+        "state": "race",
+        "sim": 0,
+        "gates": 0,
+        "falls": 0
+      }
+    ],
+    "start": 11852.699999976157,
+    "duration": 60,
+    "frames": 1754,
+    "meanFPS": 29.2441536701913,
+    "medianFPS": 29.850746268656717,
+    "gpuMs": {
+      "min": 27.624224,
+      "median": 30.174,
+      "p95": 33.514,
+      "p99": 37.349,
+      "max": 37.349056
+    },
+    "stats": {
+      "intervalMs": {
+        "min": 15.80000000000291,
+        "median": 33.5,
+        "p95": 50.1,
+        "p99": 50.2,
+        "max": 51.099999999998545
+      },
+      "tickMs": {
+        "min": 0,
+        "median": 0.2,
+        "p95": 0.5,
+        "p99": 0.8,
+        "max": 1.7000000476837158
+      },
+      "submitMs": {
+        "min": 0.8999999761581421,
+        "median": 1.8,
+        "p95": 3.3,
+        "p99": 5.9,
+        "max": 8.5
+      },
+      "calls": {
+        "min": 72,
+        "median": 92,
+        "p95": 136,
+        "p99": 151,
+        "max": 175
+      },
+      "triangles": {
+        "min": 443432,
+        "median": 443984,
+        "p95": 529488,
+        "p99": 578129,
+        "max": 618489
+      },
+      "geometries": {
+        "min": 122,
+        "median": 122,
+        "p95": 122,
+        "p99": 122,
+        "max": 122
+      },
+      "textures": {
+        "min": 59,
+        "median": 59,
+        "p95": 59,
+        "p99": 59,
+        "max": 59
+      },
+      "width": {
+        "min": 1379,
+        "median": 1379,
+        "p95": 1379,
+        "p99": 1379,
+        "max": 1379
+      },
+      "height": {
+        "min": 776,
+        "median": 776,
+        "p95": 776,
+        "p99": 776,
+        "max": 776
+      },
+      "quality": {
+        "min": 0.77,
+        "median": 0.77,
+        "p95": 0.77,
+        "p99": 0.77,
+        "max": 0.77
+      },
+      "heapBytes": {
+        "min": 37378232,
+        "median": 49603357,
+        "p95": 63333087,
+        "p99": 65026972,
+        "max": 65999997
+      }
+    },
+    "final": {
+      "version": "160",
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GT 610 (0x0000104A) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "css": [
+        1280,
+        720
+      ],
+      "buffer": [
+        1379,
+        776
+      ],
+      "quality": 0.77,
+      "film": true,
+      "track": "Skyline GP",
+      "lengthM": 1897.9264843943592,
+      "preset": 0,
+      "tier": 2,
+      "anisotropy": 8,
+      "maxAnisotropy": 16,
+      "racers": 4,
+      "seeds": [
+        3275,
+        2468405776,
+        2951451259,
+        3125876142
+      ],
+      "context": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": true,
+        "xrCompatible": false
+      }
+    }
+  },
+  "touch": {
+    "commit": "2dd27cde49caf6127c192da429e0da91195b15bd",
+    "url": "http://game.test/#velocity-x",
+    "mode": "bench",
+    "chrome": "159.0.8154.113",
+    "assets": {
+      "vx-stands.js": {
+        "bytes": 62545,
+        "sha256": "7e22d46996d7da13e586c0567bd14c13d2af67044cb086b5d4d09ec204e67d16"
+      },
+      "three-160.min.js": {
+        "bytes": 670972,
+        "sha256": "065e0c72c029fdc6f8056fcb911e6407e45636701aba29b85c720f38d905113b"
+      },
+      "vx-quay-frame.js": {
+        "bytes": 1477378,
+        "sha256": "2a42ee3803a585fc911b21e08580d2bf94b05d07933119a9cac213397edf92b4"
+      },
+      "vx-quay-drive.js": {
+        "bytes": 1477378,
+        "sha256": "7984d5b0618bc7871a7df1a3f9f3590e999b191450cc8853b31daf10df4c5975"
+      },
+      "vx-quay-suit.js": {
+        "bytes": 1539817,
+        "sha256": "381ae9691be4585deb083ca354f8ea9df5e7a1f60b7ae2a844ea5bf97d60ffb5"
+      },
+      "vx-quay-light.js": {
+        "bytes": 452654,
+        "sha256": "5eeb3ec0d8a56204a0bdde2035795d8e8e478125605208f2d7e1ec63e0174502"
+      },
+      "velocity-glb.js": {
+        "bytes": 875293,
+        "sha256": "42a31ecec33b7cf30d470b9aaef643bb578cf42a3fa3d211bb518972f2e660a1"
+      },
+      "vx-quay-loaders.js": {
+        "bytes": 73907,
+        "sha256": "205d90eb4216faf908a74e73baed572c5e3b107ab425dd7461269598d078c20f"
+      },
+      "vx-horizon.webp": {
+        "bytes": 312344,
+        "sha256": "8ad8476ac327f4b9bf452c1fb393ec1377a087a69ed70fff58be8987bac995e6"
+      },
+      "vx-forest.webp": {
+        "bytes": 880380,
+        "sha256": "3301f8a69a3f734b04707797ca5e80c3c3978a26842d5bc3bad863a7b7e0540a"
+      },
+      "vx-quay-tarmac-normal.webp": {
+        "bytes": 203236,
+        "sha256": "56974204f21b73d7ac9c2bd3e9b25a89953fd23d2889e4e321c7ec5256079088"
+      },
+      "vx-quay-tarmac-arm.webp": {
+        "bytes": 19852,
+        "sha256": "a3cc5dd8318b0e60095bcf5b1dbd6219d5813dd2a690ffa79915b1a9412ff864"
+      }
+    },
+    "raceSHA256": "2332a4846a00a97eedf86f5e7f87988ee4d99b8a373a338d6c0ae3b1f8ad81ae",
+    "device": {
+      "version": "160",
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GT 610 (0x0000104A) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        844,
+        390
+      ],
+      "dpr": 1,
+      "css": [
+        844,
+        390
+      ],
+      "buffer": [
+        1181,
+        546
+      ],
+      "quality": 1,
+      "film": false,
+      "track": "Skyline GP",
+      "lengthM": 1897.9264843943592,
+      "preset": 0,
+      "tier": 1,
+      "anisotropy": 8,
+      "maxAnisotropy": 16,
+      "racers": 4,
+      "seeds": [
+        3275,
+        3316,
+        3357,
+        3398
+      ],
+      "context": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": true,
+        "xrCompatible": false
+      }
+    },
+    "cold": {
+      "firstDrawMs": 2977.2999999523163,
+      "readyMs": 3524.2999999523163,
+      "heapBytes": 70452327,
+      "gpuTimer": true
+    },
+    "events": [
+      {
+        "ms": 1.1000000476838068,
+        "state": "grid",
+        "sim": 0,
+        "gates": 0,
+        "falls": 0
+      },
+      {
+        "ms": 51.200000047683716,
+        "state": "count",
+        "sim": 0,
+        "gates": 0,
+        "falls": 0
+      },
+      {
+        "ms": 6791.600000047683,
+        "state": "race",
+        "sim": 0,
+        "gates": 0,
+        "falls": 0
+      }
+    ],
+    "start": 11792.600000047683,
+    "duration": 60,
+    "frames": 3535,
+    "meanFPS": 58.92206785622016,
+    "medianFPS": 59.880239520958085,
+    "gpuMs": {
+      "min": 12.47888,
+      "median": 14.371,
+      "p95": 16.058,
+      "p99": 16.684,
+      "max": 18.769056
+    },
+    "stats": {
+      "intervalMs": {
+        "min": 16.299999999999272,
+        "median": 16.7,
+        "p95": 16.9,
+        "p99": 33.4,
+        "max": 33.60000000000582
+      },
+      "tickMs": {
+        "min": 0,
+        "median": 0.1,
+        "p95": 0.3,
+        "p99": 0.5,
+        "max": 1.2000000476837158
+      },
+      "submitMs": {
+        "min": 0.8999999761581421,
+        "median": 2,
+        "p95": 3.6,
+        "p99": 5.7,
+        "max": 12
+      },
+      "calls": {
+        "min": 71,
+        "median": 94,
+        "p95": 134,
+        "p99": 158,
+        "max": 191
+      },
+      "triangles": {
+        "min": 443478,
+        "median": 444220,
+        "p95": 495862,
+        "p99": 578237,
+        "max": 647978
+      },
+      "geometries": {
+        "min": 121,
+        "median": 121,
+        "p95": 121,
+        "p99": 121,
+        "max": 121
+      },
+      "textures": {
+        "min": 57,
+        "median": 57,
+        "p95": 57,
+        "p99": 57,
+        "max": 57
+      },
+      "width": {
+        "min": 1045,
+        "median": 1181,
+        "p95": 1181,
+        "p99": 1181,
+        "max": 1181
+      },
+      "height": {
+        "min": 483,
+        "median": 546,
+        "p95": 546,
+        "p99": 546,
+        "max": 546
+      },
+      "quality": {
+        "min": 0.885,
+        "median": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1
+      },
+      "heapBytes": {
+        "min": 37553830,
+        "median": 49995132,
+        "p95": 63377871,
+        "p99": 65160168,
+        "max": 66276375
+      }
+    },
+    "final": {
+      "version": "160",
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GT 610 (0x0000104A) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [
+        844,
+        390
+      ],
+      "dpr": 1,
+      "css": [
+        844,
+        390
+      ],
+      "buffer": [
+        1181,
+        546
+      ],
+      "quality": 1,
+      "film": false,
+      "track": "Skyline GP",
+      "lengthM": 1897.9264843943592,
+      "preset": 0,
+      "tier": 1,
+      "anisotropy": 8,
+      "maxAnisotropy": 16,
+      "racers": 4,
+      "seeds": [
+        3275,
+        2468405776,
+        2951451259,
+        3125876142
+      ],
+      "context": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": true,
+        "xrCompatible": false
+      }
+    }
+  },
+  "clips": {
+    "start": {
+      "rowsIdentical": 92,
+      "identicalJPEG": 0,
+      "views": {
+        "1075x604": 15,
+        "951x535": 15,
+        "827x465": 62
+      },
+      "test": {
+        "1075x604": 15,
+        "951x535": 15,
+        "827x465": 62
+      }
+    },
+    "sharp": {
+      "rowsIdentical": 26,
+      "identicalJPEG": 0,
+      "views": {
+        "827x465": 26
+      },
+      "test": {
+        "827x465": 26
+      }
+    },
+    "front": {
+      "rowsIdentical": 118,
+      "identicalJPEG": 0,
+      "views": {
+        "827x465": 118
+      },
+      "test": {
+        "827x465": 118
+      }
+    },
+    "wall": {
+      "rowsIdentical": 75,
+      "identicalJPEG": 0,
+      "views": {
+        "827x465": 75
+      },
+      "test": {
+        "827x465": 75
+      }
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "slowOver33_33ms": 1576,
+      "counters": 1754,
+      "gpuQueries": 58
+    },
+    "touch": {
+      "slowOver33_33ms": 46,
+      "counters": 3535,
+      "gpuQueries": 117
+    }
+  },
+  "phase00": {
+    "launch": {
+      "frames": 450,
+      "matchFrames": true,
+      "matchEvents": true,
+      "events": [
+        [
+          0,
+          0,
+          "count"
+        ],
+        [
+          126,
+          0.025,
+          "race"
+        ]
+      ],
+      "roll": [
+        -0.9854945555233601,
+        0.5644911692404982
+      ]
+    },
+    "finish": {
+      "frames": 174,
+      "matchFrames": true,
+      "matchEvents": true,
+      "events": [
+        [
+          0,
+          154.4917,
+          "race"
+        ],
+        [
+          57,
+          156.375,
+          "finish"
+        ]
+      ],
+      "roll": [
+        -0.550780321001343,
+        -0.48952820848151773
+      ]
+    },
+    "impact-left": {
+      "frames": 352,
+      "matchFrames": true,
+      "matchEvents": true,
+      "events": [
+        [
+          0,
+          0.125,
+          "race"
+        ],
+        [
+          1,
+          0.1583,
+          "Destabilizing"
+        ],
+        [
+          3,
+          0.225,
+          "Separated"
+        ],
+        [
+          29,
+          1.0917,
+          "Impact"
+        ],
+        [
+          32,
+          1.1917,
+          "Sliding"
+        ],
+        [
+          62,
+          2.1917,
+          "Settling"
+        ],
+        [
+          64,
+          2.2583,
+          "Ground recovery"
+        ],
+        [
+          75,
+          2.625,
+          "Kneeling"
+        ],
+        [
+          84,
+          2.925,
+          "Standing"
+        ],
+        [
+          91,
+          3.1583,
+          "Locating bike"
+        ],
+        [
+          103,
+          3.5583,
+          "Running"
+        ],
+        [
+          235,
+          7.9583,
+          "Aligning"
+        ],
+        [
+          244,
+          8.2583,
+          "Gripping"
+        ],
+        [
+          250,
+          8.4583,
+          "Lifting"
+        ],
+        [
+          270,
+          9.125,
+          "Stabilizing"
+        ],
+        [
+          278,
+          9.3917,
+          "Mounting"
+        ],
+        [
+          319,
+          10.7583,
+          "Restarting"
+        ],
+        [
+          322,
+          10.8583,
+          "race"
+        ]
+      ],
+      "roll": [
+        -0.0020718076834960585,
+        0
+      ]
+    },
+    "impact-right": {
+      "frames": 352,
+      "matchFrames": true,
+      "matchEvents": true,
+      "events": [
+        [
+          0,
+          0.125,
+          "race"
+        ],
+        [
+          1,
+          0.1583,
+          "Destabilizing"
+        ],
+        [
+          3,
+          0.225,
+          "Separated"
+        ],
+        [
+          29,
+          1.0917,
+          "Impact"
+        ],
+        [
+          32,
+          1.1917,
+          "Sliding"
+        ],
+        [
+          62,
+          2.1917,
+          "Settling"
+        ],
+        [
+          64,
+          2.2583,
+          "Ground recovery"
+        ],
+        [
+          75,
+          2.625,
+          "Kneeling"
+        ],
+        [
+          84,
+          2.925,
+          "Standing"
+        ],
+        [
+          91,
+          3.1583,
+          "Locating bike"
+        ],
+        [
+          103,
+          3.5583,
+          "Running"
+        ],
+        [
+          235,
+          7.9583,
+          "Aligning"
+        ],
+        [
+          244,
+          8.2583,
+          "Gripping"
+        ],
+        [
+          250,
+          8.4583,
+          "Lifting"
+        ],
+        [
+          270,
+          9.125,
+          "Stabilizing"
+        ],
+        [
+          278,
+          9.3917,
+          "Mounting"
+        ],
+        [
+          319,
+          10.7583,
+          "Restarting"
+        ],
+        [
+          322,
+          10.8583,
+          "race"
+        ]
+      ],
+      "roll": [
+        -0.0020718076834960585,
+        0
+      ]
+    },
+    "wall-right": {
+      "frames": 226,
+      "matchFrames": true,
+      "matchEvents": true,
+      "events": [
+        [
+          0,
+          0.125,
+          "race"
+        ],
+        [
+          1,
+          0.1583,
+          "Destabilizing"
+        ],
+        [
+          3,
+          0.225,
+          "Separated"
+        ],
+        [
+          17,
+          0.6917,
+          "Impact"
+        ],
+        [
+          21,
+          0.825,
+          "Sliding"
+        ],
+        [
+          26,
+          0.9917,
+          "Settling"
+        ],
+        [
+          31,
+          1.1583,
+          "Ground recovery"
+        ],
+        [
+          42,
+          1.525,
+          "Kneeling"
+        ],
+        [
+          51,
+          1.825,
+          "Standing"
+        ],
+        [
+          58,
+          2.0583,
+          "Locating bike"
+        ],
+        [
+          65,
+          2.2917,
+          "Walking"
+        ],
+        [
+          109,
+          3.7583,
+          "Aligning"
+        ],
+        [
+          117,
+          4.025,
+          "Gripping"
+        ],
+        [
+          123,
+          4.225,
+          "Lifting"
+        ],
+        [
+          144,
+          4.925,
+          "Stabilizing"
+        ],
+        [
+          151,
+          5.1583,
+          "Mounting"
+        ],
+        [
+          192,
+          6.525,
+          "Restarting"
+        ],
+        [
+          196,
+          6.6583,
+          "race"
+        ]
+      ],
+      "roll": [
+        -0.0015941599440886163,
+        -8.954452789871577e-19
+      ]
+    },
+    "wall-left": {
+      "frames": 226,
+      "matchFrames": true,
+      "matchEvents": true,
+      "events": [
+        [
+          0,
+          0.125,
+          "race"
+        ],
+        [
+          1,
+          0.1583,
+          "Destabilizing"
+        ],
+        [
+          3,
+          0.225,
+          "Separated"
+        ],
+        [
+          17,
+          0.6917,
+          "Impact"
+        ],
+        [
+          21,
+          0.825,
+          "Sliding"
+        ],
+        [
+          26,
+          0.9917,
+          "Settling"
+        ],
+        [
+          31,
+          1.1583,
+          "Ground recovery"
+        ],
+        [
+          42,
+          1.525,
+          "Kneeling"
+        ],
+        [
+          51,
+          1.825,
+          "Standing"
+        ],
+        [
+          58,
+          2.0583,
+          "Locating bike"
+        ],
+        [
+          65,
+          2.2917,
+          "Walking"
+        ],
+        [
+          109,
+          3.7583,
+          "Aligning"
+        ],
+        [
+          117,
+          4.025,
+          "Gripping"
+        ],
+        [
+          123,
+          4.225,
+          "Lifting"
+        ],
+        [
+          144,
+          4.925,
+          "Stabilizing"
+        ],
+        [
+          151,
+          5.1583,
+          "Mounting"
+        ],
+        [
+          192,
+          6.525,
+          "Restarting"
+        ],
+        [
+          196,
+          6.6583,
+          "race"
+        ]
+      ],
+      "roll": [
+        -0.001594472016701435,
+        -8.954564525660702e-19
+      ]
+    },
+    "rear": {
+      "frames": 352,
+      "matchFrames": true,
+      "matchEvents": true,
+      "events": [
+        [
+          0,
+          0.125,
+          "race"
+        ],
+        [
+          1,
+          0.1583,
+          "Destabilizing"
+        ],
+        [
+          3,
+          0.225,
+          "Separated"
+        ],
+        [
+          17,
+          0.6917,
+          "Impact"
+        ],
+        [
+          21,
+          0.825,
+          "Sliding"
+        ],
+        [
+          30,
+          1.125,
+          "Settling"
+        ],
+        [
+          33,
+          1.225,
+          "Ground recovery"
+        ],
+        [
+          44,
+          1.5917,
+          "Kneeling"
+        ],
+        [
+          53,
+          1.8917,
+          "Standing"
+        ],
+        [
+          59,
+          2.0917,
+          "Locating bike"
+        ],
+        [
+          67,
+          2.3583,
+          "Walking"
+        ],
+        [
+          119,
+          4.0917,
+          "Aligning"
+        ],
+        [
+          128,
+          4.3917,
+          "Gripping"
+        ],
+        [
+          134,
+          4.5917,
+          "Lifting"
+        ],
+        [
+          155,
+          5.2917,
+          "Stabilizing"
+        ],
+        [
+          162,
+          5.525,
+          "Mounting"
+        ],
+        [
+          203,
+          6.8917,
+          "Restarting"
+        ],
+        [
+          207,
+          7.025,
+          "race"
+        ]
+      ],
+      "roll": [
+        -0.6692114621740094,
+        -1.3959637562834466e-17
+      ]
+    },
+    "lateral": {
+      "frames": 244,
+      "matchFrames": true,
+      "matchEvents": true,
+      "events": [
+        [
+          0,
+          0.125,
+          "race"
+        ],
+        [
+          1,
+          0.1583,
+          "Destabilizing"
+        ],
+        [
+          3,
+          0.225,
+          "Separated"
+        ],
+        [
+          18,
+          0.725,
+          "Impact"
+        ],
+        [
+          22,
+          0.8583,
+          "Sliding"
+        ],
+        [
+          40,
+          1.4583,
+          "Settling"
+        ],
+        [
+          42,
+          1.525,
+          "Ground recovery"
+        ],
+        [
+          53,
+          1.8917,
+          "Kneeling"
+        ],
+        [
+          63,
+          2.225,
+          "Standing"
+        ],
+        [
+          69,
+          2.425,
+          "Locating bike"
+        ],
+        [
+          78,
+          2.725,
+          "Running"
+        ],
+        [
+          127,
+          4.3583,
+          "Aligning"
+        ],
+        [
+          136,
+          4.6583,
+          "Gripping"
+        ],
+        [
+          142,
+          4.8583,
+          "Lifting"
+        ],
+        [
+          163,
+          5.5583,
+          "Stabilizing"
+        ],
+        [
+          170,
+          5.7917,
+          "Mounting"
+        ],
+        [
+          211,
+          7.1583,
+          "Restarting"
+        ],
+        [
+          214,
+          7.2583,
+          "race"
+        ]
+      ],
+      "roll": [
+        -0.0013832327917472815,
+        0
+      ]
+    }
+  }
+}

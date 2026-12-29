@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 2026-12-29 · 01-D · Baseline reconciliation
+
+[Measured the unchanged game](qa/phase-01/MEASUREMENTS.md). TEST and local motion matched at 311 samples. Desktop p95 was 50.1 ms. M-02 now includes a roughly 20 mm boot proximity concern. Contact, real devices, licensing and independent visual acceptance remain open.
+
 ## 2026-12-29 · 01-C · Baseline reconciliation
 
 [Captured the baseline](qa/phase-01/CAPTURE.md) and [local motion](qa/phase-01/motion.json). All five browser suites passed here. The first concurrent TEST capture lost its WebGL context and is excluded. M-01, M-02 and device and licensing gaps remain open.

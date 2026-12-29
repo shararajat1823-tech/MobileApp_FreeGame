@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-29 · 01-D · Baseline reconciliation
+
+[Measured the unchanged game](qa/phase-01/MEASUREMENTS.md). TEST and local motion matched at 311 samples. Desktop p95 was 50.1 ms. M-02 now includes a roughly 20 mm boot proximity concern. Contact, real devices, licensing and independent visual acceptance remain open. Base 2dd27cde49caf6127c192da429e0da91195b15bd. Compile the Phase 01 gap matrix and verify the final handoff in a fresh checkout.
+
 ## 2026-12-29 · 01-C · Baseline reconciliation
 
 [Captured the baseline](qa/phase-01/CAPTURE.md) and [local motion](qa/phase-01/motion.json). All five browser suites passed here. The first concurrent TEST capture lost its WebGL context and is excluded. M-01, M-02 and device and licensing gaps remain open. Base cbd5b6b14c9d66e5d6be22b8c58ee3974116dd64. Verify isolated TEST clips and desktop and touch profiles, then reconcile the acceptance matrix.

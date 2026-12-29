@@ -1,0 +1,176 @@
+{
+  "commit": "2dd27cde49caf6127c192da429e0da91195b15bd",
+  "raceSHA256": "2332a4846a00a97eedf86f5e7f87988ee4d99b8a373a338d6c0ae3b1f8ad81ae",
+  "poses": {
+    "upright": {
+      "LBoot": {
+        "vertices": 294,
+        "minMm": 20.742483828967046,
+        "closestMesh": "Body_Alloy",
+        "vertex": 1153,
+        "within10mm": 0,
+        "within2mm": 0
+      },
+      "RBoot": {
+        "vertices": 324,
+        "minMm": 19.782478255175363,
+        "closestMesh": "Body_Alloy",
+        "vertex": 9564,
+        "within10mm": 0,
+        "within2mm": 0
+      },
+      "RGlove": {
+        "vertices": 481,
+        "minMm": 0.0067201163783465806,
+        "closestMesh": "Body_Onyx",
+        "vertex": 5439,
+        "within10mm": 65,
+        "within2mm": 24
+      },
+      "LGlove": {
+        "vertices": 476,
+        "minMm": 0.2621197479112411,
+        "closestMesh": "Body_Onyx",
+        "vertex": 5383,
+        "within10mm": 72,
+        "within2mm": 16
+      }
+    },
+    "tucked": {
+      "LBoot": {
+        "vertices": 294,
+        "minMm": 20.742484318586687,
+        "closestMesh": "Body_Alloy",
+        "vertex": 1153,
+        "within10mm": 0,
+        "within2mm": 0
+      },
+      "RBoot": {
+        "vertices": 324,
+        "minMm": 19.78247777996695,
+        "closestMesh": "Body_Alloy",
+        "vertex": 9564,
+        "within10mm": 0,
+        "within2mm": 0
+      },
+      "RGlove": {
+        "vertices": 481,
+        "minMm": 0.006624855220316845,
+        "closestMesh": "Body_Onyx",
+        "vertex": 5439,
+        "within10mm": 68,
+        "within2mm": 26
+      },
+      "LGlove": {
+        "vertices": 476,
+        "minMm": 0.16355895803276735,
+        "closestMesh": "Body_Grip",
+        "vertex": 6947,
+        "within10mm": 76,
+        "within2mm": 19
+      }
+    },
+    "left": {
+      "LBoot": {
+        "vertices": 294,
+        "minMm": 20.742440112719812,
+        "closestMesh": "Body_Alloy",
+        "vertex": 1153,
+        "within10mm": 0,
+        "within2mm": 0
+      },
+      "RBoot": {
+        "vertices": 324,
+        "minMm": 19.78247819083479,
+        "closestMesh": "Body_Alloy",
+        "vertex": 9564,
+        "within10mm": 0,
+        "within2mm": 0
+      },
+      "RGlove": {
+        "vertices": 481,
+        "minMm": 0.006657180675842913,
+        "closestMesh": "Body_Onyx",
+        "vertex": 5439,
+        "within10mm": 68,
+        "within2mm": 25
+      },
+      "LGlove": {
+        "vertices": 476,
+        "minMm": 0.2621208046994167,
+        "closestMesh": "Body_Onyx",
+        "vertex": 5383,
+        "within10mm": 76,
+        "within2mm": 17
+      }
+    },
+    "right": {
+      "LBoot": {
+        "vertices": 294,
+        "minMm": 20.742484736504853,
+        "closestMesh": "Body_Alloy",
+        "vertex": 1153,
+        "within10mm": 0,
+        "within2mm": 0
+      },
+      "RBoot": {
+        "vertices": 324,
+        "minMm": 19.78245010373024,
+        "closestMesh": "Body_Alloy",
+        "vertex": 9564,
+        "within10mm": 0,
+        "within2mm": 0
+      },
+      "RGlove": {
+        "vertices": 481,
+        "minMm": 0.006650646786127222,
+        "closestMesh": "Body_Onyx",
+        "vertex": 5439,
+        "within10mm": 68,
+        "within2mm": 26
+      },
+      "LGlove": {
+        "vertices": 476,
+        "minMm": 0.12043576523914741,
+        "closestMesh": "Body_Onyx",
+        "vertex": 6188,
+        "within10mm": 73,
+        "within2mm": 16
+      }
+    },
+    "braking": {
+      "LBoot": {
+        "vertices": 294,
+        "minMm": 20.742483905266184,
+        "closestMesh": "Body_Alloy",
+        "vertex": 1153,
+        "within10mm": 0,
+        "within2mm": 0
+      },
+      "RBoot": {
+        "vertices": 324,
+        "minMm": 19.78247818476037,
+        "closestMesh": "Body_Alloy",
+        "vertex": 9564,
+        "within10mm": 0,
+        "within2mm": 0
+      },
+      "RGlove": {
+        "vertices": 481,
+        "minMm": 0.006731797073242493,
+        "closestMesh": "Body_Onyx",
+        "vertex": 5439,
+        "within10mm": 65,
+        "within2mm": 24
+      },
+      "LGlove": {
+        "vertices": 476,
+        "minMm": 0.26211382664116695,
+        "closestMesh": "Body_Onyx",
+        "vertex": 5383,
+        "within10mm": 71,
+        "within2mm": 16
+      }
+    }
+  }
+}
