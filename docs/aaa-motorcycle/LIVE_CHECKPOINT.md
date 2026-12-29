@@ -1,13 +1,11 @@
 # Live checkpoint
 
-Phase: 01
-Checkpoint: 01-E
-State: Phase 01 execution complete with open findings. Owner review pending.
-Last confirmed remote SHA: 73e92c658d151a5f297c3854fb5a9cb75f7cc32d
-Next action: Wait for owner review of Phase 01 and separate explicit authorization before starting Phase 02.
+Phase: 02
+Checkpoint: 02-A
+State: Phase 02 authorized. Prerequisites verified.
+Last confirmed remote SHA: 1ac4aa46c2d2913a8547087a9f650c120febb917
+Next action: Implement isolated tick and surface probes against the six existing fixtures.
 
-**29 December 2026 · Moto Apex · test.** [Phase 01 report](qa/phase-01/REPORT.md) delivered for review. Reproduction passed. Grip, road clearance, mechanical motion, framing and the tested desktop frame budget failed. License and device evidence remain incomplete. Preserve 00-R1. No gameplay changes, release or Phase 02 authorized.
+**29 December 2026 · Moto Apex · test only.** Confirmed 01-E, both Android CI runs and the unchanged product. Recorded D1–D6 before implementation. [QA record](qa/phase-02/SCOPE.md) · [prior baseline](qa/phase-01/REPORT.md) · [recovery](PROJECT_MEMORY.md) · [receipt](qa/REMOTE_RECEIPT.md). Preserve 00-R1 and all open findings. No game, deployment or Phase 03 authorization.
 
-Only Phase 01. Preserve 00-R1, web, app and the registered package. No release. See [scope](qa/phase-01/SCOPE.md), [handover](HANDOVER.md) and [receipt](qa/REMOTE_RECEIPT.md). The SHA above identifies the verified parent. Resolve this save via the path log.
-
-Changed under docs/aaa-motorcycle/ — CURRENT_TASK.md, LIVE_CHECKPOINT.md, HANDOVER.md, PHASE_PROGRESS.md, CHANGELOG.md, KNOWN_DEFECTS.md, qa/phase-01/REPORT.md.
+Verified parent above. Resolve this save from the path history. Changed paths under docs/aaa-motorcycle/ unless root-relative (leading /) — CURRENT_TASK.md, LIVE_CHECKPOINT.md, HANDOVER.md, PHASE_PROGRESS.md, CHANGELOG.md, KNOWN_DEFECTS.md, PROJECT_MEMORY.md, CONVERSATION_CONTEXT.md, SUPER_MASTER_DIRECTIVE.md, phases/README.md, qa/phase-02/SCOPE.md.

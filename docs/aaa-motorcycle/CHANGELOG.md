@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-29 · 02-A · Defect instrumentation
+
+Confirmed 01-E, both Android CI runs and the unchanged product. Recorded D1–D6 before implementation. Parent 1ac4aa46c2d2913a8547087a9f650c120febb917. Implement isolated tick and surface probes against the six existing fixtures. [QA](qa/phase-02/SCOPE.md).
+
 ## 2026-12-29 · 01-E · Baseline reconciliation
 
 [Phase 01 report](qa/phase-01/REPORT.md) delivered for review. Reproduction passed. Grip, road clearance, mechanical motion, framing and the tested desktop frame budget failed. License and device evidence remain incomplete. Preserve 00-R1. No gameplay changes, release or Phase 02 authorized. Base 73e92c658d151a5f297c3854fb5a9cb75f7cc32d. Wait for owner review of Phase 01 and separate explicit authorization before starting Phase 02.

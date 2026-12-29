@@ -1,5 +1,7 @@
 # GameWePlay motorcycle project memory
 
+**29 December 2026 · 02-A.** The owner accepted Phase 01 as a technical baseline after verification of 01-E and Android CI and explicitly authorized Phase 02 defect instrumentation only. See the [scope and evidence plan](qa/phase-02/SCOPE.md). Earlier stops are historical. Keep open failures, 00-R1 and all phase gates. Stop for review before Phase 03.
+
 Start here for any account working on Moto Apex (route `velocity-x`). Shared state lives in [MobileApp_FreeGame on test](https://github.com/shararajat1823-tech/MobileApp_FreeGame/tree/test). A fresh authorized checkout with full history is sufficient. No chat transcript, machine path, private key or account token belongs here.
 
 ## Current decision and boundary
@@ -8,7 +10,7 @@ Start here for any account working on Moto Apex (route `velocity-x`). Shared sta
 
 **00-H · 29 December 2026.** The owner supplied the complete [Super Master v3.0 roadmap](super-master-v3/README.md) for documentation-only registration. This fulfills the wait recorded at [00-G](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/aaad9147355810f430744ada626835c106d0a26c). The owner subsequently accepted registration at 00-H. Every phase needs its own authorization before execution and owner acceptance at its end.
 
-**29 December 2026 · Phase 01 only.** The owner authorized [baseline reconciliation](super-master-v3/phases/phase-01.md) with an [evidence supplement](qa/phase-01/SCOPE.md). Read [current task](CURRENT_TASK.md) for the active boundary. Do not start Phase 02.
+**29 December 2026 · Phase 01 only.** The owner authorized [baseline reconciliation](super-master-v3/phases/phase-01.md) with an [evidence supplement](qa/phase-01/SCOPE.md). Read [current task](CURRENT_TASK.md) for the active boundary. Phase 02 required separate authorization, now recorded above.
 
 ## Registered development package
 

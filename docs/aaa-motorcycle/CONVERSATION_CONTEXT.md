@@ -1,5 +1,7 @@
 # Owner instructions and scope
 
+**29 December 2026 · 02-A.** The owner accepted Phase 01 as a technical baseline after verification of 01-E and Android CI and explicitly authorized Phase 02 defect instrumentation only. See the [scope and evidence plan](qa/phase-02/SCOPE.md). Earlier stops are historical. Keep open failures, 00-R1 and all phase gates. Stop for review before Phase 03.
+
 This is a project summary for authorized collaborators. Do not copy personal messages, identity details, credentials or private conversations.
 
 - GameWePlay targets gameweplay.com, the Apple App Store and Google Play. Upgrade the existing motorcycle game. Favor visible realism, human motion and accessible assisted riding over feature volume. MotoGP, RIDE 6 and The Crew Motorfest are quality references only. Use original or properly licensed work.

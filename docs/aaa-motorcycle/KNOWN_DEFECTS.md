@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 2026-12-29 · 02-A · Defect instrumentation
+
+M-01, M-02, V-01, QA-01 and L-01 remain open. Local lint and type checking remain blocked. [QA](qa/phase-02/SCOPE.md).
+
 ## 2026-12-29 · 01-E · Baseline reconciliation
 
 [Phase 01 report](qa/phase-01/REPORT.md) delivered for review. Reproduction passed. Grip, road clearance, mechanical motion, framing and the tested desktop frame budget failed. License and device evidence remain incomplete. Preserve 00-R1. No gameplay changes, release or Phase 02 authorized.

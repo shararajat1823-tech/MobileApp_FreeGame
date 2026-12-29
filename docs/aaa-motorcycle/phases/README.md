@@ -1,5 +1,7 @@
 # Phase register
 
+**29 December 2026 · 02-A.** The owner accepted Phase 01 as a technical baseline after verification of 01-E and Android CI and explicitly authorized Phase 02 defect instrumentation only. See the [scope and evidence plan](../qa/phase-02/SCOPE.md). Earlier stops are historical. Keep open failures, 00-R1 and all phase gates. Stop for review before Phase 03.
+
 The [roadmap](../PHASE_PROGRESS.md) controls phase numbering. Keep 000 (project memory) distinct from 00 (technical evaluation). The [Phase 000 record](../qa/PHASE_000.md), [Phase 00 report](../qa/PHASE_00.md) and [directive](../SUPER_MASTER_DIRECTIVE.md) preserve the completed assessments and approval gate. The [Phase 00 brief](phase-00.md) was supplied on 28 December 2026 and is preserved verbatim. The owner accepted Phase 00 as a technical audit only on 29 December 2026. [00-R1](../TECHNICAL_DECISIONS.md) records the approved direction.
 
 ## Super Master v3.0 · 00-H · 29 December 2026
