@@ -1,15 +1,15 @@
 # Account handover
 
 Phase: 01
-Checkpoint: 01-A
-State: In progress. Source and TEST comparison complete.
-Next action: Reproduce the seven pose and crash fixtures on the unchanged game in the cloud browser.
+Checkpoint: 01-B
+State: In progress. Pose, handling and road probes reproduced.
+Next action: Capture local studio views and race evidence and compare them with the verified TEST recording.
 
 ### Phase 01 · 29 December 2026
 
 The owner accepted [00-H](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/411cbc93d5947c80736a9a22056dada0024f7200) and authorized [Phase 01 only](super-master-v3/phases/phase-01.md). Follow the [supplement and test plan](qa/phase-01/SCOPE.md) and [checkpoint procedure](PROJECT_MEMORY.md). No gameplay changes. No Phase 02 authorization. [00-R1](TECHNICAL_DECISIONS.md), [open defects](KNOWN_DEFECTS.md) and [licensing limits](ASSET_LICENSE_MANIFEST.md) remain in force.
 
-Verified the [source and deployment comparison](qa/phase-01/SCOPE.md). No game or asset delta. The published TEST stamp matches the last web commit.
+[Replicated the Phase 00 fixtures](qa/phase-01/PROBES.md). The full rider and inventory data and four isolated handling traces match. Grip motion and road clearance still fail.
 
 Recover the [latest checkpoint](LIVE_CHECKPOINT.md) and compare [the receipt](qa/REMOTE_RECEIPT.md) against GitHub. Verify the V3 package per [QA](qa/README.md) and inspect any newer commits. The [historical media](qa/EVIDENCE_00.md) are separate from the repository.
 

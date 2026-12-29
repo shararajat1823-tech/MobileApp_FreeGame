@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 01-B · 29 December 2026
+
+M-01 and M-02 reproduced [in the cloud](qa/phase-01/PROBES.md). The calf reached 253.94 mm below asphalt and the toes reached 188.55 and 190.70 mm in the mirrored wall events. Zero of 30 finger joints rotated locally in all seven poses. No closure.
+
 ## 01-A · 29 December 2026
 
 [Baseline reconciliation](qa/phase-01/SCOPE.md) confirms unchanged product bytes. All prior results retain their scope. Blender 4.3.2 and Java 21 were already present on this cloud host. The earlier host limitations remain historical. Neither availability establishes editable source, motion rights or a usable native build setup.

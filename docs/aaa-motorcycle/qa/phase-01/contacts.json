@@ -1,0 +1,6456 @@
+{
+  "handling": [
+    {
+      "name": "straight",
+      "s": 12,
+      "v": 0,
+      "finalSpeed": 27.60478512523827,
+      "travel": 30.008193912045513,
+      "lean": 0.11394522078318742,
+      "assist": 0,
+      "lane": 0.01120829903737877,
+      "falls": 0
+    },
+    {
+      "name": "slalom",
+      "s": 12,
+      "v": 28,
+      "finalSpeed": 44.657125589009325,
+      "travel": 84.62809728123717,
+      "lean": 0.6664225373421855,
+      "assist": 0,
+      "lane": 1.2730625447814867,
+      "falls": 0
+    },
+    {
+      "name": "hairpin",
+      "s": 840.7404963628138,
+      "v": 56,
+      "finalSpeed": 51.009548503821144,
+      "travel": 112.05731160739765,
+      "lean": 0.9928147795279538,
+      "assist": 0.9999690560586276,
+      "lane": 2.9849598141982137,
+      "falls": 0
+    },
+    {
+      "name": "braking",
+      "s": 12,
+      "v": 56,
+      "finalSpeed": 17.68886343711023,
+      "travel": 80.7410720679123,
+      "lean": 0.43338266072396825,
+      "assist": 0,
+      "lane": 0.08156605173364956,
+      "falls": 0
+    }
+  ],
+  "vertices": 12474,
+  "logs": {
+    "impact-left": [
+      {
+        "sim": 0.15833333333333333,
+        "phase": 0,
+        "stage": "Destabilizing",
+        "min": 0.35888116804619397,
+        "vertex": 8516,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.19166666666666665,
+        "phase": 0,
+        "stage": "Destabilizing",
+        "min": 0.42993685541335247,
+        "vertex": 8558,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.22499999999999998,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.46562793753334564,
+        "vertex": 8558,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.2583333333333333,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.47461890511726273,
+        "vertex": 8558,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.29166666666666674,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.46699613027865855,
+        "vertex": 8558,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.3250000000000002,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.4554770021712097,
+        "vertex": 8558,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.3583333333333336,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.4537335848558839,
+        "vertex": 8521,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.39166666666666705,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.4765135397515835,
+        "vertex": 8522,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.4250000000000005,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.5311940602265742,
+        "vertex": 8522,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.4583333333333339,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.6020444708844748,
+        "vertex": 1132,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.49166666666666736,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.6943771740376982,
+        "vertex": 1026,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.5250000000000006,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.8062993633847021,
+        "vertex": 1026,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.5583333333333338,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.9366659759898027,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.591666666666667,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 1.0890641993984083,
+        "vertex": 8369,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.6250000000000002,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 1.1523571087621884,
+        "vertex": 5705,
+        "bone": "Bip001_L_Finger02_013",
+        "missing": 0
+      },
+      {
+        "sim": 0.6583333333333334,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 1.0760796939007111,
+        "vertex": 12106,
+        "bone": "Bip001_Head_07",
+        "missing": 0
+      },
+      {
+        "sim": 0.6916666666666667,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.9399575966689766,
+        "vertex": 4720,
+        "bone": "Bip001_Head_07",
+        "missing": 0
+      },
+      {
+        "sim": 0.7249999999999999,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.758549548290611,
+        "vertex": 7461,
+        "bone": "Bip001_R_Forearm_028",
+        "missing": 0
+      },
+      {
+        "sim": 0.7583333333333331,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.5477455740840071,
+        "vertex": 6577,
+        "bone": "Bip001_R_Forearm_028",
+        "missing": 0
+      },
+      {
+        "sim": 0.7916666666666663,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.43488465540484056,
+        "vertex": 7602,
+        "bone": "Bip001_R_Forearm_028",
+        "missing": 0
+      },
+      {
+        "sim": 0.8249999999999995,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.4493382108177729,
+        "vertex": 10110,
+        "bone": "Bip001_R_Forearm_028",
+        "missing": 0
+      },
+      {
+        "sim": 0.8583333333333327,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.5653587828813207,
+        "vertex": 8073,
+        "bone": "Bip001_R_Forearm_028",
+        "missing": 0
+      },
+      {
+        "sim": 0.8916666666666659,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.6763658825935559,
+        "vertex": 7871,
+        "bone": "Bip001_R_UpperArm_027",
+        "missing": 0
+      },
+      {
+        "sim": 0.9249999999999992,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.6572356752338966,
+        "vertex": 7160,
+        "bone": "Bip001_L_Forearm_09",
+        "missing": 0
+      },
+      {
+        "sim": 0.9583333333333324,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.5490835032106427,
+        "vertex": 1637,
+        "bone": "Bip001_Pelvis_02",
+        "missing": 0
+      },
+      {
+        "sim": 0.9916666666666656,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.38290762989633287,
+        "vertex": 388,
+        "bone": "Bip001_Pelvis_02",
+        "missing": 0
+      },
+      {
+        "sim": 1.0249999999999988,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.015723167562138846,
+        "vertex": 8542,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.058333333333332,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.018504458805538804,
+        "vertex": 1107,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.0916666666666652,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.09703070474688597,
+        "vertex": 7400,
+        "bone": "Bip001_L_Calf_050",
+        "missing": 0
+      },
+      {
+        "sim": 1.1249999999999984,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.11356047687070667,
+        "vertex": 8522,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.1583333333333317,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.14384689384759378,
+        "vertex": 1132,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.1916666666666649,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.16258507716833903,
+        "vertex": 1026,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.224999999999998,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.18151423983574752,
+        "vertex": 8796,
+        "bone": "Bip001_L_Calf_050",
+        "missing": 0
+      },
+      {
+        "sim": 1.2583333333333313,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.21402133061470482,
+        "vertex": 8798,
+        "bone": "Bip001_L_Calf_050",
+        "missing": 0
+      },
+      {
+        "sim": 1.2916666666666645,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.23955599846574685,
+        "vertex": 8798,
+        "bone": "Bip001_L_Calf_050",
+        "missing": 0
+      },
+      {
+        "sim": 1.3249999999999977,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.2490917972047056,
+        "vertex": 8798,
+        "bone": "Bip001_L_Calf_050",
+        "missing": 0
+      },
+      {
+        "sim": 1.358333333333331,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.25394087708835633,
+        "vertex": 8798,
+        "bone": "Bip001_L_Calf_050",
+        "missing": 0
+      },
+      {
+        "sim": 1.3916666666666642,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.14776084415927462,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.4249999999999974,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.15261891489497126,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.4583333333333306,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.1550039306064945,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.4916666666666638,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.15416173125601343,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.524999999999997,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.15079525455719292,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.5583333333333302,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.1654136584425472,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.5916666666666635,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.16314208601979813,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.6249999999999967,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.16128012167582398,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.6583333333333299,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.15952410219396274,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.691666666666663,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.1576869260368785,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.7249999999999963,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.15593897639649593,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.7583333333333295,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.15464087106861768,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.7916666666666627,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.15404368799936827,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.824999999999996,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.1547995315588479,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.8583333333333292,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.1578344750416548,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.8916666666666624,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.1596040565909525,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.9249999999999956,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.16005913556100065,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.9583333333333288,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.1593692557669924,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.991666666666662,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.16059777334322903,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.0249999999999955,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.1614260524719478,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.0583333333333287,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.16178850883158002,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.091666666666662,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.16170555620629068,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.124999999999995,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.16127058936761887,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.1583333333333283,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.16062264241868524,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.1916666666666615,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.1599141574376803,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.2249999999999948,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.15928227633350933,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.258333333333328,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.15918805052215523,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.291666666666661,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.1605273412631218,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.3249999999999944,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.16328734563771982,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.3583333333333276,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.16744334725618676,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.391666666666661,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.17239154106860605,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.424999999999994,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.1766639511844039,
+        "vertex": 1025,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.4583333333333273,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.17826009375116378,
+        "vertex": 1025,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.4916666666666605,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.17187246975157003,
+        "vertex": 1025,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.5249999999999937,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.15377395356941362,
+        "vertex": 1025,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.558333333333327,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.12441031326969301,
+        "vertex": 6429,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.59166666666666,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.08686611853283654,
+        "vertex": 6429,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.6249999999999933,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.050473841901568145,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.6583333333333266,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.03271313600318143,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.6916666666666598,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.026173288088500973,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.724999999999993,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.023228224074996362,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.758333333333326,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.024929615630655405,
+        "vertex": 128,
+        "bone": "Bip001_L_Finger22_025",
+        "missing": 0
+      },
+      {
+        "sim": 2.7916666666666594,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.016135815348093635,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.8249999999999926,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.01358110365456755,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.858333333333326,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.012941541236711263,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.891666666666659,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.01251628259142959,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.9249999999999923,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.011937164744735052,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.9583333333333255,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.011235908411531326,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.9916666666666587,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.010442389489358134,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.024999999999992,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.009583934733129185,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.058333333333325,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.008684719787273254,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.0916666666666583,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.007765369855747467,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.1249999999999916,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.0069262021323237555,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.1583333333333248,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.006202214205746098,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.191666666666658,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.005500761335725746,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.224999999999991,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0048229779103837744,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.2583333333333244,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.004169109572961516,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.2916666666666576,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0035397652709608374,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.324999999999991,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0029367017260452932,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.358333333333324,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0023642881740401633,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.3916666666666573,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.002146715590668813,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.4249999999999905,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0020313734101206904,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.4583333333333237,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0019078124298579635,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.491666666666657,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0018079994004866762,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.52499999999999,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0017634239240132132,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.5583333333333234,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.000784345286544974,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.5916666666666566,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0013587664209049055,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.62499999999999,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0018229478006184519,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.658333333333323,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0023340271065671325,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.691666666666656,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0031934519198560107,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.7249999999999894,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0040553586650852735,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.7583333333333226,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.00428070769930991,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.791666666666656,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.007428691031982987,
+        "vertex": 6534,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.824999999999989,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0021246977090900454,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.8583333333333223,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0026923675888818333,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.8916666666666555,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003279349121389191,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.9249999999999887,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003959753584831471,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.958333333333322,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004443854575305162,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.991666666666655,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004416407454869958,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.02499999999999,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.007748171823276223,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.058333333333325,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0009124625250681029,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.09166666666666,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.001671506282529961,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.124999999999995,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.002468298589531348,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.15833333333333,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003372754184332194,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.191666666666665,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004007666302099783,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.225,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003999296752058151,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.258333333333335,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.005988198158059538,
+        "vertex": 6534,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 4.29166666666667,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0019719427782315113,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.325000000000005,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.002523690217291513,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.35833333333334,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003116560185317113,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.391666666666675,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0037891523146979245,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.42500000000001,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004238714294597656,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.458333333333345,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004148710680954876,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.49166666666668,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.006135579136003794,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.525000000000015,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0008086574215737941,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.55833333333335,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0015516778008376197,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.5916666666666845,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.002358540484524385,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.6250000000000195,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0032529819921186254,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.6583333333333545,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003843900537622069,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.6916666666666895,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003757362674743553,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.7250000000000245,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0045258804535378006,
+        "vertex": 6533,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 4.7583333333333595,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0018688893855546007,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.7916666666666945,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.002407346110025882,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.8250000000000295,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003006412884799886,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.8583333333333645,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003669001437711039,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.8916666666666995,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0040817333680838175,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.9250000000000345,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0039230270368292575,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.9583333333333695,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0042906771832733615,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.991666666666704,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0007625162025312604,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.025000000000039,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0014910038310837759,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.058333333333374,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0023073046494257177,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.091666666666709,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.00318914514313845,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.125000000000044,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0037352246287475632,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.158333333333379,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004185093663537337,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.191666666666714,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003015132240304058,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.225000000000049,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0018500266944949384,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.258333333333384,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.002378509118989014,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.291666666666719,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0029839401545507516,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.325000000000054,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0036341538170144294,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.358333333333389,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004008204432942641,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.391666666666724,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.005373390341360834,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.425000000000059,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0023493908974995814,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.458333333333394,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0007598546513334359,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.491666666666729,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0014772373953262363,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.525000000000064,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.002302444866819936,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.558333333333399,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0031678785723093794,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.591666666666734,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003665940629133446,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.625000000000069,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.005484007814832437,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.658333333333404,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0017999281153261437,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.691666666666739,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0018865674776444574,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.725000000000074,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.002407072592175513,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.758333333333409,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003019557480939794,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.791666666666744,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003655974785165411,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.825000000000079,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003989963611222419,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.858333333333414,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0068369486363348275,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.891666666666749,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0009689317789421392,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.925000000000084,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0008439896833418725,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.958333333333419,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0015534327642537649,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.991666666666754,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.002387147891708824,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.025000000000089,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0032334331429562657,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.058333333333424,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003681537164603732,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.091666666666759,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.00657028160766937,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.125000000000094,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.001269228910059511,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.158333333333429,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0019813255436190724,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.191666666666764,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0024956437303792767,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.225000000000099,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003113234706252188,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.258333333333434,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0037329415512725173,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.291666666666769,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004025639804940695,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.325000000000104,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.00805992431089994,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.358333333333439,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0003139768550589339,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.391666666666774,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0009893826372297798,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.425000000000109,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0016948324291428118,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.458333333333444,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0025366667272766485,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.491666666666779,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003360798399555248,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.525000000000114,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0037568140134834893,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.558333333333449,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.007413262394805942,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.591666666666784,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.001443114093892528,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.625000000000119,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0021185787007748647,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.658333333333454,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0026289515562955834,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.691666666666789,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0032511247288149747,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.725000000000124,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003851564168022764,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.758333333333459,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004100400230064777,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.791666666666794,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.009018758007985211,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.825000000000129,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0005166813593921182,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.858333333333464,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0011938651856752414,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.891666666666799,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0018969344540826494,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.925000000000134,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.002745691905006231,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.958333333333469,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0035457781754918705,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 6.991666666666804,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003888421816255788,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 7.025000000000139,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.00808107537602168,
+        "vertex": 6534,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 7.058333333333474,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.001711847926429283,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.091666666666809,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0023543790209200055,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.125000000000144,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0028629429252814698,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.158333333333479,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003488548183305601,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.191666666666814,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004067289624459264,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.225000000000149,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0042703482149429595,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.258333333333484,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.009766447370132242,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.291666666666819,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.000760997184127199,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 7.325000000000154,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0014412160324620837,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 7.358333333333489,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0021441710314151208,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 7.391666666666824,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0029975907529391776,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 7.425000000000159,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0037697062850167162,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 7.458333333333494,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004056751766540662,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 7.491666666666829,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0087318900571291,
+        "vertex": 6534,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 7.525000000000164,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.002035523890744989,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.558333333333499,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.00264731162244472,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.591666666666834,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0031569904582208486,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.625000000000169,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.003785806378719253,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.658333333333504,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0043411042976236325,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.691666666666839,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.004496434641797803,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.725000000000174,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.010072717234413803,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.758333333333509,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.000797563649980515,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 7.791666666666844,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.000862136779150452,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 7.825000000000179,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0009084793261598667,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 7.858333333333514,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0010951437851464407,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 7.891666666666849,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0010494680343183793,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 7.925000000000184,
+        "phase": 2,
+        "stage": "Running",
+        "min": -0.0007443127980582553,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 7.958333333333519,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0018810925508981335,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 7.991666666666854,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.001910279746273419,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 8.025000000000185,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0018563249382088365,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 8.058333333333517,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.001683111153464284,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 8.091666666666848,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0014836658825156113,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 8.12500000000018,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.001293727776745579,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 8.15833333333351,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0006065115966735479,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 8.191666666666842,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0018815472779391273,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.225000000000174,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0027202200763563056,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.258333333333505,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.0025823610801671004,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.291666666666837,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.002211470437312568,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.325000000000168,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.003170693799151303,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 8.3583333333335,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.003997606518481023,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 8.391666666666831,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.004811749791956005,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 8.425000000000162,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.005348585254101812,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 8.458333333333494,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.00549160271052615,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 8.491666666666825,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005297692360021589,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.525000000000157,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005332999628050145,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.558333333333488,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005391661091250943,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.59166666666682,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005447322275317662,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.625000000000151,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005477273695224216,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.658333333333482,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0054747083086972015,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.691666666666814,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0054604939730295565,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.725000000000145,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0053841937143580265,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 8.758333333333477,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005438564478124325,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 8.791666666666808,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005488245571447364,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 8.82500000000014,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005507046547467226,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 8.858333333333471,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.00547441747048763,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 8.891666666666802,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0054036780539365725,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 8.925000000000134,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005168881501713712,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 8.958333333333465,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.00474934149157244,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 8.991666666666797,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0045437362795102965,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 9.025000000000128,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.004328179116953296,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 9.05833333333346,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.004098799304086548,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 9.091666666666791,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0038405725875647057,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 9.125000000000123,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0035233970795376657,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 9.158333333333454,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0038635920638527554,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.191666666666785,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.003545278438232158,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.225000000000117,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.00316378916720772,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.258333333333448,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0027524133752210023,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.29166666666678,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0023894008433915925,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.325000000000111,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0021509665907358533,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.358333333333443,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0020632470707672157,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.391666666666774,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0020424323447300052,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.425000000000106,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.002017170601210566,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.458333333333437,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0019877263552172952,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.491666666666768,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0019464735215270479,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.5250000000001,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.001886625048125229,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.558333333333431,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0018037740516464451,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.591666666666763,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.001696998825727991,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.625000000000094,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0015697774832435785,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.658333333333426,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0013504403533627085,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.691666666666757,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.00084867980830583,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.725000000000088,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.000056540741314309306,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.75833333333342,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.01518093385818281,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.791666666666751,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.060828497552268684,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.825000000000083,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.13594384010781557,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 9.858333333333414,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.23379875302525868,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 9.891666666666746,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312331113145626,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 9.925000000000077,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312331203063005,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 9.958333333333409,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231233123036141,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 9.99166666666674,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231233118432367,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.025000000000071,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231233104249748,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.058333333333403,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312330770636094,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.091666666666734,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312330324485233,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.125000000000066,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231232975884099,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.158333333333397,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312329175407517,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.191666666666729,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231232859275831,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.22500000000006,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312328029069864,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.258333333333391,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312327500732757,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.291666666666723,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312327021165943,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.325000000000054,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312326599993635,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.358333333333386,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231232624267416,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.391666666666717,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312325950603216,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.425000000000049,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231232571382435,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.45833333333338,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312325332269554,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.491666666666712,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312324761382194,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.525000000000043,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312324073190424,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.558333333333374,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312323348423755,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.591666666666706,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231232266133479,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.625000000000037,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312322039333574,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.658333333333369,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312321511211606,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.6916666666667,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312321096619073,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.725000000000032,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3230609549142621,
+        "vertex": 6533,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.758333333333363,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.3230039493111527,
+        "vertex": 6533,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.791666666666694,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.3229609628525425,
+        "vertex": 6533,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 10.825000000000026,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.3226801777525379,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      }
+    ],
+    "wall-right": [
+      {
+        "sim": 0.15833333333333333,
+        "phase": 0,
+        "stage": "Destabilizing",
+        "min": 0.2928586654188906,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.19166666666666665,
+        "phase": 0,
+        "stage": "Destabilizing",
+        "min": 0.272921737541275,
+        "vertex": 8558,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.22499999999999998,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.2165898392440976,
+        "vertex": 1108,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.2583333333333333,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.13761423089824118,
+        "vertex": 1108,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.29166666666666674,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.04991414859038973,
+        "vertex": 1108,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.3250000000000002,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.031943287573861695,
+        "vertex": 1108,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.3583333333333336,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.03849727353712665,
+        "vertex": 1107,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.39166666666666705,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.04653604343011883,
+        "vertex": 1107,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.4250000000000005,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.05511773285043414,
+        "vertex": 8559,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.4583333333333339,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.06560837632157637,
+        "vertex": 8559,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.49166666666666736,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.07779150924542794,
+        "vertex": 8521,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.5250000000000006,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.09030967519855418,
+        "vertex": 8521,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.5583333333333338,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.10259491855730746,
+        "vertex": 8521,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.591666666666667,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.11567886245601108,
+        "vertex": 8522,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.6250000000000002,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.11150388413456624,
+        "vertex": 8522,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.6583333333333334,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.13959220209134302,
+        "vertex": 1132,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.6916666666666667,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.07959068828500146,
+        "vertex": 1132,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.7249999999999999,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.08245462909672341,
+        "vertex": 1026,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.7583333333333331,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.165268603096494,
+        "vertex": 1026,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.7916666666666663,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.169711610485274,
+        "vertex": 1026,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.8249999999999995,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.17203318517277505,
+        "vertex": 1026,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.8583333333333327,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.1725628691778073,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.8916666666666659,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.17264029863313482,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.9249999999999992,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.17178126679887282,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.9583333333333324,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.17047424071730163,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 0.9916666666666656,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.16911172654982878,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.0249999999999988,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.16794294092881956,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.058333333333332,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.1670640420717735,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.0916666666666652,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.16640186142816157,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.1249999999999984,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.16517375405983753,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.1583333333333317,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.1672978616389242,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.1916666666666649,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.16924324315150396,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.224999999999998,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.17321814849944217,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.2583333333333313,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.1789507888099496,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.2916666666666645,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.18482485411321511,
+        "vertex": 8399,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.3249999999999977,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.1885518842642836,
+        "vertex": 1025,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.358333333333331,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.18334287887625111,
+        "vertex": 1025,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.3916666666666642,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.16307309516740207,
+        "vertex": 1025,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.4249999999999974,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.1279147856339611,
+        "vertex": 6429,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.4583333333333306,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.08361867849343713,
+        "vertex": 6429,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.4916666666666638,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.04881666948376148,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.524999999999997,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.035284000589258485,
+        "vertex": 8505,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 1.5583333333333302,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.03047555924272899,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.5916666666666635,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.034505486701817856,
+        "vertex": 128,
+        "bone": "Bip001_L_Finger22_025",
+        "missing": 0
+      },
+      {
+        "sim": 1.6249999999999967,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.020071007062545887,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.6583333333333299,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.016810782609658903,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.691666666666663,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.016259953440923153,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.7249999999999963,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.015656581683566206,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.7583333333333295,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.014834061247331276,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.7916666666666627,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.013836429416500234,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.824999999999996,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.012704912565282556,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.8583333333333292,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.011478238414146719,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.8916666666666624,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.010192412506329712,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.9249999999999956,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.008880067620802623,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.9583333333333288,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.007569789154051737,
+        "vertex": 1099,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 1.991666666666662,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.006465829678061086,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.0249999999999955,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.005527231477096051,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.0583333333333287,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.004629969217169044,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.091666666666662,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.003781608950807258,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.124999999999995,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.002992853089541725,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.1583333333333283,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0023159224726485572,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.1916666666666615,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.002314194185950025,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.2249999999999948,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.002272100730727561,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.258333333333328,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0022374209965431435,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.291666666666661,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.001124301641241554,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.3249999999999944,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0012999994852881946,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.3583333333333276,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.001592667038645884,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.391666666666661,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.001793486603184874,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.424999999999994,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0020044454247853394,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.4583333333333273,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0023831837580776394,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.4916666666666605,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.002877733706572183,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.5249999999999937,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0032156325251160855,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.558333333333327,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003090210086716061,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.59166666666666,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.007848427739510333,
+        "vertex": 6534,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.6249999999999933,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.002933502589365339,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.6583333333333266,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0031221682490799596,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.6916666666666598,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0032331261836326397,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.724999999999993,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0034038445857189903,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.758333333333326,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003640312934325679,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.7916666666666594,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0038163806593671246,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.8249999999999926,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003777921994122302,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.858333333333326,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.005152275751115459,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.891666666666659,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.00605791899359745,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.9249999999999923,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0018884769456629646,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.9583333333333255,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0020165304227188763,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.9916666666666587,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.002262749224275773,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.024999999999992,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0026108739092264577,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.058333333333325,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0030072434736417575,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.0916666666666583,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003266392180077543,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.1249999999999916,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003203841081289377,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.1583333333333248,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.007208038998536781,
+        "vertex": 6534,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.191666666666658,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.002813983248120766,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.224999999999991,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0030796570633288,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.2583333333333244,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0031976209851858894,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.2916666666666576,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003331625309399233,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.324999999999991,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003548589376255684,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.358333333333324,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0037648301080983604,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.3916666666666573,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003826016096619228,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.4249999999999905,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0035800993727427566,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.4583333333333237,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.009031295157052616,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.491666666666657,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0017671991351068672,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.52499999999999,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0016679580130936345,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.5583333333333234,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0015431380030319075,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.5916666666666566,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0014901750746240117,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.62499999999999,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0014633104244156925,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.658333333333323,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0013743307861504295,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.691666666666656,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.001222889220761969,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.7249999999999894,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.002267755608939298,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.7583333333333226,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0022727166068582383,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.791666666666656,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.002253575530518248,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.824999999999989,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0020962891646837956,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.8583333333333223,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0018178484642064618,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.8916666666666555,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0015711623165441668,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.9249999999999887,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": 0.00007556945738873555,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.958333333333322,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0007010485064318506,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.991666666666655,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0021210645414136142,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.02499999999999,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.002758321585813739,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.058333333333325,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.002328368050285634,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.09166666666666,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.002628222412096509,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.124999999999995,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.0032482098381472757,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.15833333333333,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.004181410129479479,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.191666666666665,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.004988427188880512,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.225,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.00544633890002541,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.258333333333335,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005503015495997382,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.29166666666667,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.00531464522038208,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.325000000000005,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005358221248089878,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.35833333333334,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005418594292975837,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.391666666666675,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005469620167612627,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.42500000000001,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005491106455102951,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.458333333333345,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005482627227967413,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.49166666666668,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005471041542283839,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.525000000000015,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005401750827912388,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.55833333333335,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005458833285663045,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.5916666666666845,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005502455295873648,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.6250000000000195,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0055095457703745465,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.6583333333333545,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005465500008154323,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.6916666666666895,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.00538796043380399,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.7250000000000245,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0049064409798034725,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.7583333333333595,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.004706354237874744,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.7916666666666945,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.004498396417750877,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.8250000000000295,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0042800160205287985,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.8583333333333645,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.004045403329143188,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.8916666666666995,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.00377585411325454,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.9250000000000345,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.003437213869502298,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.9583333333333695,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0037907888247457333,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.991666666666704,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0034565484468403462,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.025000000000039,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.003062268867300294,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.058333333333374,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.002654649497792927,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.091666666666709,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0023170874358773574,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.125000000000044,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.002116063889341796,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.158333333333379,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0020635327103239454,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.191666666666714,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.002037128914026687,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.225000000000049,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.00201150584695986,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.258333333333384,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0019798233334538673,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.291666666666719,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0019344863664470524,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.325000000000054,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0018691799856851987,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.358333333333389,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0017802759393051037,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.391666666666724,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0016678700893771048,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.425000000000059,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0015366664187397572,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.458333333333394,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.001252561791282969,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.491666666666729,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0006904631121891491,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.525000000000064,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.0008231119525005381,
+        "vertex": 1622,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 5.558333333333399,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.02318537481847255,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.591666666666734,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.07713166472323887,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.625000000000069,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.15851652483684728,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.658333333333404,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.26110681760478566,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 5.691666666666739,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231256285240559,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.725000000000074,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312562927050575,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.758333333333409,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312562937463124,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.791666666666744,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312562870049977,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.825000000000079,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231256269936924,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.858333333333414,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312562388396016,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.891666666666749,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312561896808345,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.925000000000084,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312561325013955,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.958333333333419,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312560740034607,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.991666666666754,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312560160476445,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.025000000000089,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312559604194846,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.058333333333424,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231255908693673,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.091666666666759,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231255862123277,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.125000000000094,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312558215681797,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.158333333333429,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231255787469867,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.191666666666764,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231255759873183,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.225000000000099,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231255735055466,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.258333333333434,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312556915905516,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.291666666666769,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312556308376505,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.325000000000104,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312555603434123,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.358333333333439,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231255488194609,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.391666666666774,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312554209998434,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.425000000000109,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32312553608617856,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.458333333333444,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231255310775931,
+        "vertex": 409,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.491666666666779,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32311332506806256,
+        "vertex": 6533,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.525000000000114,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.32304623609123484,
+        "vertex": 6533,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.558333333333449,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.3229926729625202,
+        "vertex": 6533,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.591666666666784,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.32295329137696815,
+        "vertex": 6533,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 6.625000000000119,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.3225924931247857,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      }
+    ],
+    "wall-left": [
+      {
+        "sim": 0.15833333333333333,
+        "phase": 0,
+        "stage": "Destabilizing",
+        "min": 0.29257467652690006,
+        "vertex": 1698,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.19166666666666665,
+        "phase": 0,
+        "stage": "Destabilizing",
+        "min": 0.2727602674779156,
+        "vertex": 9666,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.22499999999999998,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.21598345503313923,
+        "vertex": 1661,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.2583333333333333,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.13651097655481853,
+        "vertex": 1661,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.29166666666666674,
+        "phase": 0,
+        "stage": "Separated",
+        "min": 0.04841972369781786,
+        "vertex": 1661,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.3250000000000002,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.0336372101819398,
+        "vertex": 1663,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.3583333333333336,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.040239178006987064,
+        "vertex": 1663,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.39166666666666705,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.04814850499375792,
+        "vertex": 9667,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.4250000000000005,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.05741508589533992,
+        "vertex": 9667,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.4583333333333339,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.06817049461117575,
+        "vertex": 9666,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.49166666666666736,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.07998437983043585,
+        "vertex": 9673,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.5250000000000006,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.0931310726312288,
+        "vertex": 9673,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.5583333333333338,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.10603870207897143,
+        "vertex": 9673,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.591666666666667,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.11847232635975408,
+        "vertex": 9700,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.6250000000000002,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.11476863446368799,
+        "vertex": 9700,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.6583333333333334,
+        "phase": 0,
+        "stage": "Separated",
+        "min": -0.14223150157109304,
+        "vertex": 9700,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.6916666666666667,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.08166707115849539,
+        "vertex": 9682,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.7249999999999999,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.08458676349190364,
+        "vertex": 9682,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.7583333333333331,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.16687889345835258,
+        "vertex": 9682,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.7916666666666663,
+        "phase": 0,
+        "stage": "Impact",
+        "min": -0.17083108664034277,
+        "vertex": 9682,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.8249999999999995,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.17319554224778372,
+        "vertex": 9681,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.8583333333333327,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.174104540233698,
+        "vertex": 9681,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.8916666666666659,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.1735809753334943,
+        "vertex": 9681,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.9249999999999992,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.17243875839320408,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.9583333333333324,
+        "phase": 0,
+        "stage": "Sliding",
+        "min": -0.17099058889757432,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 0.9916666666666656,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.1695228736045711,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.0249999999999988,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.16827964803934828,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.058333333333332,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.1673509564150927,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.0916666666666652,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.16665718530393167,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.1249999999999984,
+        "phase": 0,
+        "stage": "Settling",
+        "min": -0.16540990959961355,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.1583333333333317,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.16753777330120617,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.1916666666666649,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.16951022823617234,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.224999999999998,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.17358192586247112,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.2583333333333313,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.17956560865841392,
+        "vertex": 9680,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.2916666666666645,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.18642830049104073,
+        "vertex": 9681,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.3249999999999977,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.19070215558653078,
+        "vertex": 9681,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.358333333333331,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.18584106554214247,
+        "vertex": 9681,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.3916666666666642,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.16577425627354458,
+        "vertex": 9681,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.4249999999999974,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.1308460442329371,
+        "vertex": 528,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.4583333333333306,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.0860370944742502,
+        "vertex": 528,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.4916666666666638,
+        "phase": 1,
+        "stage": "Ground recovery",
+        "min": -0.05075806312601594,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.524999999999997,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.035896860558711635,
+        "vertex": 9623,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.5583333333333302,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.030272909761150435,
+        "vertex": 9623,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.5916666666666635,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.035758615196704785,
+        "vertex": 425,
+        "bone": "Bip001_R_Finger22_041",
+        "missing": 0
+      },
+      {
+        "sim": 1.6249999999999967,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.018945593268700683,
+        "vertex": 9623,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.6583333333333299,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.01582992710212927,
+        "vertex": 9623,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.691666666666663,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.01569869553641412,
+        "vertex": 9573,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.7249999999999963,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.015472205065966527,
+        "vertex": 9573,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.7583333333333295,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.014965967453778872,
+        "vertex": 9573,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.7916666666666627,
+        "phase": 1,
+        "stage": "Kneeling",
+        "min": -0.01422796307989041,
+        "vertex": 9573,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.824999999999996,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.013304811269128053,
+        "vertex": 9573,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.8583333333333292,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.012238505916906006,
+        "vertex": 9573,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.8916666666666624,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.011065436853633925,
+        "vertex": 9573,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.9249999999999956,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.009817015753425196,
+        "vertex": 9573,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 1.9583333333333288,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.008617743545685286,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 1.991666666666662,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.007665175216536507,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.0249999999999955,
+        "phase": 1,
+        "stage": "Standing",
+        "min": -0.0067251694052375965,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.0583333333333287,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.005813590710688987,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.091666666666662,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.004947050817166704,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.124999999999995,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.004144535694244195,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.1583333333333283,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.003429904426133612,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.1916666666666615,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0028352452666348116,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.2249999999999948,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.0024036699190341793,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.258333333333328,
+        "phase": 1,
+        "stage": "Locating bike",
+        "min": -0.00218614353338234,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.291666666666661,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0011706680881231613,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.3249999999999944,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0013567527907611676,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.3583333333333276,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0016635546245704902,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.391666666666661,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0018748672804364264,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.424999999999994,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.00209692507019299,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.4583333333333273,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.00249195446893144,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.4916666666666605,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003003519477926292,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.5249999999999937,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003350867467243307,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.558333333333327,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003224755935283652,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.59166666666666,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.007935158988557955,
+        "vertex": 6534,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.6249999999999933,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0028617710019063214,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.6583333333333266,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003067028425362689,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.6916666666666598,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0031903898684804977,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.724999999999993,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003373934377644744,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.758333333333326,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0036233737085807627,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.7916666666666594,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0038085505033461364,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.8249999999999926,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0037729885104800798,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.858333333333326,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.00514216579112986,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.891666666666659,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.006013288386704341,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 2.9249999999999923,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0019547634669794534,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 2.9583333333333255,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.002103282857606026,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 2.9916666666666587,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0023651683054206896,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.024999999999992,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.002729884426359741,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.058333333333325,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003141253233349517,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.0916666666666583,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0034088742976877973,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.1249999999999916,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0033471336044734734,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 3.1583333333333248,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.007320028656517041,
+        "vertex": 6534,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.191666666666658,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.002747025633086625,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.224999999999991,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0030327165716036164,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.2583333333333244,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.003164169380953291,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.2916666666666576,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0033106222604366575,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.324999999999991,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0035409694371427436,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.358333333333324,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0037684056973335267,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.3916666666666573,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0038351173461162735,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.4249999999999905,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.00358807957526866,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.4583333333333237,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.009012613398201724,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.491666666666657,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0017921325598206916,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.52499999999999,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.001697914860241928,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.5583333333333234,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0015747985850529944,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.5916666666666566,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.001524463951420002,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.62499999999999,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.001499970198180739,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.658333333333323,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0014097122342377477,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.691666666666656,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.0012528838004068898,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.7249999999999894,
+        "phase": 2,
+        "stage": "Walking",
+        "min": -0.002180593744200515,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.7583333333333226,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0011659328359312493,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.791666666666656,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0011463890157567547,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.824999999999989,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0010193631364064093,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.8583333333333223,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0007988137486970859,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.8916666666666555,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0006036403696414727,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 3.9249999999999887,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0009494770534292096,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.958333333333322,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0018199254093630157,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 3.991666666666655,
+        "phase": 3,
+        "stage": "Aligning",
+        "min": -0.0028890267580261864,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.02499999999999,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.003293263650136935,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.058333333333325,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.0028703895822176084,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.09166666666666,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.0025820804424211696,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.124999999999995,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.0028587864833176935,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.15833333333333,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.004004138495985798,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.191666666666665,
+        "phase": 3,
+        "stage": "Gripping",
+        "min": -0.004941395306835128,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.225,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0053290323647250115,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.258333333333335,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005318232786976879,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.29166666666667,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005495119490908945,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.325000000000005,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005507990965035459,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.35833333333334,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.00551702284332431,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.391666666666675,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.00550550394910973,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.42500000000001,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005464606393399407,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.458333333333345,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005407270768318956,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.49166666666668,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005428064566014967,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.525000000000015,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.0054729569222769225,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.55833333333335,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005483327492707385,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.5916666666666845,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005465291594696137,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.6250000000000195,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005409721495478859,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.6583333333333545,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005314807726155779,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.6916666666666895,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005207315160526249,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.7250000000000245,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.005146774210931848,
+        "vertex": 1676,
+        "bone": "Bip001_R_Foot_047",
+        "missing": 0
+      },
+      {
+        "sim": 4.7583333333333595,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.004959403455761041,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.7916666666666945,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.004762350986710129,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.8250000000000295,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.004546857430060558,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.8583333333333645,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.004318597253703926,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.8916666666666995,
+        "phase": 3,
+        "stage": "Lifting",
+        "min": -0.004072400527448283,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.9250000000000345,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.003790303813259538,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 4.9583333333333695,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0035897936495496996,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 4.991666666666704,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0031482801115168546,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.025000000000039,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0026093369373842434,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.058333333333374,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0020374568174254815,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.091666666666709,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0015512509000984165,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.125000000000044,
+        "phase": 3,
+        "stage": "Stabilizing",
+        "min": -0.0012523688486558993,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.158333333333379,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0014387806554930493,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.191666666666714,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.001134260614687299,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.225000000000049,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0010916257920189076,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.258333333333384,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0010360108619756059,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.291666666666719,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0009584756400575767,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.325000000000054,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0008517755735616139,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.358333333333389,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0007122469870689818,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.391666666666724,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0005522527533775301,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.425000000000059,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.00046261693277468985,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.458333333333394,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": -0.0002594787385984676,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.491666666666729,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.00014949108024350788,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.525000000000064,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.0008905451164519795,
+        "vertex": 5482,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.558333333333399,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.023963990461479956,
+        "vertex": 6535,
+        "bone": "Bip001_L_Toe0_052",
+        "missing": 0
+      },
+      {
+        "sim": 5.591666666666734,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.07795396414485879,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.625000000000069,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.15879509374120018,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.658333333333404,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.26115081645534977,
+        "vertex": 6556,
+        "bone": "Bip001_L_Foot_051",
+        "missing": 0
+      },
+      {
+        "sim": 5.691666666666739,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326437489966225,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.725000000000074,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232643768993011,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.758333333333409,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326437786963624,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.791666666666744,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326437760405424,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.825000000000079,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232643758035122,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.858333333333414,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232643720914111,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.891666666666749,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232643661171717,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.925000000000084,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326435920880964,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.958333333333419,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232643521593793,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 5.991666666666754,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326434515223,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.025000000000089,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326433835925905,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.058333333333424,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232643319318602,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.091666666666759,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326432599395516,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.125000000000094,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232643206379617,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.158333333333429,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232643159240743,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.191666666666764,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326431188281296,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.225000000000099,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326430817184343,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.258333333333434,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232643026682557,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.291666666666769,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232642955503644,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.325000000000104,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326428758188774,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.358333333333439,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32326427955797987,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.391666666666774,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3232642720776187,
+        "vertex": 9712,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.425000000000109,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.3231405404511486,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.458333333333444,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.32298356203092315,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.491666666666779,
+        "phase": 4,
+        "stage": "Mounting",
+        "min": 0.322847604630388,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.525000000000114,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.3227346869942338,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.558333333333449,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.32264562219535187,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.591666666666784,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.3225807375977767,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      },
+      {
+        "sim": 6.625000000000119,
+        "phase": 4,
+        "stage": "Restarting",
+        "min": 0.3225405799158222,
+        "vertex": 9658,
+        "bone": "Bip001_R_Toe0_048",
+        "missing": 0
+      }
+    ]
+  }
+}

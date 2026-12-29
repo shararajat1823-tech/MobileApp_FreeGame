@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-29 · 01-B · Baseline reconciliation
+
+[Replicated the Phase 00 fixtures](qa/phase-01/PROBES.md). The full rider and inventory data and four isolated handling traces match. Grip motion and road clearance still fail. Base `6cdc98b39d97c6f08eef3e57d14d89c05421137d`. Capture local studio views and race evidence and compare them with the verified TEST recording.
+
 ## 2026-12-29 · 01-A · Baseline reconciliation
 
 Verified the [source and deployment comparison](qa/phase-01/SCOPE.md). No game or asset delta. The published TEST stamp matches the last web commit. Base `5a716e4c54807e1eb8091986c10d2157cd7cc04e`. Reproduce the seven pose and crash fixtures on the unchanged game in the cloud browser.
