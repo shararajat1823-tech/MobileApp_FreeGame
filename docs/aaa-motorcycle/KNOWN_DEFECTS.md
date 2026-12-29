@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 2026-12-29 · 01-C · Baseline reconciliation
+
+[Captured the baseline](qa/phase-01/CAPTURE.md) and [local motion](qa/phase-01/motion.json). All five browser suites passed here. The first concurrent TEST capture lost its WebGL context and is excluded. M-01, M-02 and device and licensing gaps remain open.
+
 ## 01-B · 29 December 2026
 
 M-01 and M-02 reproduced [in the cloud](qa/phase-01/PROBES.md). The calf reached 253.94 mm below asphalt and the toes reached 188.55 and 190.70 mm in the mirrored wall events. Zero of 30 finger joints rotated locally in all seven poses. No closure.

@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- |
 | 000 | Project memory and recovery | Implemented | PASS for the [document and recovery checks](qa/PHASE_000.md) | Historical setup. V3 recognizes this preparation milestone. |
 | 00 | Technical audit and cross-platform engine evaluation | Implemented | PASS for the [audit deliverables](qa/PHASE_00.md). Product failures remain open in the [register](KNOWN_DEFECTS.md). | **Accepted by the owner on 29 December 2026 as a technical audit only.** [00-R1](TECHNICAL_DECISIONS.md) registered at 00-G. |
-| 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | In progress. Pose, handling and road probes reproduced. | [Evidence and status](LIVE_CHECKPOINT.md) · 01-B | Owner acceptance pending. Capture local studio views and race evidence and compare them with the verified TEST recording. |
+| 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | In progress. Local studio and race captures complete. | [Evidence and status](LIVE_CHECKPOINT.md) · 01-C | Verify isolated TEST clips and desktop and touch profiles, then reconcile the acceptance matrix. |
 | 02–80 | [Super Master v3.0](super-master-v3/README.md) | Not started | UNTESTED | Each requires separate owner authorization. |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 

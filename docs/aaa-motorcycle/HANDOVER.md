@@ -1,15 +1,15 @@
 # Account handover
 
 Phase: 01
-Checkpoint: 01-B
-State: In progress. Pose, handling and road probes reproduced.
-Next action: Capture local studio views and race evidence and compare them with the verified TEST recording.
+Checkpoint: 01-C
+State: In progress. Local studio and race captures complete.
+Next action: Verify isolated TEST clips and desktop and touch profiles, then reconcile the acceptance matrix.
 
 ### Phase 01 · 29 December 2026
 
 The owner accepted [00-H](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/411cbc93d5947c80736a9a22056dada0024f7200) and authorized [Phase 01 only](super-master-v3/phases/phase-01.md). Follow the [supplement and test plan](qa/phase-01/SCOPE.md) and [checkpoint procedure](PROJECT_MEMORY.md). No gameplay changes. No Phase 02 authorization. [00-R1](TECHNICAL_DECISIONS.md), [open defects](KNOWN_DEFECTS.md) and [licensing limits](ASSET_LICENSE_MANIFEST.md) remain in force.
 
-[Replicated the Phase 00 fixtures](qa/phase-01/PROBES.md). The full rider and inventory data and four isolated handling traces match. Grip motion and road clearance still fail.
+Progress update · [Captured the baseline](qa/phase-01/CAPTURE.md) and [local motion](qa/phase-01/motion.json). All five browser suites passed here. The first concurrent TEST capture lost its WebGL context and is excluded. M-01, M-02 and device and licensing gaps remain open.
 
 Recover the [latest checkpoint](LIVE_CHECKPOINT.md) and compare [the receipt](qa/REMOTE_RECEIPT.md) against GitHub. Verify the V3 package per [QA](qa/README.md) and inspect any newer commits. The [historical media](qa/EVIDENCE_00.md) are separate from the repository.
 

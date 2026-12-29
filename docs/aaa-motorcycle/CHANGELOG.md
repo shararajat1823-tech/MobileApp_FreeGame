@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-29 · 01-C · Baseline reconciliation
+
+[Captured the baseline](qa/phase-01/CAPTURE.md) and [local motion](qa/phase-01/motion.json). All five browser suites passed here. The first concurrent TEST capture lost its WebGL context and is excluded. M-01, M-02 and device and licensing gaps remain open. Base cbd5b6b14c9d66e5d6be22b8c58ee3974116dd64. Verify isolated TEST clips and desktop and touch profiles, then reconcile the acceptance matrix.
+
 ## 2026-12-29 · 01-B · Baseline reconciliation
 
 [Replicated the Phase 00 fixtures](qa/phase-01/PROBES.md). The full rider and inventory data and four isolated handling traces match. Grip motion and road clearance still fail. Base `6cdc98b39d97c6f08eef3e57d14d89c05421137d`. Capture local studio views and race evidence and compare them with the verified TEST recording.
