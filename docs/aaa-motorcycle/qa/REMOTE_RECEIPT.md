@@ -1,19 +1,42 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 00-H
-Verified checkpoint SHA: 411cbc93d5947c80736a9a22056dada0024f7200
+Verified checkpoint ID: 01-E
+Verified checkpoint SHA: 44be6996df7afe9918b5f90a92555f604b80c382
 
-**29 December 2026 UTC.** The [documentation checkpoint](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/411cbc93d5947c80736a9a22056dada0024f7200) registers [Super Master v3.0](../super-master-v3/README.md) on `test`. The [00-G receipt](https://github.com/shararajat1823-tech/MobileApp_FreeGame/blob/4dedb6e7b0fd2abc597892193f3737c0d7cf538c/docs/aaa-motorcycle/qa/REMOTE_RECEIPT.md) records Phase 00 audit acceptance and [00-R1](../TECHNICAL_DECISIONS.md). All [defects](../KNOWN_DEFECTS.md), [license obligations](../ASSET_LICENSE_MANIFEST.md) and untested device results carry forward.
+**29 December 2026 · TEST only.** [Checkpoint](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/44be6996df7afe9918b5f90a92555f604b80c382) · [Phase 01 report](phase-01/REPORT.md) · [previous receipt for 00-H](https://github.com/shararajat1823-tech/MobileApp_FreeGame/blob/5a716e4c54807e1eb8091986c10d2157cd7cc04e/docs/aaa-motorcycle/qa/REMOTE_RECEIPT.md).
 
-| Check | Result |
-| --- | --- |
-| Recovery before editing | PASS. Fetched and verified `4dedb6e7b0fd2abc597892193f3737c0d7cf538c` as the clean parent and 00-G as the latest checkpoint. |
-| Publication | PASS. Fetched again before the fast-forward push to `test`. After publication `HEAD`, `origin/test`, `FETCH_HEAD` and the GitHub branch agreed on the checkpoint above. The checkout was clean with 0 ahead and 0 behind. |
-| Integrity | PASS. All 90 files (805,671 bytes) matched the supplied ZIP byte for byte in the Git objects and fresh checkout. All 89 entries in [SHA256SUMS.txt](../super-master-v3/SHA256SUMS.txt) passed. The manifest itself matched SHA-256 `b66552f5f8d72398d0d7cdfbfd43f1fcadfa6368c0e71933a2e1e08005027d3e`. No missing files. |
-| Independent recovery | PASS. An empty directory and full-history clone of GitHub `test` sufficed. Following AGENTS.md → [project memory](../PROJECT_MEMORY.md) → [index](../super-master-v3/README.md) located all 80 readable briefs. Numbers, titles, [CSV rows](../super-master-v3/PHASE_INDEX.csv), authorization gates and stop rules matched. No second account login was tested. |
-| Project verifier | PASS. `node docs/aaa-motorcycle/qa/verify.mjs --remote` found 00-H and the prior 00-G receipt in both checkouts before this separate receipt. The [package checks](README.md) passed in both. |
-| Scope and history | PASS. The registration commit added 90 files and updated 13 Markdown records under `docs/aaa-motorcycle/`. Links and memory whitespace checks passed. The full `git diff --check` flagged the supplied CSV line endings and trailing spaces in the QA template and V2 source. Original bytes were preserved. Phase 00 brief, reports, measurements, verifier and runtime paths were unchanged. |
+| Recovery test | Observed result |
+|---|---|
+| Existing test branch | PASS. Resumed 01-B at cbd5b6b14c9d66e5d6be22b8c58ee3974116dd64. First working folder had an unrelated untracked helper. Used a separate clean full-history checkout. No production push. |
+| Remote persistence | PASS. Fetched and verified 01-C, 01-D and 01-E separately. Another fresh GitHub clone with autocrlf disabled resolved HEAD, origin/test, server and last LIVE_CHECKPOINT commit to the exact SHA above. The permanent verifier recovered 01-E, its stop condition and the previous 00-H receipt. This is independent checkout verification on the same computer. |
+| Unchanged product | PASS. No changes outside the agent instructions and motorcycle documentation since 081902c. Web tree 13b677707507259e931b34ede4198f734595285a. App tree ddff9fe23dc576995253f01e6902fe3a5057c1bb. Public TEST release test-081902cc545b3494839bf27b78c6a29f01a31686-7be03b7 matched the race digest and 12 assets again. |
+| Integrity | PASS. V3 manifest and 89 listed files, 90 relative Phase 01 links, 311 motion rows and 2,376 historical-fixture states checked in the fresh clone. The owner archive passed ZIP CRC checks and all 706 [evidence hashes](phase-01/media.sha256). |
+| Product status | Open defects and unavailable tests remain in the report. Android CI passed at 01-C and 01-D. Browser offline test used a stub. Physical iOS and Android, sustained thermal profiles and independent human approval remain outstanding. |
 
-This commit updates only the receipt. Fetch `test` and rerun the [remote and package checks](README.md) to confirm the current tip. Read the [handover](../HANDOVER.md) before resuming. No game changes, development benchmarks or production deployment. Every phase requires explicit owner authorization. **Phase 01 has not started.**
+## Owner archive
 
-**Next action** — Await explicit owner authorization for Phase 01 — Baseline reconciliation.
+GameWePlay-Moto-Apex-Phase-01-Evidence.zip · 181,813,457 bytes · SHA-256 `3651602d50760eea55d63cc263d37c6620df26ae2cefc94a264c842b436ccf43`. Extract and open index.html. See [capture guide](phase-01/CAPTURE.md) and [measurement guide](phase-01/MEASUREMENTS.md). Media is supplied separately from GitHub. Exact original pixels require this archive.
+
+## Files since 01-B
+
+All tracked paths below are relative to docs/aaa-motorcycle/. No renames or deletions.
+
+- CHANGELOG.md — recorded 01-C through 01-E.
+- CURRENT_TASK.md — set owner review as the next step.
+- HANDOVER.md — preserved the phase stop and recovery instructions.
+- KNOWN_DEFECTS.md — recorded contact and frame budget findings and the rejected trial.
+- LIVE_CHECKPOINT.md — updated the last verified parent and active status.
+- PHASE_PROGRESS.md — recorded execution status separately from acceptance.
+- qa/phase-01/CAPTURE.md — recorded camera, input and replay procedures.
+- qa/phase-01/MEASUREMENTS.md — documented regression results and benchmark conditions.
+- qa/phase-01/REPORT.md — reconciled prior findings and phase requirements.
+- qa/phase-01/comparison.json — saved the TEST metadata, event comparison and profiles.
+- qa/phase-01/media.sha256 — indexed external evidence.
+- qa/phase-01/motion.json — preserved local motion and race data.
+- qa/phase-01/offline.cjs — added an isolated browser contract check.
+- qa/phase-01/proximity.cjs — added the isolated surface-distance test.
+- qa/phase-01/proximity.json — saved measurements from five poses.
+- qa/phase-01/views.cjs — added the studio and fixed-time capture driver.
+- qa/REMOTE_RECEIPT.md — verified independent recovery in this receipt-only commit.
+
+**Stop.** Wait for Phase 01 owner review. Phase 02 needs separate explicit authorization. The SHA above identifies the checkpoint, not this receipt. Resolve the receipt commit via Git history. Do not write another receipt for this one.
