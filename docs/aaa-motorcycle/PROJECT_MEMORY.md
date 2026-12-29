@@ -6,7 +6,14 @@ Start here for any account working on Moto Apex (route `velocity-x`). Shared sta
 
 **00-G · 29 December 2026.** The owner accepted Phase 00 as a technical audit only. [Decision 00-R1](TECHNICAL_DECISIONS.md) retains Three.js as the primary candidate pending controlled benchmarks, establishes a Blender-compatible production direction and keeps iOS evaluation separate. Preserve the existing website, Android integration, saves and unrelated games. The pending-review text in the [dated audit](qa/PHASE_00.md) records its original delivery status. The [owner approval](CONVERSATION_CONTEXT.md) supersedes that review request while preserving the findings.
 
-**Phase 01 has not started.** Await the complete 80-phase AAA Super Master Development Package from the owner. Do not create its specifications or infer permission to execute a proposal.
+**00-H · 29 December 2026.** The owner supplied the complete [Super Master v3.0 roadmap](super-master-v3/README.md) for documentation-only registration. This fulfills the wait recorded at [00-G](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/aaad9147355810f430744ada626835c106d0a26c). **Phase 01 has not started. Await explicit owner authorization for Phase 01 — Baseline reconciliation.** Every phase needs its own authorization before execution and owner acceptance at its end.
+
+## Registered development package
+
+- [Roadmap and all 80 individual specifications](super-master-v3/README.md) · [CSV index](super-master-v3/PHASE_INDEX.csv) · [First brief](super-master-v3/phases/phase-01.md) · [Last brief](super-master-v3/phases/phase-80.md). Use [phase progress](PHASE_PROGRESS.md) for live status. Keep the supplied initial states intact.
+- Read the [execution protocol](super-master-v3/standards/EXECUTION_PROTOCOL.md) and [technical standards](super-master-v3/standards/TECHNICAL_STANDARDS.md) in full. Apply both alongside 00-R1, the protected integration rules and the checkpoint procedure below. Preserve all substantive [V2 requirements and Appendix A](super-master-v3/reference/ORIGINAL_MASTER_V2.txt). V3 supersedes the old numbering, kickoff and automatic continuation instructions.
+- [Registration instructions](super-master-v3/REGISTER_PACKAGE.md) · [Start template](super-master-v3/START_PHASE_TEMPLATE.md) · [QA template](super-master-v3/QA_REPORT_TEMPLATE.md) · [Baseline and sources](super-master-v3/reference/BASELINE.md). A template never grants authorization. The dated audit records remain authoritative for measurements.
+- [Verify the package](qa/README.md) against the [supplied checksums](super-master-v3/SHA256SUMS.txt) after recovery. If a specification is missing, altered or conflicts with approved scope, stop and resolve it with the owner. Never reconstruct or silently change a specification.
 
 ## Current records
 
@@ -17,7 +24,7 @@ Start here for any account working on Moto Apex (route `velocity-x`). Shared sta
 ## Resume before editing
 
 1. Read the root [AGENTS.md](../../AGENTS.md), [CLAUDE.md](../../CLAUDE.md) and any instructions under your target path. Check `git rev-parse --show-toplevel` and `git status --short --branch --untracked-files=all`. In nested clones, check the exact root. Inspect fetch and push destinations privately and redact credentials. Both must identify `github.com/shararajat1823-tech/MobileApp_FreeGame`.
-2. Only use the existing `test` branch tracking `origin/test`. For a new environment use `git clone --branch test --single-branch https://github.com/shararajat1823-tech/MobileApp_FreeGame.git` in an empty location. Do not switch a dirty checkout, touch production or discard unpushed work. A missing remote branch, unexpected remote, detached head or conflicting instructions require resolution first.
+2. Only use the existing `test` branch tracking `origin/test`. For a new environment use `git clone --config core.autocrlf=false --branch test --single-branch https://github.com/shararajat1823-tech/MobileApp_FreeGame.git` in an empty location. Do not switch a dirty checkout, touch production or discard unpushed work. A missing remote branch, unexpected remote, detached head or conflicting instructions require resolution first.
 3. Run the following at the repository root. Fetch updates tracking data. It does not integrate files. If network or permissions fail, label the remote state unverified. Do not publish on a stale assumption.
 
 ```sh

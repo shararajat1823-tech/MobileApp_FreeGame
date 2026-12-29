@@ -1,10 +1,16 @@
 # Phase register
 
-The [roadmap](../PHASE_PROGRESS.md) controls phase numbering. Keep 000 (project memory) distinct from 00 (technical evaluation). The [Phase 000 record](../qa/PHASE_000.md), [Phase 00 report](../qa/PHASE_00.md) and [directive](../SUPER_MASTER_DIRECTIVE.md) preserve the completed assessments and approval gate. The [Phase 00 brief](phase-00.md) was supplied on 28 December 2026 and is preserved verbatim. The owner accepted Phase 00 as a technical audit only on 29 December 2026. [00-R1](../TECHNICAL_DECISIONS.md) records the approved direction. All 80 development briefs are pending. Await the complete 80-phase AAA Super Master Development Package from the owner. Do not create speculative specifications.
+The [roadmap](../PHASE_PROGRESS.md) controls phase numbering. Keep 000 (project memory) distinct from 00 (technical evaluation). The [Phase 000 record](../qa/PHASE_000.md), [Phase 00 report](../qa/PHASE_00.md) and [directive](../SUPER_MASTER_DIRECTIVE.md) preserve the completed assessments and approval gate. The [Phase 00 brief](phase-00.md) was supplied on 28 December 2026 and is preserved verbatim. The owner accepted Phase 00 as a technical audit only on 29 December 2026. [00-R1](../TECHNICAL_DECISIONS.md) records the approved direction.
+
+## Super Master v3.0 · 00-H · 29 December 2026
+
+The owner supplied [all 80 individual briefs](../super-master-v3/README.md) and a [CSV index](../super-master-v3/PHASE_INDEX.csv). Use `../super-master-v3/phases/phase-NN.md` from this directory, from [01](../super-master-v3/phases/phase-01.md) through [80](../super-master-v3/phases/phase-80.md). Keep each supplied file intact. Do not duplicate the briefs here.
+
+Read the [technical standards](../super-master-v3/standards/TECHNICAL_STANDARDS.md) and [execution protocol](../super-master-v3/standards/EXECUTION_PROTOCOL.md) before any authorized work. Each phase requires explicit owner authorization before execution. Phase 01 has not started.
 
 Apply the [phase continuity protocol](../PROJECT_MEMORY.md) to every phase. Check previous instructions, results and unresolved requirements before recording new work. Record implementation, verification and explicit owner acceptance separately. Stop for approval at each phase end.
 
-When the owner supplies a brief and authorizes its registration, create `phases/phase-<exact number>.md`. Preserve leading zeros. Link the source instructions without embedding private conversations or sensitive information. Include the following sections.
+For separately supplied briefs outside the V3 package, create `phases/phase-<exact number>.md` only when the owner authorizes registration. Preserve leading zeros. Link the source instructions without embedding private conversations or sensitive information. Include the following sections.
 
 1. Scope, date, owner authorization, exclusions and superseded instructions.
 2. Dependencies, baseline commit and measurable acceptance criteria.

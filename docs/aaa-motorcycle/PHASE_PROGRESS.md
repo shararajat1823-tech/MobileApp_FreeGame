@@ -2,10 +2,23 @@
 
 | Phase | Scope | Implementation | Verification | Owner acceptance and next action |
 | --- | --- | --- | --- | --- |
-| 000 | Project memory and recovery | Implemented | PASS for the [document and recovery checks](qa/PHASE_000.md) | Historical setup. No new approval recorded for this phase. |
+| 000 | Project memory and recovery | Implemented | PASS for the [document and recovery checks](qa/PHASE_000.md) | Historical setup. V3 recognizes this preparation milestone. |
 | 00 | Technical audit and cross-platform engine evaluation | Implemented | PASS for the [audit deliverables](qa/PHASE_00.md). Product failures remain open in the [register](KNOWN_DEFECTS.md). | **Accepted by the owner on 29 December 2026 as a technical audit only.** [00-R1](TECHNICAL_DECISIONS.md) registered at 00-G. |
-| 01–80 | AAA motorcycle development | Not started | BLOCKED pending owner instructions | No phase authorized. Await the complete 80-phase AAA Super Master Development Package from the owner. |
+| 01–80 | [Super Master v3.0](super-master-v3/README.md) registered at 00-H | Not started | Package checks only. Development UNTESTED. | Await explicit owner authorization for Phase 01 — Baseline reconciliation. Each phase requires separate authorization. |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
+
+## Development gates · 00-H · 29 December 2026
+
+The [80 linked specifications](super-master-v3/README.md) and [CSV](super-master-v3/PHASE_INDEX.csv) preserve the starting roadmap. V3 identifies 000 and 00 as accepted preparation milestones. Phase 00 acceptance covers the audit alone. Registration grants no product acceptance. Track actual progress here and retain the original package unchanged.
+
+| Gate | Scope in the [technical standards](super-master-v3/standards/TECHNICAL_STANDARDS.md) | Status |
+| --- | --- | --- |
+| V | [Motorcycle](super-master-v3/phases/phase-17.md), [rider](super-master-v3/phases/phase-28.md) and [animation](super-master-v3/phases/phase-45.md) | UNTESTED |
+| M | Dynamics, sharp turns and [full recovery](super-master-v3/phases/phase-58.md) | UNTESTED |
+| R | Hero circuit and [complete race flow](super-master-v3/phases/phase-77.md) | UNTESTED |
+| P | [Expansion and optimization](super-master-v3/phases/phase-78.md), [independent QA](super-master-v3/phases/phase-79.md) and [verified TEST release](super-master-v3/phases/phase-80.md) | UNTESTED |
+
+No content expansion until the hero gates pass. Independent human art and animation review is required. Missing mandatory evidence means **NOT READY**. Numerical budgets remain proposals. Follow the [execution protocol](super-master-v3/standards/EXECUTION_PROTOCOL.md) and stop for owner review after each phase.
 
 The [technical findings](qa/TECHNICAL_00.md), [runtime evidence](qa/EVIDENCE_00.md) and [00-F TEST recheck](qa/phase-00/TEST_RECHECK.md) retain their original status. The earlier [Phase 01 audit](../bike-racing/qa/phase-01/README.md) and [inspector](../bike-racing/qa/phase-01/inspection.md) belong to a previous numbering scheme. **Phase 01 of the new roadmap has not started.**
 

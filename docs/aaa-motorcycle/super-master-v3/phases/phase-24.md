@@ -1,0 +1,43 @@
+# Phase 24 — Skeleton architecture
+
+**Status:** specification only; NOT AUTHORIZED. **Prerequisite:** owner-accepted Phase 23 plus all relevant earlier gates and available licensed inputs. **Scope:** Moto Apex only. **Historical coverage:** original v2 phase(s) 07; the new numbering and stop rules supersede historical sequencing.
+
+## Mission and implementation slices
+1. Define hierarchy, rest pose, twist bones, digit chains, root and pelvis.
+2. map existing 54-bone rig to candidate.
+3. evaluate 100–150 only where justified.
+
+For each slice, identify the current function/asset path, its inputs/outputs and transform ownership, record a baseline, implement the smallest compatible change, test it in isolation and in the existing game, then checkpoint. Use the technical requirements below only where applicable to this phase; defer other work to its assigned phase. Do not implement a later phase merely because it appears in historical context.
+
+## Phase-specific acceptance checklist
+- [ ] No cyclic hierarchy or invalid bind matrices.
+- [ ] export/import rest pose matches.
+- [ ] compare skinning cost across rig variants.
+- [ ] Relevant regressions pass: existing route, race state, saved progress, Android bridge/offline behavior, input and unrelated games; no production change.
+- [ ] Raw evidence and before/after comparison attached, with explicit status for every mandatory criterion; owner review required.
+
+## Technical detail inherited from original directive
+The following detailed source requirements are retained for traceability and implementation context. Apply only the subset matching this phase's mission; historical phase numbers, continuation instructions and old dependencies are superseded. The complete source is preserved verbatim in `reference/ORIGINAL_MASTER_V2.txt`.
+
+Phase 07 — Skeleton, retargeting and inverse kinematics
+Original coverage: 4–5, 26. Goal: believable physical contacts on bike and ground.
+- Map imported bones to canonical names, retain bind/rest transforms, calibrate retarget scale and orientations per model. Define IK targets from bike anchors in world/rig coordinates; use two-bone IK or solver for arms/legs, stable elbow/knee pole directions and joint limits. Pelvis alignment around seat, spine/neck/gaze correction; smooth weight and pole transitions.
+- Order evaluation: state-machine base pose → blended/additive reactions → pelvis/spine → hands/feet IK → fingers/gaze → visual validation. IK contacts vary with state (mounted hand/peg, one foot planted at stop, detach on crash); never lock limbs through ejection. On foot, use terrain raycasts and heel/toe contact, pelvis compensation, planted foot lock; don't solve through bike.
+- Introduce contact diagnostics: target and achieved wrist/palm/boot points, error in meters, penetration markers, joint bounds. Proposed normal riding contact tolerance: p95 hand/foot positional error ≤2 cm with short transition excursions ≤5 cm; calibrate against exact model anchors and glove/boot thickness. No visible penetration even if numerical target passes.
+- Retarget two sample clips and test both steer directions, max lean, seated idle and mount. If model range impossible, adjust anchors/fit/rig rather than stretching bones.
+Acceptance/test: solve both hands/feet across steering range and lean sweep with stable limbs, seat grounded; contact tolerance logged at 60Hz, no visible clipping or IK flips; paused/restart no stale transforms; standalone walking contact tested later Phase 17.
+Evidence: contact debug overlays and footage at normal/slow speed, rig map and joint limit table, error CSV across poses.
+
+## Applicable permanent standards
+Read `standards/TECHNICAL_STANDARDS.md` in full, especially the geometry, contact, physics, device and licensing gates applicable to this phase. Record exact measured values rather than asserting target compliance.
+
+## Mandatory execution protocol (applies to every phase)
+1. Recover context: read root/scoped AGENTS.md, CLAUDE.md, existing PROJECT_MEMORY, TECHNICAL_DECISIONS, CURRENT_TASK, LIVE_CHECKPOINT, HANDOVER, KNOWN_DEFECTS, prior phase briefs and QA. Review actual changes since the last accepted phase. Verify test branch, origin, clean checkout and remote alignment; run `node docs/aaa-motorcycle/qa/verify.mjs --remote` after reviewing it. Stop on conflict or absent explicit authorization. Never repeat verified work unnecessarily.
+2. Identify actual implementation paths and existing interfaces before editing. Keep game UI and logic in `web/index.html` per repository rules; logical module names are responsibilities, not permission to split files. Preserve #velocity-x, bridge, saves, signing, offline Android bundles and unrelated games. Use a scoped reversible change; no new dependencies, installations, purchases or engine migration without approval.
+3. Capture baseline using the relevant fixed seeds, camera, device, quality and input traces. Define test IDs and expected outcomes before implementation. Record asset source, license, scale, version and hashes. If a required tool, asset or device is missing, report exact blocker and do not substitute fake final art.
+4. Implement only the authorized phase and its smallest safe slices. Save checkpoint after each separable change and meaningful test, before risky operations or interruption. Keep CURRENT_TASK, LIVE_CHECKPOINT and HANDOVER fields consistent; update progress, changelog, decisions and defects. Stage named paths, inspect diff and secrets, fetch again, push only authorized test changes, verify remote SHA and receipt. Never force push or overwrite another session.
+5. Run actual game and applicable existing build/lint/test commands discovered from repository. Compare baseline and candidate under identical conditions. For motion capture uninterrupted normal and quarter-speed footage or timestamped frame sequences; include player/AI where relevant. For art capture neutral studio orthographics, wireframe, closeups and race views. Inspect actual output, correct defects, rerun. No concept image, compilation or polygon count alone passes a visual gate.
+6. Report per criterion PASS/FAIL/BLOCKED/UNTESTED (N/A only justified), implementation state, exact commands, expected/actual, raw measurements, evidence paths/checksums, device/browser, build SHA, regressions, changed files, remaining defects and next action. Separate local, pushed, deployed TEST and owner accepted states. Stop at phase end even if all checks pass. No next phase without explicit owner approval.
+
+## Deliverables and stop
+Save a phase QA report under the existing QA structure, with a criterion-by-criterion table, evidence index, changed paths, license delta, benchmark delta, checkpoint ID and verified remote SHA. Update existing project memory rather than creating a competing tracker. Stop for owner approval. If blocked, identify the exact missing input and safe next action; do not advance automatically.

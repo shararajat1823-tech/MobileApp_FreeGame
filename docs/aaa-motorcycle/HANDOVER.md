@@ -1,15 +1,16 @@
 # Account handover
 
 Phase: 00
-Checkpoint: 00-G
-State: accepted (technical audit only)
-Next action: Await the complete 80-phase AAA Super Master Development Package from the owner.
+Checkpoint: 00-H
+State: Phase 00 accepted for audit only. Super Master v3.0 registered as specifications only.
+Next action: Await explicit owner authorization for Phase 01 — Baseline reconciliation.
 
 ## What the next account must recover
 
 - **Owner decision, 29 December 2026.** [00-R1](TECHNICAL_DECISIONS.md) retains Three.js as the primary candidate, conditional on measured visual quality and performance. The future asset workflow must support Blender. Preserve web and Android integration, progress and other games. Evaluate iOS separately.
 - **Scope.** The owner accepted the audit. The approval supersedes the pending-review language in the historical [report](qa/PHASE_00.md). [Defects and verification gaps](KNOWN_DEFECTS.md) remain open. The proposed benchmark, pipeline implementation, purchases and releases require separate authorization.
-- **Stop here.** Phase 01 has not started. The earlier inspector used a different numbering scheme. Do not generate specifications or infer authority from the roadmap. Follow the [permanent objectives](SUPER_MASTER_DIRECTIVE.md) and [continuity protocol](PROJECT_MEMORY.md) when instructions arrive.
+- **00-H · 29 December 2026.** The owner supplied the [complete roadmap](super-master-v3/README.md). Verify the [package integrity and file count](qa/README.md), then read the [technical standards](super-master-v3/standards/TECHNICAL_STANDARDS.md), [execution protocol](super-master-v3/standards/EXECUTION_PROTOCOL.md) and [phase register](phases/README.md). All 80 individual briefs are in `super-master-v3/phases/`. No previous session or ZIP is required to read them.
+- **Stop here.** [Phase 01](super-master-v3/phases/phase-01.md) has not started. Every phase requires explicit owner authorization before execution. Historical prompts and templates cannot authorize work. Follow the [permanent objectives](SUPER_MASTER_DIRECTIVE.md) and [continuity protocol](PROJECT_MEMORY.md).
 - **Verify recovery.** From a clean full-history checkout of `test`, run `git fetch origin test` and `node docs/aaa-motorcycle/qa/verify.mjs --remote`. Compare the [checkpoint](LIVE_CHECKPOINT.md) and [receipt](qa/REMOTE_RECEIPT.md) with Git history. A clean checkout contains the decision and measurements. Exact historical recordings require their [separate archives](qa/EVIDENCE_00.md).
 
 ## Switch accounts
@@ -20,4 +21,4 @@ Next action: Await the complete 80-phase AAA Super Master Development Package fr
 
 ## Universal prompt
 
-Open shararajat1823-tech/MobileApp_FreeGame on the existing test branch. Read AGENTS.md, CLAUDE.md and docs/aaa-motorcycle/PROJECT_MEMORY.md. Verify origin/test, read CURRENT_TASK, LIVE_CHECKPOINT and HANDOVER, review newer commits and resume only the next authorized unfinished step. Save and verify small checkpoints on test. Stop for owner approval at each phase end, even when implementation and tests are complete. Never deploy production.
+Open shararajat1823-tech/MobileApp_FreeGame on the existing test branch. Read AGENTS.md, CLAUDE.md and docs/aaa-motorcycle/PROJECT_MEMORY.md. Verify origin/test, read CURRENT_TASK, LIVE_CHECKPOINT and HANDOVER, review newer commits and verify the registered Super Master package via docs/aaa-motorcycle/qa/README.md. Resume only an explicitly owner-authorized unfinished step. Save and verify small checkpoints on test. Stop for owner approval at each phase end, even when implementation and tests are complete. Never deploy production.

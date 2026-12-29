@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 00-H · 29 December 2026 · No status changes
+
+The [V3 baseline](super-master-v3/reference/BASELINE.md) points back to the original evidence. Preserve M-01, M-02, V-01, QA-01 and L-01 below. The [technical standards](super-master-v3/standards/TECHNICAL_STANDARDS.md) set future review criteria. Registration supplies no repairs, license clearances or physical iOS or Android measurements.
+
 ## Carried forward at 00-G · 29 December 2026
 
 **No finding closed.** The owner accepted the technical audit only. Retain the [original results](qa/PHASE_00.md), [engineering details](qa/TECHNICAL_00.md) and [00-F replication](qa/phase-00/TEST_RECHECK.md) as the authoritative baseline. The following figures come from those records. No new performance or product testing occurred during registration.

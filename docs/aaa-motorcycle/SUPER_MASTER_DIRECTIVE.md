@@ -2,7 +2,11 @@
 
 **29 December 2026 · Phase 00 accepted as a technical audit only.** The [owner’s decision](CONVERSATION_CONTEXT.md) establishes [00-R1](TECHNICAL_DECISIONS.md). Three.js remains the primary candidate subject to controlled visual quality and performance benchmarks. All [failed, blocked and untested findings](KNOWN_DEFECTS.md) carry forward. Phase 01 has not started.
 
-Await the complete 80-phase AAA Super Master Development Package from the owner. This directive records enduring objectives. It grants no authority to draft the package, start development, run benchmarks, install tools, purchase assets, migrate engines or release the game.
+**00-H · 29 December 2026.** The owner supplied [Super Master v3.0](super-master-v3/README.md). Apply the complete [technical standards](super-master-v3/standards/TECHNICAL_STANDARDS.md) and [execution protocol](super-master-v3/standards/EXECUTION_PROTOCOL.md) to each explicitly authorized phase. Retain all substantive [original requirements](super-master-v3/reference/ORIGINAL_MASTER_V2.txt), including Appendix A sections 28–29 on assisted steering and boost. V3 replaces historical phase numbering and automatic kickoff or continuation. Stop for owner approval after every phase.
+
+The following 00-G instruction to await delivery is fulfilled. All restrictions remain in effect.
+
+> Await the complete 80-phase AAA Super Master Development Package from the owner. This directive records enduring objectives. It grants no authority to draft the package, start development, run benchmarks, install tools, purchase assets, migrate engines or release the game.
 
 ## Permanent quality objectives
 
@@ -25,4 +29,4 @@ GameWePlay targets the website, Apple App Store and Google Play Store. Use MotoG
 
 ## Intake for later phases
 
-Follow the [permanent phase continuity protocol](PROJECT_MEMORY.md) before every phase. Record the supplied brief, source date, prerequisites, acceptance criteria and scope in [phases](phases/README.md). Distinguish proposed targets from approvals. Update progress, decisions and evidence with links. If the new instructions conflict with the protected workflow or introduce a material scope change, surface it before proceeding. Keep historical evidence and mark superseded directions explicitly.
+Follow the [permanent phase continuity protocol](PROJECT_MEMORY.md) before every phase. Use the [phase register](phases/README.md) to locate the supplied brief. Record its source date, prerequisites, acceptance criteria, authorization and scope in the live records. Distinguish proposed targets from approvals. Update progress, decisions and evidence with links. If the new instructions conflict with the protected workflow or introduce a material scope change, surface it before proceeding. Keep historical evidence and mark superseded directions explicitly.

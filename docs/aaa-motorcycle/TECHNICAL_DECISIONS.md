@@ -37,6 +37,10 @@ Reconsider the engine **only if reproducible measurements demonstrate that the e
 
 Running the [proposed benchmark](qa/PHASE_00.md), comparing engines or migrating requires separate owner authorization. Mobile budgets, store packaging, asset procurement and phase-specific acceptance criteria remain open. Preserve the existing implementation as the recoverable baseline and document feature parity, costs and rollback before any approved change. No runtime files changed at registration. There is no engine change to roll back.
 
+## 00-H · 29 December 2026 · Specification references
+
+[Super Master v3.0](super-master-v3/README.md) retains 00-R1. Its [technical standards](super-master-v3/standards/TECHNICAL_STANDARDS.md) define the asset, contact, physics, platform, licensing and evidence requirements. Treat numerical budgets as proposed. Keep the [measured baseline](qa/EVIDENCE_00.md) separate. The [execution protocol](super-master-v3/standards/EXECUTION_PROTOCOL.md) requires explicit authorization for each phase. No new engine, tool, benchmark or platform decision was made at registration.
+
 ## Record future decisions
 
 Give each record an ID, date, phase, question, options compared under the same criteria, measured evidence, tradeoffs, consequences, rollback approach, affected files, status and approval source. Link the checkpoint and QA result. Use proposed, accepted, rejected or superseded explicitly. Never turn a suggestion into an approved decision by copying it into a handover.

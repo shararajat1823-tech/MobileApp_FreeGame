@@ -6,7 +6,7 @@ This is a project summary for authorized collaborators. Do not copy personal mes
 - The earlier assignment used a different phase numbering scheme. Its baseline audit and optional TEST inspection shipped. Its proposed expansion, quantitative targets and earlier phase labels do not define the new 80 specifications. Preserve that evidence for comparison. Important earlier constraints include no steering-only falls with assist, working boost, clear recovery, real geometry and honest device measurements.
 - Use the existing `test` workflow, preserve unrelated changes, verify meaningful work in the running game and verify actual TEST delivery when game files change. Do not deploy live without explicit owner approval. Protect saves, branding, signing and the web-to-Android bridge.
 - Historical Phase 000 authorization covered **Phase 000 only**, permanent project memory and recovery between authorized accounts. The owner later authorized the technical audit under the separate brief below.
-- No engine change, paid asset acquisition or dependency change has been approved. Summarize future owner direction here with date, scope and any superseded instruction. Keep the exact approved phase brief under `phases/` when supplied.
+- No engine change, paid asset acquisition or dependency change has been approved. Summarize future owner direction here with date, scope and any superseded instruction. Use the [phase register](phases/README.md) to locate each exact brief.
 
 ## 28 December 2026 · Phase 00 authorization
 
@@ -19,3 +19,9 @@ The owner explicitly accepted **Phase 00 as a technical audit milestone**. This 
 The owner approved [00-R1](TECHNICAL_DECISIONS.md) as the development direction. Retain Three.js as the primary candidate subject to controlled visual and performance benchmarks. Establish a professional Blender-compatible asset workflow when authorized. Preserve the website, Android integration, progress and other games. Evaluate iOS integration separately. The [quality objectives](SUPER_MASTER_DIRECTIVE.md) prioritize one hero motorcycle, one rider and one track before expansion.
 
 Apply the [continuity protocol](PROJECT_MEMORY.md) to every future phase. Stop for explicit owner approval at each phase boundary. Phase 01 has not started. Await the complete 80-phase AAA Super Master Development Package from the owner. Do not invent any of its specifications.
+
+## 29 December 2026 · Owner registration at 00-H
+
+The owner supplied [Super Master v3.0](super-master-v3/README.md) and authorized permanent registration and recovery checks on `test` only. This fulfills the wait at 00-G. Preserve [the earlier directive](super-master-v3/reference/ORIGINAL_MASTER_V2.txt), the original Phase 00 evidence and 00-R1. The [standards](super-master-v3/standards/TECHNICAL_STANDARDS.md) and [protocol](super-master-v3/standards/EXECUTION_PROTOCOL.md) apply across the roadmap. No defect, rights issue or untested result has changed status.
+
+Each phase needs explicit owner authorization before execution. Stop at its end for owner review. No automatic continuation from older prompts or templates. Phase 01 has not started. Await explicit owner authorization for Phase 01 — Baseline reconciliation.

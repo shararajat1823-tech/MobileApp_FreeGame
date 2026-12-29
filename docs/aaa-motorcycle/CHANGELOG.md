@@ -1,5 +1,11 @@
 # Motorcycle project change history
 
+## 2026-12-29 · 00-H · Super Master v3.0 registration
+
+Registered the [owner's package](super-master-v3/README.md) on `test` from verified base `4dedb6e7b0fd2abc597892193f3737c0d7cf538c`, the receipt for 00-G. Preserved the 90 files as supplied, including the 80 individual specifications, both standards, V2 with Appendix A, indexes, templates, baseline, registration instructions and checksum manifest. Updated [project memory](PROJECT_MEMORY.md) and [recovery checks](qa/README.md). See the [checkpoint](LIVE_CHECKPOINT.md) and [publication receipt](qa/REMOTE_RECEIPT.md).
+
+This completes the wait for the package. [00-R1](TECHNICAL_DECISIONS.md), all audit evidence, unresolved defects and licensing obligations remain in force. No development or benchmark ran. Every phase requires explicit owner authorization. Phase 01 has not started.
+
 ## 2026-12-29 · 00-G · Phase 00 approval and architecture registration
 
 The owner accepted the [technical audit](qa/PHASE_00.md) only. Registered [decision 00-R1](TECHNICAL_DECISIONS.md), the [permanent quality objectives](SUPER_MASTER_DIRECTIVE.md) and the [phase continuity protocol](PROJECT_MEMORY.md). The [open findings](KNOWN_DEFECTS.md) retain their original status. No game changes or development authorization. Phase 01 has not started.

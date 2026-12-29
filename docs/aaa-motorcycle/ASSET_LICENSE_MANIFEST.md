@@ -15,6 +15,10 @@ Phase 000 introduced **no game assets or dependencies**. The inherited [machine-
 
 No new playable art or dependency. The [decoded geometry record](qa/phase-00/mesh.json) and [TEST comparison](qa/phase-00/test-parity.json) cover the original files. The separate [evidence archive](qa/PHASE_00.md) includes unedited runtime views, encoded clips and the existing credits. It does not contain source GLBs or third-party reference footage. License clearance for new distributions, editable sources and new capture performances remains open.
 
+## 00-H · Super Master v3.0 registration
+
+Apply the [evidence and licensing requirements](super-master-v3/standards/TECHNICAL_STANDARDS.md#evidence-and-licensing) to future asset intake. [L-01](KNOWN_DEFECTS.md) remains open. No assets were acquired, no rights were granted and no tools were installed.
+
 ## Intake record for every new or modified asset
 
 Record asset ID, category, phase, provenance URL or author, license name and version, dated evidence, attribution, modifications and rights for source storage, public repository distribution, embedding, offline use, web, iOS and Android. Record animation and likeness permissions where relevant. Include runtime file path and SHA-256, editable source location if allowed, units, axes, LOD triangle counts, texture sets and dimensions, rig mapping, export tool and version, compatibility tests and acceptance status.
