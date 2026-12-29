@@ -1,12 +1,12 @@
 # Roadmap and gates
 
-| Phase | Scope | Implementation | Verification | Exit condition |
+| Phase | Scope | Implementation | Verification | Owner acceptance and next action |
 | --- | --- | --- | --- | --- |
-| 000 | Permanent project memory, continuous checkpoints and recovery | Implemented | PASS | [Recovered the first checkpoint](qa/PHASE_000.md) from GitHub and validated the document set. Confirm the current saved revision via the [receipt](qa/REMOTE_RECEIPT.md) and Git history. |
-| 00 | Existing game audit and cross-platform game engine evaluation | Implemented | PASS | [Audit delivered](qa/PHASE_00.md) with [technical findings](qa/TECHNICAL_00.md) and [runtime evidence](qa/EVIDENCE_00.md). PASS covers the requested assessment only. Product defects remain open and native performance is untested. [00-F](qa/phase-00/TEST_RECHECK.md) confirmed TEST parity and reproduced two defects. Await owner review. |
-| 01–80 | AAA motorcycle development | Not started | BLOCKED | Detailed specifications pending. No individual scope or acceptance criteria have been approved. |
-| Final release | Website, iOS and Android validation and approved release | Not started | BLOCKED | Require platform evidence and explicit release approval. |
+| 000 | Project memory and recovery | Implemented | PASS for the [document and recovery checks](qa/PHASE_000.md) | Historical setup. No new approval recorded for this phase. |
+| 00 | Technical audit and cross-platform engine evaluation | Implemented | PASS for the [audit deliverables](qa/PHASE_00.md). Product failures remain open in the [register](KNOWN_DEFECTS.md). | **Accepted by the owner on 29 December 2026 as a technical audit only.** [00-R1](TECHNICAL_DECISIONS.md) registered at 00-G. |
+| 01–80 | AAA motorcycle development | Not started | BLOCKED pending owner instructions | No phase authorized. Await the complete 80-phase AAA Super Master Development Package from the owner. |
+| Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 
-The previous [Phase 01 audit](../bike-racing/qa/phase-01/README.md) and [inspector](../bike-racing/qa/phase-01/inspection.md) are historical inputs. They do not complete Phase 00 or any phase in 01–80.
+The [technical findings](qa/TECHNICAL_00.md), [runtime evidence](qa/EVIDENCE_00.md) and [00-F TEST recheck](qa/phase-00/TEST_RECHECK.md) retain their original status. The earlier [Phase 01 audit](../bike-racing/qa/phase-01/README.md) and [inspector](../bike-racing/qa/phase-01/inspection.md) belong to a previous numbering scheme. **Phase 01 of the new roadmap has not started.**
 
-Keep implementation (not started, partial, implemented) separate from verification (PASS, FAIL, BLOCKED, UNTESTED, NOT APPLICABLE with a reason). PASS requires evidence for the actual criteria. A failed mandatory check means FAIL. Missing prerequisites mean BLOCKED. A check with no evidence is UNTESTED.
+Follow the [phase continuity protocol](PROJECT_MEMORY.md). Keep implementation, verification, owner acceptance and deployment separate. A failed mandatory check remains FAIL. A missing prerequisite is BLOCKED. A check with no result is UNTESTED. Document any inapplicable check with a reason. Stop for explicit approval at the end of every phase.

@@ -1,12 +1,19 @@
 # AAA motorcycle directive
 
-**Status.** The owner authorized [Phase 00](phases/phase-00.md) on 28 December 2026. Phase 000 is complete. Detailed Phases 01–80 and release criteria remain pending. The [audit](qa/PHASE_00.md) is complete. Wait for owner review and explicit approval before further development.
+**29 December 2026 · Phase 00 accepted as a technical audit only.** The [owner’s decision](CONVERSATION_CONTEXT.md) establishes [00-R1](TECHNICAL_DECISIONS.md). Three.js remains the primary candidate subject to controlled visual quality and performance benchmarks. All [failed, blocked and untested findings](KNOWN_DEFECTS.md) carry forward. Phase 01 has not started.
 
-## Scope already supplied
+Await the complete 80-phase AAA Super Master Development Package from the owner. This directive records enduring objectives. It grants no authority to draft the package, start development, run benchmarks, install tools, purchase assets, migrate engines or release the game.
 
-GameWePlay is a multi-game platform. The target distribution channels are gameweplay.com, Apple App Store and Google Play Store. Improve the existing 3D motorcycle game from first frame to podium. Preserve accessible assisted handling, avoid falls caused by steering alone and retain boost. Prioritize visual fidelity and coherent movement of rider, bike and environment. Use MotoGP, RIDE 6 and The Crew Motorfest as quality references. Preserve original or licensed designs and music. Do not extract proprietary assets, circuits, interfaces or motion.
+## Permanent quality objectives
 
-The authorized scope is technical audit and cross-platform evaluation with continuous remote checkpoints. Preserve previous audit evidence, unresolved defects and working code. A preliminary technical evaluation will precede detailed development. Do not infer an engine, platform packaging solution, delivery date, approved budget, device guarantee or individual phase scope.
+GameWePlay targets the website, Apple App Store and Google Play Store. Use MotoGP, RIDE 6 and The Crew Motorfest as quality references only. Use original or properly licensed content. Do not extract proprietary assets, circuits, interfaces or motion.
+
+**First priority.** Develop one premium hero motorcycle, one realistic rider and one high-quality track before expanding the asset library. Judge the result in motion, at close range and under race conditions. Polygon counts alone cannot prove visual quality.
+
+- **Human anatomy and motion.** Build a professionally constructed, anatomically realistic human mesh with clean topology, skeletal rigging and natural joint deformation. Use motion-capture-quality animation, inverse kinematics and articulated fingers that grip the handlebars and operate the controls.
+- **Motorcycle and production.** Use detailed motorcycle geometry with independently moving mechanical components. Retain high-density editable sources in a Blender-compatible workflow and optimize runtime meshes and levels of detail for each target.
+- **Handling and recovery.** Show believable acceleration, braking, cornering and body-weight transfer. Preserve sharp assisted turns without steering-only falls and fully functional boost mechanics. Make crashes physically believable through separation, landing, settling, rising, returning to the bike, lifting, remounting and safe rejoining.
+- **Image quality and performance.** Aim for photorealistic physically based materials, lighting and environments. Target native 4K rendering on capable desktops and scalable graphics and performance on iOS and Android. Confirm resolution, effects, sustained frame times and thermal behavior on the relevant hardware.
 
 ## Standing rules
 
@@ -18,4 +25,4 @@ The authorized scope is technical audit and cross-platform evaluation with conti
 
 ## Intake for later phases
 
-Record the supplied brief, source date, prerequisites, acceptance criteria and scope in [phases](phases/README.md). Distinguish proposed targets from approvals. Update progress, decisions and evidence with links. If the new instructions conflict with the protected workflow or introduce a material scope change, surface it before proceeding. Keep historical evidence and mark superseded directions explicitly.
+Follow the [permanent phase continuity protocol](PROJECT_MEMORY.md) before every phase. Record the supplied brief, source date, prerequisites, acceptance criteria and scope in [phases](phases/README.md). Distinguish proposed targets from approvals. Update progress, decisions and evidence with links. If the new instructions conflict with the protected workflow or introduce a material scope change, surface it before proceeding. Keep historical evidence and mark superseded directions explicitly.

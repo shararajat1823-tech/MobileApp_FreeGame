@@ -1,5 +1,11 @@
 # Motorcycle project change history
 
+## 2026-12-29 · 00-G · Phase 00 approval and architecture registration
+
+The owner accepted the [technical audit](qa/PHASE_00.md) only. Registered [decision 00-R1](TECHNICAL_DECISIONS.md), the [permanent quality objectives](SUPER_MASTER_DIRECTIVE.md) and the [phase continuity protocol](PROJECT_MEMORY.md). The [open findings](KNOWN_DEFECTS.md) retain their original status. No game changes or development authorization. Phase 01 has not started.
+
+Verified remote base `2de0201c5fa829e09ed22330f46d3993b6f49f84`, the receipt for 00-F. The owner will supply the complete 80-phase AAA Super Master Development Package. See the [handover](HANDOVER.md) for the current boundary.
+
 ## 2026-12-28 · 00-F
 
 Rechecked the deployed game for the requested Phase 00 TEST audit. Added a [read-only comparison](qa/phase-00/verify-test.mjs) and [recorded the replicated contact failures and recovery](qa/phase-00/TEST_RECHECK.md). No game or workflow change. Base `40f1a09627b4f82dd780d1e9312b7c7840526be7`.

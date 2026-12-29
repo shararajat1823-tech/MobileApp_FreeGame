@@ -1,5 +1,21 @@
 # Defects and open verification
 
+## Carried forward at 00-G · 29 December 2026
+
+**No finding closed.** The owner accepted the technical audit only. Retain the [original results](qa/PHASE_00.md), [engineering details](qa/TECHNICAL_00.md) and [00-F replication](qa/phase-00/TEST_RECHECK.md) as the authoritative baseline. The following figures come from those records. No new performance or product testing occurred during registration.
+
+| Area | Recorded evidence and limits |
+| --- | --- |
+| Motorcycle · verified inventory, visual limits open | [Decoded player and grid meshes](qa/phase-00/mesh.json) contain 186,202 vertices / 245,754 triangles and 52,971 vertices / 69,799 triangles respectively. Each uses 31 meshes, 18 materials and ten 512 × 512 images. Twelve tunes share the base. UV attributes cover 27.2% of player triangles and 12.6% of grid triangles. Material batching limits independent fork, control and drivetrain motion. |
+| Rider and grip · M-02 FAIL | 12,474 vertices, 21,039 triangles, three 1024 × 1024 images and 54 bones. None of the 30 finger joints changed local rotation across seven poses. In tuck, 3,030 of 32,998 sampled edges changed length by over 30%. This flags deformation for review. Accurate wrist targets still leave fingers open over the levers. |
+| Crash and recovery · M-01 FAIL | All six [impact scenarios](qa/phase-00/runs.json) returned to racing. The left calf reached 253.94 mm (25.4 cm) below the road at 1.358 s in the front-left recheck. The two wall fixtures also showed toe penetration while rising. Ground contact, grip during lift, supported weight transfer, handoff continuity and crash framing still require review. |
+| Handling and physics · bounded verification | The [1,440 steering cases](qa/EVIDENCE_00.md) and boost checks passed. Tire forces, suspension, balance and ragdoll coverage remain approximations. Full-body clearance, grounded knee contact and realistic recovery motion have no acceptance result. |
+| Desktop · verified configuration only | [Ultra](qa/phase-00/ultra.json) on Apple M5, headless Chrome 159, held 3840 × 2160 for 3,600 of 3,600 samples in 60 seconds at about 60 callbacks/s, optional film pass off. See [all four profiles](qa/EVIDENCE_00.md) for timing and feature differences. Full-effect 4K, upgraded assets and other engines remain untested. |
+| Devices and distribution · QA-01 UNTESTED / builds BLOCKED | Touch layout ran on a desktop. Physical iOS and Android performance, thermal behavior, battery use and real controller behavior remain untested. The original host lacked a working local native build setup. iOS packaging, Android store targeting and platform acceptance remain open. |
+| Asset production · BLOCKED / L-01 open | The audit environment lacked Blender, approved professional editable source assets and a licensed motion-capture library. [Source, adaptation, performer and distribution rights](ASSET_LICENSE_MANIFEST.md) require verification. The approved workflow grants no license or purchase authority. |
+
+## Original defect register
+
 These are carried forward from the [earlier audit](../bike-racing/qa/phase-01/README.md) and [measurements](../bike-racing/qa/phase-01/measurements.json). No game repair or new technical evaluation occurred in Phase 000. Phase 00 rechecked M-01 and the static finger part of M-02 on the unchanged game. [Contact results](qa/phase-00/runs.json) include a −0.2539 m calf minimum. [Seven diagnostic poses](qa/phase-00/mesh.json) have no finger-local changes. No repair was authorized.
 
 | ID | Earlier observation | Evidence and next verification | Status |

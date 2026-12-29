@@ -1,20 +1,17 @@
 # Live checkpoint
 
 Phase: 00
-Checkpoint: 00-F
-State: implemented
-Last confirmed remote SHA: 40f1a09627b4f82dd780d1e9312b7c7840526be7
+Checkpoint: 00-G
+State: accepted (technical audit only)
+Last confirmed remote SHA: 2de0201c5fa829e09ed22330f46d3993b6f49f84
+Next action: Await the complete 80-phase AAA Super Master Development Package from the owner.
 
-The [TEST recheck](qa/phase-00/TEST_RECHECK.md) confirmed the [Phase 00 audit](qa/PHASE_00.md) against the deployed source and 12 assets. The grip and road-contact defects remain open. The game is unchanged. Owner review is pending.
+**29 December 2026 · Documentation only.** The owner accepted the audit and approved [00-R1](TECHNICAL_DECISIONS.md). The [quality objectives](SUPER_MASTER_DIRECTIVE.md) and [continuity protocol](PROJECT_MEMORY.md) apply to future authorized work. Phase 01 has not started. No product change, migration, tool installation, purchase or release.
 
-**Files relative to this directory.** CURRENT_TASK.md, LIVE_CHECKPOINT.md, HANDOVER.md, CHANGELOG.md, PHASE_PROGRESS.md, qa/EVIDENCE_00.md, qa/phase-00/TEST_RECHECK.md and qa/phase-00/verify-test.mjs.
+**Recovery.** Before registration, `git fetch origin test` and `node docs/aaa-motorcycle/qa/verify.mjs --remote` confirmed the clean base above with 0 local-only and 0 remote-only commits. The 00-F checkpoint was `d87ee1c491fc0b1fb4b994144ec706d3f477ef18`. The only subsequent commit was its receipt. Reviewed checkpoints 000-A through 000-B and 00-A through 00-F, the [brief](phases/phase-00.md), [audit](qa/PHASE_00.md), [technical findings](qa/TECHNICAL_00.md), [evidence](qa/EVIDENCE_00.md) and [TEST recheck](qa/phase-00/TEST_RECHECK.md). The original audit was not repeated.
 
-**Verification.** The [supplement](qa/phase-00/TEST_RECHECK.md) records the TEST release, commands, initial filename failure, correction and rerun, seven poses, four handling cases, three crash probes and a separate rendered sequence. The new verifier reads the deployment without changing any site files. The [earlier evidence](qa/EVIDENCE_00.md) remains available. Both media sets are separate from Git.
+**Outstanding.** [Grip and crash contact failures, asset and tooling gaps, and untested devices](KNOWN_DEFECTS.md) remain open. The proposed benchmark needs separate authorization. No new measurements or defect closures.
 
-**Disposition.** Audit implemented. Measured grip and contact failures remain open. Physical phones, native builds and alternative-engine performance are unverified. The current renderer is the proposed control only. No migration, new runtime asset, store submission or deployment. Use `node docs/aaa-motorcycle/qa/verify.mjs --remote` and review the [receipt](qa/REMOTE_RECEIPT.md) before any further action.
+**Changed paths under `docs/aaa-motorcycle/`.** TECHNICAL_DECISIONS.md, PROJECT_MEMORY.md, CONVERSATION_CONTEXT.md, SUPER_MASTER_DIRECTIVE.md, PHASE_PROGRESS.md, CURRENT_TASK.md, LIVE_CHECKPOINT.md, HANDOVER.md, KNOWN_DEFECTS.md, CHANGELOG.md and phases/README.md.
 
-Next action: Wait for owner review, an explicit authorization and the applicable new brief before any development. Do not begin Phase 01.
-
-Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
-
-Resolve the checkpoint itself with the path-specific Git log in [project memory](PROJECT_MEMORY.md). The [receipt](qa/REMOTE_RECEIPT.md) records the most recent verified handoff and can trail a working checkpoint.
+**Verification.** Expect consistent task fields, valid links, a documentation-only diff and unchanged audit inputs. The SHA above identifies the verified parent. Resolve this checkpoint with `git log -1 --format=%H origin/test -- docs/aaa-motorcycle/LIVE_CHECKPOINT.md` after fetching. Check [qa/REMOTE_RECEIPT.md](qa/REMOTE_RECEIPT.md) for the separate verification commit and inspect any later changes before resuming.

@@ -5,9 +5,17 @@ This is a project summary for authorized collaborators. Do not copy personal mes
 - GameWePlay targets gameweplay.com, the Apple App Store and Google Play. Upgrade the existing motorcycle game. Favor visible realism, human motion and accessible assisted riding over feature volume. MotoGP, RIDE 6 and The Crew Motorfest are quality references only. Use original or properly licensed work.
 - The earlier assignment used a different phase numbering scheme. Its baseline audit and optional TEST inspection shipped. Its proposed expansion, quantitative targets and earlier phase labels do not define the new 80 specifications. Preserve that evidence for comparison. Important earlier constraints include no steering-only falls with assist, working boost, clear recovery, real geometry and honest device measurements.
 - Use the existing `test` workflow, preserve unrelated changes, verify meaningful work in the running game and verify actual TEST delivery when game files change. Do not deploy live without explicit owner approval. Protect saves, branding, signing and the web-to-Android bridge.
-- Historical Phase 000 authorization covered **Phase 000 only**, permanent project memory and recovery between authorized accounts. Do not start Phase 00, the earlier Phase 02, any new numbered development phase, a game change or production work. The owner will provide later specifications.
+- Historical Phase 000 authorization covered **Phase 000 only**, permanent project memory and recovery between authorized accounts. The owner later authorized the technical audit under the separate brief below.
 - No engine change, paid asset acquisition or dependency change has been approved. Summarize future owner direction here with date, scope and any superseded instruction. Keep the exact approved phase brief under `phases/` when supplied.
 
 ## 28 December 2026 · Phase 00 authorization
 
-The owner supplied the [exact Phase 00 instruction](phases/phase-00.md). This supersedes the previous hold for Phase 00 only. Perform the actual audit, record original runtime evidence and a measured recommendation, preserve the running game, checkpoint remotely and wait for explicit approval. No subsequent phase, purchase, migration, production change or unrelated game work is authorized.
+The owner supplied the [exact Phase 00 instruction](phases/phase-00.md). That authorization covered the audit, runtime evidence, comparison, recommendation and remote checkpoints. The team delivered the report at 00-E and the [TEST recheck](qa/phase-00/TEST_RECHECK.md) at 00-F.
+
+## 29 December 2026 · Owner approval at 00-G
+
+The owner explicitly accepted **Phase 00 as a technical audit milestone**. This resolves the review request in the dated report and checkpoints 00-E and 00-F. The approval leaves every failed, blocked and untested result in force. It grants no product acceptance, benchmark run, procurement, engine change or release.
+
+The owner approved [00-R1](TECHNICAL_DECISIONS.md) as the development direction. Retain Three.js as the primary candidate subject to controlled visual and performance benchmarks. Establish a professional Blender-compatible asset workflow when authorized. Preserve the website, Android integration, progress and other games. Evaluate iOS integration separately. The [quality objectives](SUPER_MASTER_DIRECTIVE.md) prioritize one hero motorcycle, one rider and one track before expansion.
+
+Apply the [continuity protocol](PROJECT_MEMORY.md) to every future phase. Stop for explicit owner approval at each phase boundary. Phase 01 has not started. Await the complete 80-phase AAA Super Master Development Package from the owner. Do not invent any of its specifications.

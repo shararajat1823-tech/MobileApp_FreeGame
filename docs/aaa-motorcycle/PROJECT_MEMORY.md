@@ -2,11 +2,17 @@
 
 Start here for any account working on Moto Apex (route `velocity-x`). Shared state lives in [MobileApp_FreeGame on test](https://github.com/shararajat1823-tech/MobileApp_FreeGame/tree/test). A fresh authorized checkout with full history is sufficient. No chat transcript, machine path, private key or account token belongs here.
 
+## Current decision and boundary
+
+**00-G · 29 December 2026.** The owner accepted Phase 00 as a technical audit only. [Decision 00-R1](TECHNICAL_DECISIONS.md) retains Three.js as the primary candidate pending controlled benchmarks, establishes a Blender-compatible production direction and keeps iOS evaluation separate. Preserve the existing website, Android integration, saves and unrelated games. The pending-review text in the [dated audit](qa/PHASE_00.md) records its original delivery status. The [owner approval](CONVERSATION_CONTEXT.md) supersedes that review request while preserving the findings.
+
+**Phase 01 has not started.** Await the complete 80-phase AAA Super Master Development Package from the owner. Do not create its specifications or infer permission to execute a proposal.
+
 ## Current records
 
 - [Owner scope and standing rules](SUPER_MASTER_DIRECTIVE.md) · [Phase briefs](phases/README.md) · [Technical decisions](TECHNICAL_DECISIONS.md)
 - [Defects and verification gaps](KNOWN_DEFECTS.md) · [Asset and license register](ASSET_LICENSE_MANIFEST.md) · [QA guide](qa/README.md)
-- [Last remote verification receipt](qa/REMOTE_RECEIPT.md) · [Phase 000 evidence](qa/PHASE_000.md) · [Phase 00 audit and approval gate](qa/PHASE_00.md)
+- [Last remote verification receipt](qa/REMOTE_RECEIPT.md) · [Phase 000 evidence](qa/PHASE_000.md) · [Phase 00 audit as delivered](qa/PHASE_00.md)
 
 ## Resume before editing
 
@@ -27,6 +33,16 @@ git log -1 --format=%H origin/test -- docs/aaa-motorcycle/LIVE_CHECKPOINT.md
 4. The counts are local-only then remote-only. At `0 0` check that HEAD, origin/test and FETCH_HEAD agree. If only behind and clean on test, use `git pull --ff-only origin test` and recheck. If ahead, diverged, dirty or another session is active, inspect `git diff`, `git diff --cached` and `git log --left-right --oneline HEAD...origin/test`. Preserve work. Stop conflicting edits and coordinate ownership. Use `git show origin/test:docs/aaa-motorcycle/LIVE_CHECKPOINT.md` to inspect remote state without overwriting anything.
 5. After verifying the source and reviewing the script, run `node docs/aaa-motorcycle/qa/verify.mjs --remote`. It prints the server tip and the full SHA of the latest saved checkpoint. If the script or network is unavailable, verify the same facts via Git and an authorized GitHub connection. A receipt can be older than a push. Use current Git history and inspect any intervening commits.
 6. Read [current task](CURRENT_TASK.md), [checkpoint](LIVE_CHECKPOINT.md), [handover](HANDOVER.md), [progress](PHASE_PROGRESS.md), [owner context](CONVERSATION_CONTEXT.md) and [change history](CHANGELOG.md). Check intervening commits, decisions, defects, asset obligations and applicable phase and QA records. Treat a stale checkpoint or a mismatch with code as a finding. Verify affected claims and resume only the first unfinished authorized action. A pending brief is a stop, even if older records propose a next step.
+
+## Permanent phase continuity protocol
+
+Apply this protocol to every future development phase and account handoff.
+
+1. **Recover context.** Follow the remote checks above. Read the owner-supplied package and applicable brief, previous phase instructions, dated approvals, implementation history, tests and evidence. Review the actual changes since the last verified checkpoint.
+2. **Reconcile scope.** Preserve approved [technical decisions](TECHNICAL_DECISIONS.md) and [quality objectives](SUPER_MASTER_DIRECTIVE.md). Identify incomplete requirements, open defects and missing evidence. Compare the new brief with existing work to avoid contradictory or duplicate implementation. Surface unresolved conflicts before acting. Never invent missing instructions.
+3. **Work within authorization.** Confirm the phase and its scope are explicitly authorized. Save small, continuous, remotely verified checkpoints using the procedure below. Keep the latest decision, scope, evidence and next action recoverable from GitHub.
+4. **Report outcomes separately.** Record implementation progress, verification, owner acceptance and deployment independently. Use PASS for verified results, FAIL for observed failures, BLOCKED for missing prerequisites and UNTESTED where no test ran. Label estimates as estimates. Carry unresolved findings forward with their evidence.
+5. **Stop at every phase boundary.** Deliver results, limitations and the verified remote SHA. Wait for explicit owner approval. Record the date, scope and source before marking a phase accepted. Neither implementation completion nor passing checks grant acceptance or permission to start the next phase.
 
 ## Save small recoverable changes
 

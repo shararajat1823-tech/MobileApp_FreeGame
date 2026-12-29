@@ -9,15 +9,33 @@
 | [Historical baseline](../bike-racing/qa/phase-01/README.md) | Evidence | The earlier game used Three.js r160, WebGL and a 120 Hz race simulation. This observation establishes a comparison point only. |
 | Phase 000 | Implemented for continuity | Use Markdown, existing Git history, small commits on test and a read-only Node verification helper. No new service, runtime dependency, background process or CI trigger was introduced. |
 
-## Pending decisions
+## 00-R1 · Three.js and asset production
 
-Engine retention versus migration, renderer targets, mobile budgets, iOS architecture, store packaging, asset procurement and phase-specific technical choices await evidence and owner direction. Phase 00 is recorded below. No migration has been approved.
+**Accepted direction · Phase 00 · 29 December 2026 · Checkpoint 00-G.** The [owner’s final approval](CONVERSATION_CONTEXT.md) resolves the proposal recorded on 28 December at 00-E. The approval covers the technical audit and architecture direction only. It authorizes no implementation or experiment.
 
-### 00-R1 · 28 December 2026 · Proposed, awaiting owner review
+### Decision
 
-[Audit and comparative evidence](qa/PHASE_00.md) · checkpoint 00-E. Keep the current renderer and assisted handling as the control for a possible one-rider contact benchmark. Evaluate iOS hosting separately. Compare a native engine only under a new authorization with matching assets, hardware and test inputs. The current game ran at a full 4K drawing buffer on the measured desktop with the optional film pass off. Grip and road contact still failed.
+Retain the existing **Three.js architecture as the primary development candidate**, subject to controlled visual quality and performance benchmarks. Preserve the website architecture, `#velocity-x` route, Android WebView and offline bundles, app bridge, identifiers, signing identity, saved progress and unrelated games. Evaluate iOS application integration separately. No iOS container has been selected. Do not migrate to Unity or Unreal Engine at this stage.
 
-The options were the current game, a native web container, Unity, Unreal and separate web/native clients. Reuse preserves current delivery, while custom animation tooling, hardware coverage and iOS delivery remain open costs. There is no client migration or proposed rollback to execute. Any future experiment needs an isolated, reversible test change with owner approval. No product files were changed by this recommendation.
+Establish a professional **Blender-compatible asset production pipeline** under future authorized work. Develop and validate one premium hero motorcycle, one realistic rider and one high-quality track before expanding the library. The [permanent quality objectives](SUPER_MASTER_DIRECTIVE.md) apply throughout.
+
+### Evidence and tradeoffs
+
+The [five-way comparison](qa/PHASE_00.md) considered the current stack, a native web container, Unity, Unreal Engine and separate web/native clients. Only the current implementation was measured. It already shares the game between the web and Android and preserves offline assets, assisted handling, boost and progression. The team still maintains the custom animation, physics and shader code and must validate it on target devices.
+
+The [desktop Ultra run](qa/EVIDENCE_00.md) sustained a 3840 × 2160 drawing buffer on the audited Apple M5 with the optional film pass off. The [rig and road probes](qa/phase-00/TEST_RECHECK.md) exposed static finger joints and road penetration in the skinned geometry before rendering. An engine change alone would leave those problems unresolved. Physical mobile performance, upgraded assets and alternative engine performance remain untested.
+
+### Asset production direction
+
+1. Preserve licensed editable high-density source geometry, scale, references, authorship and export versions. Confirm rights for modification, retargeting, embedding and distribution in the [asset register](ASSET_LICENSE_MANIFEST.md).
+2. Prepare optimized runtime meshes and levels of detail with professional topology, UVs and baked PBR materials. Document mechanical pivots and contact anchors, rest poses, skin weights, corrective deformation and motion rights. Keep source and runtime counts separate.
+3. Check repeatable Blender-compatible exports against the existing glTF loader, rider contact, silhouette, motion and device budgets. Inspect neutral and race lighting at matching camera positions. Record visible results alongside technical measurements. The pipeline has not been built or provisioned.
+
+### Conditions for reconsideration
+
+Reconsider the engine **only if reproducible measurements demonstrate that the existing architecture cannot meet approved requirements**. Control the assets, poses, input traces, scene, quality settings, devices and sampling windows. Compare visual evidence, contact errors, frame times, memory and actual drawing buffers. Isolate asset, rig and integration defects before attributing a shortfall to the engine.
+
+Running the [proposed benchmark](qa/PHASE_00.md), comparing engines or migrating requires separate owner authorization. Mobile budgets, store packaging, asset procurement and phase-specific acceptance criteria remain open. Preserve the existing implementation as the recoverable baseline and document feature parity, costs and rollback before any approved change. No runtime files changed at registration. There is no engine change to roll back.
 
 ## Record future decisions
 

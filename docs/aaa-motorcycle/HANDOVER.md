@@ -1,12 +1,16 @@
 # Account handover
 
 Phase: 00
-Checkpoint: 00-F
-State: implemented
+Checkpoint: 00-G
+State: accepted (technical audit only)
+Next action: Await the complete 80-phase AAA Super Master Development Package from the owner.
 
-Next action: Wait for owner review, an explicit authorization and the applicable new brief before any development. Do not begin Phase 01.
+## What the next account must recover
 
-The [TEST recheck](qa/phase-00/TEST_RECHECK.md) confirmed the [Phase 00 audit](qa/PHASE_00.md) against the deployed source and 12 assets. The grip and road-contact defects remain open. The game is unchanged. Owner review is pending. See [checkpoint](LIVE_CHECKPOINT.md) for verification and outstanding work. Only the [Phase 00 audit](phases/phase-00.md) is authorized. No runtime edits, engine migration, purchase, production release or Phase 01. The previous numbering is historical.
+- **Owner decision, 29 December 2026.** [00-R1](TECHNICAL_DECISIONS.md) retains Three.js as the primary candidate, conditional on measured visual quality and performance. The future asset workflow must support Blender. Preserve web and Android integration, progress and other games. Evaluate iOS separately.
+- **Scope.** The owner accepted the audit. The approval supersedes the pending-review language in the historical [report](qa/PHASE_00.md). [Defects and verification gaps](KNOWN_DEFECTS.md) remain open. The proposed benchmark, pipeline implementation, purchases and releases require separate authorization.
+- **Stop here.** Phase 01 has not started. The earlier inspector used a different numbering scheme. Do not generate specifications or infer authority from the roadmap. Follow the [permanent objectives](SUPER_MASTER_DIRECTIVE.md) and [continuity protocol](PROJECT_MEMORY.md) when instructions arrive.
+- **Verify recovery.** From a clean full-history checkout of `test`, run `git fetch origin test` and `node docs/aaa-motorcycle/qa/verify.mjs --remote`. Compare the [checkpoint](LIVE_CHECKPOINT.md) and [receipt](qa/REMOTE_RECEIPT.md) with Git history. A clean checkout contains the decision and measurements. Exact historical recordings require their [separate archives](qa/EVIDENCE_00.md).
 
 ## Switch accounts
 
@@ -16,4 +20,4 @@ The [TEST recheck](qa/phase-00/TEST_RECHECK.md) confirmed the [Phase 00 audit](q
 
 ## Universal prompt
 
-Open shararajat1823-tech/MobileApp_FreeGame on the existing test branch. Read AGENTS.md, CLAUDE.md and docs/aaa-motorcycle/PROJECT_MEMORY.md. Verify origin/test, read CURRENT_TASK, LIVE_CHECKPOINT and HANDOVER, review newer commits and resume only the next authorized unfinished step. Save and verify small checkpoints on test. Stop at pending approval. Never deploy production.
+Open shararajat1823-tech/MobileApp_FreeGame on the existing test branch. Read AGENTS.md, CLAUDE.md and docs/aaa-motorcycle/PROJECT_MEMORY.md. Verify origin/test, read CURRENT_TASK, LIVE_CHECKPOINT and HANDOVER, review newer commits and resume only the next authorized unfinished step. Save and verify small checkpoints on test. Stop for owner approval at each phase end, even when implementation and tests are complete. Never deploy production.
