@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-O · S07 Vela · 31 December 2026
+
+TEST e6d2f8a and Android TEST passed. Ten preview groups passed, three local cycles. No new regression detected. Physical phone checks remain blocked. Keep 07-N and earlier defects open. Base c607a240c47275516c7daddf3e40527bc75b7d76. Stop at the TEST preview. Keep device, rider, performance and prior gates open. Await separate owner authorization.
+
 ## 07-O6 · S07 Vela · 30 December 2026
 
 Lance on TEST e6d2f8a. 2 complete local cycles passed. R10 verified. All open 07-N findings remain. Base 41367650cec0ff8e0de6db05b7b7fe081dc9ea5f. Continue the same TEST release through three complete local cycles.

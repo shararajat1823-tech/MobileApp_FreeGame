@@ -31,3 +31,24 @@ All 13 commands passed, see [attempts](lance-results.json). The same release pas
 ## 07-O6 · Cycle 2
 
 All 13 commands passed, see [attempts](lance-results.json). Second complete pass, no changed playable files or test assertions. All local checks repeated, including TEST-only coverage and the production fallback in the local stage. No interruption, failed command or mandatory skip in this cycle. No new regression observed. Continue the same TEST release through three complete local cycles.
+
+## 07-O · TEST delivery
+
+**10/10** scoped preview checks executed and passed. Zero failures, blocked, skipped or untested groups in this scope. R01–R09 passed three consecutive local cycles on the published playable code. R10 passed once externally. Count each group once. The [ledger](lance-results.json) preserves each command result and log digest. The preflight and initial in-progress Pages poll are outside the three runs. No new regression observed.
+
+| Check | Observed result |
+| --- | --- |
+| R01 | Three identical exports from A and three payload checks including positions, indices, counts and wheel contact |
+| R02 | TEST selects the player model. Staged standard channel uses stock. No early Vela request on home or 2048. Blocked request falls back |
+| R03 | 90 wrist-target poses per cycle, axles, rotation, steering, suspension, light groups, socket and 54 joints. These checks do not certify hand or foot contact |
+| R04 | Mounted race start, input, camera, brake, restart, portrait and landscape checks |
+| R05 | TEST Quay uses Vela, rider toggle and acceleration. Standard Quay and failure recovery retained |
+| R06 | Lance studio label, bike-only and rider geometry, grid, orbit, mount, responsive sizing, saved selection |
+| R07 | PWA updates, offline cache, versioned asset digest and file-layout bridge simulation |
+| R08 | Three-lap race, 1,440 steering cases per run, four-player room including reconnect and rematch |
+| R09 | Lint, types, 7 diagnostics, 37 web tests, shared gameplay, sound and intro regressions |
+| R10 | Public TEST and Android TEST published, signed TEST build verified, production branch and root digest unchanged, independent recovery |
+
+The showroom keeps the existing V4 Street slot and stats. Use **Player → Bike only → Fork** in the TEST inspector for the approved nose. GitHub commits after e6d2f8a contain review records only. The approved editable source and raw captures remain local.
+
+**Phase 07 NOT READY for closure.** No physical iPhone or Android host available. [07-N](REVIEW-N.md) contact, articulation, crash, HUD and performance findings remain open. Preserve the [02-R](../phase-02/CLOSURE.md) result of 1,507 units, 1,503 executed, 1,501 passed, two failed, one blocked and three untested. No global pass, production authorization, acceptance or Phase 08.

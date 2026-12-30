@@ -212,7 +212,90 @@
           "logSHA256": "84527d84f707de1298b4a4016b62bb3c83899f69ee465593342d51aac0768da3"
         }
       ]
+    },
+    {
+      "cycle": 3,
+      "tests": [
+        {
+          "test": "file",
+          "exit": 0,
+          "seconds": 15.4,
+          "logSHA256": "abe5b73fb7d0603b4084170a4952e0cea65387994ae894a3249fd8ce296402af"
+        },
+        {
+          "test": "preview",
+          "exit": 0,
+          "seconds": 33.9,
+          "logSHA256": "99932b5e900d0e0217331782da82eb07db9dae850d66399a46c695f422e27719"
+        },
+        {
+          "test": "lint",
+          "exit": 0,
+          "seconds": 2.2,
+          "logSHA256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+        },
+        {
+          "test": "types",
+          "exit": 0,
+          "seconds": 1.9,
+          "logSHA256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+        },
+        {
+          "test": "unit",
+          "exit": 0,
+          "seconds": 0.3,
+          "logSHA256": "15951122783adf3302fd54d334297eb5004946e4a2b61fca0a3e43b6704a2f74"
+        },
+        {
+          "test": "web",
+          "exit": 0,
+          "seconds": 4.2,
+          "logSHA256": "7a55baf27e5ea9371cc28802e0af42020894e9c1fca87992598b05eec3c365cd"
+        },
+        {
+          "test": "game",
+          "exit": 0,
+          "seconds": 128.9,
+          "logSHA256": "14f60b256c22679b3b5c6b9d8e0ae819b896822025fec4c32138c031c8630442"
+        },
+        {
+          "test": "pwa",
+          "exit": 0,
+          "seconds": 92.5,
+          "logSHA256": "7837cf20a436a15500eafa49751f0d127544cb1640f31af43321da302f9b2237"
+        },
+        {
+          "test": "studio",
+          "exit": 0,
+          "seconds": 25,
+          "logSHA256": "ec4762c855073d525dfefa15126b4451fb40817a671ae0207b95fc9d4228a49e"
+        },
+        {
+          "test": "quay",
+          "exit": 0,
+          "seconds": 48,
+          "logSHA256": "43879aa9ec8274f3c48b6b3c8f161e467c17dd0985723280b3c38061a33168ac"
+        },
+        {
+          "test": "ride",
+          "exit": 0,
+          "seconds": 53.1,
+          "logSHA256": "271de2c6a6140ae2680e2f8022cf17212a04d5cbde66273df990f58369a1cafc"
+        },
+        {
+          "test": "handling",
+          "exit": 0,
+          "seconds": 36.7,
+          "logSHA256": "f408eda0e30aabbf3c17efe46205919c4594f527eef80b1f3f86a676313c529b"
+        },
+        {
+          "test": "room",
+          "exit": 0,
+          "seconds": 49.5,
+          "logSHA256": "84527d84f707de1298b4a4016b62bb3c83899f69ee465593342d51aac0768da3"
+        }
+      ]
     }
   ],
-  "consecutiveLocal": 2
+  "consecutiveLocal": 3
 }
