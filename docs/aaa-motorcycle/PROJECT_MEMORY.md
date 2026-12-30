@@ -1,6 +1,6 @@
 # GameWePlay motorcycle project memory
 
-**S07 Vela · 07-H · offline source only.** [Option 05 results](qa/phase-07/option-05.json) · Revision 06. Rebuilt the pointed face and tail, resolved steering contact, verified 1,509 protected meshes and 20 reference transforms. Three consecutive 25/25 source passes with one fixed-media inspection. Verified local ZIP with editable source, 4K render, gallery and MP4. Remote binary storage and owner acceptance pending. No gameplay regression rerun. [Design and checks](qa/phase-07/OPTION-05.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or deployment. Review revision 06 with the owner and confirm approved binary storage. Preserve 02-R. Stop before 08.
+**S07 Vela · 07-I · Option 05 TEST ride.** Owner authorized integration and publication on TEST alone. [Scope and test plan](qa/phase-07/RIDE.md). Preserve old player asset, all gameplay, saves and 02-R. [Design and checks](qa/phase-07/RIDE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Build the isolated mobile export and verify its interfaces before enabling on TEST.
 
 **Open checkpoint 02-R · NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. [Closure](qa/phase-02/CLOSURE.md)
 
