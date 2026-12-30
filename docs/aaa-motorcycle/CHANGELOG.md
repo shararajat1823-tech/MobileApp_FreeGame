@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 02-Q · Accelerated regression review · 30 December 2026
+
+Baseline and first two accelerated pairs passed. Separate SAVE-01 regression added. Archive and Android hardware remain unavailable. Base ba94a72b9d3a2f6baee8a4208ff43bdf66be75d8. Finish the third pair and independent checks. Keep SAVE-01 open pending owner authority.
+
 ## 02-P · Accelerated regression review · 30 December 2026
 
 GT 610 available. Cache installation failed on the default profile and succeeded under a short temporary path. SAVE-01 remains open. Base 7bcfe987636b7404b1e8cd63244b8e5f5d599dc0. Finish the baseline and three consecutive current browser pairs on Windows, then verify remaining gates.
