@@ -28,7 +28,12 @@ module.exports = function install() {
   bindRig.pivot.updateMatrixWorld(true)
   const mesh = clone.getObjectByProperty('isSkinnedMesh',true)
   const bind = points.map((_,i)=>mesh.getVertexPosition(i,V()).applyMatrix4(mesh.matrixWorld))
-  const rest = mesh.skeleton.bones.map(b=>b.quaternion.clone().normalize())
+  function localRotation(b) {
+    const q=b.quaternion
+    if (!(Math.abs(q.lengthSq()-1)<1e-5)) throw Error('Invalid local rotation '+b.name)
+    return q.clone().normalize()
+  }
+  const rest = mesh.skeleton.bones.map(localRotation)
   if (bones.some((b,i)=>b.name!==mesh.skeleton.bones[i].name)) throw Error('Bind order changed')
   const joints = {}
   for (const side of ['L','R']) {
@@ -175,7 +180,7 @@ module.exports = function install() {
       row[side+'PlantId']=s?.id??null
       row[side+'DriftMm']=s?1000*Math.hypot(points[s.id].x-s.p.x,points[s.id].z-s.p.z):null
     }
-    const q=bones.map(b=>b.quaternion.clone().normalize())
+    const q=bones.map(localRotation)
     const steps=previous?q.map((rot,i)=>rot.angleTo(previous.q[i])):null
     row.maxJointStepRad=steps?Math.max(...steps):null
     row.stepBone=steps?bones[steps.indexOf(row.maxJointStepRad)].name:null
@@ -188,5 +193,6 @@ module.exports = function install() {
   const jointEdges=Object.fromEntries(Object.entries(joints).map(([k,v])=>[k,v.edges.length]))
   window.probe={sample,reset,points,regions,anchors,seat,world,roadAt}
   return {inventory,hierarchy,weights,digits,jointEdges,edges:edges.length,
+    bindLocal:rest.map(q=>q.toArray()),
     poseFields:['worldXM','worldYM','worldZM','localQx','localQy','localQz','localQw','bindDeltaRad']}
 }

@@ -3,6 +3,7 @@ const assert=require('node:assert/strict')
 const path=require('node:path')
 const fs=require('node:fs')
 const {createHash}=require('node:crypto')
+const recovery=require('./recovery.cjs')
 const fixtures=require('../../../docs/aaa-motorcycle/qa/phase-00/runs.json').impacts
 const reference=require('../../../docs/aaa-motorcycle/qa/phase-01/contacts.json')
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
@@ -20,26 +21,76 @@ function csv(rows) {
   const keys=Object.keys(rows[0])
   return [keys.join(','),...rows.map(row=>keys.map(k=>cell(row[k])).join(','))].join('\n')+'\n'
 }
-function check(rows,poses,model,before) {
+const poseFields=['worldXM','worldYM','worldZM','localQx','localQy','localQz','localQw','bindDeltaRad']
+function unit(q) {
+  assert(Array.isArray(q) && q.length===4 && q.every(Number.isFinite),'invalid quaternion')
+  assert(Math.abs(Math.hypot(...q)-1)<1e-10,'non-unit quaternion')
+  return q
+}
+// Use the nearer quaternion hemisphere (q and -q encode the same orientation).
+// Chord distance is stable near zero where acos can lose precision.
+function angle(a,b) {
+  const sign=a.reduce((s,x,i)=>s+x*b[i],0)<0?-1:1
+  return 4*Math.asin(Math.hypot(...a.map((x,i)=>x-sign*b[i]))/2)
+}
+function check(rows,poses,model,before,first=poses[0]) {
   assert(rows.length>0 && rows.length===poses.length && rows.length===before.length)
+  assert.deepEqual(model.poseFields,poseFields)
+  assert.equal(model.bindLocal.length,model.hierarchy.length)
+  model.bindLocal.forEach(unit)
+  const digits=model.hierarchy.flatMap(({name},i)=>name.includes('Finger')?[i]:[])
+  assert(digits.length>0)
+  assert.deepEqual(model.digits,digits)
   const keys=Object.keys(before[0])
+  assert(keys.includes('tick') && keys.includes('simS'))
   const after=rows.map(row=>Object.fromEntries(keys.map(k=>[k,row[k]])))
   assert.equal(hash(before),hash(after),'race state divergence')
-  const maxima=model.hierarchy.map(()=>0)
+  const maxima=model.hierarchy.map(()=>0), fromFirst=maxima.slice()
   for (const [index,row] of rows.entries()) {
     assert.equal(row.tick,index+1)
-    assert(Math.abs(row.simS-rows[0].simS-index/120)<1e-7,'tick gap')
+    assert(Number.isFinite(row.simS) && Math.abs(row.simS-rows[0].simS-index/120)<1e-7,'tick gap')
     assert.equal(poses[index].length,model.hierarchy.length)
+    let digitMax=0
     for (const [j,sample] of poses[index].entries()) {
-      assert(sample.length===model.poseFields.length && sample.every(Number.isFinite))
-      maxima[j]=Math.max(maxima[j],sample.at(-1))
+      assert(sample.length===poseFields.length && sample.every(Number.isFinite))
+      const q=unit(sample.slice(3,7)), delta=angle(q,model.bindLocal[j])
+      // Three's acos(dot) can differ by a few 1e-8 rad around identity.
+      assert(sample[7]>=0 && sample[7]<=Math.PI && Math.abs(delta-sample[7])<1e-7,'bind angle mismatch')
+      maxima[j]=Math.max(maxima[j],delta)
+      fromFirst[j]=Math.max(fromFirst[j],angle(q,first[j].slice(3,7)))
+      if (digits.includes(j)) digitMax=Math.max(digitMax,delta)
     }
-    for (const key of ['minMm','LCalfMm','RCalfMm','LToeMm','RToeMm','LPalmMm','RPalmMm','LBootMm','RBootMm']) {
+    assert(Number.isFinite(row.digitMaxRad) && row.digitMaxRad>=0 &&
+      Math.abs(row.digitMaxRad-digitMax)<1e-7,'digit maximum mismatch')
+    for (const key of ['minMm','LCalfMm','RCalfMm','LToeMm','RToeMm','LPalmMm','RPalmMm','LBootMm','RBootMm',
+      'LWristMm','RWristMm','LAnkleMm','RAnkleMm','LSoleMm','RSoleMm','hipSeatMm','seatSkinMm','strained']) {
       assert(Number.isFinite(row[key]),'no coverage '+key+' at '+row.tick)
     }
     assert.equal(row.missing,0,'partial road coverage at '+row.tick)
+    for (const side of ['L','R']) {
+      for (const key of ['Calf','Toe','Sole']) assert(row.minMm<=row[side+key+'Mm'])
+      for (const key of ['Palm','Boot','Wrist','Ankle']) assert(row[side+key+'Mm']>=0)
+      const candidate=row.phase===2 && Math.abs(row[side+'SoleMm'])<=20
+      const drift=row[side+'DriftMm'], start=row[side+'PlantTick'], id=row[side+'PlantId']
+      if (candidate) {
+        assert(Number.isFinite(drift) && drift>=0 && Number.isInteger(id) && id>=0)
+        const prev=rows[index-1]
+        if (prev && prev[side+'PlantTick']!==null) {
+          assert.equal(start,prev[side+'PlantTick'])
+          assert.equal(id,prev[side+'PlantId'])
+        } else {
+          assert.equal(start,row.tick)
+          assert.equal(drift,0)
+        }
+      } else assert.deepEqual([drift,start,id],[null,null,null])
+    }
+    for (const [name,count] of Object.entries(model.jointEdges)) {
+      const flagged=row[name+'Over30'], strain=row[name+'MaxStrain']
+      assert(Number.isInteger(flagged) && flagged>=0 && flagged<=count)
+      assert(Number.isFinite(strain) && strain>=0 && (strain>.3)===(flagged>0))
+    }
   }
-  return {before:hash(before),after:hash(after),maxima}
+  return {before:hash(before),after:hash(after),maxima,fromFirst}
 }
 function summarize(rows) {
   const falling=rows.filter(r=>r.phase!==null)
@@ -65,26 +116,27 @@ function exportRun(dir) {
   assert.equal(model.hierarchy.length,54)
   assert.equal(new Set(model.digits).size,30)
   assert(model.digits.every(i=>model.hierarchy[i].name.includes('Finger')))
+  assert.equal(Object.keys(model.jointEdges).length,8)
   assert(Object.values(model.jointEdges).every(n=>n>0))
   assert.equal(model.weights.invalid,0)
   assert(model.weights.maxSumError<1e-5)
   assert.deepEqual([model.inventory.rider.vertices,model.inventory.rider.triangles,
     model.inventory.bike.vertices,model.inventory.bike.triangles],[12474,21039,186202,245754])
-  const maxima=model.hierarchy.map(()=>0)
+  const maxima=model.hierarchy.map(()=>0), excursion=maxima.slice()
+  let first
   for (const name of ['drive','sharp',...fixtures.map(x=>x[0])]) {
     const {rows,poses}=read(name), before=read(name+'.before')
-    const result=check(rows,poses,model,before)
+    first??=poses[0]
+    const result=check(rows,poses,model,before,first)
     const seed=fixtures.find(x=>x[0]===name)
-    if (seed) {
-      const impact=rows.find(x=>x.phase!==null)
-      assert(impact && impact.side===seed[1] && impact.kind===seed[2])
-      for (const prefix of seed.length===5?['','ai_']:['']) {
-        assert.deepEqual([...new Set(rows.map(r=>r[prefix+'phase']).filter(x=>x!==null))],[0,1,2,3,4])
-        assert(rows.slice(-120).every(r=>r[prefix+'phase']===null && r[prefix+'falls']>0))
-      }
+    const returns=seed?recovery(rows,seed):[]
+    if (!seed) {
+      assert.equal(rows.length,name==='drive'?480:312)
+      assert(rows.every(r=>r.phase===null && r.falls===0))
     }
+    result.fromFirst.forEach((v,i)=>excursion[i]=Math.max(excursion[i],v))
     result.maxima.forEach((v,i)=>maxima[i]=Math.max(maxima[i],v))
-    const summary=scenarios[name]={...summarize(rows),before:result.before,after:result.after}
+    const summary=scenarios[name]={...summarize(rows),returns,before:result.before,after:result.after}
     if (reference.logs[name]) {
       const old=reference.logs[name].reduce((a,b)=>a.min<b.min?a:b)
       const now=rows.find(r=>Math.abs(r.simS-old.sim)<1e-7)
@@ -100,7 +152,8 @@ function exportRun(dir) {
   }
   const report={source,tickHz:120,scenarios,
     joints:model.hierarchy.map((b,i)=>({...b,maxBindDeltaRad:maxima[i]})),
-    staticDigits:model.digits.filter(i=>maxima[i]<=1e-4).length}
+    digits:model.digits.map(i=>({index:i,maxFromFirstRad:excursion[i]})),
+    staticDigits:model.digits.filter(i=>excursion[i]<=1e-4).length}
   fs.writeFileSync(path.join(dir,'summary.json'),JSON.stringify(report,null,2)+'\n')
 }
 if (require.main===module) exportRun(process.argv[2])

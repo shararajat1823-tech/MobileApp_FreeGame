@@ -1,11 +1,11 @@
 # Account handover
 
 Phase: 02
-Checkpoint: 02-F
-State: Phase 02 closure review authorized. Verification corrections pending.
-Next action: Correct the diagnostic validation guards and recheck all existing traces.
+Checkpoint: 02-G
+State: Diagnostic guards corrected and raw replay checked. Review in progress.
+Next action: Complete the defect assignments and separate diagnostic and product verdicts.
 
-**30 December 2026 · Moto Apex · test only.** Recovered 02-E and its receipt. Documented owner review scope and isolated two false-pass risks. No gameplay edits. [QA record](qa/phase-02/CLOSURE.md) · [prior baseline](qa/phase-01/REPORT.md) · [recovery](PROJECT_MEMORY.md) · [receipt](qa/REMOTE_RECEIPT.md). Preserve 00-R1 and all open findings. No game, deployment or Phase 03 authorization.
+**30 December 2026 · Moto Apex · test only.** Fixed A-01 and A-02. Reproduced all eight paired traces and 50 archived hashes. Local tools passed. File navigation blocked by Chromium policy. [Closure review](qa/phase-02/CLOSURE.md) · [02-E report](qa/phase-02/REPORT.md) · [defect register](KNOWN_DEFECTS.md) · [recovery](PROJECT_MEMORY.md) · [receipt](qa/REMOTE_RECEIPT.md). Preserve 00-R1. No owner acceptance, Phase 03 work, product repair or production deployment.
 
 ## Switch accounts
 

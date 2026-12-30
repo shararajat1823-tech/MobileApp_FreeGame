@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 2026-12-30 · 02-G · Diagnostic recheck
+
+A-01 (invalid rotations) and A-02 (regressing transitions) reproduced, corrected and retested in the [QA-only changes](qa/phase-02/CLOSURE.md). Installed local lint and type checks now pass. File navigation remains blocked. All product findings remain open.
+
 ## 2026-12-30 · 02-F · Defect instrumentation
 
 A-01 and A-02 concern the QA validators. All game, device and license findings remain open. [QA](qa/phase-02/CLOSURE.md).

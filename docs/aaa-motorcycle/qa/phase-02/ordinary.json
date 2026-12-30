@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "commit": "2c7aa00b83b6c4f8ab08cee54ea9b55085ec3eb6",
+    "url": "http://game.test/#velocity-x",
+    "mode": "smoke",
+    "chrome": "156.0.8078.79",
+    "assets": {
+      "vx-stands.js": {
+        "bytes": 62545,
+        "sha256": "7e22d46996d7da13e586c0567bd14c13d2af67044cb086b5d4d09ec204e67d16"
+      },
+      "three-160.min.js": {
+        "bytes": 670972,
+        "sha256": "065e0c72c029fdc6f8056fcb911e6407e45636701aba29b85c720f38d905113b"
+      },
+      "vx-quay-frame.js": {
+        "bytes": 1477378,
+        "sha256": "2a42ee3803a585fc911b21e08580d2bf94b05d07933119a9cac213397edf92b4"
+      },
+      "vx-quay-drive.js": {
+        "bytes": 1477378,
+        "sha256": "7984d5b0618bc7871a7df1a3f9f3590e999b191450cc8853b31daf10df4c5975"
+      },
+      "vx-quay-suit.js": {
+        "bytes": 1539817,
+        "sha256": "381ae9691be4585deb083ca354f8ea9df5e7a1f60b7ae2a844ea5bf97d60ffb5"
+      },
+      "vx-quay-light.js": {
+        "bytes": 452654,
+        "sha256": "5eeb3ec0d8a56204a0bdde2035795d8e8e478125605208f2d7e1ec63e0174502"
+      },
+      "velocity-glb.js": {
+        "bytes": 875293,
+        "sha256": "42a31ecec33b7cf30d470b9aaef643bb578cf42a3fa3d211bb518972f2e660a1"
+      },
+      "vx-quay-loaders.js": {
+        "bytes": 73907,
+        "sha256": "205d90eb4216faf908a74e73baed572c5e3b107ab425dd7461269598d078c20f"
+      },
+      "vx-horizon.webp": {
+        "bytes": 312344,
+        "sha256": "8ad8476ac327f4b9bf452c1fb393ec1377a087a69ed70fff58be8987bac995e6"
+      },
+      "vx-forest.webp": {
+        "bytes": 880380,
+        "sha256": "3301f8a69a3f734b04707797ca5e80c3c3978a26842d5bc3bad863a7b7e0540a"
+      },
+      "vx-quay-tarmac-normal.webp": {
+        "bytes": 203236,
+        "sha256": "56974204f21b73d7ac9c2bd3e9b25a89953fd23d2889e4e321c7ec5256079088"
+      },
+      "vx-quay-tarmac-arm.webp": {
+        "bytes": 19852,
+        "sha256": "a3cc5dd8318b0e60095bcf5b1dbd6219d5813dd2a690ffa79915b1a9412ff864"
+      }
+    },
+    "raceSHA256": "2332a4846a00a97eedf86f5e7f87988ee4d99b8a373a338d6c0ae3b1f8ad81ae"
+  },
+  "routes": {
+    "2048": "#tiles",
+    "snake": "#snake",
+    "tic-tac-toe": "#ttt",
+    "velocity-x": ".vx-go"
+  },
+  "paint": 416501
+}

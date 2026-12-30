@@ -5,6 +5,7 @@ const fixtures=require('../../../docs/aaa-motorcycle/qa/phase-00/runs.json').imp
 const {run,out,write}=require('../browser.cjs')
 const install=require('./probe.cjs')
 const replay=require('./replay.cjs')
+const recovery=require('./recovery.cjs')
 const sizes={drive:480,sharp:312}
 const scenarios=[...Object.keys(sizes),...fixtures.map(x=>x[0])]
 async function play(page,name,observe) {
@@ -25,10 +26,7 @@ async function play(page,name,observe) {
   }
   if (!sizes[name]) {
     assert.equal(back,120,name+' did not resume')
-    for (const k of actors) {
-      const order=[...new Set(rows.map(r=>r[k+'phase']).filter(v=>v!==null))]
-      assert.deepEqual(order,[0,1,2,3,4],name+' '+k)
-    }
+    recovery(rows,fixtures.find(x=>x[0]===name))
   }
   return {rows,poses}
 }
