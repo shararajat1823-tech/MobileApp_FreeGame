@@ -1,5 +1,15 @@
 # GameWePlay motorcycle project memory
 
+## Zero-failure gate for all 80 phases
+
+**30 December 2026 · owner directive at 02-J.** Phase 02 remains open for regression verification only. This permanent rule supersedes any earlier suggestion that a mandatory failure or missing test may be waived for progression. Retain the original specifications and instructions.
+
+1. Define the mandatory cases and criteria. Implement only the authorized slice, run every mandatory case, diagnose every failure with evidence, correct within scope, retest affected cases and rerun all applicable complete regression suites. Repeat until all pass on three consecutive runs after the last correction. Any failure or interruption breaks the sequence.
+2. Require 100% mandatory passes, zero failures, skips, new regressions, hidden defects, fabricated results or unauthorized production changes. Preserve all attempts including interruptions, exact conditions, before/after results and negative controls. Distinguish detected game defects and expected negative results from failed acceptance checks. Never weaken a check, drop functionality, inflate timeouts to pass, conceal performance, alter clocks to hide failures or reduce quality without approval.
+3. When prerequisites are missing, document the exact hardware, permission, license, input or authorization needed and the remaining risk. Record BLOCKED and UNTESTED separately. Preserve findings until fixed and retested. Request separate authority before out-of-phase repairs. Save a verified GitHub test checkpoint for each recoverable change and test cycle, including blockers. Keep project memory, active task, handover, checkpoint, progress, defect register, QA and changelog current. Verify recovery.
+4. Begin every completion report with the GitHub test branch status, actual TEST website deployment status, Android CI outcome, total mandatory cases, executed, passed, failed, blocked and untested counts, regression results, consecutive successful runs, production status and phase approval readiness. Define the counting unit and keep prior attempts visible. Distinguish branch pushes, Android builds and website publication.
+5. No approval request or advancement with mandatory gaps. Even after passing all gates, stop for explicit owner acceptance and authorization of the next phase. No implicit continuation.
+
 **30 December 2026 · 02-I.** [Phase 02 closure review](qa/phase-02/CLOSURE.md) and [traceability matrix](KNOWN_DEFECTS.md) supersede the original validation-guard and local-tool results. Owner acceptance pending. Read the live checkpoint and receipt before resuming. Stop here until the owner decides on Phase 02. No Phase 03 authorization.
 
 **29 December 2026 · 02-A.** The owner accepted Phase 01 as a technical baseline after verification of 01-E and Android CI and explicitly authorized Phase 02 defect instrumentation only. See the [scope and evidence plan](qa/phase-02/SCOPE.md). Earlier stops are historical. Keep open failures, 00-R1 and all phase gates. Stop for review before Phase 03.

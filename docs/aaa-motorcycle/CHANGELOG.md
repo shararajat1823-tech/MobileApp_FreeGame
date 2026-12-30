@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-J · Phase 02 regression remediation
+
+Verified 02-I, cff669f, Android CI and V3. The owner authorized Phase 02 regression remediation only. Preserve all 75 IDs and assignments. Parent cff669f4c2275e620dec710600646ff0acbaf08f. Complete the matched original browser comparison and diagnose Q, V and T. [QA](qa/phase-02/CLOSURE.md#regression-remediation).
+
 ## 2026-12-30 · 02-I · Phase 02 verification
 
 Two QA faults corrected. All eight numerical fixtures and 1,440 steering cases reproduced. Broad browser tests failed and file policy blocked direct launch. All product findings remain open. Parent e1d4f99b3c4add82485f868577122b9d3ebfecc4. Await the owner’s explicit Phase 02 decision. Keep Phase 03 on hold. [QA](qa/phase-02/CLOSURE.md).

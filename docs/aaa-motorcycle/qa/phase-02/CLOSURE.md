@@ -209,3 +209,15 @@ The [02-E list](REPORT.md#changed-file-register) covers the original implementat
 | Separate verification receipt | qa/REMOTE_RECEIPT.md |
 
 Check with `git diff --exit-code 1ac4aa4 HEAD -- . ':!docs/aaa-motorcycle/**' ':!tools/bike-audit/**'` and `node docs/aaa-motorcycle/qa/verify.mjs --remote`. Web tree 13b677707507259e931b34ede4198f734595285a and app tree ddff9fe23dc576995253f01e6902fe3a5057c1bb preserved. No changed assets, licenses, dependencies, signing, engine or production files. Pushing test runs existing Android TEST automation. Docs and QA paths do not meet the web publication path filter. No deployment or distribution approval is implied.
+
+## Regression remediation
+
+### 02-J · Recovered scope and test plan
+
+30 December 2026. Owner withheld acceptance. [Permanent gate](../../PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases) applies immediately, including the hard stop on any mandatory failure or missing verification. Earlier suggestions to carry exceptions into Phase 03 are superseded. Only QA and verified test defects are authorized.
+
+Recovered 02-I and receipt cff669f4c2275e620dec710600646ff0acbaf08f with the remote verifier, clean 0/0, no newer commits. [Android CI](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52655102352) passed. V3 manifest, 89 files and 80 linked briefs verified. Read the surviving 02-A authorization, D1–D6, registered brief, protocol, standards, reports, defect assignments and checkpoint. The earlier verbatim grant remains unavailable. No original ZIP in the available workspace. Retain the 609-entry historical receipt.
+
+Compare 01-E receipt 1ac4aa46c2d2913a8547087a9f650c120febb917 (git archive web tests) with cff669f (checkout). Git diff on web, app and tests empty. Same Node 24.22.3, Playwright 1.58.2, default bundled Chromium, isolated profiles, one browser suite at a time, Linux AMD EPYC 7763 with a two-core quota, no exposed DRI or NVIDIA device. No MOTO overrides. Run both original commands above, preserve exits, compare QA-01-Q Ride and offline >15 km/h, QA-01-V visible #vx in 6 s and QA-01-T 9–10 s after pause. Diagnose with measured scheduling and renderer data. Require negative controls before accepting a test fix, then three consecutive complete pairs. Retain all product findings. Initial TEST worker release test-081902cc545b3494839bf27b78c6a29f01a31686-7be03b7.
+
+First baseline PWA attempt failed at line 94. The first baseline interaction invocation stopped before testing because my export omitted tools/build-site.mjs. Added the unchanged baseline tools and package.json to the disposable copy for retry. The first batch wrapper printed the exit code of date instead of Node. Disregard its exit column for both original revisions, retain individual stderr and verdicts, and save Node status immediately for subsequent runs.

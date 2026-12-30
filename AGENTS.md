@@ -26,3 +26,7 @@ in project memory after each recoverable subtask and before changing accounts.
 Keep edits and checkpoints on the existing `test` branch. Never overwrite another
 session's work. If the remote moved, preserve local changes and reconcile with the
 owner before publishing. Never infer phase approval from a roadmap entry.
+
+## Permanent zero-failure gate for GameWePlay AAA phases 01–80
+
+Apply the [owner’s regression and approval protocol](docs/aaa-motorcycle/PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases) to every phase. Run all mandatory cases, diagnose failures, correct only authorized work, rerun failed cases and repeat the complete applicable suites until three consecutive runs pass. Preserve every attempt, blocker and open defect. No skipped cases, hidden regressions, lowered standards or production changes. A missing prerequisite requires a verified test checkpoint and a hold. Advance only after 100% mandatory success and explicit owner approval.

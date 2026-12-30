@@ -1,11 +1,11 @@
 # Live checkpoint
 
 Phase: 02
-Checkpoint: 02-I
-State: Closure review complete. Diagnostic guards retested. Regression failures and native evidence gaps remain.
-Last confirmed remote SHA: e1d4f99b3c4add82485f868577122b9d3ebfecc4
-Next action: Await the owner’s explicit Phase 02 decision. Keep Phase 03 on hold.
+Checkpoint: 02-J
+State: Zero-failure gate registered. Browser comparison in progress.
+Last confirmed remote SHA: cff669f4c2275e620dec710600646ff0acbaf08f
+Next action: Complete the matched original browser comparison and diagnose Q, V and T.
 
-**30 December 2026 · Moto Apex · test only.** Two QA faults corrected. All eight numerical fixtures and 1,440 steering cases reproduced. Broad browser tests failed and file policy blocked direct launch. All product findings remain open. [Closure review](qa/phase-02/CLOSURE.md) · [02-E report](qa/phase-02/REPORT.md) · [defect register](KNOWN_DEFECTS.md) · [recovery](PROJECT_MEMORY.md) · [receipt](qa/REMOTE_RECEIPT.md). Preserve 00-R1. No owner acceptance, Phase 03 work, product repair or production deployment.
+**30 December 2026 · TEST only.** Verified 02-I, cff669f, Android CI and V3. The owner authorized Phase 02 regression remediation only. Preserve all 75 IDs and assignments. [Regression evidence](qa/phase-02/CLOSURE.md#regression-remediation) · [open findings](KNOWN_DEFECTS.md) · [recovery and permanent gate](PROJECT_MEMORY.md) · [receipt](qa/REMOTE_RECEIPT.md). No product repair, production deployment, Phase 02 acceptance or Phase 03 authorization.
 
-Verified parent above. Changed paths under docs/aaa-motorcycle/ unless prefixed by / — CURRENT_TASK.md, LIVE_CHECKPOINT.md, HANDOVER.md, PHASE_PROGRESS.md, CHANGELOG.md, KNOWN_DEFECTS.md, qa/phase-02/CLOSURE.md, PROJECT_MEMORY.md, CONVERSATION_CONTEXT.md, qa/phase-02/REPORT.md.
+Changed paths under docs/aaa-motorcycle unless prefixed by / — CURRENT_TASK.md, LIVE_CHECKPOINT.md, HANDOVER.md, CHANGELOG.md, PHASE_PROGRESS.md, /AGENTS.md, PROJECT_MEMORY.md, qa/phase-02/CLOSURE.md.
