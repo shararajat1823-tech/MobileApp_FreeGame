@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P15 · Rider contact and articulation
+
+Offline Lance visual study ready for owner review. The H40 rider gate remains closed at 9 passed, 5 failed and 2 blocked. Remote base 66ea5043c64d0badd4112d5b409ea83472e30d15. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P14 · Rider contact and articulation
 
 H40 is on hold. Nine of 16 required groups passed, five failed and two are blocked. No complete passing run. Remote base 055557a438bff361cfcc20d435b6dc1affa183d5. [Details](qa/phase-07/RIDER.md).

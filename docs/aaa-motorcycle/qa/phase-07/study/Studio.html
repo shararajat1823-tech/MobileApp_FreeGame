@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moto Apex • Lance / Motion study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151513;color:white;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;user-select:none;overflow:hidden;--green:#d4ff34}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:fixed;display:flex;align-items:center;left:0;right:0;gap:14px;padding:22px 3vw;pointer-events:none;justify-content:space-between;z-index:1}
+header{top:0;background:linear-gradient(#151410aa,transparent);padding-bottom:50px}
+footer{bottom:0;padding-top:50px;background:linear-gradient(transparent,#09090788)}
+mark{background:none;font-style:italic;font-weight:1000;letter-spacing:-.048em;font-size:21px;color:#fff;white-space:nowrap}
+mark i{color:var(--green)}
+section{font-size:10px;line-height:1.6;text-transform:uppercase;letter-spacing:.19em;font-weight:600}
+nav{display:flex;align-items:center;border-radius:10px;padding:4px;gap:3px;pointer-events:auto;background:#101215c9;box-shadow:0 2px 18px #0001;backdrop-filter:blur(14px)}
+button{border:0;background:transparent;border-radius:7px;color:white;font-size:13px;font-family:inherit;padding:0 15px;height:36px;cursor:pointer;font-weight:600}
+button[aria-pressed=true]{color:#14140f;background:#fafafa}button:disabled{cursor:default;opacity:.65}button:hover{box-shadow:inset 0 0 0 1px #ffffff96}
+#paint button{padding:0 3px;width:33px;height:36px}
+#paint button:after{content:'';display:block;height:23px;width:23px;margin:auto;border-radius:100%;background:linear-gradient(25deg,#0003,transparent 47%,#fff6 57%,transparent),var(--c)}
+#paint button[aria-pressed=true]{background:transparent}
+#paint button[aria-pressed=true]:after{outline:1.5px solid white;outline-offset:2px}
+#motion{background:var(--green);color:#131713;min-width:74px}
+#progress{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:32px;z-index:2;background:#141414}
+body.ready #progress,body.clean header,body.clean footer{display:none}
+@media(max-width:870px){header,footer{padding:12px;gap:7px;flex-wrap:wrap}button{padding:0 10px;font-size:12px}section{display:none}#paint button{width:29px}mark{font-size:17px}}
+@media(max-width:680px){footer nav:first-child{width:100%;justify-content:space-around}footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}mark{font-size:15px}button{padding:0 7px}#motion{min-width:51px}#paint button{width:27px}#paint button:after{width:20px;height:20px}}
+@media(max-width:420px){header{padding-top:max(12px,env(safe-area-inset-top))}}
+@media(max-width:368px){button{font-size:11px;padding:0 5px}mark{font-size:12px}#paint button{width:22px}#paint button:after{width:17px;height:17px}nav{gap:2px}}
+@media(max-height:490px) and (orientation:landscape){header,footer{padding:6px max(8px,env(safe-area-inset-left))}nav{padding:2px;gap:0}button{height:30px;padding:0 6px;font-size:11px}#paint button{height:30px;width:24px}#paint button:after{width:17px;height:17px}#motion{min-width:46px}footer nav:first-child{width:auto}}
+</style>
+<div id="progress">Preparing Lance…</div>
+<header><mark>MOTO <i>APEX</i></mark>
+<nav id="scene" aria-label="Lighting and location"><button>Garage</button><button>Day run</button><button>Night run</button></nav>
+<section>Vela Lance &nbsp; / &nbsp; 07<br>Local motion study</section></header>
+<canvas id="screen" aria-label="Vela Lance 3D preview, drag to orbit, scroll or pinch to zoom. Space pauses. H hides controls."></canvas>
+<footer><nav id="angle" aria-label="Camera"><button>Front</button><button>Side</button><button>Rear</button><button>Brakes</button><button>Chain</button><button>Cockpit</button></nav>
+<nav id="paint" aria-label="Body colour"><button aria-label="Citron" style="--c:#c6f718"></button><button aria-label="Lagoon" style="--c:#00dfd4"></button><button aria-label="Solar" style="--c:#ff7505"></button><button aria-label="Vermilion" style="--c:#ef1b13"></button><button aria-label="Cobalt" style="--c:#104fff"></button></nav>
+<nav><button id="rider">Rider</button><button id="orbit">Orbit</button><button id="motion">Pause</button></nav>
+</footer>
+<script src="./three-160.min.js"></script>
+<script src="./vx-quay-loaders.js"></script>
+<script src="./vx-vela.js"></script>
+<script src="./vx-quay-suit.js"></script>
+<script src="./rig.js"></script>
+<script src="./lance.js"></script>
+<script src="./garage.js"></script>
+<script src="./circuit.js"></script>
+<script src="./cockpit.js"></script>
+<script src="./studio.js"></script>
+</html>

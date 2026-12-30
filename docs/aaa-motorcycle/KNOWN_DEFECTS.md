@@ -419,3 +419,7 @@ I completed 19/23 commands. Voice passed this time. WebKit and three Chrome time
 ## 07-P14 · Rider recheck
 
 H40 is on hold. Nine of 16 required groups passed, five failed and two are blocked. No complete passing run. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.
+
+## 07-P15 · Rider recheck
+
+Offline Lance visual study ready for owner review. The H40 rider gate remains closed at 9 passed, 5 failed and 2 blocked. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.

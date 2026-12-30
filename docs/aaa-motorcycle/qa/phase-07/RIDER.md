@@ -206,3 +206,15 @@ The owner supplied references for a high-detail glossy sport bike, warm garage, 
 Next action: Recover the approved editable Lance source for R01 and resolve the remaining posture and regression checks before any release. Review the requested look separately.
 
 Verified parent 055557a438bff361cfcc20d435b6dc1affa183d5.
+
+## 07-P15
+
+Offline Lance visual study ready for owner review. The H40 rider gate remains closed at 9 passed, 5 failed and 2 blocked.
+
+The owner requested comparable bike detail, clarity and motion to the supplied stills. Created an optional QA scene around the original Lance with three locations, five paints, six cameras and separate scripted motion. Rebuild with `node docs/aaa-motorcycle/qa/phase-07/study/restore.cjs ../Lance-Studio` in a verified full checkout. Details in the study README and evidence.json next to that helper. The local study does not replace the actual race or the H40 comparison. No claims of reference parity.
+
+Chrome 159 offline passed both desktop and touch-emulated checks. Confirmed 3840 × 2160 drawing buffer and dimensions for all six stills. Decoded 690 frames at 1920 × 1080, 30 fps, 23 s of scripted playback. Full resolution artifacts remain local. No physical device pass. Rider materials, gait and intersections, crowd and track fidelity, approved Blender source and prerequisites remain open. No race code, site or Android release. Preserved the 07-P14 ledger and all historical failures. Changed eight handover documents, asset credits, this report and the self-contained study sources, verification and rebuild instructions only.
+
+Next action: Review the offline study. Recover the exact approved source and address open rider and regression failures before any TEST delivery.
+
+Verified parent 66ea5043c64d0badd4112d5b409ea83472e30d15.

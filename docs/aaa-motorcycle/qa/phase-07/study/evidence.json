@@ -1,0 +1,158 @@
+{
+  "kind": "Original visual study on a scripted straight, not a release candidate or gameplay evidence.",
+  "browser": "159.0.8154.113",
+  "fps": 30,
+  "frames": 690,
+  "seconds": 23,
+  "drawingBuffer": [
+    1920,
+    1080
+  ],
+  "capture": "Fixed-time stepping and offline encoding. Decoded 690 frames. Wall-clock performance not implied.",
+  "screenshots": {
+    "Garage.png": {
+      "bytes": 11419096,
+      "sha256": "d5f92a72920501d749bf7ff5950193e61a39f50059be277a6019858a08f49abd",
+      "pixels": [
+        3840,
+        2160
+      ]
+    },
+    "Day.png": {
+      "bytes": 10478141,
+      "sha256": "c046bf695fa5a045d732f1e4b0262425698dbcd9f34488535f798410b7a33924",
+      "pixels": [
+        3840,
+        2160
+      ]
+    },
+    "Night.png": {
+      "bytes": 10303231,
+      "sha256": "c2804c9d3e0bd8a103fa0d98d45cb586df71618648d37a13b30ee4f27d4e647c",
+      "pixels": [
+        3840,
+        2160
+      ]
+    },
+    "Cockpit.png": {
+      "bytes": 11300281,
+      "sha256": "f2caf7242fb4db9101a2bc7f641cc0b8f1cdecc0a701ef9f1c48af64e3f04403",
+      "pixels": [
+        3840,
+        2160
+      ]
+    },
+    "Wheel.png": {
+      "bytes": 9644109,
+      "sha256": "47e911a21f6ebcf978641181ed379d10ec01960ae37c84ef40be326127a366d3",
+      "pixels": [
+        3840,
+        2160
+      ]
+    },
+    "Chain.png": {
+      "bytes": 9718168,
+      "sha256": "81c9d9f6827d64a8b6441e0cc0d879cc403d9ca79808a5d8ed25717410fc7154",
+      "pixels": [
+        3840,
+        2160
+      ]
+    }
+  },
+  "inputs": {
+    "Notes.txt": {
+      "bytes": 1253,
+      "sha256": "45fc768b9668bd3e197dfb9e58ae49b2b92b99daf83c12b8d5f4f441864a48e4"
+    },
+    "Studio.html": {
+      "bytes": 4686,
+      "sha256": "4600838ef69ed8e9eaf91933501808bb8a01997f863510f13011e1a19e946faf"
+    },
+    "circuit.js": {
+      "bytes": 14596,
+      "sha256": "d9712ac67a974d07c6b9341406960f709b68c74e114c6b485a90e9f4f5737e3f"
+    },
+    "cockpit.js": {
+      "bytes": 3935,
+      "sha256": "5a2168421f19b7b0a519cfe317e93fbcfe9f1bb53a69cc175b922be0c968259b"
+    },
+    "garage.js": {
+      "bytes": 10343,
+      "sha256": "f50d8a49711d1dfdcefb7690e613a142864f850363a2467da57f103cfda7a27b"
+    },
+    "lance.js": {
+      "bytes": 13668,
+      "sha256": "b124d331b4759615345ce1012e0c652b67f3977069cb1be9a6d0a9649b0525d0"
+    },
+    "rig.js": {
+      "bytes": 33793,
+      "sha256": "f350ec441d0318363db0ff52bdcc7fe6c0308a839f8e2b114583c955054eb826"
+    },
+    "studio.js": {
+      "bytes": 15427,
+      "sha256": "4367777069f7109ec63cb5d32b2d593d50455df8d13638f7809d4605ad85b9d5"
+    },
+    "three-160.min.js": {
+      "bytes": 670972,
+      "sha256": "065e0c72c029fdc6f8056fcb911e6407e45636701aba29b85c720f38d905113b"
+    },
+    "vx-quay-credits.txt": {
+      "bytes": 2654,
+      "sha256": "bc84559a263e3dc1885190895230d0035001d084c49afe0dae61ad46f6b7ab14"
+    },
+    "vx-quay-loaders.js": {
+      "bytes": 73907,
+      "sha256": "205d90eb4216faf908a74e73baed572c5e3b107ab425dd7461269598d078c20f"
+    },
+    "vx-quay-suit.js": {
+      "bytes": 1539817,
+      "sha256": "381ae9691be4585deb083ca354f8ea9df5e7a1f60b7ae2a844ea5bf97d60ffb5"
+    },
+    "vx-vela.js": {
+      "bytes": 1146222,
+      "sha256": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52"
+    }
+  },
+  "artifacts": {
+    "Lance-Motion.mp4": {
+      "bytes": 101309531,
+      "sha256": "94904b9a87db095c9d77dcf63657b958d062ff3afc430b0a7a092658328b5a99"
+    },
+    "Lance-Studio.zip": {
+      "bytes": 2257811,
+      "sha256": "a95e03442bc90d004711512144c7f1cb058cd228414fc38d4f34687141ab44a5"
+    },
+    "Lance-4K.zip": {
+      "bytes": 62863614,
+      "sha256": "c9d142d25bad6fb182ac16ebc232a53373a05b73362ed88d584bd5085a6fe922"
+    },
+    "showcase/frames.json": {
+      "bytes": 175977,
+      "sha256": "462c54879afc9bd8c5eef4f8c2ae8867c7525c0f0cc3ac2b40b188651f83e700"
+    }
+  },
+  "checks": [
+    "Chrome 159.0.8154.113",
+    "1440 {",
+    "  visible: 17,",
+    "  buttons: 17,",
+    "  bikes: 3,",
+    "  bones: 54,",
+    "  width: 1440,",
+    "  height: 900",
+    "}",
+    "1440 wheel travel, suspension, chain, wrist and speed OK",
+    "1440 18 views, five paints, orbit, rider, pause, drag, wheel, keyboard and offline checks OK",
+    "390 {",
+    "  visible: 17,",
+    "  buttons: 17,",
+    "  bikes: 3,",
+    "  bones: 54,",
+    "  width: 780,",
+    "  height: 1688",
+    "}",
+    "390 wheel travel, suspension, chain, wrist and speed OK",
+    "390 18 views, five paints, orbit, rider, pause, drag, wheel, keyboard and offline checks OK"
+  ],
+  "visualAdjustments": "Portrait framing and small-screen controls revised after desktop film capture. Same desktop camera settings. Smoke tests cover the final bundle."
+}

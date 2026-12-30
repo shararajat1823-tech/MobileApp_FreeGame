@@ -1,0 +1,10 @@
+MOTO APEX    /    VELA LANCE    /    Local 3D motion study
+
+Open Studio.html in a WebGL 2 browser. This folder is self-contained. Choose Garage, Day run or Night run and a camera. Drag the bike or pinch to reframe the view. In the garage, toggle the rider or start an orbit. Use Space to pause and H to hide controls. Esc brings them back.
+
+An independent look at the original Lance with procedural detailing, optical and material studies. The rider uses the local 07-P candidate. Day and night show a scripted straight with moving bikes. The display reports this study's speed. The game, TEST and production are separate. No release or user acceptance is implied.
+
+The selected 07-O Lance GLB is unchanged. Original studio, circuit, shaders and accessories for GameWePlay. Reference screenshots have not been copied into this study. The rider is adapted from Racer Girl by Peter_D, CC BY 4.0. The existing GameWePlay rig, 07-P contact and hand changes, suit finish and cockpit cutaway are used here.
+https://sketchfab.com/3d-models/racer-girl-c64ba6f76a804c7f99563bfcef225f06
+https://creativecommons.org/licenses/by/4.0/
+See vx-quay-credits.txt for original project credits and the bundled libraries for notices. No music. For local owner review only.
