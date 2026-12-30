@@ -387,3 +387,7 @@ Rise support tightened after reviewing the footage. All 8,570 road samples meet 
 ## 07-P6 · Rider recheck
 
 Helmet crossings during lifting found and corrected in the registered snapshots. Additional wrist, boot and recovery checks remain open. No playable publication. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.
+
+## 07-P7 · Rider recheck
+
+H26 reduced peak skinned penetration to 6.362 mm with 30 moving digit joints and six recovery returns. This is an isolated reconstruction only. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.

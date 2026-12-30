@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P7 · Rider contact and articulation
+
+H26 reduced peak skinned penetration to 6.362 mm with 30 moving digit joints and six recovery returns. This is an isolated reconstruction only. Remote base 7578910c1582745677f7420c3bea5f4aff96131d. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P6 · Rider contact and articulation
 
 Helmet crossings during lifting found and corrected in the registered snapshots. Additional wrist, boot and recovery checks remain open. No playable publication. Remote base 103fe62213f071048832dcabc906efd4b7594d65. [Details](qa/phase-07/RIDER.md).
