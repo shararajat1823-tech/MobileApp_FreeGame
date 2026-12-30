@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## UI-TEST-03-QA · 31 December 2026
+
+Recorded the [steering and boost baseline](qa/full-ui-v3-2/CONTROLS.md). Base aed386da95b3f39ab26c9ea5467c5537398f1d1d. Documentation checkpoint. No game edits published in this step.
+
 ## UI-TEST-02 · 31 December 2026
 
 Implemented the [startup, Midnight Circuit, race motion and pause changes](qa/full-ui-v3-2/FLOW.md). All 17 scoped test groups passed in three consecutive runs. Base af295b2cb88760fc7584e90b238e6b25b1315be7. Changed web/index.html and motorcycle records, flow.cjs, capture.cjs and [QA results](qa/full-ui-v3-2/race-screen-results.json). Simulated median cold open fell from 1272 to 812 ms. Verify deployment and GitHub recovery against the [receipt](qa/REMOTE_RECEIPT.md).

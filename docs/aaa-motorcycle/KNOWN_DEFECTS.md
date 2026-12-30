@@ -463,3 +463,7 @@ Skip and countdown overlap on a portrait phone. The existing loader makes serial
 ## UI-TEST-02 · Continuing holds
 
 Retain [07-P20](qa/phase-07/RIDER.md#07-p20) and earlier holds including missing original source. Device performance and owner visual approval are unverified. See [resolved integration issues](qa/full-ui-v3-2/FLOW.md#attempt-history).
+
+## UI-TEST-03-QA · Continuing holds
+
+The current player follows the centreline without input. Existing 07-P20 holds remain.

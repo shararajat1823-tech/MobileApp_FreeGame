@@ -149,3 +149,7 @@ Owner reports slow startup, poor Midnight Circuit preview and race animation, an
 ## UI-TEST-02 · Owner scope
 
 Owner requested faster loading, better Midnight Circuit graphics and animation in the preview and race, and a redesigned pause screen. TEST preview only. Keep existing controls, routes, saves and rider assets. No phase advancement.
+
+## UI-TEST-03-QA · Owner scope
+
+Owner explicitly wants Auto turn OFF by default and strong blue exhaust boost, published to GitHub test and the TEST site.

@@ -1,5 +1,7 @@
 # Roadmap and gates
 
+**UI-TEST-03-QA** · Recorded the [steering and boost baseline](qa/full-ui-v3-2/CONTROLS.md). Implement and verify manual steering by default, optional auto turn and stronger blue boost for TEST.
+
 **UI-TEST-02** · Implemented the [startup, Midnight Circuit, race motion and pause changes](qa/full-ui-v3-2/FLOW.md). All 17 scoped test groups passed in three consecutive runs. Check the remote receipt, then wait for owner feedback before further changes.
 
 **UI-TEST-02-QA** · Recorded the [four-screen baseline and flow checks](qa/full-ui-v3-2/FLOW.md). Verify the revised TEST-only candidate, publish to test, verify website and Android CI and wait for owner feedback.
