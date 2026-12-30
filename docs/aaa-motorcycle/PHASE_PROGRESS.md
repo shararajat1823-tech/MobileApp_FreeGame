@@ -5,7 +5,7 @@
 | 000 | Project memory and recovery | Implemented | PASS for the [document and recovery checks](qa/PHASE_000.md) | Historical setup. V3 recognizes this preparation milestone. |
 | 00 | Technical audit and cross-platform engine evaluation | Implemented | PASS for the [audit deliverables](qa/PHASE_00.md). Product failures remain open in the [register](KNOWN_DEFECTS.md). | **Accepted by the owner on 29 December 2026 as a technical audit only.** [00-R1](TECHNICAL_DECISIONS.md) registered at 00-G. |
 | 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | Complete | [01-E](qa/phase-01/REPORT.md) and both CI runs verified | Owner accepted the baseline only on 29 December 2026. |
-| 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | Zero-failure gate registered. Browser comparison in progress. | [02-J](qa/phase-02/CLOSURE.md#regression-remediation) | Complete the matched original browser comparison and diagnose Q, V and T. |
+| 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | Original browser suites failed on both revisions. Timing error isolated. | [02-K](qa/phase-02/CLOSURE.md#regression-remediation) | Correct the QA-01-T test timing and verify negative controls. |
 | 03–80 | [Super Master v3.0](super-master-v3/README.md) | Not started | UNTESTED | Each requires separate owner authorization. |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 

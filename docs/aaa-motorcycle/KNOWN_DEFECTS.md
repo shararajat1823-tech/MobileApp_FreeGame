@@ -224,3 +224,7 @@ Reproduce on the unmodified game tree at 1ac4aa46c2d2913a8547087a9f650c120febb91
 - M-01 · High · FAIL. Mirrored front impact-right tick 148 placed right calf vertex 9087 256.01 mm below asphalt. Sharp tick 94 showed 64.31 mm right toe intrusion with no crash. Proposed maximum flag 10 mm. Check full skin coverage in both cases at retest.
 - M-02 · High · FAIL. All 30 digits static. Drive showed rider and bike edge intersections in all ten scans. Left foot changed 2.894 rad at front-left impact tick 120. Check grip geometry, abrupt transitions and candidate support drift with authored contact labels. Do not infer physical load from this screening test.
 - V-01, QA-01 and L-01 remain open. File navigation policy, unavailable physical devices, lack of valid isolated GPU timers and software-rendering failure limit performance and platform conclusions. The separate browser bridge check does not resolve native transport.
+
+## 02-K · Regression investigation
+
+[Matched comparison and timings](qa/phase-02/CLOSURE.md#regression-remediation) supplement the unchanged 75-ID matrix. QA-01-Q and QA-01-V reproduced on both original revisions. QA-01-T has a verified test timing fault. All three remain open during retesting. Keep QA-01-F and QA-01-Z and all future-phase assignments.

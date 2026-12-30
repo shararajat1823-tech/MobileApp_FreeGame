@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-K · Phase 02 regression remediation
+
+Q and V matched the accepted baseline failures. Observed excess active time before Pause. Lint, types, shared and diagnostic checks passed. File launch blocked. Parent 8e9d3ee5d7c02c564e54e73f5c9770f5f67c07b8. Correct the QA-01-T test timing and verify negative controls. [QA](qa/phase-02/CLOSURE.md#regression-remediation).
+
 ## 2026-12-30 · 02-J · Phase 02 regression remediation
 
 Verified 02-I, cff669f, Android CI and V3. The owner authorized Phase 02 regression remediation only. Preserve all 75 IDs and assignments. Parent cff669f4c2275e620dec710600646ff0acbaf08f. Complete the matched original browser comparison and diagnose Q, V and T. [QA](qa/phase-02/CLOSURE.md#regression-remediation).
