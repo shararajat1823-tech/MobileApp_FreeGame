@@ -46,6 +46,90 @@
     "public/race.png": "a57784091a9828aac718b34953a3de5f8e00b0b0f5b7d48d8d0c444f830a7f12",
     "public/quay-ride.png": "74d23bad2e758f58b4863a096c8fea6670b54709e38cdf15b99071d94e0914f1"
   },
-  "cycles": [],
-  "consecutiveLocal": 0
+  "cycles": [
+    {
+      "cycle": 1,
+      "tests": [
+        {
+          "test": "file",
+          "exit": 0,
+          "seconds": 17.2,
+          "logSHA256": "220a5709aa4e38970d5882be739c8fd1b2ab55454c63127c5906b5a6bc40c7dd"
+        },
+        {
+          "test": "preview",
+          "exit": 0,
+          "seconds": 35.7,
+          "logSHA256": "0619d82cf3528c98441d077975569d48fbd7bc28f39535260bceafa983d6c71e"
+        },
+        {
+          "test": "lint",
+          "exit": 0,
+          "seconds": 1.9,
+          "logSHA256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+        },
+        {
+          "test": "types",
+          "exit": 0,
+          "seconds": 1.7,
+          "logSHA256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+        },
+        {
+          "test": "unit",
+          "exit": 0,
+          "seconds": 0.3,
+          "logSHA256": "9854644b9906e463e64274616a865f698317f00e4ed53e0c1db453064f34c411"
+        },
+        {
+          "test": "web",
+          "exit": 0,
+          "seconds": 4,
+          "logSHA256": "1be4aa7c1523b522a4c81e5cc1c0eb1f515bffdaa8dc6babf64ac153208443b7"
+        },
+        {
+          "test": "game",
+          "exit": 0,
+          "seconds": 132.1,
+          "logSHA256": "e5d1fd42aa05c3f2645f6d68465568960e551a55dbc1760c96c372c251459300"
+        },
+        {
+          "test": "pwa",
+          "exit": 0,
+          "seconds": 91.8,
+          "logSHA256": "7837cf20a436a15500eafa49751f0d127544cb1640f31af43321da302f9b2237"
+        },
+        {
+          "test": "studio",
+          "exit": 0,
+          "seconds": 26.9,
+          "logSHA256": "ec4762c855073d525dfefa15126b4451fb40817a671ae0207b95fc9d4228a49e"
+        },
+        {
+          "test": "quay",
+          "exit": 0,
+          "seconds": 56.7,
+          "logSHA256": "43879aa9ec8274f3c48b6b3c8f161e467c17dd0985723280b3c38061a33168ac"
+        },
+        {
+          "test": "ride",
+          "exit": 0,
+          "seconds": 54.2,
+          "logSHA256": "271de2c6a6140ae2680e2f8022cf17212a04d5cbde66273df990f58369a1cafc"
+        },
+        {
+          "test": "handling",
+          "exit": 0,
+          "seconds": 34.7,
+          "logSHA256": "f408eda0e30aabbf3c17efe46205919c4594f527eef80b1f3f86a676313c529b"
+        },
+        {
+          "test": "room",
+          "exit": 0,
+          "seconds": 58.6,
+          "logSHA256": "84527d84f707de1298b4a4016b62bb3c83899f69ee465593342d51aac0768da3"
+        }
+      ]
+    }
+  ],
+  "consecutiveLocal": 1
 }

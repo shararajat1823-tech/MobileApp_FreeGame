@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-O5 · S07 Vela · 30 December 2026
+
+Lance on TEST e6d2f8a. 1 complete local cycle passed. R10 verified. All open 07-N findings remain. Base 7d60d4ab376158f5259ce8d697d35bed9315a7c3. Continue the same TEST release through three complete local cycles.
+
 ## 07-O4 · S07 Vela · 30 December 2026
 
 Public TEST e6d2f8a serves the exact Lance asset. Ride, studio, Android TEST CI and independent recovery passed. Production unchanged. Physical devices unavailable. Base e6d2f8ae993468a89d7aae9f3d8264200ba462cb. Complete and record three local regression cycles on the same release.
