@@ -81,3 +81,7 @@ H26 reduced peak skinned penetration to 6.362 mm with 30 moving digit joints and
 ## 07-P8 · Scoped contact work
 
 H28 resolves transient glove entry and reduces cuff stretch. The deployable game remains at 07-O. Three runs are required on this new candidate. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
+
+## 07-P9 · Scoped contact work
+
+H32 plants both palms during the prone rise. The release stays on hold for same-build regressions, verified source export and visual review. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.

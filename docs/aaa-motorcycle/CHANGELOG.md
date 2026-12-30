@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P9 · Rider contact and articulation
+
+H32 plants both palms during the prone rise. The release stays on hold for same-build regressions, verified source export and visual review. Remote base 6eba9eefec9db0b423c367d89e55c401079bdee0. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P8 · Rider contact and articulation
 
 H28 resolves transient glove entry and reduces cuff stretch. The deployable game remains at 07-O. Three runs are required on this new candidate. Remote base 1b1df7fbbfeae770fbce6746344f2351fd6fd222. [Details](qa/phase-07/RIDER.md).

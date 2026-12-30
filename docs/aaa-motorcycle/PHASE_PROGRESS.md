@@ -7,7 +7,7 @@
 | 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | Complete | [01-E](qa/phase-01/REPORT.md) and both CI runs verified | Owner accepted the baseline only on 29 December 2026. |
 | 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested. | [02-R](qa/phase-02/CLOSURE.md) | Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. |
 | 03–06 | [Roadmap](super-master-v3/README.md) | Deferred | UNTESTED | No acceptance granted |
-| 07 | [Rider contact repair](qa/phase-07/RIDER.md) | 07-P8 · NOT READY | H28 resolves transient glove entry and reduces cuff stretch. The deployable game remains at 07-O. Three runs are required on this new candidate. | Repeat the complete local suite three times on H28, compare the final matched captures and check GitHub recovery. Recover original approved source for R01. |
+| 07 | [Rider contact repair](qa/phase-07/RIDER.md) | 07-P9 · NOT READY | H32 plants both palms during the prone rise. The release stays on hold for same-build regressions, verified source export and visual review. | Verify the H32 footage, CPU and frame times. Complete the E/F/G regression sequence and independent checkout. Resolve outstanding source and voice blockers. |
 | 08–80 | [Roadmap](super-master-v3/README.md) | Not started | UNTESTED | Separate authorization required |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 

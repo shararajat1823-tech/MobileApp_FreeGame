@@ -1,5 +1,5 @@
 {
- "key": "H15 preflight. A H20. B H24. C H26. D onwards H28. Each cycle is one fresh process per listed command. Log hashes are for the original local output. OUT and RUNNER are portable directory aliases. Commands are not extra acceptance groups.",
+ "key": "H15 preflight. A H20. B H24. C H26. D H28. E onwards H32. Each cycle is one fresh process per listed command. Log hashes are for the original local output. OUT and RUNNER are portable directory aliases. Commands are not extra acceptance groups.",
  "runs": {
   "run1": {
    "hash": "1aa69dcc8f0cc405210c9c5047cea6e9e8033ef05e6c08c912f023779cc11179",
@@ -705,6 +705,51 @@
     "Ravi → listener 1 energy while talking 0.4158 after release 0.0177",
     "Mia → listener 0 energy while talking 0.4080 after release 0.0082",
     "Mia → listener 1 energy while talking 0.4080 after release 0.0082"
+   ]
+  }
+ ],
+ "voicePairs": [
+  {
+   "web": "e9296f2",
+   "exit": 0,
+   "sha256": "d9ed3bad1ff150e800fe49335e7eea1d3cd82105ee3c365918a729dfc739c95d",
+   "energies": [
+    "Asha → listener 0 energy while talking 0.4041 after release 0.0247",
+    "Asha → listener 1 energy while talking 0.4021 after release 0.0322",
+    "Ravi → listener 0 energy while talking 0.4014 after release 0.0037",
+    "Ravi → listener 1 energy while talking 0.4117 after release 0.0141",
+    "Mia → listener 0 energy while talking 0.4199 after release 0.0082",
+    "Mia → listener 1 energy while talking 0.4199 after release 0.0082"
+   ]
+  },
+  {
+   "web": "H28",
+   "exit": 0,
+   "sha256": "b6e96f2fb49dbf9deaaa5ce46a82f006a2bb55406be94b8cd5c697f99c8617ed",
+   "energies": [
+    "Asha → listener 0 energy while talking 0.4056 after release 0.0216",
+    "Asha → listener 1 energy while talking 0.3974 after release 0.0338",
+    "Ravi → listener 0 energy while talking 0.4118 after release 0.0149",
+    "Ravi → listener 1 energy while talking 0.4224 after release 0.0139",
+    "Mia → listener 0 energy while talking 0.4151 after release 0.0122",
+    "Mia → listener 1 energy while talking 0.4298 after release 0.0088"
+   ]
+  },
+  {
+   "web": "e9296f2",
+   "exit": 1,
+   "sha256": "cbfe15af917bff439f1bb48b2bb0424f58cc8674725d1e64338870d26d464df7",
+   "energies": [
+    "Asha → listener 0 energy while talking 0.3894 after release 0.0327",
+    "Asha → listener 1 energy while talking 0.3972 after release 0.0411"
+   ]
+  },
+  {
+   "web": "H28",
+   "exit": 1,
+   "sha256": "e43fa6caca4381173951488a2b49939aa7414dd7c098b376fe6dda3ac05e93d6",
+   "energies": [
+    "Asha → listener 0 energy while talking 0.3803 after release 0.0495"
    ]
   }
  ]

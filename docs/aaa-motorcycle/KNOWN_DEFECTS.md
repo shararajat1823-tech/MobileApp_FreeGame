@@ -395,3 +395,7 @@ H26 reduced peak skinned penetration to 6.362 mm with 30 moving digit joints and
 ## 07-P8 · Rider recheck
 
 H28 resolves transient glove entry and reduces cuff stretch. The deployable game remains at 07-O. Three runs are required on this new candidate. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.
+
+## 07-P9 · Rider recheck
+
+H32 plants both palms during the prone rise. The release stays on hold for same-build regressions, verified source export and visual review. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.
