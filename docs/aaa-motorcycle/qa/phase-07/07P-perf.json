@@ -1,0 +1,1126 @@
+{
+ "arms": "before = e9296f2, after = superseded H26, h28 = superseded H28, h32 = selected H32",
+ "units": "60 s after 5 s warm-up. Single run per arm. Milliseconds except frames, counts, FPS and heap in bytes. CPU aggregate microseconds per wrapped call from a separate replay, with nested calls and instrumentation overhead. Not additive.",
+ "data": {
+  "before": {
+   "frame": {
+    "id": "V",
+    "seconds": 60,
+    "meta": {
+     "vela": true,
+     "tris": 94230,
+     "meshes": 30,
+     "firstDrawMs": 1054.9000000059605,
+     "readyMs": 1100.800000011921,
+     "assets": [
+      [
+       "http://game.test/vx-vela.js?v=3dd5ddbf0565",
+       87,
+       74.5,
+       1146222
+      ]
+     ],
+     "dev": {
+      "version": "160",
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "viewport": [
+       1280,
+       720
+      ],
+      "dpr": 1,
+      "css": [
+       1280,
+       720
+      ],
+      "buffer": [
+       1792,
+       1007
+      ],
+      "quality": 1,
+      "film": true,
+      "track": "Skyline GP",
+      "lengthM": 1897.9264843943592,
+      "preset": 0,
+      "tier": 2,
+      "anisotropy": 8,
+      "maxAnisotropy": 16,
+      "racers": 4,
+      "seeds": [
+       3275,
+       3316,
+       3357,
+       3398
+      ],
+      "context": {
+       "alpha": true,
+       "antialias": true,
+       "depth": true,
+       "desynchronized": false,
+       "failIfMajorPerformanceCaveat": false,
+       "powerPreference": "high-performance",
+       "premultipliedAlpha": true,
+       "preserveDrawingBuffer": false,
+       "stencil": true,
+       "xrCompatible": false
+      }
+     },
+     "chrome": "159.0.8154.113"
+    },
+    "cold": {
+     "firstDrawMs": 1054.9000000059605,
+     "readyMs": 1691.300000011921,
+     "heapBytes": 45832725,
+     "gpuTimer": true
+    },
+    "events": [
+     {
+      "ms": -9.70000001192102,
+      "state": "race",
+      "sim": 0.22499999999999998,
+      "gates": 0,
+      "falls": 0
+     }
+    ],
+    "stats": {
+     "interval": {
+      "min": 16.5,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 16.80000000000291
+     },
+     "physics": {
+      "min": 0,
+      "median": 0.1,
+      "p95": 0.2,
+      "p99": 0.3,
+      "max": 0.5
+     },
+     "submit": {
+      "min": 0.3999999761581421,
+      "median": 0.9,
+      "p95": 1.7,
+      "p99": 2,
+      "max": 2.4000000059604645
+     },
+     "calls": {
+      "min": 71,
+      "median": 91,
+      "p95": 132,
+      "p99": 139,
+      "max": 166
+     },
+     "triangles": {
+      "min": 291956,
+      "median": 292652,
+      "p95": 378128,
+      "p99": 395559,
+      "max": 438067
+     },
+     "geometries": {
+      "min": 121,
+      "median": 121,
+      "p95": 121,
+      "p99": 121,
+      "max": 121
+     },
+     "textures": {
+      "min": 49,
+      "median": 49,
+      "p95": 49,
+      "p99": 49,
+      "max": 49
+     },
+     "width": {
+      "min": 1792,
+      "median": 1792,
+      "p95": 1792,
+      "p99": 1792,
+      "max": 1792
+     },
+     "height": {
+      "min": 1007,
+      "median": 1007,
+      "p95": 1007,
+      "p99": 1007,
+      "max": 1007
+     },
+     "quality": {
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "p99": 1,
+      "max": 1
+     },
+     "heap": {
+      "min": 37761359,
+      "median": 46659650,
+      "p95": 60631829,
+      "p99": 66065774,
+      "max": 67524522
+     }
+    },
+    "input": [
+     [
+      14.900000005960464,
+      15.900000005960464
+     ],
+     [
+      12.699999988079071,
+      13.699999988079071
+     ],
+     [
+      8.5,
+      9.400000005960464
+     ],
+     [
+      4.100000023841858,
+      5.200000017881393
+     ],
+     [
+      3.100000023841858,
+      4.300000011920929
+     ],
+     [
+      14.199999988079071,
+      15.400000005960464
+     ],
+     [
+      14,
+      15.5
+     ],
+     [
+      9.5,
+      11.100000023841858
+     ],
+     [
+      6.5,
+      7.9000000059604645
+     ],
+     [
+      4.699999988079071,
+      6.4000000059604645
+     ]
+    ],
+    "frames": 3600,
+    "fps": 60.00240009600384,
+    "race": 3600,
+    "missed": 2224,
+    "first": 60.00240009600383,
+    "last": 60.002400096003846,
+    "gpu": {
+     "min": 2.779375,
+     "median": 6.581,
+     "p95": 11.53,
+     "p99": 12.138,
+     "max": 12.822708
+    }
+   },
+   "cpu": {
+    "chrome": "159.0.8154.113",
+    "groups": {
+     "drive": 480,
+     "sharp": 312,
+     "impact-left": 1406,
+     "impact-right": 1406,
+     "wall-right": 901,
+     "wall-left": 901,
+     "rear": 1405,
+     "lateral": 975
+    },
+    "summary": {
+     "contactPair": {
+      "n": 140148,
+      "ms": 15.199999690055847,
+      "meanMicroseconds": 0.10845677205565436
+     },
+     "tick": {
+      "n": 23358,
+      "ms": 139.60000017285347,
+      "meanMicroseconds": 5.9765390946508035
+     },
+     "player.pose": {
+      "n": 5937,
+      "ms": 27.699999809265137,
+      "meanMicroseconds": 4.6656560231202855
+     },
+     "other.pose": {
+      "n": 54708,
+      "ms": 243.79999977350235,
+      "meanMicroseconds": 4.45638663035575
+     },
+     "player.recover": {
+      "n": 14235,
+      "ms": 78.1000000834465,
+      "meanMicroseconds": 5.4864769991883735
+     },
+     "other.recover": {
+      "n": 9228,
+      "ms": 46.50000023841858,
+      "meanMicroseconds": 5.039011729347483
+     },
+     "bodyStep": {
+      "n": 5154,
+      "ms": 11.099999964237213,
+      "meanMicroseconds": 2.1536670477759436
+     },
+     "other.mountBike": {
+      "n": 2136,
+      "ms": 10.799999952316284,
+      "meanMicroseconds": 5.056179752957062
+     },
+     "player.mountBike": {
+      "n": 3204,
+      "ms": 14.500000029802322,
+      "meanMicroseconds": 4.5255930180406745
+     }
+    }
+   },
+   "digests": {
+    "V-data.json": "29e52c82caff939a63bc6530c01c9ddebc4e25297e8958d801b27a94dd46a73c",
+    "cpu.json": "4c047d6b5f4aad0fe5c9e29dfbe08d8e3cf570fcb02a3d8d75257078624e703b"
+   }
+  },
+  "after": {
+   "frame": {
+    "id": "V",
+    "seconds": 60,
+    "meta": {
+     "vela": true,
+     "tris": 94230,
+     "meshes": 30,
+     "firstDrawMs": 1044.4000000059605,
+     "readyMs": 1091.800000011921,
+     "assets": [
+      [
+       "http://game.test/vx-vela.js?v=3dd5ddbf0565",
+       99.2000000178814,
+       86.69999998807907,
+       1146222
+      ]
+     ],
+     "dev": {
+      "version": "160",
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "viewport": [
+       1280,
+       720
+      ],
+      "dpr": 1,
+      "css": [
+       1280,
+       720
+      ],
+      "buffer": [
+       1792,
+       1007
+      ],
+      "quality": 1,
+      "film": true,
+      "track": "Skyline GP",
+      "lengthM": 1897.9264843943592,
+      "preset": 0,
+      "tier": 2,
+      "anisotropy": 8,
+      "maxAnisotropy": 16,
+      "racers": 4,
+      "seeds": [
+       3275,
+       3316,
+       3357,
+       3398
+      ],
+      "context": {
+       "alpha": true,
+       "antialias": true,
+       "depth": true,
+       "desynchronized": false,
+       "failIfMajorPerformanceCaveat": false,
+       "powerPreference": "high-performance",
+       "premultipliedAlpha": true,
+       "preserveDrawingBuffer": false,
+       "stencil": true,
+       "xrCompatible": false
+      }
+     },
+     "chrome": "159.0.8154.113"
+    },
+    "cold": {
+     "firstDrawMs": 1044.4000000059605,
+     "readyMs": 1391.800000011921,
+     "heapBytes": 46142948,
+     "gpuTimer": true
+    },
+    "events": [
+     {
+      "ms": -11.800000011920929,
+      "state": "race",
+      "sim": 0.22499999999999998,
+      "gates": 0,
+      "falls": 0
+     }
+    ],
+    "stats": {
+     "interval": {
+      "min": 16.5,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 16.80000000000291
+     },
+     "physics": {
+      "min": 0,
+      "median": 0.1,
+      "p95": 0.2,
+      "p99": 0.3,
+      "max": 0.5
+     },
+     "submit": {
+      "min": 0.30000001192092896,
+      "median": 1.1,
+      "p95": 1.7,
+      "p99": 2,
+      "max": 2.4000000059604645
+     },
+     "calls": {
+      "min": 71,
+      "median": 91,
+      "p95": 132,
+      "p99": 139,
+      "max": 164
+     },
+     "triangles": {
+      "min": 291948,
+      "median": 292636,
+      "p95": 378120,
+      "p99": 396013,
+      "max": 431584
+     },
+     "geometries": {
+      "min": 122,
+      "median": 122,
+      "p95": 122,
+      "p99": 122,
+      "max": 122
+     },
+     "textures": {
+      "min": 49,
+      "median": 49,
+      "p95": 49,
+      "p99": 49,
+      "max": 49
+     },
+     "width": {
+      "min": 1792,
+      "median": 1792,
+      "p95": 1792,
+      "p99": 1792,
+      "max": 1792
+     },
+     "height": {
+      "min": 1007,
+      "median": 1007,
+      "p95": 1007,
+      "p99": 1007,
+      "max": 1007
+     },
+     "quality": {
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "p99": 1,
+      "max": 1
+     },
+     "heap": {
+      "min": 40771472,
+      "median": 52588130,
+      "p95": 67756162,
+      "p99": 69431459,
+      "max": 70544507
+     }
+    },
+    "input": [
+     [
+      13.599999994039536,
+      14.699999988079071
+     ],
+     [
+      12.200000017881393,
+      13.300000011920929
+     ],
+     [
+      8.599999994039536,
+      9.700000017881393
+     ],
+     [
+      5.0999999940395355,
+      6.299999982118607
+     ],
+     [
+      2.600000023841858,
+      3.7000000178813934
+     ],
+     [
+      13.300000011920929,
+      14.599999994039536
+     ],
+     [
+      12.900000005960464,
+      14.400000005960464
+     ],
+     [
+      10.700000017881393,
+      12
+     ],
+     [
+      6.700000017881393,
+      8.099999994039536
+     ],
+     [
+      4.5,
+      5.799999982118607
+     ]
+    ],
+    "frames": 3600,
+    "fps": 60.00240009600383,
+    "race": 3600,
+    "missed": 2220,
+    "first": 60.00240009600383,
+    "last": 60.00240009600383,
+    "gpu": {
+     "min": 2.974291,
+     "median": 4.92,
+     "p95": 8.088,
+     "p99": 8.845,
+     "max": 9.489249
+    }
+   },
+   "cpu": {
+    "chrome": "159.0.8154.113",
+    "groups": {
+     "drive": 480,
+     "sharp": 312,
+     "impact-left": 1406,
+     "impact-right": 1406,
+     "wall-right": 901,
+     "wall-left": 901,
+     "rear": 1405,
+     "lateral": 975
+    },
+    "summary": {
+     "contactPair": {
+      "n": 140148,
+      "ms": 15.600000083446503,
+      "meanMicroseconds": 0.11131090050123087
+     },
+     "tick": {
+      "n": 23358,
+      "ms": 137.19999945163727,
+      "meanMicroseconds": 5.873790540784197
+     },
+     "player.pose": {
+      "n": 5937,
+      "ms": 68.49999967217445,
+      "meanMicroseconds": 11.53781365541089
+     },
+     "other.pose": {
+      "n": 54708,
+      "ms": 254.5000004172325,
+      "meanMicroseconds": 4.651970468985021
+     },
+     "player.recover": {
+      "n": 14235,
+      "ms": 171.39999988675117,
+      "meanMicroseconds": 12.040744635528709
+     },
+     "other.recover": {
+      "n": 9228,
+      "ms": 47.70000013709068,
+      "meanMicroseconds": 5.169050730070512
+     },
+     "bodyStep": {
+      "n": 5154,
+      "ms": 10.899999737739563,
+      "meanMicroseconds": 2.1148621920332875
+     },
+     "other.mountBike": {
+      "n": 2136,
+      "ms": 10.90000006556511,
+      "meanMicroseconds": 5.102996285376924
+     },
+     "player.mountBike": {
+      "n": 3204,
+      "ms": 37.199999928474426,
+      "meanMicroseconds": 11.610486869061932
+     }
+    }
+   },
+   "digests": {
+    "V-data.json": "caa5213e5ea10a27a32a8b0f6d4fa2aa15b4c32c358f8523fc23fb2e9e7931fa",
+    "cpu.json": "c4bb0434084477a26dfef8210b5f5828a0daeaea034f1d8bc04f0f9598149389"
+   }
+  },
+  "h28": {
+   "frame": {
+    "id": "V",
+    "seconds": 60,
+    "meta": {
+     "vela": true,
+     "tris": 94230,
+     "meshes": 30,
+     "firstDrawMs": 1031,
+     "readyMs": 1077.0999999940395,
+     "assets": [
+      [
+       "http://game.test/vx-vela.js?v=3dd5ddbf0565",
+       86,
+       81.30000001192093,
+       1146222
+      ]
+     ],
+     "dev": {
+      "version": "160",
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "viewport": [
+       1280,
+       720
+      ],
+      "dpr": 1,
+      "css": [
+       1280,
+       720
+      ],
+      "buffer": [
+       1792,
+       1007
+      ],
+      "quality": 1,
+      "film": true,
+      "track": "Skyline GP",
+      "lengthM": 1897.9264843943592,
+      "preset": 0,
+      "tier": 2,
+      "anisotropy": 8,
+      "maxAnisotropy": 16,
+      "racers": 4,
+      "seeds": [
+       3275,
+       3316,
+       3357,
+       3398
+      ],
+      "context": {
+       "alpha": true,
+       "antialias": true,
+       "depth": true,
+       "desynchronized": false,
+       "failIfMajorPerformanceCaveat": false,
+       "powerPreference": "high-performance",
+       "premultipliedAlpha": true,
+       "preserveDrawingBuffer": false,
+       "stencil": true,
+       "xrCompatible": false
+      }
+     },
+     "chrome": "159.0.8154.113"
+    },
+    "cold": {
+     "firstDrawMs": 1031,
+     "readyMs": 1379.5999999940395,
+     "heapBytes": 45754362,
+     "gpuTimer": true
+    },
+    "events": [
+     {
+      "ms": -15.799999994039581,
+      "state": "race",
+      "sim": 0.22499999999999998,
+      "gates": 0,
+      "falls": 0
+     }
+    ],
+    "stats": {
+     "interval": {
+      "min": 16.5,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 16.80000000000291
+     },
+     "physics": {
+      "min": 0,
+      "median": 0.1,
+      "p95": 0.2,
+      "p99": 0.3,
+      "max": 0.4000000059604645
+     },
+     "submit": {
+      "min": 0.3999999761581421,
+      "median": 1.3,
+      "p95": 2.2,
+      "p99": 2.4,
+      "max": 2.800000011920929
+     },
+     "calls": {
+      "min": 71,
+      "median": 91,
+      "p95": 131,
+      "p99": 139,
+      "max": 164
+     },
+     "triangles": {
+      "min": 291956,
+      "median": 292586,
+      "p95": 378040,
+      "p99": 378268,
+      "max": 431580
+     },
+     "geometries": {
+      "min": 122,
+      "median": 122,
+      "p95": 122,
+      "p99": 122,
+      "max": 122
+     },
+     "textures": {
+      "min": 49,
+      "median": 49,
+      "p95": 49,
+      "p99": 49,
+      "max": 49
+     },
+     "width": {
+      "min": 1792,
+      "median": 1792,
+      "p95": 1792,
+      "p99": 1792,
+      "max": 1792
+     },
+     "height": {
+      "min": 1007,
+      "median": 1007,
+      "p95": 1007,
+      "p99": 1007,
+      "max": 1007
+     },
+     "quality": {
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "p99": 1,
+      "max": 1
+     },
+     "heap": {
+      "min": 40429209,
+      "median": 53996013,
+      "p95": 67513998,
+      "p99": 69046265,
+      "max": 70124093
+     }
+    },
+    "input": [
+     [
+      13.5,
+      14.599999994039536
+     ],
+     [
+      11.800000011920929,
+      12.900000005960464
+     ],
+     [
+      8.900000005960464,
+      9.799999982118607
+     ],
+     [
+      5.5,
+      6.4000000059604645
+     ],
+     [
+      2.800000011920929,
+      3.800000011920929
+     ],
+     [
+      14.400000005960464,
+      15.599999994039536
+     ],
+     [
+      14.100000023841858,
+      15.100000023841858
+     ],
+     [
+      10.300000011920929,
+      11.599999994039536
+     ],
+     [
+      7.5999999940395355,
+      9.099999994039536
+     ],
+     [
+      4.300000011920929,
+      5.5
+     ]
+    ],
+    "frames": 3600,
+    "fps": 60.00240009600383,
+    "race": 3600,
+    "missed": 2200,
+    "first": 60.00240009600383,
+    "last": 60.00240009600383,
+    "gpu": {
+     "min": 2.77275,
+     "median": 4.882,
+     "p95": 7.551,
+     "p99": 8.337,
+     "max": 10.802
+    }
+   },
+   "cpu": {
+    "chrome": "159.0.8154.113",
+    "groups": {
+     "drive": 480,
+     "sharp": 312,
+     "impact-left": 1406,
+     "impact-right": 1406,
+     "wall-right": 901,
+     "wall-left": 901,
+     "rear": 1405,
+     "lateral": 975
+    },
+    "summary": {
+     "contactPair": {
+      "n": 140148,
+      "ms": 16.900000363588333,
+      "meanMicroseconds": 0.1205868108256153
+     },
+     "tick": {
+      "n": 23358,
+      "ms": 141.29999995231628,
+      "meanMicroseconds": 6.049319288993762
+     },
+     "player.pose": {
+      "n": 5937,
+      "ms": 64.799999833107,
+      "meanMicroseconds": 10.914603306907022
+     },
+     "other.pose": {
+      "n": 54708,
+      "ms": 257.4000003039837,
+      "meanMicroseconds": 4.704979167653427
+     },
+     "player.recover": {
+      "n": 14235,
+      "ms": 159.20000025629997,
+      "meanMicroseconds": 11.183702160611167
+     },
+     "other.recover": {
+      "n": 9228,
+      "ms": 48.19999960064888,
+      "meanMicroseconds": 5.223233593481673
+     },
+     "bodyStep": {
+      "n": 5154,
+      "ms": 10.5,
+      "meanMicroseconds": 2.0372526193247964
+     },
+     "other.mountBike": {
+      "n": 2136,
+      "ms": 12.199999868869781,
+      "meanMicroseconds": 5.711610425500834
+     },
+     "player.mountBike": {
+      "n": 3204,
+      "ms": 34.10000020265579,
+      "meanMicroseconds": 10.642946380354491
+     }
+    }
+   },
+   "digests": {
+    "V-data.json": "2088f3c33243b1c757ad80ac2549f046c0f7d4b00d6d3874341859ed887b5484",
+    "cpu.json": "ab97ce5916eb02de7ff979b1acabd931aea3fbf8960d671e7329f454a2a9922b"
+   }
+  },
+  "h32": {
+   "frame": {
+    "id": "V",
+    "seconds": 60,
+    "meta": {
+     "vela": true,
+     "tris": 94230,
+     "meshes": 30,
+     "firstDrawMs": 1035.199999988079,
+     "readyMs": 1080.800000011921,
+     "assets": [
+      [
+       "http://game.test/vx-vela.js?v=3dd5ddbf0565",
+       86.69999998807907,
+       81.60000002384186,
+       1146222
+      ]
+     ],
+     "dev": {
+      "version": "160",
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "viewport": [
+       1280,
+       720
+      ],
+      "dpr": 1,
+      "css": [
+       1280,
+       720
+      ],
+      "buffer": [
+       1792,
+       1007
+      ],
+      "quality": 1,
+      "film": true,
+      "track": "Skyline GP",
+      "lengthM": 1897.9264843943592,
+      "preset": 0,
+      "tier": 2,
+      "anisotropy": 8,
+      "maxAnisotropy": 16,
+      "racers": 4,
+      "seeds": [
+       3275,
+       3316,
+       3357,
+       3398
+      ],
+      "context": {
+       "alpha": true,
+       "antialias": true,
+       "depth": true,
+       "desynchronized": false,
+       "failIfMajorPerformanceCaveat": false,
+       "powerPreference": "high-performance",
+       "premultipliedAlpha": true,
+       "preserveDrawingBuffer": false,
+       "stencil": true,
+       "xrCompatible": false
+      }
+     },
+     "chrome": "159.0.8154.113"
+    },
+    "cold": {
+     "firstDrawMs": 1035.199999988079,
+     "readyMs": 1379.800000011921,
+     "heapBytes": 46355987,
+     "gpuTimer": true
+    },
+    "events": [
+     {
+      "ms": -2.800000011920929,
+      "state": "race",
+      "sim": 0.22499999999999998,
+      "gates": 0,
+      "falls": 0
+     }
+    ],
+    "stats": {
+     "interval": {
+      "min": 16.5,
+      "median": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 16.80000000000291
+     },
+     "physics": {
+      "min": 0,
+      "median": 0.1,
+      "p95": 0.2,
+      "p99": 0.3,
+      "max": 0.6000000238418579
+     },
+     "submit": {
+      "min": 0.3999999761581421,
+      "median": 1,
+      "p95": 1.7,
+      "p99": 2,
+      "max": 2.699999988079071
+     },
+     "calls": {
+      "min": 71,
+      "median": 91,
+      "p95": 131,
+      "p99": 139,
+      "max": 164
+     },
+     "triangles": {
+      "min": 291952,
+      "median": 292592,
+      "p95": 378064,
+      "p99": 395561,
+      "max": 431584
+     },
+     "geometries": {
+      "min": 122,
+      "median": 122,
+      "p95": 122,
+      "p99": 122,
+      "max": 122
+     },
+     "textures": {
+      "min": 49,
+      "median": 49,
+      "p95": 49,
+      "p99": 49,
+      "max": 49
+     },
+     "width": {
+      "min": 1792,
+      "median": 1792,
+      "p95": 1792,
+      "p99": 1792,
+      "max": 1792
+     },
+     "height": {
+      "min": 1007,
+      "median": 1007,
+      "p95": 1007,
+      "p99": 1007,
+      "max": 1007
+     },
+     "quality": {
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "p99": 1,
+      "max": 1
+     },
+     "heap": {
+      "min": 40599407,
+      "median": 53563442,
+      "p95": 67770306,
+      "p99": 69347660,
+      "max": 70476080
+     }
+    },
+    "input": [
+     [
+      14.200000017881393,
+      15.200000017881393
+     ],
+     [
+      12,
+      13.199999988079071
+     ],
+     [
+      8.5,
+      9.600000023841858
+     ],
+     [
+      5.0999999940395355,
+      6.300000011920929
+     ],
+     [
+      3.4000000059604645,
+      4.800000011920929
+     ],
+     [
+      13.699999988079071,
+      15
+     ],
+     [
+      13.900000005960464,
+      15.5
+     ],
+     [
+      9.900000005960464,
+      11.300000011920929
+     ],
+     [
+      6.4000000059604645,
+      8
+     ],
+     [
+      4.4000000059604645,
+      5.700000017881393
+     ]
+    ],
+    "frames": 3600,
+    "fps": 60.002500104171006,
+    "race": 3600,
+    "missed": 2236,
+    "first": 60.00240009600383,
+    "last": 60.00260011267156,
+    "gpu": {
+     "min": 3.106749,
+     "median": 4.622,
+     "p95": 6.918,
+     "p99": 8.294,
+     "max": 9.166624
+    }
+   },
+   "cpu": {
+    "chrome": "159.0.8154.113",
+    "groups": {
+     "drive": 480,
+     "sharp": 312,
+     "impact-left": 1406,
+     "impact-right": 1406,
+     "wall-right": 901,
+     "wall-left": 901,
+     "rear": 1405,
+     "lateral": 975
+    },
+    "summary": {
+     "contactPair": {
+      "n": 140148,
+      "ms": 15.399999797344208,
+      "meanMicroseconds": 0.10988383564049582
+     },
+     "tick": {
+      "n": 23358,
+      "ms": 140.8000001013279,
+      "meanMicroseconds": 6.02791335308365
+     },
+     "player.pose": {
+      "n": 5937,
+      "ms": 62.20000010728836,
+      "meanMicroseconds": 10.476671737794907
+     },
+     "other.pose": {
+      "n": 54708,
+      "ms": 252.4000004529953,
+      "meanMicroseconds": 4.613584858759145
+     },
+     "player.recover": {
+      "n": 14235,
+      "ms": 160.69999933242798,
+      "meanMicroseconds": 11.289076173686546
+     },
+     "other.recover": {
+      "n": 9228,
+      "ms": 52.29999953508377,
+      "meanMicroseconds": 5.667533543030317
+     },
+     "bodyStep": {
+      "n": 5154,
+      "ms": 9.40000006556511,
+      "meanMicroseconds": 1.8238261671643596
+     },
+     "other.mountBike": {
+      "n": 2136,
+      "ms": 10.100000023841858,
+      "meanMicroseconds": 4.728464430637574
+     },
+     "player.mountBike": {
+      "n": 3204,
+      "ms": 35.79999974370003,
+      "meanMicroseconds": 11.173533003651693
+     }
+    }
+   },
+   "digests": {
+    "V-data.json": "c70df4e94dfe289c7a4aed1c98916377d18c381c565ebb915cc9813b13f6d3a1",
+    "cpu.json": "8e28bce3f8a2d6ad665d7d30e19999d7e96114e1d88fd8b133a08dbee0d1713d"
+   }
+  }
+ }
+}

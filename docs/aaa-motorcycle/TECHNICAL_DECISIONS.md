@@ -85,3 +85,7 @@ H28 resolves transient glove entry and reduces cuff stretch. The deployable game
 ## 07-P9 · Scoped contact work
 
 H32 plants both palms during the prone rise. The release stays on hold for same-build regressions, verified source export and visual review. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
+
+## 07-P10 · Scoped contact work
+
+H32 recorded and timed on Apple M5. The 17 traces and 972 matched frames verify the repair locally. No TEST release. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.

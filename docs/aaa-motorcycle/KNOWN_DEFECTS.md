@@ -399,3 +399,7 @@ H28 resolves transient glove entry and reduces cuff stretch. The deployable game
 ## 07-P9 · Rider recheck
 
 H32 plants both palms during the prone rise. The release stays on hold for same-build regressions, verified source export and visual review. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.
+
+## 07-P10 · Rider recheck
+
+H32 recorded and timed on Apple M5. The 17 traces and 972 matched frames verify the repair locally. No TEST release. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.

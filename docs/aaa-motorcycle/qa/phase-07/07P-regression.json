@@ -665,6 +665,176 @@
    "failed": [
     "voice"
    ]
+  },
+  "cycleD": {
+   "hash": "663c77735f92c3e391f6abd6fd825ba93669bc5156e85157140d066a5efc56b7",
+   "asset": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52",
+   "node": "v24.24.0",
+   "playwright": "1.62.1",
+   "tests": [
+    {
+     "name": "build",
+     "command": "node tools/build-site.mjs web local-663c77735f92 OUT/stage web 663c77735f92",
+     "exit": 0,
+     "seconds": 0.095,
+     "sha256": "645aadb05a0d299702f6ff259bfb1f37a6b48fa9b66366a026b727df5dbff935"
+    },
+    {
+     "name": "voice",
+     "command": "node -r RUNNER/channel.cjs tests/web/voice-browser.test.cjs",
+     "exit": 1,
+     "seconds": 4.593,
+     "sha256": "12daf2ffda3ac016916a391dd453c0f40bf8bd74b8782e3c03943e4c09da6f6e"
+    },
+    {
+     "name": "file",
+     "command": "node tools/bike-audit/vela/file.test.cjs OUT/file",
+     "exit": 0,
+     "seconds": 1.842,
+     "sha256": "f42e3f083542f67bb528a0fa5d328969863284586779d290fc05248e729d1ad3"
+    },
+    {
+     "name": "offline",
+     "command": "node docs/aaa-motorcycle/qa/phase-01/offline.cjs OUT/offline",
+     "exit": 0,
+     "seconds": 8.145,
+     "sha256": "f9d35425e3c3f98e52b2f053023472f55270aac4381133cff80d45a299ed5ade"
+    },
+    {
+     "name": "preview",
+     "command": "node tools/bike-audit/vela/ride.test.cjs OUT/stage",
+     "exit": 0,
+     "seconds": 14.761,
+     "sha256": "7666d719b7550445265d80dc4349738e2e62c9b8d19171c3d365c3bf4c7a799c"
+    },
+    {
+     "name": "lint",
+     "command": "eslint web/arcade.js web/friends.js tests/web/arcade.test.cjs",
+     "exit": 0,
+     "seconds": 0.233,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "name": "typecheck",
+     "command": "tsc --noEmit --allowJs --checkJs --skipLibCheck --target es2022 --lib dom,dom.iterable,es2022 web/arcade.js",
+     "exit": 0,
+     "seconds": 0.253,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "name": "unit",
+     "command": "node --test tools/bike-audit/diagnostics/checks.test.cjs",
+     "exit": 0,
+     "seconds": 0.073,
+     "sha256": "dd63dfb1b575b23605c52de9a4d81a075836cb5aa5df12ae0641bd67e9716e68"
+    },
+    {
+     "name": "web",
+     "command": "node --test tests/web/arcade.test.cjs tests/web/pwa-contract.test.js tests/web/firebase-peer.test.mjs tests/web/voice-codec.test.mjs tests/web/arrow-engine.test.js tests/web/brick-engine.test.js tests/web/climb-engine.test.js tests/web/2048-goals.test.cjs",
+     "exit": 0,
+     "seconds": 1.915,
+     "sha256": "99d546930226a4cacd8db00026a4de86365bc14560ee7e66fa884eae41d99cef"
+    },
+    {
+     "name": "game",
+     "command": "node tests/web/gameplay-interactions.test.js",
+     "exit": 0,
+     "seconds": 81.224,
+     "sha256": "342f470586341527c974d1c2d4359263cab1e54416a7b4956f009e2737ee3b32"
+    },
+    {
+     "name": "pwa",
+     "command": "node tests/web/pwa-browser.test.js",
+     "exit": 0,
+     "seconds": 57.29,
+     "sha256": "a0fb697290dea421e26bfcd0757694d26bef77d09cc1061a475f3fb06b55d4ad"
+    },
+    {
+     "name": "studio",
+     "command": "node tests/web/velocity-inspection.test.cjs",
+     "exit": 0,
+     "seconds": 13.344,
+     "sha256": "5ebfac966e2a4a124a968e6e20665ff454e7675873773490d65b48bf2fad36af"
+    },
+    {
+     "name": "quay",
+     "command": "node tests/web/velocity-quay.test.cjs",
+     "exit": 0,
+     "seconds": 7.746,
+     "sha256": "ab97e22e6ad532ceb4b6dce03054567fe5322ab2d09b4ed7e48c218f562d32e2"
+    },
+    {
+     "name": "ride",
+     "command": "node tests/web/velocity-browser.test.cjs",
+     "exit": 0,
+     "seconds": 21.295,
+     "sha256": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d"
+    },
+    {
+     "name": "handling",
+     "command": "node tests/web/velocity-handling.test.cjs",
+     "exit": 0,
+     "seconds": 15.194,
+     "sha256": "bc28415c6b94c4a64ec7113fd5f6b8bbab1b7a57c61c49da26dbe9b585046917"
+    },
+    {
+     "name": "room",
+     "command": "node tests/web/velocity-room.test.cjs",
+     "exit": 0,
+     "seconds": 23.581,
+     "sha256": "9d295e295efdcbb8c8966bf397e64bc094a96692adb5812a93adf9b775cb8b1e"
+    },
+    {
+     "name": "turns",
+     "command": "node tests/web/room-turns-browser.test.cjs",
+     "exit": 0,
+     "seconds": 80.191,
+     "sha256": "e529c53a8dd012477bbb4fa2c7b1e7a8ca0a61bde4cefc6dbaaabb19dc8d7148"
+    },
+    {
+     "name": "ordinary",
+     "command": "node tools/bike-audit/diagnostics/ordinary.cjs OUT/ordinary",
+     "exit": 0,
+     "seconds": 9.143,
+     "sha256": "51b9e9f3ead040d597501cbee595bc3d749c20d0a24cbbb1b6458be8f566e946"
+    },
+    {
+     "name": "motion",
+     "command": "node tools/bike-audit/vela/motion.cjs OUT/motion full --articulated",
+     "exit": 0,
+     "seconds": 23.764,
+     "sha256": "9bd12d0750c9d97f2d41cb87075fc9c7109a022f4e95741d29429d87a6f711c1"
+    },
+    {
+     "name": "contact",
+     "command": "node tools/bike-audit/vela/contact.test.cjs OUT/motion",
+     "exit": 0,
+     "seconds": 0.198,
+     "sha256": "d2497ff5edb379f102421e04d1aa5fd0c752de6e8e0eac3fb0bd28d7e9715e77"
+    },
+    {
+     "name": "overlap",
+     "command": "node tools/bike-audit/vela/overlap.cjs OUT/motion",
+     "exit": 0,
+     "seconds": 2.247,
+     "sha256": "fa4ede508e372d63f998d6908254778229d8a14adb437b5b09ca487e4927eed5"
+    }
+   ],
+   "handling": {
+    "n": 1440,
+    "positive": 720,
+    "negative": 720,
+    "falls": 0,
+    "sha256": "dc7ec39f4b4dd23ca33d0bdf00fb6aff30a9274e54dc4ef12d7712035f84e689"
+   },
+   "voice": [
+    "Asha → listener 0 energy while talking 0.3910 after release 0.0371",
+    "Asha → listener 1 energy while talking 0.3812 after release 0.0419",
+    "AssertionError [ERR_ASSERTION]: The microphone is silent after release"
+   ],
+   "failed": [
+    "voice"
+   ]
   }
  },
  "voiceControls": [

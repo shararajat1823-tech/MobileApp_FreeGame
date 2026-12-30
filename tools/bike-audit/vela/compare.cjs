@@ -1,4 +1,4 @@
-// node tools/bike-audit/vela/compare.cjs <external directory> [smoke seconds]
+// node tools/bike-audit/vela/compare.cjs <external directory> [smoke seconds | --lance-only]
 const {open,write}=require('./session.cjs')
 const {monitor,distribution}=require('../measure.cjs')
 const assert=require('node:assert/strict')
@@ -57,6 +57,8 @@ async function trial(id,seconds){
  }finally{await finish()}
 }
 async function run(){
+ // One matched full-film sample for an isolated before/after checkout.
+ if(process.argv[3]==='--lance-only')return trial('V',60)
  const all=[]
  for(let i=1;i<=(smoke?1:3);i++){
   for(const arm of shuffle(['P','V','Poff','Voff']))all.push(await trial(arm+i,smoke||60))

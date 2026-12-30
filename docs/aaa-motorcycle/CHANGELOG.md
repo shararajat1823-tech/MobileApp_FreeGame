@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P10 · Rider contact and articulation
+
+H32 recorded and timed on Apple M5. The 17 traces and 972 matched frames verify the repair locally. No TEST release. Remote base 437533d74d3cb6ca7dafe271b0625c9331ff23ee. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P9 · Rider contact and articulation
 
 H32 plants both palms during the prone rise. The release stays on hold for same-build regressions, verified source export and visual review. Remote base 6eba9eefec9db0b423c367d89e55c401079bdee0. [Details](qa/phase-07/RIDER.md).
