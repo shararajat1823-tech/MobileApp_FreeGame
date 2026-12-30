@@ -15,8 +15,8 @@ Verified checkpoint SHA: 21386c5d41b59f38a15a4cab7c4a09b95f61a4e3
 
 ## Historical verification through 02-I
 
-Verified checkpoint ID: 02-I
-Verified checkpoint SHA: 2b0028462f56427e45adc8d202fdda382663b14e
+Historical checkpoint ID: 02-I
+Historical checkpoint SHA: 2b0028462f56427e45adc8d202fdda382663b14e
 
 **30 December 2026 · GitHub test only · HOLD.** [Final assessment](phase-02/CLOSURE.md#02-i--final-acceptance-review) · [defect register](../KNOWN_DEFECTS.md) · [original 02-E receipt and archive hashes](https://github.com/shararajat1823-tech/MobileApp_FreeGame/blob/991773f5a8a65d9045920ee065af302a1a74fa55/docs/aaa-motorcycle/qa/REMOTE_RECEIPT.md)
 

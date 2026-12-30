@@ -1,11 +1,11 @@
 # Live checkpoint
 
 Phase: 02
-Checkpoint: 02-O
-State: NOT READY. Three browser pairs failed. Cross-tab score loss reproduced.
-Last confirmed remote SHA: c1d9bfa054a0a2e9f69f7d25f92f9c1a805c3a02
-Next action: Hold for separate owner authorization of the shared-score repair and access to an accelerated test host.
+Checkpoint: 02-P
+State: NOT READY. Hardware comparison in progress.
+Last confirmed remote SHA: 7bcfe987636b7404b1e8cd63244b8e5f5d599dc0
+Next action: Finish the baseline and three consecutive current browser pairs on Windows, then verify remaining gates.
 
-**30 December 2026 · TEST only.** The test corrections passed focused controls. PWA and interactions remain failed. SAVE-01 is open. File policy, absent native hardware and the unavailable original ZIP limit verification. Keep all 75 historical rows. [Regression evidence](qa/phase-02/CLOSURE.md#regression-remediation) · [open findings](KNOWN_DEFECTS.md) · [recovery and permanent gate](PROJECT_MEMORY.md) · [receipt](qa/REMOTE_RECEIPT.md). No product repair, production deployment, Phase 02 acceptance or Phase 03 authorization.
+**30 December 2026 · Phase 02 only.** GT 610 available. Cache installation failed on the default profile and succeeded under a short temporary path. SAVE-01 remains open. [Evidence](qa/phase-02/CLOSURE.md#02-p--accelerated-regression-review) · [attempt log](qa/phase-02/windows.json) · [defects](KNOWN_DEFECTS.md) · [gate](PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases). Preserve 00-R1. No Phase 03 or release.
 
-Changed paths under docs/aaa-motorcycle unless prefixed by / — CURRENT_TASK.md, LIVE_CHECKPOINT.md, HANDOVER.md, CHANGELOG.md, PHASE_PROGRESS.md, KNOWN_DEFECTS.md, PROJECT_MEMORY.md, CONVERSATION_CONTEXT.md, qa/phase-02/CLOSURE.md, qa/phase-02/regressions.json.
+Changed paths under docs/aaa-motorcycle except leading slash — CURRENT_TASK.md, LIVE_CHECKPOINT.md, HANDOVER.md, CHANGELOG.md, PHASE_PROGRESS.md, KNOWN_DEFECTS.md, PROJECT_MEMORY.md, qa/phase-02/CLOSURE.md, qa/phase-02/windows.json, qa/REMOTE_RECEIPT.md.

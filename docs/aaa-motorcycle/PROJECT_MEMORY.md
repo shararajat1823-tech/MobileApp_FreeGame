@@ -93,3 +93,7 @@ Apply this protocol to every future development phase and account handoff.
 The owner wants a high-fidelity motorcycle game for web, Apple App Store and Google Play. These are targets. The current approved workflow is TEST first. Keep the existing application and all other games working. No engine migration or production release without explicit approval. See [existing racing notes](../VELOCITY_TEST.md) and [historical audit](../bike-racing/qa/phase-01/README.md). Those records predate the new roadmap.
 
 The protocol relies on a session actually saving its work. No background daemon, periodic job or chat synchronization is installed. Abrupt loss can destroy everything since the last remote save. Keep important reasoning, reproducible evidence and the next action in the repository, excluding private conversation content.
+
+## 02-P · Accelerated regression review
+
+**30 December 2026 · Phase 02 only.** GT 610 available. Cache installation failed on the default profile and succeeded under a short temporary path. SAVE-01 remains open. [Evidence](qa/phase-02/CLOSURE.md#02-p--accelerated-regression-review) · [attempt log](qa/phase-02/windows.json) · [defects](KNOWN_DEFECTS.md) · [gate](PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases). Preserve 00-R1. No Phase 03 or release. Finish the baseline and three consecutive current browser pairs on Windows, then verify remaining gates.

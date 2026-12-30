@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 02-P · Accelerated regression review · 30 December 2026
+
+GT 610 available. Cache installation failed on the default profile and succeeded under a short temporary path. SAVE-01 remains open. Base 7bcfe987636b7404b1e8cd63244b8e5f5d599dc0. Finish the baseline and three consecutive current browser pairs on Windows, then verify remaining gates.
+
 ## 2026-12-30 · 02-O · Phase 02 regression remediation
 
 The test corrections passed focused controls. PWA and interactions remain failed. SAVE-01 is open. File policy, absent native hardware and the unavailable original ZIP limit verification. Keep all 75 historical rows. Parent c1d9bfa054a0a2e9f69f7d25f92f9c1a805c3a02. Hold for separate owner authorization of the shared-score repair and access to an accelerated test host. [QA](qa/phase-02/CLOSURE.md#regression-remediation).
