@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-M · Phase 02 regression remediation
+
+Confirmed 50 evidence hashes, six ordered returns, 1440 steering cases and both boost groups. Negative controls caught missing cards and timer faults. Browser and native gaps remain. Parent 282fda19e80b1e36089781c3597b7c77701b6a8e. Finish three controlled full browser pairs and preserve every attempt. [QA](qa/phase-02/CLOSURE.md#regression-remediation).
+
 ## 2026-12-30 · 02-L · Phase 02 regression remediation
 
 Three focused countdown passes and three expected rejections. Local and GitHub original full suites failed. Numerical rechecks in progress. Parent 7521d67f6af7007b7da0644a62011badd8ee97a8. Check real-time countdown and rerun complete regressions with unchanged deadlines. [QA](qa/phase-02/CLOSURE.md#regression-remediation).

@@ -38,13 +38,15 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   let releaseStyles;
   const stylesReady=new Promise(resolve=>releaseStyles=resolve);
   await page.route('**/pwa.css',async route=>{await stylesReady;await route.continue()});
-  const launch=page.goto(base);
-  try{
-   await page.locator('main .card').first().tap({trial:true,timeout:5000});
-   assert.equal(await page.locator('main .card').count(),slugs.length);
-   assert.equal(await page.locator('#gwp-launch').count(),0);
-  }finally{releaseStyles()}
-  await launch;
+  // Observe navigation immediately. If the readiness check fails first, closing
+  // the profile must not replace the assertion with an unhandled goto rejection.
+  await Promise.all([page.goto(base),(async()=>{
+   try{
+    await page.locator('main .card').first().tap({trial:true,timeout:5000});
+    assert.equal(await page.locator('main .card').count(),slugs.length);
+    assert.equal(await page.locator('#gwp-launch').count(),0);
+   }finally{releaseStyles()}
+  })()]);
   await page.unroute('**/pwa.css');
   await page.getByRole('button',{name:'Install app'}).waitFor();
   await page.waitForFunction(()=>document.querySelector('.gwp-brand-icon')?.naturalWidth===192

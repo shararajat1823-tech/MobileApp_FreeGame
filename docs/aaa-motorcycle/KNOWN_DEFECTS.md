@@ -232,3 +232,7 @@ Reproduce on the unmodified game tree at 1ac4aa46c2d2913a8547087a9f650c120febb91
 ## 02-L · Focused countdown regression
 
 QA-01-T test corrected with three isolated passes and three rejected controls. Await full verification. QA-01-V shows long tasks overlapping the Android-profile wait. QA-01-Q reached offline rain on GitHub but timed out during click. Additional Back timeout in the same sweep needs isolation. Retain all historical results and assigned phases. [Evidence](qa/phase-02/CLOSURE.md#regression-remediation).
+
+## 02-M · Unchanged product and negative controls
+
+QA-01-Q now preserves early readiness failures. No Quay clearance. QA-01-V saw long tasks and Back failures on the alternate configuration. QA-01-T passed a second browser's focused check. Record 29.831 s real active time to expiry and retain pause-boundary precision for separate review under QA-01-T. QA-01-S retains a 30 s >5 km/h ordinary-play timeout in the launch-only Mesa configuration. Numerical figures and assignments preserved. [Controls and raw reproduction](qa/phase-02/CLOSURE.md#regression-remediation).
