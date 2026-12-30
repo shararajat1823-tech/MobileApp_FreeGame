@@ -1,6 +1,6 @@
 # GameWePlay motorcycle project memory
 
-**S07 Vela · 07-N · Owner review.** 11 of 13 review groups passed, physical iPhone and Android blocked. Three complete local cycles. Grip, toe, crash, HUD, desktop performance and earlier gates open. No gameplay changes. [Design and checks](qa/phase-07/REVIEW-N.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Stop for explicit front selection and approval. Keep Option 05 and no deployment.
+**S07 Vela · 07-O1 · Lance TEST preview.** Owner chose A / Lance for GitHub test and TEST only. Carry 07-N open defects and blocked phone checks. [Design and checks](qa/phase-07/LANCE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Export the verified Lance source and validate the staged preview.
 
 **Open checkpoint 02-R · NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. [Closure](qa/phase-02/CLOSURE.md)
 

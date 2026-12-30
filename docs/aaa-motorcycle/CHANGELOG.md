@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-O1 · S07 Vela · 30 December 2026
+
+Owner chose A / Lance for GitHub test and TEST only. Carry 07-N open defects and blocked phone checks. Base aac49552f86dc5cf991d4823c422d9f9ed77defd. Export the verified Lance source and validate the staged preview.
+
 ## 07-N · S07 Vela · 30 December 2026
 
 11 of 13 review groups passed, physical iPhone and Android blocked. Three complete local cycles. Grip, toe, crash, HUD, desktop performance and earlier gates open. No gameplay changes. Base 428f52dae4833c9ccc6d11def5fa3918c31fb3a6. Stop for explicit front selection and approval. Keep Option 05 and no deployment.
