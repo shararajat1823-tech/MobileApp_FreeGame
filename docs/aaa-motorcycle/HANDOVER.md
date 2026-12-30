@@ -1,11 +1,11 @@
 # Account handover
 
 Phase: 07
-Checkpoint: 07-N3
-State: Three studies and runtime evidence recorded. Regressions active
-Next action: Finish three local passes, verify unchanged TEST and stop for owner selection.
+Checkpoint: 07-N4
+State: Three identical audit passes per front. Browser repeats active
+Next action: Complete the local regression series and remote receipt without deployment.
 
-**S07 Vela · 07-N3 · Owner review.** Three separate fronts reopened, 1,570 objects matched per design, 8,570 measured ticks and four clips. Grip, toe, recovery and camera defects remain open. No game changes. [Design and checks](qa/phase-07/REVIEW-N.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.
+**S07 Vela · 07-N4 · Owner review.** All nine repeat Blender audits matched their initial outputs. Verified local archive and site identities. Physical phones unavailable. [Design and checks](qa/phase-07/REVIEW-N.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.
 
 ## Switch accounts
 

@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-N4 · S07 Vela · 30 December 2026
+
+All nine repeat Blender audits matched their initial outputs. Verified local archive and site identities. Physical phones unavailable. Base 512f77cf6c5f41e3c3b9fd6712dc2673250788f3. Complete the local regression series and remote receipt without deployment.
+
 ## 07-N3 · S07 Vela · 30 December 2026
 
 Three separate fronts reopened, 1,570 objects matched per design, 8,570 measured ticks and four clips. Grip, toe, recovery and camera defects remain open. No game changes. Base f1337a2bf04298ce554c1442b6499d32db82fb5b. Finish three local passes, verify unchanged TEST and stop for owner selection.
