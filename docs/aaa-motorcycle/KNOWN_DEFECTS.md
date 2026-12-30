@@ -367,3 +367,7 @@ The 75 original records and their phase assignments above remain intact. [Timing
 ## 07-P1 · Rider recheck
 
 Owner authorized road clearance and finger articulation only. Both failures verified against 07-O. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.
+
+## 07-P2 · Rider recheck
+
+Ground solver replay reduced the worst penetration from 256.015 mm to 3.538 mm. Grip, visual and regression gates remain open. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.

@@ -7,7 +7,7 @@
 | 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | Complete | [01-E](qa/phase-01/REPORT.md) and both CI runs verified | Owner accepted the baseline only on 29 December 2026. |
 | 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested. | [02-R](qa/phase-02/CLOSURE.md) | Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. |
 | 03–06 | [Roadmap](super-master-v3/README.md) | Deferred | UNTESTED | No acceptance granted |
-| 07 | [Rider contact repair](qa/phase-07/RIDER.md) | 07-P1 · NOT READY | Owner authorized road clearance and finger articulation only. Both failures verified against 07-O. | Test the isolated contact solver against all 17 Lance traces and compare skinned surfaces. |
+| 07 | [Rider contact repair](qa/phase-07/RIDER.md) | 07-P2 · NOT READY | Ground solver replay reduced the worst penetration from 256.015 mm to 3.538 mm. Grip, visual and regression gates remain open. | Fit the digit chains to the steering frame. Verify skin contact and recheck the full recovery set. |
 | 08–80 | [Roadmap](super-master-v3/README.md) | Not started | UNTESTED | Separate authorization required |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 

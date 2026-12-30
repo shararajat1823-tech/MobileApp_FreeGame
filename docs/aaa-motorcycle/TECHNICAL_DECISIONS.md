@@ -53,3 +53,7 @@ Give each record an ID, date, phase, question, options compared under the same c
 ## 07-P1 · Scoped contact work
 
 Owner authorized road clearance and finger articulation only. Both failures verified against 07-O. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
+
+## 07-P2 · Scoped contact work
+
+Ground solver replay reduced the worst penetration from 256.015 mm to 3.538 mm. Grip, visual and regression gates remain open. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.

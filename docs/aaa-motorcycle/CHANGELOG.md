@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P2 · Rider contact and articulation
+
+Ground solver replay reduced the worst penetration from 256.015 mm to 3.538 mm. Grip, visual and regression gates remain open. Remote base 84031f79a4d4dbea571356e027181ada5a13c6ef. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P1 · Rider contact and articulation
 
 Owner authorized road clearance and finger articulation only. Both failures verified against 07-O. Remote base e9296f2941c1cdd7fe2c42737b4df8f40a609857. [Details](qa/phase-07/RIDER.md).
