@@ -307,3 +307,7 @@ The 75 original records and their phase assignments above remain intact. [Timing
 ## 07-K · source inspection
 
 **S07 Vela · 07-K · Option 05 TEST ride.** Integrated the selected model into both riding modes and inspection on TEST. Refit wrist targets, preserved recovery, corrected a stale 2048 animation test. Preview checks passed locally. Repeated regression and publication results pending. [Design and checks](qa/phase-07/RIDE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.
+
+## 07-L · source inspection
+
+**S07 Vela · 07-L · Option 05 TEST ride.** Public ride release 600ac36, cached bike digest, portrait Quay, offline reboot in desktop browser, inspection, and Android TEST build verified. No device sign-off. Preserve 02-R. [Design and checks](qa/phase-07/RIDE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.
