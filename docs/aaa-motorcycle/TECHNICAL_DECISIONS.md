@@ -44,3 +44,8 @@ Running the [proposed benchmark](qa/PHASE_00.md), comparing engines or migrating
 ## Record future decisions
 
 Give each record an ID, date, phase, question, options compared under the same criteria, measured evidence, tradeoffs, consequences, rollback approach, affected files, status and approval source. Link the checkpoint and QA result. Use proposed, accepted, rejected or superseded explicitly. Never turn a suggestion into an approved decision by copying it into a handover.
+
+
+## 07-A · isolated design authorization
+
+30 December 2026. Owner explicitly authorized Phase 07 offline motorcycle source ahead of 06 acceptance, including the portable Blender 4.3.2 tool. This exception only changes work order. Keep 02-R open, 03–06 deferred and 08 held. All zero-failure and review gates remain. Preserve 00-R1, Three.js and runtime paths. Use TEST-only source checkpoints with CI skip markers to avoid APK publication. No distribution or store submission. See [control sheet](qa/phase-07/DESIGN.md).

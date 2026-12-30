@@ -24,3 +24,8 @@ Apply the [evidence and licensing requirements](super-master-v3/standards/TECHNI
 Record asset ID, category, phase, provenance URL or author, license name and version, dated evidence, attribution, modifications and rights for source storage, public repository distribution, embedding, offline use, web, iOS and Android. Record animation and likeness permissions where relevant. Include runtime file path and SHA-256, editable source location if allowed, units, axes, LOD triangle counts, texture sets and dimensions, rig mapping, export tool and version, compatibility tests and acceptance status.
 
 Treat unknown rights as unresolved. Keep restricted source and private contracts outside this repository. Link an authorized evidence reference without credentials. Do not purchase, import or redistribute material while required permissions are missing.
+
+
+## S07 Vela • VELA-01
+
+30 December 2026. Original procedural offline design by Codex for GameWePlay. Owner supplied optional S07_starter.py (SHA-256 dd5727245ef2ef05f2b3b07a0268de3275604b385c421ef2f27c766694301b6c). Adapted helpers and provisional datums for this work. No imported model, texture, likeness or audio. No separate third-party art license asserted. Source work and scoped test checkpoints authorized. Confirm legal rights and any attribution for public redistribution, embedding, web, offline, iOS and Android separately before shipment. No runtime path, maps, skeletal rig, LOD or compatibility claim. Blender 4.3.2 portable, metres. [Design](qa/phase-07/DESIGN.md).

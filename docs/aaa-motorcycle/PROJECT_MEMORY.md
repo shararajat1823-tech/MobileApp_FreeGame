@@ -1,6 +1,8 @@
 # GameWePlay motorcycle project memory
 
-**Current checkpoint 02-R · NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. [Closure](qa/phase-02/CLOSURE.md)
+**S07 Vela · 07-A · offline source only.** Owner authorized offline 07 before 06 acceptance. 03–06 deferred. Clean TEST recovery verified with 2048 PRs 26 and 27 intact. V3 checksums 89/89. Blender 4.3.2 CPU and H.264 available. Initial tool check used a missing ffmpeg flag, corrected to codec_ffmpeg. No source geometry tested yet. [Design and checks](qa/phase-07/DESIGN.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or deployment. Build and inspect the dimensioned control model.
+
+**Open checkpoint 02-R · NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. [Closure](qa/phase-02/CLOSURE.md)
 
 **Historical · 30 December 2026 · 02-O · NOT READY.** [Regression remediation](qa/phase-02/CLOSURE.md) supersedes the prior hold for a decision. Both full suites failed in three pairs. SAVE-01 reproduced on the unchanged product. No authority for shared save repairs, gameplay work, production or Phase 03. The permanent gate below applies. See [handover](HANDOVER.md) before attempting further work.
 

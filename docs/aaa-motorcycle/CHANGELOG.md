@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-A · S07 Vela · 30 December 2026
+
+Owner authorized offline 07 before 06 acceptance. 03–06 deferred. Clean TEST recovery verified with 2048 PRs 26 and 27 intact. V3 checksums 89/89. Blender 4.3.2 CPU and H.264 available. Initial tool check used a missing ffmpeg flag, corrected to codec_ffmpeg. No source geometry tested yet. Base 5b04060c667d7fa6d7dcfd5fcc9f364b439f9de6. Build and inspect the dimensioned control model.
+
 ## 02-R · Accelerated regression review · 30 December 2026
 
 Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Base 29817c28696187e7e9d9a1f2c02ae57895049de6. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates.

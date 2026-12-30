@@ -1,11 +1,11 @@
 # Live checkpoint
 
-Phase: 02
-Checkpoint: 02-R
-State: NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.
-Last confirmed remote SHA: 29817c28696187e7e9d9a1f2c02ae57895049de6
-Next action: Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates.
+Phase: 07
+Checkpoint: 07-A
+State: Offline source authorized. NOT READY.
+Last confirmed remote SHA: 5b04060c667d7fa6d7dcfd5fcc9f364b439f9de6
+Next action: Build and inspect the dimensioned control model.
 
-**30 December 2026 · Phase 02 only.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. [Evidence](qa/phase-02/CLOSURE.md#02-r--accelerated-regression-review) · [attempt log](qa/phase-02/windows.json) · [defects](KNOWN_DEFECTS.md) · [gate](PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases). Preserve 00-R1. No Phase 03 or release.
+**S07 Vela · 07-A · offline source only.** Owner authorized offline 07 before 06 acceptance. 03–06 deferred. Clean TEST recovery verified with 2048 PRs 26 and 27 intact. V3 checksums 89/89. Blender 4.3.2 CPU and H.264 available. Initial tool check used a missing ffmpeg flag, corrected to codec_ffmpeg. No source geometry tested yet. [Design and checks](qa/phase-07/DESIGN.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or deployment.
 
-Changed paths under docs/aaa-motorcycle except leading slash — CURRENT_TASK.md, LIVE_CHECKPOINT.md, HANDOVER.md, CHANGELOG.md, PHASE_PROGRESS.md, KNOWN_DEFECTS.md, PROJECT_MEMORY.md, qa/phase-02/CLOSURE.md, qa/phase-02/windows.json.
+Changed paths — docs/aaa-motorcycle/CURRENT_TASK.md, docs/aaa-motorcycle/LIVE_CHECKPOINT.md, docs/aaa-motorcycle/HANDOVER.md, docs/aaa-motorcycle/PHASE_PROGRESS.md, docs/aaa-motorcycle/CHANGELOG.md, docs/aaa-motorcycle/KNOWN_DEFECTS.md, docs/aaa-motorcycle/PROJECT_MEMORY.md, docs/aaa-motorcycle/qa/phase-07/DESIGN.md, docs/aaa-motorcycle/TECHNICAL_DECISIONS.md, docs/aaa-motorcycle/ASSET_LICENSE_MANIFEST.md.
