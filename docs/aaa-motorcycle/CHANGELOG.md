@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-F · Defect instrumentation
+
+Recovered 02-E and its receipt. Documented owner review scope and isolated two false-pass risks. No gameplay edits. Parent 991773f5a8a65d9045920ee065af302a1a74fa55. Correct the diagnostic validation guards and recheck all existing traces. [QA](qa/phase-02/CLOSURE.md).
+
 ## 2026-12-30 · 02-E · Defect instrumentation
 
 Verified 609 evidence hashes, a 260-frame recording and quarter-speed overlays, 1,440 handling cases, and the full changed-file register. Diagnostics remain QA-only. Parent 0be75cc815676aff91c9a7dd56f9ca83e7068de5. Await explicit owner review of Phase 02 and separate authorization before Phase 03. [QA](qa/phase-02/REPORT.md).

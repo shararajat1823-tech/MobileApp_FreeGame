@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 2026-12-30 · 02-F · Defect instrumentation
+
+A-01 and A-02 concern the QA validators. All game, device and license findings remain open. [QA](qa/phase-02/CLOSURE.md).
+
 ## 2026-12-30 · 02-E · Defect instrumentation
 
 M-01 and M-02 remain failed. No change to V-01, QA-01 or L-01. Native file navigation and local tooling remain blocked. No physical-device pass. [QA](qa/phase-02/REPORT.md).
