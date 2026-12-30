@@ -5,7 +5,7 @@
 | 000 | Project memory and recovery | Implemented | PASS for the [document and recovery checks](qa/PHASE_000.md) | Historical setup. V3 recognizes this preparation milestone. |
 | 00 | Technical audit and cross-platform engine evaluation | Implemented | PASS for the [audit deliverables](qa/PHASE_00.md). Product failures remain open in the [register](KNOWN_DEFECTS.md). | **Accepted by the owner on 29 December 2026 as a technical audit only.** [00-R1](TECHNICAL_DECISIONS.md) registered at 00-G. |
 | 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | Complete | [01-E](qa/phase-01/REPORT.md) and both CI runs verified | Owner accepted the baseline only on 29 December 2026. |
-| 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | Diagnostic retest and open defect assignments recorded. Final assessment pending. | [02-H](qa/phase-02/CLOSURE.md) | Finish the mandatory acceptance matrix and report both verdicts for owner review. |
+| 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | Closure review complete. Diagnostic guards retested. Regression failures and native evidence gaps remain. | [02-I](qa/phase-02/CLOSURE.md) | Await the owner’s explicit Phase 02 decision. Keep Phase 03 on hold. |
 | 03–80 | [Super Master v3.0](super-master-v3/README.md) | Not started | UNTESTED | Each requires separate owner authorization. |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 

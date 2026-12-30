@@ -31,3 +31,7 @@ Each phase needs explicit owner authorization before execution. Stop at its end 
 ## 29 December 2026 · Owner acceptance of 00-H and Phase 01 authorization
 
 The owner accepted the complete registration and authorized only [Phase 01](super-master-v3/phases/phase-01.md), including the [additional baseline evidence](qa/phase-01/SCOPE.md). This fulfills the previous wait. Preserve 00-R1 and the original specifications. No fixes or Phase 02 work. Stop for owner review and separate approval.
+
+## 30 December 2026 · Owner request for Phase 02 closure review
+
+The owner requested a final review of the original Phase 02 diagnostic scope, correction of mandatory diagnostic failures only, separate assessments of instrumentation and game quality, open defect assignments using V3, and verified persistence on test. No Phase 03, future product repairs, unrelated edits, engine migration, purchases, unapproved installs, restriction changes or production deployment. This request authorizes review, not acceptance. See [findings and limits](qa/phase-02/CLOSURE.md).

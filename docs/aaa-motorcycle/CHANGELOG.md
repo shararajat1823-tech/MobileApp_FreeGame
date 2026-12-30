@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-I · Phase 02 verification
+
+Two QA faults corrected. All eight numerical fixtures and 1,440 steering cases reproduced. Broad browser tests failed and file policy blocked direct launch. All product findings remain open. Parent e1d4f99b3c4add82485f868577122b9d3ebfecc4. Await the owner’s explicit Phase 02 decision. Keep Phase 03 on hold. [QA](qa/phase-02/CLOSURE.md).
+
 ## 2026-12-30 · 02-H · Phase 02 verification
 
 Rechecked 02-G independently, mapped all 30 digit joints and eight road peaks, and separated contact warnings from certified measurements. No product closure. Parent 9545a6422abe2a049a380aaf5516437b4043e548. Finish the mandatory acceptance matrix and report both verdicts for owner review. [QA](qa/phase-02/CLOSURE.md).

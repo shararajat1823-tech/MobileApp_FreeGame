@@ -1,6 +1,6 @@
 # Defects and open verification
 
-## 02-H · Traceability matrix · 30 December 2026
+## 02-H and 02-I · Traceability matrix · 30 December 2026
 
 All B, C and D records below remain **OPEN**. Affected build for 02 measurements is the unchanged [01-E receipt tree](https://github.com/shararajat1823-tech/MobileApp_FreeGame/tree/1ac4aa46c2d2913a8547087a9f650c120febb917). [02-G](qa/phase-02/CLOSURE.md) retested the diagnostics, with no game fix, workaround or game retest SHA. Historical hardware figures retain their original environments. No individual developer assigned. Severity is review triage. Critical blocks use or release, High threatens a quality gate, Medium requires correction or evidence. Phase numbers refer to the [registered V3 missions](super-master-v3/README.md). First number is the primary owner, others supply prerequisites or verification. These assignments confer no authorization.
 
@@ -89,6 +89,16 @@ Screening flags identify cases for inspection. Only a supported measurement may 
 | QA-01-S High | Low software GL desktop/touch-layout 1.002/1.437 callbacks/s, p95 1716.5/2016.6 ms, p99 2733.2/2283.2 ms. Both 60 s progress assertions failed | Complete progress check. Target p95 ≤16.67 ms capable or ≤33.33 lower tier, p99 ≤1.5× budget | CPU renderer, original 60 s runs contended, exact bottleneck unisolated | E, [desktop](qa/phase-02/profile-desktop.json), [touch](qa/phase-02/profile-touch.json) | 06, 03, 05, 78 | Isolate costs, compare effects and tune measured bottlenecks | Repeat same CPU control separately from approved GPU matrix and verify race progress | FAIL on this host |
 | QA-01-U High | Earlier GT 610 p95 50.1 ms, race Ultra spot 2956×1663. M5 film-off 3600/3600 samples at 3840×2160 | Capable desktop native 3840×2160 with target timings and disclosed effects | Different hosts and effects, no causal delta | P, qa/phase-00/ultra.json | 05, 06, 78 | Verify all render targets, presets and dynamic-resolution behavior | Matched M5 and independent GPU, film on/off, record p95/p99 | FAIL for measured shortfall |
 
+#### B · Additional regression failures observed at closure
+
+Open observations in unchanged game paths. No demonstrated diagnostic or gameplay regression cause. Traceability here assigns investigation, without authorizing unrelated repairs.
+
+| ID / severity | Actual | Target | Cause | Evidence | Owner | Required action | Mandatory regression | Status |
+|---|---|---|---|---|---|---|---|---|
+| QA-01-Q High | Ride control missed 30 s, Linux retry missed >15 km/h in 30 s offline. Follow-up reached 16 at 76.189 s | Both waits and remaining PWA assertions pass | Unisolated. Software GL and capped elapsed time are plausible contributors | Q, pwa-browser.test.js:94,104 | 06, 79 | Profile cold boot and offline frames on supported GPU, distinguish loader and scheduling faults | Unmodified full PWA test, rain, reload, ride and update persistence | FAIL runs |
+| QA-01-V High | Emulated Android #vx missed 6 s, Linux retry passed that screen | All 14 screens ready within suite waits | Host sensitivity possible, unconfirmed | Q, gameplay-interactions.test.js:215 | 06, 79 | Compare matching cold loads and renderer configurations | Both layout profiles and three viewports in full suite | FAIL initial run |
+| QA-01-T High | Snakes & Ladders showed 7 s after pause, then 8 s, 8 s and one pass in isolation | 9 or 10 s as asserted | Timing versus game cause unisolated | Q, gameplay-interactions.test.js:852 | 79 regression review, separate game owner for repairs | Reproduce clock with controlled scheduling, preserve game unchanged here | Exact pause block and full interactions run | FAIL full run |
+
 ### C · Environmental and evidence blockers
 
 Physical matrix test H means owner-selected devices, actual drawing buffers and effects, three cold launches, three warm 60 s runs, ≥10 min stress, temperatures, battery, CPU/GPU where supported, heap, loads and teardown. Use the budgets in QA-01-S. Include browser and installed host where available.
@@ -113,6 +123,7 @@ Physical matrix test H means owner-selected devices, actual drawing buffers and 
 | D-COL High | Six seeds and 237 selected scans only, no calibrated impulses or exhaustive pose coverage | Meaningful collision classification, filters and momentum continuity | M, K | 51, 52–54, 58 | Calibrate dynamics and test broader orientations | CCD, repeat impacts, both actors, interrupt/rejoin, compare momentum and support | UNTESTED |
 | D-ART High | No independent anatomy, deformation, grip or crash sign-off | Independent approval at V and M | E, Q | 28, 17, 45, 58 | Arrange independent art and animation review after corrections | Matched studio, closeups, both actors and speeds through uninterrupted motion | UNTESTED |
 | D-STRESS High | Single short profiles, no repeated full-effect 4K or thermal campaign | Complete H, film on/off, true target sizes, sustained budgets | E, P | 06, 05, 78–79 | Establish controlled runs and collect missing counters | H with fixed inputs and randomized ordering | UNTESTED |
+| D-BOOST Medium | 720 boost requests with delivery, 720 negative controls, no comprehensive outlet review | Correct energy, exhaust, audio and synchronized tuck under every input | Q, P | 59, 13, 46, 73 | Align cleared outlet geometry and effects when authorized | Every livery, simultaneous input, depletion, repeated presses, pause, fall and finish | UNTESTED full effects |
 | D-PLAT Critical | No end-to-end platform or store verdict | Preserve identifiers, signing, offline updates, accessibility, privacy and lifecycle | P, 00-R1, Q | 79, 73, 80 | Qualify supported packages and document residual risks before release | Installed update, memory pressure, background/audio, real transport, safe areas, rollback | UNTESTED |
 
 Gate V (17, 28, 45), M (58), R (77) and P (78–80) remain in force. No expansion, procurement, asset import, engine migration or release authority follows from this matrix.

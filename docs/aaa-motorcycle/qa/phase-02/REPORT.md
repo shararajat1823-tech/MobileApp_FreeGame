@@ -1,6 +1,6 @@
 # Moto Apex · Phase 02 defect instrumentation
 
-> **Review update · 30 December 2026.** The [closure review](CLOSURE.md) supersedes the 02-E false-pass and tool-availability results. See [open assignments](../../KNOWN_DEFECTS.md). The delivery matrix below records the original assessment.
+> **02-I review · 30 December 2026 · HOLD.** See [final acceptance criteria and assessments A and B](CLOSURE.md#02-i--final-acceptance-review). The corrected guards and reruns supersede the 02-E false-pass and tool-availability results. Native verification and owner approval remain open. See [open assignments](../../KNOWN_DEFECTS.md). The delivery matrix below records the original assessment.
 
 Phase: 02
 Checkpoint: 02-E
@@ -9,7 +9,7 @@ Next action: Await explicit owner review of Phase 02 and separate authorization 
 
 **30 December 2026 · TEST only.** The [owner authorization and prerequisites](SCOPE.md) establish acceptance of [Phase 01](../phase-01/REPORT.md) as a technical baseline. Both final Phase 01 Android CI runs succeeded. This delivery implements [the registered mission](../../super-master-v3/phases/phase-02.md) in isolated test tools. It changes no product bytes. [00-R1](../../TECHNICAL_DECISIONS.md), Three.js, application identity, the offline bundle, saves and other games remain unchanged. No installation, new asset, license change, engine migration or production release. No Phase 03 work.
 
-## Decision for review
+## Original decision at 02-E
 
 **Ready for owner review of the diagnostic tools. Hold Phase 03.** The instruments reproduced the accepted defects and exposed additional clearance problems during ordinary riding. All six forced crash cases resumed racing, yet the worst calf sample exceeded the 10 mm screening level by 246.01 mm. The same evidence cannot certify realistic movement or safe contact. Real devices and independent human review are outstanding. This is not a product quality sign-off.
 

@@ -2,6 +2,8 @@
 
 30 December 2026 · TEST only · Owner requested a closure review before deciding whether to accept Phase 02. [Registered brief](../../super-master-v3/phases/phase-02.md) · [technical standards](../../super-master-v3/standards/TECHNICAL_STANDARDS.md) · [execution protocol](../../super-master-v3/standards/EXECUTION_PROTOCOL.md) · [original authorization scope](SCOPE.md) · [02-E report](REPORT.md) · [prior receipt](https://github.com/shararajat1823-tech/MobileApp_FreeGame/blob/991773f5a8a65d9045920ee065af302a1a74fa55/docs/aaa-motorcycle/qa/REMOTE_RECEIPT.md).
 
+**Current decision — [02-I final acceptance review](#02-i--final-acceptance-review). HOLD.** The following sections preserve 02-F through 02-H evidence.
+
 ## 02-F · Scope, prior evidence and negative control
 
 No phase acceptance, Phase 03, product repair, dependency installation, environment-policy change or production deployment is authorized. Keep [00-R1](../../TECHNICAL_DECISIONS.md) and all historical evidence. Review measurements, correct only Phase 02 verification defects and return separate diagnostic and product assessments.
@@ -96,3 +98,114 @@ R3 ownership is in the [existing register](../../KNOWN_DEFECTS.md). Reviewed the
 | Default isolation | [Ordinary test](../../../../tools/bike-audit/diagnostics/ordinary.cjs) uses the uninstrumented document and probes for globals before and during play and after route navigation. No changed product bytes since the accepted baseline. The control arm has the shared replay clock, whereas the ordinary smoke has no clock changes. |
 
 Risk limits remain explicit. In particular, repair and certification of loaded contact, animation realism, licensed assets and physical device performance are outside diagnostic implementation.
+
+## 02-I · Final acceptance review
+
+30 December 2026 · test only · **HOLD for owner decision.** The [02-E matrix](REPORT.md) is historical. This assessment incorporates 02-F negative controls, [02-G](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/9545a6422abe2a049a380aaf5516437b4043e548) and [02-H](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/e1d4f99b3c4add82485f868577122b9d3ebfecc4). See [receipt](../REMOTE_RECEIPT.md) for the verified checkpoint identity.
+
+**Authority.** Reviewed the recorded 02-A [authorization and D1–D6 plan](SCOPE.md), [owner context](../../CONVERSATION_CONTEXT.md), [directive](../../SUPER_MASTER_DIRECTIVE.md), registered Phase 02, permanent standards, execution protocol, baseline and 02-E through 02-H. The verbatim original authorization message was unavailable in this session, repository history and GitHub issue search. The registration template is not evidence of a separate grant. The owner's current closure request authorizes this bounded review and guard corrections. Confirm completeness of the recorded scope before acceptance if the original message included additional tests.
+
+### Assessment A — Diagnostic implementation quality
+
+The two demonstrated diagnostic implementation failures have been corrected and retested. The diagnostic toolset is fit for reproducing the specified measurements within the limits below. **HOLD. Checklist 4 has failed browser regressions and unresolved native checks. Checklist 5 needs owner review and evidence confirmation.** Status applies to the exact criterion, not to a future quality gate.
+
+| Registered checklist item or required slice | Status | Expected and observed evidence |
+|---|---|---|
+| Prerequisite | PASS | Accepted 01-E technical baseline and dated 02-A scope, full Git history and intact V3 package. See SCOPE and 02-G. |
+| Mission 1a · skinned calf/toe probes | PASS | Both sides and whole player mesh, zero missed road samples, ray agreement. See 02-H. |
+| Mission 1b · palm and peg probes | PASS | Both nominal hand and boot offsets, solved joints and inferred rigid sites exported separately. Anatomical contact, load and support remain uncertified. |
+| Mission 1c · digit-local rotation | PASS | 30/30 labelled, actual local quaternions compared to bind and first pose, malformed and moving controls exercised. |
+| Mission 1d · deformation | PASS | Bind-relative strain and counts, eight joint regions, step discontinuities and candidate drift. No art verdict from strain. |
+| Mission 2 · simulation samples | PASS | Eight paired series, 7,786 contiguous ticks at 1/120 s. Independent 237-scan mechanical schedule disclosed. |
+| Mission 3 · CSV and JSON | PASS | Per-fixture rows, 420,444 ordered pose records, separate mechanical exports. [Units and null semantics](PROBES.md). All 48 corresponding control/data files matched. |
+| Checklist 1a / D1 · M-01 | PASS | Reproduced 253.940877 mm at 1.358333 s, vertex 8798. Matched both wall cases. All eight still exceed the game clearance flag. |
+| Checklist 1b / D2 · M-02 | PASS | Reproduced 30 static joints with 0 rad change over time. This is still a grip failure. |
+| D3 · geometry and mechanics | PASS | 12,474/21,039 rider and 186,202/245,754 bike vertices/triangles. Hubs, wheelbase, fork, lean, scalar load and rigid crossings rerun. Unsupported articulation channels stay null. |
+| D1–D3 · six recovery fixtures | PASS | Ordered phases 0–4 and stages through Riding, six players and four co-seeded AI. See 02-G for exact return ticks. No support or realism certification. |
+| Checklist 2 / D4 · disabled by default | PASS | Unchanged web/app trees, opt-in QA-only scripts, ordinary navigation smoke with no hook globals. |
+| Checklist 3 / D4 · no false pass | PASS within tested contract | Replaced both invalid assumptions. Seven tests, real-row mutations rejected, full raw rerun passed. Summary-only mode explicitly identifies its narrower coverage. Missing device, contact and owner evidence stays open. |
+| Checklist 4 / D6 · existing route | PASS | Unmodified #velocity-x launches and HUD advances. Navigation back after other games succeeds. |
+| 4 · race and controls | PASS | Steering, brake, pause/resume, boost and finish assertions passed. 1,440 unique steering cases, zero falls. No physical controller certification. |
+| 4 · saved progress | PASS in browser | Paint and unrelated score marker retained through document navigations. In-session result flow also passed. Native persistence covered separately. |
+| 4 · Android build and unit tests | PASS at diagnostic revision | 02-E, its receipt, 02-F and 02-G push runs verified independently. Later documentation CI recorded separately. |
+| 4 · offline bridge contract | PASS in simulation | Disconnected bundled-file allowlist on intercepted HTTP origin and bridge stub. One game-13 result and one exit. |
+| 4 · actual file origin | BLOCKED | Managed browser stopped file navigation before game code. No file-scheme success. |
+| 4 · installed WebView, real bridge and post-termination save | UNTESTED | No physical Android device or installed package session. The native portion of this regression is unverified. |
+| 4 · unrelated games | PASS focused | Shared Node files, ordinary routes, voice and room checks passed. Other evidence below. |
+| 4 · PWA regression | FAIL | Default Quay menu timeout, Linux offline speed timeout. Subsequent full offline/update assertions UNTESTED in these runs. |
+| 4 · full interaction regression | FAIL | Default Moto Apex layout timeout. All 14 Android-emulation and desktop layouts passed on Linux retry, which later failed the Snakes & Ladders timer. Remaining downstream assertions UNTESTED in these runs. |
+| 4 · production, identifiers and unrelated product unchanged | PASS | No changed runtime, signing, distribution, dependency, workflow or other game paths. Only existing test branch advanced. |
+| D6 · local lint | PASS | Project ESLint command exited 0. Scope in 02-G. |
+| D6 · local types | PASS | Project TypeScript command exited 0. Scope in 02-G. |
+| D6 · remote integrity | PASS through 02-H | Verified remote tips and ancestry, separate checkout at 02-G, identical product and recovered raw checks. Final recovery recorded separately. |
+| Checklist 5 / D5 · matched before/after | PASS | 7,786 controls matched, 258/258 overlapping visual states historically matched with two additional frames excluded. No shipped benchmark delta. |
+| D5 · capture and overlays | PASS at 02-E | 260 pairs, normal and quarter-speed playback, wireframe and grip views recorded in [EVIDENCE](EVIDENCE.md) and [frames](frames.json). Fresh full-media verification below. |
+| D5 · timing instrumentation | PASS | Real elapsed intervals, CPU, draw, resource, heap and buffer metrics present. GPU queries unavailable. The software runs themselves failed the product targets. |
+| 5 · raw evidence delivered and indexed | PASS at 02-E | Archive integrity historically verified, 609 entries. Current numerical replay matched 50/50 selected hashes. Original pixels are external. |
+| 5 · independent access to complete retained archive | BLOCKED | Delivery receipt exists, durable approved copy not accessible here. Request owner retention confirmation. |
+| 5 · individual statuses, defects and handoff | PASS | This matrix, [register](../../KNOWN_DEFECTS.md), checkpoint records and separate remote receipt distinguish observation, acceptance and release. |
+| 5 · explicit owner acceptance | BLOCKED | Await owner decision. No automatic progression. |
+
+### Assessment B — Overall game quality
+
+**FAIL against permanent quality objectives. NOT READY for release.** The verified regression baseline includes steering, boost and six state progressions. It still exhibits below-road skin, static fingers, grouped mechanical motion, scripted recovery, readability and material defects. The crossing, hand/boot, deformation and possible sliding observations require inspection. Physical device quality, native transport, sustained hardware budgets, independent realism and production rights remain open. The diagnostic fixes change no game quality metric.
+
+### Four separate classes and effect on acceptance
+
+1. **A — Diagnostic implementation.** A-01 and A-02 are the only demonstrated validator failures. Corrected and retested at 02-G. No known failed diagnostic slice remains.
+2. **B — Existing game defects.** See B in the [traceability matrix](../../KNOWN_DEFECTS.md) for the eight depth failures, 30 joint IDs, other measured faults and qualified warnings. The two broader browser suites also failed on this unchanged product. QA-01-Q/V/T block a clean regression verdict in checklist 4. The measured game defects block the relevant product gates. Their detection is required in 02. They must remain open through separately authorized repair and retest.
+3. **C — Environment and evidence.** See the table below and C in the register. Missing verification cannot be scored as passed. Local lint and type blockers are resolved.
+4. **D — Future requirements.** D-CON, D-COL, D-ART, D-STRESS and D-PLAT require later contact authoring, physical calibration, independent review, sustained testing and platform qualification. They are not conditions for implementing the probes. They remain requirements at their named gates.
+
+| C gap | Available alternative evidence | Risk and decision |
+|---|---|---|
+| QA-01-F · file policy and absent hardware | Same bytes, signed TEST build workflow, browser stub, ordinary saves and route smoke | File URI permissions, asset loading, native result/exit transport or saves after process death could still fail. Blocks unconditional checklist 4. Repeat offline.cjs on an authorized file-capable host and exercise the installed TEST build offline through cold restart. If deferred, obtain explicit owner acceptance of diagnostic scope only. |
+| QA-01-Z · no original ZIP in this workspace | Historical 609-entry receipt and exact numerical comparisons | Media loss would prevent exact visual replay. Confirm owner retention in approved storage and verify the ZIP and internal manifest before claiming current independent evidence access. |
+| QA-01-G/A/I/P · no timer results, phones or physical pad | Software timing, emulated controls, earlier M5 and GT 610 observations | No inference about sustained physical GPUs, thermals, controls, memory or mobile experience. Blocks platform certification. Does not invalidate the measurement implementation. |
+| L-01-A/M/B · missing source rights and cleared production sample | Runtime credits, Blender 4.3.2 installed, prior inventory | Editable source, motion and redistribution remain unproven. Blocks new intake and production qualification. No asset change here. |
+| Original authorization wording | Dated scope, implementation matrix, project memory and current owner instruction | An unrecorded supplemental criterion could be missed. The owner should confirm the dated scope covers the original grant before approval. |
+
+**Phase 03 recommendation.** Hold now. Renderer work could proceed safely only after the owner accepts the Phase 02 diagnostic milestone with any residual verification explicitly recorded, then separately authorizes Phase 03. Keep the same fixtures and permanent targets. First repeat the failed suites on an approved representative host. Resolve the failures or obtain an explicit owner decision to carry these unchanged-build results as named exceptions to this diagnostic milestone only. Resolve native and archival gaps or record their limited deferral without a PASS. Require relevant validated inputs and baseline checks before any subsequent changes. Do not defer clearance, contact, licensing, human review or hardware requirements past their registered gates. No Phase 03 work performed.
+
+### Additional regression evidence and reproducibility
+
+- [02-H Android CI](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52652721250) succeeded. Read the Gradle bundle and WebGameScreen integration. The first ad hoc static check searched for a literal slug in VelocityDescriptor.kt and failed because the code references a constant. Following the reference passed. VelocityDescriptor uses WebGameScreen(GameIds.VELOCITY, onExit), GameIds.kt resolves velocity-x, WebGameIds and the web slug table both use index 13. The file URL and result bridge declarations are intact. [Phase 01](../phase-01/MEASUREMENTS.md) also records a Windows file launch and stub at 31 HUD speed. None of these exercises an installed WebView here.
+- `node tools/bike-audit/assets.cjs | cmp - docs/bike-racing/qa/phase-01/assets.json` matched. Local `node tools/build-site.mjs web fixture "$OUT/build" web "$(git rev-parse HEAD)"` at 02-H staged 15 TEST pages, with noindex,nofollow. No network deployment. The last recorded public TEST source comparison is [02-E](test.json). No new deployed SHA claimed.
+- Confirmed drive delivery first positive at tick 72, 1 at 91 and 0 by 304 after release at 289. Zero delivery during every seeded player fall. As a supplement to the actual browser handling test, ran the existing boost state assertions from [velocity-browser.test.cjs](../../../../tests/web/velocity-browser.test.cjs#L521) in Node on the verbatim boostSpec and boostDrive from index.html lines 15486–15514. Used a non-player object (no audio), speed 25, full nitro, power/cool 0, request true, 1/120 s, rate and grip 1. Ignition, 42 more ticks to full delivery, brake cutoff, depletion, 160 alternating requests during lockout and 310 released ticks passed. Final charge 0.2104667. Full outlet, sound and livery synchronization remain [Phase 59](../../super-master-v3/phases/phase-59.md).
+- Browser regression runs used already installed Playwright 1.58.2. Commands below used fresh temporary contexts, one suite at a time with a 540 s outer watchdog. All file and browser restrictions remained in force. No test file changed.
+
+```sh
+unset MOTO_LOW MOTO_SLOW_UI
+node tests/web/voice-browser.test.cjs
+node tests/web/room-turns-browser.test.cjs
+node tests/web/pwa-browser.test.js
+node tests/web/gameplay-interactions.test.js
+```
+
+Voice (synthetic microphones, direct and backup) and room turns (in-memory Firebase, Chess, Arrow Escape, Ludo and Snakes & Ladders) passed. These rechecks supersede prior workspace timeouts only for this session and configuration.
+
+| Check | Observed outcome | Meaning |
+|---|---|---|
+| Default Chromium PWA | FAIL. Installability passed. pwa-browser.test.js:94 exceeded 30 s waiting for [data-q=ride] on Quay. | The optional Quay transition did not meet the suite wait. Subsequent offline assertions did not run in this attempt. |
+| Linux PWA retry | FAIL. Reached Ride, selected rain, set offline, reloaded and reached rain/ride again. Line 104 timed out after 30 s waiting for the HUD to exceed 15 km/h. | Offline assets and controls were reachable. The suite never reached all subsequent game and update checks. No PWA-wide pass. |
+| Focused Quay follow-up | FAIL. After the click the offline HUD read 0 km/h and 0:00.000 at 30,014 ms, then 16 km/h and 0:00.358 at 76,189 ms. Document visible, no page errors. | This is diagnostic only. The 30 s gate remains unchanged. |
+| Default Chromium interactions | FAIL. Profile persistence, analytics, eight Tic Tac Toe lines, previews, replay and draw passed. gameplay-interactions.test.js:215 timed out waiting 6 s for #vx in the emulated Android layout sweep. | The wait concerns Moto Apex. No evidence that Phase 02 changed the screen or caused the failure. |
+| Linux interaction retry | FAIL at line 852. Both 14-screen sweeps and the three-view Back test passed. Arrow Escape through Ludo checks passed. Snakes & Ladders showed 7 s where 9 or 10 s was expected after pause, resume and clock advance. | Emulation only. The screen-specific deadline was still 6 s. |
+
+The Linux interaction retry used `node -r ./tools/bike-audit/diagnostics/linux.cjs tests/web/gameplay-interactions.test.js` without MOTO_LOW or MOTO_SLOW_UI. For PWA, applied the executable, environment and launch arguments from that same preloader to Playwright's launchPersistentContext via a disposable runner. No page policy, product, assertion or committed suite edits. The focused Linux follow-up ran the same PWA sequence through line 104, recording the elapsed wall time and reading the existing HUD without changing the clock. A later observation cannot satisfy an expired assertion. Quay caps elapsed time at 0.1 s per callback and has a 2.55 s intro when reduced motion is off (16981–17044). Slow rendering is plausible. The exact cause of each timeout remains unproven. Preserve the failed runs and repeat unmodified on supported hardware before any unconditional regression sign-off.
+
+For QA-01-T the exact Snakes & Ladders clock block from gameplay-interactions.test.js (clock block around line 852, using the existing local server and fresh browser each time) returned 8 s, 8 s, then a pass in three isolated Linux attempts. Two failures remain. This points to variable timing and does not establish a cause. No changes to Snakes & Ladders or the suites. Risk includes an incorrect visible countdown or a timing-sensitive harness. The downstream portions of the failed full suites remain unverified on this host. Keep the passing room test separate because it uses deliberately shortened timers.
+
+### Persistence and change boundary
+
+The [02-E list](REPORT.md#changed-file-register) covers the original implementation. Relative to 02-F, these are the closure changes under docs/aaa-motorcycle/ unless prefixed by /.
+
+| Save | Paths |
+|---|---|
+| 02-G, 02-H, 02-I | CURRENT_TASK.md, LIVE_CHECKPOINT.md, HANDOVER.md, PHASE_PROGRESS.md, CHANGELOG.md, KNOWN_DEFECTS.md, qa/phase-02/CLOSURE.md |
+| 02-G | qa/phase-02/{bind-local,ordinary}.json, /tools/bike-audit/diagnostics/{checks.test,diagnose,export,ordinary,probe,recovery,verify}.cjs |
+| 02-H, 02-I | qa/phase-02/REPORT.md |
+| 02-I | PROJECT_MEMORY.md, CONVERSATION_CONTEXT.md |
+| Separate verification receipt | qa/REMOTE_RECEIPT.md |
+
+Check with `git diff --exit-code 1ac4aa4 HEAD -- . ':!docs/aaa-motorcycle/**' ':!tools/bike-audit/**'` and `node docs/aaa-motorcycle/qa/verify.mjs --remote`. Web tree 13b677707507259e931b34ede4198f734595285a and app tree ddff9fe23dc576995253f01e6902fe3a5057c1bb preserved. No changed assets, licenses, dependencies, signing, engine or production files. Pushing test runs existing Android TEST automation. Docs and QA paths do not meet the web publication path filter. No deployment or distribution approval is implied.
