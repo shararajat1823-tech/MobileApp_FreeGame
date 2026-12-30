@@ -1,0 +1,306 @@
+{
+  "source": "337809211478bc3f28e3031c35cef15d2de579dda706ada89e0e65f30658cdcc",
+  "staged": "8976af91e9ff18bb81ea544bb985e42f153a1130fbff0bdc05ce34f6a0f664eb",
+  "launcher": "test-934195b-local-p",
+  "rig": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52",
+  "scripts": {
+    "menu.cjs": "05eb07b2a00b20071764dd730b7aec5c52d147b1493b46f89acea5c6ee73751c",
+    "launch.cjs": "4df202dcf7eab7e186a12580646e1aacce955ac8a22e3dab4f622623539b8fbe",
+    "fleet.cjs": "427763be464c32ca631abb523153ac0e02bc3ebfd574f6d1e32c1eaf9291fd45"
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "run": {
+        "start": "2026-12-30T21:54:53.761Z",
+        "observations": 142,
+        "browser": "159.0.8154.113",
+        "auditSha256": "eecb619c6c8f550f1ac7584a43d4d7402bcf5722b3c9fa7464060e12a07e96cc"
+      },
+      "model": {
+        "start": "2026-12-30T21:55:31.833Z",
+        "observations": 266,
+        "browser": "159.0.8154.113",
+        "auditSha256": "bee8f2b13d979db75274f6c3aa9e28943ead5637db0b1388409776e82000737e"
+      },
+      "apple": {
+        "start": "2026-12-30T21:54:29.107Z",
+        "observations": 52,
+        "browser": "26.0",
+        "auditSha256": "8b8606d57d51c32ebc1ae04c0e9a694e0e3b218818f486b52e515e6b4eb6a6be"
+      },
+      "ultra": {
+        "start": "2026-12-30T21:55:34.652Z",
+        "observations": 15,
+        "browser": "159.0.8154.113",
+        "auditSha256": "f4376955b705e50d48b0929765deddd9b34ad3ec810144cbce2132cbf2cd682a"
+      },
+      "staticLogSha256": "e195f05284aae01bfd651eb15962e8d10ee80d29864e4de084a4db8250f2078a",
+      "stagedLogSha256": "42a9b155051596a3878bbdd54c96265c51bbb28f7b4afb1198c42bcb61805720",
+      "fallbackLogSha256": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d",
+      "rideLogSha256": "bf985f3495e74f7d0d4c0725432d965a7526d5517267701ca573e0c02040208a",
+      "handlingLogSha256": "bc28415c6b94c4a64ec7113fd5f6b8bbab1b7a57c61c49da26dbe9b585046917"
+    },
+    {
+      "cycle": 2,
+      "run": {
+        "start": "2026-12-30T21:56:36.260Z",
+        "observations": 142,
+        "browser": "159.0.8154.113",
+        "auditSha256": "734154e1f258c2d1303e5025f4fd44a1d3d52f236c64db42437f2424abf8a8fe"
+      },
+      "model": {
+        "start": "2026-12-30T21:56:51.098Z",
+        "observations": 266,
+        "browser": "159.0.8154.113",
+        "auditSha256": "cb853e5f27ffad87585dc24ab53eecf6773a4172b9bfc57c66986ad610b60222"
+      },
+      "apple": {
+        "start": "2026-12-30T21:55:04.906Z",
+        "observations": 52,
+        "browser": "26.0",
+        "auditSha256": "49e0c052a4e3ca4ae142801bb9f8d0865a5f9ecefe9463ffb9d50e105764b713"
+      },
+      "ultra": {
+        "start": "2026-12-30T21:57:16.899Z",
+        "observations": 15,
+        "browser": "159.0.8154.113",
+        "auditSha256": "0c68e9789628d63d76359795ee8c87d97b44e370e867be45e5e91dfde66336a4"
+      },
+      "staticLogSha256": "8375cbd6f9cb7a7d9556d0e9059a1fc6c8b0f7140fd599f32b60630a779be6a0",
+      "stagedLogSha256": "42a9b155051596a3878bbdd54c96265c51bbb28f7b4afb1198c42bcb61805720",
+      "fallbackLogSha256": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d",
+      "rideLogSha256": "bf985f3495e74f7d0d4c0725432d965a7526d5517267701ca573e0c02040208a",
+      "handlingLogSha256": "bc28415c6b94c4a64ec7113fd5f6b8bbab1b7a57c61c49da26dbe9b585046917"
+    },
+    {
+      "cycle": 3,
+      "run": {
+        "start": "2026-12-30T21:58:02.426Z",
+        "observations": 142,
+        "browser": "159.0.8154.113",
+        "auditSha256": "87a7ee50a1e98359924490945bd0cb52fc26e54563897d44246b8118d9bd4815"
+      },
+      "model": {
+        "start": "2026-12-30T21:57:49.278Z",
+        "observations": 266,
+        "browser": "159.0.8154.113",
+        "auditSha256": "cdfb6195f82a9930b07e787e0781d03229d129d0322263ca8561a3710d983a32"
+      },
+      "apple": {
+        "start": "2026-12-30T21:55:40.694Z",
+        "observations": 52,
+        "browser": "26.0",
+        "auditSha256": "516ddee1e5a125b3d83953c7dc210e4d11ea932d1a63c066ccd236dece29ce78"
+      },
+      "ultra": {
+        "start": "2026-12-30T21:58:23.669Z",
+        "observations": 15,
+        "browser": "159.0.8154.113",
+        "auditSha256": "bd3fbf10ead54dc53d7ae77e0db1464ad7ac27f180baa723fe4656b93c7c2ea7"
+      },
+      "staticLogSha256": "e7109acd4ec9482060b1927ecbdfe7617609483ec3ff5f7f6e1b9b6dfe6ba6cf",
+      "stagedLogSha256": "42a9b155051596a3878bbdd54c96265c51bbb28f7b4afb1198c42bcb61805720",
+      "fallbackLogSha256": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d",
+      "rideLogSha256": "bf985f3495e74f7d0d4c0725432d965a7526d5517267701ca573e0c02040208a",
+      "handlingLogSha256": "bc28415c6b94c4a64ec7113fd5f6b8bbab1b7a57c61c49da26dbe9b585046917"
+    }
+  ],
+  "rawViews": [
+    {
+      "name": "Lance",
+      "file": "Lance-front.png",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "2ec03f5def23672662706341131c66a11a7e8bb3ec6aa938b1691e191c10d424"
+    },
+    {
+      "name": "Lance",
+      "file": "Lance-rear.png",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "5d62fd26aa00bfe88945350265eca1cf83607f0224dc42e0d1af27eabfd90ad4"
+    },
+    {
+      "name": "Strada",
+      "file": "Strada-front.png",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "778d95cea2fdaefcb87751a294ca0e5b234c0c0420bf7d7d564e3331f56d200e"
+    },
+    {
+      "name": "Strada",
+      "file": "Strada-rear.png",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "bf67846a33b17a67b6820e81e3313a027459f85070f242f980ed7bd048029ba9"
+    },
+    {
+      "name": "Vortex",
+      "file": "Vortex-front.png",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "72dd2931cecb770c4c3846b4664c7cd263eb29bac402a676d36f747f3daa2177"
+    },
+    {
+      "name": "Vortex",
+      "file": "Vortex-rear.png",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "71322eeeee603a23fbf14a66ec4753085d691f3c231f5f91dd90cda565213376"
+    },
+    {
+      "name": "Marina",
+      "file": "Marina-front.png",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "22aeb1df6a7caad930182aa264d975713d0ce6f9993cd5007a70b66e6cd20191"
+    },
+    {
+      "name": "Marina",
+      "file": "Marina-rear.png",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "519ea08f4c5d1f8d8a0d37cb211b2779836c022bd1a1e8e71a3bd5236a4fb93a"
+    },
+    {
+      "name": "Phantom",
+      "file": "Phantom-front.png",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "faed87406d379339ae9bb8b33c68c3c8ae3f85999fb8121e2d4a312d7b65c887"
+    },
+    {
+      "name": "Phantom",
+      "file": "Phantom-rear.png",
+      "buffer": [
+        3840,
+        2160
+      ],
+      "pixels": [
+        3840,
+        2160
+      ],
+      "sha256": "a6d753330be980d822f6094ce8ff908cbc9467eefc2564192e64a5310c77c2fa"
+    },
+    {
+      "name": "Lance",
+      "file": "Lance-race.png",
+      "buffer": [
+        1688,
+        780
+      ],
+      "pixels": [
+        1688,
+        780
+      ],
+      "sha256": "2c96dd9b5c3d8d2f41b3d733dba327d5033e64aeaafd8a8fb1776ab292f2d551"
+    },
+    {
+      "name": "Strada",
+      "file": "Strada-race.png",
+      "buffer": [
+        1688,
+        780
+      ],
+      "pixels": [
+        1688,
+        780
+      ],
+      "sha256": "49ee2721e1993429fa8928ac4aef718fe99140a6139507e4b2ca0373f24f401d"
+    },
+    {
+      "name": "Vortex",
+      "file": "Vortex-race.png",
+      "buffer": [
+        1688,
+        780
+      ],
+      "pixels": [
+        1688,
+        780
+      ],
+      "sha256": "058204e60ae7e58ae67ed2362f9c10e5f27d4def9a6e278631cea828db3133f6"
+    },
+    {
+      "name": "Marina",
+      "file": "Marina-race.png",
+      "buffer": [
+        1688,
+        780
+      ],
+      "pixels": [
+        1688,
+        780
+      ],
+      "sha256": "4ea50b85c6d46bb5669cbcdd1094df46d45617a1d506bf0c44e700a86cc3a4bf"
+    },
+    {
+      "name": "Phantom",
+      "file": "Phantom-race.png",
+      "buffer": [
+        1688,
+        780
+      ],
+      "pixels": [
+        1688,
+        780
+      ],
+      "sha256": "a4c06cfe4d5698d8d93baca1be315b842c8781c3b347e553f9dab0777082501c"
+    }
+  ]
+}

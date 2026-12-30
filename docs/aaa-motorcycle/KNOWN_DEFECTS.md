@@ -451,3 +451,7 @@ References to 07-P18 and earlier states in the imported package are historical. 
 ## UI-TEST-01-QA · Continuing holds
 
 Read the [attempt history](qa/full-ui-v3-2/OPENING.md). WebKit Escape needed repair. Final repeat verification pending. Keep the 07-P failures and blocker open.
+
+## UI-TEST-01 · Continuing holds
+
+The editions share the Lance chassis and driving model. Physical phone validation and owner visual review remain outstanding. Preserve [07-P20](qa/phase-07/RIDER.md#07-p20) and its missing Vela source, rider contact and other regression findings. This limited preview does not close those gates.

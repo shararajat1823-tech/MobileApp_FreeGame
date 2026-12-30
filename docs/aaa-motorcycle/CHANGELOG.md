@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## UI-TEST-01 · 31 December 2026
+
+Implemented the [night start screen and five selectable bike editions](qa/full-ui-v3-2/OPENING.md) with 36 finishes. All 12 scoped checks passed in three local cycles. Base 29c6ffa746430836f8c05908b5f6094496cc8b18. Changed only web/index.html and motorcycle records. The [local results](qa/full-ui-v3-2/local-results.json) identify the tested bytes, views and logs. See the [remote receipt](qa/REMOTE_RECEIPT.md) for the last verified release.
+
 ## UI-TEST-01-QA · 31 December 2026
 
 Prepared [opening, edition and launch checks](qa/full-ui-v3-2/OPENING.md). The owner requested a clean night start screen and five selectable editions on TEST. Base 934195b22dc5eaa5184958f213624553d2997fe7. Saved three browser harnesses and the attempt history. No runtime or deployment change in this QA checkpoint.

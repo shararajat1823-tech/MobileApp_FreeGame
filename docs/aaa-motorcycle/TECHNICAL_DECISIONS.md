@@ -137,3 +137,7 @@ The owner chose the V3.2 order, then requested one immediate UI change on GitHub
 ## UI-TEST-01-QA · Owner scope
 
 The owner extended the single-screen preview to include five bikes and their own paint patterns. Preserve the locked Lance chassis. Use original add-on bodywork on the same mounts and keep existing performance profiles and purchases. No general phase expansion.
+
+## UI-TEST-01 · Owner scope
+
+The owner authorized this one TEST and GitHub test preview. Remove grey boxes and colour circles from the launch screen. Use chevrons, original night scenery, distinct 3D bodywork and named finishes. Keep existing rider anchors, tunes and saved unlocks. Store edition and per-edition paint with the existing tune. No production authorization.

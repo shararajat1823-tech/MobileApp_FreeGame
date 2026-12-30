@@ -1,5 +1,7 @@
 # Roadmap and gates
 
+**UI-TEST-01** · Implemented the [night start screen and five selectable bike editions](qa/full-ui-v3-2/OPENING.md) with 36 finishes. All 12 scoped checks passed in three local cycles. Check the remote receipt for deployment confirmation, then wait for owner feedback. No further changes until the owner responds.
+
 **UI-TEST-01-QA** · Prepared [opening, edition and launch checks](qa/full-ui-v3-2/OPENING.md). The owner requested a clean night start screen and five selectable editions on TEST. Check the final candidate and publish the single owner-authorized preview to TEST, verify the public release, then wait for owner feedback.
 
 **V32-REG** · Registered the [full UI execution order](full-ui-v3-2/01_EXECUTION_ORDER.md) as a supplement, with [verification](qa/full-ui-v3-2/README.md). Verify independent recovery of the registration. Deliver only the owner-requested opening menu preview on TEST and stop for feedback.

@@ -41,3 +41,28 @@ For the additional WebKit layout check, use a temporary copy of menu.cjs with th
 - Before the Escape fix, the Chrome menu passed three times. WebKit reported 18 of 52 failures after tapping Setup left keyboard focus outside the panel. Close the visible panel in the existing game key handler. Repeat every scoped suite on the corrected candidate.
 
 Large PNGs and browser traces stay outside Git. Device emulation cannot establish phone clarity, frame pacing, thermal behavior or rider clearance. Preserve all older open issues. No claim of full project regression success.
+
+## UI-TEST-01 · 31 December 2026
+
+The new launch screen runs on TEST when the detailed bike loads. Select a bike and finish with the arrows beside their names. Ride Setup exposes the rest of the menu. Race selection and saved progress still belong to the original tune. Lance retains Classic and Lance collections with six finishes each. Strada, Vortex, Marina and Phantom each have six including contrasting graphics. The five share a frame, existing animations, contact points and handling. The added panels and graphics travel into solo racing. Multiplayer synchronization was outside this preview.
+
+### Local verification
+
+All 12 scoped groups passed on each of three repeats of the same source. See [hashes and raw view dimensions](local-results.json). Chrome 159.0.8154.113 and WebKit 26.0 ran headless on macOS 26.6. Node v24.24.0 ran the build and checks above. The staging label uses the registration base. Its hash identifies the candidate with the new code. The public build label changes when GitHub assigns the release SHA.
+
+| Group | Result per cycle |
+| --- | --- |
+| Chrome menu | 142 checks including 17 viewport sizes |
+| Chrome editions | 266 checks including 36 finishes, navigation and persistence |
+| WebKit layout | 52 checks after the Escape fix |
+| Ultra and race | 10 unscaled front and rear stills with matching 3840 × 2160 buffer and PNG at 1920 × 1080 DPR 2, plus 5 moving starts and reloads |
+| Staged race | Three laps, finish, retry and cleanup |
+| Fallback race | Three laps, finish, retry and cleanup |
+| Portrait ride | Quay, rider, acceleration and shaders |
+| Handling | 1,440 steering cases |
+| Node tests | 26 passed |
+| Lint | Passed |
+| Type check | Passed |
+| Site build | Reproducible staged index |
+
+This measures desktop output dimensions. Frame rates at Ultra, real phone performance, visual parity with the reference, and phase acceptance remain unverified. Stop after publication for the owner's review.

@@ -55,3 +55,17 @@ Original procedural garage, circuit, review accessories, surface treatment and m
 ### 07-P18 · Lance TEST race
 
 The locked 07-O base and existing rider, lighting and texture licenses remain unchanged. Runtime adaptations of the project's [original study](qa/phase-07/study/README.md) live in web/index.html. They include the instanced workshop, enamel and tyre shaders, animated chain, rotor, screen, mirrors, paint bank and suit trim. The race reuses one frame design and six extra paint finishes. Original reference images and regenerated Blender exports are excluded from distribution. No additional runtime assets, dependencies or changes to third-party attribution. See [measurements](qa/phase-07/07P-road-rider.json) and [TEST report](qa/phase-07/RIDER.md).
+
+### UI-TEST-01 · Moto Apex night and bike editions
+
+GameWePlay original procedural 3D bodywork, shader graphics and night environment in web/index.html. The references informed the design only. No copied images, new external files, purchases, license grants or third-party changes. The locked Lance base in web/vx-vela.js retains SHA-256 `3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52` and the existing rights and restrictions above. All additions use the existing local metric coordinates and rig. Runtime Three.js geometry requires no separate export. The generated light backdrop is 2048 × 1024 and the road texture is 1536 × 1536.
+
+| Edition | Added geometry | Additional triangles |
+| --- | --- | ---: |
+| Lance | Original panels | 0 |
+| Strada | Endurance panels and screen | 6,396 |
+| Vortex | Stacked aerodynamic fins | 5,488 |
+| Marina | Curved intake panels | 3,600 |
+| Phantom | Exhaust and blades | 2,500 |
+
+The [test record](qa/full-ui-v3-2/OPENING.md) and [source hashes](qa/full-ui-v3-2/local-results.json) apply to this TEST preview only. No new independent frame, rider or LOD set.
