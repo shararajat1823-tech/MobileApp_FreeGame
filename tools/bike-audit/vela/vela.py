@@ -187,8 +187,8 @@ for s,t in [(-1,'R'),(1,'L')]:
     anchor('lift_'+t,(.092,s*.086,.842),root)
     anchor('lever_'+t,(1.119,s*.277,.896),steer)
 anchor('brake',(1.119,-.277,.896),steer)
-anchor('exhaust_0',(.029,-.219,.503),root)
-anchor('dash',(1.244,0,.961),steer)
+anchor('exhaust_0',(.029,-.282,.503),root)
+anchor('dash',(1.18,0,.979),root)
 anchor('steering_axis_ground',(L+trail,0,0),root)
 
 B.context.view_layer.update()
@@ -217,7 +217,7 @@ def drill(n,x,z,y,R,r,pitch,N,mt):
         a=i*tau/N
         for j in range(2):
             middle=R-r*(.25+.5*j)
-            t=a+(j*.37)*tau/N
+            t=a+(j*.24)*tau/N
             outer=[];hole=[]
             for m in range(16):
                 u=m//4;f=m%4/4
@@ -271,8 +271,12 @@ for F,x,z,w,par in [(False,0,RR,.100,rear),(True,L,RF,.060,front)]:
             if i%2==0:cap('Hub bolt',x+.035*cos(a),y+s*.005,z+.035*sin(a),.005,s)
         parent=slide if F else swing
         angle=151 if F else 34
-        arc('Radial caliper',x,y,z,R+.014,.049,.049,angle-21,angle+21,titan,18,.006)
-        arc('Caliper crown',x,y+s*.024,z,R+.005,.01,.031,angle-16,angle+16,brass,18,.003)
+        arc('Radial caliper',x,y+s*.0155,z,R+.014,.018,.044,angle-21,angle+21,titan,18,.001)
+        arc('Inner pad housing',x,y-s*.014,z,R+.012,.014,.041,angle-19,angle+19,titan,18,.0008)
+        arc('Caliper bridge',x,y,z,R+.016,.04,.011,angle-15,angle+15,rim,16,.001)
+        for offset in [-1,1]:
+            arc('Pad lining',x,y+offset*.006,z,R-.001,.004,.026,angle-16,angle+16,carbon,15,.0006)
+        arc('Caliper crown',x,y+s*.024,z,R+.005,.01,.031,angle-16,angle+16,brass,18,.0007)
         for da in [-13,0,13]:
             bx,bz=x+(R-.010)*cos(radians(angle+da)),z+(R-.010)*sin(radians(angle+da))
             disk('Piston',bx,y+s*.028,bz,.014,.008,titan,28,.002)
@@ -301,7 +305,7 @@ for s in sides:
     disk('Lower lug',L,y,RF,.035,.048,titan,40,.004)
     cap('Axle cap',L,s*.139,RF,.018,s)
     curve('Brake hose',[(1.307,.094*s,.4),(1.34,.145*s,.51),(1.323,.154*s,.63),(1.203,.162*s,.845)],.004,rubber)
-    plate('Mudguard stays',[(1.34,.586),(1.406,.61),(1.41,.412),(1.375,.385)],s*.081,.009,carbon,.005)
+    plate('Mudguard stays',[(1.34,.586),(1.406,.61),(1.41,.412),(1.375,.385)],s*.081,.009,carbon,.0012)
 disk('Front spindle',L,0,RF,.016,.279,alloy)
 # Crown and side returns with a continuous inner liner
 rows=[]
@@ -311,18 +315,18 @@ for i in range(37):
 skin('Carbon mudguard',rows,carbon,sub=2)
 for s in sides:arc('Fender piping',L,s*.08,RF,.304,.002,.005,56,132,red,40)
 parent=swing
-disk('Rear spindle',0,0,RR,.022,.295,alloy)
+disk('Rear spindle',0,0,RR,.022,.354,alloy)
 for s in sides:
-    plate('Boxed swing beam', [(-.058,.352),(.066,.383),(.283,.448),(.517,.519),(.594,.485),(.593,.409),(.388,.362),(.117,.308),(-.056,.296)],s*.139,.042,titan,.009)
-    plate('Swing recess',[(.123,.367),(.48,.472),(.51,.448),(.4,.403),(.204,.359)],s*.160,.004,rim,.002)
-    plate('Adjuster rail',[(-.041,.354),(.08,.354),(.086,.305),(-.039,.305)],s*.163,.01,black,.002)
-    cap('Rear nut',0,s*.172,RR,.019,s)
+    plate('Boxed swing beam', [(-.058,.352),(.066,.383),(.283,.448),(.517,.519),(.594,.485),(.593,.409),(.388,.362),(.117,.308),(-.056,.296)],s*.153,.042,titan,.009)
+    plate('Swing recess',[(.123,.367),(.48,.472),(.51,.448),(.4,.403),(.204,.359)],s*.174,.004,rim,.002)
+    plate('Adjuster rail',[(-.041,.354),(.08,.354),(.086,.305),(-.039,.305)],s*.177,.01,black,.002)
+    cap('Rear nut',0,s*.186,RR,.019,s)
     rod('Tensioner',(-.063,.14*s,.328),(.054,.14*s,.328),.006,alloy)
 
 collection('30  /  Monocoque and rider')
 parent=root
-shell('Seat subframe',[(-.193,.045,.928,.96),(.006,.093,.823,.918),(.201,.105,.758,.866),(.358,.115,.713,.837),(.55,.12,.686,.82),(.659,.143,.62,.83)],carbon,2)
-shell('Blade tail',[(-.252,.024,.985,.994),(-.237,.078,.966,1.013),(-.18,.122,.922,1.016),(-.106,.165,.891,1.01),(.078,.173,.825,.966),(.187,.158,.785,.931),(.265,.13,.766,.866),(.323,.117,.737,.826)],red)
+shell('Seat subframe',[(-.193,.045,.928,.96),(.006,.093,.823,.918),(.201,.105,.758,.866),(.358,.115,.713,.793),(.55,.105,.686,.813),(.659,.143,.62,.83)],carbon,2)
+shell('Blade tail',[(-.252,.024,.985,.994),(-.237,.078,.966,1.013),(-.18,.122,.922,1.016),(-.106,.165,.891,1.01),(.078,.173,.825,.966),(.187,.149,.785,.89),(.265,.118,.766,.815),(.323,.104,.737,.802)],red)
 shell('Aft diffuser',[(-.216,.042,.954,.978),(-.137,.093,.906,.941),(.114,.147,.766,.878),(.207,.126,.745,.836),(.304,.107,.742,.786)],black,2)
 shell('Saddle',[(.176,.109,.844,.921),(.196,.138,.806,.936),(.244,.149,.781,.886),(.301,.148,.774,.83),(.36,.139,.773,.83),(.43,.126,.779,.83),(.471,.119,.781,.83),(.536,.107,.788,.834),(.60,.096,.802,.865),(.625,.101,.805,.886)],leather)
 shell('Tank',[(.519,.104,.807,.845),(.553,.12,.748,.912),(.637,.155,.704,.998),(.731,.195,.719,1.045),(.858,.209,.749,1.069),(.969,.188,.777,1.045),(1.023,.152,.792,.988),(1.045,.097,.83,.934)],red,3,
@@ -351,17 +355,17 @@ for s in sides:
     curve('Seat piping',[(.254,s*.142,.846),(.31,s*.142,.802),(.449,s*.126,.806),(.538,s*.103,.808)],.002,rim)
 collection('40  /  Sculpted aero')
 parent=root
-shell('Keel',[(.392,.086,.214,.233),(.436,.141,.163,.232),(.5,.17,.143,.27),(.666,.179,.142,.293),(.949,.204,.142,.343),(1.016,.17,.151,.337),(1.044,.122,.244,.298)],black,2)
+shell('Keel',[(.437,.086,.214,.233),(.453,.141,.163,.232),(.5,.17,.143,.27),(.666,.179,.142,.293),(.949,.166,.142,.343),(1.016,.17,.151,.337),(1.044,.122,.244,.298)],black,2)
 for s in sides:
-    panel('Belly blade',[(.342,.257,.158,.418,.303,.189,0),(.426,.204,.178,.513,.284,.215,.005),(.542,.145,.151,.814,.35,.221,.027),(.759,.137,.143,.97,.488,.229,.036),(.955,.144,.145,1.053,.486,.193,.04),(1.016,.166,.15,1.065,.35,.164,.016),(1.041,.247,.16,1.05,.253,.161,.001)],s,deep,.014)
-    panel('Chin porcelain',[(.406,.252,.184,.421,.261,.19,0),(.533,.24,.21,.548,.259,.215,.002),(.802,.266,.226,.843,.317,.233,.005),(.969,.328,.234,1.005,.406,.23,.007),(1.015,.382,.213,1.047,.445,.207,0)],s,paint,.007)
+    panel('Belly blade',[(.401,.257,.158,.418,.303,.189,0),(.426,.204,.178,.513,.284,.215,.005),(.542,.145,.151,.814,.35,.221,.027),(.759,.14,.143,.97,.488,.229,.036),(.955,.144,.145,1.053,.486,.193,.04),(1.016,.166,.15,1.065,.35,.164,.016),(1.041,.247,.16,1.05,.253,.161,.001)],s,deep,.014)
+    panel('Chin porcelain',[(.431,.252,.184,.421,.261,.19,0),(.533,.24,.21,.548,.259,.215,.002),(.802,.266,.226,.843,.317,.233,.005),(.969,.328,.234,1.005,.406,.23,.007),(1.015,.382,.213,1.047,.445,.207,0)],s,paint,.007)
     panel('Radiator gill',[(.65,.549,.18,.665,.577,.18,0),(.73,.493,.216,.779,.671,.214,.022),(.91,.429,.214,.96,.739,.238,.024),(1.044,.409,.193,1.179,.72,.241,.024),(1.071,.46,.181,1.263,.72,.207,.012)],s,dark,.024)
-    panel('Side fairing',[(.639,.659,.184,.647,.669,.185,0),(.75,.603,.215,.79,.736,.196,.026),(.945,.587,.258,.953,.812,.209,.016),(1.088,.592,.269,1.113,.864,.25,.021),(1.235,.693,.25,1.294,.894,.265,.018),(1.312,.761,.222,1.393,.825,.224,.018)],s,red,.018)
-    panel('Scythe',[(.679,.657,.207,.696,.668,.208,.003),(.831,.661,.245,.827,.714,.235,.004),(1.024,.667,.278,1.054,.758,.267,.004),(1.145,.682,.285,1.211,.815,.274,.004),(1.309,.791,.263,1.328,.818,.26,0)],s,paint,.007)
+    panel('Side fairing',[(.639,.659,.184,.647,.669,.185,0),(.75,.603,.215,.79,.736,.196,.026),(.945,.587,.258,.953,.812,.209,.016),(1.088,.592,.269,1.113,.799,.25,.021),(1.235,.693,.25,1.294,.837,.265,.018),(1.312,.761,.222,1.393,.825,.224,.018)],s,red,.018)
+    panel('Scythe',[(.679,.657,.207,.696,.668,.208,.003),(.831,.661,.245,.827,.714,.235,.004),(1.024,.667,.278,1.054,.758,.267,.004),(1.145,.682,.285,1.211,.794,.272,.004),(1.309,.791,.263,1.328,.818,.26,0)],s,paint,.007)
     panel('Lower ram return',[(.586,.456,.2,.607,.454,.2,.002),(.751,.431,.22,.811,.504,.24,.013),(.88,.391,.222,.97,.54,.267,.03),(1.002,.371,.215,1.135,.611,.263,.024),(1.053,.388,.186,1.205,.666,.25,.026),(1.078,.48,.185,1.223,.675,.24,.014)],s,red,.015)
     panel('Carbon undercut',[(.755,.541,.236,.767,.546,.24,0),(.924,.54,.257,1.002,.57,.269,.008),(1.046,.554,.262,1.125,.634,.276,.008),(1.192,.659,.261,1.204,.665,.254,0)],s,carbon,.008)
     # nose side supports and intakes
-    panel('Ram cheek',[(1.179,.701,.22,1.184,.833,.234,0),(1.225,.689,.24,1.247,.919,.246,.024),(1.346,.702,.215,1.365,.945,.192,.042),(1.439,.738,.163,1.468,.906,.142,.036),(1.505,.758,.064,1.536,.858,.083,.023),(1.524,.789,.06,1.551,.848,.058,.012)],s,red,.031)
+    panel('Ram cheek',[(1.179,.701,.22,1.205,.796,.228,0),(1.225,.689,.24,1.271,.914,.246,.024),(1.346,.702,.215,1.365,.945,.192,.042),(1.439,.738,.163,1.468,.906,.142,.036),(1.505,.758,.064,1.536,.858,.083,.023),(1.524,.789,.06,1.551,.848,.058,.012)],s,red,.031)
     panel('Running recess',[(1.231,.876,.259,1.238,.889,.263,.002),(1.334,.821,.262,1.348,.895,.252,.011),(1.435,.798,.222,1.466,.869,.19,.016),(1.489,.799,.15,1.532,.848,.111,.019),(1.514,.808,.106,1.533,.822,.085,0)],s,black,.018)
     curve('Light guide',[(1.272,s*.263,.87),(1.384,s*.249,.85),(1.466,s*.202,.825),(1.511,s*.133,.818),(1.53,s*.103,.833)],.005,lamp)
     for j in range(2):
@@ -381,8 +385,172 @@ screen=[canopy(*p) for p in cab]
 skin('Windscreen',[r+[(x-.002,y*.976,z-.0035) for x,y,z in reversed(r)] for r in screen],glass,sub=2)
 curve('Rolled upper lip',screen[0],.003,black)
 for s in [0,-1]:curve('Screen rail',[row[s] for row in screen],.006,black)
+collection('50  /  Powertrain')
+parent=root
+# Enclosed crank chamber and transmission core.
+shell('Crankcase',[(.505,.091,.365,.495),(.551,.13,.296,.547),(.701,.166,.231,.604),(.843,.17,.224,.59),(.938,.153,.295,.519),(.969,.102,.41,.508)],titan,2)
+plate('Barrel',[(.653,.487),(.792,.44),(.973,.674),(.797,.74)],0,.32,iron,.018)
+plate('Cam cover',[(.757,.693),(.952,.638),(1.002,.724),(.795,.797)],0,.342,rim,.017)
+for j in range(7):
+    h=j*.018
+    plate('Cooling rib',[(.70+h*.53,.536+h),(.87+h*.6,.493+h),(.876+h*.6,.50+h),(.71+h*.53,.544+h)],0,.335,titan,.003)
+for s in sides:
+    for x,z,r in [(.77,.381,.114),(.881,.422,.073),(.641,.411,.065),(.704,.516,.045)]:
+        y=s*(.184 if r>.1 else .16)
+        disk('Clutch housing',x,y,z,r,.068,rim,56,.005)
+        disk('Raised case',x,y+s*.033,z,r*.88,.02,brass if r>.1 else titan,56,.005)
+        band('Face relief',x,y+s*.043,z,r*.7,.002,.004,alloy)
+        disk('Boss',x,y+s*.044,z,r*.28,.008,black,40,.002)
+        cap('Inspection',x,y+s*.049,z,.013,s,titan)
+        for i in range(10):
+            cap('Cover bolt',x+r*.92*cos(tau*i/10),y+s*.036,z+r*.92*sin(tau*i/10),.0045,s)
+    for x,z in [(.516,.603),(.555,.664),(.627,.69),(.479,.716),(.533,.413),(.487,.389)]:
+        cap('Frame hardware',x,s*.182,z,.009,s)
+    curve('Coolant',[(.885,s*.16,.529),(.902,s*.186,.61),(.989,s*.183,.627),(1.043,s*.152,.61)],.018,rubber)
+    curve('Return',[(.636,s*.13,.709),(.569,s*.191,.618),(.594,s*.19,.482),(.665,s*.177,.389)],.009,black)
+    curve('Harness',[(.399,s*.081,.753),(.518,s*.153,.661),(.597,s*.164,.617),(.689,s*.152,.694)],.008,rubber)
+# Radiator with individually modelled fins.
+plate('Heat exchanger',[(.958,.421),(1.01,.409),(1.126,.663),(1.078,.683)],0,.351,black,.005)
+for i in range(35):
+    z=.415+.007*i;x=1.013+(z-.41)*.452
+    rod('Radiator fin',(x,-.169,z),(x,.169,z),.0017,titan,K=8,b=0)
+for s in [-1,0,1]:rod('Core rail',(1.015,s*.171,.41),(1.134,s*.171,.663),.008,rim,K=14)
+for i in range(4):
+    y=(i-1.5)*.068
+    curve('Header',[(.921,y,.566),(.966,y,.503),(.977,y,.367),(.954,y,.248),(.861,y,.205),(.631,y*.6-.068,.199),(.592,-.196,.246)],.023,brass)
+    rod('Port flange',(.912,y,.563),(.939,y,.54),.032,titan)
+# Silencer and recessed genuine annular outlet, right side.
+a=V((.029,-.282,.503));v=V((.872,.024,-.489)).normalized()
+curve('Collector',[(.758,-.068,.222),(.579,-.272,.245),(.421,-.281,.286),a+.361*v,a+.29*v],.036,brass)
+def cone(n,p,q,r1,r2,m):
+    return rod(n,a+p*v,a+q*v,r1,m,r2,56,.002)
+cone('Silencer',.046,.293,.069,.063,titan)
+cone('Swage',.283,.337,.064,.035,brass)
+cone('Carbon end cap',.019,.079,.049,.071,carbon)
+cone('Dark throat',.014,.024,.038,.041,dark)
+u=v.orthogonal().normalized();b=v.cross(u)
+skin('Titanium outlet',[[a+v*h+r*(cos(t)*u+sin(t)*b) for h,r in [(0,.039),(.03,.052),(.03,.036),(.0,.034)]] for t in (i*tau/64 for i in range(64))],alloy,.0008,loop=True)
+for h in [.064,.183,.277]:
+    cone('Silencer clamp',h,h+.012,.072-h*.02,.072-h*.02,alloy if h!=.183 else black)
+    for j in range(8):
+        d=u*cos(pi*j/4)+b*sin(pi*j/4)
+        rod('Rivet',a+(h+.005)*v+.064*d,a+(h+.005)*v+.073*d,.003,titan,K=12,b=.0002)
+rod('Pipe stay',(.184,-.281,.451),(.345,-.089,.764),.009,titan)
+cap('Exhaust stay',.185,-.31,.469,.009,-1)
+# Rising rate rear unit inboard.
+p=V((.376,0,.419));q=V((.493,0,.733));v=(q-p).normalized()
+rod('Shock ram',p,q,.017,silver)
+rod('Damper',p+v*.17,q,.031,gold)
+for h in [.036,.255,.274]:
+    rod('Coil seat',p+h*v,p+(h+.016)*v,.048,titan)
+curve('Spring',[p+v*(.051+.206*i/256)+.039*(V((0,1,0))*cos(tau*8*i/256)+v.cross(V((0,1,0)))*sin(tau*8*i/256)) for i in range(257)],.0065,gold,poly=True,res=2)
+for h in [p,q]:disk('Eyelet',h.x,0,h.z,.026,.14,titan)
+for s in sides:
+    rod('Suspension clevis',(.375,s*.126,.417),(.376,s*.061,.419),.023,titan)
+    rod('Subframe strut',(.151,s*.104,.79),(.511,s*.161,.596),.012,rim)
+collection('55  /  Final drive')
+# Static reference chain in the chain line inside the left arm.
+for x,z,R,N,par in [(0,RR,.123,46,rear),(.65,.437,.054,20,root)]:
+    parent=par
+    band('Sprocket race',x,.119,z,R,.009,.023,brass,96)
+    disk('Drive flange',x,.101,z,.053,.029,titan)
+    for j in range(N):
+        t=j*tau/N
+        rod('Sprocket tooth',(x+cos(t)*(R-.006),.119,z+sin(t)*(R-.006)),(x+cos(t)*(R+.005),.119,z+sin(t)*(R+.005)),.006,brass,.0035,8,.0005)
+    if x==0:
+        for j in range(8):
+            t=j*tau/8
+            spokes('Sprocket web',x,z,t,[(.03,0,.011,.119,.006),(.056,.02,.012,.119,.005),(.084,.08,.009,.119,.004),(.107,.19,.017,.119,.005),(.111,.23,.014,.119,.005)],titan)
+            cap('Drive bolt',.045*cos(t),.116,z+.045*sin(t),.005,1)
+parent=root
+phi=math.atan2(.437-RR,.65);alpha=math.acos((.123-.054)/math.hypot(.65,.437-RR))
+def orbit(x,z,r,t):return V((x+r*cos(t),.12,z+r*sin(t)))
+pts=[]
+for j in range(25):pts.append(orbit(0,RR,.123,phi+alpha+(tau-2*alpha)*j/24))
+u1=orbit(.65,.437,.054,phi-alpha);u2=pts[-1]
+pts.extend([u2.lerp(u1,i/40) for i in range(1,40)])
+for j in range(11):pts.append(orbit(.65,.437,.054,phi-alpha+2*alpha*j/10))
+u1=pts[0];u2=pts[-1]
+pts.extend([u2.lerp(u1,i/40) for i in range(1,40)])
+for j,p in enumerate(pts):
+    q=pts[(j+1)%len(pts)]
+    disk('Roller',p.x,p.y,p.z,.0058,.015,iron,14,.0003)
+    for s in [-1,1]:
+        off=V((0,s*(.0067+.0017*(j%2)),0))
+        rod('Link',p+off,q+off,.0034,brass if j%2 else titan,K=8,b=.00045)
+    disk('Pin',p.x,.129,p.z,.0027,.003,alloy,10,.0003)
+plate('Chain guard',[(.045,.478),(.362,.498),(.459,.534),(.233,.527),(.107,.507)],.12,.018,carbon,.005)
+rod('Guard bracket',(.259,.151,.423),(.259,.126,.517),.009,rim)
+collection('60  /  Cockpit and controls')
+parent=steer
+for s in sides:
+    rod('Clip on',(fork(.866),s*.113,.866),(1.101,s*.246,.873),.014,titan)
+    a=V((1.055,s*.302,.873));v=V((-.42,s*.907,0)).normalized()
+    rod('Grip '+str(s),a-.061*v,a+.061*v,.016,rubber,K=48)
+    for i in range(16):
+        p=a+(.007*i-.054)*v
+        rod('Grip rib',p,p+.002*v,.0167,carbon,K=32,b=.0002)
+    rod('Bar end',a+.059*v,a+.075*v,.019,black,b=.002)
+    rod('Switch housing',a-.091*v,a-.06*v,.029,black,K=32,b=.003)
+    for j,m in enumerate([red,gold,alloy]):
+        p=a-.076*v+V((-.009,0,.024-j*.014))
+        rod('Thumb switch',p,p+V((-.018,0,0)),.005,m,K=16)
+    rod('Lever pivot',a-.105*v,(1.158,s*.228,.903),.012,black)
+    curve('Control lever',[(1.158,s*.228,.903),(1.119,s*.277,.896),(1.088,s*.328,.889),(1.086,s*.353,.89)],.0065,alloy)
+    disk('Lever end',1.086,s*.352,.89,.009,.014,alloy)
+    curve('Control line',[(1.132,s*.213,.889),(1.182,s*.199,.931),(1.236,s*.163,.905),(1.214,s*.087,.821)],.004,rubber)
+rod('Master cylinder',(1.133,-.242,.881),(1.133,-.242,.934),.024,brass)
+rod('Reservoir cap',(1.133,-.242,.931),(1.133,-.242,.94),.026,black)
+parent=root
+rod('Dash mount',(1.175,0,.838),(1.211,0,.965),.013,titan)
+gauge=[]
+gauge.append(plate('Dash housing',[(1.205,.924),(1.277,1.015),(1.309,.987),(1.232,.904)],0,.211,black,.009))
+gauge.append(plate('Dash glass',[(1.209,.932),(1.268,1.009),(1.271,1.005),(1.214,.928)],0,.194,glass,.002))
+def dial(y,h,dy,dh,m):
+    x=1.241+h*.785
+    gauge.append(rod('TFT ribbon',(x-.003,y,.961+h),(x+dh*.785-.003,y+dy,.961+h+dh),.0017,m,K=12,b=0))
+for j in range(25):dial((j-12)*.0068,.021,0,.005,lamp if j<15 else (red if j<21 else titan))
+for y in [-.058,.033,.069]:
+    for h in [-.022,-.014,-.006]:dial(y,h,.016,0,alloy)
+for h in [-.019,0,.019]:dial(-.016,h,.022,0,lamp)
+for y in [-.016,.006]:dial(y,-.019,0,.038,lamp)
+for o in gauge:o.location+=V((-.055,0,.018))
+collection('70  /  Fixings and cutlines')
+parent=root
+for s in sides:
+    for x,y,z in [(.762,.234,.674),(.991,.264,.721),(1.249,.258,.75),(.947,.226,.31),(.596,.201,.239),(.127,.169,.876),(.567,.209,.454)]:
+        cap('Quarter turn',x,y*s,z,.005,s)
+    for k in range(3):
+        curve('Outlet spline',[(.843+k*.052,s*(.248+.009*k),.55),(.851+k*.054,s*(.251+.011*k),.56),(.909+k*.054,s*(.262+.009*k),.596)],.0035,titan)
+    curve('Carbon tip edge',[(.688,s*.208,.648),(.857,s*.247,.605),(1.008,s*.267,.597),(1.109,s*.266,.632)],.003,black)
+    curve('Seat stitch',[(.263,s*.126,.836),(.335,s*.119,.82),(.426,s*.107,.819),(.518,s*.086,.822)],.0012,titan)
+    curve('Intake stay',[(1.078,s*.129,.769),(1.202,s*.19,.769),(1.353,s*.192,.803)],.011,black)
+    curve('Tank scallop',[(.62,s*.147,.888),(.7,s*.185,.934),(.822,s*.206,.962),(.932,s*.19,.953)],.003,deep)
+    for j in range(3):
+        parent=rear
+        arc('Sidewall emboss',0,.099*s,RR,.272+.003*j,.001,.001,100,185,tyre,48,0)
+        parent=front
+        arc('Sidewall emboss',L,.059*s,RF,.256+.002*j,.001,.001,112,184,tyre,44,0)
 
+    parent=root
 
+# Blender's bevel caps carry independent seam vertices. Weld the authored tube ends.
+# Keep the original control curves as named paths in the file for re-editing.
+B.context.view_layer.update()
+dg=B.context.evaluated_depsgraph_get()
+for o in list(S.objects):
+    if o.type!='CURVE':continue
+    o.data.use_fake_user=True
+    m=B.data.meshes.new_from_object(o.evaluated_get(dg))
+    bm=bmesh.new();bm.from_mesh(m)
+    bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-7)
+    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+    bm.to_mesh(m);bm.free();m.update()
+    name=o.name;coll=o.users_collection[0]
+    nd=new('tube',m);nd.parent=o.parent;nd.matrix_parent_inverse=o.matrix_parent_inverse
+    nd['editable_path']=o.data.name
+    B.data.objects.remove(o,do_unlink=True)
+    nd.name=name
 collection('90  /  Studio')
 parent=None
 S.world=B.data.worlds.new('White room')
@@ -404,7 +572,7 @@ light('Floor pool',(.2,.4,2.3),2.4,1.4,48,(1,1,1),(.4,1.85,0))
 cam=new('Studio lens',B.data.cameras.new('Review'))
 S.camera=cam
 cam.data.lens=68
-cam.location=(3.20,-3.22,1.37)
+cam.location=(3.55,-3.81,1.42)
 cam.rotation_euler=(V((.737,0,.55))-cam.location).to_track_quat('-Z','Y').to_euler()
 S.render.resolution_x=1920;S.render.resolution_y=1080
 S.render.image_settings.color_mode='RGB'
@@ -429,5 +597,16 @@ B.context.view_layer.update()
 S['Source']='GameWePlay / S07 Vela / metres / X forward / Y left / Z up'
 S['State']='Isolated form study. Select Root to position. Steering local Z, wheels local Y. No runtime integration.'
 B.context.preferences.filepaths.save_version=0
+if not study:
+    rest={};counts=[0]*6
+    dg=B.context.evaluated_depsgraph_get()
+    for o in S.objects:
+        if o.type!='MESH' or o.name=='Ground':continue
+        rest[o.name]=[list(v) for v in o.matrix_world]
+        ev=o.evaluated_get(dg);m=ev.to_mesh()
+        ct=[len(o.data.vertices),len(o.data.polygons),len(o.data.loop_triangles),len(m.vertices),len(m.polygons),len(m.loop_triangles)]
+        counts=[a+b for a,b in zip(counts,ct)];ev.to_mesh_clear()
+    (out/'evidence').mkdir(exist_ok=True)
+    (out/'evidence'/'rest.json').write_text(json.dumps([rest,counts]))
 print('MODELED',len(S.objects),S.name,flush=True)
 B.ops.wm.save_as_mainfile(filepath=str(out/('Study.blend' if study else 'S07-Vela.blend')),compress=True)

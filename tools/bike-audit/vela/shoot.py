@@ -37,7 +37,50 @@ def studio(key):
     elif key=='Drive':pose((-.24,1.855,.67),(.202,0,.391),46)
     B.data.objects['Ground'].hide_render=key in ortho
     shot(key)
-if mode=='review':
+if mode=='spin':
+    # orbit with an open final sample. Closing interval is the same 3 degrees.
+    S.render.fps=24
+    for i in range(120):
+        angle=2*pi*i/120
+        pose((.709+5.48*cos(angle),5.48*sin(angle),1.45),lens=64)
+        name='Vela-%03d'%i
+        if not (out/(name+'.png')).exists():shot(name)
+elif mode=='film':
+    scene=B.data.scenes.new('S07 | 360')
+    scene.render.resolution_x=W;scene.render.resolution_y=H
+    scene.render.resolution_percentage=100
+    scene.render.fps=24;scene.frame_start=1;scene.frame_end=120
+    scene.view_settings.view_transform='Standard'
+    seq=scene.sequence_editor_create().strips
+    clip=seq.new_image('Orbit',str(out/'Vela-000.png'),1,1)
+    for i in range(1,120):clip.elements.append('Vela-%03d.png'%i)
+    clip.frame_final_duration=120
+    r=scene.render;r.image_settings.file_format='FFMPEG'
+    r.ffmpeg.format='MPEG4';r.ffmpeg.codec='H264';r.ffmpeg.constant_rate_factor='HIGH'
+    r.filepath=str(out.parent/'Vela-360.mp4')
+    B.ops.render.render(animation=True,scene=scene.name)
+elif mode in ['Clay','Wire']:
+    pose((3.5,-3.73,1.42),(.737,0,.55),68)
+    material=B.data.materials.new('Inspection')
+    material.use_nodes=True
+    nodes=material.node_tree.nodes;links=material.node_tree.links
+    bs=nodes.get('Principled BSDF')
+    bs.inputs['Base Color'].default_value=(.48,.51,.54,1)
+    bs.inputs['Roughness'].default_value=.42
+    if mode=='Wire':
+        B.data.objects['Ground'].hide_render=True
+        for o in S.objects:
+            for mod in o.modifiers:
+                if mod.type in ['SUBSURF','BEVEL','WEIGHTED_NORMAL']:mod.show_render=False
+        wire=nodes.new('ShaderNodeWireframe')
+        wire.inputs[0].default_value=.00056
+        mix=nodes.new('ShaderNodeMixRGB')
+        mix.inputs[1].default_value=(.45,.58,.71,1)
+        mix.inputs[2].default_value=(.007,.02,.04,1)
+        links.new(wire.outputs[0],mix.inputs[0]);links.new(mix.outputs[0],bs.inputs['Base Color'])
+    S.view_layers[0].material_override=material
+    shot(mode)
+elif mode=='review':
     for key in ['Hero','Right','Front','Aft']:studio(key)
 elif mode=='studio':
     for key in ['Aft',*ortho,'Cockpit','Brake','Drive']:studio(key)

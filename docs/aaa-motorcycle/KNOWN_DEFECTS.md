@@ -271,3 +271,7 @@ The 75 original records and their phase assignments above remain intact. [Timing
 ## 07-B · source inspection
 
 **S07 Vela · 07-B · offline source only.** Blender reopened a 434-object study. First 960 × 540 review showed clipped front tyre, a floor stripe, exposed tail through the seat, unfinished engine bay and missing controls. Widened review cameras and disabled the ground in orthos. Study and design drawing local. QA remains pending. [Design and checks](qa/phase-07/DESIGN.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or deployment.
+
+## 07-C · source inspection
+
+**S07 Vela · 07-C · offline source only.** First refined build (02) exposed rear-chain clearance, dashboard datum, seam, bevel and missing pre-save inventory failures. Missing cosine import interrupted framing. Build 03 corrected closed caps and counts but failed rear guard and camera framing. Sampled clashes at the controls, brake rotors, swing beam and dash. Build 04 revised the guard and fork stays, calipers, exhaust alignment, dash placement, controls, upper panels and orbit distance. Fresh reopen passed 21 geometric checks once (1589 meshes). Further clearance and visual review pending. Local renders in progress. [Design and checks](qa/phase-07/DESIGN.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or deployment.

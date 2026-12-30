@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-C · S07 Vela · 30 December 2026
+
+First refined build (02) exposed rear-chain clearance, dashboard datum, seam, bevel and missing pre-save inventory failures. Missing cosine import interrupted framing. Build 03 corrected closed caps and counts but failed rear guard and camera framing. Sampled clashes at the controls, brake rotors, swing beam and dash. Build 04 revised the guard and fork stays, calipers, exhaust alignment, dash placement, controls, upper panels and orbit distance. Fresh reopen passed 21 geometric checks once (1589 meshes). Further clearance and visual review pending. Local renders in progress. Base c77e2451d80b8186eb515556f2459d73d1e92a7b. Complete clearance, studio and turntable evidence and repeat source QA.
+
 ## 07-B · S07 Vela · 30 December 2026
 
 Blender reopened a 434-object study. First 960 × 540 review showed clipped front tyre, a floor stripe, exposed tail through the seat, unfinished engine bay and missing controls. Widened review cameras and disabled the ground in orthos. Study and design drawing local. QA remains pending. Base b48ac0de096c867740014305f374f3c1f1405cbc. Refine the surfaces, drivetrain, cockpit and controls before testing the saved source.
