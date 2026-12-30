@@ -1,0 +1,1986 @@
+{
+ "studies": {
+  "A": {
+   "sha256": "f8f463b9b09940268c2dfcae58bb76430d0c2168e9eb2250121eab8e7f1b3270",
+   "shots": {
+    "Front": "a8fcb60aae4db1e135e88521db1b2ef440e40cad6503d3711799f6c4a564c8d3",
+    "Side": "95510f292d7046219eb8dd64faa0d2fe2e140d38a794a72ec87088f08347364c",
+    "ThreeQuarter": "c09f6b11c192a30335754dfb959af14cb3a40ba5d94255c5bc84c4b7341587a5",
+    "Detail": "38ae8497baf770a373daa879741eb64b85f032d793ce80416549154ff1a1bde1"
+   },
+   "option": {
+    "browLeadMM": 350.18253326416016,
+    "lightRiseMM": [
+     134.6956491470337,
+     134.6956491470337
+    ],
+    "tipXMM": -299.9969720840454,
+    "tipHeightMM": 1043.6108112335205,
+    "tipWidthMM": 34.62588088287943,
+    "mirrorErrorMM": [
+     0.000059604644775390625,
+     0.00011920928955078125,
+     0
+    ],
+    "barRatios": [
+     5.807198828619218,
+     9.65324353110268,
+     5.807198828619218
+    ],
+    "visible": {
+     "Light guide": "Light guide",
+     "Light guide.001": "Light guide.001",
+     "Tail blade lamp": "Tail blade lamp",
+     "Tail blade lamp.001": "Tail blade lamp.001",
+     "Tail blade lamp.002": "Tail blade lamp.002"
+    },
+    "emission": true
+   },
+   "checks": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18",
+    "G19",
+    "G20",
+    "G21"
+   ],
+   "sweep": [
+    [
+     182,
+     [
+      50.1856,
+      -18,
+      65,
+      "Winglet.001"
+     ]
+    ],
+    [
+     12,
+     [
+      8.2798,
+      0,
+      0,
+      "Link.014"
+     ]
+    ]
+   ],
+   "protected": 1570,
+   "total": [
+    109276,
+    89281,
+    213232,
+    462448,
+    449644,
+    919576
+   ]
+  },
+  "B": {
+   "sha256": "011f4cda913ccfc726569255763b139d496bb46828fa1d7600d707fdb08edfcb",
+   "shots": {
+    "Front": "e1e3f77a8f9d72af79e7a640aa49d4fe4ea67e9a0976311f2339d329eddd7029",
+    "Side": "2877f2c4ba46a6f864bbfb58df4d300e778d9d132ca0a581fc734be7244db04b",
+    "ThreeQuarter": "45f3d351efaff207a58804f88cd01f99e6f893e57a0c282d242fbc1a7f220fda",
+    "Detail": "5cafeac03b1d25554b410c115cd14f71a6e71dfc91883bf72b367a61537f688e"
+   },
+   "option": {
+    "browLeadMM": 322.887659072876,
+    "lightRiseMM": [
+     127.19988822937012,
+     127.19988822937012
+    ],
+    "tipXMM": -299.9969720840454,
+    "tipHeightMM": 1043.6108112335205,
+    "tipWidthMM": 34.62588088287943,
+    "mirrorErrorMM": [
+     0.00011920928955078125,
+     0.00011920928955078125,
+     0.00011920928955078125
+    ],
+    "barRatios": [
+     5.807198828619218,
+     9.65324353110268,
+     5.807198828619218
+    ],
+    "visible": {
+     "Light guide": "Light guide",
+     "Light guide.001": "Light guide.001",
+     "Tail blade lamp": "Tail blade lamp",
+     "Tail blade lamp.001": "Tail blade lamp.001",
+     "Tail blade lamp.002": "Tail blade lamp.002"
+    },
+    "emission": true
+   },
+   "checks": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18",
+    "G19",
+    "G20",
+    "G21"
+   ],
+   "sweep": [
+    [
+     182,
+     [
+      64.5766,
+      -3,
+      65,
+      "Intake liner.Lower"
+     ]
+    ],
+    [
+     12,
+     [
+      8.2798,
+      0,
+      0,
+      "Link.014"
+     ]
+    ]
+   ],
+   "protected": 1570,
+   "total": [
+    109384,
+    89371,
+    213416,
+    463474,
+    450680,
+    921596
+   ]
+  },
+  "C": {
+   "sha256": "13465edf1be8ca85ba570e13f8a491dc5dfda463e2c9f7f251adbb16b83a7e4d",
+   "shots": {
+    "Front": "424f0dedc3cbaeb4592f63c71263b357bcf810e570c8a5022ecc39d9d8c77dd5",
+    "Side": "6b177e7f319284cd4c897876a5f7bdd09429079bda9ceba2a0aa3d8725d4f930",
+    "ThreeQuarter": "087a466c658c3cc7bcec08e9e40f15475e5cd886f5904cbc0837954aacb0bda6",
+    "Detail": "6fab3a03807a847a2c02f483c4844b284c9e883283b93a4738f4df936e54568f"
+   },
+   "option": {
+    "browLeadMM": 341.1061763763428,
+    "lightRiseMM": [
+     130.08815050125122,
+     130.08815050125122
+    ],
+    "tipXMM": -299.9969720840454,
+    "tipHeightMM": 1043.6108112335205,
+    "tipWidthMM": 34.62588088287943,
+    "mirrorErrorMM": [
+     0.00011920928955078125,
+     0.000059604644775390625,
+     0.00011920928955078125
+    ],
+    "barRatios": [
+     5.807198828619218,
+     9.65324353110268,
+     5.807198828619218
+    ],
+    "visible": {
+     "Light guide": "Light guide",
+     "Light guide.001": "Light guide.001",
+     "Tail blade lamp": "Tail blade lamp",
+     "Tail blade lamp.001": "Tail blade lamp.001",
+     "Tail blade lamp.002": "Tail blade lamp.002"
+    },
+    "emission": true
+   },
+   "checks": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18",
+    "G19",
+    "G20",
+    "G21"
+   ],
+   "sweep": [
+    [
+     182,
+     [
+      57.2941,
+      -18,
+      65,
+      "Winglet.001"
+     ]
+    ],
+    [
+     12,
+     [
+      8.2798,
+      0,
+      0,
+      "Link.014"
+     ]
+    ]
+   ],
+   "protected": 1570,
+   "total": [
+    109364,
+    89357,
+    213384,
+    463384,
+    450598,
+    921424
+   ]
+  }
+ },
+ "motion": {
+  "drive": {
+   "ticks": 480,
+   "trace": "355ee63de2720213a78835cdb4ede3b8b0ae80e55d2b0deb782ae5935fb37221",
+   "roadMin": [
+    -37.942893,
+    371,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 84,
+   "jointStepMax": [
+    1.650976,
+    251,
+    "Bip001_L_Foot_051"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ],
+    [
+     73,
+     true
+    ],
+    [
+     315,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ],
+    [
+     241,
+     2
+    ],
+    [
+     358,
+     3
+    ],
+    [
+     458,
+     2
+    ]
+   ]
+  },
+  "sharp": {
+   "ticks": 312,
+   "trace": "9291370ce19657c14a4f2c7e2e8edf2112a0542ff7c28b728862ffffb7fe2200",
+   "roadMin": [
+    -57.532885,
+    94,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 69,
+   "jointStepMax": [
+    1.620138,
+    24,
+    "Bip001_L_Foot_051"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ],
+    [
+     12,
+     2
+    ],
+    [
+     23,
+     3
+    ],
+    [
+     34,
+     4
+    ]
+   ]
+  },
+  "shift": {
+   "ticks": 360,
+   "trace": "316d97914024c46343c59814cdd42a6ed39f415da5f9cd4ef34653c25c362b94",
+   "roadMin": [
+    218.986102,
+    208,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 0,
+   "jointStepMax": [
+    1.567996,
+    36,
+    "Bip001_L_Foot_051"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ],
+    [
+     2,
+     true
+    ],
+    [
+     152,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ],
+    [
+     35,
+     2
+    ],
+    [
+     120,
+     3
+    ],
+    [
+     300,
+     2
+    ],
+    [
+     341,
+     1
+    ]
+   ]
+  },
+  "impact-left": {
+   "ticks": 1406,
+   "trace": "7a3f7c1288ab927176f373b48a1beb7097f9d8172e0d0be0c2933b11eab17701",
+   "roadMin": [
+    -253.940877,
+    148,
+    "Bip001_L_Calf_050"
+   ],
+   "submerged": 1041,
+   "jointStepMax": [
+    165.811481,
+    120,
+    "Bip001_L_Foot_051"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ],
+   "return": [
+    {
+     "returned": 1287,
+     "ridingTicks": 120
+    },
+    {
+     "returned": 825,
+     "ridingTicks": 582
+    }
+   ],
+   "stages": [
+    [
+     1,
+     "Destabilizing",
+     0
+    ],
+    [
+     12,
+     "Separated",
+     215.259924
+    ],
+    [
+     113,
+     "Impact",
+     158.499369
+    ],
+    [
+     128,
+     "Sliding",
+     134.842643
+    ],
+    [
+     245,
+     "Settling",
+     9.22462
+    ],
+    [
+     254,
+     "Ground recovery",
+     0.61254
+    ],
+    [
+     298,
+     "Kneeling",
+     8.940252
+    ],
+    [
+     336,
+     "Standing",
+     8.58342
+    ],
+    [
+     361,
+     "Locating bike",
+     5.472236
+    ],
+    [
+     409,
+     "Running",
+     0.015743
+    ],
+    [
+     938,
+     "Aligning",
+     1.36945
+    ],
+    [
+     973,
+     "Gripping",
+     7.898447
+    ],
+    [
+     997,
+     "Lifting",
+     2.999429
+    ],
+    [
+     1080,
+     "Stabilizing",
+     5.634446
+    ],
+    [
+     1109,
+     "Mounting",
+     0.187218
+    ],
+    [
+     1273,
+     "Restarting",
+     5.205103
+    ],
+    [
+     1287,
+     "Riding",
+     0.711748
+    ]
+   ],
+   "driftMaxMm": 120.840556,
+   "returnSpeedMps": 6.387092
+  },
+  "impact-right": {
+   "ticks": 1406,
+   "trace": "5f49a125bb968606b92da17c30ef591a0329dced131c26002a1c950aab60d8c3",
+   "roadMin": [
+    -256.014647,
+    148,
+    "Bip001_R_Calf_046"
+   ],
+   "submerged": 1037,
+   "jointStepMax": [
+    165.824779,
+    120,
+    "Bip001_R_Foot_047"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ],
+   "return": [
+    {
+     "returned": 1287,
+     "ridingTicks": 120
+    },
+    {
+     "returned": 825,
+     "ridingTicks": 582
+    }
+   ],
+   "stages": [
+    [
+     1,
+     "Destabilizing",
+     0
+    ],
+    [
+     12,
+     "Separated",
+     215.069745
+    ],
+    [
+     113,
+     "Impact",
+     157.321848
+    ],
+    [
+     128,
+     "Sliding",
+     132.599609
+    ],
+    [
+     245,
+     "Settling",
+     8.998231
+    ],
+    [
+     254,
+     "Ground recovery",
+     0.599365
+    ],
+    [
+     298,
+     "Kneeling",
+     9.000342
+    ],
+    [
+     336,
+     "Standing",
+     8.747925
+    ],
+    [
+     361,
+     "Locating bike",
+     5.629465
+    ],
+    [
+     409,
+     "Running",
+     0.015637
+    ],
+    [
+     938,
+     "Aligning",
+     1.995762
+    ],
+    [
+     973,
+     "Gripping",
+     7.891363
+    ],
+    [
+     997,
+     "Lifting",
+     2.996223
+    ],
+    [
+     1080,
+     "Stabilizing",
+     5.634446
+    ],
+    [
+     1109,
+     "Mounting",
+     0.187218
+    ],
+    [
+     1273,
+     "Restarting",
+     5.205103
+    ],
+    [
+     1287,
+     "Riding",
+     1.253719
+    ]
+   ],
+   "driftMaxMm": 118.12468,
+   "returnSpeedMps": 6.387092
+  },
+  "wall-right": {
+   "ticks": 901,
+   "trace": "8fba00e4e15c3aa20ebd23efb0f27152abe350fe43842f77109a93d244e26bcd",
+   "roadMin": [
+    -188.549515,
+    144,
+    "Bip001_L_Toe0_052"
+   ],
+   "submerged": 623,
+   "jointStepMax": [
+    79.614533,
+    3,
+    "Bip001_L_Forearm_09"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ],
+   "return": [
+    {
+     "returned": 782,
+     "ridingTicks": 120
+    }
+   ],
+   "stages": [
+    [
+     1,
+     "Destabilizing",
+     0
+    ],
+    [
+     12,
+     "Separated",
+     52.42584
+    ],
+    [
+     66,
+     "Impact",
+     45.323451
+    ],
+    [
+     81,
+     "Sliding",
+     31.357284
+    ],
+    [
+     103,
+     "Settling",
+     9.469666
+    ],
+    [
+     122,
+     "Ground recovery",
+     0.534544
+    ],
+    [
+     166,
+     "Kneeling",
+     10.914859
+    ],
+    [
+     204,
+     "Standing",
+     8.268551
+    ],
+    [
+     229,
+     "Locating bike",
+     4.376612
+    ],
+    [
+     258,
+     "Walking",
+     0.017024
+    ],
+    [
+     433,
+     "Aligning",
+     3.169565
+    ],
+    [
+     468,
+     "Gripping",
+     7.92846
+    ],
+    [
+     492,
+     "Lifting",
+     3.013077
+    ],
+    [
+     575,
+     "Stabilizing",
+     5.634446
+    ],
+    [
+     604,
+     "Mounting",
+     0.187218
+    ],
+    [
+     768,
+     "Restarting",
+     5.205103
+    ],
+    [
+     782,
+     "Riding",
+     0.408205
+    ]
+   ],
+   "driftMaxMm": 81.785457,
+   "returnSpeedMps": 6.387092
+  },
+  "wall-left": {
+   "ticks": 901,
+   "trace": "336b36d8d5f058803f217986042c66aabf6ab4fe614298bdfdbadd2055e65f98",
+   "roadMin": [
+    -190.699784,
+    144,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 620,
+   "jointStepMax": [
+    80.193273,
+    27,
+    "Bip001_R_Forearm_028"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ],
+   "return": [
+    {
+     "returned": 782,
+     "ridingTicks": 120
+    }
+   ],
+   "stages": [
+    [
+     1,
+     "Destabilizing",
+     0
+    ],
+    [
+     12,
+     "Separated",
+     53.833275
+    ],
+    [
+     66,
+     "Impact",
+     46.574285
+    ],
+    [
+     81,
+     "Sliding",
+     31.732997
+    ],
+    [
+     103,
+     "Settling",
+     9.343311
+    ],
+    [
+     122,
+     "Ground recovery",
+     0.540674
+    ],
+    [
+     166,
+     "Kneeling",
+     11.003271
+    ],
+    [
+     204,
+     "Standing",
+     8.46267
+    ],
+    [
+     229,
+     "Locating bike",
+     4.463029
+    ],
+    [
+     258,
+     "Walking",
+     0.016865
+    ],
+    [
+     433,
+     "Aligning",
+     3.201179
+    ],
+    [
+     468,
+     "Gripping",
+     7.918169
+    ],
+    [
+     492,
+     "Lifting",
+     3.008703
+    ],
+    [
+     575,
+     "Stabilizing",
+     5.634446
+    ],
+    [
+     604,
+     "Mounting",
+     0.187218
+    ],
+    [
+     768,
+     "Restarting",
+     5.205103
+    ],
+    [
+     782,
+     "Riding",
+     0.464543
+    ]
+   ],
+   "driftMaxMm": 84.73084,
+   "returnSpeedMps": 6.387092
+  },
+  "rear": {
+   "ticks": 1405,
+   "trace": "e88b50d0842570a25735f1c192fd23fa38bd33edd0c8948782a6b185983facb9",
+   "roadMin": [
+    -139.580973,
+    167,
+    "Bip001_R_Foot_047"
+   ],
+   "submerged": 548,
+   "jointStepMax": [
+    74.204421,
+    3,
+    "Bip001_R_Forearm_028"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ],
+    [
+     1188,
+     2
+    ],
+    [
+     1335,
+     3
+    ]
+   ],
+   "return": [
+    {
+     "returned": 825,
+     "ridingTicks": 581
+    },
+    {
+     "returned": 1286,
+     "ridingTicks": 120
+    }
+   ],
+   "stages": [
+    [
+     1,
+     "Destabilizing",
+     0
+    ],
+    [
+     12,
+     "Separated",
+     70.412485
+    ],
+    [
+     67,
+     "Impact",
+     59.278795
+    ],
+    [
+     82,
+     "Sliding",
+     43.710127
+    ],
+    [
+     120,
+     "Settling",
+     9.085048
+    ],
+    [
+     129,
+     "Ground recovery",
+     1.010441
+    ],
+    [
+     173,
+     "Kneeling",
+     7.498419
+    ],
+    [
+     211,
+     "Standing",
+     13.790857
+    ],
+    [
+     236,
+     "Locating bike",
+     4.158606
+    ],
+    [
+     267,
+     "Walking",
+     0.014405
+    ],
+    [
+     476,
+     "Aligning",
+     1.397207
+    ],
+    [
+     511,
+     "Gripping",
+     7.905839
+    ],
+    [
+     535,
+     "Lifting",
+     3.003113
+    ],
+    [
+     618,
+     "Stabilizing",
+     5.634446
+    ],
+    [
+     647,
+     "Mounting",
+     0.187218
+    ],
+    [
+     811,
+     "Restarting",
+     5.205103
+    ],
+    [
+     825,
+     "Riding",
+     0.755388
+    ]
+   ],
+   "driftMaxMm": 91.470179,
+   "returnSpeedMps": 6.387092
+  },
+  "lateral": {
+   "ticks": 975,
+   "trace": "f7406923e2bacaff3d33caec2d81dc1b21c933bbc46ad21ade345b1fcaecd4e6",
+   "roadMin": [
+    -180.386385,
+    191,
+    "Bip001_L_Toe0_052"
+   ],
+   "submerged": 695,
+   "jointStepMax": [
+    85.064,
+    27,
+    "Bip001_L_Forearm_09"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ],
+   "return": [
+    {
+     "returned": 856,
+     "ridingTicks": 120
+    },
+    {
+     "returned": 856,
+     "ridingTicks": 120
+    }
+   ],
+   "stages": [
+    [
+     1,
+     "Destabilizing",
+     0
+    ],
+    [
+     12,
+     "Separated",
+     115.026054
+    ],
+    [
+     70,
+     "Impact",
+     100.400088
+    ],
+    [
+     85,
+     "Sliding",
+     83.794292
+    ],
+    [
+     159,
+     "Settling",
+     9.178405
+    ],
+    [
+     168,
+     "Ground recovery",
+     0.611616
+    ],
+    [
+     212,
+     "Kneeling",
+     9.971816
+    ],
+    [
+     250,
+     "Standing",
+     8.438151
+    ],
+    [
+     275,
+     "Locating bike",
+     4.903962
+    ],
+    [
+     312,
+     "Running",
+     0.022595
+    ],
+    [
+     507,
+     "Aligning",
+     1.295843
+    ],
+    [
+     542,
+     "Gripping",
+     7.895161
+    ],
+    [
+     566,
+     "Lifting",
+     2.997664
+    ],
+    [
+     649,
+     "Stabilizing",
+     5.634446
+    ],
+    [
+     678,
+     "Mounting",
+     0.187218
+    ],
+    [
+     842,
+     "Restarting",
+     5.205103
+    ],
+    [
+     856,
+     "Riding",
+     0.732485
+    ]
+   ],
+   "driftMaxMm": 105.384136,
+   "returnSpeedMps": 6.387092
+  },
+  "boost-on": {
+   "ticks": 140,
+   "trace": "c82cf3535b84d325c7bf3c318935b8b2d8994f50292cc7b2330427f251b55665",
+   "roadMin": [
+    268.163202,
+    133,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 0,
+   "jointStepMax": [
+    1.565393,
+    125,
+    "Bip001_L_Foot_051"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ],
+    [
+     2,
+     true
+    ],
+    [
+     107,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ],
+    [
+     124,
+     2
+    ]
+   ]
+  },
+  "boost-off": {
+   "ticks": 140,
+   "trace": "1d7a9307d45d3426aab5cf98ea8265cb800064cc00f7ad83740a9fd249f79593",
+   "roadMin": [
+    261.103967,
+    140,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 0,
+   "jointStepMax": [
+    0.296377,
+    2,
+    "Bip001_L_Forearm_09"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "boost-slow": {
+   "ticks": 24,
+   "trace": "10f266c33f7c8da54935f827f060f8a786d85b273b7555e1cb6b32e7ac24bf2b",
+   "roadMin": [
+    319.271631,
+    21,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 0,
+   "jointStepMax": [
+    0.075464,
+    2,
+    "Bip001_L_Forearm_09"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "boost-brake": {
+   "ticks": 24,
+   "trace": "18d7fdbf1b946208e2e0784d1c0fadc31977b96dbdd28be40427cd320742fb4d",
+   "roadMin": [
+    311.823473,
+    24,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 0,
+   "jointStepMax": [
+    0.18228,
+    2,
+    "Bip001_Head_07"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "boost-cool": {
+   "ticks": 24,
+   "trace": "02e3afb146dfef29052c3330c481862c51c43ff9b0a2647def9a71883cb04ade",
+   "roadMin": [
+    310.395173,
+    24,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 0,
+   "jointStepMax": [
+    0.338578,
+    2,
+    "Bip001_L_Forearm_09"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "boost-empty": {
+   "ticks": 24,
+   "trace": "a243dde869b689601f3081ab11e47e547c5d5cd832291ae58375d4a9c6d36b1f",
+   "roadMin": [
+    311.326333,
+    24,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 0,
+   "jointStepMax": [
+    0.32668,
+    2,
+    "Bip001_L_Forearm_09"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "boost-drain": {
+   "ticks": 24,
+   "trace": "0ae5bea0ea419ac67a6cb3f2c8da6343fdc9990f928701552b36f7cc7c43f9ec",
+   "roadMin": [
+    311.943345,
+    24,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 0,
+   "jointStepMax": [
+    0.341848,
+    2,
+    "Bip001_L_Forearm_09"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ],
+    [
+     2,
+     true
+    ],
+    [
+     24,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "boost-cap": {
+   "ticks": 24,
+   "trace": "ca33c69f7e2eae8ec219c3ea8e804e87dd9dd4a8bd2fe0cbff495fa65f36a592",
+   "roadMin": [
+    152.136016,
+    24,
+    "Bip001_R_Toe0_048"
+   ],
+   "submerged": 0,
+   "jointStepMax": [
+    1.605117,
+    24,
+    "Bip001_L_Foot_051"
+   ],
+   "flameToggles": [
+    [
+     1,
+     false
+    ]
+   ],
+   "gear": [
+    [
+     1,
+     1
+    ],
+    [
+     12,
+     2
+    ],
+    [
+     23,
+     3
+    ]
+   ]
+  }
+ },
+ "films": [
+  {
+   "name": "normal.mp4",
+   "count": 449,
+   "sha256": "1b0aedbd6b65e6a5fdc3309c814279076cacc862a91369a7b4dee0bc7c03d569",
+   "size": 28337322
+  },
+  {
+   "name": "quarter.mp4",
+   "count": 1796,
+   "sha256": "eef6bbae3094fbe0d67c7f1479c9893e5872b58110b588cec822267712c25bde",
+   "size": 89155230
+  },
+  {
+   "name": "walk-normal.mp4",
+   "count": 180,
+   "sha256": "df6acc83e41fe22ee781d129f514c22cdb9c68611c647c97e27425dc3fcf67aa",
+   "size": 10029858
+  },
+  {
+   "name": "walk-quarter.mp4",
+   "count": 720,
+   "sha256": "0617a63f362c9549647106c4eb832bc4d3de08087701beee73fdec2376d8d225",
+   "size": 34967821
+  }
+ ],
+ "bench": [
+  [
+   "Poff1",
+   1916,
+   31.945206
+  ],
+  [
+   "P1",
+   1212,
+   20.213071
+  ],
+  [
+   "V1",
+   1248,
+   20.807629
+  ],
+  [
+   "Voff1",
+   1999,
+   33.328998
+  ],
+  [
+   "P2",
+   1212,
+   20.207443
+  ],
+  [
+   "V2",
+   1275,
+   21.263751
+  ],
+  [
+   "Poff2",
+   1962,
+   32.702998
+  ],
+  [
+   "Voff2",
+   2072,
+   34.546
+  ],
+  [
+   "P3",
+   1245,
+   20.763462
+  ],
+  [
+   "Poff3",
+   1950,
+   32.511975
+  ],
+  [
+   "Voff3",
+   2032,
+   33.879089
+  ],
+  [
+   "V3",
+   1271,
+   21.191174
+  ],
+  [
+   "Pstress",
+   12501,
+   20.835681
+  ],
+  [
+   "Vstress",
+   12812,
+   21.354625
+  ]
+ ],
+ "cameras": {
+  "Front": [
+   [
+    3.46,
+    0,
+    0.94
+   ],
+   [
+    1.38,
+    0,
+    0.9
+   ],
+   82,
+   0,
+   1000,
+   780
+  ],
+  "Side": [
+   [
+    0.709,
+    -5,
+    0.56
+   ],
+   [
+    0.709,
+    0,
+    0.56
+   ],
+   70,
+   2.4,
+   1152,
+   648
+  ],
+  "ThreeQuarter": [
+   [
+    3.5,
+    -3.73,
+    1.42
+   ],
+   [
+    0.737,
+    0,
+    0.55
+   ],
+   68,
+   0,
+   1152,
+   648
+  ],
+  "Detail": [
+   [
+    2.63,
+    -1.42,
+    1.2
+   ],
+   [
+    1.34,
+    0,
+    0.875
+   ],
+   84,
+   0,
+   1000,
+   780
+  ]
+ },
+ "mount": {
+  "pelvisMm": [
+   [
+    -3.069696,
+    34.938735
+   ],
+   [
+    1050.980483,
+    1050.980483
+   ],
+   [
+    -255.074508,
+    -247.172627
+   ]
+  ],
+  "headMm": [
+   [
+    -28.826894,
+    27.415519
+   ],
+   [
+    1289.739218,
+    1326.56793
+   ],
+   [
+    81.546973,
+    108.084039
+   ]
+  ],
+  "headDeg": [
+   [
+    15.486649,
+    26.805259
+   ],
+   [
+    -23.586596,
+    26.605277
+   ],
+   [
+    -14.6169,
+    14.089445
+   ]
+  ],
+  "spineBendDeg": [
+   35.930092,
+   42.531141
+  ],
+  "LElbowDeg": [
+   120.723341,
+   137.797682
+  ],
+  "RElbowDeg": [
+   119.684675,
+   139.041484
+  ],
+  "LShoulderMm": [
+   [
+    129.880109,
+    176.195173
+   ],
+   [
+    1283.962928,
+    1305.918554
+   ],
+   [
+    -32.554065,
+    -4.994286
+   ]
+  ],
+  "RShoulderMm": [
+   [
+    -177.362276,
+    -131.111178
+   ],
+   [
+    1281.049759,
+    1305.893829
+   ],
+   [
+    -32.570865,
+    -7.927859
+   ]
+  ],
+  "LKneePosMm": [
+   [
+    374.117422,
+    449.743404
+   ],
+   [
+    733.852925,
+    757.839279
+   ],
+   [
+    -49.868533,
+    -19.916486
+   ]
+  ],
+  "RKneePosMm": [
+   [
+    -451.502619,
+    -374.902737
+   ],
+   [
+    733.288498,
+    756.902694
+   ],
+   [
+    -51.132071,
+    -19.867986
+   ]
+  ],
+  "LKneeDeg": [
+   67.066454,
+   69.898721
+  ],
+  "RKneeDeg": [
+   67.018911,
+   69.834134
+  ],
+  "LWristDeg": [
+   [
+    -58.441695,
+    -58.441695
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "RWristDeg": [
+   [
+    -58.441695,
+    -58.441695
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "LAnkleDeg": [
+   [
+    9.740283,
+    14.999947
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "RAnkleDeg": [
+   [
+    9.740283,
+    9.740283
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "RWristMm": [
+   0.00022,
+   0.000253
+  ],
+  "LWristMm": [
+   0.000355,
+   0.000386
+  ],
+  "LAnkleMm": [
+   0.000159,
+   0.000195
+  ],
+  "RAnkleMm": [
+   0.000138,
+   0.000151
+  ],
+  "digitMaxRad": [
+   0,
+   0
+  ],
+  "tuck": [
+   0.001172,
+   0.79136
+  ],
+  "shift": [
+   -0.8797,
+   0.847956
+  ],
+  "throttle": [
+   0,
+   1
+  ],
+  "load": [
+   0.04,
+   0.97
+  ],
+  "rpm": [
+   3997.338009,
+   14396.272752
+  ],
+  "stop": [
+   0,
+   1
+  ],
+  "forkMm": [
+   -55.622034,
+   14.872648
+  ],
+  "shockMm": [
+   -41.836734,
+   7.137475
+  ],
+  "armDeg": [
+   1.283299,
+   2.204343
+  ],
+  "steerDeg": [
+   -1.707287,
+   3.362549
+  ],
+  "frontErrMm": [
+   0,
+   0
+  ],
+  "rearErrMm": [
+   0,
+   0
+  ],
+  "socketErrorMm": [
+   0,
+   0
+  ],
+  "axis": [
+   [
+    -0.023984,
+    -0.023984
+   ],
+   [
+    0.48905,
+    0.48905
+   ],
+   [
+    -0.871926,
+    -0.871926
+   ]
+  ],
+  "leanRad": [
+   -0.994156,
+   0.777669
+  ]
+ },
+ "contact": {
+  "ridingSamples": 29,
+  "crashSamples": 46,
+  "ranges": {
+   "pairs": [
+    1647,
+    1742
+   ],
+   "seatMm": [
+    0.016308,
+    0.524646
+   ],
+   "LGloveTrimMm": [
+    0.001708,
+    0.140535
+   ],
+   "LPalmRadialMm": [
+    -12.0402,
+    -11.712939
+   ],
+   "LPalmInside": [
+    25,
+    29
+   ],
+   "LDigitsRadialMm": [
+    22.992161,
+    24.982111
+   ],
+   "LDigitsInside": [
+    0,
+    0
+   ],
+   "LBootRadialMm": [
+    -9.729437,
+    -9.729422
+   ],
+   "LBootInside": [
+    2,
+    2
+   ],
+   "RGloveTrimMm": [
+    0.002588,
+    0.100909
+   ],
+   "RPalmRadialMm": [
+    -12.011566,
+    -10.927822
+   ],
+   "RPalmInside": [
+    20,
+    22
+   ],
+   "RDigitsRadialMm": [
+    27.486949,
+    28.972417
+   ],
+   "RDigitsInside": [
+    0,
+    0
+   ],
+   "RBootRadialMm": [
+    -7.017947,
+    -7.017903
+   ],
+   "RBootInside": [
+    3,
+    3
+   ]
+  },
+  "first": {
+   "tick": 1,
+   "pairs": 1681,
+   "overlap": {
+    "L_Hand/Steer_Trim": 318,
+    "R_Hand/Steer_Trim": 306,
+    "L_Hand/Steer_Metal": 130,
+    "L_Thigh/Body_Seat": 103,
+    "R_Hand/Steer_Metal": 98,
+    "R_Thigh/Body_Seat": 96,
+    "R_Foot/Body_Metal": 84,
+    "L_Foot/Body_Metal": 80,
+    "L_Thigh/Body_Paint": 77,
+    "R_Thigh/Body_Paint": 69,
+    "R_Toe0/Body_Trim": 60,
+    "L_Toe0/Body_Trim": 58,
+    "R_Thigh/Body_Forged": 52,
+    "L_Thigh/Body_Forged": 41,
+    "R_Thigh/Body_Metal": 40,
+    "Pelvis/Body_Seat": 26,
+    "L_Thigh/Body_Metal": 22,
+    "L_Toe0/Body_Metal": 21
+   },
+   "seatMm": 0.524645671248436,
+   "LGloveTrimMm": 0.021509371435968205,
+   "LPalmRadialMm": -11.863988360584614,
+   "LPalmInside": 26,
+   "LDigitsRadialMm": 24.180156478300457,
+   "LDigitsInside": 0,
+   "LBootRadialMm": -9.729436621120957,
+   "LBootInside": 2,
+   "RGloveTrimMm": 0.07089147402439266,
+   "RPalmRadialMm": -10.927822081397416,
+   "RPalmInside": 21,
+   "RDigitsRadialMm": 28.245794639273512,
+   "RDigitsInside": 0,
+   "RBootRadialMm": -7.0179031717146225,
+   "RBootInside": 3
+  },
+  "lift": {
+   "tick": 997,
+   "pairs": 519,
+   "overlap": {
+    "R_Hand/Body_Metal": 213,
+    "R_Hand/Body_Trim": 183,
+    "R_Hand/Body_Paint": 84,
+    "R_Finger32/Body_Metal": 18,
+    "R_Finger32/Body_Paint": 11,
+    "R_Finger32/Body_Trim": 10
+   },
+   "seatMm": 755.4993629455566,
+   "LGloveTrimMm": 262.5581622123718,
+   "LPalmRadialMm": null,
+   "LPalmInside": 0,
+   "LDigitsRadialMm": null,
+   "LDigitsInside": 0,
+   "LBootRadialMm": null,
+   "LBootInside": 0,
+   "RGloveTrimMm": 282.80797600746155,
+   "RPalmRadialMm": null,
+   "RPalmInside": 0,
+   "RDigitsRadialMm": null,
+   "RDigitsInside": 0,
+   "RBootRadialMm": null,
+   "RBootInside": 0
+  }
+ },
+ "boost": {
+  "speedAt80": [
+   27.19553019007012,
+   24.879980764813542
+  ],
+  "driveLitOnLean": 176,
+  "first": 72,
+  "full": 91,
+  "zero": 304
+ }
+}

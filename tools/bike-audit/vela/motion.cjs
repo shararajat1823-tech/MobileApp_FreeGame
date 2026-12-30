@@ -146,6 +146,7 @@ async function measure(){
  }finally{await finish()}
 }
 
+
 // Independent inspection lenses. The left view is the unmodified game render.
 // The labels and close lenses live on a separate canvas outside the game.
 function photos(){
@@ -167,7 +168,7 @@ function photos(){
  }
  window.photograph=(name,step,still)=>{
   const entry=trial.advance(step).at(-1).row
-  const crash=name==='impact-left',gear=name==='shift'
+  const crash=name==='impact-left'||name==='wall-right',gear=name==='shift'
   const x=read()
   c.fillStyle='#0b1421';c.fillRect(0,0,1440,656)
   c.drawImage(src,0,54,960,540)
@@ -208,7 +209,7 @@ async function movie(){
  fs.mkdirSync(dir,{recursive:true})
  const save=(name,v)=>fs.writeFileSync(path.join(dir,name),Buffer.from(v.split(',')[1],'base64'))
  const list=[]
- for(const name of ['drive','shift','impact-left']){
+ for(const name of mode==='walk'?['wall-right']:['drive','shift','impact-left']){
   const {page,meta,finish}=await open({width:800,height:450})
   try{
    const rows=JSON.parse(fs.readFileSync(path.join(out,name+'.json')))
@@ -236,6 +237,6 @@ async function movie(){
    console.log(name,segment.length,'frames reproduced')
   }finally{await finish()}
  }
- write('film.json',list)
+ write(mode==='walk'?'walk.json':'film.json',list)
 }
-;(film?movie():measure()).catch(e=>{console.error(e);process.exitCode=1})
+;(film||mode==='walk'?movie():measure()).catch(e=>{console.error(e);process.exitCode=1})

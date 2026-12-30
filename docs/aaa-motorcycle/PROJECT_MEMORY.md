@@ -1,6 +1,6 @@
 # GameWePlay motorcycle project memory
 
-**S07 Vela · 07-N2 · Owner review.** Fourteen controlled desktop trials. Neither bike meets 60 FPS here. First render and recording attempts rejected. No deployment. [Design and checks](qa/phase-07/REVIEW-N.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Reopen each front. Repeat rejected media and collect surface checks.
+**S07 Vela · 07-N3 · Owner review.** Three separate fronts reopened, 1,570 objects matched per design, 8,570 measured ticks and four clips. Grip, toe, recovery and camera defects remain open. No game changes. [Design and checks](qa/phase-07/REVIEW-N.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Finish three local passes, verify unchanged TEST and stop for owner selection.
 
 **Open checkpoint 02-R · NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. [Closure](qa/phase-02/CLOSURE.md)
 

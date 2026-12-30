@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-N3 · S07 Vela · 30 December 2026
+
+Three separate fronts reopened, 1,570 objects matched per design, 8,570 measured ticks and four clips. Grip, toe, recovery and camera defects remain open. No game changes. Base f1337a2bf04298ce554c1442b6499d32db82fb5b. Finish three local passes, verify unchanged TEST and stop for owner selection.
+
 ## 07-N2 · S07 Vela · 30 December 2026
 
 Fourteen controlled desktop trials. Neither bike meets 60 FPS here. First render and recording attempts rejected. No deployment. Base 64686654a9c840f1d1f2ea1df873c2b326879d89. Reopen each front. Repeat rejected media and collect surface checks.

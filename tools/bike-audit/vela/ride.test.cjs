@@ -88,8 +88,31 @@ async function check(browser,base){
  await p.locator('.vx-go').tap()
  await p.waitForFunction(()=>Number(document.querySelector('.vx-meter span')?.textContent)>12)
  await snap(p,'race')
- await p.locator('[aria-label="Switch camera"]').tap()
- await p.locator('[aria-label="Switch camera"]').tap()
+ // The live timer has proportional digits. Verify a stable touch target across
+ // frames instead of depending on identical fractional bounding-box edges.
+ const switcher=p.locator('[aria-label="Switch camera"]')
+ assert.equal(await switcher.count(),1)
+ const target=await switcher.evaluate(async button=>{
+  const rows=[]
+  for(let i=0;i<12;i++){
+   await new Promise(requestAnimationFrame)
+   const {left,right,top,bottom}=button.getBoundingClientRect()
+   rows.push({left,right,top,bottom})
+  }
+  const x=Math.round((rows[0].left+rows[0].right)/2),y=Math.round((rows[0].top+rows[0].bottom)/2)
+  for(const box of rows){
+   if(x-box.left<20||box.right-x<20||y-box.top<20||box.bottom-y<20)throw Error('Camera tap region moved')
+  }
+  return {x,y,drift:Math.max(...rows.map(r=>r.left))-Math.min(...rows.map(r=>r.left))}
+ })
+ console.log('Camera target',target)
+ for(const view of [1,2]){
+  assert(await switcher.isVisible()&&await switcher.isEnabled())
+  assert(await switcher.evaluate((button,{x,y})=>button.contains(document.elementFromPoint(x,y)),target))
+  await p.touchscreen.tap(target.x,target.y)
+  await p.waitForFunction(expected=>JSON.parse(localStorage.getItem('gameweplay.velocity.v1'))?.settings?.view===expected,view)
+ }
+ await p.waitForSelector('.vx-hud.vx-cockpit',{state:'attached'})
  await p.keyboard.down('Space')
  await p.waitForFunction(()=>document.querySelector('.vx-meter span')?.textContent==='0')
  await p.keyboard.up('Space')
