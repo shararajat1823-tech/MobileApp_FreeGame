@@ -1,7 +1,17 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 07-M
-Verified checkpoint SHA: fcea380a62281930ce5a9898a66a229de00cf980
+Verified checkpoint ID: 07-N
+Verified checkpoint SHA: 08922d0e7970255d05a5b8ab89c485568b919085
+
+**30 December 2026 · GitHub test · owner design review.** [Evidence and disposition](phase-07/REVIEW-N.md) · [Recorded attempts](phase-07/attempts-N.json) · [Unresolved 02-R](phase-02/CLOSURE.md)
+
+- Independently recovered this exact checkpoint. No web, app, tests/web, signing, workflow or V3.0 baseline changes since 07-M. Review scripts, local regression harness and records only. GitHub is ahead of the intentionally unchanged TEST site. TEST web and last successful [Android CI](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52748263735) remain at 600ac36. Production remains at 7be03b7. No deployment.
+- Three complete local passes. 11/13 scoped evidence checks passed, iPhone and Android hardware blocked. No complete global pass. Heavy media and editable files are local. Keep Option 05 until the owner chooses and authorizes a change. No Phase 08.
+
+## Historical receipt through 07-M
+
+Historical checkpoint ID: 07-M
+Historical checkpoint SHA: fcea380a62281930ce5a9898a66a229de00cf980
 
 **30 December 2026 · GitHub test · playable Option 05 preview.** [Ride and verification](phase-07/RIDE.md) · [Attempts](phase-07/ride-results.json) · [02-R remains open](phase-02/CLOSURE.md)
 
