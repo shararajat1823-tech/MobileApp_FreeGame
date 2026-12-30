@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## UI-TEST-01-QA · 31 December 2026
+
+Prepared [opening, edition and launch checks](qa/full-ui-v3-2/OPENING.md). The owner requested a clean night start screen and five selectable editions on TEST. Base 934195b22dc5eaa5184958f213624553d2997fe7. Saved three browser harnesses and the attempt history. No runtime or deployment change in this QA checkpoint.
+
 ## V32-REG · 31 December 2026
 
 Registered the [full UI execution order](full-ui-v3-2/01_EXECUTION_ORDER.md) as a supplement, with [verification](qa/full-ui-v3-2/README.md). Base 028d797b9f700e5fda66ef0d3c92f7c5938668e6. The [registration report](qa/full-ui-v3-2/README.md) lists package hashes, reference resolution and repeatable tests. This checkpoint does not change the game or deployments.
