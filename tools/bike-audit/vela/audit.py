@@ -158,10 +158,13 @@ before,counts=json.loads(sig.read_text()) if sig.exists() else ({},[])
 same=all(k in before and np.allclose(g[4],before[k],rtol=0,atol=1e-5) for k,g in geo.items())
 check('G20',same and counts==tot.tolist() and len(geo)==len(before) and tot[4]>0 and tot[1]>0 and len(items)>400,[len(items),tot.tolist(),same])
 # Collision audit of actual evaluated triangles at the prescribed sample grid.
-def moving(parts,against,poses):
+def moving(parts,against,poses,carrier=None):
     obstacles=[n for n in points if any(n==k or n.startswith(k+'.') for k in against)]
     fixed={n:(bounds(points[n]),tree(n)) for n in obstacles}
     moving=[n for n in points if any(n==k or n.startswith(k+'.') for k in parts)]
+    if carrier:
+        moving=[n for n in moving if under(obj[n],carrier)]
+    assert moving and obstacles,(parts,against)
     hit={};pairs=0
     for a,mm,m in poses:
         for n in moving:
@@ -183,9 +186,18 @@ steerPoses=[(a,0,rot('steer',a,'Z')) for a in range(-18,19,3)]
 stats['clash']={
 'front':moving(['Carbon mudguard','F tyre','Brake stay','Mudguard stays','Radial caliper.001','Radial caliper.002','Lower lug'],body,frontPoses),
 'bars':moving(['Grip 1','Grip -1','Clip on','Bar end','Control lever','Lever end','Switch housing','Lever pivot','Reservoir cap','Master cylinder','Outer stanchion'],body+['Dash glass','Dash housing','Dash mount'],steerPoses),
-'rear':moving(['R tyre','Boxed swing beam','Adjuster rail','Rear nut','Radial caliper'],body+['Pipe stay','Silencer','Collector','Carbon end cap','Subframe strut','Lift handle','Spring'],backPoses),
-'rotors':moving(['Ventilated steel','Rotor vane','Floating button'],['Radial caliper','Caliper crown','Piston','Pad lining','Inner pad housing','Caliper bridge'],[(0,0,M.Identity(4))])
+'rear':moving(['R tyre','Boxed swing beam','Adjuster rail','Rear nut','Radial caliper'],body+['Pipe stay','Silencer','Collector','Carbon end cap','Subframe strut','Lift handle','Spring'],backPoses,'swingarm'),
+'rotors':dict(contacts={},comparisons=0,samples=0)
 }
+# Test the rotating components on their own axle, including the rest pose.
+rotors=stats['clash']['rotors']
+for wheel in ('wheel_rear','wheel_front'):
+    spin=moving(['Ventilated steel','Rotor vane','Floating button'],
+                ['Radial caliper','Caliper crown','Piston','Pad lining','Inner pad housing','Caliper bridge'],
+                [(angle,0,rot(wheel,angle,'Y')) for angle in range(0,361,30)],wheel)
+    rotors['contacts'].update(spin['contacts'])
+    rotors['comparisons']+=spin['comparisons']
+    rotors['samples']+=spin['samples']
 stats['clash']['port']=moving(['Collector'],['Belly blade','Chin porcelain'],[(0,0,M.Identity(4))])
 stats['clash']['dash']=moving(['Dash housing','Dash glass'],body,[(0,0,M.Identity(4))])
 for k,z in stats['clash'].items():print(k,[(n,len(h)) for n,h in z['contacts'].items()])

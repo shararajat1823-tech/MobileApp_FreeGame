@@ -29,3 +29,11 @@ Treat unknown rights as unresolved. Keep restricted source and private contracts
 ## S07 Vela • VELA-01
 
 30 December 2026. Original procedural offline design by Codex for GameWePlay. Owner supplied optional S07_starter.py (SHA-256 dd5727245ef2ef05f2b3b07a0268de3275604b385c421ef2f27c766694301b6c). Adapted helpers and provisional datums for this work. No imported model, texture, likeness or audio. No separate third-party art license asserted. Source work and scoped test checkpoints authorized. Confirm legal rights and any attribution for public redistribution, embedding, web, offline, iOS and Android separately before shipment. No runtime path, maps, skeletal rig, LOD or compatibility claim. Blender 4.3.2 portable, metres. [Design](qa/phase-07/DESIGN.md).
+
+### VELA-01 • source revision 05 • 30 December 2026
+
+Owner-authorized offline source checkpoint on test. [Rebuild code](../../tools/bike-audit/vela/vela.py) and [review evidence](qa/phase-07/results.json). Blender 4.3.2 (32f5fdce0a0a), Cycles CPU, +X forward, +Y left, +Z up. Saved steering, slider, axle, swingarm and rider references. 93,621 base and 467,657 evaluated polygons. 19 distinct local materials, no image textures. No runtime export or runtime LOD. Source and edits retain the provenance above. Usage beyond the authorized work is unconfirmed.
+
+- Local S07-Vela-Phase-07.zip · 77629812 bytes · SHA-256 b728aef6772193e8be6855d0b284c0e9a7d9762c9349a96f5adea0b8420a704e
+- S07-Vela.blend · 1,829,271 bytes · SHA-256 f120c6fcabaae7494892744bb22067d8f4bf0bbf3b6c6155f3908c0a7ccdda82
+- The review package includes a size and digest inventory. Keep in owner-approved storage. No remote binary retention claimed. No distribution or phase approval.

@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-E · S07 Vela · 30 December 2026
+
+[Source review](qa/phase-07/REPORT.md) and [QA ledger](qa/phase-07/results.json) for revision 05. A fresh checkout recovered 07-D. The final rotor check covers 30° increments on each axle. Three consecutive 25/25 source runs, zero failures, blocked or untested within this offline scope. 1,588 motorcycle meshes, 93,621 base and 467,657 evaluated polygons. Local ZIP includes editable Blender files, 4K still, MP4, inventory, failures and comparison views. Remote binary storage, rights review, detailed mechanisms, earlier prerequisites, owner acceptance and integration checks pending. No game regression rerun. Base fc19e00d158b234b239081fddbf94b3f146473a5. Review S07-Vela.blend and the gallery with the owner. Confirm approved binary storage. Keep 02-R open and stop before 08.
+
 ## 07-D · S07 Vela · 30 December 2026
 
 First full image review exposed a collector crossing the lower painted blade, uneven windscreen reflections and the orbit horizon. Recessed the blade, connected the collector to a flanged socket, changed the screen return to quads, fitted the tank seam and raised the orbit lens. Independent reopen of 05 passed G01–G21 including 182 front and 12 rear expanded tyre tests and selected panel, brake, control and collector overlap checks. No visual or phase approval. A denoising failure required serialized secondary renders and overlapping native-resolution tiles for 4K. Base 1fda9a0f797fa695fbb6d24ab9d0eccb5feff3e3. Inspect regenerated renders and repeat all 25 source checks three times.
