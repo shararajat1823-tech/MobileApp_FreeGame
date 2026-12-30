@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-B · S07 Vela · 30 December 2026
+
+Blender reopened a 434-object study. First 960 × 540 review showed clipped front tyre, a floor stripe, exposed tail through the seat, unfinished engine bay and missing controls. Widened review cameras and disabled the ground in orthos. Study and design drawing local. QA remains pending. Base b48ac0de096c867740014305f374f3c1f1405cbc. Refine the surfaces, drivetrain, cockpit and controls before testing the saved source.
+
 ## 07-A · S07 Vela · 30 December 2026
 
 Owner authorized offline 07 before 06 acceptance. 03–06 deferred. Clean TEST recovery verified with 2048 PRs 26 and 27 intact. V3 checksums 89/89. Blender 4.3.2 CPU and H.264 available. Initial tool check used a missing ffmpeg flag, corrected to codec_ffmpeg. No source geometry tested yet. Base 5b04060c667d7fa6d7dcfd5fcc9f364b439f9de6. Build and inspect the dimensioned control model.
