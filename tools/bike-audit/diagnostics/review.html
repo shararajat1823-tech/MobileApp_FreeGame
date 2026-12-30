@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moto Apex · Phase 02 evidence</title>
+<style>
+:root{color-scheme:dark;--sea:#6ce2d5;--ink:#0b121c;--muted:#a2b8cb;--stroke:#2c3c51}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:30px 20px 45px;max-width:1160px;background:var(--ink);color:#f0f6fb;font:15px/1.55 system-ui,sans-serif}
+h1,h2,p{margin:.3rem 0 .7rem}h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.045em;line-height:1.14}h2{font-size:18px}
+header,nav,.strip,.modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.strip{justify-content:space-between}
+nav{margin:20px 0}a,.mark{color:var(--sea);text-underline-offset:4px}.mark{font-weight:700;letter-spacing:.13em;font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(278px,1fr);gap:20px}
+figure{margin:0}img{width:100%;background:#050c15;border-radius:10px;display:block}
+input[type=range]{display:block;width:100%;margin:18px 0;accent-color:var(--sea)}
+button,select{padding:9px 14px;border-radius:7px;border:1px solid #455772;background:#152132;font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed=true],button:hover,select{background:var(--sea);color:#0a1c24}
+aside{padding:18px;border:1px solid var(--stroke);border-radius:12px;background:#101c29}
+#stage{font-size:1.32rem;font-weight:650}#road{font-size:2rem;letter-spacing:-.025em}
+#signals>div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--stroke)}
+#signals b,#road,#time{font-variant-numeric:tabular-nums}small,footer,#region,.note{color:var(--muted)}footer{margin-top:24px;border-top:1px solid var(--stroke);padding-top:18px}
+svg{width:100%;height:90px;background:#101c29;border-radius:8px}
+@media(max-width:820px){main{grid-template-columns:1fr}body{padding:18px 12px}}
+</style>
+<header><span class="mark">GAMEWEPLAY &nbsp; / &nbsp; PHASE 02</span><span>Skyline GP · Low · Chromium · Software WebGL</span></header>
+<h1>Moto Apex defect review</h1>
+<p class="note">120 Hz rider samples · 10 captured frames per simulated second · All distances in millimetres unless marked</p>
+<nav><select aria-label="Sequence" id="scene"><option value="impact-left">Front impact</option><option value="wall-right">Wall impact</option><option value="sharp">Sharp turn</option><option value="drive">Boost and brake</option></select>
+<button id="toggle" aria-pressed="true">Skeleton and contacts</button><a href="media/geometry.jpg">Geometry</a><a href="media/hand.jpg">Grip</a><a href="media/normal.mp4">Normal speed</a><a href="media/slow.mp4">Quarter speed</a></nav>
+<main><figure>
+<img id="photo" alt="Captured game frame">
+<input id="slider" type="range" min="0" value="11" aria-label="Frame">
+<div class="strip"><div class="modes"><button id="prev" aria-label="Previous frame">−1</button><button id="play">Play</button><button id="next" aria-label="Next frame">+1</button></div><span id="time"></span></div>
+<h2 style="margin-top:24px">Road penetration by captured frame</h2>
+<svg viewBox="0 0 760 104" preserveAspectRatio="none" role="img" aria-label="Recorded depths, 0 to 300 millimetres">
+<path stroke="#ffbb61" stroke-dasharray="5 4" d="M0 92 H760"/>
+<path id="curve" fill="none" stroke="#ff7487" stroke-width="2.4"/>
+<path id="cursor" stroke="white" stroke-width="2"/>
+</svg>
+<small>0–300 mm · Dashed line at 10 mm. Between-frame peaks appear in the full 120 Hz files.</small>
+<p><a id="skin">Rider CSV</a> &nbsp; <a id="parts">Mechanics CSV</a> &nbsp; <a href="ticks/summary.json">All eight traces</a> &nbsp; <a href="ticks/model.json">Bone and asset inventory</a></p>
+</figure>
+<aside><div id="stage"></div><div class="mark">SIGNED ROAD CLEARANCE</div><b id="road"></b><div id="region"></div><div id="signals"></div><p id="match" class="note"></p></aside></main>
+<footer>Orange marks indicate nominal IK targets. Green marks indicate the nearest sampled skin vertices. Connecting lines show separation even when the rider is off the bike. Candidate anchors and edge strain cannot certify real contact. Motion footage is silent. The software-rendered capture rate cannot establish hardware FPS. <a href="credits.txt">Credits</a></footer>
+<script>
+const data=/*READOUTS*/null
+const el=id=>document.getElementById(id)
+const fmt=(v,n=1)=>v==null?'—':v.toFixed(n)
+let timer,group,overlay=true
+function draw(){
+ const i=+el('slider').value,f=group[i],x=760*i/(group.length-1)
+ el('photo').src='media/'+(overlay?'overlay/':'raw/')+f.file
+ el('time').textContent='Tick '+f.tick+' · '+fmt(f.time,3)+' s · '+(i+1)+' / '+group.length
+ el('stage').textContent=f.stage
+ el('road').textContent=fmt(f.min,2)+' mm'
+ el('road').style.color=f.min< -10?'#ff8392':'#f0f6fb'
+ el('region').textContent=(f.region||'').replace('Bip001_','')
+ el('cursor').setAttribute('d','M'+x+' 0V104')
+ const [l,r,b,c,h]=f.channels
+ const rows=[['Hand to IK  L / R',fmt(l)+' / '+fmt(r)],['Boot to IK  L / R',fmt(b)+' / '+fmt(c)],['Hip to seat target',fmt(h)],['Edges over 30%',f.skin],['Max joint step, rad',fmt(f.joint,4)]]
+ if(f.matched){
+   const [s,a,u,v,w,j,k,y,z,d,t]=data.traces[f.id][f.tick-1]
+   rows.push(['Steer / lean, rad',fmt(s,3)+' / '+fmt(a,3)],['Fork / shock',fmt(u)+' / '+fmt(v)],['Front load ratio',fmt(w,2)],['Spin F / R, rad',fmt(j)+' / '+fmt(k)],['Tread F / R',fmt(y)+' / '+fmt(z)],['Pivot distance, m',fmt(d,2)],['Edge crossings',t??'—'])
+ }
+ el('match').textContent=f.matched?'Mechanical trace matched common race fields. A dash means no sample or inapplicable.':'Separate capture. No matched mechanical sample for this frame.'
+ el('signals').replaceChildren(...rows.map(([key,value])=>{
+   const item=document.createElement('div'),b=document.createElement('b')
+   item.append(key,b);b.textContent=value;return item
+ }))
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+function jump(n){el('slider').value=n;draw()}
+function select(){
+ stop()
+ const id=el('scene').value
+ group=data.frames.filter(x=>x.id===id)
+ el('slider').max=group.length-1
+ el('curve').setAttribute('d',group.map((f,i)=>(i?'L':'M')+760*i/(group.length-1)+' '+(95-.3*Math.max(0,-f.min))).join(' '))
+ el('skin').href='ticks/'+id+'.csv'
+ el('parts').href='mechanical/'+id+'.csv'
+ jump(group.findIndex(f=>f.min===Math.min(...group.map(v=>v.min))))
+}
+el('scene').onchange=select
+el('slider').oninput=()=>{stop();draw()}
+el('toggle').onclick=()=>{overlay=!overlay;el('toggle').setAttribute('aria-pressed',overlay);draw()}
+el('prev').onclick=()=>{stop();jump(+el('slider').value-1)}
+el('next').onclick=()=>{stop();jump(+el('slider').value+1)}
+el('play').onclick=()=>{
+ if(timer)return stop()
+ el('play').textContent='Pause'
+ timer=setInterval(()=>jump((+el('slider').value+1)%group.length),100)
+}
+select()
+</script></html>

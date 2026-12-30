@@ -1,0 +1,26 @@
+{
+  "impact-left": {
+    "frames": 118,
+    "commonTicks": 117,
+    "matchingState": 117,
+    "uniqueJpegs": 118
+  },
+  "wall-right": {
+    "frames": 76,
+    "commonTicks": 75,
+    "matchingState": 75,
+    "uniqueJpegs": 76
+  },
+  "sharp": {
+    "frames": 26,
+    "commonTicks": 26,
+    "matchingState": 26,
+    "uniqueJpegs": 26
+  },
+  "drive": {
+    "frames": 40,
+    "commonTicks": 40,
+    "matchingState": 40,
+    "uniqueJpegs": 40
+  }
+}

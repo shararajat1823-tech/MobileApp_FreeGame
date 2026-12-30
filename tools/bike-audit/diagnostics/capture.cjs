@@ -14,19 +14,33 @@ function photograph({advance,overlay,studio}) {
   const source=a.renderer.domElement, {width:w,height:h}=source
   let camera=a.camera
   if (studio) {
-    const c=new T.OrthographicCamera(-1.34,1.34,1.34*h/w,-1.34*h/w,.01,20)
-    const target=new T.Vector3(0,.71,0).applyMatrix4(r.body.matrixWorld)
+    const detail=studio==='hand'
+    const field=detail?.31:2.05
+    const c=new T.OrthographicCamera(-field,field,field*h/w,-field*h/w,.01,20)
+    const target=detail?p.anchors(1)[0]:new T.Vector3(0,.83,0).applyMatrix4(r.body.matrixWorld)
     c.position.copy(new T.Vector3(4,.87,1.48).applyMatrix4(r.body.matrixWorld))
     c.lookAt(target)
     camera=c
-    // Last exposure only. Do not step the game again in this page.
+    // Terminal inspection only, after the race frames are saved.
     const scene=new T.Scene()
     scene.background=new T.Color(0x101926)
     scene.add(r.bike)
-    const material=new T.MeshBasicMaterial({wireframe:true,color:0x709ab5})
-    scene.overrideMaterial=material
+    const keep=new Set()
+    r.rig.mount.traverse(o=>keep.add(o))
+    scene.traverse(o=>{if ((o.isMesh || o.isSprite) && !keep.has(o)) o.visible=false})
+    // Depth prepass prevents far-side edges obscuring the front surface.
+    const solid=new T.MeshBasicMaterial({color:0x162635,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})
+    const wire=new T.MeshBasicMaterial({wireframe:true,color:0x6992ab})
+    const clear=a.renderer.autoClear
+    scene.overrideMaterial=solid
     a.renderer.render(scene,c)
-    material.dispose()
+    scene.background=null
+    scene.overrideMaterial=wire
+    a.renderer.autoClear=false
+    a.renderer.render(scene,c)
+    a.renderer.autoClear=clear
+    solid.dispose()
+    wire.dispose()
   }
   const raw=source.toDataURL('image/jpeg',.94)
   const result={raw,row:entry?.row,camera:camera.position.toArray(),widthPx:w,heightPx:h}
@@ -110,13 +124,18 @@ function photograph({advance,overlay,studio}) {
 
 run(async open=>{
   const {page,meta}=await open({width:768,height:432,touch:true})
-  const fps=10, renderEvery=120/fps
+  const fps=10, geometryOnly=process.argv.includes('--geometry-only')
+  const renderEvery=geometryOnly?480:120/fps
   const rows=[]
   for (const folder of ['raw','overlay']) fs.mkdirSync(path.join(out,folder),{recursive:true})
   await page.evaluate(install)
   await page.evaluate(replay,{fixtures,observe:true,renderEvery})
   const clips={'impact-left':118,'wall-right':76,sharp:26,drive:40}
-  for (const [name,length] of Object.entries(clips)) {
+  if (geometryOnly) {
+    await page.evaluate(()=>trial.seed('drive'))
+    const {row}=await page.evaluate(photograph,{advance:480,overlay:true})
+    write('inspection.json',{meta,row})
+  } else for (const [name,length] of Object.entries(clips)) {
     await page.evaluate(id=>trial.seed(id),name)
     for (let i=0;i<length;i++) {
       const {raw,overlay,...data}=await page.evaluate(photograph,{advance:renderEvery,overlay:true})
@@ -130,6 +149,10 @@ run(async open=>{
   const wire=await page.evaluate(photograph,{studio:true,overlay:true})
   save('wire.jpg',wire.raw)
   save('geometry.jpg',wire.overlay)
+  const close=await page.evaluate(photograph,{studio:'hand',overlay:true})
+  save('hand-wire.jpg',close.raw)
+  save('hand.jpg',close.overlay)
+  if (geometryOnly) return
   assert(rows.some(x=>x.row.stage==='Walking') && rows.some(x=>x.row.stage==='Mounting'))
   assert(rows.some(x=>x.row.boost>.5))
   write('frames.json',{meta,fps,clips,rows})

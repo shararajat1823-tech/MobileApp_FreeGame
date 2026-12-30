@@ -1,0 +1,314 @@
+{
+  "commit": "d9c736a7a3e113dca8945c2e241999e5c8464230",
+  "url": "http://game.test/#velocity-x",
+  "mode": "bench",
+  "chrome": "156.0.8078.79",
+  "assets": {
+    "vx-stands.js": {
+      "bytes": 62545,
+      "sha256": "7e22d46996d7da13e586c0567bd14c13d2af67044cb086b5d4d09ec204e67d16"
+    },
+    "three-160.min.js": {
+      "bytes": 670972,
+      "sha256": "065e0c72c029fdc6f8056fcb911e6407e45636701aba29b85c720f38d905113b"
+    },
+    "vx-quay-frame.js": {
+      "bytes": 1477378,
+      "sha256": "2a42ee3803a585fc911b21e08580d2bf94b05d07933119a9cac213397edf92b4"
+    },
+    "vx-quay-drive.js": {
+      "bytes": 1477378,
+      "sha256": "7984d5b0618bc7871a7df1a3f9f3590e999b191450cc8853b31daf10df4c5975"
+    },
+    "vx-quay-suit.js": {
+      "bytes": 1539817,
+      "sha256": "381ae9691be4585deb083ca354f8ea9df5e7a1f60b7ae2a844ea5bf97d60ffb5"
+    },
+    "vx-quay-light.js": {
+      "bytes": 452654,
+      "sha256": "5eeb3ec0d8a56204a0bdde2035795d8e8e478125605208f2d7e1ec63e0174502"
+    },
+    "velocity-glb.js": {
+      "bytes": 875293,
+      "sha256": "42a31ecec33b7cf30d470b9aaef643bb578cf42a3fa3d211bb518972f2e660a1"
+    },
+    "vx-quay-loaders.js": {
+      "bytes": 73907,
+      "sha256": "205d90eb4216faf908a74e73baed572c5e3b107ab425dd7461269598d078c20f"
+    },
+    "vx-horizon.webp": {
+      "bytes": 312344,
+      "sha256": "8ad8476ac327f4b9bf452c1fb393ec1377a087a69ed70fff58be8987bac995e6"
+    },
+    "vx-forest.webp": {
+      "bytes": 880380,
+      "sha256": "3301f8a69a3f734b04707797ca5e80c3c3978a26842d5bc3bad863a7b7e0540a"
+    },
+    "vx-quay-tarmac-normal.webp": {
+      "bytes": 203236,
+      "sha256": "56974204f21b73d7ac9c2bd3e9b25a89953fd23d2889e4e321c7ec5256079088"
+    },
+    "vx-quay-tarmac-arm.webp": {
+      "bytes": 19852,
+      "sha256": "a3cc5dd8318b0e60095bcf5b1dbd6219d5813dd2a690ffa79915b1a9412ff864"
+    }
+  },
+  "raceSHA256": "2332a4846a00a97eedf86f5e7f87988ee4d99b8a373a338d6c0ae3b1f8ad81ae",
+  "device": {
+    "version": "160",
+    "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "css": [
+      1280,
+      720
+    ],
+    "buffer": [
+      1229,
+      691
+    ],
+    "quality": 1,
+    "film": false,
+    "track": "Skyline GP",
+    "lengthM": 1897.9264843943592,
+    "preset": 1,
+    "tier": 0,
+    "anisotropy": 2,
+    "maxAnisotropy": 16,
+    "racers": 4,
+    "seeds": [
+      3275,
+      3316,
+      3357,
+      3398
+    ],
+    "context": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": true,
+      "xrCompatible": false
+    }
+  },
+  "touchSimulation": false,
+  "physicalPhone": false,
+  "firstDrawMs": 23697.20000000298,
+  "readyMs": 30884.60000000894,
+  "resources": [
+    {
+      "asset": "/vx-stands.js",
+      "startMs": 3549.5,
+      "durationMs": 964.2000000029802,
+      "decodedBytes": 62545
+    },
+    {
+      "asset": "/three-160.min.js",
+      "startMs": 3550.9000000059605,
+      "durationMs": 1760.7999999970198,
+      "decodedBytes": 670972
+    },
+    {
+      "asset": "/vx-quay-frame.js",
+      "startMs": 3557.7000000029802,
+      "durationMs": 1834.4000000059605,
+      "decodedBytes": 1477378
+    },
+    {
+      "asset": "/vx-quay-drive.js",
+      "startMs": 3558.7000000029802,
+      "durationMs": 1933.7999999970198,
+      "decodedBytes": 1477378
+    },
+    {
+      "asset": "/vx-quay-suit.js",
+      "startMs": 3559.1000000089407,
+      "durationMs": 1728.5999999940395,
+      "decodedBytes": 1539817
+    },
+    {
+      "asset": "/vx-quay-light.js",
+      "startMs": 3564.5,
+      "durationMs": 1489.7000000029802,
+      "decodedBytes": 452654
+    },
+    {
+      "asset": "/velocity-glb.js",
+      "startMs": 3564.800000011921,
+      "durationMs": 1790.3999999910593,
+      "decodedBytes": 875293
+    },
+    {
+      "asset": "/vx-quay-loaders.js",
+      "startMs": 6687.20000000298,
+      "durationMs": 25.100000008940697,
+      "decodedBytes": 73907
+    },
+    {
+      "asset": "/vx-horizon.webp",
+      "startMs": 9292.40000000596,
+      "durationMs": 271.90000000596046,
+      "decodedBytes": 312344
+    },
+    {
+      "asset": "/vx-forest.webp",
+      "startMs": 9295,
+      "durationMs": 611.3000000119209,
+      "decodedBytes": 880380
+    },
+    {
+      "asset": "/vx-quay-tarmac-normal.webp",
+      "startMs": 9295.20000000298,
+      "durationMs": 370.40000000596046,
+      "decodedBytes": 203236
+    },
+    {
+      "asset": "/vx-quay-tarmac-arm.webp",
+      "startMs": 9295.300000011921,
+      "durationMs": 383.8999999910593,
+      "decodedBytes": 19852
+    }
+  ],
+  "start": 4118.499999991058,
+  "seconds": 20,
+  "frames": 20,
+  "elapsedMs": 19965.799999999996,
+  "meanFPS": 1.0017129291087763,
+  "over16ms67": 20,
+  "over33ms33": 20,
+  "stats": {
+    "intervalMs": {
+      "min": 33.39999999999418,
+      "median": 933.4,
+      "p95": 1716.5,
+      "p99": 2733.2,
+      "max": 2733.2000000000044
+    },
+    "tickMs": {
+      "min": 0.4000000059604645,
+      "median": 1.1,
+      "p95": 3.3,
+      "p99": 4.1,
+      "max": 4.0999999940395355
+    },
+    "submitMs": {
+      "min": 7.700000002980232,
+      "median": 17.3,
+      "p95": 46.1,
+      "p99": 2723.5,
+      "max": 2723.5
+    },
+    "calls": {
+      "min": 210,
+      "median": 212,
+      "p95": 216,
+      "p99": 216,
+      "max": 216
+    },
+    "triangles": {
+      "min": 665955,
+      "median": 666047,
+      "p95": 666211,
+      "p99": 666211,
+      "max": 666211
+    },
+    "geometries": {
+      "min": 117,
+      "median": 118,
+      "p95": 118,
+      "p99": 118,
+      "max": 118
+    },
+    "textures": {
+      "min": 56,
+      "median": 56,
+      "p95": 56,
+      "p99": 56,
+      "max": 56
+    },
+    "widthPx": {
+      "min": 1087,
+      "median": 1087,
+      "p95": 1229,
+      "p99": 1229,
+      "max": 1229
+    },
+    "heightPx": {
+      "min": 611,
+      "median": 611,
+      "p95": 691,
+      "p99": 691,
+      "max": 691
+    },
+    "quality": {
+      "min": 0.885,
+      "median": 0.885,
+      "p95": 1,
+      "p99": 1,
+      "max": 1
+    },
+    "heapBytes": {
+      "min": 34869817,
+      "median": 35805173,
+      "p95": 39858206,
+      "p99": 40456853,
+      "max": 40456853
+    }
+  },
+  "timerAvailable": true,
+  "queryCount": 0,
+  "gpuMs": null,
+  "final": {
+    "version": "160",
+    "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "css": [
+      1280,
+      720
+    ],
+    "buffer": [
+      1087,
+      611
+    ],
+    "quality": 0.885,
+    "film": false,
+    "track": "Skyline GP",
+    "lengthM": 1897.9264843943592,
+    "preset": 1,
+    "tier": 0,
+    "anisotropy": 2,
+    "maxAnisotropy": 16,
+    "racers": 4,
+    "seeds": [
+      3275,
+      3316,
+      3357,
+      3398
+    ],
+    "context": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": true,
+      "xrCompatible": false
+    }
+  }
+}

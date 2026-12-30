@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-D · Defect instrumentation
+
+Verified 260 image pairs, two videos, the offline viewer, corrected full-rig and hand views, and isolated software-rendering profiles. Parent d9c736a7a3e113dca8945c2e241999e5c8464230. Verify the archive checksums and finish the Phase 02 acceptance matrix. [QA](qa/phase-02/EVIDENCE.md).
+
 ## 2026-12-29 · 02-C · Defect instrumentation
 
 Verified all 7,786 paired ticks, six crash fixtures, static fingers, JSON and CSV, mechanical scans, TEST source and the browser bridge contract. Parent 79ec77f386e32d062e987446eb82dc016760bcb7. Verify the rendered evidence and complete timing and regression checks. [QA](qa/phase-02/MEASUREMENTS.md).

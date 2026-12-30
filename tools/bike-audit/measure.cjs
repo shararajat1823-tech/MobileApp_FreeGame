@@ -67,7 +67,8 @@ function distribution(values) {
   const p=q=>+sorted[Math.ceil(q*sorted.length)-1].toFixed(3)
   return {min:sorted[0],median:p(.5),p95:p(.95),p99:p(.99),max:sorted.at(-1)}
 }
-run(async open=>{
+module.exports={monitor,distribution}
+if (require.main===module) run(async open=>{
   const {page,meta,click}=await open({mode:'bench',...(touch?{touch,width:844,height:390}:{})})
   await page.evaluate(monitor)
   await click('go')

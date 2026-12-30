@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 2026-12-30 · 02-D · Defect instrumentation
+
+Both 60 s runs failed gate progress and isolated profiles exceeded the proposed budgets. Physical devices and GPU timings remain open. [QA](qa/phase-02/EVIDENCE.md).
+
 ## 2026-12-29 · 02-C · Defect instrumentation
 
 All fixtures exceeded the road flag. Mirrored front calf reached 256.01 mm. 114 of 237 scans showed intersections. Browser file navigation blocked. [QA](qa/phase-02/MEASUREMENTS.md).
