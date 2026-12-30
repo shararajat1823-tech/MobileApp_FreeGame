@@ -69,3 +69,8 @@ GameWePlay original procedural 3D bodywork, shader graphics and night environmen
 | Phantom | Exhaust and blades | 2,500 |
 
 The [test record](qa/full-ui-v3-2/OPENING.md) and [source hashes](qa/full-ui-v3-2/local-results.json) apply to this TEST preview only. No new independent frame, rider or LOD set.
+
+
+### UI-TEST-02 · Midnight Circuit and race screens
+
+Original GameWePlay runtime geometry for trusses, edge lights, tower façades and roofs, skyline and wet road shading, signal and menu vector paths, rider pose and camera curves. All changes are authored in web/index.html using the existing Three.js and metre-scale coordinate system. No new imported artwork, audio, skeleton, animation clip, redistribution rights, vendor, exported texture set or third-party dependency. Existing Lance, rider and road material attribution and original source holds remain in effect. Reference screenshots are not distributed. See [scope and evidence](qa/full-ui-v3-2/FLOW.md).

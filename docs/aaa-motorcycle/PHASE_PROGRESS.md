@@ -1,5 +1,7 @@
 # Roadmap and gates
 
+**UI-TEST-02** · Implemented the [startup, Midnight Circuit, race motion and pause changes](qa/full-ui-v3-2/FLOW.md). All 17 scoped test groups passed in three consecutive runs. Check the remote receipt, then wait for owner feedback before further changes.
+
 **UI-TEST-02-QA** · Recorded the [four-screen baseline and flow checks](qa/full-ui-v3-2/FLOW.md). Verify the revised TEST-only candidate, publish to test, verify website and Android CI and wait for owner feedback.
 
 **UI-TEST-01** · Implemented the [night start screen and five selectable bike editions](qa/full-ui-v3-2/OPENING.md) with 36 finishes. All 12 scoped checks passed in three local cycles. Check the remote receipt for deployment confirmation, then wait for owner feedback. No further changes until the owner responds.

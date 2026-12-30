@@ -459,3 +459,7 @@ The editions share the Lance chassis and driving model. Physical phone validatio
 ## UI-TEST-02-QA · Continuing holds
 
 Skip and countdown overlap on a portrait phone. The existing loader makes serial requests and enforces a minimum intro delay. Preserve earlier holds.
+
+## UI-TEST-02 · Continuing holds
+
+Retain [07-P20](qa/phase-07/RIDER.md#07-p20) and earlier holds including missing original source. Device performance and owner visual approval are unverified. See [resolved integration issues](qa/full-ui-v3-2/FLOW.md#attempt-history).

@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## UI-TEST-02 · 31 December 2026
+
+Implemented the [startup, Midnight Circuit, race motion and pause changes](qa/full-ui-v3-2/FLOW.md). All 17 scoped test groups passed in three consecutive runs. Base af295b2cb88760fc7584e90b238e6b25b1315be7. Changed web/index.html and motorcycle records, flow.cjs, capture.cjs and [QA results](qa/full-ui-v3-2/race-screen-results.json). Simulated median cold open fell from 1272 to 812 ms. Verify deployment and GitHub recovery against the [receipt](qa/REMOTE_RECEIPT.md).
+
 ## UI-TEST-02-QA · 31 December 2026
 
 Recorded the [four-screen baseline and flow checks](qa/full-ui-v3-2/FLOW.md). Base a8a8c87af583010ea1e30860e19e914c423db807. Added flow.cjs, FLOW.md and motorcycle records. No runtime changes in this checkpoint.

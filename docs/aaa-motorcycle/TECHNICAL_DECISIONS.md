@@ -145,3 +145,7 @@ The owner authorized this one TEST and GitHub test preview. Remove grey boxes an
 ## UI-TEST-02-QA · Owner scope
 
 Owner reports slow startup, poor Midnight Circuit preview and race animation, and requests a better pause interface. This authorizes another limited TEST preview.
+
+## UI-TEST-02 · Owner scope
+
+Owner requested faster loading, better Midnight Circuit graphics and animation in the preview and race, and a redesigned pause screen. TEST preview only. Keep existing controls, routes, saves and rider assets. No phase advancement.
