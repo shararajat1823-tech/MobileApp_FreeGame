@@ -172,7 +172,7 @@ main:has(>.ax-header)>.ax-filters{max-width:100%;margin-inline:0}
 main:has(>.ax-header)>.ax-nav{flex:none}
 
 /* Cloud Terrace */
-.ax-hero[data-featured]{touch-action:pan-y pinch-zoom;background:#81ceff;color:#321075;aspect-ratio:2.65;min-height:0;container-type:inline-size}
+.ax-hero[data-featured]{touch-action:pan-y pinch-zoom;background:#81ceff;color:#321075;aspect-ratio:2.65;min-height:0}
 .ax-hero[data-featured] .ax-visual{inset:0;background:#84d4ff}
 @media(min-width:760px){
  .ax-hero[data-featured] .ax-visual{left:auto;aspect-ratio:1.5}

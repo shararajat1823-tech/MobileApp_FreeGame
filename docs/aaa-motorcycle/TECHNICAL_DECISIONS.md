@@ -117,3 +117,7 @@ Owner requested resolving the failed and blocked checks and integrating the 3D s
 ## 07-P17 · Lance integration
 
 Integrated the locked Lance with Moto Apex in an isolated candidate. Owner authorized a marked TEST-only preview with disclosed open cases after gameplay checks and the single shared WebKit container fix. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). Retain the base Lance, current engine and release gates.
+
+## 07-P18 · Lance integration
+
+Owner-authorized TEST visual preview of Lance in Moto Apex with rider corrections and six new finishes. Playback verified locally. Production, acceptance and Phase 08 remain on hold. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). Retain the base Lance, current engine and release gates.

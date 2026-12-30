@@ -1,20 +1,26 @@
 // Quay is opt-in. Exercise the real GLBs and fixed-step race in an isolated browser.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {chromium}=require('playwright')
-const root=path.resolve(__dirname,'../../web')
+// Set MOTO_QUAY_DIR to the test/ directory produced by tools/build-site.mjs.
+const staged=!!process.env.MOTO_QUAY_DIR
+const root=staged?path.resolve(process.env.MOTO_QUAY_DIR):path.resolve(__dirname,'../../web')
+const base=staged?'/test/':'/'
+const launch='http://game.test'+base+'?quay=1'
+const lance='vx-vela.js',stock='vx-quay-frame.js',drive='vx-quay-drive.js'
 ;(async()=>{
  const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL,args:['--enable-unsafe-swiftshader']})
  try{
   const page=await browser.newPage({viewport:{width:430,height:932},hasTouch:true,serviceWorkers:'block'})
   const errors=[],loaded=new Set()
-  let block=false,blockSnow=true
+  const unavailable=new Set()
+  let blockSnow=true
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.text().includes('Shader Error'))errors.push(m.text())})
   await page.route('**/*',r=>{
-   const url=new URL(r.request().url()),name=path.basename(url.pathname)||'index.html'
+   const url=new URL(r.request().url()),name=url.pathname===base?'index.html':path.basename(url.pathname)
    if(url.host!=='game.test'||!fs.existsSync(path.join(root,name)))return r.abort()
    loaded.add(name)
-   if(block&&name==='vx-quay-frame.js')return r.abort()
+   if(unavailable.has(name))return r.abort()
    if(blockSnow&&name==='vx-quay-snow.js')return r.abort()
    if(name!=='index.html')return r.fulfill({path:path.join(root,name)})
    const body=fs.readFileSync(path.join(root,name),'utf8')
@@ -24,8 +30,16 @@ const root=path.resolve(__dirname,'../../web')
   })
   const tap=cmd=>page.locator('[data-q='+cmd+']').tap()
   const run=n=>page.evaluate(n=>{while(n-->0)advance()},n)
-  await page.goto('http://game.test/?quay=1#velocity-x')
+  const expectBike=async isLance=>{
+   assert.equal(await page.evaluate(()=>window.GAMEWEPLAY_ENV==='test'),staged)
+   assert.equal(await page.evaluate(()=>!!quay.scene.getObjectByName('Vela_Steer')),isLance)
+   assert(await page.evaluate(()=>quay.scene.getObjectByName('Front_Grip')?.isMesh&&quay.scene.getObjectByName('Rear_Grip')?.isMesh))
+   assert(loaded.has(isLance?lance:stock))
+  }
+  await page.goto(launch+'#velocity-x')
   await page.waitForSelector('[data-q=ride]')
+  await expectBike(staged)
+  assert(!loaded.has(staged?stock:lance))
   assert(!loaded.has('velocity-glb.js'))
   assert(await page.locator('#game-back').isHidden())
   assert(await page.evaluate(()=>quay.scene.getObjectByProperty('isSkinnedMesh',true).skeleton.bones.length>40&&quay.scene.getObjectByName('Front_Grip')&&quay.scene.environment.isDataTexture))
@@ -39,6 +53,22 @@ const root=path.resolve(__dirname,'../../web')
    assert.equal(await page.locator('[data-paint][aria-pressed=true]').count(),1)
   }
   assert.equal(colours.size,6)
+  if(staged){
+   await tap('palette')
+   for(let i=6;i<12;i++){
+    const swatch=page.locator('[data-paint="'+i+'"]')
+    const rect=await swatch.boundingBox()
+    assert(rect&&rect.x>=0&&rect.x+rect.width<=page.viewportSize().width)
+    await swatch.tap()
+    await run(1)
+    colours.add(await colour())
+    assert.equal(await page.locator('[data-paint][aria-pressed=true]').count(),1)
+   }
+   assert.equal(colours.size,12)
+   await tap('palette')
+   await page.locator('[data-paint="5"]').tap()
+   await run(1)
+  }
   const finish=await colour()
   assert(!await page.evaluate(()=>quay.pivot.visible))
   await tap('rider');await run(1)
@@ -96,14 +126,38 @@ const root=path.resolve(__dirname,'../../web')
   assert.equal(await colour(),finish)
   assert(await page.locator('#game-back').isHidden())
   assert.deepEqual(errors,[])
-  // A missing asset must prevent the race. Retry must use the real pack.
-  block=true
-  await page.goto('http://game.test/?quay=1#velocity-x')
+  // Each outage uses a fresh document so the previous decoded GLBs cannot mask it.
+  async function outage(id,...files){
+   loaded.clear()
+   unavailable.clear()
+   for(const file of files)unavailable.add(file)
+   await page.goto(launch+'&case='+id+'#velocity-x')
+  }
+  if(staged){
+   await outage('stock-offline',stock)
+   await page.waitForSelector('[data-q=ride]')
+   await expectBike(true)
+   assert(!loaded.has(stock),'A valid Lance must not request the fallback')
+   await outage('lance-offline',lance)
+   await page.waitForSelector('[data-q=ride]')
+   await expectBike(false)
+   assert(loaded.has(lance)&&loaded.has(drive),'Missing Lance must load the two-part stock GLB')
+   await tap('ride')
+   await run(218)
+   assert(await page.evaluate(()=>quay.speed>8&&quay.wheels.every(w=>w.rotation.x>0)))
+   console.log('Quay TEST Lance without stock and stock fallback without Lance passed')
+  }
+  // Stock has one pack. TEST must exhaust both choices before offering Retry.
+  await outage('pack-offline',...(staged?[lance,stock]:[stock]))
   await page.getByText('Retry',{exact:true}).first().waitFor({timeout:7000})
+  for(const file of unavailable)assert(loaded.has(file),'Missing attempt to load '+file)
   assert.equal(await page.locator('.q-ride').count(),0)
-  block=false
+  assert.equal(await page.locator('[data-q=ride]').count(),0)
+  unavailable.clear()
+  loaded.clear()
   await page.locator('.vq-load button').first().click()
   await page.waitForSelector('[data-q=ride]')
+  await expectBike(staged)
   assert.deepEqual(errors,[])
   console.log('Strada finishes, orbit, themes, rig, input, lap, navigation and missing pack recovery passed')
  }finally{await browser.close()}

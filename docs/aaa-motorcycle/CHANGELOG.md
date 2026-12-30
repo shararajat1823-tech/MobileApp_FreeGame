@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P18 · Rider and Lance integration
+
+Owner-authorized TEST visual preview of Lance in Moto Apex with rider corrections and six new finishes. Playback verified locally. Production, acceptance and Phase 08 remain on hold. Remote base 0423b25c54e9c771b9d1c4b3e1b4bc45ed9bc9fc. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P17 · Rider and Lance integration
 
 Integrated the locked Lance with Moto Apex in an isolated candidate. Owner authorized a marked TEST-only preview with disclosed open cases after gameplay checks and the single shared WebKit container fix. Remote base 3419be2a9dcfb26ff79bf3994feedb25ea488e20. [Details](qa/phase-07/RIDER.md).

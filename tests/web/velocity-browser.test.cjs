@@ -1,7 +1,9 @@
 // Exercise the real race loop with a controlled clock, without adding test hooks to the app.
 const {chromium}=require('playwright')
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
-const root=path.resolve(__dirname,'../../web')
+// MOTO_RACE_DIR points at the optional staged TEST build, never a network origin.
+const staged=!!process.env.MOTO_RACE_DIR
+const root=staged?path.resolve(process.env.MOTO_RACE_DIR):path.resolve(__dirname,'../../web')
 ;(async()=>{
  const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL,args:['--enable-unsafe-swiftshader']})
  try{
@@ -46,6 +48,39 @@ const root=path.resolve(__dirname,'../../web')
     racers.every(r=>rider(r).skeleton.bones.length>20)&&
     new Set(racers.map(r=>rider(r).skeleton.bones[0])).size===4
   }))
+  if(staged){
+   assert(await page.locator('.vx-test-flag').isVisible())
+   const fleet=await page.evaluate(()=>{
+    const {me,racers}=race
+    const geometry=r=>r.bike.getObjectByName('Body_Paint').geometry
+    const chain=me.bike.getObjectByName('LanceLink')
+    window.chainAtRest=chain.instanceMatrix.array.slice()
+    const triangles=r=>{
+     let count=0
+     r.bike.traverse(o=>{
+      if(o.geometry&&/^(Body|Front|Rear|Arm|Slide|Steer)_/.test(o.name))count+=o.geometry.index.count/3
+     })
+     return count
+    }
+    return {links:chain.count,triangles:racers.map(triangles),stand:me.rig.details.stand.visible,
+     lance:racers.every(r=>r.rig.vela&&r.bike.getObjectByName('Vela_Steer')),
+     shared:geometry(racers[1])===geometry(racers[2])}
+   })
+   assert.equal(fleet.links,228)
+   assert(fleet.stand&&fleet.lance&&fleet.shared)
+   console.log('Lance geometry groups in race order',fleet.triangles)
+   await tap('palette')
+   for(const [i,hex] of [0xacfa08,0x00daba,0xff7505,0xfa281e,0x174fff,0xbfe7fa].entries()){
+    await tap('paint'+i)
+    assert.ok(await page.evaluate(value=>{
+     drawRace()
+     const get=n=>race.me.bike.getObjectByName(n).material.color.getHex()
+     return ['Body_Paint','Front_Lip','Rear_Lip'].every(n=>get(n)===value)
+    },hex))
+    assert.equal((await profile()).mods[0].paint,hex)
+   }
+   await tap('palette')
+  }
   for(const [i,hex] of [0xed0814,0xffb600,0x065af5,0x00a576,0xe9e7de,0x2b3039].entries()){
    await tap('paint'+i)
    assert.equal(await page.evaluate(()=>{
@@ -89,6 +124,13 @@ const root=path.resolve(__dirname,'../../web')
   await page.evaluate(()=>{race.step(60);drawRace()})
   assert.ok(await page.evaluate(()=>race.me.v>1))
   assert.equal(await page.locator('.vx-hold').count(),0)
+  if(staged){
+   assert(await page.evaluate(()=>{
+    const links=race.me.bike.getObjectByName('LanceLink').instanceMatrix.array
+    return !race.me.rig.details.stand.visible&&links.every(Number.isFinite)&&
+     links.some((v,i)=>Math.abs(v-chainAtRest[i])>.00001)
+   }))
+  }
   await page.evaluate(()=>{race.step(60000);drawRace()})
   await page.keyboard.up('w')
   assert.equal(await page.evaluate(()=>race.podium),false)
@@ -111,6 +153,16 @@ const root=path.resolve(__dirname,'../../web')
     race.step(100);drawRace()
     return race.status==='replay'&&race.replay.cam===i&&!race.replay.playing&&race.replay.speed===.5&&s===race.me.s&&s>0&&
      race.camera.position.toArray().every(Number.isFinite)&&race.cockpit===(i===2)
+   },i))
+   if(staged)assert(await page.evaluate(i=>{
+    const get=n=>race.me.bike.getObjectByName(n)
+    const mirrors=['mirrorLeft','mirrorRight'].map(name=>get(name).material)
+    const links=get('LanceLink').instanceMatrix.array.slice()
+    drawRace()
+    return links.every((v,j)=>v===get('LanceLink').instanceMatrix.array[j])&&
+     race.me.rig.details.cockpit.value===Number(i===2)&&
+     (i!==2||mirrors.every(m=>m.uniforms.feed.value.isRenderTargetTexture)&&
+       mirrors[0].uniforms.feed.value!==mirrors[1].uniforms.feed.value)
    },i))
    await transport.nth(2).tap()
   }

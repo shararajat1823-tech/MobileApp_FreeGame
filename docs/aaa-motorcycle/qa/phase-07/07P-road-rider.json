@@ -1,0 +1,566 @@
+{
+ "htmlSha256": "51ab24503b12a727e7567c5e5804980b1eeb46aeb93ac38fd9bb9c4058cab1db",
+ "localOnly": true,
+ "chrome": "159.0.8154.113",
+ "device": {
+  "version": "160",
+  "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "viewport": [
+   768,
+   432
+  ],
+  "dpr": 1,
+  "css": [
+   768,
+   432
+  ],
+  "buffer": [
+   1075,
+   604
+  ],
+  "quality": 1,
+  "film": true,
+  "track": "Skyline GP",
+  "lengthM": 1897.92648,
+  "preset": 0,
+  "tier": 2,
+  "anisotropy": 8,
+  "maxAnisotropy": 16,
+  "racers": 4,
+  "seeds": [
+   3275,
+   3316,
+   3357,
+   3398
+  ],
+  "context": {
+   "alpha": true,
+   "antialias": true,
+   "depth": true,
+   "desynchronized": false,
+   "failIfMajorPerformanceCaveat": false,
+   "powerPreference": "high-performance",
+   "premultipliedAlpha": true,
+   "preserveDrawingBuffer": false,
+   "stencil": true,
+   "xrCompatible": false
+  }
+ },
+ "tickHz": 120,
+ "tests": [
+  "motion.cjs OUT full --articulated",
+  "contact.test.cjs OUT",
+  "overlap.cjs OUT",
+  "support.cjs OUT/support"
+ ],
+ "notes": [
+  "Before uses the registered pre-07-P capture. H40 is the previous recovery candidate.",
+  "Palm p95 pooled over Riding and Restarting ticks. See contact-checks.json for each scenario and lifting hand.",
+  "Triangle-pair crossings are sampled, include required contact regions and are not penetration distances.",
+  "Support lists min/max signed skin distances from the road during Ground recovery only. A negative sample is below the road.",
+  "Finite measurements and passing contact checks do not establish visual acceptance."
+ ],
+ "before": {
+  "summary": {
+   "ticks": 8570,
+   "missing": 0,
+   "roadOver10mm": 1312,
+   "worstRoadMm": 256.01465,
+   "activeDigits": 0,
+   "driftMm": 120.84056,
+   "p95PalmMm": {
+    "left": 50.00303,
+    "right": 52.17857
+   },
+   "worstGripInsideMm": 15.7953,
+   "worstLeverInsideMm": 6.29744
+  },
+  "stages": {
+   "Running": {
+    "ticks": 1253,
+    "maxSpineBendDeg": 11.90625,
+    "minElbowDeg": 71.48543,
+    "maxKneeDeg": 168.8477,
+    "maxSoleMm": 106.15574,
+    "maxJointStepRad": 0.5464,
+    "peakStrained": 1536
+   },
+   "Gripping": {
+    "ticks": 144,
+    "maxSpineBendDeg": 63.87196,
+    "minElbowDeg": 177.75899,
+    "maxKneeDeg": 129.29322,
+    "maxSoleMm": 47.01177,
+    "maxJointStepRad": 0.10999,
+    "peakStrained": 3303
+   },
+   "Lifting": {
+    "ticks": 498,
+    "maxSpineBendDeg": 64.63086,
+    "minElbowDeg": 87.24348,
+    "maxKneeDeg": 113.62107,
+    "maxSoleMm": 56.33155,
+    "maxJointStepRad": 0.45622,
+    "peakStrained": 3790
+   },
+   "Stabilizing": {
+    "ticks": 174,
+    "maxSpineBendDeg": 36.53385,
+    "minElbowDeg": 109.62376,
+    "maxKneeDeg": 145.65684,
+    "maxSoleMm": 58.22301,
+    "maxJointStepRad": 0.06094,
+    "peakStrained": 2672
+   },
+   "Mounting": {
+    "ticks": 984,
+    "maxSpineBendDeg": 50.68451,
+    "minElbowDeg": 66.25941,
+    "maxKneeDeg": 178.26811,
+    "maxSoleMm": 1097.80781,
+    "maxJointStepRad": 0.31487,
+    "peakStrained": 3240
+   }
+  },
+  "crossings": {
+   "drive": {
+    "samples": 12,
+    "withCrossings": 12,
+    "peakPairs": 1742,
+    "at": 192
+   },
+   "sharp": {
+    "samples": 8,
+    "withCrossings": 8,
+    "peakPairs": 1725,
+    "at": 96
+   },
+   "shift": {
+    "samples": 9,
+    "withCrossings": 9,
+    "peakPairs": 1738,
+    "at": 144
+   },
+   "impact-left": {
+    "samples": 46,
+    "withCrossings": 16,
+    "peakPairs": 1684,
+    "at": 1392
+   }
+  },
+  "leftCalfBodyTrimAt1200": 8
+ },
+ "h40": {
+  "summary": {
+   "ticks": 8570,
+   "missing": 0,
+   "roadOver10mm": 0,
+   "worstRoadMm": 6.3622,
+   "activeDigits": 30,
+   "driftMm": 5.52436,
+   "p95PalmMm": {
+    "left": 5.47564,
+    "right": 6.49537
+   },
+   "worstGripInsideMm": 5.69059,
+   "worstLeverInsideMm": 5.94144
+  },
+  "stages": {
+   "Running": {
+    "ticks": 1253,
+    "maxSpineBendDeg": 11.90625,
+    "minElbowDeg": 49.60245,
+    "maxKneeDeg": 178.26811,
+    "maxSoleMm": 129.12096,
+    "maxJointStepRad": 0.41989,
+    "peakStrained": 1505
+   },
+   "Gripping": {
+    "ticks": 144,
+    "maxSpineBendDeg": 111.2408,
+    "minElbowDeg": 118.91188,
+    "maxKneeDeg": 109.75221,
+    "maxSoleMm": 59.98243,
+    "maxJointStepRad": 0.32515,
+    "peakStrained": 4091
+   },
+   "Lifting": {
+    "ticks": 498,
+    "maxSpineBendDeg": 89.20577,
+    "minElbowDeg": 72.5952,
+    "maxKneeDeg": 126.7062,
+    "maxSoleMm": 74.60166,
+    "maxJointStepRad": 0.14369,
+    "peakStrained": 4072
+   },
+   "Stabilizing": {
+    "ticks": 174,
+    "maxSpineBendDeg": 67.1491,
+    "minElbowDeg": 63.28161,
+    "maxKneeDeg": 148.1216,
+    "maxSoleMm": 75.09958,
+    "maxJointStepRad": 0.06822,
+    "peakStrained": 2939
+   },
+   "Mounting": {
+    "ticks": 984,
+    "maxSpineBendDeg": 64.2225,
+    "minElbowDeg": 44.94388,
+    "maxKneeDeg": 166.83181,
+    "maxSoleMm": 1098.45177,
+    "maxJointStepRad": 0.13118,
+    "peakStrained": 3587
+   }
+  },
+  "crossings": {
+   "drive": {
+    "samples": 12,
+    "withCrossings": 12,
+    "peakPairs": 1510,
+    "at": 384
+   },
+   "sharp": {
+    "samples": 8,
+    "withCrossings": 8,
+    "peakPairs": 1536,
+    "at": 48
+   },
+   "shift": {
+    "samples": 9,
+    "withCrossings": 9,
+    "peakPairs": 1193,
+    "at": 144
+   },
+   "impact-left": {
+    "samples": 46,
+    "withCrossings": 16,
+    "peakPairs": 1160,
+    "at": 1287
+   }
+  },
+  "leftCalfBodyTrimAt1200": 5
+ },
+ "candidate": {
+  "summary": {
+   "ticks": 8570,
+   "missing": 0,
+   "roadOver10mm": 0,
+   "worstRoadMm": 6.36221,
+   "activeDigits": 30,
+   "driftMm": 5.52571,
+   "p95PalmMm": {
+    "left": 5.47564,
+    "right": 6.49537
+   },
+   "worstGripInsideMm": 9.00874,
+   "worstLeverInsideMm": 5.94144
+  },
+  "stages": {
+   "Running": {
+    "ticks": 1253,
+    "maxSpineBendDeg": 11.90625,
+    "minElbowDeg": 109.99682,
+    "maxKneeDeg": 169.04914,
+    "maxSoleMm": 94.30799,
+    "maxJointStepRad": 0.29743,
+    "peakStrained": 884
+   },
+   "Gripping": {
+    "ticks": 144,
+    "maxSpineBendDeg": 59.34569,
+    "minElbowDeg": 114.56139,
+    "maxKneeDeg": 110.31061,
+    "maxSoleMm": 60.09128,
+    "maxJointStepRad": 0.31793,
+    "peakStrained": 4080
+   },
+   "Lifting": {
+    "ticks": 498,
+    "maxSpineBendDeg": 50.63002,
+    "minElbowDeg": 69.51537,
+    "maxKneeDeg": 131.84918,
+    "maxSoleMm": 34.98656,
+    "maxJointStepRad": 0.14535,
+    "peakStrained": 4071
+   },
+   "Stabilizing": {
+    "ticks": 174,
+    "maxSpineBendDeg": 56.14851,
+    "minElbowDeg": 63.29499,
+    "maxKneeDeg": 148.12956,
+    "maxSoleMm": 37.86698,
+    "maxJointStepRad": 0.09426,
+    "peakStrained": 2822
+   },
+   "Mounting": {
+    "ticks": 984,
+    "maxSpineBendDeg": 64.2225,
+    "minElbowDeg": 44.94388,
+    "maxKneeDeg": 166.8629,
+    "maxSoleMm": 1055.97917,
+    "maxJointStepRad": 0.13178,
+    "peakStrained": 3582
+   }
+  },
+  "crossings": {
+   "drive": {
+    "samples": 12,
+    "withCrossings": 12,
+    "peakPairs": 1510,
+    "at": 384
+   },
+   "sharp": {
+    "samples": 8,
+    "withCrossings": 8,
+    "peakPairs": 1536,
+    "at": 48
+   },
+   "shift": {
+    "samples": 9,
+    "withCrossings": 9,
+    "peakPairs": 1193,
+    "at": 144
+   },
+   "impact-left": {
+    "samples": 46,
+    "withCrossings": 16,
+    "peakPairs": 1160,
+    "at": 1287
+   }
+  },
+  "leftCalfBodyTrimAt1200": 0,
+  "scenarios": {
+   "drive": {
+    "n": 480,
+    "lowestSignedMm": 28.83156,
+    "at": 371,
+    "region": "Bip001_R_Toe0_048",
+    "finalStage": "Riding"
+   },
+   "sharp": {
+    "n": 312,
+    "lowestSignedMm": 10.37393,
+    "at": 98,
+    "region": "Bip001_R_Calf_046",
+    "finalStage": "Riding"
+   },
+   "shift": {
+    "n": 360,
+    "lowestSignedMm": 218.9861,
+    "at": 208,
+    "region": "Bip001_R_Toe0_048",
+    "finalStage": "Riding"
+   },
+   "impact-left": {
+    "n": 1406,
+    "lowestSignedMm": -5.11845,
+    "at": 992,
+    "region": "Bip001_L_Hand_010",
+    "finalStage": "Riding"
+   },
+   "impact-right": {
+    "n": 1406,
+    "lowestSignedMm": -6.36221,
+    "at": 992,
+    "region": "Bip001_R_Hand_029",
+    "finalStage": "Riding"
+   },
+   "wall-right": {
+    "n": 901,
+    "lowestSignedMm": -5.11366,
+    "at": 487,
+    "region": "Bip001_L_Hand_010",
+    "finalStage": "Riding"
+   },
+   "wall-left": {
+    "n": 901,
+    "lowestSignedMm": -6.34672,
+    "at": 487,
+    "region": "Bip001_R_Hand_029",
+    "finalStage": "Riding"
+   },
+   "rear": {
+    "n": 1405,
+    "lowestSignedMm": -6.30757,
+    "at": 530,
+    "region": "Bip001_R_Hand_029",
+    "finalStage": "Riding"
+   },
+   "lateral": {
+    "n": 975,
+    "lowestSignedMm": -5.10696,
+    "at": 561,
+    "region": "Bip001_L_Hand_010",
+    "finalStage": "Riding"
+   },
+   "boost-on": {
+    "n": 140,
+    "lowestSignedMm": 268.1632,
+    "at": 133,
+    "region": "Bip001_R_Toe0_048",
+    "finalStage": "Riding"
+   },
+   "boost-off": {
+    "n": 140,
+    "lowestSignedMm": 261.10397,
+    "at": 140,
+    "region": "Bip001_R_Toe0_048",
+    "finalStage": "Riding"
+   },
+   "boost-slow": {
+    "n": 24,
+    "lowestSignedMm": 319.27163,
+    "at": 21,
+    "region": "Bip001_R_Toe0_048",
+    "finalStage": "Riding"
+   },
+   "boost-brake": {
+    "n": 24,
+    "lowestSignedMm": 311.82347,
+    "at": 24,
+    "region": "Bip001_R_Toe0_048",
+    "finalStage": "Riding"
+   },
+   "boost-cool": {
+    "n": 24,
+    "lowestSignedMm": 310.39517,
+    "at": 24,
+    "region": "Bip001_R_Toe0_048",
+    "finalStage": "Riding"
+   },
+   "boost-empty": {
+    "n": 24,
+    "lowestSignedMm": 311.32633,
+    "at": 24,
+    "region": "Bip001_R_Toe0_048",
+    "finalStage": "Riding"
+   },
+   "boost-drain": {
+    "n": 24,
+    "lowestSignedMm": 311.94335,
+    "at": 24,
+    "region": "Bip001_R_Toe0_048",
+    "finalStage": "Riding"
+   },
+   "boost-cap": {
+    "n": 24,
+    "lowestSignedMm": 152.13602,
+    "at": 24,
+    "region": "Bip001_R_Toe0_048",
+    "finalStage": "Riding"
+   }
+  }
+ },
+ "support": {
+  "impact-left": {
+   "face": 1,
+   "first": 254,
+   "last": 297,
+   "skin": [
+    -2.31475,
+    2.48569
+   ],
+   "left": [
+    -2.31475,
+    2.56847
+   ],
+   "right": [
+    -0.09918,
+    5.84349
+   ]
+  },
+  "impact-right": {
+   "face": 1,
+   "first": 254,
+   "last": 297,
+   "skin": [
+    -2.90689,
+    1.7945
+   ],
+   "left": [
+    -2.90689,
+    6.16679
+   ],
+   "right": [
+    -0.47443,
+    3.66188
+   ]
+  },
+  "wall-right": {
+   "face": 1,
+   "first": 122,
+   "last": 165,
+   "skin": [
+    -2.36681,
+    2.40139
+   ],
+   "left": [
+    -2.36681,
+    2.40139
+   ],
+   "right": [
+    -0.21895,
+    6.77046
+   ]
+  },
+  "wall-left": {
+   "face": 1,
+   "first": 122,
+   "last": 165,
+   "skin": [
+    -3.02603,
+    1.18108
+   ],
+   "left": [
+    -3.02603,
+    7.12859
+   ],
+   "right": [
+    -1.31517,
+    3.87053
+   ]
+  },
+  "rear": {
+   "face": -1,
+   "first": 129,
+   "last": 172,
+   "skin": [
+    -2.85677,
+    5.37524
+   ],
+   "left": [
+    225.36449,
+    329.29427
+   ],
+   "right": [
+    182.3992,
+    273.13481
+   ]
+  },
+  "lateral": {
+   "face": 1,
+   "first": 168,
+   "last": 211,
+   "skin": [
+    -2.29073,
+    2.45613
+   ],
+   "left": [
+    -2.29073,
+    2.58779
+   ],
+   "right": [
+    -0.00158,
+    5.74466
+   ]
+  }
+ },
+ "integrity": {
+  "sizes.json": "c75ab300f5c8774daaf1d3e72e8f83fa0e828c95541afb14e3bd296335004963",
+  "digits.json": "1d59492f9b3d68a03a4c3ac7a9090aee5e3404e2e50cbcc6aa827c083e4bc8aa",
+  "contact-checks.json": "abc9fefe4a0211c5ff3dbc57259801b664f34bb7f553bf0851d8239bee5796de",
+  "support/support.json": "88799bcb69f4be805f5950a4bbb2d1b672cfee9842d839bf07a200c7f9772b42",
+  "overlap.json": "573144b2a29f3dade19f0a8369ad27b564bbd309b358df62f9cfd37601f955e5"
+ }
+}
