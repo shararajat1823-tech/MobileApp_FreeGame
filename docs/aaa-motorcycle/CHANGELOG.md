@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P16 · Rider and Lance integration
+
+Owner requested resolving the failed and blocked checks and integrating the 3D study bikes into the actual Moto Apex game on TEST. Remote base 0621155d1503381e3a18829acc21537da87e823c. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P15 · Rider contact and articulation
 
 Offline Lance visual study ready for owner review. The H40 rider gate remains closed at 9 passed, 5 failed and 2 blocked. Remote base 66ea5043c64d0badd4112d5b409ea83472e30d15. [Details](qa/phase-07/RIDER.md).

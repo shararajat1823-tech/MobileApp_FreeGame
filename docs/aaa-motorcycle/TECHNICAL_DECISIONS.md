@@ -109,3 +109,7 @@ H40 is on hold. Nine of 16 required groups passed, five failed and two are block
 ## 07-P15 · Scoped contact work
 
 Offline Lance visual study ready for owner review. The H40 rider gate remains closed at 9 passed, 5 failed and 2 blocked. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
+
+## 07-P16 · Lance integration
+
+Owner requested resolving the failed and blocked checks and integrating the 3D study bikes into the actual Moto Apex game on TEST. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). Retain the base Lance, current engine and release gates.

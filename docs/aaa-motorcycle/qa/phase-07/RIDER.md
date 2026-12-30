@@ -218,3 +218,15 @@ Chrome 159 offline passed both desktop and touch-emulated checks. Confirmed 3840
 Next action: Review the offline study. Recover the exact approved source and address open rider and regression failures before any TEST delivery.
 
 Verified parent 66ea5043c64d0badd4112d5b409ea83472e30d15.
+
+## 07-P16
+
+Owner requested resolving the failed and blocked checks and integrating the 3D study bikes into the actual Moto Apex game on TEST.
+
+Scope extended by the owner to the actual game on TEST. Retain 07-O Lance and the 07-P14 baseline and ledger, 16 mandatory groups, the 07-P release conditions, other games, saves, signing and production. Integrate the study bike on the existing game route with steering, moving chain, real wheel speed, suspension, rider controls and cockpit. No scripted driving in the game. Preserve standard and TEST fallback paths. Exercise real staged game, studio and Quay, measure contacts, historical regressions and performance. Check required source recovery independently. Treat missing assets as blockers. Owner has not accepted any other phase.
+
+Clean 0621155d1503381e3a18829acc21537da87e823c matched origin/test, `node docs/aaa-motorcycle/qa/verify.mjs --remote` succeeded, V3 manifest and 89 files matched. Seven diagnostic tests passed. Work based on disposable matching test clone. Before integration, R05 extra outage check blocks a fallback which is not needed in a successful TEST load. Preserve stock negative controls and exercise the actual two-pack outage. The previous failed checks remain in the P14 and P15 reports. Changed eight memory records and this QA log only.
+
+Next action: Connect the study detailing to the live rig, cockpit and race state in an isolated copy and verify the failures before promotion.
+
+Verified parent 0621155d1503381e3a18829acc21537da87e823c.
