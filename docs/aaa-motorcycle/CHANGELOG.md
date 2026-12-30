@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 02-R · Accelerated regression review · 30 December 2026
+
+Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Base 29817c28696187e7e9d9a1f2c02ae57895049de6. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates.
+
 ## 02-Q · Accelerated regression review · 30 December 2026
 
 Baseline and first two accelerated pairs passed. Separate SAVE-01 regression added. Archive and Android hardware remain unavailable. Base ba94a72b9d3a2f6baee8a4208ff43bdf66be75d8. Finish the third pair and independent checks. Keep SAVE-01 open pending owner authority.

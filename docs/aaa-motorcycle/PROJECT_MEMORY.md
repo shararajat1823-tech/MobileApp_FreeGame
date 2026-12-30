@@ -1,6 +1,6 @@
 # GameWePlay motorcycle project memory
 
-**Current checkpoint 02-Q · NOT READY. Two complete hardware pairs passed.** Baseline and first two accelerated pairs passed. Separate SAVE-01 regression added. Archive and Android hardware remain unavailable. Finish the third pair and independent checks. Keep SAVE-01 open pending owner authority. [Closure](qa/phase-02/CLOSURE.md)
+**Current checkpoint 02-R · NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. [Closure](qa/phase-02/CLOSURE.md)
 
 **Historical · 30 December 2026 · 02-O · NOT READY.** [Regression remediation](qa/phase-02/CLOSURE.md) supersedes the prior hold for a decision. Both full suites failed in three pairs. SAVE-01 reproduced on the unchanged product. No authority for shared save repairs, gameplay work, production or Phase 03. The permanent gate below applies. See [handover](HANDOVER.md) before attempting further work.
 
@@ -103,3 +103,7 @@ The protocol relies on a session actually saving its work. No background daemon,
 ## 02-Q · Accelerated regression review
 
 **30 December 2026 · Phase 02 only.** Baseline and first two accelerated pairs passed. Separate SAVE-01 regression added. Archive and Android hardware remain unavailable. [Evidence](qa/phase-02/CLOSURE.md#02-q--accelerated-regression-review) · [attempt log](qa/phase-02/windows.json) · [defects](KNOWN_DEFECTS.md) · [gate](PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases). Preserve 00-R1. No Phase 03 or release. Finish the third pair and independent checks. Keep SAVE-01 open pending owner authority.
+
+## 02-R · Accelerated regression review
+
+**30 December 2026 · Phase 02 only.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. [Evidence](qa/phase-02/CLOSURE.md#02-r--accelerated-regression-review) · [attempt log](qa/phase-02/windows.json) · [defects](KNOWN_DEFECTS.md) · [gate](PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases). Preserve 00-R1. No Phase 03 or release. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates.

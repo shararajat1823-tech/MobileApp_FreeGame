@@ -1,8 +1,8 @@
 # Current task
 
 Phase: 02
-Checkpoint: 02-Q
-State: NOT READY. Two complete hardware pairs passed.
-Next action: Finish the third pair and independent checks. Keep SAVE-01 open pending owner authority.
+Checkpoint: 02-R
+State: NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.
+Next action: Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates.
 
-**30 December 2026 · Phase 02 only.** Baseline and first two accelerated pairs passed. Separate SAVE-01 regression added. Archive and Android hardware remain unavailable. [Evidence](qa/phase-02/CLOSURE.md#02-q--accelerated-regression-review) · [attempt log](qa/phase-02/windows.json) · [defects](KNOWN_DEFECTS.md) · [gate](PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases). Preserve 00-R1. No Phase 03 or release.
+**30 December 2026 · Phase 02 only.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. [Evidence](qa/phase-02/CLOSURE.md#02-r--accelerated-regression-review) · [attempt log](qa/phase-02/windows.json) · [defects](KNOWN_DEFECTS.md) · [gate](PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases). Preserve 00-R1. No Phase 03 or release.

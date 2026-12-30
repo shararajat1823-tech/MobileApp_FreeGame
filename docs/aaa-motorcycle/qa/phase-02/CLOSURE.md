@@ -1,5 +1,33 @@
 # Phase 02 · Technical closure review
 
+## Current verdict · 02-R · 30 December 2026
+
+- GitHub test branch status: UPDATED. See the [recovery receipt](../REMOTE_RECEIPT.md) and commit history.
+- Actual TEST website deployment status: UNCHANGED. Android CI: PASS for 02-Q, the last diagnostic change.
+- Total mandatory test cases: 1,507. Executed: 1,503. Passed: 1,501. Failed: 2. Blocked: 1. Untested: 3.
+- Regression test results: both browser suites passed three consecutive pairs. The complete mandatory gate failed on score persistence and exact evidence reproduction. Zero all-green cycles.
+- Production status: UNCHANGED. Phase approval readiness: NOT READY.
+
+**Scope and evidence.** Supersedes the 02-O verdict only for the newly verified configurations. See [accelerated runs](#02-r--accelerated-regression-review), [Windows attempts](windows.json), [earlier attempts](regressions.json), [owner assignments](../../KNOWN_DEFECTS.md), [remote verification](../REMOTE_RECEIPT.md). Count each unit once using [the original method](#counting-and-acceptance). Supplementary probes, negative controls and repetitions never add passes. Historical failures remain visible.
+
+| Unique checks | Outcome |
+|---|---|
+| 1,440 steering rows | PASS, including 720 positive and 720 negative boost cases, no steering-only falls |
+| Six seeded crash returns | PASS for state order and sustained return only |
+| Seven diagnostics, 37 shared entries across seven files, lint and typecheck | PASS |
+| Ordinary routes, disconnected bridge stub, Android CI, independent recovery | PASS within documented bounds |
+| Exact raw evidence comparison | FAIL · Windows device and trace hashes differ from the frozen environment |
+| Browser offline process restart | PASS |
+| Shared best across tabs | FAIL · SAVE-01 |
+| Both full browser suites | PASS on the matched Windows host |
+| Matched GPU host and file-based launch | PASS in desktop Chrome |
+| Original archive | BLOCKED pending access to the matching ZIP |
+| Installed Android offline WebView, real bridge, forced termination and restart | UNTESTED pending an authorized device with TEST installed |
+
+**Hold.** Preserve all 75 original tracking rows and owners. No gameplay, model, engine or release changes. Do not advance. The following 02-O figures are historical.
+
+## Historical status at 02-O
+
 ## Phase 02 regression remediation · 02-O
 
 - GitHub test branch status: UPDATED. Final SHA in the remote receipt and Git history.
@@ -392,3 +420,32 @@ The first publication check discovered remote receipt 7bcfe98. The owner confirm
 **Save investigation.** Added [a local diagnostic](../../../../tools/bike-audit/diagnostics/saves.cjs) for SAVE-01, the reload control and a persistent offline restart. Run each mode separately with Node from the project root. The tabs case now checks the shared best at first 2048 display as well as after input. No gameplay dependency. Keep a failing score check red. No archive located matching the required Phase 02 file name or 143,105,435-byte size. The distinct Phase 01 and V3.0 ZIPs cannot substitute.
 
 [Android CI for 02-P](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52689830618) passed. HTTP 200 for both /test/ and /, SW releases test-081902cc545b3494839bf27b78c6a29f01a31686-7be03b7 and 7be03b749a71b583e05019fb57f2e7beb0f2406a unchanged. No release requested.
+
+## 02-R · Accelerated regression review
+
+Both unmodified baseline commands passed at 1ac4aa4. Every current pair reached the final PWA result screens and the last gameplay interaction check. No retries inside these three pairs. Read timings in seconds, including setup and teardown.
+
+| Checkout | PWA | Interactions |
+|---|---:|---:|
+| Accepted baseline | 95.8 | 127.1 |
+| Current 1 | 92.0 | 124.9 |
+| Current 2 | 96.0 | 126.8 |
+| Current 3 | 93.3 | 133.2 |
+
+**QA-01-Q and QA-01-V.** Pass on this host. The earlier stalls remain evidence of performance limits on the original configurations. Do not certify all devices. No changed Quay deadlines, missing-game exclusions, visual-quality switches or gameplay edits. See 02-P for the Windows CacheStorage error and 02-Q for the configuration comparison. **QA-01-T.** The full countdown, pause and hand-off case passed on every matched run. A separate real-clock observation from a local origin using the same mobile viewport recorded the first timed seat, dialog open and close, 10 s label and timeout via a DOM observer. No virtual clock. Remaining fraction stayed 0.6015 across a five-second sample of a 5.582 s pause. Warning at 20.088 s active, expiry at 30.104 s, within the existing half-second screening window. No precise pause-edge certification.
+
+**Continuity.** At 02-Q a fresh single-branch full-history clone passed the remote verifier. The entire cff669f defect register remains a prefix of the current register, including all 75 distinct rows and their phase owners. Independently checked 89 V3 files against the pinned manifest, 311 motion rows, 2,376 comparison states, 90 relative links and zero web/app differences since 1ac4aa4. [Android CI at 02-Q](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52690649197) passed. The [receipt](../REMOTE_RECEIPT.md) tracks subsequent GitHub recovery.
+
+**Numerical checks.** No MOTO flags. On the 02-Q tree all ten circuits and twelve setups completed. Counted 1,440 rows, 720 with delivery above zero, 720 with no delivery, zero falls. The untouched replay and export validated the six seeded cases across 7,786 ticks of eight scenarios. Player returns for left impact, right impact, right wall, left wall, rear and lateral were 1287, 1287, 782, 782, 825 and 856. Every seeded participant sustained Riding at least 120 ticks. Static digits, road penetration, intersections and articulation remain open. The seven diagnostic units and 37 Node entries across seven files, configured lint and types all passed three consecutive sets with no test skips. See post1 through post3 for the exact commands and warnings.
+
+**Exact evidence comparison · FAIL.** The pinned 609-entry manifest and frozen summary passed. Running the existing verify.cjs --raw against the new output failed its device equality assertion. The Windows GPU used a 1075 × 604 buffer, anisotropy 8, Chrome 159.0.8154.113. The reference used 768 × 432, anisotropy 2, Chrome 156.0.8078.79. No quality overrides or tolerance changes. The independent cross-host check compared SHA-256 against media.sha256 for handling.csv plus six files per scenario (before JSON, tick JSON, tick CSV, bone CSV, mechanical CSV and JSON). Only 13 of 49 matched, including handling.csv and all eight control JSONs. The browser version differed in the HTTP contract but all behavioral fields were identical. Model plus measured bind poses, race source and asset inventory matched.
+
+Across the archived tick and mechanical summaries, recursively comparing all historic scalar fields under scenarios, joints, staticDigits, tickHz and geometry yielded 50 numerical differences out of 2,201. See deltas for field, historical value, current value and absolute difference. The largest was 2.9802322387695312e-8 rad on three bind deltas. The state sequences and control hashes agree. Tiny floating-point differences are consistent with host variation. Exact causes of all byte differences cannot be established without the original raw files. A second diagnosis, export and mechanical run from the independent 02-Q checkout gave 48 of 48 byte-identical trace files against the first Windows run (repeat-compare). No failure waiver. Recover the original bundle and reproduce on the reference stack before clearing this gate. Retain 02-O's earlier exact pass for its own configuration.
+
+**SAVE-01 · FAIL.** In a fresh two-tab run with no seeded scores, B recorded 190 ms in Reaction Test. A read slot 7 in storage but still held an empty records map. After A opened 2048, storage already contained only slot 2 = 0, identical after the Left key. No page exception. Separately, reloading A preserved the 111 ms Reaction best alongside 2048 before and after input. This narrows the failure to the opening save. It does not establish loss of Reaction's separate game file. Web source at lines 3262–3263 loads records once. Reaction writes at 4441, then 2048 calls save during start and writes the full cached map at 4773. The registered diagnostic intentionally exits nonzero until fixed.
+
+**Separate product authorization required.** Review all nine direct writers. At each write merge the individual game's best into the latest map, applying the existing higher/lower score rule and refreshing memory. Serialize competing writes because read/merge/write by itself can still race. Preserve existing keys. Retest stale and simultaneous writers in both orders, better and worse scores, reload, offline restart and all mandatory suites. No change to product code here.
+
+**Other browser coverage.** Offline file URL using the Gradle allowlist and embedded textures opened the original app and reached 31 km/h. The separate instrumented finish checked nine gates, one result and one exit. Both file and disconnected HTTP cases used a bridge double. Ordinary 2048, Snake, Tic Tac Toe and Moto Apex routes retained progress. A closed and reopened Chrome profile loaded offline from the service worker with the 2048 board, score 4, sentinel 42, previous state and working Undo. None of these checks substitutes for installed Android. No available authorized device or ADB. Run the installed TEST WebView offline, exercise real result/exit and verify saves after force-stop and restart on device.
+
+**Archive.** Obtain GameWePlay-Moto-Apex-Phase-02-Evidence.zip with the [recorded size and digest](REPORT.md#owner-archive), verify ZIP integrity and the entire 609-entry manifest. Keep [the original receipt](https://github.com/shararajat1823-tech/MobileApp_FreeGame/blob/991773f5a8a65d9045920ee065af302a1a74fa55/docs/aaa-motorcycle/qa/REMOTE_RECEIPT.md). No new archive claim.
