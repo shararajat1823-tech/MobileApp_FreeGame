@@ -1,7 +1,18 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 02-R
-Verified checkpoint SHA: 13236cd76827b68f4c367938a933bb3c0dcca3db
+Verified checkpoint ID: 07-E
+Verified checkpoint SHA: c4ed69485d8f0c7e5ced2f0d5465eeeee75d1b21
+
+**30 December 2026 · GitHub test · Offline review only · Acceptance pending.** [07-E report](phase-07/REPORT.md) · [source tests and binary fingerprints](phase-07/results.json) · [open 02-R gate](phase-02/CLOSURE.md)
+
+- A clean full-history LF clone from GitHub recovered 07-D. It fast-forwarded to 07-E. The unchanged remote verifier matched local HEAD, origin/test and the GitHub branch. The prior receipt was 02-R. This separate commit records the verified 07-E checkpoint.
+- Checked the original 89-file V3 manifest and 75 original defect IDs and assignments. No change to app, web, tests, workflows or V3 against the intervening 2048 baseline 5b04060. Source work on test only. No APK or website published. No production action.
+- The local ZIP and its individual files passed integrity checks. The source and test scripts are recoverable on test. The Blender binaries and media remain local. Three consecutive 25/25 source runs include revalidation of one visual inspection. Runtime evidence remains at 02-R. Owner review, approved binary retention, prior prerequisites, integration and device checks remain pending. No 08 work.
+
+## Historical receipt through 02-R
+
+Historical checkpoint ID: 02-R
+Historical checkpoint SHA: 13236cd76827b68f4c367938a933bb3c0dcca3db
 
 **30 December 2026 · GitHub test only · NOT READY.** [Closure](phase-02/CLOSURE.md) · [Windows ledger](phase-02/windows.json) · [earlier attempts](phase-02/regressions.json) · [defects](../KNOWN_DEFECTS.md)
 
