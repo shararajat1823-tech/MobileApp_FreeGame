@@ -65,3 +65,7 @@ All 30 local digit rotations exercised. Riding palm p95 under 6.50 mm on each si
 ## 07-P4 · Scoped contact work
 
 Road peak 4.875 mm. Both working palms below 6.14 mm p95 during lifting. Three-run regression and surface review pending. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
+
+## 07-P5 · Scoped contact work
+
+Rise support tightened after reviewing the footage. All 8,570 road samples meet the peak limit. Three new runs started on H20. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.

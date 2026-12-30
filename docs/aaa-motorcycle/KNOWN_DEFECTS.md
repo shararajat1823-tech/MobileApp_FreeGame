@@ -379,3 +379,7 @@ All 30 local digit rotations exercised. Riding palm p95 under 6.50 mm on each si
 ## 07-P4 · Rider recheck
 
 Road peak 4.875 mm. Both working palms below 6.14 mm p95 during lifting. Three-run regression and surface review pending. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.
+
+## 07-P5 · Rider recheck
+
+Rise support tightened after reviewing the footage. All 8,570 road samples meet the peak limit. Three new runs started on H20. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.

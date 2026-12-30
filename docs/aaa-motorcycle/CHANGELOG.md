@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P5 · Rider contact and articulation
+
+Rise support tightened after reviewing the footage. All 8,570 road samples meet the peak limit. Three new runs started on H20. Remote base c6638dcd982abcca35ed49fff4251ada9ddbc33c. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P4 · Rider contact and articulation
 
 Road peak 4.875 mm. Both working palms below 6.14 mm p95 during lifting. Three-run regression and surface review pending. Remote base 7ae73e8cd9d21473e931a3c5151eeb26c1ceb229. [Details](qa/phase-07/RIDER.md).

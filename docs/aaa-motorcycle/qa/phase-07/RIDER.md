@@ -53,3 +53,15 @@ Matched recording uses `node tools/bike-audit/vela/contact-film.cjs OUT` after m
 Next action: Complete the series, compare evaluated triangle intersections, inspect the matched film and measure performance.
 
 Verified parent 7ae73e8cd9d21473e931a3c5151eeb26c1ceb229.
+
+## 07-P5
+
+Rise support tightened after reviewing the footage. All 8,570 road samples meet the peak limit. Three new runs started on H20.
+
+H15 passed 19 local commands including 1,440 handling rows but the film showed loss of support during the rise. H16 counter-rotated the sole, exposing a 25.14 mm toe sweep. H17–18 calibrated the sole envelope during the transition. H19 moved the pelvis laterally to improve the early bar reach but inverted the knee by 2.83 rad. Removed that translation. H20 retains gaze blending into the reach and limits the largest measured joint step to 0.489 rad. Across six fixtures the highest minimum surface during Ground recovery fell from over 110 mm in H15 to 10.33 mm or less. All settling endpoints within 5.1 mm. A rear-impact bounce still opens a brief gap. [Measured attempts including preflight](07P-support.json). H15 does not count toward the final streak.
+
+Run motion.cjs as in P3, then `node tools/bike-audit/vela/contact.test.cjs OUT` for finite coverage, inherited ground and palm checks and the six working hands through return. Run `node tools/bike-audit/vela/overlap.cjs OUT` independently in both arms on the full motion folder. This script uses the bundled Three.js and the same 30 assemblies. Counts noncoplanar edge/face crossings. Original range reproduced 1,647–1,742 mounted pairs vs H20 at 1,122–1,536. Contact is improved but residual overlaps remain. No Blender regeneration attempted. No asset, license or gameplay rule changes. Modified the [inert web candidate](candidate-07P.json), eight memory records, this report, support JSON and two audit scripts only. No web path in this checkpoint.
+
+Next action: Verify the new local runs, film and performance. Resolve the remaining contact, posture and release checks before publication.
+
+Verified parent c6638dcd982abcca35ed49fff4251ada9ddbc33c.
