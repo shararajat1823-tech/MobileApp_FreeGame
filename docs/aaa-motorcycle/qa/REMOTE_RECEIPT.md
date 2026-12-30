@@ -1,7 +1,38 @@
 # Remote verification receipt
 
-Verified checkpoint ID: UI-TEST-01
-Verified checkpoint SHA: 217dc95d5fbaf851103e03a852bfd0c5d70b9303
+Verified checkpoint ID: UI-TEST-02
+Verified checkpoint SHA: dd8592643432574d11d2966947f8092fa184198c
+
+**31 December 2026 · TEST only · Owner review pending**
+
+[Play Moto Apex on TEST](https://gameweplay.com/test/#velocity-x) · [Playable checkpoint](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/dd8592643432574d11d2966947f8092fa184198c) · [Verification steps](full-ui-v3-2/FLOW.md) · [Three local cycles](full-ui-v3-2/race-screen-results.json)
+
+A fresh single-branch clone of test matched the release. The independent remote verifier and V3.2 self-test passed, including ten negative controls. Optional comparisons with the original external ZIP and order were skipped for independent recovery.
+
+The [TEST workflow](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52853566509), [Pages publication](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52853598534) and [Android CI](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52853566515) succeeded. The release marker is `test-dd8592643432574d11d2966947f8092fa184198c-7be03b7`. The public TEST index, service worker, arcade stylesheet and Lance asset matched the locally staged build byte for byte. The live branch stayed at 7be03b749a71b583e05019fb57f2e7beb0f2406a and the production homepage retained SHA-256 `3711e5e6562e31d392b692b72f3b24379079bdb854e433ac62178098e69985a7`.
+
+All four public Chrome runs returned the same TEST index SHA-256 `fa0f2bba01ca38cf3848a886a36e5a83f04d4f333dc96d1489bf8b32597f89ed`. Midnight Circuit passed 37 checks and Skyline GP passed 11. First menu paint in these two clean public sessions took 2973 and 2920 ms from navigation, including 2249 and 2241 ms before the first loading message. The game portion took 724 and 679 ms respectively. These network samples ran alongside other browser checks and are separate from the isolated local comparison. Ten Ultra views and five race starts with saved selections after reload passed. No captured browser errors.
+
+Reviewed the deployed bridge preview, countdown spacing, race launch, Skyline pause, and the moving grid sequence. The silent uncut recording includes launch, pause and resume. Chrome provided 740 compositor frames in 13.88 seconds at 430 × 932 with touch emulation. The normal and quarter-speed videos and screenshots remain outside Git. These are their SHA-256 fingerprints.
+
+```text
+346d59dcd1f257a63724983fd3021b1233353eef5450e10203c2b4e5a5e874e6  after-intro.png
+e1ce767b183352c0650a36ef8e6c753cb023d2ca4a83a06a84f1bb9132e22ca8  after-lights.png
+4942e1b6128931c8c05a7e322aeba16589fcecfdedd6122e2c7a08d52dfecdb4  after-midnight.png
+a0f45a7bdfeb0bea8df4f844d0b38e2cbae3ae8b26bea7b33093ebac3597d58b  after-pause.png
+a14a059734953acd1870d4f0da7d062fae855cc627e45fba2215e0245ca10823  after-race.png
+daa0c212ff14b5780b94e1e6961292db9107f471f13afe67d2b3249a1732297a  after-slow.mp4
+10d9243c3d928914ada1c70c0234852aaebf66349c7de65b1b5f42e216000dcb  after.mp4
+2168ee239210cfb4013b1a0aff64a20c8bec4c61f6a141799600d4b69c75e88e  skyline-circuit.png
+b705e2f2ff776cf8d8750def6fef3048d6dea1ff5b5c24802a91653e1a5c5794  skyline-pause.png
+```
+
+Real phone performance, visual acceptance and [07-P20 holds](phase-07/RIDER.md#07-p20) remain open. No production changes or phase acceptance. Wait for owner feedback.
+
+## Historical receipt through UI-TEST-01
+
+Historical checkpoint ID: UI-TEST-01
+Historical checkpoint SHA: 217dc95d5fbaf851103e03a852bfd0c5d70b9303
 
 **31 December 2026 · TEST only · Owner review pending**
 
