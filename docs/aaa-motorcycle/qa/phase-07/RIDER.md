@@ -145,3 +145,17 @@ H40 SHA-256 2e31c9028f44062b22f4b579fb63ec74ee725574b404cfaf188da871467a1923. Ru
 Next action: Verify the final matched footage, all three H40 cycles H/I/J, timing and independent GitHub reconstruction. Retain the voice, WebKit and R01 blockers.
 
 Verified parent 78e4969f40d5a235fd49d67496c40aa4b715ef75.
+
+## 07-P12
+
+H40 is independently recoverable from e158c46 and verified locally. H passed 21/23 commands. Shared voice release and WebKit menu layout failed.
+
+Fresh `git clone --single-branch --branch test` of GitHub with core.autocrlf=false and full history, followed by `node docs/aaa-motorcycle/qa/verify.mjs --remote` on a clean checkout at e158c461f2dc4b305be9067b2e41c897751ef3f8. Confirmed no changes to web, app, tests/web, workflows or agent rules since e9296f2. Recovered the H40 patch in that disposable clone and verified its SHA-256. Fresh motion, contact and overlap commands reproduced byte-identical sizes, digit ranges, contact checks and all 75 intersection snapshots. The offline TEST-layout copy using those index bytes and bundled images loaded Lance, accelerated past 65 km/h and accepted a camera switch in Chrome. No public deployment or installed app test.
+
+[H40 recordings](07P-media40.json) and [test record](07P-regression.json). The new 972 verified frame sequence supersedes H32. Exact same frame IDs and stages as the original. The comparison viewer passed step, seek, speed and image checks at 1440 and 390 CSS widths. Local Contact-review.html and Lance-07P-videos.zip (SHA-256 bf3bd6fccc6f395a3a8f277eb3b6c7f9c7e4a27d8e9c8eff1bb5f983f9734b18) contain the new pair. Lower body alignment at frame 0435 and tank brace at 0456 improved. The recovery still shows a low twisted lift, high leg swing and stiff run. Intersections remain in the mounted geometry. This is not an unconditional visual pass.
+
+H completed all 23 commands including 1,440 handling rows, no falls, 720 positive and 720 negative boost controls. Voice recorded 0.0415 residual with 0.3865 spoken. WebKit observed 3 home columns against 6 expected after resizing. Both failures were reproduced on original code. During the rolling checks the older H32 G run also timed out in the Ludo intro at line 1168. H40 H passed all intros. H32 G results are never counted toward H40. This checkpoint adds the latest hashes, run ledger, review and eight memory records.
+
+Next action: Finish I and J, preserve superseded G and all other failures, then collect matched H40 timing. No site or APK publication.
+
+Verified parent e158c461f2dc4b305be9067b2e41c897751ef3f8.

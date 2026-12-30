@@ -93,3 +93,7 @@ H32 recorded and timed on Apple M5. The 17 traces and 972 matched frames verify 
 ## 07-P11 · Scoped contact work
 
 H40 protects the free elbow through stabilizing and mounting. Ground depth is 6.362 mm with 30 active finger joints. The zero-failure release gate is still closed. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
+
+## 07-P12 · Scoped contact work
+
+H40 is independently recoverable from e158c46 and verified locally. H passed 21/23 commands. Shared voice release and WebKit menu layout failed. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.

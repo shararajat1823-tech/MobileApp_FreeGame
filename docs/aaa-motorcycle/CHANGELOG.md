@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P12 · Rider contact and articulation
+
+H40 is independently recoverable from e158c46 and verified locally. H passed 21/23 commands. Shared voice release and WebKit menu layout failed. Remote base e158c461f2dc4b305be9067b2e41c897751ef3f8. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P11 · Rider contact and articulation
 
 H40 protects the free elbow through stabilizing and mounting. Ground depth is 6.362 mm with 30 active finger joints. The zero-failure release gate is still closed. Remote base 78e4969f40d5a235fd49d67496c40aa4b715ef75. [Details](qa/phase-07/RIDER.md).
