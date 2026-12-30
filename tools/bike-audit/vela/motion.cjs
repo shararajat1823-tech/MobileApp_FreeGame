@@ -258,4 +258,5 @@ async function movie(){
  }
  write(mode==='walk'?'walk.json':'film.json',list)
 }
-;(film||mode==='walk'?movie():measure()).catch(e=>{console.error(e);process.exitCode=1})
+if(require.main!==module)module.exports={open,write,out,replay,fixtures,instruments,probe}
+else (film||mode==='walk'?movie():measure()).catch(e=>{console.error(e);process.exitCode=1})

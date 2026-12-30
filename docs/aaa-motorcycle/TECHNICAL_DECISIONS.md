@@ -61,3 +61,7 @@ Ground solver replay reduced the worst penetration from 256.015 mm to 3.538 mm. 
 ## 07-P3 · Scoped contact work
 
 All 30 local digit rotations exercised. Riding palm p95 under 6.50 mm on each side. Remount transition and strain failed review. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
+
+## 07-P4 · Scoped contact work
+
+Road peak 4.875 mm. Both working palms below 6.14 mm p95 during lifting. Three-run regression and surface review pending. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
