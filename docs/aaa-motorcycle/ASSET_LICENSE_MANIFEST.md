@@ -41,3 +41,9 @@ Owner-authorized offline source checkpoint on test. [Rebuild code](../../tools/b
 ### VELA-01 · Option 05 · revision 06 · 30 December 2026
 
 Owner-selected reference (SHA-256 eb44f69c4192b951460ad9fed0b995c358deb595f54521b39850e8b048d61887). Original Blender surfaces, light guides and procedural composite weave by Codex for GameWePlay. No reference image bundled or imported. Same source-only permission and rights limits as 07-E. [Geometry and tests](qa/phase-07/OPTION-05.md) · [Hashes](qa/phase-07/option-05.json). Local S07-Vela.blend · 1,718,557 bytes · SHA-256 dcdc9e314e55cbb18a27590f9ab72b5a88d65efbb6b39e319448f2ad53d6fa39. Local S07-Vela-Option05-r06.zip · 85043353 bytes · SHA-256 318ffa85ccb40979e4b0c6a8ff4b4a4364aa123b4f3cfecffc34bd63dd4ed6e9. Binary storage pending. No runtime export, production license, LOD, game acceptance or deployment.
+
+### VELA-01 · Option 05 TEST ride · 30 December 2026
+
+Owner explicitly authorized the derived web and TEST Android ride preview on test. This expands only the isolated source authorization above. GameWePlay procedural mesh and colours, derived from the identified revision 06 using [ride.py](../../tools/bike-audit/vela/ride.py). No new third-party material, external file, likeness or audio. Retain the existing grid, body fallback, scene, rider and associated credits. [Preview limits and checks](qa/phase-07/RIDE.md). No production rights or unrelated phase acceptance inferred.
+
+- web/vx-vela.js · 1,137,437 bytes · SHA-256 c54165a3230520417569f17cdbe4f7619f8fd69837783fddb9c2b5b76428b886

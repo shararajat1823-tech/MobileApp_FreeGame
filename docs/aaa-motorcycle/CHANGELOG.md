@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-K · S07 Vela · 30 December 2026
+
+Integrated the selected model into both riding modes and inspection on TEST. Refit wrist targets, preserved recovery, corrected a stale 2048 animation test. Preview checks passed locally. Repeated regression and publication results pending. Base 919faffa02407c4bbde9ed8750b0b0c389a60941. Verify website release, CI and repeated ride checks on the published revision.
+
 ## 07-J · S07 Vela · 30 December 2026
 
 Original inspection passed. Isolated export 93,554 triangles, 1,137,437 bytes. No deployed runtime yet. Base 04ae2855b93ad91c0876230cd696c18bc4d86a24. Connect both TEST ride modes and run the preview checks.

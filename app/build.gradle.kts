@@ -124,6 +124,7 @@ abstract class CopyWebGames : DefaultTask() {
             it.name == "vx-forest.webp" || it.name == "vx-horizon.webp" || (it.name.startsWith("vx-quay-") && it.extension == "webp")
         }.sortedBy { it.name }
         FileOutputStream(out.resolve("vx-quay-light.js"), true).bufferedWriter().use { writer ->
+            if (out.resolve("vx-vela.js").isFile) writer.write("\n;window.vxQuayData.velaTest = true;\n")
             writer.write("\n;window.vxQuayData.images = {\n")
             images.forEach { image ->
                 val data = Base64.getEncoder().encodeToString(image.readBytes())
@@ -135,6 +136,7 @@ abstract class CopyWebGames : DefaultTask() {
 }
 
 val copyWebGames = tasks.register<CopyWebGames>("copyWebGames") {
+    if (testChannel) webFiles.from(rootProject.file("web/vx-vela.js"))
     webFiles.from(
         rootProject.file("web/index.html"),
         rootProject.file("web/arcade.js"),

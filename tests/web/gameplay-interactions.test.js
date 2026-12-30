@@ -108,6 +108,18 @@ const server=http.createServer((req,res)=>{
    console.log('2048 crowns, goal upgrades, legacy resume, hint, undo and rapid inputs passed')
 
 
+   // 2048 awards a moving crown instead of using the shared particle layer.
+   // Observe the actual merge synchronously so a slow frame cannot miss it.
+   await page.emulateMedia({reducedMotion:'no-preference'})
+   await seedTiles([1024,1024])
+   assert(await page.locator('#tiles').evaluate(board=>{
+    const crown=board.querySelector('.crown')
+    if(!crown.hidden||winEffect('tiles',board)!==undefined)return false
+    board.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true,cancelable:true}))
+    return crown.dataset.tier==='Bronze'&&crown.clientWidth>0&&crown.clientHeight>0&&
+     crown.getAnimations().some(a=>a.effect.getTiming().duration>0&&
+      new Set(a.effect.getKeyframes().map(k=>k.transform)).size>1)
+   }),'tiles victory crown must move on a real merge')
    assert.deepEqual(tileErrors,[],'2048 browser runtime errors')
   } finally {await tileContext.close()}
  } catch(error) {await browser.close();throw error}
@@ -1083,10 +1095,10 @@ const server=http.createServer((req,res)=>{
    [9,'tap','#tc .go'],[10,'climb','#climb .play'],[11,'arrow','#arrows .ae-play'],
    [12,'chess','#royal .rc-lobby [data-action=start]']
   ]
-  // Arrow Escape and Chess are checked on real wins. Exercise each other game's
+  // Arrow Escape, Chess and 2048 are checked on real wins. Exercise each other game's
   // particle renderer without requiring a score record or a completed campaign.
   for(const [,name] of starts){
-   if(name==='arrow'||name==='chess')continue
+   if(name==='arrow'||name==='chess'||name==='tiles')continue
    assert(await page.evaluate(id=>{
     const host=document.createElement('div')
     host.innerHTML='<div class="winner-pawn" style="height:240px"></div>'

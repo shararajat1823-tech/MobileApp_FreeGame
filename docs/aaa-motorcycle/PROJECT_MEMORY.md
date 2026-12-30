@@ -1,6 +1,6 @@
 # GameWePlay motorcycle project memory
 
-**S07 Vela · 07-J · Option 05 TEST ride.** Original inspection passed. Isolated export 93,554 triangles, 1,137,437 bytes. No deployed runtime yet. [Design and checks](qa/phase-07/RIDE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Connect both TEST ride modes and run the preview checks.
+**S07 Vela · 07-K · Option 05 TEST ride.** Integrated the selected model into both riding modes and inspection on TEST. Refit wrist targets, preserved recovery, corrected a stale 2048 animation test. Preview checks passed locally. Repeated regression and publication results pending. [Design and checks](qa/phase-07/RIDE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Verify website release, CI and repeated ride checks on the published revision.
 
 **Open checkpoint 02-R · NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. [Closure](qa/phase-02/CLOSURE.md)
 

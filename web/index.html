@@ -11919,7 +11919,7 @@ function vxScript(name){
   const el=document.createElement('script')
   el.onload=()=>{el.remove();res()}
   el.onerror=()=>{el.remove();rej(Error('Cannot load '+name))}
-  const revision={'velocity-glb':'42a31ecec33b','vx-quay-frame':'2a42ee3803a5','vx-quay-drive':'7984d5b0618b'}[name]
+  const revision={'vx-vela':'c54165a32305','velocity-glb':'42a31ecec33b','vx-quay-frame':'2a42ee3803a5','vx-quay-drive':'7984d5b0618b'}[name]
   el.src='./'+name+'.js'+(revision&&location.protocol!=='file:'?'?v='+revision:'')
   document.head.appendChild(el)
  })
@@ -11927,7 +11927,7 @@ function vxScript(name){
 
 async function vxPacks(extra){
  if(!window.vxQuayData?.stands)vxScript('vx-stands').catch(()=>{})
- const keys=['frame','drive','suit','light',extra]
+ const keys=['suit','light',extra]
  await Promise.all([window.THREE||vxScript('three-160.min'),...keys.map(k=>window.vxQuayData?.[k]||vxScript(k==='grid'?'velocity-glb':'vx-quay-'+k))])
  if(!window.VXLoaders)await vxScript('vx-quay-loaders')
 }
@@ -11959,7 +11959,24 @@ function vxDecoders(T,own=x=>x){
   texture.flipY=true;texture.needsUpdate=true
   return texture
  }
- return {decode,unpack,model,environment}
+ // Both race modes request the same player asset. Stock races and the
+ // recovery path keep the original, independently versioned two-part GLB.
+ async function playerModel(){
+  if(window.GAMEWEPLAY_ENV==='test'||data.velaTest){
+   try{
+    if(!data.vela)await vxScript('vx-vela')
+    const frame=await model(await unpack(data.vela))
+    for(const name of ['Front_Grip','Rear_Grip','Body_Paint','Body_Ti','Body_Brake','Body_Glass','Front_Forged','Rear_Forged']){
+     if(!frame.getObjectByName(name)?.isMesh)throw Error('Missing '+name)
+    }
+    frame.userData.vela=true
+    return frame
+   }catch(error){console.warn('Vela unavailable, loading the standard bike',error)}
+  }
+  await Promise.all(['frame','drive'].map(k=>data[k]||vxScript('vx-quay-'+k)))
+  return model(decode(data.frame+data.drive).buffer)
+ }
+ return {decode,unpack,model,environment,playerModel}
 }
 // Templates keep decoded geometry and texture sources across circuit changes.
 // Each mounted bike gets its own materials, skeleton and suspension.
@@ -11967,7 +11984,7 @@ let vxEngine,vxFleet,vxSurface,vxARM,vxForest,vxSkyline
 async function vxLoad(progress){
  if(!vxEngine)vxEngine=(async()=>{
   await vxPacks('grid')
-  const data=window.vxQuayData,{decode,unpack,model,environment}=vxDecoders(window.THREE)
+  const data=window.vxQuayData,{decode,unpack,model,environment,playerModel}=vxDecoders(window.THREE)
   async function landscape(name){
    const img=new Image(),file='vx-'+name+'.webp'
    img.src=data.images?.[file]||'./'+file
@@ -11976,7 +11993,7 @@ async function vxLoad(progress){
   }
   let decoded=0
   const packs=[
-   model(decode(data.frame+data.drive).buffer),model(decode(data.grid).buffer),unpack(data.suit).then(model),environment(),
+   playerModel(),model(decode(data.grid).buffer),unpack(data.suit).then(model),environment(),
    ...['horizon','forest','quay-tarmac-normal','quay-tarmac-arm'].map(landscape)
   ]
   const [bike,grid,rider,env,skyline,forest,normal,arm]=await Promise.all(packs.map(async task=>{
@@ -12031,18 +12048,50 @@ function vxRig(T,bike,rider,artwork,number=1){
  // The two wheel pivots use the axle locations from the straightened GLB.
  const mount=new T.Group(),lean=new T.Group(),sprung=new T.Group()
  mount.add(lean);lean.add(sprung)
- const wheels=[]
- for(const [name,r,z] of [['Front',.3066,.7462],['Rear',.315,-.7462]]){
+ const vela=!!bike.userData.vela,wheels=[]
+ const axles=vela?[['Front',.302,.7225],['Rear',.329,-.7225]]:[['Front',.3066,.7462],['Rear',.315,-.7462]]
+ for(const [name,r,z] of axles){
   const hub=new T.Group()
   hub.position.set(0,r,z);lean.add(hub)
+  if(vela)hub.rotation.order='YXZ'
   for(const node of [...bike.children])if(node.name.startsWith(name)){
    node.position.sub(hub.position);hub.add(node)
   }
   wheels.push(hub)
  }
  sprung.add(bike)
+ function roll(front,rear){
+  wheels[0].rotation.x=front/axles[0][1];wheels[1].rotation.x=rear/axles[1][1]
+ }
+ // Vela's calipers and mudguard follow the front axle without spinning.
+ // The upper forks and bars turn around the 24 degree steering axis.
+ let follow,grip
+ if(vela){
+  function joint(prefix,parent,p){
+   const joint=new T.Group()
+   joint.name='Vela_'+prefix
+   joint.position.copy(p);parent.add(joint)
+   for(const child of [...bike.children])if(child.name.startsWith(prefix+'_')){
+    child.position.sub(p);joint.add(child)
+   }
+   return joint
+  }
+  const V=(...v)=>new T.Vector3(...v),axis=V(0,Math.cos(Math.PI*24/180),-Math.sin(Math.PI*24/180))
+  const steering=joint('Steer',sprung,V(0,.788,.8225-.788*Math.tan(Math.PI*24/180)))
+  const slider=joint('Slide',lean,wheels[0].position),arm=joint('Arm',lean,wheels[1].position)
+  const pivot=V()
+  // Aim at the wrist, allowing for the glove between the joint and grip centre.
+  grip=side=>V(side*.302,.938,.254).sub(steering.position).applyQuaternion(steering.quaternion).add(steering.position)
+  follow=angle=>{
+   steering.quaternion.setFromAxisAngle(axis,angle)
+   slider.rotation.y=wheels[0].rotation.y=angle
+   pivot.set(0,.446,-.1545).applyQuaternion(sprung.quaternion).add(sprung.position).sub(arm.position)
+   arm.rotation.x=Math.atan2(.117,.568)-Math.atan2(pivot.y,pivot.z)
+  }
+  follow(0)
+ }
  const paints=new Set()
- bike.traverse(o=>{if(o.material?.name==='Paint'||o.material?.name==='Welt')paints.add(o.material)})
+ mount.traverse(o=>{if(o.material?.name==='Paint'||o.material?.name==='Welt')paints.add(o.material)})
  // Print the emblem in the panel material. It follows the dequantized
  // surface through every camera angle without a coplanar decal mesh.
  const fairing=bike.getObjectByName('Body_Paint')
@@ -12082,13 +12131,13 @@ function vxRig(T,bike,rider,artwork,number=1){
   `)
  }
  const brakeLight=bike.getObjectByName('Body_Brake').material
- const suit=vxRider(T,rider,artwork,number)
+ const suit=vxRider(T,rider,artwork,number,grip)
  sprung.add(suit.pivot)
  mount.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}})
- return {mount,lean,sprung,wheels,paints,brakeLight,style,trim,pinstripe,...suit}
+ return {mount,lean,sprung,wheels,paints,brakeLight,vela,roll,follow,grip,style,trim,pinstripe,...suit}
 }
 const vxSeat={z:-.255,approach:.53,start:.953,sag:.019}
-function vxRider(T,rider,artwork,number){
+function vxRider(T,rider,artwork,number,bar){
  const V=(...v)=>new T.Vector3(...v),Q=()=>new T.Quaternion(),{clamp}=T.MathUtils
  const pivot=new T.Group()
  const scale=.38
@@ -12176,10 +12225,12 @@ function vxRider(T,rider,artwork,number){
   setBone(a,qa,parent);setBone(b,qb,a);setBone(c,tip||qb,b)
  }
  const pitchQ=x=>Q().setFromAxisAngle(xAxis,x)
- const seatHeight=.96,seatZ=vxSeat.z,pegX=.255,pegY=.48,knee=.76
+ const seatHeight=bar ? .941 : .96,seatZ=vxSeat.z,pegX=bar ? .247 : .255,pegY=.48,knee=.76
+ const wrist=bar||(s=>V(s*.307,1.148,.26))
  const peg=s=>V(s*pegX,pegY,-.327)
  function pose(bank,tuck,braking,pulse,cheer=0,look=0,change=0){
-  const shift=bank*.022,fold=.885+tuck*.368-.089*braking+.008*Math.sin(pulse)
+  const shift=bank*.022
+  const fold=(bar?1.154+tuck*.143-.024*braking:.885+tuck*.368-.089*braking)+.008*Math.sin(pulse)
   pivot.position.set(shift,seatHeight,seatZ+.01*tuck)
   const base=bones['01']
   base.goal.copy(pivot.position);base.delta.identity()
@@ -12194,7 +12245,7 @@ function vxRider(T,rider,artwork,number){
    setBone(k+'Clavicle',bones.Neck.delta,'Neck')
    const inside=Math.max(0,s*bank)
    ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],peg(s),V(s*(knee+inside*.34),0,1),pitchQ(.17+(s>0?.092*change:0)))
-   const hand=V(s*.307,1.148,.26)
+   const hand=wrist(s)
    if(cheer&&s<0)hand.lerp(V(-.45,1.73,.12),cheer)
    ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,V(s*.63,-1,-.38),pitchQ(-1.02))
   }
@@ -12224,7 +12275,7 @@ function vxRider(T,rider,artwork,number){
   pivot.position.set(x,y,z)
   const base=bones['01']
   base.goal.copy(pivot.position);base.delta.identity()
-  const fold=.885+.26*Math.sin(Math.PI*u)
+  const fold=(bar?1.154:.885)+.26*Math.sin(Math.PI*u)
   setBone('Pelvis',pitchQ(.25),'01')
   setBone('Spine',pitchQ(.45),'Pelvis')
   setBone('Spine1',pitchQ(fold-.02),'Spine')
@@ -12249,7 +12300,7 @@ function vxRider(T,rider,artwork,number){
     boot.z=lerp(seatZ-.055,boot.z,load)+.15*Math.sin(Math.PI*load)
    }
    ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],boot,pole,pitchQ(.17*(far?step(.68,1):load)))
-   const hand=V(s*.307,1.148,.26)
+   const hand=wrist(s)
    if(far)hand.lerp(V(-side*.123,1.037,.044),1-step(.24,.63))
    ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,V(s*.63,-1,-.38),pitchQ(-1.02))
   }
@@ -12262,7 +12313,7 @@ function vxRider(T,rider,artwork,number){
   const base=bones['01'],ground=1-stand,ride=1-release
   const curl=Math.sin(stand*pi),pace=gait?.pace||0
   const weight=rag?1-smoothstep(stand,0,.45):0,sway=(gait?.sway||0)*.068
-  const fold=lerp(.885+tuck*.368,.06+.83*curl+.21*pace+.92*reach+.825*ready,release)
+  const fold=lerp(bar?1.154+tuck*.143:.885+tuck*.368,.06+.83*curl+.21*pace+.92*reach+.825*ready,release)
   base.goal.set(0,0,0);base.delta.identity()
   setBone('Pelvis',Q().setFromEuler(new T.Euler(lerp(.23*fold,.25,ready),sway,0)),'01')
   setBone('Spine',pitchQ(lerp(fold*.45,.45,ready)),'Pelvis')
@@ -12295,7 +12346,7 @@ function vxRider(T,rider,artwork,number){
    }
    if(grip)hand.lerp(s===side?grip.tank:grip.bar,reach+ready)
    boot.lerp(peg(s).sub(V(0,seatHeight,seatZ)),ride)
-   hand.lerp(V(s*.307,1.148-seatHeight,.26-seatZ),ride)
+   hand.lerp(wrist(s).sub(V(0,seatHeight,seatZ)),ride)
    const bend=lerp(.14,s===side?-.12:knee,ready)
    const pole=V(s*lerp(bend,knee,ride),0,1).applyQuaternion(turn)
    const elbow=V(s*.63,-1,-.38)
@@ -12346,7 +12397,7 @@ function vxInspect(root,T){
    <footer aria-label="Camera angles">${buttons(views,['Full','Side','Hands','Peg','Fork'])}</footer>
   </div>
   <aside aria-label="Inspection controls">
-   <div class="vi-heading"><small>Phase 01 &nbsp; / &nbsp; 3D inspection</small><h1>V4 Street</h1></div>
+   <div class="vi-heading"><small>Moto Apex &nbsp; / &nbsp; 3D inspection</small><h1></h1></div>
    <div class="vi-compact">
     ${section('Bike mesh',buttons(['hero','grid'],['Player','AI grid']))}
     ${section('Subject',buttons(['bike','rider'],['Bike only','With rider']))}
@@ -12451,7 +12502,7 @@ function vxInspect(root,T){
   // Geometry and imported maps are shared with vxFleet, never dispose them here.
   vxPaint(rig.paints,0xed0814)
   rig.suit.value.set(0xed0814);rig.trim.value.set(0xffc128)
-  rig.sprung.position.y=-vxSeat.sag
+  rig.sprung.position.y=-vxSeat.sag;rig.follow?.(0)
   scene.add(rig.mount,helper)
   return {rig,helper,bikeFaces,riderFaces,materials,joints:skinned.skeleton.bones.length}
  }
@@ -12463,7 +12514,7 @@ function vxInspect(root,T){
   // x, y, z, horizontal extent, vertical extent, azimuth and elevation
   whole:[0,.84,0,2.92,2.19,1.02,.17],
   side:[0,.83,0,2.62,2.1,Math.PI/2,0],
-  hands:[0,1.232,.26,1.28,.95,.72,.26],
+  hands:[0,1.048,.26,1.28,.95,.72,.26],
   peg:[-.2,.48,-.32,1.08,.87,-1.98,.14],
   front:[0,.56,.76,1.17,1.34,.84,.04]
  }
@@ -12527,6 +12578,7 @@ function vxInspect(root,T){
    for(const m of item.materials)if(m.wireframe!==wire){m.wireframe=wire;m.needsUpdate=true}
   }
   const m=models[model]
+  pane.querySelector('.vi-heading h1').textContent=m.rig.vela?'Vela 05':'V4 Street'
   metric('triangles',(m.bikeFaces+(rider?m.riderFaces:0)).toLocaleString('en-US'))
   metric('joints',rider?m.joints:0)
   const active=[model,rider?'rider':'bike',pose,side===-1?'left':'right',view,wire?'wire':'',bones&&rider?'bones':'']
@@ -14277,8 +14329,9 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  const exhausts=[{name:'Exhaust_Right',position:[-.16,.324,-.474],pitch:.17,yaw:pi+.12,radius:.037}]
  const plume=new T.CylinderGeometry(.04,1,1,tier?18:10,tier?10:4,true)
  plume.translate(0,.5,0).rotateX(pi/2)
- function exhaust(body,id){
-  return exhausts.map(({name,position,pitch,yaw,radius},k)=>{
+ function exhaust(body,id,vela){
+  const ports=vela?[{name:'Exhaust_Right',position:[-.282,.503,-.6935],pitch:-.511,yaw:pi+.0275,radius:.033}]:exhausts
+  return ports.map(({name,position,pitch,yaw,radius},k)=>{
    const socket=new T.Group()
    socket.name=name;socket.position.fromArray(position);socket.rotation.set(pitch,yaw,0,'YXZ')
    body.add(socket)
@@ -14348,10 +14401,12 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    part(bike,new T.PlaneGeometry(),shadow,0,.022,z,w,h,1).rotation.x=-pi/2
   }
   const cast=!night&&session.page!=='garage'?sunShadow(bike):null
-  const jets=exhaust(body,id)
+  const jets=exhaust(body,id,rig.vela)
   const lamp=new T.Sprite(glow(0xb9e4ff)),tail=new T.Sprite(glow(0xff1024))
   lamp.position.set(0,.85,.73);lamp.scale.set(.65,.19,1)
-  tail.position.set(0,.918,-.89);body.add(lamp,tail)
+  tail.position.set(0,.918,-.89)
+  if(rig.vela){lamp.position.set(0,.816,.899);tail.position.set(0,.976,-1.013)}
+  body.add(lamp,tail)
   const reflection=part(bike,new T.PlaneGeometry(),new T.MeshBasicMaterial({map:halo,color:0xff1428,blending:T.AdditiveBlending,transparent:true,depthWrite:false}),0,.045,1.32,.87,2.2,1)
   reflection.rotation.x=-pi/2
   const bikePart=name=>rig.mount.getObjectByName(name).material
@@ -14368,6 +14423,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    rig.trim.value.set(m.trim);rig.style.value=i;rig.pinstripe.value=m.striped?1:0
    forged.color.set(m.rim);forged.roughness=[.28,.15,.46,.24][m.wheel]
    forged.metalness=[.58,.94,.15,.76][m.wheel]
+   if(rig.vela){
+    const rear=bikePart('Rear_Forged')
+    rear.color.copy(forged.color);rear.roughness=forged.roughness;rear.metalness=forged.metalness
+   }
    titanium.color.set([0xd1c5b3,0x34383f,0x819dda,0xde9352][m.pipe])
    titanium.roughness=[.29,.41,.16,.23][m.pipe]
    Object.assign(entry,{style:i,color:m.paint,wheelType:m.wheel,exhaust:m.pipe,kit:m.kit})
@@ -14391,6 +14450,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    body.position.y=(back+r.dive)/2+pulse
    body.rotation.x=(back-r.dive)/1.52
    brakeLight.emissiveIntensity=braking?2.5:.56
+   rig.follow?.(wheels[0].rotation.y)
    if(!rider.visible)return
    const gridMount=state==='count'&&!net&&!skipShot&&count>2.74
    const previewMount=workshop.visible&&session.tab==='Rider'&&time-started<mountDuration
@@ -14445,12 +14505,12 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   const f=i===last?0:clamp((t-reference[i])/(reference[i+3]-reference[i]),0,1)
   const s=(i/3+f)*5,x=T.MathUtils.lerp(reference[i+1],reference[Math.min(last,i+3)+1],f)/100
   ghost.pose({roll:reference[i+2]/100,v:34,id:1,anticipate:0,look:0,cut:0,delivery:0},elapsed,.016,false)
-  const {bike,lean,wheels}=ghost,dir=at(s+2,x).sub(at(s-2,x))
+  const {bike,lean}=ghost,dir=at(s+2,x).sub(at(s-2,x))
   bike.visible=t<reference[last]&&elapsed>.4
   bike.position.copy(at(s,x));bike.rotation.order='YXZ'
   bike.rotation.y=Math.atan2(-dir.x,-dir.z);bike.rotation.x=Math.atan2(dir.y,Math.hypot(dir.x,dir.z))
   lean.rotation.z=reference[i+2]/100
-  wheels[0].rotation.x=s/.3066;wheels[1].rotation.x=s/.315
+  ghost.rig.roll(s,s)
   const k=Math.min(last,Math.max(0,trace.length-3))
   const gap=((trace[k]||0)-reference[k])/1000
   split.textContent='Ghost  '+(gap>0?'+':'')+gap.toFixed(2)+' s'
@@ -14460,7 +14520,22 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
  // two mirror faces in the GLB, leaving the headlight glass untouched.
  const rearCam=new T.PerspectiveCamera(52,3.2,.08,400)
  const rearView=new T.WebGLRenderTarget(tier?768:384,tier?240:120)
- const cockpit={visible:false},mirrorFeed={value:0}
+ const cockpit=me.rig.vela?new T.Group():{visible:false},mirrorFeed={value:0}
+ cockpit.visible=false
+ if(me.rig.vela){
+  // The race fairing has no road mirrors. Keep the existing live rear
+  // camera on two cockpit-only displays, clear of the tinted screen.
+  me.body.add(cockpit)
+  for(const side of [-1,1]){
+   const lens=new T.CircleGeometry(1,24),uv=lens.attributes.uv
+   for(let i=0;i<uv.count;i++)uv.setX(i,(side>0?.5:1)-uv.getX(i)*.5)
+   const pod=new T.Group()
+   pod.position.set(side*.276,1.106,.459);pod.rotation.y=Math.PI+side*.34
+   cockpit.add(pod)
+   part(pod,new T.CircleGeometry(1,24),new T.MeshBasicMaterial({color:0x111720}),0,0,0,.091,.056,1)
+   part(pod,lens,new T.MeshBasicMaterial({map:rearView.texture}),0,0,.002,.082,.047,1)
+  }
+ }
  const glass=me.bike.getObjectByName('Body_Glass')
  glass.updateMatrix()
  glass.material.onBeforeCompile=s=>{
@@ -14710,7 +14785,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   }
   if(cockpit.visible){
    me.body.updateWorldMatrix(true,false)
-   const eye=V(0,1.47,-.24).applyMatrix4(me.body.matrixWorld)
+   const eye=V(0,me.rig.vela?1.31:1.47,-.24).applyMatrix4(me.body.matrixWorld)
    position.copy(eye)
    target.copy(V(0,1.03,2.6).applyMatrix4(me.body.matrixWorld))
    fov=portrait?78:67
@@ -16089,7 +16164,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   r.bike.rotation.y+=f.yaw
   lean.rotation.set(0,0,f.roll)
   lean.position.y=.135*Math.pow(Math.abs(Math.sin(f.roll)),3)
-  body.position.y=-vxSeat.sag;body.rotation.x=0
+  body.position.y=-vxSeat.sag;body.rotation.x=0;rig.follow?.(0)
   const stand=phase===0?0:phase===1?smooth(age/riseTime(f)):1
   const release=smooth(t/.21)
   const rag=f.rag
@@ -16137,7 +16212,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
     const transfer=smooth((age-.69)/.5)
     grip={
      tank:target(V(-side*.123*transfer,1.037,.044)),
-     bar:target(V(side*.31,1.148,.26).lerp(V(-side*.307,1.148,.26),transfer))
+     bar:target(rig.grip?rig.grip(side).lerp(rig.grip(-side),transfer):V(side*.31,1.148,.26).lerp(V(-side*.307,1.148,.26),transfer))
     }
    }
    rig.recover({stand,gait,grip,reach,ready,height,side,release,t,phase,tuck:f.tuck,rag,tilt})
@@ -16332,7 +16407,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
   // camera, wheels and rider now advance together on irregular refresh rates.
   const partial=state==='race'&&!net?.seat&&!net?.held()?acc:0
   for(const r of racers){
-   const {bike,rider,wheels,jets}=r
+   const {bike,rider,jets}=r
    const end=orbit?time-finishTime:0
    const extra=orbit?rollout(end):r.v*partial
    const s=r.s+extra,x=r.x+r.dx*partial
@@ -16352,7 +16427,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
    const celebrate=orbit&&Math.abs(r.roll)<.2&&(!solo||newBest)?smooth(end*1.2)*smooth((19-r.v+9*end)/8):0
    if(!r.fall)r.pose(r,replay?.clock??time,state==='pause'||replay?0:dt,braking,celebrate,end)
    r.cast?.(r.lean,orbit||Math.abs(wrap(s-me.s+length/2)-length/2)<75,!r.fall&&(rider.visible||cockpit.visible))
-   wheels[0].rotation.x=(r.frontTravel+extra)/.3066;wheels[1].rotation.x=(r.rearTravel+extra)/.315
+   r.rig.roll(r.frontTravel+extra,r.rearTravel+extra)
    r.lamp.visible=!workshop.visible||ignition
    r.lamp.material.opacity=ignition?.71:night?.29:.12
    const firing=(replay||state==='race')&&!net?.held()&&!r.fall&&!r.finished
@@ -16504,7 +16579,7 @@ async function vxQuay(){
   const renderer=own(new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false}))
   const lightDevice=(navigator.deviceMemory||8)<=4||renderer.capabilities.maxTextureSize<8192
   const compact=lightDevice||matchMedia('(pointer:coarse)').matches
-  const {decode,unpack,model,environment}=vxDecoders(T,own)
+  const {decode,unpack,model,environment,playerModel}=vxDecoders(T,own)
   const district=decode(data.district),blocks=[]
   for(let i=0;i<district.length;){
    const length=new DataView(district.buffer,i).getUint32(8,true)
@@ -16549,7 +16624,7 @@ async function vxQuay(){
   const sky=new Image();sky.src=imageURL('vx-quay-sky.webp')
   const forest=new Image();forest.src=imageURL('vx-forest.webp')
   const [bike,rider,towers,asphalt,wall,env]=await Promise.all([
-   model(decode(data.frame+data.drive).buffer),unpack(data.suit).then(model),Promise.all(blocks),
+   playerModel(),unpack(data.suit).then(model),Promise.all(blocks),
    surface('tarmac'),surface('wall'),environment(),forest.decode(),sky.decode()
   ])
   if(closed||!root.isConnected)return
@@ -16842,7 +16917,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
  )}))
  const check=artwork(128,128,c=>{c.fillStyle='#dedbd3';c.fillRect(0,0,128,128);c.fillStyle='#292d32';c.fillRect(0,0,64,64);c.fillRect(64,64,64,64)})
  strip([[-6.45,.005,0],[6.45,.005,17]],new T.MeshStandardMaterial({map:check,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3}),1,-.38,.38).layers.set(1)
- const {mount,lean,sprung,wheels,paints,brakeLight,pivot,bones,pose,suit}=vxRig(T,bike,rider,artwork)
+ const {mount,lean,sprung,wheels,paints,brakeLight,pivot,bones,pose,suit,roll:spin,follow}=vxRig(T,bike,rider,artwork)
  scene.add(mount)
  const edgeLight=new T.PointLight(0xffefe4,3.8,4.8,2)
  edgeLight.position.set(1.78,2.05,1.18);mount.add(edgeLight)
@@ -17189,7 +17264,7 @@ function vxQuayRun({root,exit,T,renderer,lightDevice,compact,own,cleanup,bike,ri
    lean.rotation.z=roll
    lean.position.y=.085*(1-Math.cos(roll))
    sprung.position.y=heave;sprung.rotation.x=pitch
-   wheels[0].rotation.x=(travel+speed*lag)/.3066;wheels[1].rotation.x=(travel+speed*lag)/.315
+   spin(travel+speed*lag,travel+speed*lag);follow?.(-roll*.08)
    pivot.visible=stage!=='grid'||riderButton.getAttribute('aria-pressed')==='true'
    brakeLight.emissiveIntensity=(held('brake')?2.5:.56)
    drops.uniforms.time.value=clock
