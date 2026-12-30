@@ -837,19 +837,27 @@ const server=http.createServer((req,res)=>{
   {
    const timed=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
    const p=await timed.newPage();p.on('pageerror',e=>errors.push(e.message));await p.route('https://**/*',r=>r.abort())
-   await p.clock.install()
+   // Playwright's installed clock otherwise keeps ticking while clicks wait for paint.
+   // Use exact intervals for this turn, then restore normal time for the Computer.
+   const epoch=Date.now()
+   await p.clock.install({time:epoch})
+   await p.clock.pauseAt(epoch+1000)
    await p.goto(url+'/#snakes-and-ladders')
+   const remaining=()=>p.evaluate(()=>document.querySelector('#climb .player.timed')?.style.getPropertyValue('--time'))
    await p.locator('#climb .play').click()
    await p.locator('#climb .pad:enabled').waitFor()
    assert.equal(await p.locator('#climb .player.timed bdi').textContent(),'You')
    await p.clock.fastForward(15000)
+   assert.equal(await remaining(),'0.5000','Half the turn remains after 15 seconds')
    await p.locator('#climb .pause').click()
    await p.clock.fastForward(60000)
+   assert.equal(await remaining(),'0.5000','A minute on the pause sheet costs no time')
    await p.getByRole('button',{name:'Resume',exact:true}).click()
    assert.equal(await p.locator('#climb .turn .left').textContent(),'','15 seconds are left after the pause')
    await p.clock.fastForward(5500)
    await p.locator('#climb .player.hurry').waitFor()
    assert.match(await p.locator('#climb .turn .left').textContent(),/^(9|10)s$/)
+   assert.equal(await remaining(),'0.3167','9.5 seconds remain after 20.5 seconds of play')
    // Watch the Computer's card through its short turn.
    await p.evaluate(()=>{
     const card=document.querySelector('#climb .player[data-seat="1"]')
@@ -859,6 +867,7 @@ const server=http.createServer((req,res)=>{
    })
    await p.clock.fastForward(10000)
    await p.locator('#climb .hint',{hasText:'Time’s up! Turn passed'}).waitFor()
+   await p.clock.resume()
    // The Computer rolls, and the clock starts again for you.
    await p.locator('#climb .player.timed bdi',{hasText:'You'}).waitFor({timeout:15000})
    assert.deepEqual(await p.evaluate(()=>cpu),{active:true,timed:false},'The Computer gets the turn, without a clock')

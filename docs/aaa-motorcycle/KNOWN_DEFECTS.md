@@ -228,3 +228,7 @@ Reproduce on the unmodified game tree at 1ac4aa46c2d2913a8547087a9f650c120febb91
 ## 02-K · Regression investigation
 
 [Matched comparison and timings](qa/phase-02/CLOSURE.md#regression-remediation) supplement the unchanged 75-ID matrix. QA-01-Q and QA-01-V reproduced on both original revisions. QA-01-T has a verified test timing fault. All three remain open during retesting. Keep QA-01-F and QA-01-Z and all future-phase assignments.
+
+## 02-L · Focused countdown regression
+
+QA-01-T test corrected with three isolated passes and three rejected controls. Await full verification. QA-01-V shows long tasks overlapping the Android-profile wait. QA-01-Q reached offline rain on GitHub but timed out during click. Additional Back timeout in the same sweep needs isolation. Retain all historical results and assigned phases. [Evidence](qa/phase-02/CLOSURE.md#regression-remediation).

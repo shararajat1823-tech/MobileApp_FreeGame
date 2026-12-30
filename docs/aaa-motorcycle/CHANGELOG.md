@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-L · Phase 02 regression remediation
+
+Three focused countdown passes and three expected rejections. Local and GitHub original full suites failed. Numerical rechecks in progress. Parent 7521d67f6af7007b7da0644a62011badd8ee97a8. Check real-time countdown and rerun complete regressions with unchanged deadlines. [QA](qa/phase-02/CLOSURE.md#regression-remediation).
+
 ## 2026-12-30 · 02-K · Phase 02 regression remediation
 
 Q and V matched the accepted baseline failures. Observed excess active time before Pause. Lint, types, shared and diagnostic checks passed. File launch blocked. Parent 8e9d3ee5d7c02c564e54e73f5c9770f5f67c07b8. Correct the QA-01-T test timing and verify negative controls. [QA](qa/phase-02/CLOSURE.md#regression-remediation).

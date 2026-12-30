@@ -377,6 +377,148 @@
     ]
   },
   "v-default": {
-    "startUTC": "2026-12-30T02:28:17Z"
+    "startUTC": "2026-12-30T02:28:17Z",
+    "endUTC": "2026-12-30T02:28:45Z",
+    "nodeExit": 1,
+    "output": [
+      "OBS vx-insert 9438 vx-front",
+      "OBS longtask 11306 10181 1012",
+      "OBS longtask 26897 11660 4249",
+      "OBS longtask 26897 15909 10987",
+      "OBS vx-wait 6005.763094999998 [ 26906.900000000373, 393 ]",
+      "locator.waitFor: Timeout 6000ms exceeded.",
+      "Call log:",
+      "  - waiting for locator('#vx') to be visible",
+      "",
+      "    at l.waitFor (<work>/watch.cjs:49:26)",
+      "    at eval (<anonymous>:27:16) {",
+      "  name: 'TimeoutError'",
+      "}"
+    ]
+  },
+  "v-mesa": {
+    "startUTC": "2026-12-30T02:28:45Z",
+    "endUTC": "2026-12-30T02:29:00Z",
+    "nodeExit": 1,
+    "output": [
+      "OBS longtask 3756 1322 2332",
+      "locator.click: Timeout 6000ms exceeded.",
+      "Call log:",
+      "  - waiting for locator('.gwp-back:visible')",
+      "    - locator resolved to <button type=\"button\" id=\"game-back\" class=\"gwp-back\" aria-label=\"Back to games\">…</button>",
+      "  - attempting click action",
+      "    - waiting for element to be visible, enabled and stable",
+      "",
+      "    at eval (<anonymous>:48:47) {",
+      "  name: 'TimeoutError'",
+      "}"
+    ]
+  },
+  "wall-clock": {
+    "startUTC": "2026-12-30T02:29:02Z",
+    "endUTC": "2026-12-30T02:29:45Z",
+    "nodeExit": 1,
+    "output": [
+      "wall-time ms [] held fraction 0.5984",
+      "TypeError: Cannot read properties of undefined (reading '1')",
+      "    at at (eval at <anonymous> (<work>/real.cjs:39:1), <anonymous>:43:39)",
+      "    at active (eval at <anonymous> (<work>/real.cjs:39:1), <anonymous>:44:18)",
+      "    at eval (eval at <anonymous> (<work>/real.cjs:39:1), <anonymous>:45:24)"
+    ]
+  },
+  "timer-fixed": {
+    "startUTC": "2026-12-30T02:29:45Z",
+    "endUTC": "2026-12-30T02:29:55Z",
+    "nodeExit": 0,
+    "output": [
+      "attempt 1",
+      "Snakes & Ladders turn clock, pause and pass passed",
+      "attempt 2",
+      "Snakes & Ladders turn clock, pause and pass passed",
+      "attempt 3",
+      "Snakes & Ladders turn clock, pause and pass passed"
+    ]
+  },
+  "timer-short": {
+    "startUTC": "2026-12-30T02:29:55Z",
+    "endUTC": "2026-12-30T02:29:57Z",
+    "nodeExit": 1,
+    "output": [
+      "attempt 1",
+      "AssertionError [ERR_ASSERTION]: Half the turn remains after 15 seconds",
+      "",
+      "'0.4444' !== '0.5000'",
+      "",
+      "    at eval (eval at <anonymous> (<work>/focus.cjs:19:1), <anonymous>:33:11) {",
+      "  generatedMessage: false,",
+      "  code: 'ERR_ASSERTION',",
+      "  actual: '0.4444',",
+      "  expected: '0.5000',",
+      "  operator: 'strictEqual',",
+      "  diff: 'simple'",
+      "}"
+    ]
+  },
+  "timer-long": {
+    "startUTC": "2026-12-30T02:29:57Z",
+    "endUTC": "2026-12-30T02:29:59Z",
+    "nodeExit": 1,
+    "output": [
+      "attempt 1",
+      "AssertionError [ERR_ASSERTION]: Half the turn remains after 15 seconds",
+      "",
+      "'0.5455' !== '0.5000'",
+      "",
+      "    at eval (eval at <anonymous> (<work>/focus.cjs:19:1), <anonymous>:33:11) {",
+      "  generatedMessage: false,",
+      "  code: 'ERR_ASSERTION',",
+      "  actual: '0.5455',",
+      "  expected: '0.5000',",
+      "  operator: 'strictEqual',",
+      "  diff: 'simple'",
+      "}"
+    ]
+  },
+  "timer-leak": {
+    "startUTC": "2026-12-30T02:29:59Z",
+    "endUTC": "2026-12-30T02:30:02Z",
+    "nodeExit": 1,
+    "output": [
+      "attempt 1",
+      "AssertionError [ERR_ASSERTION]: A minute on the pause sheet costs no time",
+      "+ actual - expected",
+      "",
+      "+ undefined",
+      "- '0.5000'",
+      "",
+      "    at eval (eval at <anonymous> (<work>/focus.cjs:19:1), <anonymous>:36:11) {",
+      "  generatedMessage: false,",
+      "  code: 'ERR_ASSERTION',",
+      "  actual: undefined,",
+      "  expected: '0.5000',",
+      "  operator: 'strictEqual',",
+      "  diff: 'simple'",
+      "}"
+    ]
+  },
+  "contract": {
+    "startUTC": "2026-12-30T02:30:02Z",
+    "endUTC": "2026-12-30T02:30:23Z",
+    "nodeExit": 0,
+    "output": [
+      "Offline route, keyboard, touch, pause, save and result contract PASS {",
+      "  files: 50,",
+      "  embedded: 9,",
+      "  chrome: '156.0.8078.79',",
+      "  htmlSha256: 'ab65e4b017b0cf924eda660fce8e50601b77e0457042460337fe73a1dead9ce7',",
+      "  initial: [ '#velocity-x', false, false, false ],",
+      "  paint: 416501,",
+      "  input: { state: 'race', roll: 0.615322004657401, nitro: 0.9199528769841272 },",
+      "  final: { state: 'finish', gates: 9, results: [ [Object] ], exits: 1 }",
+      "}"
+    ]
+  },
+  "handling": {
+    "startUTC": "2026-12-30T02:30:23Z"
   }
 }
