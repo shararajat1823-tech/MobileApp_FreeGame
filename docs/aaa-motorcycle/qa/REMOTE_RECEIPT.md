@@ -1,11 +1,22 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 07-P15
-Verified checkpoint SHA: 03354bc38d9688ffef114eef68876632295d7586
+Verified checkpoint ID: 07-P20
+Verified checkpoint SHA: f50eeff34c7162893eb7ab101c49e9b22a68c8a3
+
+**31 December 2026 · TEST preview only**
+
+[QA checkpoint](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/f50eeff34c7162893eb7ab101c49e9b22a68c8a3) · [Playable build](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/7a9e7a05b224b0f4b99fb70000ee5a0e002b5228) · [Public Moto Apex TEST](https://gameweplay.com/test/#velocity-x) · [Open findings and results](phase-07/RIDER.md)
+
+The independent test clone matched the checkpoint, passed the remote verifier and matched the four release source files and locked motorcycle asset. The website continues to identify 7a9e7a05b224b0f4b99fb70000ee5a0e002b5228. Android CI and the website trigger succeeded for the playable commit. Changes since that commit are limited to QA tooling and project memory. No phase acceptance or production change.
+
+## Historical receipt through 07-P15
+
+Historical checkpoint ID: 07-P15
+Historical checkpoint SHA: 03354bc38d9688ffef114eef68876632295d7586
 
 **31 December 2026 · GitHub test · Local rider candidate and visual study**
 
-[Current checkpoint](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/03354bc38d9688ffef114eef68876632295d7586) · [Rider checks](phase-07/RIDER.md) · [Offline rebuild](phase-07/study/README.md) · [Open 02-R](phase-02/CLOSURE.md)
+[07-P15 checkpoint](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/03354bc38d9688ffef114eef68876632295d7586) · [Rider checks](phase-07/RIDER.md) · [Offline rebuild](phase-07/study/README.md) · [Open 02-R](phase-02/CLOSURE.md)
 
 - Independently cloned the full test history and ran `node docs/aaa-motorcycle/qa/verify.mjs --remote`. Clean checkout before and after. No changes to web, app, tests/web, workflows or root instructions since e9296f2. The isolated H40 patch and QA scripts are recoverable. The first proposed study tree failed the whitespace check and never advanced test. The corrected diff passed.
 - Built the study with restore.cjs from the new clone. Recursive file comparison was identical to the owner review folder. Offline Chrome passed the 18 views and control assertions at 1440 and 390 CSS widths again. This is separate from H40 validation. Large review files stay outside Git. Measurements archive SHA-256 6acb62e4012d31e8a32f8640145949d2b7a72b850c5be62590ba8b8c248d990f.
