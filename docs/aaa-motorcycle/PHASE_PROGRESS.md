@@ -7,7 +7,7 @@
 | 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | Complete | [01-E](qa/phase-01/REPORT.md) and both CI runs verified | Owner accepted the baseline only on 29 December 2026. |
 | 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested. | [02-R](qa/phase-02/CLOSURE.md) | Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. |
 | 03–06 | [Roadmap](super-master-v3/README.md) | Deferred | UNTESTED | No acceptance granted |
-| 07 | [Hero source](super-master-v3/phases/phase-07.md) | Option 05 authorized, revision 05 baseline saved | [07-F](qa/phase-07/OPTION-05.md) | Build the selected nose and tail. Check the preserved parts and rerun the source suite. |
+| 07 | [Hero source](super-master-v3/phases/phase-07.md) | Revised Option 05 model saved, geometry preflight passed | [07-G](qa/phase-07/OPTION-05.md) | Complete and inspect the new renders, repeat all 25 checks three times, verify and package. |
 | 08–80 | [Roadmap](super-master-v3/README.md) | Not started | UNTESTED | Separate authorization required |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 

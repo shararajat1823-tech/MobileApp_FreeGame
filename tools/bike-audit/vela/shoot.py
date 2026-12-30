@@ -50,10 +50,12 @@ def studio(key):
     if key=='Hero':pose((3.5,-3.73,1.42),(.737,0,.55),68)
     elif key=='Aft':pose((-2.24,3.76,1.48),(.65,0,.55),68)
     elif key in ortho:pose(ortho[key],ortho=2.40)
+    elif key=='Face':pose((3.46,0,.94),(1.38,0,.912),75)
+    elif key=='Tail':pose((-1.94,0,1.11),(-.128,0,.94),76)
     elif key=='Cockpit':pose((.28,-.28,1.48),(1.125,0,.898),49)
     elif key=='Brake':pose((2.09,-1.76,.632),(1.414,0,.365),47)
     elif key=='Drive':pose((-.24,1.855,.67),(.202,0,.391),46)
-    B.data.objects['Ground'].hide_render=key in ortho
+    B.data.objects['Ground'].hide_render=key in ortho or key in ('Face','Tail')
     shot(key)
 if mode=='spin':
     # orbit with an open final sample. Closing interval is the same 3 degrees.
@@ -98,6 +100,10 @@ elif mode in ['Clay','Wire']:
         links.new(wire.outputs[0],mix.inputs[0]);links.new(mix.outputs[0],bs.inputs['Base Color'])
     S.view_layers[0].material_override=material
     shot(mode)
+elif mode=='details':
+    for key in ['Face','Tail']:studio(key)
+elif mode=='proof':
+    for key in ['Face','Tail','Hero','Right','Aft']:studio(key)
 elif mode=='review':
     for key in ['Hero','Right','Front','Aft']:studio(key)
 elif mode=='studio':

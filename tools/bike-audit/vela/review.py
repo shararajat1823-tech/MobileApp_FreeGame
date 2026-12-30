@@ -44,14 +44,17 @@ checks=stats['checks']
 assert set(checks)=={'G%02d'%i for i in range(1,22)}
 assert all(case['status']=='PASS' for case in checks.values())
 assert set(stats['clash'])=={'front','bars','rear','rotors','port','dash'}
-assert stats['totals']==json.loads((e/'05volume.json').read_text())['totals']
+assert stats['totals']==json.loads((e/'06volume.json').read_text())['totals']
+assert not stats['protected']['changes'] and not stats['protected']['drift']
+assert len(stats['option05']['visible'])==5
+assert all(k==v for k,v in stats['option05']['visible'].items())
 assert not any(o['contacts'] for o in stats['clash'].values())
 assert not any(stats[k+'BodyFaces']['unproved'] for k in ('G14','G15'))
 # Review attestations refer to these exact outputs.
 review=json.loads((e/'review.json').read_text())
-stills={'Hero','Aft','Top','Left','Right','Front','Rear','Clay','Wire','Brake','Drive','Cockpit'}
+stills={'Hero','Aft','Top','Left','Right','Front','Rear','Clay','Wire','Brake','Drive','Cockpit','Face','Tail'}
 expected={'stills/'+n+'.png' for n in stills}
-expected.update(d+'/'+n+'.png' for d in ('Baseline','Matched') for n in ('Hero','Aft','Front','Right'))
+expected.update(d+'/'+n+'.png' for d in ('Baseline','Matched') for n in ('Hero','Aft','Front','Right','Rear'))
 assert expected|{'S07-Vela.blend','Vela-360.mp4'}<=review['files'].keys()
 for path,sha in review['files'].items():
     assert hashlib.sha256((base/path).read_bytes()).hexdigest()==sha,path
@@ -62,7 +65,7 @@ for p in (base/'stills').glob('*.png'):
     if p.stem=='Hero':assert tuple(im.size)==(3840,2160)
     else:assert tuple(im.size)==(960,540)
     B.data.images.remove(im)
-assert len(list((base/'stills').glob('*.png')))==12
+assert len(list((base/'stills').glob('*.png')))==14
 inventory=set()
 for line in (e/'content.sha256').read_text().splitlines():
     h,p=line.split('  ',1)

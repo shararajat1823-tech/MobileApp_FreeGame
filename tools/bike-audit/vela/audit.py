@@ -98,7 +98,75 @@ check('G11',np.max(abs(reach-[[635,-302,43],[635,302,43]]))<1 and pegError<1,[re
 def sym(n):
     pts=points[n];return abs(pts[:,1].max()+pts[:,1].min())*1000
 symmetry=[sym(n) for n in wheels+['Tank']]+[abs(sum(bounds(points[n]).mean(0)[1] for n in group('Outer stanchion')))*1000]
-check('G12',max(symmetry)<.5,symmetry)
+# Option 05 extends the existing symmetry and assembly checks.
+# Measure the evaluated surfaces. Test actual visibility from both viewing directions.
+def option_shape():
+    brow=points['Brow']
+    shoulder=[brow[brow[:,1]*s>.242,0].max() for s in (-1,1)]
+    projection=(brow[:,0].max()-max(shoulder))*1000
+    tail=points['Blade tail']
+    end=tail[:,0].min()
+    tip=tail[tail[:,0]<end+.02]
+    # Include edge intersections with the cut plane, even across long spans.
+    cut=end+.020
+    section=list(tip[:,1])
+    for face in faces['Blade tail']:
+        for i,j in zip(face,face[1:]+face[:1]):
+            a,b=tail[i],tail[j]
+            if a[0]<cut<=b[0]:
+                section.append(a[1]+(cut-a[0])*(b[1]-a[1])/(b[0]-a[0]))
+    width=np.ptp(section)*1000
+    high=tip[:,2].max()*1000
+    delta=[]
+    for part in ('Light guide','Running recess','Winglet'):
+        left,right=group(part)
+        delta.append(np.abs(bounds(points[left])-bounds(points[right]*[1,-1,1])).max()*1000)
+    visible={}
+    def seen(name,y,z,sign):
+        hit,_,_,_,target,_=S.ray_cast(D,(sign*3,y,z),(-sign,0,0))
+        visible[name]=target.name if hit else None
+        return hit and target.name==name
+    rise=[]
+    for n in group('Light guide'):
+        p=points[n]
+        lateral=abs(p[:,1])
+        rise.append((p[lateral>.23,2].min()-p[lateral<.05,2].max())*1000)
+        seen(n,np.sign(p[:,1].mean())*.168,.837,1)
+    bars=group('Tail blade lamp')
+    ratio=[]
+    for n in bars:
+        p=points[n]
+        size=np.ptp(p,axis=0)
+        ratio.append(size[2]/size[1])
+        seen(n,*bounds(p).mean(axis=0)[1:],-1)
+    lit=all(obj[n].active_material.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value>0
+            for n in visible)
+    stats['option05']=dict(browLeadMM=projection,lightRiseMM=rise,tipXMM=end*1000,
+        tipHeightMM=high,tipWidthMM=width,mirrorErrorMM=delta,barRatios=ratio,
+        visible=visible,emission=lit)
+    return (projection>=100 and len(rise)==2 and min(rise)>=65 and max(delta)<.5
+            and len(group('Blade tail'))==1 and end<=-.25 and high>=1000 and width<80
+            and len(ratio)==3 and min(ratio)>1 and lit and all(k==n for k,n in visible.items()))
+
+def protected_parts():
+    prior=json.loads((out.parent/'05volume.json').read_text())
+    # Exclude only the original form, aero and decorative fastening groups.
+    changed=('Blade tail','Aft diffuser','Tail negative sweep','Tail blade lamp','Ram cheek',
+             'Running recess','Light guide','Winglet','Wing stay','Wing blade','Brow','Duct lip',
+             'Intake liner','Intake vane','Windscreen','Rolled upper lip','Screen rail','Quarter turn')
+    expected={n for n in prior['geometry'] if not n.startswith(changed)}
+    def matches(old,new):
+        return (old[:4]==new[:4] and np.allclose(old[4],new[4],atol=1e-5,rtol=0))
+    mismatches=sorted(n for n in expected if n not in geo or not matches(prior['geometry'][n],geo[n]))
+    drift=[n for n,a in prior['anchors'].items() if n not in stats['anchors'] or a[0]!=stats['anchors'][n][0]
+           or not np.allclose(a[1:],stats['anchors'][n][1:],atol=1e-5,rtol=0)]
+    stats['protected']=dict(parts=len(expected),anchors=len(prior['anchors']),changes=mismatches,drift=drift)
+    return len(expected)>1400 and not mismatches and not drift
+
+shape_ok=option_shape()
+parts_ok=protected_parts()
+print('Option05',stats['option05'],stats['protected'],flush=True)
+check('G12',shape_ok and max(symmetry)<.5,symmetry)
 def tf(p,m):
     t=np.array(m)
     return p@t[:3,:3].T+t[:3,3]
@@ -112,7 +180,7 @@ for w,n,c in zip(wheels,['wheel_front','wheel_rear'],centres):
         moved=tf(p,rot(n,j,'Y'))
         drift.append(max(np.linalg.norm(moved.mean(0)-c),np.max(abs(moved[:,1]-p[:,1])))*1000)
 brakes=all(any(under(obj[n],x) for x in ('wheel_front','wheel_rear')) for n in group('Ventilated steel')) and all(not any(under(obj[n],x) for x in ('wheel_front','wheel_rear')) for n in group('Radial caliper'))
-check('G13',max(drift)<.5 and brakes and len(group('Ventilated steel'))==3,[max(drift),brakes])
+check('G13',parts_ok and max(drift)<.5 and brakes and len(group('Ventilated steel'))==3,[max(drift),brakes])
 # Transform copies of mesh samples only. Bound distances conservatively with a solid enclosing tyre cylinder.
 # Test the forbidden expanded envelope against actual body triangle surfaces where close.
 def sweep(front):
@@ -175,7 +243,7 @@ def moving(parts,against,poses,carrier=None):
                 pairs+=1
                 if bv.overlap(otherB):hit.setdefault(n+' / '+other,[]).append((a,mm))
     return dict(contacts=hit,comparisons=pairs,samples=len(poses))
-body=['Tank','Blade tail','Aft diffuser','Seat subframe','Carbon tip edge','Side fairing','Spar','Knee hollow','Brow','Windscreen','Screen rail','Ram cheek','Duct lip','Intake liner','Intake stay','Heat exchanger','Core rail','Radiator gill','Keel','Heat socket','Inconel flange','Chin porcelain','Lower ram return','Belly blade','Quarter turn','Carbon undercut','Running recess','Scythe']
+body=['Tank','Blade tail','Aft diffuser','Seat subframe','Carbon tip edge','Side fairing','Spar','Knee hollow','Brow','Winglet','Light guide','Rolled upper lip','Tail lamp bezel','Tail lamp recess','Tail blade lamp','Windscreen','Screen rail','Ram cheek','Duct lip','Intake liner','Intake stay','Heat exchanger','Core rail','Radiator gill','Keel','Heat socket','Inconel flange','Chin porcelain','Lower ram return','Belly blade','Quarter turn','Carbon undercut','Running recess','Scythe']
 frontPoses=[(a,h,rot('steer',a,'Z')@M.Translation(axis*(h/1000))) for a in range(-18,19,3) for h in range(0,66,5)]
 backPoses=[]
 for mm in range(0,56,5):

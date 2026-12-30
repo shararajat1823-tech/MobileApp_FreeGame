@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-G · S07 Vela · 30 December 2026
+
+[Option 05](qa/phase-07/OPTION-05.md) revision 06 rebuilt both ends, screen, front lights, splitter and triple rear light. Resolved steering contact with the fork and brake controls through fairing changes. Saved geometry passed the 21 geometric checks, 1,509 protected records and 20 references matched. Images, verification and package pending. Preserve revision 05. Base 423063006c732e23a56a5c0440e27f24bad7ec3f. Complete and inspect the new renders, repeat all 25 checks three times, verify and package.
+
 ## 07-F · S07 Vela · 30 December 2026
 
 Owner selected both ends of Option 05. Saved the 07-E source locally as the comparison and defined additional shape and light checks before editing. Earlier results apply only to the rounded revision. No binary uploads or runtime work. Base a09333587cd849a64f773c16253c20bb26953411. Build the selected nose and tail. Check the preserved parts and rerun the source suite.
