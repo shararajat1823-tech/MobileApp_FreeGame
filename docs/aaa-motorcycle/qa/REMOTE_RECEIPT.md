@@ -1,7 +1,21 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 07-O
-Verified checkpoint SHA: c15676de177ab631e8c21c1178045d077e69b76a
+Verified checkpoint ID: 07-P15
+Verified checkpoint SHA: 03354bc38d9688ffef114eef68876632295d7586
+
+**31 December 2026 · GitHub test · Local rider candidate and visual study**
+
+[Current checkpoint](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/03354bc38d9688ffef114eef68876632295d7586) · [Rider checks](phase-07/RIDER.md) · [Offline rebuild](phase-07/study/README.md) · [Open 02-R](phase-02/CLOSURE.md)
+
+- Independently cloned the full test history and ran `node docs/aaa-motorcycle/qa/verify.mjs --remote`. Clean checkout before and after. No changes to web, app, tests/web, workflows or root instructions since e9296f2. The isolated H40 patch and QA scripts are recoverable. The first proposed study tree failed the whitespace check and never advanced test. The corrected diff passed.
+- Built the study with restore.cjs from the new clone. Recursive file comparison was identical to the owner review folder. Offline Chrome passed the 18 views and control assertions at 1440 and 390 CSS widths again. This is separate from H40 validation. Large review files stay outside Git. Measurements archive SHA-256 6acb62e4012d31e8a32f8640145949d2b7a72b850c5be62590ba8b8c248d990f.
+- H40 on hold. 16 groups, 14 executed, 9 passed, 5 failed, 2 blocked, none untested, zero consecutive full passes. Keep remaining body intersections, visual review, shared test failures, unavailable source and hardware limitations open. No Phase 08 approval.
+- The [TEST site](https://gameweplay.com/test/#velocity-x) still serves e6d2f8ae993468a89d7aae9f3d8264200ba462cb. Verified the worker ID, Lance payload hash and absence of the repair. [Website CI](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52809101298) and [Android CI](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52809101312) succeeded for that earlier release only. Production remained at 7be03b749a71b583e05019fb57f2e7beb0f2406a with root SHA-256 3711e5e6562e31d392b692b72f3b24379079bdb854e433ac62178098e69985a7.
+
+## Historical receipt through 07-O
+
+Historical checkpoint ID: 07-O
+Historical checkpoint SHA: c15676de177ab631e8c21c1178045d077e69b76a
 
 **31 December 2026 · GitHub test · A / Lance.** [Preview checks](phase-07/LANCE.md) · [Attempts](phase-07/lance-results.json) · [Open 02-R](phase-02/CLOSURE.md)
 
