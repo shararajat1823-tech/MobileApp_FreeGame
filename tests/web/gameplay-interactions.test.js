@@ -10,6 +10,93 @@ const server=http.createServer((req,res)=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port
  const channel=process.env.PLAYWRIGHT_CHANNEL
  const browser=channel==='webkit'?await webkit.launch():await chromium.launch({channel})
+ // Run 2048 in a fresh browser context before unrelated shared-game checks.
+ // Keep all original shared-game regressions below; failures still fail this job.
+ try {
+  require('node:child_process').execFileSync(process.execPath,['--test',path.join(__dirname,'2048-goals.test.cjs')],{stdio:'inherit'})
+  const tileContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
+  try {
+   const page=await tileContext.newPage(),tileErrors=[]
+   page.on('pageerror',e=>tileErrors.push(e.message))
+   await page.route('https://**/*',r=>r.abort())
+   await page.goto(url)
+   // 2048 crown milestones, legacy saves, undo and rapid input.
+   const tileKey='miniplay.2048.v1'
+   const seedTiles=async values=>{
+    await page.evaluate(({key,values})=>{
+     localStorage.setItem(key,JSON.stringify({cells:[...values,...Array(16-values.length).fill(0)],score:0,prev:null,muted:true}))
+     play(2)
+    },{key:tileKey,values})
+    await page.locator('#tiles .grid').waitFor()
+   }
+   await seedTiles([1024,1024])
+   assert.equal(await page.locator('#tiles .crown').isVisible(),false)
+   assert.equal(await page.locator('#tiles .current-goal strong').textContent(),'2,048')
+   await page.locator('#tiles').press('ArrowLeft')
+   assert.equal(await page.locator('#tiles .crown').getAttribute('data-tier'),'Bronze')
+   assert.equal(await page.locator('#tiles .current-goal strong').textContent(),'4,096')
+   assert.equal(await page.locator('#tiles .next-goal strong').textContent(),'8,192')
+   await page.getByRole('button',{name:'Keep playing'}).click()
+   await page.getByRole('button',{name:'Undo'}).click()
+   assert.equal(await page.locator('#tiles .crown').isVisible(),false)
+   assert.equal(await page.locator('#tiles .current-goal strong').textContent(),'2,048')
+   await seedTiles([2048,2048])
+   assert.equal(await page.locator('#tiles .crown').getAttribute('data-tier'),'Bronze')
+   // The separate progress screen never alters the current run or gameplay board.
+   const beforeProgress=await page.evaluate(k=>localStorage[k],tileKey)
+   await page.locator('#tiles .current-goal').click()
+   await page.getByRole('heading',{name:'Goals & Progress'}).waitFor()
+   assert.equal(await page.locator('#tiles .progress-row[data-goal="2048"]').getAttribute('data-status'),'completed')
+   assert.match(await page.locator('#tiles .progress-row[data-goal="2048"]').innerText(),/Bronze Crown/)
+   assert.equal(await page.locator('#tiles .progress-row[data-goal="4096"]').getAttribute('data-status'),'current')
+   assert.equal(await page.locator('#tiles .progress-row[data-goal="8192"]').getAttribute('data-status'),'next')
+   assert.equal(await page.locator('#tiles .progress-row[data-goal="16384"]').getAttribute('data-status'),'locked')
+   await page.keyboard.press('ArrowDown')
+   assert.equal(await page.evaluate(k=>localStorage[k],tileKey),beforeProgress)
+   await page.getByRole('button',{name:'Back to board'}).click()
+   assert.equal(await page.locator('#tiles dialog[open]').count(),0)
+   await page.locator('#tiles .next-goal').click()
+   await page.keyboard.press('Escape')
+   assert.equal(await page.locator('#tiles dialog[open]').count(),0)
+   assert.equal(await page.evaluate(k=>localStorage[k],tileKey),beforeProgress)
+
+   await page.locator('#tiles').press('ArrowLeft')
+   assert.equal(await page.locator('#tiles .crown').getAttribute('data-tier'),'Silver')
+   assert.equal(await page.locator('#tiles .current-goal strong').textContent(),'8,192')
+   assert.equal(await page.locator('#tiles .next-goal strong').textContent(),'16,384')
+   await page.evaluate(()=>play(2))
+   assert.equal(await page.locator('#tiles .crown').getAttribute('data-tier'),'Silver')
+   await page.getByRole('button',{name:'Undo'}).click()
+   assert.equal(await page.locator('#tiles .crown').getAttribute('data-tier'),'Bronze')
+   await seedTiles([2,2])
+   await page.getByRole('button',{name:'Hint',exact:true}).click()
+   assert.match(await page.locator('#tiles .hint').getAttribute('aria-label'),/^Hint: swipe /)
+   assert.equal(await page.evaluate(k=>JSON.parse(localStorage[k]).score,tileKey),0)
+   await page.getByRole('button',{name:'Game options'}).click()
+   assert.match(await page.locator('#tiles dialog').innerText(),/How to play/)
+   await page.getByRole('button',{name:'Close',exact:true}).click()
+   await page.emulateMedia({reducedMotion:'no-preference'})
+   await seedTiles([2,2])
+   if(await page.locator('#gwp-intro').isVisible())await page.locator('#gwp-intro button').first().click()
+   const fast=await page.evaluate(k=>{
+    const root=document.querySelector('#tiles')
+    root.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}))
+    const first=JSON.parse(localStorage[k])
+    root.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}))
+    return {first,second:JSON.parse(localStorage[k])}
+   },tileKey)
+   assert.equal(fast.first.score,4)
+   assert.deepEqual(fast.second.prev.cells,fast.first.cells,'second input accepted before the first slide finishes')
+   assert.notDeepEqual(fast.second.cells,fast.first.cells)
+   await page.emulateMedia({reducedMotion:'reduce'})
+   const boardBox=await page.locator('#tiles .grid').boundingBox()
+   assert(boardBox.height>=boardBox.width,'portrait board prioritizes tall tiles')
+   console.log('2048 crowns, goal upgrades, legacy resume, hint, undo and rapid inputs passed')
+
+
+   assert.deepEqual(tileErrors,[],'2048 browser runtime errors')
+  } finally {await tileContext.close()}
+ } catch(error) {await browser.close();throw error}
  try { await require('./arcade.test.cjs')(browser,url) } catch(error) { await browser.close();throw error }
  const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort())
