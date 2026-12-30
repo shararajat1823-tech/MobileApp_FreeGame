@@ -28,6 +28,10 @@ for(const [name,n] of Object.entries(sizes)){
    assert.equal(c.bar.length,6)
    assert.equal(c.lever.length,6)
    assert([c.anchor,...c.bar,...c.lever].every(Number.isFinite))
+   // Check transient release and transfer even when a palm is off the bar.
+   for(const surface of ['bar','lever']){
+    assert(Math.min(...c[surface])>=-10,name+' '+t.tick+' '+side+' inside '+surface)
+   }
   }
  }
  const pairs=rows.filter(t=>t.stage==='Riding'||t.stage==='Restarting')

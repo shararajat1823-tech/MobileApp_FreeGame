@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P8 · Rider contact and articulation
+
+H28 resolves transient glove entry and reduces cuff stretch. The deployable game remains at 07-O. Three runs are required on this new candidate. Remote base 1b1df7fbbfeae770fbce6746344f2351fd6fd222. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P7 · Rider contact and articulation
 
 H26 reduced peak skinned penetration to 6.362 mm with 30 moving digit joints and six recovery returns. This is an isolated reconstruction only. Remote base 7578910c1582745677f7420c3bea5f4aff96131d. [Details](qa/phase-07/RIDER.md).

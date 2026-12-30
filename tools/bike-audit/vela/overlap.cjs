@@ -59,6 +59,7 @@ function evaluate(pose){
   box.makeEmpty()
   for(const [i,v] of world.entries())box.expandByPoint(local[i].copy(v).applyMatrix4(inv))
   const near=region=>1000*region.reduce((min,i)=>distance(tree,local[i],min),Infinity)
+  if(part.name==='Body_Paint'||part.name==='Body_Metal'||part.name==='Body_Trim')for(const {k,palm,digits} of ids)row[k+'Tank']=Math.min(row[k+'Tank']??Infinity,near([...palm,...digits]))
   if(part.name==='Body_Seat')row.seatMm=near(groups.Pelvis)
   if(part.name==='Steer_Trim')for(const {k,palm,digits} of ids)row[k+'GloveTrimMm']=near([...palm,...digits])
   if(!box.intersectsBox(tree.bounds))continue
