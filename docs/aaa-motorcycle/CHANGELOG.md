@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-O4 · S07 Vela · 30 December 2026
+
+Public TEST e6d2f8a serves the exact Lance asset. Ride, studio, Android TEST CI and independent recovery passed. Production unchanged. Physical devices unavailable. Base e6d2f8ae993468a89d7aae9f3d8264200ba462cb. Complete and record three local regression cycles on the same release.
+
 ## 07-O3 · S07 Vela · 30 December 2026
 
 Lance staged successfully. Confirm release and full regression before reporting. Preserve 07-N findings. Base fdbd82dcf480b90381689a29d4a23b6112d58928. Verify public TEST, production isolation, Android CI and three complete local cycles.

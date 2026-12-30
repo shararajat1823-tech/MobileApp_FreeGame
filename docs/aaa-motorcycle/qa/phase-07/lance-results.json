@@ -1,0 +1,51 @@
+{
+  "release": "e6d2f8ae993468a89d7aae9f3d8264200ba462cb",
+  "start": "aac49552f86dc5cf991d4823c422d9f9ed77defd",
+  "selected": "A / Lance",
+  "sourceSHA256": "f8f463b9b09940268c2dfcae58bb76430d0c2168e9eb2250121eab8e7f1b3270",
+  "assetSHA256": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52",
+  "bytes": 1146222,
+  "triangles": 94230,
+  "batches": 30,
+  "unchangedBatches": 24,
+  "build": "Blender 4.3.2. Initial export followed by three identical fresh-process repeats.",
+  "publicTest": {
+    "url": "https://gameweplay.com/test/#velocity-x",
+    "status": 200,
+    "worker": "test-e6d2f8ae993468a89d7aae9f3d8264200ba462cb-7be03b7",
+    "rootSHA256": "251466a13104e5f5529cc1558065b75521b9eff5cf0b20a50cc9ab578f733741",
+    "cacheKey": "vx-vela.js?v=3dd5ddbf0565",
+    "recovery": "independent Git checkout passed",
+    "testSite": 52809101298,
+    "pages": 52809129009,
+    "android": 52809101312,
+    "androidSteps": {
+      "Build debug APK": "success",
+      "Check the APK is signed with the GameWePlay key": "success",
+      "Run unit tests": "success",
+      "Publish APK to latest-debug release": "skipped",
+      "Publish APK to test-debug release": "success"
+    },
+    "production": "7be03b749a71b583e05019fb57f2e7beb0f2406a",
+    "productionRootSHA256": "3711e5e6562e31d392b692b72f3b24379079bdb854e433ac62178098e69985a7"
+  },
+  "environment": "Windows desktop Chrome, Playwright touch emulation, Gradle file layout with offline bridge stub. No physical phone verification.",
+  "count": "R01–R09 per local cycle with identical playable code. R10 once externally. Preflight and repeats are not extra cases. Historical Phase 02 and 07-N remain open.",
+  "reexports": [
+    "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52",
+    "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52",
+    "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52"
+  ],
+  "evidenceSHA256": {
+    "tests/preflight-ride.log": "ac69d09f3a2fbc1ddd31db497221ad9404f36e5fc7cda9eaec45afa5558da423",
+    "tests/preflight-studio.log": "ec4762c855073d525dfefa15126b4451fb40817a671ae0207b95fc9d4228a49e",
+    "public.log": "6f24aed459431191f3f76c2036f84b46ae237dda4e2a226a2fbdddada39ce85f",
+    "studio.log": "56c9adfd24ff9041e6ef859be9405ba76cfd42ad03c7424a9b3430e8a1fe0ec5",
+    "studio/lance-bike.png": "186262a4e7446fce33fd67f5569ffdbc73821059cc5ae30f5db4d2c97bab508a",
+    "studio/front.png": "95d06d20f0783b4cce7a5fe45f315f3ec9c519736cddb52eb773b6d04d306bd4",
+    "public/race.png": "a57784091a9828aac718b34953a3de5f8e00b0b0f5b7d48d8d0c444f830a7f12",
+    "public/quay-ride.png": "74d23bad2e758f58b4863a096c8fea6670b54709e38cdf15b99071d94e0914f1"
+  },
+  "cycles": [],
+  "consecutiveLocal": 0
+}

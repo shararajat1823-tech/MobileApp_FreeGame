@@ -1,6 +1,6 @@
 # GameWePlay motorcycle project memory
 
-**S07 Vela · 07-O3 · Lance TEST preview.** Lance staged successfully. Confirm release and full regression before reporting. Preserve 07-N findings. [Design and checks](qa/phase-07/LANCE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Verify public TEST, production isolation, Android CI and three complete local cycles.
+**S07 Vela · 07-O4 · Lance TEST preview.** Public TEST e6d2f8a serves the exact Lance asset. Ride, studio, Android TEST CI and independent recovery passed. Production unchanged. Physical devices unavailable. [Design and checks](qa/phase-07/LANCE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Complete and record three local regression cycles on the same release.
 
 **Open checkpoint 02-R · NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. [Closure](qa/phase-02/CLOSURE.md)
 
