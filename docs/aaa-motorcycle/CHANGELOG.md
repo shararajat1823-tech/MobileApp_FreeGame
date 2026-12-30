@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P20 · Rider and Lance integration
+
+Lance is playable on TEST at 7a9e7a0. Twelve of sixteen groups passed. P4, R08 and R09 failed, R01 remains blocked. No phase acceptance. Remote base 8fdc0c8363c8b4e859d88380e179b481a0b89bd7. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P19 · Rider and Lance integration
 
 Verified the deployed Lance TEST preview and Android CI at 7a9e7a05b224b0f4b99fb70000ee5a0e002b5228. No production change. Acceptance remains open. Remote base 7a9e7a05b224b0f4b99fb70000ee5a0e002b5228. [Details](qa/phase-07/RIDER.md).

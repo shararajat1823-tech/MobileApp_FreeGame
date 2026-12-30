@@ -1,0 +1,18 @@
+{
+ "samples": 794,
+ "seconds": 13.21599793434143,
+ "meanCaptureHz": 60.078701884237695,
+ "maxDisplayedKmh": 175,
+ "sha256": "93b75d3b76b25c85fe059cfec94c93718114c0dc12e0d83735f52e1fa01d074a",
+ "headless": "159.0.8154.113",
+ "assets": {
+  "https://gameweplay.com/test/": "9097cdbcdcb654b598507a7544b71226f58bfe32770f2fcbf085679a61155792",
+  "https://gameweplay.com/test/vx-vela.js?v=3dd5ddbf0565": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52"
+ },
+ "earlierAttempt": "First public recording had 60 frames across 12.55 seconds under parallel load. Timestamps were out of order so encoding was rejected.",
+ "isolatedRoom": [
+  "Velocity X four-player room, readiness, input relay, reconnect, drop, finish, rematch and host exit passed",
+  "Velocity X four-player room, readiness, input relay, reconnect, drop, finish, rematch and host exit passed",
+  "Velocity X four-player room, readiness, input relay, reconnect, drop, finish, rematch and host exit passed"
+ ]
+}
