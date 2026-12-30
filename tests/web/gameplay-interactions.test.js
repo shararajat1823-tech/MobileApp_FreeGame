@@ -30,6 +30,20 @@ const server=http.createServer((req,res)=>{
     await page.locator('#tiles .grid').waitFor()
    }
    await seedTiles([1024,1024])
+   // Check the rendered cascade, not just the earlier 2048 CSS declaration.
+   // A later shared theme previously turned this board brown on the published site.
+   const theme=await page.locator('#tiles').evaluate(el=>{
+    const style=s=>getComputedStyle(s?el.querySelector(s):el)
+    return {background:style().backgroundImage,ink:style().color,well:style('.well').backgroundColor,slot:style('.slot').backgroundColor,primary:style('footer .primary').backgroundImage,primaryInk:style('footer .primary').color,next:style('.next-goal').backgroundImage}
+   })
+   assert.match(theme.background,/rgb\(248, 251, 255\)/,'light-blue game background')
+   assert.equal(theme.ink,'rgb(25, 43, 84)','navy game typography')
+   assert.equal(theme.well,'rgb(201, 221, 244)','light-blue board frame')
+   assert.equal(theme.slot,'rgb(188, 211, 236)','light-blue empty tile')
+   assert.match(theme.primary,/rgb\(25, 47, 87\)/,'navy New Game button')
+   assert.equal(theme.primaryInk,'rgb(255, 255, 255)','readable New Game label')
+   assert.match(theme.next,/rgb\(247, 239, 255\)/,'lavender next goal')
+   console.log('2048 computed theme verified (background, board, empty cells, action and next goal)')
    assert.equal(await page.locator('#tiles .crown').isVisible(),false)
    assert.equal(await page.locator('#tiles .current-goal strong').textContent(),'2,048')
    await page.locator('#tiles').press('ArrowLeft')
