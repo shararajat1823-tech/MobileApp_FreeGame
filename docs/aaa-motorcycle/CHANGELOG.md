@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-O2 · S07 Vela · 30 December 2026
+
+Blender exported Lance in 30 batches. 24 match the previous asset exactly, including all moving groups. No website change yet. Base f727e27da406e0797c7df4e532d13a464146a96a. Stage the updated model, check browser launch, inspect the front, then publish to TEST only.
+
 ## 07-O1 · S07 Vela · 30 December 2026
 
 Owner chose A / Lance for GitHub test and TEST only. Carry 07-N open defects and blocked phone checks. Base aac49552f86dc5cf991d4823c422d9f9ed77defd. Export the verified Lance source and validate the staged preview.
