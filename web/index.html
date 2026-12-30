@@ -471,7 +471,8 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #tiles header button{width:40px;min-height:40px;padding:0}
 #tiles svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
 #tiles .scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-#tiles .scores>div{min-width:0;background:linear-gradient(#fbfdff,#e9f2fc);border:1px solid #fff;border-radius:12px;padding:7px 2px;position:relative;box-shadow:0 2px 8px #355e9b12}
+#tiles .scores>:is(div,button){min-width:0;background:linear-gradient(#fbfdff,#e9f2fc);border:1px solid #fff;border-radius:12px;padding:7px 2px;position:relative;box-shadow:0 2px 8px #355e9b12}
+#tiles .scores>button{display:block;min-height:0;gap:0;font:inherit;box-shadow:0 2px 8px #355e9b12}
 #tiles .scores .current-goal{background:linear-gradient(#eaf4ff,#d0e4fc)}
 #tiles .scores .next-goal{background:linear-gradient(#f7efff,#e9dffb);color:#53468c}
 #tiles small{display:block;color:inherit;font:650 clamp(9px,2.8vw,12px)/1.2 system-ui;white-space:nowrap;margin:0}
@@ -508,6 +509,38 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #tiles footer button{font-size:12px;padding:0 4px}
 }
 @media(prefers-reduced-motion:reduce){#tiles *,#tiles *:before,#tiles *:after{animation:none!important;transition:none!important}}
+
+#tiles dialog.progress-screen{position:fixed;inset:0;margin:auto;width:min(100%,480px);max-width:100%;height:100%;max-height:100%;padding:0;border:0;border-radius:0;background:linear-gradient(155deg,#f8fbff,#e4effc);box-shadow:none;text-align:left;overflow:hidden}
+#tiles .progress-screen[open]{display:flex;flex-direction:column}
+#tiles .progress-header{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:64px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid #d6e3f4;flex:none}
+#tiles .progress-header button{width:44px;min-height:44px;margin:0;padding:0;flex:none}
+#tiles .progress-header h2{font:800 clamp(20px,5.8vw,27px)/1.15 system-ui;letter-spacing:-.035em;margin:0}
+#tiles .progress-body{overflow:auto;overscroll-behavior:contain;padding:16px 15px calc(20px + env(safe-area-inset-bottom));flex:1;min-height:0;touch-action:pan-y}
+#tiles .progress-body *{touch-action:pan-y}
+#tiles .progress-summary{font:600 13px/1.4 system-ui;margin:0 0 16px;color:#435776}
+#tiles .progress-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+#tiles .progress-row{display:grid;grid-template-columns:32px minmax(0,1fr);gap:9px;align-items:stretch;position:relative;min-height:58px}
+#tiles .progress-row:not(:last-child):after{content:'';position:absolute;left:15px;top:50%;height:calc(100% + 9px);width:2px;background:#c7d7e9;z-index:0}
+#tiles .progress-row[data-status=completed]:after{background:#86b3df}
+#tiles .progress-marker{display:grid;place-items:center;align-self:center;width:30px;height:30px;border-radius:50%;background:#e1e9f4;color:#61718b;position:relative;z-index:1}
+#tiles .progress-marker svg{width:17px;height:17px}
+#tiles .progress-row[data-status=completed] .progress-marker{background:#4381c6;color:white}
+#tiles .progress-row[data-status=current] .progress-marker{background:#2865b1;color:white}
+#tiles .progress-row[data-status=next] .progress-marker{background:#e5daf9;color:#60469a}
+#tiles .progress-card{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #fff;border-radius:14px;padding:9px 12px;background:#f8fbff;box-shadow:0 2px 6px #355e9b0e}
+#tiles .progress-row[data-status=completed] .progress-card{background:#edf5ff}
+#tiles .progress-row[data-status=current] .progress-card{background:#dcecff;border-color:#6397d4}
+#tiles .progress-row[data-status=next] .progress-card{background:#f0e7fc;border-color:#e1d4f7}
+#tiles .progress-row[data-status=locked] .progress-card{background:#eef2f7;color:#66758b}
+#tiles .progress-number{font:800 clamp(17px,5vw,23px)/1.1 system-ui;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tiles .progress-status{font:650 12px/1.25 system-ui;text-align:right;color:#435776;flex:none}
+#tiles .progress-row[data-status=completed] .progress-status{color:#235e96}
+#tiles .progress-row[data-status=current] .progress-status{color:#174d91}
+#tiles .progress-row[data-status=next] .progress-status{color:#60469a}
+#tiles .progress-reward{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:10px;margin-top:3px;color:#435776}
+#tiles .progress-reward svg{width:14px;height:12px;fill:var(--crown-fill);stroke:var(--crown-edge);stroke-width:1.2}
+#tiles .progress-end{text-align:center;padding:24px 0 4px;color:#435776;font:600 13px/1.5 system-ui}
+#tiles .progress-end b{display:block;color:#2865b1;font-size:25px;line-height:1.1;margin-bottom:5px}
 /* Snake 3D */
 #snake{
  --f:"Avenir Next",system-ui,sans-serif;--jade:#0a553b;--line:#c9e4d4;
@@ -4768,6 +4801,15 @@ function gwp2048Hint(cells){
  }
  return best?.d??null;
 }
+function gwp2048Progress(cells){
+ const m=gwp2048Milestone(cells),end=Math.max(15,Math.log2(m.next)+2);
+ return Array.from({length:end-7},(_,i)=>{
+  const value=2**(i+8);
+  const status=value<=m.highest?'completed':value===m.current?'current':value===m.next?'next':value<m.current?'milestone':'locked';
+  const crown=value>=2048?gwp2048Milestone([value]).crown:null;
+  return {value,status,crown};
+ });
+}
 function merge(){
  const key='miniplay.2048.v1'
  const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'
@@ -4776,8 +4818,8 @@ function merge(){
   <header><span class="gwp-back-slot" aria-hidden="true"></span><h1>2048</h1><div class="head-actions">
    <button class="sound"></button><button class="options" aria-label="Game options">${icon('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2')}</button></div></header>
   <div class="scores">
-   <div class="current-goal"><small class="goal-name"><span class="crown" hidden></span>Current Goal</small><strong></strong></div>
-   <div class="next-goal"><small>Next Goal</small><strong></strong></div>
+   <button type="button" class="current-goal" aria-haspopup="dialog"><small class="goal-name"><span class="crown" hidden></span>Current Goal</small><strong></strong></button>
+   <button type="button" class="next-goal" aria-haspopup="dialog"><small>Next Goal</small><strong></strong></button>
    <div class="score"><small>Score</small><strong aria-live="polite"></strong></div>
    <div class="best"><small>Best</small><strong></strong></div>
   </div>
@@ -4809,6 +4851,8 @@ function merge(){
  function showGoal(celebrate=false){
   const m=gwp2048Milestone(cells)
   goalLabel.textContent=fmt(m.current);nextLabel.textContent=fmt(m.next)
+  find('.current-goal').setAttribute('aria-label','Current Goal '+fmt(m.current)+', Goals & Progress')
+  find('.next-goal').setAttribute('aria-label','Next Goal '+fmt(m.next)+', Goals & Progress')
   crown.hidden=!m.crown;crown.dataset.tier=m.crown||''
   if(m.crown){
    const [fill,edge]=metals[Math.min(m.rank-1,metals.length-1)]
@@ -4912,6 +4956,39 @@ function merge(){
   if(!prev)return
   closeNote();clearHint();cells=prev.cells;score=prev.score;prev=null;save();draw()
  }
+ function openProgress(){
+  if(dialog.open&&kind!=='milestone'&&kind!=='options')return
+  closeNote()
+  if(dialog.open)dialog.close()
+  clearHint();kind='progress';dialog.className='progress-screen'
+  dialog.innerHTML='<div class="progress-header"><button type="button" aria-label="Back to board">'+icon('M15 5l-7 7 7 7')+'</button><h2 id="tile-title">Goals &amp; Progress</h2></div><div class="progress-body"><p class="progress-summary"></p><ol class="progress-list"></ol><div class="progress-end"><b aria-hidden="true">∞</b>Keep merging. Your next goal doubles as you progress.</div></div>'
+  const m=gwp2048Milestone(cells)
+  dialog.querySelector('.progress-summary').textContent='This game · Highest tile '+fmt(m.highest)+(m.crown?' · '+m.crown+' Crown':'')
+  const list=dialog.querySelector('.progress-list')
+  const labels={completed:'Completed',current:'Current Goal',next:'Next Goal',locked:'Locked',milestone:'Not reached'}
+  const marks={completed:'M5 12l4 4L19 6',current:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',next:'M5 6l6 6-6 6M13 6l6 6-6 6',locked:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',milestone:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10'}
+  gwp2048Progress(cells).forEach(r=>{
+   const row=document.createElement('li');row.className='progress-row';row.dataset.status=r.status;row.dataset.goal=r.value
+   row.innerHTML='<span class="progress-marker" aria-hidden="true">'+icon(marks[r.status])+'</span><div class="progress-card"><span class="progress-number"></span><span class="progress-status"></span></div>'
+   row.querySelector('.progress-number').textContent=fmt(r.value)
+   const status=row.querySelector('.progress-status');status.textContent=labels[r.status]
+   if(r.status==='current')row.setAttribute('aria-current','step')
+   if(r.crown&&r.status==='completed'){
+    const reward=document.createElement('span');reward.className='progress-reward'
+    const [fill,edge]=metals[Math.min(Math.log2(r.value)-11,metals.length-1)]
+    reward.style.setProperty('--crown-fill',fill);reward.style.setProperty('--crown-edge',edge)
+    reward.innerHTML=crownSVG;reward.append(document.createTextNode(r.crown+' Crown'));status.append(reward)
+   }
+   list.append(row)
+  })
+  function back(){dialog.close();kind='';root.focus({preventScroll:true})}
+  dialog.querySelector('.progress-header button').onclick=back
+  dialog.oncancel=e=>{e.preventDefault();back()}
+  dialog.showModal()
+  dialog.querySelector('.progress-body').scrollTop=0
+  const active=list.querySelector('[aria-current]')
+  if(active&&active.offsetTop>dialog.querySelector('.progress-body').clientHeight*.75)active.scrollIntoView({block:'center'})
+ }
  function promptGame(type,m=null){
   closeNote();kind=type
   const won=type==='milestone',restart=type==='restart',options=type==='options'
@@ -4929,6 +5006,7 @@ function merge(){
    btn(dialog,vibration?'Vibration: On':'Vibration: Off',()=>{
     vibration=!vibration;save();dialog.querySelector('button').textContent=vibration?'Vibration: On':'Vibration: Off'
    })
+   btn(dialog,'Goals & Progress',openProgress)
    btn(dialog,'Close',()=>{dialog.close();kind='';root.focus({preventScroll:true})}).className='primary'
   }else{
    if(!restart&&!reported){reported=true;save();appResult({score,won:gwp2048Milestone(cells).rank>0})}
@@ -4973,6 +5051,7 @@ function merge(){
  undo.onclick=restore
  find('footer .primary').onclick=()=>promptGame('restart')
  find('.options').onclick=()=>promptGame('options')
+ find('.current-goal').onclick=find('.next-goal').onclick=openProgress
  hint.onclick=()=>{
   closeNote();clearHint();const d=gwp2048Hint(cells);if(d===null)return
   const arrows=['↑','→','↓','←'],names=['up','right','down','left']

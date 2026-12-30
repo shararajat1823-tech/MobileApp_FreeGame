@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const source=fs.readFileSync(path.join(__dirname,'../../web/index.html'),'utf8');
 const start=source.indexOf('function gwp2048Move('),end=source.indexOf('function merge(){',start);
 assert(start>=0&&end>start);
-const {move,milestone,hint}=vm.runInNewContext(source.slice(start,end)+'\n({move:gwp2048Move,milestone:gwp2048Milestone,hint:gwp2048Hint})');
+const {move,milestone,hint,progress}=vm.runInNewContext(source.slice(start,end)+'\n({move:gwp2048Move,milestone:gwp2048Milestone,hint:gwp2048Hint,progress:gwp2048Progress})');
 const pad=a=>[...a,...Array(16-a.length).fill(0)];
 const array=a=>Array.from(a);
 test('merge once per tile in all four directions',()=>{
@@ -36,4 +36,15 @@ test('1024 direction/board combinations conserve tiles and points',()=>{
    assert.equal(p.merged.reduce((a,j)=>a+p.next[j],0),p.points);
   }
  }
+});
+
+test('progress matches real board, milestones, current, next and locked goals',()=>{
+ const rows=progress(pad([2048]));
+ assert.deepEqual(Array.from(rows.slice(0,4),r=>r.status),['completed','completed','completed','completed']);
+ assert.equal(rows[3].crown,'Bronze');assert.equal(rows[4].value,4096);assert.equal(rows[4].status,'current');
+ assert.equal(rows[5].status,'next');assert.equal(rows[6].status,'locked');
+ const start=progress(pad([2]));assert.equal(start[0].status,'milestone');assert.equal(start[3].status,'current');
+ const higher=progress(pad([131072]));assert.equal(higher.find(r=>r.status==='current').value,262144);
+ assert.equal(higher.find(r=>r.status==='next').value,524288);assert(higher.some(r=>r.value===131072&&r.crown==='Legendary'&&r.status==='completed'));
+ const undone=progress(pad([1024]));assert.equal(undone.find(r=>r.value===2048).status,'current');
 });
