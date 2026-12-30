@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P3 · Rider contact and articulation
+
+All 30 local digit rotations exercised. Riding palm p95 under 6.50 mm on each side. Remount transition and strain failed review. Remote base a6789a9663f2897ce2feade446c8e951af8ae3a3. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P2 · Rider contact and articulation
 
 Ground solver replay reduced the worst penetration from 256.015 mm to 3.538 mm. Grip, visual and regression gates remain open. Remote base 84031f79a4d4dbea571356e027181ada5a13c6ef. [Details](qa/phase-07/RIDER.md).

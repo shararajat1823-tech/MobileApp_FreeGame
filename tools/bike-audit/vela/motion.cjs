@@ -5,6 +5,9 @@ const {open,write,out}=require('./session.cjs')
 const load=n=>require('../diagnostics/'+n+'.cjs')
 const fixtures=require('../../../docs/aaa-motorcycle/qa/phase-00/runs.json').impacts
 const mode=process.argv[3],film=mode==='film'||mode==='pilot'
+// Optional 07-P observations. Default retains the 07-N static baseline assertion.
+const moving=process.argv.includes('--articulated')
+const contact=moving||process.argv.includes('--contact')
 function adapt(fn,edits){
  let code=fn.toString()
  for(const [a,b] of edits){assert.equal(code.split(a).length,2,a);code=code.replace(a,b)}
@@ -98,6 +101,10 @@ async function measure(){
   write('model.json',model)
   await page.evaluate(replay+'('+JSON.stringify({fixtures,observe:true})+')')
   await page.evaluate(instruments)
+  if(contact){
+   await page.evaluate(ids=>{window.digitIds=ids},model.digits)
+   await page.evaluate(require('./contact.cjs'))
+  }
   const logs={}
   for(const [name,size] of Object.entries(names)){
    await page.evaluate(n=>trial.seed(n),name)
@@ -113,7 +120,8 @@ async function measure(){
     const values=await page.evaluate(({count,record})=>{
      const batch=[]
      while(count--){
-      const {row}=trial.advance(1)[0]
+      const {row,pose}=trial.advance(1)[0]
+      if(window.measureGloves)Object.assign(row,measureGloves(),{angles:pose.filter((v,i)=>window.digitIds.includes(i)).map(v=>v[7])})
       Object.assign(row,read())
       const inspect=record&&(row.tick===1||row.tick%48===0||row.transition||row.tick===148)
       batch.push({row,frame:inspect?snap():null})
@@ -131,7 +139,8 @@ async function measure(){
    fs.writeFileSync(path.join(out,name+'.json'),JSON.stringify(rows))
    if(snapshots.length)fs.writeFileSync(path.join(out,name+'-poses.json'),JSON.stringify(snapshots))
    if(fixture)load('recovery')(rows,fixture)
-   assert(rows.every(x=>x.digitMaxRad<1e-5&&x.socketErrorMm<.001))
+   if(moving)assert(rows.every(x=>x.angles.length===30&&x.angles.every(Number.isFinite)&&x.socketErrorMm<.001))
+   else assert(rows.every(x=>x.digitMaxRad<1e-5&&x.socketErrorMm<.001))
    logs[name]=rows
    console.log(name,rows.length,'ticks',Math.max(...rows.map(x=>x.gear)),'max gear',rows.filter(x=>x.flame).length,'lit')
   }
@@ -142,6 +151,16 @@ async function measure(){
   assert(on.some(x=>x.flame)&&!on.at(-1).flame&&on[79].speedMps>logs['boost-off'][79].speedMps)
   assert(logs.drive.some(r=>r.flame&&Math.abs(r.leanRad)>.1))
   assert(logs.shift.some(x=>x.gear>1)&&logs.shift.some(x=>x.brake))
+  if(contact){
+   const all=Object.values(logs).flat()
+   assert.equal(all.length,8570)
+   const ranges=model.digits.map((bone,i)=>{
+    const values=all.map(r=>r.angles[i])
+    return {name:model.hierarchy[bone].name,min:Math.min(...values),max:Math.max(...values)}
+   })
+   write('digits.json',ranges)
+   if(moving)assert(ranges.every(v=>v.max-v.min>.001),'each local joint must articulate')
+  }
   write('sizes.json',Object.fromEntries(Object.entries(logs).map(([k,r])=>[k,r.length])))
  }finally{await finish()}
 }
