@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-H · Phase 02 verification
+
+Rechecked 02-G independently, mapped all 30 digit joints and eight road peaks, and separated contact warnings from certified measurements. No product closure. Parent 9545a6422abe2a049a380aaf5516437b4043e548. Finish the mandatory acceptance matrix and report both verdicts for owner review. [QA](qa/phase-02/CLOSURE.md).
+
 ## 2026-12-30 · 02-G · Phase 02 verification
 
 Fixed A-01 and A-02. Reproduced all eight paired traces and 50 archived hashes. Local tools passed. File navigation blocked by Chromium policy. Parent 2c7aa00b83b6c4f8ab08cee54ea9b55085ec3eb6. Complete the defect assignments and separate diagnostic and product verdicts. [QA](qa/phase-02/CLOSURE.md).

@@ -1,5 +1,7 @@
 # Moto Apex · Phase 02 defect instrumentation
 
+> **Review update · 30 December 2026.** The [closure review](CLOSURE.md) supersedes the 02-E false-pass and tool-availability results. See [open assignments](../../KNOWN_DEFECTS.md). The delivery matrix below records the original assessment.
+
 Phase: 02
 Checkpoint: 02-E
 State: Diagnostics implemented and exercised. Open failures and coverage gaps remain. Owner acceptance pending.

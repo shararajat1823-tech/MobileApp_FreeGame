@@ -1,5 +1,122 @@
 # Defects and open verification
 
+## 02-H · Traceability matrix · 30 December 2026
+
+All B, C and D records below remain **OPEN**. Affected build for 02 measurements is the unchanged [01-E receipt tree](https://github.com/shararajat1823-tech/MobileApp_FreeGame/tree/1ac4aa46c2d2913a8547087a9f650c120febb917). [02-G](qa/phase-02/CLOSURE.md) retested the diagnostics, with no game fix, workaround or game retest SHA. Historical hardware figures retain their original environments. No individual developer assigned. Severity is review triage. Critical blocks use or release, High threatens a quality gate, Medium requires correction or evidence. Phase numbers refer to the [registered V3 missions](super-master-v3/README.md). First number is the primary owner, others supply prerequisites or verification. These assignments confer no authorization.
+
+**Evidence keys** · [S, tick summary](qa/phase-02/summary.json) · [K, mechanics](qa/phase-02/mechanics.json) · [J, model](qa/phase-02/model.json) · [R, reproduction inputs and exact trace paths](qa/phase-02/PROBES.md) · [M, measurements](qa/phase-02/MEASUREMENTS.md) · [E, timing and media](qa/phase-02/EVIDENCE.md) · [P, earlier comparison](qa/phase-01/REPORT.md) · [T, technical audit](qa/TECHNICAL_00.md) · [L, licenses](ASSET_LICENSE_MANIFEST.md) · [Q, closure tests](qa/phase-02/CLOSURE.md). Code lines refer to [web/index.html](../../web/index.html) at the affected build. Numerical targets retain the [permanent standards](super-master-v3/standards/TECHNICAL_STANDARDS.md) and their proposed status. Any visible clipping, collapse, skating or snap fails visual review regardless of numeric margins.
+
+### A · Diagnostic implementation failures only
+
+| ID / severity | Actual and cause | Target | Evidence | Owner | Correction | Mandatory regression | Review status |
+|---|---|---|---|---|---|---|---|
+| A-01 High | Two malformed/inconsistent rotations passed because bindDeltaRad was trusted | Reject both, detect real local changes | Q, 02-F and 02-G | 02 | Validate raw and normalized rotations, rederive bind and time excursion | Bad norm, sign, non-bind static, real motion, all 54 × 7,786 poses | Corrected and retested 9545a64 |
+| A-02 High | 0→1→0→2→3→4 passed global deduplication | No regression, all seeded actors and ≥120 consecutive final riding samples | Q, 02-F and 02-G | 02 | Check adjacent phases, stages and uninterrupted tail | Reverse, interrupt and truncate either actor, repeat six seeds | Corrected and retested 9545a64 |
+
+### B · Existing game defects and measured warning signals
+
+Road records are signed-surface failures expressed as positive depth in mm. All require **≤10 mm peak and no visible clipping**. Test R-road means replay all eight R fixtures at 120 Hz, both sides, full skinned player surface, ray cross-check, peak/p95, duration above flag, worst vertex and normal/quarter-speed inspection. Limb-node constraints do not enclose the skin (15637–15760). This is a verified coverage limit. The exact contribution of rig, animation and physics to each peak is unisolated.
+
+| ID / severity | Fixture, side, peak, tick / vertex | Cause evidence | Source | Phase | Corrective action | Mandatory regression | Status |
+|---|---|---|---|---|---|---|---|
+| M-01-L High | impact-left L calf 253.94, 148 / 8798 | Node limit during sliding | S, M | 54, 53 | Fit contact volumes to posed calf and correct slide contact | R-road + repeat crashes | FAIL |
+| M-01-R High | impact-right R calf 256.01, 148 / 9087 | Same limit, mirrored peak | S, M | 54, 53 | Constrain right leg independently | R-road + right-side settle | FAIL |
+| M-01-D High | drive R toe 44.57, 371 / 1663 | Riding pose, cause unisolated | S, M | 27, 38–40 | Fit boot and peg through lean | R-road + tuck and lean sweep | FAIL |
+| M-01-S High | sharp R toe 64.31, 94 / 9667 | Reversal without crash, cause unisolated | S, M | 41, 27, 38–40, 50 | Preserve boot clearance through both reversals and assist | R-road + 1,440 handling cases | FAIL |
+| M-01-WR High | wall-right L toe 188.55, 144 / 1025 | Ground recovery, timed handoff, attribution pending | S, M | 55, 27 | Match rising support to terrain | R-road + orientations and slopes | FAIL |
+| M-01-WL High | wall-left R toe 190.70, 144 / 9681 | Ground recovery, attribution pending | S, M | 55, 27 | Fit opposite rising support | R-road + orientations and slopes | FAIL |
+| M-01-RE High | rear R foot 139.62, 167 / 9525 | Ground recovery, attribution pending | S, M | 55, 53 | Match foot to floor through handoff | R-road + rear impact get-up | FAIL |
+| M-01-LA High | lateral L toe 180.39, 191 / 1025 | Ground recovery, attribution pending | S, M | 55, 53 | Preserve toe clearance while rising | R-road + lateral get-up | FAIL |
+
+#### M-02 · Each static digit
+
+Each row uses the actual zero-based J bone index and name. Measurement is maximum local angle from first sample, radians, over 7,786 ticks. Evidence S.joints[index], J.hierarchy[index], Q and ticks/*.bones.csv. The riding solver (12042–12062) targets the hands with no digit actuation there. Zero temporal change is verified. The table makes no claim that each joint must move in every pose. Target for each joint is anatomically appropriate grip and event-specific control motion without fusion or hyperextension. 0.0001 rad is the detector floor only. Repair each listed channel using fitted flexion axes and grip poses (21), chain mapping (24), IK (27) and synchronized event gestures (42). Regression G checks each local quaternion through neutral, grasp, tuck, corner, brake/clutch, throttle and lift, both sides, with surface contact and independent normal/quarter-speed review at 45 and 57.
+
+| ID | Index · joint | Actual rad | Severity | Owner | Action and regression | Status |
+|---|---|---:|---|---|---|---|
+| M-02-J12 | 12 · `Bip001_L_Finger0_011` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J13 | 13 · `Bip001_L_Finger01_012` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J14 | 14 · `Bip001_L_Finger02_013` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J15 | 15 · `Bip001_L_Finger4_014` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J16 | 16 · `Bip001_L_Finger41_015` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J17 | 17 · `Bip001_L_Finger42_016` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J18 | 18 · `Bip001_L_Finger1_017` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J19 | 19 · `Bip001_L_Finger11_018` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J20 | 20 · `Bip001_L_Finger12_019` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J21 | 21 · `Bip001_L_Finger3_020` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J22 | 22 · `Bip001_L_Finger31_021` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J23 | 23 · `Bip001_L_Finger32_022` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J24 | 24 · `Bip001_L_Finger2_023` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J25 | 25 · `Bip001_L_Finger21_024` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J26 | 26 · `Bip001_L_Finger22_025` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J31 | 31 · `Bip001_R_Finger0_030` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J32 | 32 · `Bip001_R_Finger01_031` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J33 | 33 · `Bip001_R_Finger02_032` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J34 | 34 · `Bip001_R_Finger4_033` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J35 | 35 · `Bip001_R_Finger41_034` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J36 | 36 · `Bip001_R_Finger42_035` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J37 | 37 · `Bip001_R_Finger3_036` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J38 | 38 · `Bip001_R_Finger31_037` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J39 | 39 · `Bip001_R_Finger32_038` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J40 | 40 · `Bip001_R_Finger2_039` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J41 | 41 · `Bip001_R_Finger21_040` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J42 | 42 · `Bip001_R_Finger22_041` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J43 | 43 · `Bip001_R_Finger1_042` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J44 | 44 · `Bip001_R_Finger11_043` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+| M-02-J45 | 45 · `Bip001_R_Finger12_044` | 0 | High | 21, 24, 27, 42 | Articulate and retest G | FAIL |
+
+#### B · Remaining failures and warning signals
+
+Screening flags identify cases for inspection. Only a supported measurement may receive a physical contact or visual verdict. The following locations use the evidence keys above.
+
+| ID / severity | Actual | Target | Verified cause or limitation | Evidence | Owner phases | Required action | Mandatory regression | Status |
+|---|---|---|---|---|---|---|---|---|
+| M-02-X High | 114/237 scans positive, drive 10/10, sharp 7/7, lateral peak 1,112 edge hits | No unwanted penetration, deliberate contact documented | Skin edges cross rigid triangles. Intent, depth and causal pose unverified | K, M, Q | 27, 16, 33, 52–58 | Label allowed patches, fit clearance and collision filters | Replay all 237 and intermediate poses, classify both directions against vetted geometry, review mount and separation | FAIL screening |
+| M-02-H High | Hand L/R drive p95 32.19/29.48 mm to IK, 23.62/21.18 to inferred grip sites, wrist <0.001 | Palm anchor p95 ≤10 mm, surface p95 ≤20, fingers close | Fixed wrist targets and no digit motion in riding solver. Palm centre absent | S.drive, K.drive, P | 27, 12, 21, 42, 57 | Author grip and control markers, fit hand and elbow reach | Record anchor and actual contact separately during braking, full lock, lift and regrip | FAIL grip, offsets flagged |
+| M-02-B High | Boot L/R p95 65.91/51.07 mm to IK, 67.49/70.35 to inferred alloy, ankle <0.001 | Boot anchor p95 ≤10 mm, surface p95 ≤20, no slip | Ankle solves to fixed target. No identified peg patch | S.drive, K.drive, P | 27, 12, 23, 42 | Fit sole to labelled peg and animate shift/brake | Both boots through launch, shifts, corners and rejoin, record signed patch gaps | Flagged |
+| M-02-P High | Hip p95 115.42 mm to nominal seat, pelvis skin 57.79 to inferred hide | Intended seat patch p95 ≤20 mm during support | Hip centre is offset from cover, load unknown | S.drive, K.drive | 27, 33, 58 | Define seat support and bounded pelvis target | Separate seated, tucked, lifted and remount contact intervals | Flagged |
+| M-02-S High | 55 of 73 possible support intervals over 20 mm, maxima 81.79–120.84 mm per crash fixture | ≤20 mm per true planted interval, no skating | Heel/toe transfer or real slip unresolved, no load labels | M, Q, S.driftMm | 31, 27, 32, 55–57 | Add contact events, terrain-aware locks and root-motion matching | Repeat all six, both feet, slopes and interrupted turns, score one physical support at a time | Flagged |
+| M-02-D High | Tuck 3,030/32,998 edges over 30%, impact-left peak 3,842. No imported corrective morphs | Natural volume and folds, no collapse or spikes | Change measured, specific skinning versus pose cause unisolated | P, J, S.strainedEdges | 25, 19, 22, 26, 28 | Audit loops, twists and weights, add justified correctives | Sweep elbow, knee, wrist, ankle, tuck and lean, compare same edges and independent footage | Flagged |
+| M-02-JUMP High | L foot 2.893956 rad in one tick at impact-left 120 | No visible snapping or impossible joint angles | Abrupt rotation measured, ownership cause unknown | S.maxJointStepRad, M, ticks/impact-left.json | 53, 44, 52, 55 | Align pose and angular handoffs, enforce joint limits | Inspect ticks 119–121 and mirrored impacts, check all joint speeds and continuity | Flagged |
+| M-01-T High | Six resumes, timed rise 1.08 + 0.26 × hardness seconds, scripted stride, lift and mount thresholds | Contact-led supported recovery through safe rejoin | 15894–15934 uses timers after a motion-dependent settle | M, Q, code | 55, 29, 54, 56–58 | Match rest pose and require support, grip, weight transfer, ignition and safe gap | Full sequence both sides, interrupted, blocked path and repeated crash for player and AI | FAIL natural transition requirement |
+| M-02-C Medium | Rider small during front separation, 11.74 m peak pivot separation. Projected size threshold unspecified | Keep rider and bike readable throughout | Framing observed. Distance alone does not establish cause | P frame 44, E, K | 69, 52 | Track both actors without hiding impacts | Inspect all views at normal and quarter speed and phone aspect ratios | FAIL |
+| V-01-F High | Drive yaw −0.0277 to 0.0380 rad, relative fork rotation 0, no independent handlebar or swingarm | Mechanically consistent steering and travel | Grouped mesh transforms 11891–11949, 14236–14267 | K.drive, M | 16, 11–12, 48–49 | Split linkages, author pivots and bind steering/load | Full-lock, braking and bump sweep with pivot, grip and wheel alignment | FAIL |
+| V-01-D High | Chain rotation channel absent while rear wheel spins 327.47 rad | Visible drivetrain synchronized with wheel | No independent chain transform | K, M | 13, 16, 46 | Separate sprockets and chain path | Sweep gear, speed and suspension travel, verify ratios | FAIL |
+| V-01-W High | Drive front gap +0.18 to +25.73 mm, rear −14.33 to +7.87, scalar load 0.04–0.97 | No floating wheels or double travel, calibrated contact | Lowest tread vertex only, pressure not measured | K.drive, M | 48, 10–11, 47 | Fit rolling radius and suspension travel to contact patch | Bumps, acceleration, braking and turn on measured road, inspect forces | Flagged |
+| V-01-U High | 245,754 / 69,799 bike triangles, UV attributes 27.2% / 12.6%, ten 512² images each | Valid textured UVs, selective 4K/2K and measured 1K–2K mobile tiers, no forced counts | Existing UV and map inventory, deliberate untextured areas unclassified | J, P, T | 14, 15–17 | Audit visible coverage, bake PBR sets and author LODs | Matched studio/race, seams, silhouettes, residency, disposal and device budgets | FAIL visual detail |
+| V-01-R Medium | Shared 21,039-triangle rider, three 1024² images, 54 bones | Convincing anatomy, suit detail and distinct cleared variants after gates | Shared runtime template, source quality unverified | J, P, T | 28, 18–26, 78 | Obtain cleared editable source, validate deformation and LODs before variants | Profile, close-up and matched grid motion with independent review | FAIL variation |
+| V-01-E Medium | Repeated skyline, foliage and panels, 1536² road maps, proxy race shadow | Distinct coherent hero circuit, grounded shadows and materials | Reused scenery and analytic shadow path 12967–14200 | P, T | 62, 60–65 | Vary landmarks and surface detail, fit shadow tiers | Matched chase, corner, wet and dry lighting views with temporal checks | FAIL |
+| QA-01-S High | Low software GL desktop/touch-layout 1.002/1.437 callbacks/s, p95 1716.5/2016.6 ms, p99 2733.2/2283.2 ms. Both 60 s progress assertions failed | Complete progress check. Target p95 ≤16.67 ms capable or ≤33.33 lower tier, p99 ≤1.5× budget | CPU renderer, original 60 s runs contended, exact bottleneck unisolated | E, [desktop](qa/phase-02/profile-desktop.json), [touch](qa/phase-02/profile-touch.json) | 06, 03, 05, 78 | Isolate costs, compare effects and tune measured bottlenecks | Repeat same CPU control separately from approved GPU matrix and verify race progress | FAIL on this host |
+| QA-01-U High | Earlier GT 610 p95 50.1 ms, race Ultra spot 2956×1663. M5 film-off 3600/3600 samples at 3840×2160 | Capable desktop native 3840×2160 with target timings and disclosed effects | Different hosts and effects, no causal delta | P, qa/phase-00/ultra.json | 05, 06, 78 | Verify all render targets, presets and dynamic-resolution behavior | Matched M5 and independent GPU, film on/off, record p95/p99 | FAIL for measured shortfall |
+
+### C · Environmental and evidence blockers
+
+Physical matrix test H means owner-selected devices, actual drawing buffers and effects, three cold launches, three warm 60 s runs, ≥10 min stress, temperatures, battery, CPU/GPU where supported, heap, loads and teardown. Use the budgets in QA-01-S. Include browser and installed host where available.
+
+| ID / severity | Actual and blocking cause | Target | Evidence | Owner phases | Required action | Mandatory regression | Status |
+|---|---|---|---|---|---|---|---|
+| QA-01-F High | Managed Chromium rejects file URL before script, no installed WebView | Real offline launch, working bridge and durable saves | Q, [contract](qa/phase-02/contract.json) | 02 evidence, 79 platform | Use authorized file-capable host and physical TEST app | Cold offline file, route, race, one result/exit, force-stop and relaunch with save | BLOCKED file, UNTESTED native |
+| QA-01-A High | Zero physical Android trials, no handset | 60/30 FPS by approved tier and stable thermal behavior | E, P | 78, 06, 79 | Provide current and lower-tier Android | H with installed and browser controls, lifecycle and audio | UNTESTED |
+| QA-01-I High | Zero physical iOS trials, phones absent, host undecided | Same budgets on supported iPhones | E, 00-R1 | 78, 06, 79 | Select capable and older supported iPhones, evaluate iOS separately | H on Safari and any approved host, safe areas and interruptions | UNTESTED |
+| QA-01-G High | Zero valid isolated GPU queries, no independent hardware in 02 | Disclose and isolate physical GPU timing and full-effect cost | E, both profiles | 06, 05, 78 | Provide timer-capable hardware and fixed effects | H, M5 and independent GPU, reject disjoint samples | BLOCKED |
+| QA-01-P Medium | No physical gamepad run in 02, previous simulated pad only | Real simultaneous controls, disconnect and resume | P, Q | 73, 79 | Attach supported controller | Steering with boost/brake, hot unplug and remapping | UNTESTED |
+| QA-01-Z High | Owner ZIP unavailable in current checkout. 609 historical digests, 50 reproduced | Durable authorized evidence with all digests | Q, E, dated receipt | 02, 79 | Confirm retained owner copy or approved archive location | Extract read-only copy, check ZIP SHA and 609 entries, decode both clips | BLOCKED fresh full check |
+| L-01-A Critical | Runtime credits exist, complete editable-source, modification and redistribution evidence absent | Cleared sources and explicit rights for every use | L, P | 04, 07, 18, 79 | Establish provenance and proof for source, Git, embedding, attribution and distribution | Per-asset rights, version and hash review across all targets | BLOCKED for new use |
+| L-01-M Critical | No approved motion library or performer grants established | Verified motion, likeness and retarget rights | L, P | 29, 04, 79 | Secure authorized provenance before intake | Audit each clip and allowed transformations and platforms | BLOCKED |
+| L-01-B High | Blender 4.3.2 present here, earlier missing-tool report historical. No cleared production sources or validated export chain | Repeatable approved metre-scale glTF transfer | Q, L, 00-R1 | 04, 07, 19 | Pin approved exporter and document axes, rig and transforms once authorized | Twice export a cleared sample, compare geometry, pivots, hashes and actual loader | BLOCKED production readiness |
+
+### D · Future requirements without a current certification
+
+| ID / severity | Actual and reason | Target | Evidence | Owner phases | Required action | Mandatory regression | Status |
+|---|---|---|---|---|---|---|---|
+| D-CON High | Zero authored anatomical patch, pressure and support classifications in traces | Anchor p95 ≤10 mm, contact p95 ≤20 mm, plant drift ≤20 mm, no visible slip | M, S, K | 27, 12, 16, 31, 57 | Define allowed patches, support events and force evidence | Ground-truth contact, intentional versus forbidden crossings, seated, mount and lift | BLOCKED on markers |
+| D-COL High | Six seeds and 237 selected scans only, no calibrated impulses or exhaustive pose coverage | Meaningful collision classification, filters and momentum continuity | M, K | 51, 52–54, 58 | Calibrate dynamics and test broader orientations | CCD, repeat impacts, both actors, interrupt/rejoin, compare momentum and support | UNTESTED |
+| D-ART High | No independent anatomy, deformation, grip or crash sign-off | Independent approval at V and M | E, Q | 28, 17, 45, 58 | Arrange independent art and animation review after corrections | Matched studio, closeups, both actors and speeds through uninterrupted motion | UNTESTED |
+| D-STRESS High | Single short profiles, no repeated full-effect 4K or thermal campaign | Complete H, film on/off, true target sizes, sustained budgets | E, P | 06, 05, 78–79 | Establish controlled runs and collect missing counters | H with fixed inputs and randomized ordering | UNTESTED |
+| D-PLAT Critical | No end-to-end platform or store verdict | Preserve identifiers, signing, offline updates, accessibility, privacy and lifecycle | P, 00-R1, Q | 79, 73, 80 | Qualify supported packages and document residual risks before release | Installed update, memory pressure, background/audio, real transport, safe areas, rollback | UNTESTED |
+
+Gate V (17, 28, 45), M (58), R (77) and P (78–80) remain in force. No expansion, procurement, asset import, engine migration or release authority follows from this matrix.
+
 ## 2026-12-30 · 02-G · Diagnostic recheck
 
 A-01 (invalid rotations) and A-02 (regressing transitions) reproduced, corrected and retested in the [QA-only changes](qa/phase-02/CLOSURE.md). Installed local lint and type checks now pass. File navigation remains blocked. All product findings remain open.
