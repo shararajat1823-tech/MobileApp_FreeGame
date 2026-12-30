@@ -37,3 +37,25 @@ Copy-Item -LiteralPath "$old/evidence/05volume.json" -Destination "$rev/evidence
 ```
 
 Stop on a nonzero exit. The checks in review.py require the actual reviewed deliverables and hashes. A regenerated set needs its own visual review and immutable inventory. The older report and ledger are retained for the original rounded model only.
+
+## 07-H · Delivery and verification
+
+The [source results and archive fingerprints](option-05.json) are for revision 06. The original 07-E report describes the rounded model. GitHub TEST holds development code and evidence only. No generated asset is served by the game or included in an APK.
+
+### Review files
+
+Extract the archive before opening Review.html. Five matched camera pairs compare 07-E with Option 05. Use the range control to move the divider. Option05.png places three real camera views in the arrangement of the owner's design study. The side-angle camera is at (2.54, −4.55, 1.24) m aimed at (0.731, 0, 0.572) m with a 69 mm lens. The two detail renders isolate the new folded face and tail lamps. No promotional imagery or external motorcycle model included.
+
+- Editable S07-Vela.blend and previous Vela-05.blend. All body sections are modelled surfaces with separate aero and tail collections. The two swept light guides, raised tail with three rear bars, dark screen, two carbon splitters and simulated weave are authored in Blender. The emissive material is for studio review. The lamps do not have runtime behavior.
+- Native 3840 × 2160 hero assembled from overlapping Cycles camera regions, 13 more stills at 960 × 540 plus a separate oblique view. H.264 at 768 × 432, 24 fps, 120 frames and five seconds per revolution. The archive includes the complete source frames and earlier proof history.
+- Geometry has 1,563 components, 20 named reference objects and 20 distinct local materials. Base 109,116 vertices, 89,141 polygons, 212,952 triangles. Evaluated 460,990 vertices, 448,154 polygons, 916,700 triangles. Reduction from 07-E follows replacement of the rounded details, lamp sweeps and multi-element wings. No runtime budget inferred.
+- Wheelbase 1,445.000 mm, rake 24°, trail 99.9997 mm, saddle 829.653 mm and both pegs 386.000 mm. Envelope 2,076.000 × 754.734 × 1,158.662 mm. The screen increased overall height by about 4.67 mm over 07-E. Ground clearance remains 141.634 mm. No steering or suspension range changes.
+- A second verification opened both files and compared each protected base mesh's vertex coordinates, polygon loop indices and face lengths. All 1,509 matched. See evidence/compare.py and evidence/coordinates.json. This test supplements G13. No changes to the neutral poses of 20 references. Both measured headlights and all three rear bars were visible as first surface hits from the respective ends.
+- No flagged contact at any of 182 front or 12 rear sampled poses. Preserved the 5 mm expanded tyre envelope and checked the full intended 30° disc increments. Continuous motion, pitch under load, cable flex and dynamic lamp wiring are unverified.
+- The 25 unique checks G01–G21 and V01–V04 passed in three complete consecutive repetitions following the final change. Each repetition reopened the saved model, measured geometry, ran sample sweeps, checked decoder frames and verified the same visual inspection against the exact media. See the failures and fixes above, evidence/history and evidence/attempts.md. Retests do not increase the case count.
+
+### Limits and next action
+
+The real screen has more curvature and the rear recess more depth than the reference illustration to accommodate the internal parts. Studio reflections depend on camera and lamp angle. Secondary crops can show the floor horizon. Small edges can soften in the low-resolution movie. Cable ends, chain engagement, small hardware, production maps and rigging remain separate. Review these actual renders with the owner and determine approved binary storage. No distribution clearance inferred.
+
+The global gate is unchanged from [02-R](../phase-02/CLOSURE.md). Both browser suites had three successful pairs then. Of 1,507 units, 1,503 executed, 1,501 passed, two failed, one blocked and three untested. No complete project passes. SAVE-01, byte reproduction, missing archive and installed Android checks remain open. No new gameplay regressions executed in this offline work. Keep 03–06 deferred and stop before 08. No production action.

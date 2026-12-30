@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-H · S07 Vela · 30 December 2026
+
+[Option 05 results](qa/phase-07/option-05.json) · Revision 06. Rebuilt the pointed face and tail, resolved steering contact, verified 1,509 protected meshes and 20 reference transforms. Three consecutive 25/25 source passes with one fixed-media inspection. Verified local ZIP with editable source, 4K render, gallery and MP4. Remote binary storage and owner acceptance pending. No gameplay regression rerun. Base ebbf3d891f6d03e8c05ab3bb9ae4029673e673eb. Review revision 06 with the owner and confirm approved binary storage. Preserve 02-R. Stop before 08.
+
 ## 07-G · S07 Vela · 30 December 2026
 
 [Option 05](qa/phase-07/OPTION-05.md) revision 06 rebuilt both ends, screen, front lights, splitter and triple rear light. Resolved steering contact with the fork and brake controls through fairing changes. Saved geometry passed the 21 geometric checks, 1,509 protected records and 20 references matched. Images, verification and package pending. Preserve revision 05. Base 423063006c732e23a56a5c0440e27f24bad7ec3f. Complete and inspect the new renders, repeat all 25 checks three times, verify and package.

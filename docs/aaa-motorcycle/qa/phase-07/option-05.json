@@ -1,0 +1,611 @@
+{
+  "source": "ebbf3d891f6d03e8c05ab3bb9ae4029673e673eb",
+  "branch": "test",
+  "asset": "S07 Vela 06 / Option 05",
+  "date": "2026-12-30",
+  "units": "mm except degrees or noted",
+  "style": {
+    "browLeadMM": 315.40143489837646,
+    "lightRiseMM": [
+      123.0095624923706,
+      123.00950288772583
+    ],
+    "tipXMM": -299.9969720840454,
+    "tipHeightMM": 1043.6108112335205,
+    "tipWidthMM": 34.62588088287943,
+    "mirrorErrorMM": [
+      0.00011920928955078125,
+      0.0,
+      0.00011920928955078125
+    ],
+    "barRatios": [
+      5.807198828619218,
+      9.65324353110268,
+      5.807198828619218
+    ],
+    "visible": {
+      "Light guide": "Light guide",
+      "Light guide.001": "Light guide.001",
+      "Tail blade lamp": "Tail blade lamp",
+      "Tail blade lamp.001": "Tail blade lamp.001",
+      "Tail blade lamp.002": "Tail blade lamp.002"
+    },
+    "emission": true
+  },
+  "protected": {
+    "parts": 1509,
+    "anchors": 20,
+    "changes": [],
+    "drift": []
+  },
+  "coordinates": {
+    "checked": 1509,
+    "baseline": "43f532f8d59a165df1f2ebffbe2c59a2544e8567d5acf17c1cddc5090952b7a1",
+    "revised": "43f532f8d59a165df1f2ebffbe2c59a2544e8567d5acf17c1cddc5090952b7a1",
+    "changed": [],
+    "scope": "Protected base mesh coordinate arrays, polygon loop vertex indices and sizes, little-endian. Modifiers and shading excluded."
+  },
+  "gallery": [
+    {
+      "width": 390,
+      "missing": [],
+      "errors": [],
+      "movie": [
+        768,
+        432,
+        5
+      ],
+      "angles": 5,
+      "controls": "PASS"
+    },
+    {
+      "width": 1250,
+      "missing": [],
+      "errors": [],
+      "movie": [
+        768,
+        432,
+        5
+      ],
+      "angles": 5,
+      "controls": "PASS"
+    }
+  ],
+  "checks": {
+    "G01": {
+      "status": "PASS",
+      "detail": [
+        0.00011920928955078125,
+        -5.551115123125783e-14
+      ]
+    },
+    "G02": {
+      "status": "PASS",
+      "detail": 1445.0002312660217
+    },
+    "G03": {
+      "status": "PASS",
+      "detail": [
+        301.9999861717224,
+        328.99999618530273
+      ]
+    },
+    "G04": {
+      "status": "PASS",
+      "detail": [
+        119.99999731779099,
+        200.00000298023224
+      ]
+    },
+    "G05": {
+      "status": "PASS",
+      "detail": [
+        24.000000601119353,
+        23.999994838665934,
+        23.999995036128556
+      ]
+    },
+    "G06": {
+      "status": "PASS",
+      "detail": [
+        99.99972581863403,
+        31.480218578332497
+      ]
+    },
+    "G07": {
+      "status": "PASS",
+      "detail": 829.6530246734619
+    },
+    "G08": {
+      "status": "PASS",
+      "detail": [
+        386.00027561187744,
+        386.00027561187744
+      ]
+    },
+    "G09": {
+      "status": "PASS",
+      "detail": [
+        141.6342407464981,
+        "Belly blade"
+      ]
+    },
+    "G10": {
+      "status": "PASS",
+      "detail": [
+        2076.000213623047,
+        754.7337412834167,
+        1158.6620807647705
+      ]
+    },
+    "G11": {
+      "status": "PASS",
+      "detail": [
+        [
+          [
+            635.000079870224,
+            -301.9999712705612,
+            43.000102043151855
+          ],
+          [
+            635.000079870224,
+            301.9999861717224,
+            43.000102043151855
+          ]
+        ],
+        4.23192977883069e-06
+      ]
+    },
+    "G12": {
+      "status": "PASS",
+      "detail": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "G13": {
+      "status": "PASS",
+      "detail": [
+        0.00023617124476904076,
+        true
+      ]
+    },
+    "G14": {
+      "status": "PASS",
+      "detail": [
+        182,
+        [
+          61.741,
+          -18,
+          65,
+          "Winglet.001"
+        ]
+      ]
+    },
+    "G15": {
+      "status": "PASS",
+      "detail": [
+        12,
+        [
+          8.2798,
+          0,
+          0,
+          "Link.014"
+        ]
+      ]
+    },
+    "G16": {
+      "status": "PASS",
+      "detail": {
+        "grip_L": 0.0,
+        "grip_R": 1.4901161193847656e-05,
+        "brake": 0.3181922771036625,
+        "lever_L": 0.31821462884545326,
+        "lever_R": 0.3181922771036625,
+        "peg_L": 0.0,
+        "peg_R": 0.0,
+        "lift_L": 0.18796034902334213,
+        "lift_R": 0.18796034902334213,
+        "dash": 2.755743684247136,
+        "seat": 0.3469586663413793,
+        "exhaust_0": 1.1737768221720528e-06,
+        "camera": 2.8003782039569153e-05
+      }
+    },
+    "G17": {
+      "status": "PASS",
+      "detail": []
+    },
+    "G18": {
+      "status": "PASS",
+      "detail": [
+        [],
+        []
+      ]
+    },
+    "G19": {
+      "status": "PASS",
+      "detail": []
+    },
+    "G20": {
+      "status": "PASS",
+      "detail": [
+        1563,
+        [
+          109116,
+          89141,
+          212952,
+          460990,
+          448154,
+          916700
+        ],
+        true
+      ]
+    },
+    "G21": {
+      "status": "PASS",
+      "detail": [
+        [
+          "Hero",
+          0.9549262757960234
+        ],
+        [
+          "Aft",
+          0.9290543591817361
+        ],
+        [
+          "T0",
+          0.9042962296487163
+        ],
+        [
+          "T1",
+          0.9037905033987241
+        ],
+        [
+          "T119",
+          0.9037904647652567
+        ],
+        [
+          "T2",
+          0.90227664398734
+        ]
+      ]
+    },
+    "V01": {
+      "status": "PASS",
+      "evidence": "review.json, same inspected render hashes"
+    },
+    "V02": {
+      "status": "PASS",
+      "frames": 120,
+      "fps": 24.0,
+      "decodeMAE": {
+        "1": 0.006546647287905216,
+        "31": 0.009318891912698746,
+        "61": 0.006685914937406778,
+        "91": 0.008147225715219975,
+        "120": 0.007055464666336775
+      }
+    },
+    "V03": {
+      "status": "PASS",
+      "evidence": "review.json and rerun sampled contacts"
+    },
+    "V04": {
+      "status": "PASS",
+      "filesChecked": 202
+    }
+  },
+  "consecutivePasses": 3,
+  "runs": [
+    {
+      "id": "pass1",
+      "unique": 25,
+      "executed": 25,
+      "passed": 25,
+      "failed": 0,
+      "blocked": 0,
+      "untested": 0,
+      "measurement": "bb56153681df4c47255f5c2c801c9a6fce14da0f434e8d763f1d629b55e785f5",
+      "verdict": "165015c15eec9f479c2f88a106cf00f0cd91186645f7b4a4a6bac1b531207753",
+      "framesMAE": {
+        "1": 0.006546647287905216,
+        "31": 0.009318891912698746,
+        "61": 0.006685914937406778,
+        "91": 0.008147225715219975,
+        "120": 0.007055464666336775
+      }
+    },
+    {
+      "id": "pass2",
+      "unique": 25,
+      "executed": 25,
+      "passed": 25,
+      "failed": 0,
+      "blocked": 0,
+      "untested": 0,
+      "measurement": "bb56153681df4c47255f5c2c801c9a6fce14da0f434e8d763f1d629b55e785f5",
+      "verdict": "165015c15eec9f479c2f88a106cf00f0cd91186645f7b4a4a6bac1b531207753",
+      "framesMAE": {
+        "1": 0.006546647287905216,
+        "31": 0.009318891912698746,
+        "61": 0.006685914937406778,
+        "91": 0.008147225715219975,
+        "120": 0.007055464666336775
+      }
+    },
+    {
+      "id": "pass3",
+      "unique": 25,
+      "executed": 25,
+      "passed": 25,
+      "failed": 0,
+      "blocked": 0,
+      "untested": 0,
+      "measurement": "bb56153681df4c47255f5c2c801c9a6fce14da0f434e8d763f1d629b55e785f5",
+      "verdict": "165015c15eec9f479c2f88a106cf00f0cd91186645f7b4a4a6bac1b531207753",
+      "framesMAE": {
+        "1": 0.006546647287905216,
+        "31": 0.009318891912698746,
+        "61": 0.006685914937406778,
+        "91": 0.008147225715219975,
+        "120": 0.007055464666336775
+      }
+    }
+  ],
+  "contactSamples": {
+    "front": {
+      "contacts": {},
+      "comparisons": 870,
+      "samples": 182
+    },
+    "bars": {
+      "contacts": {},
+      "comparisons": 325,
+      "samples": 13
+    },
+    "rear": {
+      "contacts": {},
+      "comparisons": 100,
+      "samples": 12
+    },
+    "rotors": {
+      "contacts": {},
+      "comparisons": 129,
+      "samples": 26
+    },
+    "port": {
+      "contacts": {},
+      "comparisons": 1,
+      "samples": 1
+    },
+    "dash": {
+      "contacts": {},
+      "comparisons": 5,
+      "samples": 1
+    }
+  },
+  "front": {
+    "candidateMeshes": 126,
+    "unproved": 0,
+    "examples": []
+  },
+  "rear": {
+    "candidateMeshes": 337,
+    "unproved": 0,
+    "examples": []
+  },
+  "observations": [
+    "Full silhouette retained in five orthographic views and both three-quarter cameras. Studio comparison uses unchanged lights and lenses between Baseline and Matched. This revision has a central V, raked white guides, an angular cowl, one continuous raised tail and three vertical red bars. The clean gap around each new splitter and the rear lens are visible in the detail views. Side differences include the drive, exhaust and local recess.",
+    "Cockpit shows a clear display outline with a blank housing. The outer screen is more convex and the underside thicker than in the illustration. The right-side pipe meets its heat socket without breaking the paint. The matte and wire passes show the tank shoulder, blade contours and main transitions.",
+    "Secondary crops show the ground horizon. Thin edges remain susceptible to low-sample softness in the movie. Visible hose ends, chain meshing, small hardware, rotor perforation detail and finish need production detailing. No obvious panel loss or major clipping seen in reviewed frames."
+  ],
+  "limitations": "Sampled moving groups passed the enumerated triangle checks in audit.py. Static joined sockets, plate laminations, fork bearings and other mechanical interfaces overlap intentionally. No open mesh boundaries intended. Control cable flex, chain pitch under load, spring deformation and continuous solid clearance are unverified.",
+  "inspection": "Codex inspection of revision 06. Owner acceptance pending. Repeats verify the identical images, not new human reviews.",
+  "originalFailures": [
+    "Proof 1 windscreen and rear bezel transitions",
+    "A2 steering interference",
+    "A3 residual brake cylinder to recess contact",
+    "A4 sweep clear, reshaped tips in A5",
+    "A5 vertex-only tail section estimate corrected to include edge cuts. Unchanged geometry then rechecked in 06volume.json.",
+    "See evidence/attempts.md and history in the archive. No retry counted as a pass."
+  ],
+  "objectCount": 1563,
+  "anchors": 20,
+  "materials": 20,
+  "artifactStorage": "Local delivery only. Approved remote binary storage pending.",
+  "archive": {
+    "name": "S07-Vela-Option05-r06.zip",
+    "files": 211,
+    "bytes": 85043353,
+    "sha256": "318ffa85ccb40979e4b0c6a8ff4b4a4364aa123b4f3cfecffc34bd63dd4ed6e9"
+  },
+  "selectedFiles": {
+    "Angles/Option05.png": {
+      "bytes": 638164,
+      "sha256": "0427b02efdf78cfcb63e155eb1e4897969203f8688d3f98ff17db80b9adc427e"
+    },
+    "Baseline/Aft.png": {
+      "bytes": 630570,
+      "sha256": "0bb4bf19223353cfd5487d57571c2596672104682d0561e8f0754c2129352503"
+    },
+    "Baseline/Front.png": {
+      "bytes": 487837,
+      "sha256": "7f064b8aaa8e7d12538c9a92af091cb998cddf589c5bafed7c7437c85af1982d"
+    },
+    "Baseline/Hero.png": {
+      "bytes": 647533,
+      "sha256": "9a9c737ee32d7f0f2dfb97c5fcc62c0892fc12d1aee4213e75771cb8fa0925f9"
+    },
+    "Baseline/Rear.png": {
+      "bytes": 483668,
+      "sha256": "f135836b08e86c80c0f483a5895b6a9b094ec2d8dc89499dd5849c41ca9845f5"
+    },
+    "Baseline/Right.png": {
+      "bytes": 628839,
+      "sha256": "2d6bffae175994a4db6bd3c609c881668741878524b88eb20dea536b9a872e5d"
+    },
+    "Dimensions.png": {
+      "bytes": 178874,
+      "sha256": "2dc89e01130350bfdc3119ea73cc7aae990ae1544b2a56e728f170457cd59f4d"
+    },
+    "Matched/Aft.png": {
+      "bytes": 627281,
+      "sha256": "ed5e8dba025f077b9c5fcfb194d99f515cc54b8899a695567cfaf27e86c49dab"
+    },
+    "Matched/Front.png": {
+      "bytes": 485092,
+      "sha256": "1199265ef96b00ddc506a5d63be0efaaa6f46982b66daabbc3a2e03bed873bac"
+    },
+    "Matched/Hero.png": {
+      "bytes": 641424,
+      "sha256": "4dee8b866e4f60a5c90bfd3ce3f2c0b7ae0cf3ceec6787f30775ecfb3cdce63a"
+    },
+    "Matched/Rear.png": {
+      "bytes": 482353,
+      "sha256": "0cd61420bdf43ec58394fbd6a22ba41e01e177ed4d3db5376c4dacf72728c4c4"
+    },
+    "Matched/Right.png": {
+      "bytes": 625419,
+      "sha256": "2e35dc121c6c7eb9a538cd2325e2c0960b3ac2f5dd6938e081d6707eecfc3694"
+    },
+    "Option05.png": {
+      "bytes": 759390,
+      "sha256": "832694c0a983bfe773a72bd712b67a15d154015645d5a73410c2159972ab3310"
+    },
+    "Review.html": {
+      "bytes": 10427,
+      "sha256": "58fb4ed78c02ff23912d950775cccb260724ac583a4f9095bb0ba8a2de1233e9"
+    },
+    "S07-Vela.blend": {
+      "bytes": 1718557,
+      "sha256": "dcdc9e314e55cbb18a27590f9ab72b5a88d65efbb6b39e319448f2ad53d6fa39"
+    },
+    "Vela-05.blend": {
+      "bytes": 1829271,
+      "sha256": "f120c6fcabaae7494892744bb22067d8f4bf0bbf3b6c6155f3908c0a7ccdda82"
+    },
+    "Vela-360.mp4": {
+      "bytes": 1048179,
+      "sha256": "cffb3c2a58a6fe21a642a2a7a23b218a87ce47c1c535107e55d7615b0448d028"
+    },
+    "evidence/attempts.md": {
+      "bytes": 2473,
+      "sha256": "52bbced6d03cd61082ee21a678daff4799eed35f7b1a0e81c86fde3050214962"
+    },
+    "evidence/compare.py": {
+      "bytes": 1897,
+      "sha256": "4561d51cde63aa6aace8397d8d0e491b6e8f2668328c1965027a3fd375d924b7"
+    },
+    "evidence/content.sha256": {
+      "bytes": 17548,
+      "sha256": "e2786e6ba515a5ce2e8fc6bacdd9417b235b5bbb28bb45e2af694ebb01bf4b9e"
+    },
+    "evidence/coordinates.json": {
+      "bytes": 330,
+      "sha256": "c10b934b4a19c7a9b406696a093b379fec53d91db5cfa533ddd9b9d6e852cfbe"
+    },
+    "evidence/gallery.json": {
+      "bytes": 316,
+      "sha256": "95d55ab98f8c11fbc3ce4062cc0814799f385521eb79c01d91bf6b651e8be9e5"
+    },
+    "evidence/measurements.csv": {
+      "bytes": 2721,
+      "sha256": "445b983413396d93a2934e1ad45df92b39d12c00d4711844bd7ea1d063e60836"
+    },
+    "evidence/review.json": {
+      "bytes": 4590,
+      "sha256": "26af4fef89f08452fb52e476438c5f169a12baa4e4bbcf548d74bacc3670f31b"
+    },
+    "source/assemble.py": {
+      "bytes": 764,
+      "sha256": "4a0a56afbc5e8340731f60f33997121beb09013d9a3343b5e4aa21111d211b85"
+    },
+    "source/audit.py": {
+      "bytes": 18579,
+      "sha256": "90ac3dddbe9b320d365acbaa9e7e85dd2075d26c3bd1041ef4dc20ad111bb655"
+    },
+    "source/review.py": {
+      "bytes": 4362,
+      "sha256": "7d2a956d73367cdcad20d3b5e04233e7d481c247d77e406ec9bdeb017ed7cf0d"
+    },
+    "source/sheet.py": {
+      "bytes": 4394,
+      "sha256": "6594f2c0e6a3134f49762e0fad4567936498544b5aa267e0e45da7524398514e"
+    },
+    "source/shoot.py": {
+      "bytes": 5055,
+      "sha256": "74dd942b75ca047bf0b33ffb3cf47a899939ff7cae5d8fc9ac349bb40cd580bc"
+    },
+    "source/vela.py": {
+      "bytes": 40662,
+      "sha256": "32edd1f32c988ecb64e5e183eafcd79ded3ac8aa80ca1fb9f2382c4f5d605b8b"
+    },
+    "stills/Aft.png": {
+      "bytes": 625942,
+      "sha256": "db89bd2934b79f4d5fcc5cb6a493ae65be9a606100373d29c75d64abca9a4ad7"
+    },
+    "stills/Brake.png": {
+      "bytes": 645060,
+      "sha256": "d3137b01af0c514367369deb53bbe0923839e140c1910ec5aeec60887004378c"
+    },
+    "stills/Clay.png": {
+      "bytes": 529626,
+      "sha256": "ae0f9316343e8a61f8a7e31347706c9331b32932635209faa0ec84d3eb5d53f2"
+    },
+    "stills/Cockpit.png": {
+      "bytes": 624375,
+      "sha256": "797ff66ee82a3a67dfce557213186a3947d64df55344644ae638fb22fc6f1f9a"
+    },
+    "stills/Drive.png": {
+      "bytes": 659038,
+      "sha256": "012e0d7c2b8613e294846e4067a977ae381340e7265e48558a71c69e5ce18806"
+    },
+    "stills/Face.png": {
+      "bytes": 535995,
+      "sha256": "3a6eaa21969596c6e5a1341ea83b5368714fed5e6844400df4cd4ba1cceba377"
+    },
+    "stills/Front.png": {
+      "bytes": 484579,
+      "sha256": "a974aa998ca0a53df96dcbb1e5ec563fc3602ec4f0a6bf87344fd79048fb1d9d"
+    },
+    "stills/Hero.png": {
+      "bytes": 6875800,
+      "sha256": "251a13925c107428561dc164386358b66971eb8f891e7594fb72762775849a05"
+    },
+    "stills/Left.png": {
+      "bytes": 631830,
+      "sha256": "f95407f145900ed6f254c669e83707bb237bdfea80e04111d8fff69bcc7d016f"
+    },
+    "stills/Rear.png": {
+      "bytes": 482353,
+      "sha256": "0cd61420bdf43ec58394fbd6a22ba41e01e177ed4d3db5376c4dacf72728c4c4"
+    },
+    "stills/Right.png": {
+      "bytes": 624293,
+      "sha256": "56a7b20efb7ae195f3836e1701867e90636769d421ebe0043029696b6a2d38c8"
+    },
+    "stills/Tail.png": {
+      "bytes": 516570,
+      "sha256": "a1c5f3b9325e40430afc88d54c71edcf13dd8b9f126b73b32fd228538b2a4cc6"
+    },
+    "stills/Top.png": {
+      "bytes": 497082,
+      "sha256": "7ccb9ebab870b5db82e7872feab904878bbefed58432315b8fd1b4e96f5e4852"
+    },
+    "stills/Wire.png": {
+      "bytes": 613453,
+      "sha256": "94a8f170899a8e16f542983be8c721ce355186311e30220c4b018613e1131d48"
+    },
+    "inventory.csv": {
+      "bytes": 23756,
+      "sha256": "7ff0a3762a08ae69777fa3a6e7fa9babbf90d053d73d60a64db5f421c32de26f"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 18258,
+      "sha256": "54ee5773bfe75c51416c9cc18af0e0863787c30d39df7c727b4be28a8c74a322"
+    }
+  }
+}

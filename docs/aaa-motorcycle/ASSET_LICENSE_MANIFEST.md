@@ -37,3 +37,7 @@ Owner-authorized offline source checkpoint on test. [Rebuild code](../../tools/b
 - Local S07-Vela-Phase-07.zip · 77629812 bytes · SHA-256 b728aef6772193e8be6855d0b284c0e9a7d9762c9349a96f5adea0b8420a704e
 - S07-Vela.blend · 1,829,271 bytes · SHA-256 f120c6fcabaae7494892744bb22067d8f4bf0bbf3b6c6155f3908c0a7ccdda82
 - The review package includes a size and digest inventory. Keep in owner-approved storage. No remote binary retention claimed. No distribution or phase approval.
+
+### VELA-01 · Option 05 · revision 06 · 30 December 2026
+
+Owner-selected reference (SHA-256 eb44f69c4192b951460ad9fed0b995c358deb595f54521b39850e8b048d61887). Original Blender surfaces, light guides and procedural composite weave by Codex for GameWePlay. No reference image bundled or imported. Same source-only permission and rights limits as 07-E. [Geometry and tests](qa/phase-07/OPTION-05.md) · [Hashes](qa/phase-07/option-05.json). Local S07-Vela.blend · 1,718,557 bytes · SHA-256 dcdc9e314e55cbb18a27590f9ab72b5a88d65efbb6b39e319448f2ad53d6fa39. Local S07-Vela-Option05-r06.zip · 85043353 bytes · SHA-256 318ffa85ccb40979e4b0c6a8ff4b4a4364aa123b4f3cfecffc34bd63dd4ed6e9. Binary storage pending. No runtime export, production license, LOD, game acceptance or deployment.

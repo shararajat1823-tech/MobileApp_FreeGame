@@ -1,11 +1,11 @@
 # Live checkpoint
 
 Phase: 07
-Checkpoint: 07-G
-State: Revised Option 05 model saved, geometry preflight passed
-Last confirmed remote SHA: 423063006c732e23a56a5c0440e27f24bad7ec3f
-Next action: Complete and inspect the new renders, repeat all 25 checks three times, verify and package.
+Checkpoint: 07-H
+State: Option 05 source tested, owner review pending, phase NOT ACCEPTED
+Last confirmed remote SHA: ebbf3d891f6d03e8c05ab3bb9ae4029673e673eb
+Next action: Review revision 06 with the owner and confirm approved binary storage. Preserve 02-R. Stop before 08.
 
-**S07 Vela · 07-G · offline source only.** [Option 05](qa/phase-07/OPTION-05.md) revision 06 rebuilt both ends, screen, front lights, splitter and triple rear light. Resolved steering contact with the fork and brake controls through fairing changes. Saved geometry passed the 21 geometric checks, 1,509 protected records and 20 references matched. Images, verification and package pending. Preserve revision 05. [Design and checks](qa/phase-07/OPTION-05.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or deployment.
+**S07 Vela · 07-H · offline source only.** [Option 05 results](qa/phase-07/option-05.json) · Revision 06. Rebuilt the pointed face and tail, resolved steering contact, verified 1,509 protected meshes and 20 reference transforms. Three consecutive 25/25 source passes with one fixed-media inspection. Verified local ZIP with editable source, 4K render, gallery and MP4. Remote binary storage and owner acceptance pending. No gameplay regression rerun. [Design and checks](qa/phase-07/OPTION-05.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or deployment.
 
-Changed paths — docs/aaa-motorcycle/CURRENT_TASK.md, docs/aaa-motorcycle/LIVE_CHECKPOINT.md, docs/aaa-motorcycle/HANDOVER.md, docs/aaa-motorcycle/PHASE_PROGRESS.md, docs/aaa-motorcycle/CHANGELOG.md, docs/aaa-motorcycle/KNOWN_DEFECTS.md, docs/aaa-motorcycle/PROJECT_MEMORY.md, docs/aaa-motorcycle/qa/phase-07/OPTION-05.md, tools/bike-audit/vela/vela.py, tools/bike-audit/vela/shoot.py, tools/bike-audit/vela/audit.py, tools/bike-audit/vela/review.py.
+Changed paths — docs/aaa-motorcycle/CURRENT_TASK.md, docs/aaa-motorcycle/LIVE_CHECKPOINT.md, docs/aaa-motorcycle/HANDOVER.md, docs/aaa-motorcycle/PHASE_PROGRESS.md, docs/aaa-motorcycle/CHANGELOG.md, docs/aaa-motorcycle/KNOWN_DEFECTS.md, docs/aaa-motorcycle/PROJECT_MEMORY.md, docs/aaa-motorcycle/ASSET_LICENSE_MANIFEST.md, docs/aaa-motorcycle/qa/phase-07/OPTION-05.md, docs/aaa-motorcycle/qa/phase-07/option-05.json.
