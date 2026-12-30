@@ -86,3 +86,27 @@ The three reopened audits per design reproduced the initial result byte for byte
 The local Vela-07N-Review.zip is 213,611,646 bytes, SHA-256 09d7684e332d4da01cbdf5134ecf58220c56c6e6b4d57d5fb7a3422fca3f0364. All 64 listed contents re-read and matched. Extract before opening Review.html. The HTML displays the actual studio views, with the source under each detail view and separate buttons for the four silent movies. Normal/quarter durations 18.708/74.833 s and 7.500/30.000 s. The packaged report is the review snapshot before regression sign-off. Use GitHub for subsequent status. Source and heavy media remain on the owner's machine pending approved remote storage. Keep them outside shipped assets.
 
 Independent checkout recovered 512f77cf6c5f41e3c3b9fd6712dc2673250788f3. No change to the original 89 registered files, 75 defect entries or playable paths. Both deployed versions, the 1,137,437-byte TEST asset and unchanged production homepage were rechecked. First complete local browser pass successful, repeats in progress. The Windows machine (i3-10105F, GT 610) exposed no connected portable phone candidates. N10 and N11 blocked. No phone results inferred.
+
+## 07-N · Review disposition
+
+**NOT READY.** Eleven of thirteen review groups executed and passed for evidence collection or regression. Two blocked. No untested or failed review groups after correction. Three complete applicable local passes. Zero complete passes including physical hardware. No new gameplay changes or observed regressions. These counts do not mark the measured defects as fixed or certify visual quality. See the [attempts, digests and corrected series](attempts-N.json).
+
+| Review ID | Result and evidence |
+|---|---|
+| N01 | PASS · 07-M and source, owner boundaries, verification on test |
+| N02, N03, N04 | PASS each · editable A, B, C, locked geometry, matched cameras, three matching repeats each |
+| N05 | PASS for inspection · moving skeleton, contact samples, wrist, palm, boot and joint defects recorded |
+| N06 | PASS for inspection · matched drive, braking and gear clips, wheel and suspension measurements recorded |
+| N07 | PASS for inspection · six state returns and two recorded sequences including running and walking |
+| N08 | PASS for inspection · matched speed, socket, light timing, controls and handling |
+| N09 | PASS for measurement · 12 timed trials and two ten-minute runs. Product performance below target |
+| N10 | BLOCKED · no accessible physical iPhone or device host |
+| N11 | BLOCKED · no accessible physical Android phone or installed test host |
+| N12 | PASS · three consecutive complete local cycles on unchanged playable files |
+| N13 | PASS · prior checkout, TEST payload, unchanged production, GitHub receipts and independent recovery. See [remote receipt](../REMOTE_RECEIPT.md) for the latest confirmed checkpoint |
+
+Each local cycle covers the evidence validator, installed-file WebView stub, staged Vela release and stock fallback, lint, types, 7 diagnostics, 37 shared Node tests, gameplay interactions, PWA, studio, Quay, race, 1,440 handling cases with 720 per boost state and four-player room. Separately verified three Blender audits per variant against the original reports. Runs share the same playable revision, cameras, control tests and assertions. No mandatory local skips or CI dispatch. The 14 trial benchmark and original recordings are measurements, validated on each cycle without repeating capture. The web test harness now verifies touch delivery and persisted camera selection. HUD drift remains a finding. The first camera failures, recording and render errors remain in the evidence history. No production export, earlier defect repair or Phase 08.
+
+02-R remains separate at 1,507 units, 1,503 executed, 1,501 passed, 2 failed (SAVE-01 and exact raw comparison), 1 blocked original archive, 3 untested physical checks. This review cannot close those failures. No substitution of this evidence for the original.
+
+**Next** · Owner to select A, B or C, or keep 05. Obtain separate implementation approval before changing the playable bike. Physical device review requires owner-approved iPhone and Android access, both browser and installed host where available. Preserve pending manual review, performance, contact, rig, crash and prior gates. No automatic continuation.

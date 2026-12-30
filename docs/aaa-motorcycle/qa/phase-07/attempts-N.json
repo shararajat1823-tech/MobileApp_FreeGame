@@ -1,0 +1,354 @@
+{
+ "baseline": "600ac36c60b00a3d42f478914b9255e90afdf525",
+ "testsAt": "512f77cf6c5f41e3c3b9fd6712dc2673250788f3",
+ "attempts": [
+  [
+   "Summary",
+   "Missing output argument on initial desktop aggregation. Reread identical trials after setting output directory."
+  ],
+  [
+   "Media",
+   "Rejected initial black drive frames. Shader validation failed under concurrent load. Serial replay matches all 629 output frames."
+  ],
+  [
+   "A",
+   "Denoiser ran out of memory at side rendering. Repeated A rendering on its own at original settings."
+  ],
+  [
+   "Preview",
+   "Two failures in rows below. Diagnostic repeat also timed out waiting for a stationary camera control. The game HUD still drifts. Test now checks the common target and both actual view transitions."
+  ],
+  [
+   "Evidence",
+   "Initial incomplete walk check returned missing file. Captured walking and running fixtures and verified both."
+  ]
+ ],
+ "camera": {
+  "frames": 130,
+  "positions": 70,
+  "min": 271.5956115722656,
+  "max": 276.9549865722656,
+  "stationary": 0
+ },
+ "checks": [
+  {
+   "id": "cycle1-file",
+   "code": 0,
+   "seconds": 33.3,
+   "sha256": "af4b7a2021fecddec01205ce21d618484d7ca41a26569238ed1c87549729789b"
+  },
+  {
+   "id": "cycle1-preview",
+   "code": 1,
+   "seconds": 52.3,
+   "sha256": "b3222095e2d66ec1c2f75caa92119292298658dd7b46533fd9ecbd2a31265740"
+  },
+  {
+   "id": "repeat1-file",
+   "code": 0,
+   "seconds": 15.5,
+   "sha256": "1dbead1665689f1a3ae73761c4db55fdfa273ff2d9d4c6411f6280b27cb1b083"
+  },
+  {
+   "id": "repeat1-preview",
+   "code": 1,
+   "seconds": 65.2,
+   "sha256": "78f25594fb6b4740a4b3e8b6a212027603163d5f59679098a5a188449c32a498"
+  },
+  {
+   "id": "final1-review",
+   "code": 0,
+   "seconds": 1.8,
+   "sha256": "08a30e02c53dc21f12fc88109f6d9b1db6f94175374e982d9885a2fbade1c0d5"
+  },
+  {
+   "id": "final1-file",
+   "code": 0,
+   "seconds": 17.4,
+   "sha256": "115e85a44ec5c3ba97322f3a554c481ecc4e0e76d9cc1a00d0987d5102c35a1c"
+  },
+  {
+   "id": "final1-preview",
+   "code": 0,
+   "seconds": 34.5,
+   "sha256": "70101acd10e9fe70798f691e8ba1f2eb9a5a8148e066a782b9a7b75182538c62"
+  },
+  {
+   "id": "final1-lint",
+   "code": 0,
+   "seconds": 2.6,
+   "sha256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+  },
+  {
+   "id": "final1-types",
+   "code": 0,
+   "seconds": 2.2,
+   "sha256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+  },
+  {
+   "id": "final1-unit",
+   "code": 0,
+   "seconds": 0.3,
+   "sha256": "9b3cd018f4c67c90cf7eb62b3b35165ce40487b4e9db6511735267e1845beb51"
+  },
+  {
+   "id": "final1-web",
+   "code": 0,
+   "seconds": 4,
+   "sha256": "629fc1d4e7d7047f10e6b23dfc04e80f1a3418434ccb7874a6b61b1610efcce2"
+  },
+  {
+   "id": "final1-game",
+   "code": 0,
+   "seconds": 133.8,
+   "sha256": "d5f159752b7f5caeba7e46a5525c3c8db353b98e4f8980f3120b9959a92e0540"
+  },
+  {
+   "id": "final1-pwa",
+   "code": 0,
+   "seconds": 94.6,
+   "sha256": "7837cf20a436a15500eafa49751f0d127544cb1640f31af43321da302f9b2237"
+  },
+  {
+   "id": "final1-studio",
+   "code": 0,
+   "seconds": 24.2,
+   "sha256": "ec4762c855073d525dfefa15126b4451fb40817a671ae0207b95fc9d4228a49e"
+  },
+  {
+   "id": "final1-quay",
+   "code": 0,
+   "seconds": 48.6,
+   "sha256": "43879aa9ec8274f3c48b6b3c8f161e467c17dd0985723280b3c38061a33168ac"
+  },
+  {
+   "id": "final1-ride",
+   "code": 0,
+   "seconds": 50.9,
+   "sha256": "271de2c6a6140ae2680e2f8022cf17212a04d5cbde66273df990f58369a1cafc"
+  },
+  {
+   "id": "final1-handling",
+   "code": 0,
+   "seconds": 34.7,
+   "sha256": "f408eda0e30aabbf3c17efe46205919c4594f527eef80b1f3f86a676313c529b"
+  },
+  {
+   "id": "final1-room",
+   "code": 0,
+   "seconds": 48.9,
+   "sha256": "84527d84f707de1298b4a4016b62bb3c83899f69ee465593342d51aac0768da3"
+  },
+  {
+   "id": "final2-review",
+   "code": 0,
+   "seconds": 2.3,
+   "sha256": "08a30e02c53dc21f12fc88109f6d9b1db6f94175374e982d9885a2fbade1c0d5"
+  },
+  {
+   "id": "final2-file",
+   "code": 0,
+   "seconds": 16.6,
+   "sha256": "3569af23cbbb6ef2c8a486839d978e7c38cfbd665f08a6f97642865f40f308f0"
+  },
+  {
+   "id": "final2-preview",
+   "code": 0,
+   "seconds": 33,
+   "sha256": "44e2ca118fb3cb059a7326a709ee29de364bbc450a0bccc0089db1550fe10768"
+  },
+  {
+   "id": "final2-lint",
+   "code": 0,
+   "seconds": 2.1,
+   "sha256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+  },
+  {
+   "id": "final2-types",
+   "code": 0,
+   "seconds": 1.8,
+   "sha256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+  },
+  {
+   "id": "final2-unit",
+   "code": 0,
+   "seconds": 0.3,
+   "sha256": "d47d4e1a1d1cffe73416b15f3ed8a4273187f9b5c942a3346b9282650c7f087c"
+  },
+  {
+   "id": "final2-web",
+   "code": 0,
+   "seconds": 5,
+   "sha256": "4aeb0659ecc332ef4c09718bc5ddb0efcb5388c0cc7308e0a14d336360137e6c"
+  },
+  {
+   "id": "final2-game",
+   "code": 0,
+   "seconds": 138,
+   "sha256": "6d0e43d87a5290802119829cedf61b2849aefa203f4906917d3f04f01eeecfc7"
+  },
+  {
+   "id": "final2-pwa",
+   "code": 0,
+   "seconds": 96.5,
+   "sha256": "7837cf20a436a15500eafa49751f0d127544cb1640f31af43321da302f9b2237"
+  },
+  {
+   "id": "final2-studio",
+   "code": 0,
+   "seconds": 25.5,
+   "sha256": "ec4762c855073d525dfefa15126b4451fb40817a671ae0207b95fc9d4228a49e"
+  },
+  {
+   "id": "final2-quay",
+   "code": 0,
+   "seconds": 46.8,
+   "sha256": "43879aa9ec8274f3c48b6b3c8f161e467c17dd0985723280b3c38061a33168ac"
+  },
+  {
+   "id": "final2-ride",
+   "code": 0,
+   "seconds": 50.4,
+   "sha256": "271de2c6a6140ae2680e2f8022cf17212a04d5cbde66273df990f58369a1cafc"
+  },
+  {
+   "id": "final2-handling",
+   "code": 0,
+   "seconds": 34.3,
+   "sha256": "f408eda0e30aabbf3c17efe46205919c4594f527eef80b1f3f86a676313c529b"
+  },
+  {
+   "id": "final2-room",
+   "code": 0,
+   "seconds": 45.6,
+   "sha256": "84527d84f707de1298b4a4016b62bb3c83899f69ee465593342d51aac0768da3"
+  },
+  {
+   "id": "final3-review",
+   "code": 0,
+   "seconds": 2.3,
+   "sha256": "08a30e02c53dc21f12fc88109f6d9b1db6f94175374e982d9885a2fbade1c0d5"
+  },
+  {
+   "id": "final3-file",
+   "code": 0,
+   "seconds": 14.8,
+   "sha256": "28dfc7befa14b0e20d7a678b0d73abd52bd7cfa8ba2ceee29ac882bd7a50ecba"
+  },
+  {
+   "id": "final3-preview",
+   "code": 0,
+   "seconds": 33.1,
+   "sha256": "44e2ca118fb3cb059a7326a709ee29de364bbc450a0bccc0089db1550fe10768"
+  },
+  {
+   "id": "final3-lint",
+   "code": 0,
+   "seconds": 1.9,
+   "sha256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+  },
+  {
+   "id": "final3-types",
+   "code": 0,
+   "seconds": 1.7,
+   "sha256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+  },
+  {
+   "id": "final3-unit",
+   "code": 0,
+   "seconds": 0.3,
+   "sha256": "c72d223c35a242efa29c7cd1b19afa713a77434b37e71f44ca75bfe072e4f4ce"
+  },
+  {
+   "id": "final3-web",
+   "code": 0,
+   "seconds": 4.7,
+   "sha256": "533538ba7ff422fd6afea724fcdb9c68d304e11fdba2714c0764373035014154"
+  },
+  {
+   "id": "final3-game",
+   "code": 0,
+   "seconds": 130.4,
+   "sha256": "218330a9ec1c6cad6b0a4530e3e2d4f4b56994eabc0f66b5fddc12a67fb191d3"
+  },
+  {
+   "id": "final3-pwa",
+   "code": 0,
+   "seconds": 90.9,
+   "sha256": "7837cf20a436a15500eafa49751f0d127544cb1640f31af43321da302f9b2237"
+  },
+  {
+   "id": "final3-studio",
+   "code": 0,
+   "seconds": 23.9,
+   "sha256": "ec4762c855073d525dfefa15126b4451fb40817a671ae0207b95fc9d4228a49e"
+  },
+  {
+   "id": "final3-quay",
+   "code": 0,
+   "seconds": 47.5,
+   "sha256": "43879aa9ec8274f3c48b6b3c8f161e467c17dd0985723280b3c38061a33168ac"
+  },
+  {
+   "id": "final3-ride",
+   "code": 0,
+   "seconds": 52.2,
+   "sha256": "271de2c6a6140ae2680e2f8022cf17212a04d5cbde66273df990f58369a1cafc"
+  },
+  {
+   "id": "final3-handling",
+   "code": 0,
+   "seconds": 34.1,
+   "sha256": "f408eda0e30aabbf3c17efe46205919c4594f527eef80b1f3f86a676313c529b"
+  },
+  {
+   "id": "final3-room",
+   "code": 0,
+   "seconds": 45.1,
+   "sha256": "84527d84f707de1298b4a4016b62bb3c83899f69ee465593342d51aac0768da3"
+  }
+ ],
+ "passes": [
+  {
+   "round": 1,
+   "passed": 14,
+   "seconds": 499,
+   "camera": "Camera target { x: 305, y: 32, drift: 2.484375 }",
+   "designs": {
+    "A": "8256389a1dca1cc5d8c45c06958a46bcf2bda9cedfa765c80cb78e91e8086ee0",
+    "B": "d952bd328b983fbb8de3e65b40557fcc73ea7f2425ee41fe8201bae3d6d0dc1b",
+    "C": "0a719e2f835fa8f7e6a54b9586165c17f6a1cfa1743be1739d9c6a7501bdf2ff"
+   }
+  },
+  {
+   "round": 2,
+   "passed": 14,
+   "seconds": 498,
+   "camera": "Camera target { x: 306, y: 32, drift: 2.484375 }",
+   "designs": {
+    "A": "8256389a1dca1cc5d8c45c06958a46bcf2bda9cedfa765c80cb78e91e8086ee0",
+    "B": "d952bd328b983fbb8de3e65b40557fcc73ea7f2425ee41fe8201bae3d6d0dc1b",
+    "C": "0a719e2f835fa8f7e6a54b9586165c17f6a1cfa1743be1739d9c6a7501bdf2ff"
+   }
+  },
+  {
+   "round": 3,
+   "passed": 14,
+   "seconds": 483,
+   "camera": "Camera target { x: 306, y: 32, drift: 2.484375 }",
+   "designs": {
+    "A": "8256389a1dca1cc5d8c45c06958a46bcf2bda9cedfa765c80cb78e91e8086ee0",
+    "B": "d952bd328b983fbb8de3e65b40557fcc73ea7f2425ee41fe8201bae3d6d0dc1b",
+    "C": "0a719e2f835fa8f7e6a54b9586165c17f6a1cfa1743be1739d9c6a7501bdf2ff"
+   }
+  }
+ ],
+ "review": "09d7684e332d4da01cbdf5134ecf58220c56c6e6b4d57d5fb7a3422fca3f0364",
+ "archiveEntries": 64,
+ "ci": "unchanged, no build or deployment requested",
+ "blocked": [
+  "physical iPhone",
+  "physical Android"
+ ],
+ "productGate": "NOT READY"
+}

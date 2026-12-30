@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-N · S07 Vela · 30 December 2026
+
+11 of 13 review groups passed, physical iPhone and Android blocked. Three complete local cycles. Grip, toe, crash, HUD, desktop performance and earlier gates open. No gameplay changes. Base 428f52dae4833c9ccc6d11def5fa3918c31fb3a6. Stop for explicit front selection and approval. Keep Option 05 and no deployment.
+
 ## 07-N4 · S07 Vela · 30 December 2026
 
 All nine repeat Blender audits matched their initial outputs. Verified local archive and site identities. Physical phones unavailable. Base 512f77cf6c5f41e3c3b9fd6712dc2673250788f3. Complete the local regression series and remote receipt without deployment.
