@@ -1,0 +1,412 @@
+{
+  "release": "600ac36c60b00a3d42f478914b9255e90afdf525",
+  "assetSHA256": "c54165a3230520417569f17cdbe4f7619f8fd69837783fddb9c2b5b76428b886",
+  "testWebsite": 52748263804,
+  "pages": 52748287182,
+  "android": 52748263735,
+  "production": "7be03b749a71b583e05019fb57f2e7beb0f2406a",
+  "browser": "Chrome Windows, repository Playwright suite, desktop and touch viewport emulation",
+  "count": "R01 through R09 local groups repeated after final fit. R10 external release and remote checks separately. Historic 02-R remains open.",
+  "order": "Runner log prefixes are batch indices. The final wrist fit landed after cycle1-game had started and before cycle1-pwa. For final counts take PWA through room from batches 1 to 3 and lint through game from batches 2 to 4. Independent file and preview checks final1 to final3. Exclude preflight from pass counts.",
+  "groups": [
+    [
+      "cycle1-pwa",
+      "cycle1-studio",
+      "cycle1-quay",
+      "cycle1-ride",
+      "cycle1-handling",
+      "cycle1-room",
+      "cycle2-lint",
+      "cycle2-types",
+      "cycle2-unit",
+      "cycle2-web",
+      "cycle2-game",
+      "final1-file",
+      "final1-preview"
+    ],
+    [
+      "cycle2-pwa",
+      "cycle2-studio",
+      "cycle2-quay",
+      "cycle2-ride",
+      "cycle2-handling",
+      "cycle2-room",
+      "cycle3-lint",
+      "cycle3-types",
+      "cycle3-unit",
+      "cycle3-web",
+      "cycle3-game",
+      "final2-file",
+      "final2-preview"
+    ],
+    [
+      "cycle3-pwa",
+      "cycle3-studio",
+      "cycle3-quay",
+      "cycle3-ride",
+      "cycle3-handling",
+      "cycle3-room",
+      "cycle4-lint",
+      "cycle4-types",
+      "cycle4-unit",
+      "cycle4-web",
+      "cycle4-game",
+      "final3-file",
+      "final3-preview"
+    ]
+  ],
+  "attempts": {
+    "pre-circuit": {
+      "exit": 0,
+      "seconds": 50.4,
+      "sanitizedLogSHA256": "271de2c6a6140ae2680e2f8022cf17212a04d5cbde66273df990f58369a1cafc"
+    },
+    "ride1-lint": {
+      "exit": 0,
+      "seconds": 5.1,
+      "sanitizedLogSHA256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+    },
+    "ride1-types": {
+      "exit": 0,
+      "seconds": 4.6,
+      "sanitizedLogSHA256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+    },
+    "ride1-unit": {
+      "exit": 0,
+      "seconds": 0.4,
+      "sanitizedLogSHA256": "af364b97b3a271c684cdd660e91fc53d05d9aa4f49b34f70f547377c6c445636"
+    },
+    "pre-multi": {
+      "exit": 0,
+      "seconds": 47.8,
+      "sanitizedLogSHA256": "84527d84f707de1298b4a4016b62bb3c83899f69ee465593342d51aac0768da3"
+    },
+    "pre-lint": {
+      "exit": 0,
+      "seconds": 2.1,
+      "sanitizedLogSHA256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+    },
+    "ride1-web": {
+      "exit": 0,
+      "seconds": 5.5,
+      "sanitizedLogSHA256": "018023a3b2694843e56dab726c9c43a0d7ddd68153c14794b7514c0d35854171"
+    },
+    "pre-types": {
+      "exit": 0,
+      "seconds": 2.0,
+      "sanitizedLogSHA256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+    },
+    "ride1-pwa": {
+      "exit": 0,
+      "seconds": 87.1,
+      "sanitizedLogSHA256": "7837cf20a436a15500eafa49751f0d127544cb1640f31af43321da302f9b2237"
+    },
+    "smoke1": {
+      "exit": 0,
+      "seconds": 72.7,
+      "sanitizedLogSHA256": "fd79b1a49fa295d9351750ab899bbb03109df36f1e6a01470de0871f63429475"
+    },
+    "ride1-game": {
+      "exit": 1,
+      "seconds": 104.0,
+      "sanitizedLogSHA256": "556e0c9d23995183c628be1f33ad90e1ca40550f15f5f153f987990671ff68ad"
+    },
+    "cycle1-lint": {
+      "exit": 0,
+      "seconds": 1.9,
+      "sanitizedLogSHA256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+    },
+    "cycle1-types": {
+      "exit": 0,
+      "seconds": 1.7,
+      "sanitizedLogSHA256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+    },
+    "cycle1-unit": {
+      "exit": 0,
+      "seconds": 0.3,
+      "sanitizedLogSHA256": "40597662670b3c0b04e25f218b2c4abe0457bf3540aecd4d6d4a171ae902b00c"
+    },
+    "cycle1-web": {
+      "exit": 0,
+      "seconds": 6.9,
+      "sanitizedLogSHA256": "a830b7869ff522beb9b2a02982cb170ae69e6054bfb3660c633605973bddae87"
+    },
+    "test-android-file1": {
+      "exit": 0,
+      "seconds": 20.7,
+      "sanitizedLogSHA256": "273c0df96ac93b6fae4f743912470f251282117eae6967ef1153ff34b64585ce"
+    },
+    "pre-quay": {
+      "exit": 0,
+      "seconds": 69.6,
+      "sanitizedLogSHA256": "43879aa9ec8274f3c48b6b3c8f161e467c17dd0985723280b3c38061a33168ac"
+    },
+    "pre-handling": {
+      "exit": 0,
+      "seconds": 43.2,
+      "sanitizedLogSHA256": "f408eda0e30aabbf3c17efe46205919c4594f527eef80b1f3f86a676313c529b"
+    },
+    "cycle1-game": {
+      "exit": 0,
+      "seconds": 155.7,
+      "sanitizedLogSHA256": "0720b38565d2f82ccd57345912fbd930e609202557df9dcc0673a6051a67c68f"
+    },
+    "final1-file": {
+      "exit": 0,
+      "seconds": 21.6,
+      "sanitizedLogSHA256": "078fc55d310ec2523e412ce33adfeb487358ae1eaff5c85c59e7f7aa96cdde3a"
+    },
+    "final1-preview": {
+      "exit": 0,
+      "seconds": 50.9,
+      "sanitizedLogSHA256": "fd79b1a49fa295d9351750ab899bbb03109df36f1e6a01470de0871f63429475"
+    },
+    "final2-file": {
+      "exit": 0,
+      "seconds": 19.1,
+      "sanitizedLogSHA256": "c347d2ded1c91db77799f22e5feed34c2749fece6ae93588bd91b878837fa2bc"
+    },
+    "cycle1-pwa": {
+      "exit": 0,
+      "seconds": 105.6,
+      "sanitizedLogSHA256": "7837cf20a436a15500eafa49751f0d127544cb1640f31af43321da302f9b2237"
+    },
+    "cycle1-studio": {
+      "exit": 0,
+      "seconds": 28.2,
+      "sanitizedLogSHA256": "ec4762c855073d525dfefa15126b4451fb40817a671ae0207b95fc9d4228a49e"
+    },
+    "final2-preview": {
+      "exit": 0,
+      "seconds": 57.3,
+      "sanitizedLogSHA256": "fd79b1a49fa295d9351750ab899bbb03109df36f1e6a01470de0871f63429475"
+    },
+    "final3-file": {
+      "exit": 0,
+      "seconds": 28.1,
+      "sanitizedLogSHA256": "0ac51ad6779d68d54e641a6a4d7dba8ee8a6f0d74db0d03a47328e86ee250b1e"
+    },
+    "cycle1-quay": {
+      "exit": 0,
+      "seconds": 60.7,
+      "sanitizedLogSHA256": "43879aa9ec8274f3c48b6b3c8f161e467c17dd0985723280b3c38061a33168ac"
+    },
+    "final3-preview": {
+      "exit": 0,
+      "seconds": 74.4,
+      "sanitizedLogSHA256": "fd79b1a49fa295d9351750ab899bbb03109df36f1e6a01470de0871f63429475"
+    },
+    "public1-inspection": {
+      "exit": 0,
+      "seconds": 35.4,
+      "sanitizedLogSHA256": "f2f0aa6d330a375f1c29c7004218e31cf172bef3411ee873b2c233b1722ab049"
+    },
+    "cycle1-ride": {
+      "exit": 0,
+      "seconds": 71.4,
+      "sanitizedLogSHA256": "271de2c6a6140ae2680e2f8022cf17212a04d5cbde66273df990f58369a1cafc"
+    },
+    "cycle1-handling": {
+      "exit": 0,
+      "seconds": 41.6,
+      "sanitizedLogSHA256": "f408eda0e30aabbf3c17efe46205919c4594f527eef80b1f3f86a676313c529b"
+    },
+    "public1-ride": {
+      "exit": 0,
+      "seconds": 67.8,
+      "sanitizedLogSHA256": "75042971824f30049be1e610d29e62155dbc11c82ed3ba46a3f25cc7bb2c8249"
+    },
+    "cycle1-room": {
+      "exit": 0,
+      "seconds": 52.5,
+      "sanitizedLogSHA256": "84527d84f707de1298b4a4016b62bb3c83899f69ee465593342d51aac0768da3"
+    },
+    "cycle2-lint": {
+      "exit": 0,
+      "seconds": 2.1,
+      "sanitizedLogSHA256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+    },
+    "cycle2-types": {
+      "exit": 0,
+      "seconds": 1.7,
+      "sanitizedLogSHA256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+    },
+    "cycle2-unit": {
+      "exit": 0,
+      "seconds": 0.4,
+      "sanitizedLogSHA256": "ce259227d4ae62850f7abf715990f71d93700a965795831c0ca0ca7983528b55"
+    },
+    "cycle2-web": {
+      "exit": 0,
+      "seconds": 4.8,
+      "sanitizedLogSHA256": "5354f4c69ad0da31108e041575c2c432859f1a4781ceebf44a4a85c10e90bf69"
+    },
+    "cycle2-game": {
+      "exit": 0,
+      "seconds": 117.8,
+      "sanitizedLogSHA256": "5cf6e9c0685e313c9386e6327d74eab91717ff6899cef4d4af1ddc93ab10f9f1"
+    },
+    "cycle2-pwa": {
+      "exit": 0,
+      "seconds": 87.4,
+      "sanitizedLogSHA256": "7837cf20a436a15500eafa49751f0d127544cb1640f31af43321da302f9b2237"
+    },
+    "cycle2-studio": {
+      "exit": 0,
+      "seconds": 22.2,
+      "sanitizedLogSHA256": "ec4762c855073d525dfefa15126b4451fb40817a671ae0207b95fc9d4228a49e"
+    },
+    "cycle2-quay": {
+      "exit": 0,
+      "seconds": 50.2,
+      "sanitizedLogSHA256": "43879aa9ec8274f3c48b6b3c8f161e467c17dd0985723280b3c38061a33168ac"
+    },
+    "cycle2-ride": {
+      "exit": 0,
+      "seconds": 45.7,
+      "sanitizedLogSHA256": "271de2c6a6140ae2680e2f8022cf17212a04d5cbde66273df990f58369a1cafc"
+    },
+    "cycle2-handling": {
+      "exit": 0,
+      "seconds": 33.7,
+      "sanitizedLogSHA256": "f408eda0e30aabbf3c17efe46205919c4594f527eef80b1f3f86a676313c529b"
+    },
+    "cycle2-room": {
+      "exit": 0,
+      "seconds": 46.1,
+      "sanitizedLogSHA256": "84527d84f707de1298b4a4016b62bb3c83899f69ee465593342d51aac0768da3"
+    },
+    "cycle3-lint": {
+      "exit": 0,
+      "seconds": 1.9,
+      "sanitizedLogSHA256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+    },
+    "cycle3-types": {
+      "exit": 0,
+      "seconds": 1.7,
+      "sanitizedLogSHA256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+    },
+    "cycle3-unit": {
+      "exit": 0,
+      "seconds": 0.3,
+      "sanitizedLogSHA256": "108365a24cacce1e30f887acb74fcf8ac0a01efb8bb3f914d61205af75abe2da"
+    },
+    "cycle3-web": {
+      "exit": 0,
+      "seconds": 3.9,
+      "sanitizedLogSHA256": "9f78928576f0a20110b9b45291f1c0a2c46df3bc6a8a332aa126aa45973adf5d"
+    },
+    "cycle3-game": {
+      "exit": 0,
+      "seconds": 116.3,
+      "sanitizedLogSHA256": "6a7dc554443a2d4a1ff20a06a49ef5551976b10bb273ebea93d83731c4bb3588"
+    },
+    "cycle3-pwa": {
+      "exit": 0,
+      "seconds": 84.1,
+      "sanitizedLogSHA256": "7837cf20a436a15500eafa49751f0d127544cb1640f31af43321da302f9b2237"
+    },
+    "cycle3-studio": {
+      "exit": 0,
+      "seconds": 22.2,
+      "sanitizedLogSHA256": "ec4762c855073d525dfefa15126b4451fb40817a671ae0207b95fc9d4228a49e"
+    },
+    "cycle4-lint": {
+      "exit": 0,
+      "seconds": 1.9,
+      "sanitizedLogSHA256": "f0264ab10f478e5b00ffdc6344b84741f1fa423a8e36cf57611070c436cf2bbb"
+    },
+    "cycle4-types": {
+      "exit": 0,
+      "seconds": 1.9,
+      "sanitizedLogSHA256": "f46fbb6f6c42de9b6b1b93eec2aaf7945c01ad5ab7579257780495adacc5be2e"
+    },
+    "cycle4-unit": {
+      "exit": 0,
+      "seconds": 0.3,
+      "sanitizedLogSHA256": "e9cc760a7ecc2993f3bb9ba6f2dfdb72421d6b42a4fc6f4d00ab5941b45e5925"
+    },
+    "cycle4-web": {
+      "exit": 0,
+      "seconds": 7.2,
+      "sanitizedLogSHA256": "1059779518d83d50e71720c37189c5f295689c5f8a7d2d07a41960c8a5161a02"
+    },
+    "cycle3-quay": {
+      "exit": 0,
+      "seconds": 53.2,
+      "sanitizedLogSHA256": "43879aa9ec8274f3c48b6b3c8f161e467c17dd0985723280b3c38061a33168ac"
+    },
+    "cycle3-ride": {
+      "exit": 0,
+      "seconds": 56.9,
+      "sanitizedLogSHA256": "271de2c6a6140ae2680e2f8022cf17212a04d5cbde66273df990f58369a1cafc"
+    },
+    "cycle3-handling": {
+      "exit": 0,
+      "seconds": 39.0,
+      "sanitizedLogSHA256": "f408eda0e30aabbf3c17efe46205919c4594f527eef80b1f3f86a676313c529b"
+    },
+    "cycle4-game": {
+      "exit": 0,
+      "seconds": 136.2,
+      "sanitizedLogSHA256": "e0818a395333b3fad0cb4d02b83bad1edbb9443c7d18d0de22ec9ee6d88f0eb1"
+    },
+    "cycle3-room": {
+      "exit": 0,
+      "seconds": 46.9,
+      "sanitizedLogSHA256": "84527d84f707de1298b4a4016b62bb3c83899f69ee465593342d51aac0768da3"
+    }
+  },
+  "firstFailure": "ride1-game checked 2048 against the shared particle generator. Its own crown is now checked on a real win. See RIDE.md.",
+  "rig": {
+    "poses": 90,
+    "worst": 2.482534153247273e-16,
+    "rot": [
+      10,
+      10
+    ],
+    "yaws": [
+      0.15,
+      0.15
+    ],
+    "steering": 0.1499999999999986,
+    "arm": 0.08756177243919239,
+    "socket": [
+      -0.282,
+      0.503,
+      -0.6935
+    ],
+    "bar": [
+      0.2780115654291892,
+      0.9202733532865973,
+      0.21418529960368937
+    ],
+    "hand": [
+      0.27801156542918926,
+      0.9202733532865973,
+      0.21418529960368943
+    ],
+    "rear": 1,
+    "wheelCenters": [
+      [
+        0,
+        0.302,
+        0.7225
+      ],
+      [
+        0,
+        0.329,
+        -0.7225
+      ]
+    ],
+    "lights": 1,
+    "suit": 54
+  },
+  "limitations": "Sampled bone targets only. Installed device, thermal, contact, physical GPU fleet and production readiness unverified.",
+  "localArchive": {
+    "name": "Vela-Option05-TEST-QA.zip",
+    "count": 148,
+    "bytes": 28993704,
+    "sha256": "dbe66828edad9c0072e7d092c05e0e5362b5c2fc2a5390b51321dea73652b889"
+  }
+}

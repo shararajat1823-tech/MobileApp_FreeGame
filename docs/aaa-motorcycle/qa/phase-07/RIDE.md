@@ -53,3 +53,26 @@ Verified the [ride release 600ac36](https://github.com/shararajat1823-tech/Mobil
 - [Android CI](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52748263735) built, verified the certificate, ran unit tests and published the test-debug APK. It skipped production publication. No physical device check.
 - Public browser inspection verified the checkout code, actual asset and counts, pose, snapshots, orbit, aspect changes, saved build and race start. The motion test verified the actual public URL in a separate, clean browser profile, including a warmed offline reload and a 390 × 844 Quay start without the old frame. Use PLAYWRIGHT_CHANNEL=chrome with MOTO_EXPECT_SHA set to the ride release. Run node tests/web/velocity-inspection.test.cjs --test and node tools/bike-audit/vela/ride.test.cjs --test followed by the same full SHA.
 - Three final offline fixture runs and three staged preview runs passed. See 07-K for setup. Local screenshots and detailed logs retained with the owner. The first complete group of final riding checks including the staged studio, circuit, original Quay regression, 1,440 steering inputs and four-player reconnect passed. Remaining shared repetitions pending. No store submission, phase advancement, hardware performance claim or approval.
+
+## 07-M · Final TEST evidence · 30 December 2026
+
+Verified release 600ac36 remains on the ordinary TEST URL, including the full 1,137,437-byte Vela asset at its versioned address. The following are documentation-only commits. The same production release and homepage digest were observed again. No release to live.
+
+| Counted group | Result | Evidence |
+| --- | --- | --- |
+| R01 | PASS | Asset hash, payload size, axle floor, indices, positions, inspection |
+| R02 | PASS | Staged standard and TEST branches, 2048 opened without Vela, absent asset recovery |
+| R03 | PASS | 90 wrist target poses, axle travel, fork yaw, arm pitch, lamp materials, outlet and 54 joints, six finishes |
+| R04 | PASS | Circuit start, controls, podium, cameras, crash, remount, replay and saved build |
+| R05 | PASS | Portrait TEST Quay, rider, movement, stock Quay lap, weather and retry |
+| R06 | PASS | Exact counts, player and AI, mount from both sides, orbit, phone and desktop viewport sizes |
+| R07 | PASS | Real worker, asset digest, offline navigation and restart, application update flow |
+| R08 | PASS | All 1,440 handling rows and four-player room, input, reconnect, drop, finish and rematch |
+| R09 | PASS | Full interaction suite with crown verification, 37 Node and seven diagnostic checks, configured lint and types |
+| R10 | PASS | Public TEST run, independent recovery, certificate and signed TEST publication, production marker and content unchanged |
+
+Ten unique preview groups. Executed 10, passed 10, failed 0, blocked 0, untested 0. R01–R09 passed three consecutive complete local repetitions after the last product change. R10 is an external deployment verification, counted once. See [attempt ledger](ride-results.json) for the precise grouping, timings and sanitized output digests. Keep the earlier failed shared test and early wrist measurements visible. The first shared gameplay process was already running at the time of the final wrist fit. It is excluded from the accepted series. Counted shared passes use runs 2, 3 and 4. Repeat runs are not additional cases.
+
+Reproduction uses Chrome on Windows with the existing Playwright runtime and temporary browser profiles. Use a fresh output directory. Stage via tools/build-site.mjs with both web roots, then run velocity-browser, velocity-handling and velocity-room under tests/web in a disposable checkout pointing at the staged test web directory. Set MOTO_STAGED_DIR for velocity-inspection. Run velocity-quay against the standard branch to exercise its original missing-file case. Use ride.test.cjs with the staged parent for Vela, the ordinary and missing-file paths. The local file fixture extends the existing Phase 01 offline launch with the Gradle TEST flag and measured joints. Actual APK hardware was unavailable. Full gameplay-interactions and pwa-browser and the seven shared Node files use the standard checkout. No new runtime dependencies. Screenshots of the public run and test logs are included in the local Vela-Option05-TEST-QA.zip archive with a checksum list.
+
+**Remaining gates.** These results cover only the scoped TEST ride. The full 02-R and 07 approval gates remain open. The last recorded 02-R gate remains 1,507 units with 1,503 executed, 1,501 passed, 2 failed, 1 blocked and 3 untested. Zero fully passing global cycles. No repair of SAVE-01 or recreation of frozen evidence. Original archive, physical iPhone and Android, runtime performance, full articulation and contact certification, prerequisites, production rights and owner review remain open. Stop before Phase 08.

@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-M · S07 Vela · 30 December 2026
+
+Release 600ac36 verified on web and Android CI. [Evidence](qa/phase-07/ride-results.json). Three local repetitions and the public checks passed. Physical phone checks remain untested. Production unchanged. Base 788c689e8792a7ad38f683789cda0d15969c8704. Owner to ride the TEST preview and report fit or handling issues. Keep 02-R open. Stop before 08.
+
 ## 07-L · S07 Vela · 30 December 2026
 
 Public ride release 600ac36, cached bike digest, portrait Quay, offline reboot in desktop browser, inspection, and Android TEST build verified. No device sign-off. Preserve 02-R. Base 600ac36c60b00a3d42f478914b9255e90afdf525. Finish the repeated browser and regression checks and verify the receipt.
