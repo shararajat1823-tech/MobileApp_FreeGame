@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## UI-TEST-02-QA · 31 December 2026
+
+Recorded the [four-screen baseline and flow checks](qa/full-ui-v3-2/FLOW.md). Base a8a8c87af583010ea1e30860e19e914c423db807. Added flow.cjs, FLOW.md and motorcycle records. No runtime changes in this checkpoint.
+
 ## UI-TEST-01 · 31 December 2026
 
 Implemented the [night start screen and five selectable bike editions](qa/full-ui-v3-2/OPENING.md) with 36 finishes. All 12 scoped checks passed in three local cycles. Base 29c6ffa746430836f8c05908b5f6094496cc8b18. Changed only web/index.html and motorcycle records. The [local results](qa/full-ui-v3-2/local-results.json) identify the tested bytes, views and logs. See the [remote receipt](qa/REMOTE_RECEIPT.md) for the last verified release.

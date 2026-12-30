@@ -141,3 +141,7 @@ The owner extended the single-screen preview to include five bikes and their own
 ## UI-TEST-01 · Owner scope
 
 The owner authorized this one TEST and GitHub test preview. Remove grey boxes and colour circles from the launch screen. Use chevrons, original night scenery, distinct 3D bodywork and named finishes. Keep existing rider anchors, tunes and saved unlocks. Store edition and per-edition paint with the existing tune. No production authorization.
+
+## UI-TEST-02-QA · Owner scope
+
+Owner reports slow startup, poor Midnight Circuit preview and race animation, and requests a better pause interface. This authorizes another limited TEST preview.

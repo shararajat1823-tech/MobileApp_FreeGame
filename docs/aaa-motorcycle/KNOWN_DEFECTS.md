@@ -455,3 +455,7 @@ Read the [attempt history](qa/full-ui-v3-2/OPENING.md). WebKit Escape needed rep
 ## UI-TEST-01 · Continuing holds
 
 The editions share the Lance chassis and driving model. Physical phone validation and owner visual review remain outstanding. Preserve [07-P20](qa/phase-07/RIDER.md#07-p20) and its missing Vela source, rider contact and other regression findings. This limited preview does not close those gates.
+
+## UI-TEST-02-QA · Continuing holds
+
+Skip and countdown overlap on a portrait phone. The existing loader makes serial requests and enforces a minimum intro delay. Preserve earlier holds.
