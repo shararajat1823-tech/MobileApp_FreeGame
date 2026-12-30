@@ -111,7 +111,7 @@ def mesh(n,verts,faces,mt,bev=0,sub=0,smooth=True,recalc=True):
         b.quality=4
     if parent is not None: attach(o,parent)
     return o
-def skin(n,rows,mt,bev=0,sub=0,loop=False,smooth=True):
+def skin(n,rows,mt,bev=0,sub=0,loop=False,smooth=True,ribbon=False):
     k=len(rows[0]); l=len(rows)
     fs=[]
     for i in range(l if loop else l-1):
@@ -119,7 +119,13 @@ def skin(n,rows,mt,bev=0,sub=0,loop=False,smooth=True):
         for j in range(k):
             u=(j+1)%k
             fs.append((a+j,a+u,b+u,b+j))
-    if not loop: fs.extend([tuple(range(k-1,-1,-1)),tuple(range((l-1)*k,l*k))])
+    if ribbon:
+        # Bridge the two lips with quads. A single concave cap pinches reflections.
+        assert not loop and k%2==0
+        for a in (0,(l-1)*k):
+            for j in range(k//2-1):
+                fs.append((a+j,a+j+1,a+k-2-j,a+k-1-j))
+    elif not loop: fs.extend([tuple(range(k-1,-1,-1)),tuple(range((l-1)*k,l*k))])
     return mesh(n,[p for row in rows for p in row],fs,mt,bev,sub,smooth)
 def rod(n,p,q,r,mt,r2=None,K=32,b=.0007):
     p,q=V(p),V(q)
@@ -357,8 +363,13 @@ collection('40  /  Sculpted aero')
 parent=root
 shell('Keel',[(.437,.086,.214,.233),(.453,.141,.163,.232),(.5,.17,.143,.27),(.666,.179,.142,.293),(.949,.166,.142,.343),(1.016,.17,.151,.337),(1.044,.122,.244,.298)],black,2)
 for s in sides:
-    panel('Belly blade',[(.401,.257,.158,.418,.303,.189,0),(.426,.204,.178,.513,.284,.215,.005),(.542,.145,.151,.814,.35,.221,.027),(.759,.14,.143,.97,.488,.229,.036),(.955,.144,.145,1.053,.486,.193,.04),(1.016,.166,.15,1.065,.35,.164,.016),(1.041,.247,.16,1.05,.253,.161,.001)],s,deep,.014)
-    panel('Chin porcelain',[(.431,.252,.184,.421,.261,.19,0),(.533,.24,.21,.548,.259,.215,.002),(.802,.266,.226,.843,.317,.233,.005),(.969,.328,.234,1.005,.406,.23,.007),(1.015,.382,.213,1.047,.445,.207,0)],s,paint,.007)
+    # Recess the right blade below the exhaust. The port emerges from the graphite keel.
+    cut=[(.412,.192,.145,.431,.202,.159,0),(.447,.163,.15,.524,.202,.183,.004),(.574,.144,.147,.726,.17,.18,.012),(.715,.141,.144,.782,.248,.214,.021),(.79,.141,.144,.924,.452,.228,.031)]
+    standard=[(.401,.257,.158,.418,.303,.189,0),(.426,.204,.178,.513,.284,.215,.005),(.542,.145,.151,.814,.35,.221,.027),(.759,.14,.143,.97,.488,.229,.036)]
+    panel('Belly blade',(cut if s<0 else standard)+[(.955,.144,.145,1.053,.486,.193,.04),(1.016,.166,.15,1.065,.35,.164,.016),(1.041,.247,.16,1.05,.253,.161,.001)],s,deep,.014)
+    inset=[(.774,.238,.209,.786,.24,.214,0),(.812,.242,.223,.826,.265,.228,.002),(.869,.273,.23,.878,.309,.233,.005)]
+    stripe=[(.431,.252,.184,.421,.261,.19,0),(.533,.24,.21,.548,.259,.215,.002),(.802,.266,.226,.843,.317,.233,.005)]
+    panel('Chin porcelain',(inset if s<0 else stripe)+[(.969,.328,.234,1.005,.406,.23,.007),(1.015,.382,.213,1.047,.445,.207,0)],s,paint,.007)
     panel('Radiator gill',[(.65,.549,.18,.665,.577,.18,0),(.73,.493,.216,.779,.671,.214,.022),(.91,.429,.214,.96,.739,.238,.024),(1.044,.409,.193,1.179,.72,.241,.024),(1.071,.46,.181,1.263,.72,.207,.012)],s,dark,.024)
     panel('Side fairing',[(.639,.659,.184,.647,.669,.185,0),(.75,.603,.215,.79,.736,.196,.026),(.945,.587,.258,.953,.812,.209,.016),(1.088,.592,.269,1.113,.799,.25,.021),(1.235,.693,.25,1.294,.837,.265,.018),(1.312,.761,.222,1.393,.825,.224,.018)],s,red,.018)
     panel('Scythe',[(.679,.657,.207,.696,.668,.208,.003),(.831,.661,.245,.827,.714,.235,.004),(1.024,.667,.278,1.054,.758,.267,.004),(1.145,.682,.285,1.211,.794,.272,.004),(1.309,.791,.263,1.328,.818,.26,0)],s,paint,.007)
@@ -382,7 +393,7 @@ def canopy(x,y,z,h):
     return [(x+h*.29*cos(t),y*sin(t),z+h*cos(t)) for t in (radians(-85+170*i/24) for i in range(25))]
 cab=[(1.063,.139,.988,.163),(1.081,.148,.987,.164),(1.188,.169,.966,.161),(1.274,.178,.928,.152),(1.359,.166,.9,.112),(1.428,.125,.895,.049),(1.452,.088,.878,.027)]
 screen=[canopy(*p) for p in cab]
-skin('Windscreen',[r+[(x-.002,y*.976,z-.0035) for x,y,z in reversed(r)] for r in screen],glass,sub=2)
+skin('Windscreen',[r+[(x-.002,y*.976,z-.0035) for x,y,z in reversed(r)] for r in screen],glass,sub=2,ribbon=True)
 curve('Rolled upper lip',screen[0],.003,black)
 for s in [0,-1]:curve('Screen rail',[row[s] for row in screen],.006,black)
 collection('50  /  Powertrain')
@@ -421,7 +432,9 @@ for i in range(4):
     rod('Port flange',(.912,y,.563),(.939,y,.54),.032,titan)
 # Silencer and recessed genuine annular outlet, right side.
 a=V((.029,-.282,.503));v=V((.872,.024,-.489)).normalized()
-curve('Collector',[(.758,-.068,.222),(.579,-.272,.245),(.421,-.281,.286),a+.361*v,a+.29*v],.036,brass)
+disk('Heat socket',.664,-.175,.231,.055,.042,carbon,64,.004)
+band('Inconel flange',.664,-.197,.231,.047,.006,.01,titan,64)
+curve('Collector',[(.664,-.184,.231),(.663,-.212,.231),(.638,-.256,.235),(.579,-.272,.245),(.421,-.281,.286),a+.361*v,a+.29*v],.036,brass)
 def cone(n,p,q,r1,r2,m):
     return rod(n,a+p*v,a+q*v,r1,m,r2,56,.002)
 cone('Silencer',.046,.293,.069,.063,titan)
@@ -519,13 +532,25 @@ collection('70  /  Fixings and cutlines')
 parent=root
 for s in sides:
     for x,y,z in [(.762,.234,.674),(.991,.264,.721),(1.249,.258,.75),(.947,.226,.31),(.596,.201,.239),(.127,.169,.876),(.567,.209,.454)]:
+        if s<0 and x==.596:continue
         cap('Quarter turn',x,y*s,z,.005,s)
     for k in range(3):
         curve('Outlet spline',[(.843+k*.052,s*(.248+.009*k),.55),(.851+k*.054,s*(.251+.011*k),.56),(.909+k*.054,s*(.262+.009*k),.596)],.0035,titan)
     curve('Carbon tip edge',[(.688,s*.208,.648),(.857,s*.247,.605),(1.008,s*.267,.597),(1.109,s*.266,.632)],.003,black)
     curve('Seat stitch',[(.263,s*.126,.836),(.335,s*.119,.82),(.426,s*.107,.819),(.518,s*.086,.822)],.0012,titan)
     curve('Intake stay',[(1.078,s*.129,.769),(1.202,s*.19,.769),(1.353,s*.192,.803)],.011,black)
-    curve('Tank scallop',[(.62,s*.147,.888),(.7,s*.185,.934),(.822,s*.206,.962),(.932,s*.19,.953)],.003,deep)
+    # Follow the actual subdivided shoulder, bury both ends of the coach line.
+    tank=B.data.objects['Tank'].evaluated_get(B.context.evaluated_depsgraph_get())
+    edge=[]
+    for i in range(21):
+        t=i/20
+        x=.631+.301*t
+        z=.883+.061*t+.031*sin(t*pi)
+        ok,hit,_,_=tank.ray_cast((x,s*.35,z),(0,-s,0))
+        assert ok
+        hit.y-=s*(.0021 if i in (0,20) else .00025)
+        edge.append(hit)
+    curve('Tank scallop',edge,.00185,deep)
     for j in range(3):
         parent=rear
         arc('Sidewall emboss',0,.099*s,RR,.272+.003*j,.001,.001,100,185,tyre,48,0)

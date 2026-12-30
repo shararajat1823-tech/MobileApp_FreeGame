@@ -172,7 +172,7 @@ def moving(parts,against,poses):
                 pairs+=1
                 if bv.overlap(otherB):hit.setdefault(n+' / '+other,[]).append((a,mm))
     return dict(contacts=hit,comparisons=pairs,samples=len(poses))
-body=['Tank','Blade tail','Aft diffuser','Seat subframe','Carbon tip edge','Side fairing','Spar','Knee hollow','Brow','Windscreen','Screen rail','Ram cheek','Duct lip','Intake liner','Intake stay','Heat exchanger','Core rail','Radiator gill','Keel','Lower ram return','Belly blade','Quarter turn','Carbon undercut','Running recess','Scythe']
+body=['Tank','Blade tail','Aft diffuser','Seat subframe','Carbon tip edge','Side fairing','Spar','Knee hollow','Brow','Windscreen','Screen rail','Ram cheek','Duct lip','Intake liner','Intake stay','Heat exchanger','Core rail','Radiator gill','Keel','Heat socket','Inconel flange','Chin porcelain','Lower ram return','Belly blade','Quarter turn','Carbon undercut','Running recess','Scythe']
 frontPoses=[(a,h,rot('steer',a,'Z')@M.Translation(axis*(h/1000))) for a in range(-18,19,3) for h in range(0,66,5)]
 backPoses=[]
 for mm in range(0,56,5):
@@ -186,8 +186,38 @@ stats['clash']={
 'rear':moving(['R tyre','Boxed swing beam','Adjuster rail','Rear nut','Radial caliper'],body+['Pipe stay','Silencer','Collector','Carbon end cap','Subframe strut','Lift handle','Spring'],backPoses),
 'rotors':moving(['Ventilated steel','Rotor vane','Floating button'],['Radial caliper','Caliper crown','Piston','Pad lining','Inner pad housing','Caliper bridge'],[(0,0,M.Identity(4))])
 }
+stats['clash']['port']=moving(['Collector'],['Belly blade','Chin porcelain'],[(0,0,M.Identity(4))])
 stats['clash']['dash']=moving(['Dash housing','Dash glass'],body,[(0,0,M.Identity(4))])
 for k,z in stats['clash'].items():print(k,[(n,len(h)) for n,h in z['contacts'].items()])
+
+# Broad-phase by bounding boxes, then actual triangle vs circumscribed keep-out.
+# Cylinder contains tyre plus >=5 mm in every direction. 128 facets with tangent inradius.
+def faces_clear(idx,names,poses):
+    b=centres[idx];R=radii[idx]/1000;half=widths[idx]/2000
+    K=128; radius=(R+.00501)/cos(math.pi/K)
+    verts=np.array([[radius*cos(j*2*math.pi/K),s*(half+.00501),radius*sin(j*2*math.pi/K)] for s in [-1,1] for j in range(K)])+b
+    poly=[(j,(j+1)%K,(j+1)%K+K,j+K) for j in range(K)]+[tuple(reversed(range(K))),tuple(range(K,2*K))]
+    fixed={n:(bounds(points[n]),tree(n)) for n in names}
+    failed=[]
+    for a,h,t in poses:
+        p=tf(verts,t);box=bounds(p);bv=BVHTree.FromPolygons(p.tolist(),poly)
+        for n,(bb,ob) in fixed.items():
+            if (box[0]>bb[1]).any() or (box[1]<bb[0]).any():continue
+            if bv.overlap(ob):
+                failed.append([n,a,h])
+                continue
+            q=tf(points[n],t.inverted())-b
+            if np.any((np.abs(q[:,1])<half+.005)&(np.hypot(q[:,0],q[:,2])<R+.005)):failed.append([n,a,h])
+    return failed
+for idx,key,poses in [(0,'G14',frontPoses),(1,'G15',backPoses)]:
+    # Upper fork and crowns turn with the slider, so compare them in steering-local coordinates.
+    names=[n for n in static if (points[n][:,0].max()>.94 and points[n][:,2].min()<.75 if idx==0 else points[n][:,0].min()<.39 and points[n][:,2].min()<.76)]
+    fixed=[n for n in names if idx or not under(obj[n],'steer')]
+    failed=faces_clear(idx,fixed,poses)
+    if idx==0:failed+=faces_clear(idx,[n for n in names if n not in fixed],[(0,h,M.Translation(axis*(h/1000))) for h in range(0,66,5)])
+    stats[key+'BodyFaces']={'candidateMeshes':len(names),'unproved':len(failed),'examples':failed[:15]}
+    print('Surface sweep',key,len(names),len(failed),sorted(set(n for n,a,h in failed)),flush=True)
+    if failed:results[key]['status']='FAIL'
 
 # Match the saved review presets, including all turntable camera samples.
 source=Path(__file__).with_name('shoot.py').read_text(encoding='utf8')
@@ -202,10 +232,10 @@ def shot(name):
 for k in ['Hero','Aft',*ortho]:studio(k)
 for j in range(120):
     angle=2*math.pi*j/120
-    pose((.709+5.48*cos(angle),5.48*sin(angle),1.45),lens=64)
+    pose((.709+5.48*cos(angle),5.48*sin(angle),1.67),lens=64)
     shot('T'+str(j))
 check('G21',max(limits.values())<1,sorted(limits.items(),key=lambda kv:-kv[1])[:6])
 stats['checks']=results
 out.write_text(json.dumps(stats,indent=1,default=float)+'\n')
 print('SAVED',len(items),tot.tolist())
-if any(v['status']=='FAIL' for v in results.values()):raise RuntimeError('Unresolved source checks')
+if any(v['status']=='FAIL' for v in results.values()) or any(t['contacts'] for t in stats['clash'].values()):raise RuntimeError('Unresolved source checks')

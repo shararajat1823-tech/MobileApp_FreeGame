@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-D · S07 Vela · 30 December 2026
+
+First full image review exposed a collector crossing the lower painted blade, uneven windscreen reflections and the orbit horizon. Recessed the blade, connected the collector to a flanged socket, changed the screen return to quads, fitted the tank seam and raised the orbit lens. Independent reopen of 05 passed G01–G21 including 182 front and 12 rear expanded tyre tests and selected panel, brake, control and collector overlap checks. No visual or phase approval. A denoising failure required serialized secondary renders and overlapping native-resolution tiles for 4K. Base 1fda9a0f797fa695fbb6d24ab9d0eccb5feff3e3. Inspect regenerated renders and repeat all 25 source checks three times.
+
 ## 07-C · S07 Vela · 30 December 2026
 
 First refined build (02) exposed rear-chain clearance, dashboard datum, seam, bevel and missing pre-save inventory failures. Missing cosine import interrupted framing. Build 03 corrected closed caps and counts but failed rear guard and camera framing. Sampled clashes at the controls, brake rotors, swing beam and dash. Build 04 revised the guard and fork stays, calipers, exhaust alignment, dash placement, controls, upper panels and orbit distance. Fresh reopen passed 21 geometric checks once (1589 meshes). Further clearance and visual review pending. Local renders in progress. Base c77e2451d80b8186eb515556f2459d73d1e92a7b. Complete clearance, studio and turntable evidence and repeat source QA.

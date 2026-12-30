@@ -25,7 +25,25 @@ def pose(loc,look=target,lens=70,ortho=0):
 def shot(name):
     t=time.time()
     r.filepath=str(out/(name+'.png'))
-    B.ops.render.render(write_still=True)
+    if W<=1000:
+        B.ops.render.render(write_still=True)
+    else:
+        # Render overlapping crops at the requested native camera resolution.
+        # Keep only the centre of each crop. Denoising operates on the extra margin.
+        folder=out.parent/'tiles'/name
+        folder.mkdir(exist_ok=True,parents=True)
+        r.use_border=True;r.use_crop_to_border=True
+        for y in range(0,H,480):
+            for x in range(0,W,640):
+                path=folder/('%d-%d.png'%(x,y))
+                if path.exists():continue
+                left=max(x-48,0);bottom=max(y-48,0)
+                right=min(x+688,W);top=min(y+528,H)
+                r.border_min_x=(left+.05)/W;r.border_min_y=(bottom+.05)/H
+                r.border_max_x=min(1,(right+.05)/W);r.border_max_y=min(1,(top+.05)/H)
+                r.filepath=str(path)
+                B.ops.render.render(write_still=True)
+        r.use_border=False;r.use_crop_to_border=False
     print('STILL',name,round(time.time()-t,2),flush=True)
 ortho={'Right':(.709,-5,.56),'Left':(.709,5,.56),'Front':(6,0,.56),'Rear':(-5,0,.56),'Top':(.709,0,6)}
 def studio(key):
@@ -42,7 +60,7 @@ if mode=='spin':
     S.render.fps=24
     for i in range(120):
         angle=2*pi*i/120
-        pose((.709+5.48*cos(angle),5.48*sin(angle),1.45),lens=64)
+        pose((.709+5.48*cos(angle),5.48*sin(angle),1.67),lens=64)
         name='Vela-%03d'%i
         if not (out/(name+'.png')).exists():shot(name)
 elif mode=='film':
@@ -51,7 +69,7 @@ elif mode=='film':
     scene.render.resolution_percentage=100
     scene.render.fps=24;scene.frame_start=1;scene.frame_end=120
     scene.view_settings.view_transform='Standard'
-    seq=scene.sequence_editor_create().strips
+    seq=scene.sequence_editor_create().sequences
     clip=seq.new_image('Orbit',str(out/'Vela-000.png'),1,1)
     for i in range(1,120):clip.elements.append('Vela-%03d.png'%i)
     clip.frame_final_duration=120
@@ -73,7 +91,7 @@ elif mode in ['Clay','Wire']:
             for mod in o.modifiers:
                 if mod.type in ['SUBSURF','BEVEL','WEIGHTED_NORMAL']:mod.show_render=False
         wire=nodes.new('ShaderNodeWireframe')
-        wire.inputs[0].default_value=.00056
+        wire.inputs[0].default_value=.00095
         mix=nodes.new('ShaderNodeMixRGB')
         mix.inputs[1].default_value=(.45,.58,.71,1)
         mix.inputs[2].default_value=(.007,.02,.04,1)
