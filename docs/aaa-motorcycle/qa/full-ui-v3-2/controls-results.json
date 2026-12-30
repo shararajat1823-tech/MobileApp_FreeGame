@@ -1,0 +1,685 @@
+{
+  "web/index.html": "a03078aeabb51d6ce02e703994abf1d919ed2d204cf802f50e29918deaa7402c",
+  "staged": "eeab8af78bcf68c366dfa24dcc6365f3a9168f174a0a29643a9cee8dfad2e283",
+  "baseline": "fa0f2bba01ca38cf3848a886a36e5a83f04d4f333dc96d1489bf8b32597f89ed",
+  "browser": "Chrome 159.0.8154.113, WebKit 26.0, macOS 26.6",
+  "viewport": [
+    430,
+    932
+  ],
+  "deviceScaleFactor": 2,
+  "baselineCapture": {
+    "normal": [
+      {
+        "t": 1798670271.2522001,
+        "ms": 890,
+        "speed": 35,
+        "live": false,
+        "stage": "Ready"
+      },
+      {
+        "t": 1798670272.4654002,
+        "ms": 2040,
+        "speed": 78,
+        "live": false,
+        "stage": "Ready"
+      }
+    ],
+    "boost": [
+      {
+        "t": 1798670277.6662002,
+        "ms": 880,
+        "speed": 35,
+        "live": false,
+        "stage": "Ready"
+      },
+      {
+        "t": 1798670278.9317002,
+        "ms": 2030,
+        "speed": 92,
+        "live": true,
+        "stage": "Boost"
+      }
+    ],
+    "additionalKmh": 14,
+    "files": {
+      "default.png": "8b22e7612e5c5e191a8640e7d1383979b09b597505d4dde754cf6f6f95099fed",
+      "normal.png": "a9990dbbad032bae7aa797f3d735e200aa7c8f127a32ad5c00964d00d7555e63",
+      "turbo.png": "1813f16a576e5a2a09caed8304a886dc5d8fd8bd4814ea767128ef646bfe8f77",
+      "released.png": "c465fc286a42f4d0620a894e255c5c57c67b9c6dfe6d9b611cb49b8919599577",
+      "braking.png": "a8c3419daae6cf0f209acb227c4f69144c5d41f8c3301407615d2189046c8094"
+    }
+  },
+  "runs": [
+    {
+      "cycle": 1,
+      "logs": {
+        "room": "9d295e295efdcbb8c8966bf397e64bc094a96692adb5812a93adf9b775cb8b1e",
+        "jets": "69a723136e7a08c52e2eb5da3b9e9060bf786194261b08085a99dcb173382482",
+        "staged": "42a9b155051596a3878bbdd54c96265c51bbb28f7b4afb1198c42bcb61805720",
+        "fallback": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d",
+        "ride": "5b17a5ab14527ae368e9a712a98f9a96c9e3e2a0fd721802da37261d3a851769",
+        "quay": "2c5ea64e0555e4c50cf6f8d9f386271162656a3c192aa6df62c739c95600aacb",
+        "handling": "8a323c13b28dbab6a943ef79b12c888792f08e11ad90091f7092dba85f5ca520",
+        "inspection": "5ebfac966e2a4a124a968e6e20665ff454e7675873773490d65b48bf2fad36af",
+        "build": "0f70fd1fb3d7298906cc6313ea1a92ec019ecb6d0cfff81601f10a20e4aaa2f2",
+        "typecheck": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "lint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "node": "e5340ab3f06ef053b9ce84c66cc316ce5d48edc0fc98eddbd46ba9b1e0060988"
+      },
+      "browserAudits": {
+        "apple": {
+          "checks": 52,
+          "sha256": "f59988a15654b984c13aa36c20e6709da4f01007bac8ae763c9186efa9cf8488"
+        },
+        "appleFlow": {
+          "checks": 37,
+          "sha256": "4fb0b79d4e3b0b64146ae412b51c7b0d7f0e05355d669443485ff29e45174808",
+          "signals": [
+            [
+              9914,
+              "READY"
+            ],
+            [
+              11081,
+              "3"
+            ],
+            [
+              12079,
+              "2"
+            ],
+            [
+              13167,
+              "1"
+            ],
+            [
+              14240,
+              "GO"
+            ]
+          ],
+          "overlap": false
+        },
+        "flow": {
+          "checks": 37,
+          "sha256": "854a6fe9ef86d7a4419a5b80f8a48abc6beac5d89ad982e4d35d9e68954c0648",
+          "signals": [
+            [
+              10531,
+              "READY"
+            ],
+            [
+              11998,
+              "3"
+            ],
+            [
+              13014,
+              "2"
+            ],
+            [
+              14015,
+              "1"
+            ],
+            [
+              15365,
+              "GO"
+            ]
+          ],
+          "overlap": false
+        },
+        "fleet": {
+          "checks": 266,
+          "sha256": "6e5c4016464cdae02ec8e46814dbeb883b9809f1f7df5c76a2791019254b5a0f"
+        },
+        "menu": {
+          "checks": 142,
+          "sha256": "40c12e8e4ee862db7abf1ecc405ca8bb749c54f39f0a10bdb3088954f2dccf42"
+        },
+        "launch": {
+          "checks": 15,
+          "sha256": "3f90f564103444ff165b9126ad6bb9f6fdd8f0416f623d61de80d6291d2efbf7"
+        },
+        "skyline": {
+          "checks": 11,
+          "sha256": "8bf20eb05fc1359c9ecc90b1c5afb4394fe18b7ad18cbc594807a50e85ec7049"
+        },
+        "turbo": {
+          "checks": 18,
+          "sha256": "9a04c9ec490f584f29805b82606de39b03edd40d5cb9dfe908a21e93a1635315"
+        }
+      },
+      "boost": {
+        "normal": [
+          {
+            "t": 1798670818.7614,
+            "ms": 890,
+            "speed": 35,
+            "live": false,
+            "stage": "Ready"
+          },
+          {
+            "t": 1798670820.3906,
+            "ms": 2040,
+            "speed": 78,
+            "live": false,
+            "stage": "Ready"
+          }
+        ],
+        "boost": [
+          {
+            "t": 1798670826.1636999,
+            "ms": 880,
+            "speed": 35,
+            "live": false,
+            "stage": "Ready"
+          },
+          {
+            "t": 1798670828.0403,
+            "ms": 2030,
+            "speed": 160,
+            "live": true,
+            "stage": "Boost"
+          }
+        ],
+        "additionalKmh": 82,
+        "files": {
+          "default.png": "b8f9038678519516cf8e628b4511d08348642977afadd49439de185d9d22840c",
+          "normal.png": "7fd60a1744e5a1af8aa776fefae14ba66d3e49429d84f9f538d6004f71b8f5cd",
+          "pause.png": "55455da3722a0332e573bd537c9c5de2285f88c106932e6b041569ae24eae546",
+          "turbo.png": "f8626a79576b7326d15915ec82425f20a07a58b957d5f51a8f30e35ee5b758f9",
+          "released.png": "995d2dddf21e2afb71fb3b72f5285d6f373596edb1f7abf97e4b9fe9af207c82",
+          "braking.png": "ded2f7bafa813fc2892417d2c6e2d0bf3ee2478cda62ef63d7f9f865861354b4"
+        }
+      },
+      "jets": [
+        "11d78531cda505049aad8a2b0f7e2e5e0632d0b0867cad8c7c91a2236d06d898",
+        "dd6e94207ab72f15383c48dfd2774fb055d7bc0ce43c1e12f2a0ae2a51f6201b",
+        "2643e7f921e98e15dcf1d14cefa2bf130128cf8dbf882346fe19a9fc6f9bb9e0",
+        "6f8d49aa407b0f3fd65c3f54edce3845850aa25a52c1d79dd75ade869bc2de03",
+        "907e3a24ca24036fcda6c3c0fc50ec7fa722fa83ff72cb4eaab52ea4742719e2",
+        "35ca41370008c2dad7cec5b98e3c56d6d1a1afb82892f12406b8bf4fd475f8b5"
+      ],
+      "manual": [
+        [
+          1.0009548044107623,
+          2.944652849641287,
+          614,
+          0
+        ],
+        [
+          1.001224657436673,
+          3.320745856218351,
+          519,
+          0
+        ],
+        [
+          1.0007053363634444,
+          3.654233512428101,
+          532,
+          0
+        ],
+        [
+          1.000967107481536,
+          3.714858500946408,
+          544,
+          0
+        ],
+        [
+          1.0004515592343208,
+          3.3806136502614605,
+          574,
+          0
+        ],
+        [
+          1.0008085066552872,
+          3.7391925341288266,
+          543,
+          0
+        ],
+        [
+          1.0002487209737392,
+          3.2910901463218263,
+          603,
+          0
+        ],
+        [
+          1.0001734191287541,
+          3.653285429674042,
+          621,
+          0
+        ],
+        [
+          1.0003023632845525,
+          3.7202495221661875,
+          584,
+          0
+        ],
+        [
+          1.0002241806044083,
+          3.484214421956998,
+          674,
+          0
+        ]
+      ]
+    },
+    {
+      "cycle": 2,
+      "logs": {
+        "room": "9d295e295efdcbb8c8966bf397e64bc094a96692adb5812a93adf9b775cb8b1e",
+        "jets": "69a723136e7a08c52e2eb5da3b9e9060bf786194261b08085a99dcb173382482",
+        "staged": "42a9b155051596a3878bbdd54c96265c51bbb28f7b4afb1198c42bcb61805720",
+        "fallback": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d",
+        "ride": "5b17a5ab14527ae368e9a712a98f9a96c9e3e2a0fd721802da37261d3a851769",
+        "quay": "2c5ea64e0555e4c50cf6f8d9f386271162656a3c192aa6df62c739c95600aacb",
+        "handling": "8a323c13b28dbab6a943ef79b12c888792f08e11ad90091f7092dba85f5ca520",
+        "inspection": "5ebfac966e2a4a124a968e6e20665ff454e7675873773490d65b48bf2fad36af",
+        "build": "0f70fd1fb3d7298906cc6313ea1a92ec019ecb6d0cfff81601f10a20e4aaa2f2",
+        "typecheck": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "lint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "node": "d18fe439b2aeaf3a287b621a459b7982755f42b4d02729fc522b0d6502718adb"
+      },
+      "browserAudits": {
+        "apple": {
+          "checks": 52,
+          "sha256": "cc54ed1d761124247e25d91914aad8276866ddee825748e26bcb57e1ce0f5e05"
+        },
+        "appleFlow": {
+          "checks": 37,
+          "sha256": "1c56237dda9671981223c6b57ab2e671a35a67a20690628168d0b921ff8a7a96",
+          "signals": [
+            [
+              6551,
+              "READY"
+            ],
+            [
+              7625,
+              "3"
+            ],
+            [
+              8625,
+              "2"
+            ],
+            [
+              9643,
+              "1"
+            ],
+            [
+              10645,
+              "GO"
+            ]
+          ],
+          "overlap": false
+        },
+        "flow": {
+          "checks": 37,
+          "sha256": "050b4cf1dbc577e55335a8b00bf31a224efd59236bd12e514d81a25026d776b1",
+          "signals": [
+            [
+              10931,
+              "READY"
+            ],
+            [
+              12381,
+              "3"
+            ],
+            [
+              13380,
+              "2"
+            ],
+            [
+              14397,
+              "1"
+            ],
+            [
+              16066,
+              "GO"
+            ]
+          ],
+          "overlap": false
+        },
+        "fleet": {
+          "checks": 266,
+          "sha256": "dfee684c65ead23d5b8ce04624665aebfb504bfbb79683e39fd92740028cf160"
+        },
+        "menu": {
+          "checks": 142,
+          "sha256": "db71b57849ca3219f0c7331926b7031ea610f0a1ad3c70e1553089a86ccc8f62"
+        },
+        "launch": {
+          "checks": 15,
+          "sha256": "da928755f4708fb814d0878a20181b45b915f0595c90c6fdd33adf2e90b19a23"
+        },
+        "skyline": {
+          "checks": 11,
+          "sha256": "c6909effd66e4ae77766dec3aa7ad88374f3413803cb4a5bf35a283076d7dc76"
+        },
+        "turbo": {
+          "checks": 18,
+          "sha256": "7efe27601431a5806d7a7f37263d788f9c383c9de0e1903059fdc8aceeb0d5fa"
+        }
+      },
+      "boost": {
+        "normal": [
+          {
+            "t": 1798670870.7998002,
+            "ms": 890,
+            "speed": 35,
+            "live": false,
+            "stage": "Ready"
+          },
+          {
+            "t": 1798670872.0149,
+            "ms": 2040,
+            "speed": 78,
+            "live": false,
+            "stage": "Ready"
+          }
+        ],
+        "boost": [
+          {
+            "t": 1798670877.5511,
+            "ms": 880,
+            "speed": 35,
+            "live": false,
+            "stage": "Ready"
+          },
+          {
+            "t": 1798670878.8149,
+            "ms": 2030,
+            "speed": 161,
+            "live": true,
+            "stage": "Boost"
+          }
+        ],
+        "additionalKmh": 83,
+        "files": {
+          "default.png": "33e91267f2ec919c4665723e9b69535fe33777853f88385defdd498e5eaa19e1",
+          "normal.png": "8264e544d87178d53b902dd85226d6b9a3978a02ae8a5bfce5e8e2437c859d7d",
+          "pause.png": "8421830961f74c4fcecc8874445fd0286397ea907f5bc3d0be848182d1308eeb",
+          "turbo.png": "db1283dc39502f8112791328d6f495b22f36a2630c7146b6cb00a7c328f5b183",
+          "released.png": "7a4e2dfb619f287977aa73a9dba84f4a5aa85beed4191cb75cda4f55c8d82202",
+          "braking.png": "f7855f9ca541969048670557dd3ebbe3928d4bdb6bcb0d3c5b372686d4ac2161"
+        }
+      },
+      "jets": [
+        "a3a41d8dd31b19eff89213f91b6667f2345f135b602cdc00f6cce5148853d2e4",
+        "716bd2b1fbec8ad2fb5671fc341f84227241d8f53e0867da797386dce91641ca",
+        "66db7a22c8b38b4ccf441b41ce111f61886dd9683cf1531ca23bd3d0f3114831",
+        "66e5c854641bc3223252606e6a8434e543e8f7197e84fba9221f5e9c88e5e6e6",
+        "714feb389afd37dc5a10487d91dac2b5b4e7dda5b7530f015e6c8ab59281acf5",
+        "35ca41370008c2dad7cec5b98e3c56d6d1a1afb82892f12406b8bf4fd475f8b5"
+      ],
+      "manual": [
+        [
+          1.0009548044107623,
+          2.944652849641287,
+          614,
+          0
+        ],
+        [
+          1.001224657436673,
+          3.320745856218351,
+          519,
+          0
+        ],
+        [
+          1.0007053363634444,
+          3.654233512428101,
+          532,
+          0
+        ],
+        [
+          1.000967107481536,
+          3.714858500946408,
+          544,
+          0
+        ],
+        [
+          1.0004515592343208,
+          3.3806136502614605,
+          574,
+          0
+        ],
+        [
+          1.0008085066552872,
+          3.7391925341288266,
+          543,
+          0
+        ],
+        [
+          1.0002487209737392,
+          3.2910901463218263,
+          603,
+          0
+        ],
+        [
+          1.0001734191287541,
+          3.653285429674042,
+          621,
+          0
+        ],
+        [
+          1.0003023632845525,
+          3.7202495221661875,
+          584,
+          0
+        ],
+        [
+          1.0002241806044083,
+          3.484214421956998,
+          674,
+          0
+        ]
+      ]
+    },
+    {
+      "cycle": 3,
+      "logs": {
+        "room": "9d295e295efdcbb8c8966bf397e64bc094a96692adb5812a93adf9b775cb8b1e",
+        "jets": "69a723136e7a08c52e2eb5da3b9e9060bf786194261b08085a99dcb173382482",
+        "staged": "42a9b155051596a3878bbdd54c96265c51bbb28f7b4afb1198c42bcb61805720",
+        "fallback": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d",
+        "ride": "5b17a5ab14527ae368e9a712a98f9a96c9e3e2a0fd721802da37261d3a851769",
+        "quay": "2c5ea64e0555e4c50cf6f8d9f386271162656a3c192aa6df62c739c95600aacb",
+        "handling": "8a323c13b28dbab6a943ef79b12c888792f08e11ad90091f7092dba85f5ca520",
+        "inspection": "5ebfac966e2a4a124a968e6e20665ff454e7675873773490d65b48bf2fad36af",
+        "build": "0f70fd1fb3d7298906cc6313ea1a92ec019ecb6d0cfff81601f10a20e4aaa2f2",
+        "typecheck": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "lint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "node": "4aee370471f87908b146a0b2597347e15dbd975666900ceca9ac57b5f553487e"
+      },
+      "browserAudits": {
+        "apple": {
+          "checks": 52,
+          "sha256": "dcf02c03d376c9e0172e1d7a4262bfc77a716efd258099b5cf0f9031fcb5796f"
+        },
+        "appleFlow": {
+          "checks": 37,
+          "sha256": "0ab37fd099f16eefae5b22a3ed6b0747fe33b2c0a6fe4754abaeb83a9566c6ff",
+          "signals": [
+            [
+              8675,
+              "READY"
+            ],
+            [
+              9873,
+              "3"
+            ],
+            [
+              10873,
+              "2"
+            ],
+            [
+              11877,
+              "1"
+            ],
+            [
+              12965,
+              "GO"
+            ]
+          ],
+          "overlap": false
+        },
+        "flow": {
+          "checks": 37,
+          "sha256": "319ec3bacadfa4554922168c18345957262fa920b0ead2585e098cce59cbe34b",
+          "signals": [
+            [
+              10626,
+              "READY"
+            ],
+            [
+              12237,
+              "3"
+            ],
+            [
+              13237,
+              "2"
+            ],
+            [
+              14256,
+              "1"
+            ],
+            [
+              15589,
+              "GO"
+            ]
+          ],
+          "overlap": false
+        },
+        "fleet": {
+          "checks": 266,
+          "sha256": "f6313b2dc610fadaf3443dbc9efc3612ba45c8b5af43ae906ef313d6a0f1566f"
+        },
+        "menu": {
+          "checks": 142,
+          "sha256": "d654ab2256c921d32ca9b8d48437161b883813d59bf79d6271bc6c6d6dccc47f"
+        },
+        "launch": {
+          "checks": 15,
+          "sha256": "77de9a5be7c8f023b9fb32c58a992633f0afc0dd5ce1dc4e8555737ee7fa338a"
+        },
+        "skyline": {
+          "checks": 11,
+          "sha256": "9df148dfe32a7838f2016ac7ae9ea5653d415979f6b65074b661a23daac0836b"
+        },
+        "turbo": {
+          "checks": 18,
+          "sha256": "bf87d5823e0f28bdc96f5d0d6d478a3dc00141d6134d80a71a8769b64970b0fb"
+        }
+      },
+      "boost": {
+        "normal": [
+          {
+            "t": 1798670917.1105,
+            "ms": 890,
+            "speed": 35,
+            "live": false,
+            "stage": "Ready"
+          },
+          {
+            "t": 1798670918.6088,
+            "ms": 2040,
+            "speed": 78,
+            "live": false,
+            "stage": "Ready"
+          }
+        ],
+        "boost": [
+          {
+            "t": 1798670924.4772003,
+            "ms": 880,
+            "speed": 35,
+            "live": false,
+            "stage": "Ready"
+          },
+          {
+            "t": 1798670926.0421002,
+            "ms": 2030,
+            "speed": 161,
+            "live": true,
+            "stage": "Boost"
+          }
+        ],
+        "additionalKmh": 83,
+        "files": {
+          "default.png": "c8377aa59599558c3569a76563073b94e0fdbaa9047355c6ebde11fc4311a8db",
+          "normal.png": "5c7a39a9b619add17bef92441db673094e83028ef685a3e7ba3259a5da16666e",
+          "pause.png": "e01e16a879da95224744da5acdd1ad87365971c9779b3716df0f5e99b6377982",
+          "turbo.png": "0e1edab0a21bb339d1f259f81143bdf639aef2de160a359fef98c0f65bb6378a",
+          "released.png": "226cac1fc9f5ff64d18ad70a6a55def1926fb79e02392dcd33c9bb0f79771cac",
+          "braking.png": "03b41bd568a6e63515c19e0fea3c16cf930faf09415ef0ab403bfedeedecc3c9"
+        }
+      },
+      "jets": [
+        "2f525c9f2e9f66b79c21c605506caac82e4f3a31376c46b6a60339164d797011",
+        "957b243ef31aa5c72b8d42d5eb48b7e0db9d8ad63acfa5f2dfb44eebb7c049f8",
+        "a1eab4fcc4f6d410a502a66f6a05fd29c01714152bddf971ab795faf9cd5e1a0",
+        "8676f4aee998512bc1538548346575799b5361c696b2fb48641443aac721abb3",
+        "f29f981ff1713ae18a66f3b43ed8d30cd0aa1bd2825260923bb45fd77542c8e6",
+        "68662843bcb2c8a279a63448b3a3a1e2c4eb89cba314a6e9aaf63e2f66c7b4eb"
+      ],
+      "manual": [
+        [
+          1.0009548044107623,
+          2.944652849641287,
+          614,
+          0
+        ],
+        [
+          1.001224657436673,
+          3.320745856218351,
+          519,
+          0
+        ],
+        [
+          1.0007053363634444,
+          3.654233512428101,
+          532,
+          0
+        ],
+        [
+          1.000967107481536,
+          3.714858500946408,
+          544,
+          0
+        ],
+        [
+          1.0004515592343208,
+          3.3806136502614605,
+          574,
+          0
+        ],
+        [
+          1.0008085066552872,
+          3.7391925341288266,
+          543,
+          0
+        ],
+        [
+          1.0002487209737392,
+          3.2910901463218263,
+          603,
+          0
+        ],
+        [
+          1.0001734191287541,
+          3.653285429674042,
+          621,
+          0
+        ],
+        [
+          1.0003023632845525,
+          3.7202495221661875,
+          584,
+          0
+        ],
+        [
+          1.0002241806044083,
+          3.484214421956998,
+          674,
+          0
+        ]
+      ]
+    }
+  ]
+}

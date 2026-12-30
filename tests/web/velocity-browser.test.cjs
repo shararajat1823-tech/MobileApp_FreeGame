@@ -106,6 +106,13 @@ const root=staged?path.resolve(process.env.MOTO_RACE_DIR):path.resolve(__dirname
   assert.equal(await pace(180,1/30),1)
   assert.equal(await pace(160,.04),.77)
   assert.equal(await pace(1800,1/60),1)
+  // This replay fixture accelerates for three laps without steering.
+  // Select automatic turning explicitly and leave throttle independent.
+  assert.equal(await page.evaluate(()=>race.settings.autoTurn),false)
+  await tap('settings')
+  await tap('autoTurn')
+  assert.equal((await profile()).settings.autoTurn,true)
+  await tap('back')
   await tap('auto')
   assert.equal(await page.locator('.vx-auto').textContent(),'Manual')
   await tap('go')
@@ -180,6 +187,7 @@ const root=staged?path.resolve(process.env.MOTO_RACE_DIR):path.resolve(__dirname
   assert.equal(await page.evaluate(()=>race.me.color),0x00a576)
   await tap('paint1')
   const converted=await profile()
+  assert.equal(await page.evaluate(()=>race.settings.autoTurn),false,'old saves start in manual')
   assert.deepEqual([converted.cash,converted.stage,converted.owned,converted.mods[0].levels],[2350,4,[0,2],[1,0,0,0]])
   await page.evaluate(()=>{
    localStorage.removeItem('gameweplay.velocity.v1')
@@ -188,6 +196,7 @@ const root=staged?path.resolve(process.env.MOTO_RACE_DIR):path.resolve(__dirname
   await page.reload()
   await tap('settings')
   assert.ok(await exit.isHidden())
+  await tap('autoTurn')
   await tap('units')
   await tap('calm')
   await tap('render')
@@ -203,6 +212,7 @@ const root=staged?path.resolve(process.env.MOTO_RACE_DIR):path.resolve(__dirname
   await tap('back')
   await page.reload()
   await page.waitForSelector('.vx-go')
+  assert.equal((await profile()).settings.autoTurn,true)
   assert.equal((await profile()).settings.units,1)
   assert.equal((await profile()).settings.calm,true)
   assert.equal((await profile()).settings.render,1)
@@ -458,6 +468,12 @@ const root=staged?path.resolve(process.env.MOTO_RACE_DIR):path.resolve(__dirname
    drawRace()
    return pass&&clear&&!racers[1].falls
   }),'AI chooses a clear side and passes')
+  // Recheck the original lane assist, friction and ABS behaviour with
+  // automatic steering explicitly selected after the clean profile reset.
+  await page.locator('#vx [aria-label="Pause"]').tap()
+  await tap('autoTurn')
+  assert.equal((await profile()).settings.autoTurn,true)
+  await tap('go')
   // Steer twice into a bend, then steer against it. A correction should
   // unload the tyres, and letting go should stop lateral travel promptly.
   const handling=await page.evaluate(()=>{

@@ -467,3 +467,7 @@ Retain [07-P20](qa/phase-07/RIDER.md#07-p20) and earlier holds including missing
 ## UI-TEST-03-QA · Continuing holds
 
 The current player follows the centreline without input. Existing 07-P20 holds remain.
+
+## UI-TEST-03 · Continuing holds
+
+Existing [07-P20 holds](qa/phase-07/RIDER.md#07-p20) remain. Quay uses the same Auto turn setting and has no boost control. Phone and owner review remain open. See the [attempts and corrections](qa/full-ui-v3-2/CONTROLS.md#attempts-and-corrections).

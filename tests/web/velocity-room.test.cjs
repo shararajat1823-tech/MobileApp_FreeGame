@@ -58,6 +58,13 @@ const server=http.createServer((req,res)=>{
   const {contexts,pages}=await room(['Asha','Ravi','Lee','Maya'],{
    slug:'velocity-x',
    beforeStart:async([host,...guests])=>{
+    // Only the first guest opts into auto turn. The host must keep the
+    // other players' independent manual steering when input is relayed.
+    await guests[0].evaluate(()=>{
+     const session=vxSession()
+     session.save.settings={...session.save.settings,autoTurn:true}
+     session.persist()
+    })
     assert.ok(await host.locator('.begin').isDisabled())
     await guests[0].locator('.vx-ready').click()
     await guests[0].getByText('Ready ✓ · Cancel').waitFor()
@@ -78,6 +85,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await p.evaluate(()=>grid.track),2)
   }
   await host.waitForFunction(()=>grid.racers[1].v>12)
+  assert.deepEqual(await host.evaluate(()=>grid.racers.slice(1).map(r=>r.autoTurn)),[true,false,false])
   await guest.keyboard.down('Space')
   await host.waitForFunction(()=>grid.racers[1].brake)
   await guest.keyboard.up('Space')

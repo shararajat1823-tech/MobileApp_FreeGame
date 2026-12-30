@@ -17,7 +17,7 @@ const root=path.resolve(__dirname,'../../web')
    const body=fs.readFileSync(file,'utf8')
     .replaceAll('raf=requestAnimationFrame(frame)','window.draw=()=>frame(last+16)')
     .replace('const route=new Path2D()',`window.g={
-     me,keys,track,limits,length,bend,drive,resetGrid,selectBike,begin,
+     me,keys,track,limits,length,bend,drive,resetGrid,selectBike,begin,settings,roadAngle,at,
      get status(){return state},get time(){return elapsed},step(n){while(n-->0)tick(1/120)}
     };const route=new Path2D()`)
    return route.fulfill({body,contentType:'text/html'})
@@ -33,6 +33,36 @@ const root=path.resolve(__dirname,'../../web')
    await p.waitForFunction(t=>g.track===t,j,{timeout:12000})
    const set=await p.evaluate(()=>{
     const {keys,me:r,length,track,bend,limits}=g,arr=[]
+    const wrapRad=v=>Math.atan2(Math.sin(v),Math.cos(v))
+    const index=Array.from(limits).findIndex((_,i)=>Math.abs(bend(i*length/limits.length))>.008)
+    const start=index*length/limits.length
+    const manual=[]
+    for(const input of ['left',null,'right']){
+     g.settings.autoTurn=false
+     keys.clear()
+     g.resetGrid()
+     Object.assign(r,{s:start,v:22,x:0,grace:1})
+     if(input)keys.add(input)
+     for(let n=0;n<54;n++)g.drive(r,1/120)
+     const curve=wrapRad(g.roadAngle(r.s)-g.roadAngle(start))
+     manual.push([curve,wrapRad(curve+r.yawOffset),r.x,r.falls])
+    }
+    // Follow a point on the road with discrete left/right button presses.
+    // Only this test driver can see the target. Production manual mode
+    // receives nothing except the same input events as a human.
+    g.resetGrid();keys.clear()
+    let edge=0,turns=0
+    for(let i=0;i<2400&&r.s<length&&!r.fall;i++){
+     const aim=g.at(r.s+Math.max(10,r.v*.7)).sub(g.at(r.s,r.x))
+     const error=wrapRad(Math.atan2(aim.z,aim.x)-g.roadAngle(r.s)-r.yawOffset)
+     keys.clear()
+     if(Math.abs(error)>.012){keys.add(error>0?'right':'left');turns++}
+     for(let n=0;n<6&&!r.fall;n++)g.drive(r,1/120)
+     edge=Math.max(edge,Math.abs(r.x))
+    }
+    const lap=[r.s/length,edge,turns,r.falls]
+    // The original stress sweeps alternate steering on a guided line.
+    g.settings.autoTurn=true
     const tight=Array.from(limits).map((_,i)=>i*length/limits.length).sort((a,b)=>Math.abs(bend(b))-Math.abs(bend(a)))[0]
     for(let k=0;k<vxBikes.length;k++){
      g.selectBike(k)
@@ -61,8 +91,14 @@ const root=path.resolve(__dirname,'../../web')
      if(k%150===0)draw()
     }
     keys.clear();draw()
-    return {arr,finish:[track,g.status,r.gates,r.falls,g.time,r.splits]}
+    return {arr,manual,lap,finish:[track,g.status,r.gates,r.falls,g.time,r.splits]}
    })
+   console.log('Manual lap',j,set.lap)
+   assert(set.lap[0]>=1&&set.lap[1]<7.35&&set.lap[2]>0&&!set.lap[3])
+   const [left,straight,right]=set.manual
+   assert(Math.abs(straight[0])>.015&&Math.abs(straight[1])<.001,JSON.stringify(set.manual))
+   assert(left[1]<-.1&&right[1]>.1&&left[2]<straight[2]&&right[2]>straight[2])
+   assert(set.manual.every(row=>!row[3]))
    assert.deepEqual(set.finish.slice(0,4),[j,'finish',3,0])
    assert.ok(set.finish[5].every(t=>t>0))
    console.log('Track',j,'complete in',set.finish[4].toFixed(2),'s')

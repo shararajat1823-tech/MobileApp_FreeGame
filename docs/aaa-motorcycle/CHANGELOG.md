@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## UI-TEST-03 · 31 December 2026
+
+Implemented [optional auto turn and blue boost](qa/full-ui-v3-2/CONTROLS.md). All 20 scoped test groups passed three consecutive cycles. Base a7175d79221981ef5148aa677441d8db8346f4d2. Updated web/index.html, four Moto Apex test suites, turbo.cjs, jets.cjs, motorcycle records and [checks](qa/full-ui-v3-2/controls-results.json). The controlled speed comparison reached 160–161 km/h with boost and 78 km/h without it after 1.15 seconds starting at 35 km/h. See the [remote receipt](qa/REMOTE_RECEIPT.md).
+
 ## UI-TEST-03-QA · 31 December 2026
 
 Recorded the [steering and boost baseline](qa/full-ui-v3-2/CONTROLS.md). Base aed386da95b3f39ab26c9ea5467c5537398f1d1d. Documentation checkpoint. No game edits published in this step.

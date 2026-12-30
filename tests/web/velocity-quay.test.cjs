@@ -24,7 +24,7 @@ const lance='vx-vela.js',stock='vx-quay-frame.js',drive='vx-quay-drive.js'
    if(blockSnow&&name==='vx-quay-snow.js')return r.abort()
    if(name!=='index.html')return r.fulfill({path:path.join(root,name)})
    const body=fs.readFileSync(path.join(root,name),'utf8')
-    .replace("state('grid');frame(last)","window.quay={scene,bones,renderer,step,wheels,cam,pivot,particles,reflection,get stage(){return stage},get speed(){return speed},get lane(){return lane},get progress(){return progress}};state('grid');frame(last)")
+    .replace("state('grid');frame(last)","window.quay={autoTurn,heading,mount,scene,bones,renderer,step,wheels,cam,pivot,particles,reflection,get stage(){return stage},get speed(){return speed},get lane(){return lane},get progress(){return progress}};state('grid');frame(last)")
     .replaceAll('raf=requestAnimationFrame(frame)','window.advance=()=>frame(last+1000/60)')
    return r.fulfill({body,contentType:'text/html'})
   })
@@ -93,6 +93,40 @@ const lance='vx-vela.js',stock='vx-quay-frame.js',drive='vx-quay-drive.js'
    assert.equal(await colour(),finish)
   }
   assert.equal(environments.size,5)
+  // With no saved setting, the same world bearing must persist while
+  // the roadway changes direction. Test both steering directions before
+  // opting into the original hands-free lap below.
+  assert.equal(await page.evaluate(()=>quay.autoTurn),false)
+  await tap('ride')
+  const straight=await page.evaluate(()=>{
+   const q=quay
+   for(let i=0;i<500&&q.speed<12;i++)q.step(1/120)
+   advance()
+   const initial=q.mount.rotation.y
+   for(let i=0;i<180;i++)q.step(1/120)
+   advance()
+   return [initial,q.mount.rotation.y,q.heading(q.progress),q.lane]
+  })
+  assert(Math.abs(straight[0]-straight[1])<1e-6)
+  assert(Math.abs(straight[1]-straight[2])>.01&&Math.abs(straight[3])<6.89)
+  for(const key of ['ArrowRight','ArrowLeft']){
+   await tap('pause');await tap('again')
+   await page.evaluate(()=>{for(let i=0;i<500&&quay.speed<12;i++)quay.step(1/120)})
+   await page.keyboard.down(key)
+   await page.evaluate(()=>{for(let i=0;i<30;i++)quay.step(1/120);advance()})
+   await page.keyboard.up(key)
+   const yaw=await page.evaluate(()=>quay.mount.rotation.y)
+   assert(key==='ArrowRight'?yaw<straight[0]-.05:yaw>straight[0]+.05)
+  }
+  await page.evaluate(()=>{
+   const session=vxSession()
+   session.save.settings={...session.save.settings,autoTurn:true}
+   session.persist()
+  })
+  await page.reload()
+  await page.waitForSelector('[data-q=ride]')
+  assert.equal(await page.evaluate(()=>quay.autoTurn),true)
+  console.log('Quay manual heading, left, right and saved Auto Turn passed')
   await tap('ride');await run(2);await tap('pause');await tap('grid')
   assert.equal(await page.evaluate(()=>quay.stage),'grid')
   await tap('ride')

@@ -74,3 +74,7 @@ The [test record](qa/full-ui-v3-2/OPENING.md) and [source hashes](qa/full-ui-v3-
 ### UI-TEST-02 · Midnight Circuit and race screens
 
 Original GameWePlay runtime geometry for trusses, edge lights, tower façades and roofs, skyline and wet road shading, signal and menu vector paths, rider pose and camera curves. All changes are authored in web/index.html using the existing Three.js and metre-scale coordinate system. No new imported artwork, audio, skeleton, animation clip, redistribution rights, vendor, exported texture set or third-party dependency. Existing Lance, rider and road material attribution and original source holds remain in effect. Reference screenshots are not distributed. See [scope and evidence](qa/full-ui-v3-2/FLOW.md).
+
+### UI-TEST-03 · Blue boost
+
+New GameWePlay shader and procedural geometry in web/index.html. Two coaxial surfaces use 1,008 triangles per outlet at high detail and 432 at low detail. The sockets attach to the existing sprung rig, including two extra Phantom outlets. No new external meshes, textures, dependencies, audio or licensing changes. [Tests and rendering details](qa/full-ui-v3-2/CONTROLS.md).

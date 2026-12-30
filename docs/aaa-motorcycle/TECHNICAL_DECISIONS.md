@@ -153,3 +153,7 @@ Owner requested faster loading, better Midnight Circuit graphics and animation i
 ## UI-TEST-03-QA · Owner scope
 
 Owner explicitly wants Auto turn OFF by default and strong blue exhaust boost, published to GitHub test and the TEST site.
+
+## UI-TEST-03 · Owner scope
+
+Owner explicitly requested manual steering by default, optional auto turn and much stronger boost with blue fire. Publish to GitHub test and verify the TEST website. Keep throttle, ABS and auto braking separate.
