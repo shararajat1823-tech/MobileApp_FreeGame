@@ -319,3 +319,7 @@ The 75 original records and their phase assignments above remain intact. [Timing
 ## 07-N1 · source inspection
 
 **S07 Vela · 07-N1 · Owner review.** Owner locks recorded. Thirteen review groups, including two physical device checks. No runtime edits. [Design and checks](qa/phase-07/REVIEW-N.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.
+
+## 07-N2 · source inspection
+
+**S07 Vela · 07-N2 · Owner review.** Fourteen controlled desktop trials. Neither bike meets 60 FPS here. First render and recording attempts rejected. No deployment. [Design and checks](qa/phase-07/REVIEW-N.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.

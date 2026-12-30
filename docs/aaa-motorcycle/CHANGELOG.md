@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-N2 · S07 Vela · 30 December 2026
+
+Fourteen controlled desktop trials. Neither bike meets 60 FPS here. First render and recording attempts rejected. No deployment. Base 64686654a9c840f1d1f2ea1df873c2b326879d89. Reopen each front. Repeat rejected media and collect surface checks.
+
 ## 07-N1 · S07 Vela · 30 December 2026
 
 Owner locks recorded. Thirteen review groups, including two physical device checks. No runtime edits. Base 6f948aa92ce09149924e78b1b0bed92e5f95d1fd. Compare the two running bikes and build three isolated fronts.
