@@ -1,5 +1,20 @@
 # Remote verification receipt
 
+Verified checkpoint ID: 02-O
+Verified checkpoint SHA: 21386c5d41b59f38a15a4cab7c4a09b95f61a4e3
+
+**30 December 2026 · GitHub test only · NOT READY.** This receipt follows 02-O; it is an independent retrieval and review of the existing remote checkpoint, not a new browser regression execution. Phase 02 remains open. Do not begin Phase 03.
+
+- GitHub ref and commit lookup agreed at 21386c5d41b59f38a15a4cab7c4a09b95f61a4e3, six commits ahead of cff669f4c2275e620dec710600646ff0acbaf08f and zero behind. The [02-O checkpoint](../LIVE_CHECKPOINT.md), [owner handover](../HANDOVER.md), [closure](phase-02/CLOSURE.md#02-o--regression-verdict) and [attempt ledger](phase-02/regressions.json) were independently recovered from that exact revision through the authorized GitHub connection. The existing 02-M independent full-history clone recovery is historical; this environment's direct git ls-remote failed certificate validation and a fresh local clone/verifier could not be completed. No security settings were changed.
+- [Android CI for 02-O](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52667002667): independently queried completed/success, run 327. This verifies CI, not installed-device behavior.
+- Compared accepted baseline 1ac4aa46c2d2913a8547087a9f650c120febb917 against 02-O using GitHub commit comparison and exact root Git tree object IDs: web 13b677707507259e931b34ede4198f734595285a, app ddff9fe23dc576995253f01e6902fe3a5057c1bb, .github 8fd05f9552c0e9ed6a2357a94c3b87f5b30f090e and package.json 74290b941fb465905edacd92d279e800f9542803 unchanged. Registered V3 subtree 5dd4b1924c72e9bc3d02f382db948127d106202c unchanged. All 75 original traceability IDs and phase assignments remain byte-preserved in the original register prefix; SAVE-01 is additional, open. The only test source changes since 02-I receipt are the two authorized browser tests.
+- Recovered and inspected the original baseline attempts, focused QA controls, six full-suite post-correction invocations (all six exited 1), all three post-check rounds (37 shared Node runner entries, seven diagnostic tests, lint and types each passed), and saved-progress reproduction in the remote JSON ledger. The corrected timer passed focused checks and rejected three deliberately broken controls. These are archived results, not newly executed cases. Count basis: 1,507 unique verification units; 1,501 executed, 1,498 passed, 3 failed, 3 blocked, 3 untested. No consecutive passing browser pair. No gameplay fixes are authorized by the present direction.
+- Current independent environment has no exposed /dev/dri or ADB. TEST release-marker navigation to https://gameweplay.com/test/sw.js returned ERR_BLOCKED_BY_CLIENT; current deployment is UNVERIFIED. The previous 02-O observation of unchanged TEST and production release markers remains historical. Live branch ref observed 7be03b749a71b583e05019fb57f2e7beb0f2406a; no live or production write/deploy requested or performed.
+- Original archive remains unavailable: exact title and shorter title search in the available Library returned no results. GitHub Actions artifact queries at 02-E, its receipt, 02-I and 02-O each listed only GameWePlay-debug-apk. Preserve the earlier 609-entry historical receipt and [archive digest](phase-02/REPORT.md#owner-archive); this is not a fresh archive integrity verification. Native tests and approved accelerated baseline/candidate comparison remain outstanding.
+- The permanent zero-failure gate is registered in AGENTS.md and PROJECT_MEMORY.md. Keep all failure attempts and future assignments. HOLD pending separate owner authority for SAVE-01 shared score persistence and access to an approved physical-GPU test host, file-capable browser, installed Android WebView/device and original evidence archive. Obtain separate approval for any product optimization if hardware measurements confirm the responsiveness defects. No Phase 03.
+
+## Historical verification through 02-I
+
 Verified checkpoint ID: 02-I
 Verified checkpoint SHA: 2b0028462f56427e45adc8d202fdda382663b14e
 
