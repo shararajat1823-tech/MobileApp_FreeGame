@@ -383,3 +383,7 @@ Road peak 4.875 mm. Both working palms below 6.14 mm p95 during lifting. Three-r
 ## 07-P5 · Rider recheck
 
 Rise support tightened after reviewing the footage. All 8,570 road samples meet the peak limit. Three new runs started on H20. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.
+
+## 07-P6 · Rider recheck
+
+Helmet crossings during lifting found and corrected in the registered snapshots. Additional wrist, boot and recovery checks remain open. No playable publication. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.

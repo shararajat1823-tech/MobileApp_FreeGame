@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P6 · Rider contact and articulation
+
+Helmet crossings during lifting found and corrected in the registered snapshots. Additional wrist, boot and recovery checks remain open. No playable publication. Remote base 103fe62213f071048832dcabc906efd4b7594d65. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P5 · Rider contact and articulation
 
 Rise support tightened after reviewing the footage. All 8,570 road samples meet the peak limit. Three new runs started on H20. Remote base c6638dcd982abcca35ed49fff4251ada9ddbc33c. [Details](qa/phase-07/RIDER.md).
