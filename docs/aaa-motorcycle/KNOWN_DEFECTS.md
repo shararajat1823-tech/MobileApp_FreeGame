@@ -343,3 +343,7 @@ The 75 original records and their phase assignments above remain intact. [Timing
 ## 07-O2 · Lance preview
 
 **S07 Vela · 07-O2 · Lance TEST preview.** Blender exported Lance in 30 batches. 24 match the previous asset exactly, including all moving groups. No website change yet. [Design and checks](qa/phase-07/LANCE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.
+
+## 07-O3 · Lance preview
+
+**S07 Vela · 07-O3 · Lance TEST preview.** Lance staged successfully. Confirm release and full regression before reporting. Preserve 07-N findings. [Design and checks](qa/phase-07/LANCE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.

@@ -5,7 +5,9 @@ const {chromium}=require('playwright')
 const web=path.resolve(__dirname,'../../../web'),remote=process.argv[2]==='--test'
 const dir=process.env.MOTO_INSPECTION_DIR
 const hash=b=>createHash('sha256').update(b).digest('hex')
-const pack=fs.readFileSync(path.join(web,'vx-vela.js'))
+// Match the LF bytes published from Git even in a Windows checkout.
+const pack=Buffer.from(fs.readFileSync(path.join(web,'vx-vela.js'),'utf8').replace(/\r\n/g,'\n'))
+assert.equal(hash(pack),'3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52')
 const revision=hash(pack).slice(0,12)
 assert(pack.length<2954756)
 assert(fs.readFileSync(path.join(web,'index.html'),'utf8').includes("'vx-vela':'"+revision+"'"))
@@ -21,7 +23,9 @@ for(const mesh of model.meshes){
  if(/^(Front|Rear)_Grip$/.test(mesh.name))assert(Math.abs(pos.min[1])<.0005)
  triangles+=indices.count/3
 }
-assert.equal(triangles,93554)
+assert.equal(model.scenes[model.scene].name,'Vela_Lance')
+assert.equal(model.meshes.length,30)
+assert.equal(triangles,94230)
 console.log('Vela',revision,triangles,pack.length)
 function serve(root){
  const mime={'.js':'text/javascript','.html':'text/html','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json','.css':'text/css','.woff2':'font/woff2','.wav':'audio/wav'}

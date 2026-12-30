@@ -1,6 +1,6 @@
 # GameWePlay motorcycle project memory
 
-**S07 Vela · 07-O2 · Lance TEST preview.** Blender exported Lance in 30 batches. 24 match the previous asset exactly, including all moving groups. No website change yet. [Design and checks](qa/phase-07/LANCE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Stage the updated model, check browser launch, inspect the front, then publish to TEST only.
+**S07 Vela · 07-O3 · Lance TEST preview.** Lance staged successfully. Confirm release and full regression before reporting. Preserve 07-N findings. [Design and checks](qa/phase-07/LANCE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Verify public TEST, production isolation, Android CI and three complete local cycles.
 
 **Open checkpoint 02-R · NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. [Closure](qa/phase-02/CLOSURE.md)
 

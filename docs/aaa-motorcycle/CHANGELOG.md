@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-O3 · S07 Vela · 30 December 2026
+
+Lance staged successfully. Confirm release and full regression before reporting. Preserve 07-N findings. Base fdbd82dcf480b90381689a29d4a23b6112d58928. Verify public TEST, production isolation, Android CI and three complete local cycles.
+
 ## 07-O2 · S07 Vela · 30 December 2026
 
 Blender exported Lance in 30 batches. 24 match the previous asset exactly, including all moving groups. No website change yet. Base f727e27da406e0797c7df4e532d13a464146a96a. Stage the updated model, check browser launch, inspect the front, then publish to TEST only.

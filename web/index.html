@@ -11919,7 +11919,7 @@ function vxScript(name){
   const el=document.createElement('script')
   el.onload=()=>{el.remove();res()}
   el.onerror=()=>{el.remove();rej(Error('Cannot load '+name))}
-  const revision={'vx-vela':'c54165a32305','velocity-glb':'42a31ecec33b','vx-quay-frame':'2a42ee3803a5','vx-quay-drive':'7984d5b0618b'}[name]
+  const revision={'vx-vela':'3dd5ddbf0565','velocity-glb':'42a31ecec33b','vx-quay-frame':'2a42ee3803a5','vx-quay-drive':'7984d5b0618b'}[name]
   el.src='./'+name+'.js'+(revision&&location.protocol!=='file:'?'?v='+revision:'')
   document.head.appendChild(el)
  })
@@ -12578,7 +12578,7 @@ function vxInspect(root,T){
    for(const m of item.materials)if(m.wireframe!==wire){m.wireframe=wire;m.needsUpdate=true}
   }
   const m=models[model]
-  pane.querySelector('.vi-heading h1').textContent=m.rig.vela?'Vela 05':'V4 Street'
+  pane.querySelector('.vi-heading h1').textContent=m.rig.vela?'Vela Lance':'V4 Street'
   metric('triangles',(m.bikeFaces+(rider?m.riderFaces:0)).toLocaleString('en-US'))
   metric('joints',rider?m.joints:0)
   const active=[model,rider?'rider':'bike',pose,side===-1?'left':'right',view,wire?'wire':'',bones&&rider?'bones':'']
