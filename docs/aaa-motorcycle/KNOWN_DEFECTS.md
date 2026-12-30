@@ -299,3 +299,7 @@ The 75 original records and their phase assignments above remain intact. [Timing
 ## 07-I · source inspection
 
 **S07 Vela · 07-I · Option 05 TEST ride.** Owner authorized integration and publication on TEST alone. [Scope and test plan](qa/phase-07/RIDE.md). Preserve old player asset, all gameplay, saves and 02-R. [Design and checks](qa/phase-07/RIDE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.
+
+## 07-J · source inspection
+
+**S07 Vela · 07-J · Option 05 TEST ride.** Original inspection passed. Isolated export 93,554 triangles, 1,137,437 bytes. No deployed runtime yet. [Design and checks](qa/phase-07/RIDE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.

@@ -22,3 +22,13 @@ Count each ID once. Require three uninterrupted successful complete local runs o
 10. R10 · Verify public TEST marker, optimized bytes, player vehicle and running race, Android CI, independent repository recovery and unchanged production. Real-device performance and installed WebView remain distinct from desktop evidence.
 
 Stop after the scoped TEST preview. Do not infer production, full phase or device readiness.
+
+## 07-J · Isolated export
+
+Existing Chrome inspection passed before changes. Blender 4.3.2, opened source SHA dcdc9e314e55cbb18a27590f9ab72b5a88d65efbb6b39e319448f2ad53d6fa39. [Mobile export](../../../../tools/bike-audit/vela/ride.py) runs in a new read-only source session. Command from the root with explicit local paths follows.
+
+```
+blender -b --factory-startup S07-Vela.blend --python-exit-code 1 -t 6 -P tools/bike-audit/vela/ride.py -- vx-vela.js
+```
+
+The first export measured 1,119,905 bytes. Aligned normal and colour attributes to four bytes per vertex for WebGL. Final preflight 1,137,437 bytes, 93,554 triangles and 30 draw groups. SHA-256 c54165a3230520417569f17cdbe4f7619f8fd69837783fddb9c2b5b76428b886. Derived directly from the original S07 mesh with fewer subdivisions, fasteners, grooves and small fittings. Flat grouped surfaces carry their original colours. +X forward becomes +Z, +Y left becomes +X, +Z up becomes +Y. Axles straddle the origin at ±0.7225 m. Riding quality and compatibility remain untested here.

@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-J · S07 Vela · 30 December 2026
+
+Original inspection passed. Isolated export 93,554 triangles, 1,137,437 bytes. No deployed runtime yet. Base 04ae2855b93ad91c0876230cd696c18bc4d86a24. Connect both TEST ride modes and run the preview checks.
+
 ## 07-I · S07 Vela · 30 December 2026
 
 Owner authorized integration and publication on TEST alone. [Scope and test plan](qa/phase-07/RIDE.md). Preserve old player asset, all gameplay, saves and 02-R. Base bf08fd77b2f5f1a3c3e1e9f64e5c7e9afafa1a18. Build the isolated mobile export and verify its interfaces before enabling on TEST.
