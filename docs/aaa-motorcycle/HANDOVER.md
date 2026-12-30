@@ -1,11 +1,11 @@
 # Account handover
 
 Phase: 07
-Checkpoint: 07-P16
+Checkpoint: 07-P17
 State: 07-P · NOT READY · Lance race integration and rider repair
-Next action: Connect the study detailing to the live rig, cockpit and race state in an isolated copy and verify the failures before promotion.
+Next action: Run the registered suites, verify the final moving game and review pending evidence before publishing the authorized preview only.
 
-**07-P16** · Owner requested resolving the failed and blocked checks and integrating the 3D study bikes into the actual Moto Apex game on TEST. [07-P brief](phases/phase-07-P.md) · [QA and reproduction](qa/phase-07/RIDER.md) · [07-O](qa/phase-07/LANCE.md). Keep Lance, 00-R1, 02-R and the zero-failure rule. No previous gate accepted, Phase 08 or production work. Only TEST may receive a candidate after the mandated checks.
+**07-P17** · Integrated the locked Lance with Moto Apex in an isolated candidate. Owner authorized a marked TEST-only preview with disclosed open cases after gameplay checks and the single shared WebKit container fix. [07-P brief](phases/phase-07-P.md) · [QA and reproduction](qa/phase-07/RIDER.md) · [07-O](qa/phase-07/LANCE.md). Owner permits a labelled TEST-only preview of the locked bike with disclosed open checks after playable verification, plus the single shared WebKit layout fix. The zero-failure acceptance rule, 00-R1, 02-R and other holds still apply. No phase acceptance, Phase 08 or production work.
 
 ## Switch accounts
 
