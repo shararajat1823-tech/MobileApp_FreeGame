@@ -1,7 +1,17 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 07-N
-Verified checkpoint SHA: 08922d0e7970255d05a5b8ab89c485568b919085
+Verified checkpoint ID: 07-O
+Verified checkpoint SHA: c15676de177ab631e8c21c1178045d077e69b76a
+
+**31 December 2026 · GitHub test · A / Lance.** [Preview checks](phase-07/LANCE.md) · [Attempts](phase-07/lance-results.json) · [Open 02-R](phase-02/CLOSURE.md)
+
+- Recovered this exact checkpoint independently. [TEST](https://gameweplay.com/test/#velocity-x) and [Android TEST](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52809101312) deployed e6d2f8ae993468a89d7aae9f3d8264200ba462cb. Only review records followed. Public model and worker verified. Production remains 7be03b7.
+- 10/10 scoped preview checks passed, three complete consecutive local runs and separate public verification. Phase 07 remains NOT READY. No physical phone certification. Preserve all 07-N findings, prior gates and the original editable files. No production or Phase 08 approval.
+
+## Historical receipt through 07-N
+
+Historical checkpoint ID: 07-N
+Historical checkpoint SHA: 08922d0e7970255d05a5b8ab89c485568b919085
 
 **30 December 2026 · GitHub test · owner design review.** [Evidence and disposition](phase-07/REVIEW-N.md) · [Recorded attempts](phase-07/attempts-N.json) · [Unresolved 02-R](phase-02/CLOSURE.md)
 
