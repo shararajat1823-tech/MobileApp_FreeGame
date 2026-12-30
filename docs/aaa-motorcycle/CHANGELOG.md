@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-E · Defect instrumentation
+
+Verified 609 evidence hashes, a 260-frame recording and quarter-speed overlays, 1,440 handling cases, and the full changed-file register. Diagnostics remain QA-only. Parent 0be75cc815676aff91c9a7dd56f9ca83e7068de5. Await explicit owner review of Phase 02 and separate authorization before Phase 03. [QA](qa/phase-02/REPORT.md).
+
 ## 2026-12-30 · 02-D · Defect instrumentation
 
 Verified 260 image pairs, two videos, the offline viewer, corrected full-rig and hand views, and isolated software-rendering profiles. Parent d9c736a7a3e113dca8945c2e241999e5c8464230. Verify the archive checksums and finish the Phase 02 acceptance matrix. [QA](qa/phase-02/EVIDENCE.md).

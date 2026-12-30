@@ -1,5 +1,9 @@
 # Defects and open verification
 
+## 2026-12-30 · 02-E · Defect instrumentation
+
+M-01 and M-02 remain failed. No change to V-01, QA-01 or L-01. Native file navigation and local tooling remain blocked. No physical-device pass. [QA](qa/phase-02/REPORT.md).
+
 ## 2026-12-30 · 02-D · Defect instrumentation
 
 Both 60 s runs failed gate progress and isolated profiles exceeded the proposed budgets. Physical devices and GPU timings remain open. [QA](qa/phase-02/EVIDENCE.md).
@@ -76,3 +80,11 @@ Baseline `678a8eb85a7c16bbbd6f4b3fb8182333e2f25d15` on headless Chrome 159, Appl
 - **M-02 · High · FAIL.** Expected fingers around the grip and a readable rise. Open digits over levers in the inspector, zero changed local finger rotations in seven fixtures. The rider becomes very small early in the front-impact shot. Test actual palm, lever and boot geometry and projected rider size.
 - **V-01 · Open.** Repeated trees, barriers and building panels. The same rider silhouette is used across the grid. A neutral profile still shows broad paint highlights and limited material breakup. Repeat at matched viewpoints and zoom.
 - **QA-01 · UNTESTED on hardware.** A touch-layout window and simulated gamepad passed on a Mac. There is no physical phone performance result. Store readiness and an iOS shell require separate validation. L-01 remains unresolved.
+
+## 30 December 2026 · Reproduction notes for Phase 02
+
+Reproduce on the unmodified game tree at 1ac4aa46c2d2913a8547087a9f650c120febb917, Linux Chromium 156, using [the per-tick procedures](qa/phase-02/PROBES.md) and [mechanical scans](qa/phase-02/MEASUREMENTS.md). These are unassigned findings. No workaround, fix or retest commit. Review against [the actual evidence](qa/phase-02/REPORT.md) before any separately authorized repairs.
+
+- M-01 · High · FAIL. Mirrored front impact-right tick 148 placed right calf vertex 9087 256.01 mm below asphalt. Sharp tick 94 showed 64.31 mm right toe intrusion with no crash. Proposed maximum flag 10 mm. Check full skin coverage in both cases at retest.
+- M-02 · High · FAIL. All 30 digits static. Drive showed rider and bike edge intersections in all ten scans. Left foot changed 2.894 rad at front-left impact tick 120. Check grip geometry, abrupt transitions and candidate support drift with authored contact labels. Do not infer physical load from this screening test.
+- V-01, QA-01 and L-01 remain open. File navigation policy, unavailable physical devices, lack of valid isolated GPU timers and software-rendering failure limit performance and platform conclusions. The separate browser bridge check does not resolve native transport.
