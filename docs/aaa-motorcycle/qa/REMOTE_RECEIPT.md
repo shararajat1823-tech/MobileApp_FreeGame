@@ -1,7 +1,36 @@
 # Remote verification receipt
 
-Verified checkpoint ID: UI-TEST-02
-Verified checkpoint SHA: dd8592643432574d11d2966947f8092fa184198c
+Verified checkpoint ID: UI-TEST-03
+Verified checkpoint SHA: ab80937dee272b66b9a856d47dcdb2b631217dd7
+
+**31 December 2026 · TEST only · Owner review pending**
+
+[Play Moto Apex on TEST](https://gameweplay.com/test/#velocity-x) · [Playable checkpoint](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/ab80937dee272b66b9a856d47dcdb2b631217dd7) · [Controls and reproduction](full-ui-v3-2/CONTROLS.md) · [Local measurements](full-ui-v3-2/controls-results.json)
+
+A fresh single-branch clone matched this checkpoint. The remote verifier and V3.2 self-test passed, including 10 negative controls. Optional comparisons with the external ZIP and standalone order were skipped for independent recovery.
+
+The [TEST workflow](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52857366487) and [Pages publication](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52857389857) succeeded. [Android CI](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52857366545) succeeded. The service worker reports `test-ab80937dee272b66b9a856d47dcdb2b631217dd7-7be03b7`. The public TEST index, service worker, arcade stylesheet and Lance asset matched the staged files byte for byte. The live branch remained at 7be03b749a71b583e05019fb57f2e7beb0f2406a and the production homepage retained SHA-256 `3711e5e6562e31d392b692b72f3b24379079bdb854e433ac62178098e69985a7`.
+
+Three public Chrome sessions all returned index SHA-256 `eeab8af78bcf68c366dfa24dcc6365f3a9168f174a0a29643a9cee8dfad2e283`. All 66 checks passed, including 18 steering and boost checks, 37 Midnight Circuit checks and 11 Skyline GP checks. No captured browser errors. The clean Settings view and pause screen showed Auto turn off and Auto gas on. Enabling Auto turn persisted across a reload and switching it during pause preserved the throttle choice.
+
+With Auto turn enabled for both speed runs on Midnight Circuit, starting at 35 km/h, the bike reached 78 km/h under ordinary acceleration and 161 km/h under boost after 1.15 seconds. Inspected blue exhaust ignition, release and braking on the deployed game. The uncut recording has 426 original compositor frames over 7.86 seconds at 430 × 932 in Chrome touch emulation. Raw frames, normal and quarter-speed videos and screenshots are kept outside Git. Review file SHA-256 fingerprints follow.
+
+```text
+a4512838d589cde2654f281233ed2428a730e66b1075658572cb554ad1ab6303  after-ride.mp4
+034c6838b4f8adb686e4bec764e91d50407bf5491ec424c3e863d305dacd648e  after-slow.mp4
+378d8e992fbb2728ef7eedbb817cd1746da88d41f09437b91bdb7edd0101d7e6  after-turbo.png
+4d106c83d179a839485aa717473d1de93aca896630fdff77ec0a5e3b0b6ad11a  braking.png
+f8ae51c780e6cbd5ccccd7bb3e2e3ddf7d9e6aee1fd12df9fd34de84f28fef2a  default.png
+cd295eae3e87dbf22f95942be5baedaa53965822285e72df982d7363754cb61c  pause.png
+a3d9694f3f1648434b5a110251d01c418c48402a6c93015462e48cbb6d40e638  released.png
+```
+
+Quay has its own controls and reads the saved Auto turn preference. No physical device performance claim. [07-P20 holds](phase-07/RIDER.md#07-p20) and owner approval remain open. Wait for feedback before more development.
+
+## Historical receipt through UI-TEST-02
+
+Historical checkpoint ID: UI-TEST-02
+Historical checkpoint SHA: dd8592643432574d11d2966947f8092fa184198c
 
 **31 December 2026 · TEST only · Owner review pending**
 
