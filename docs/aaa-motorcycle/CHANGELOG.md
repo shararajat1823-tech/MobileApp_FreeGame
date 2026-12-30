@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-F · S07 Vela · 30 December 2026
+
+Owner selected both ends of Option 05. Saved the 07-E source locally as the comparison and defined additional shape and light checks before editing. Earlier results apply only to the rounded revision. No binary uploads or runtime work. Base a09333587cd849a64f773c16253c20bb26953411. Build the selected nose and tail. Check the preserved parts and rerun the source suite.
+
 ## 07-E · S07 Vela · 30 December 2026
 
 [Source review](qa/phase-07/REPORT.md) and [QA ledger](qa/phase-07/results.json) for revision 05. A fresh checkout recovered 07-D. The final rotor check covers 30° increments on each axle. Three consecutive 25/25 source runs, zero failures, blocked or untested within this offline scope. 1,588 motorcycle meshes, 93,621 base and 467,657 evaluated polygons. Local ZIP includes editable Blender files, 4K still, MP4, inventory, failures and comparison views. Remote binary storage, rights review, detailed mechanisms, earlier prerequisites, owner acceptance and integration checks pending. No game regression rerun. Base fc19e00d158b234b239081fddbf94b3f146473a5. Review S07-Vela.blend and the gallery with the owner. Confirm approved binary storage. Keep 02-R open and stop before 08.

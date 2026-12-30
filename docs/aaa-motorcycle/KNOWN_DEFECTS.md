@@ -283,3 +283,7 @@ The 75 original records and their phase assignments above remain intact. [Timing
 ## 07-E · source inspection
 
 **S07 Vela · 07-E · offline source only.** [Source review](qa/phase-07/REPORT.md) and [QA ledger](qa/phase-07/results.json) for revision 05. A fresh checkout recovered 07-D. The final rotor check covers 30° increments on each axle. Three consecutive 25/25 source runs, zero failures, blocked or untested within this offline scope. 1,588 motorcycle meshes, 93,621 base and 467,657 evaluated polygons. Local ZIP includes editable Blender files, 4K still, MP4, inventory, failures and comparison views. Remote binary storage, rights review, detailed mechanisms, earlier prerequisites, owner acceptance and integration checks pending. No game regression rerun. [Design and checks](qa/phase-07/DESIGN.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or deployment.
+
+## 07-F · source inspection
+
+**S07 Vela · 07-F · offline source only.** Owner selected both ends of Option 05. Saved the 07-E source locally as the comparison and defined additional shape and light checks before editing. Earlier results apply only to the rounded revision. No binary uploads or runtime work. [Design and checks](qa/phase-07/OPTION-05.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or deployment.
