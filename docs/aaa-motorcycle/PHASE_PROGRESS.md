@@ -5,7 +5,7 @@
 | 000 | Project memory and recovery | Implemented | PASS for the [document and recovery checks](qa/PHASE_000.md) | Historical setup. V3 recognizes this preparation milestone. |
 | 00 | Technical audit and cross-platform engine evaluation | Implemented | PASS for the [audit deliverables](qa/PHASE_00.md). Product failures remain open in the [register](KNOWN_DEFECTS.md). | **Accepted by the owner on 29 December 2026 as a technical audit only.** [00-R1](TECHNICAL_DECISIONS.md) registered at 00-G. |
 | 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | Complete | [01-E](qa/phase-01/REPORT.md) and both CI runs verified | Owner accepted the baseline only on 29 December 2026. |
-| 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | Stability reruns in progress. First pair failed. | [02-N](qa/phase-02/CLOSURE.md#regression-remediation) | Complete the remaining stability attempts and measure Quay startup independently. |
+| 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | NOT READY. Three browser pairs failed. Cross-tab score loss reproduced. | [02-O](qa/phase-02/CLOSURE.md#regression-remediation) | Hold for separate owner authorization of the shared-score repair and access to an accelerated test host. |
 | 03–80 | [Super Master v3.0](super-master-v3/README.md) | Not started | UNTESTED | Each requires separate owner authorization. |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 

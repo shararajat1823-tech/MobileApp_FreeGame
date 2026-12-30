@@ -35,3 +35,7 @@ The owner accepted the complete registration and authorized only [Phase 01](supe
 ## 30 December 2026 · Owner request for Phase 02 closure review
 
 The owner requested a final review of the original Phase 02 diagnostic scope, correction of mandatory diagnostic failures only, separate assessments of instrumentation and game quality, open defect assignments using V3, and verified persistence on test. No Phase 03, future product repairs, unrelated edits, engine migration, purchases, unapproved installs, restriction changes or production deployment. This request authorizes review, not acceptance. See [findings and limits](qa/phase-02/CLOSURE.md).
+
+## 30 December 2026 · Phase 02 regression remediation
+
+The owner withheld approval and authorized regression diagnosis, QA/test-infrastructure corrections, evidence and test-only persistence. [Permanent zero-failure gate](PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases) applies to every phase. Report branch and website separately in simple language. Record attempts, require three consecutive complete clean regression runs, preserve failures, scope boundaries and explicit owner progression. Product changes need separate authority. No Phase 03.

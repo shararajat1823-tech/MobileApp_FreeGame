@@ -1,8 +1,51 @@
 # Phase 02 · Technical closure review
 
+## Phase 02 regression remediation · 02-O
+
+- GitHub test branch status: UPDATED. Final SHA in the remote receipt and Git history.
+- Actual TEST website deployment status: UNCHANGED.
+- Android CI: PASS for the test corrections at 02-M and the stability checkpoint 02-N. See the receipt for later runs.
+- Total mandatory test cases: 1,507 counted verification units in this review.
+- Total tests executed: 1,501.
+- Passed test cases: 1,498.
+- Failed test cases: 3.
+- Blocked test cases: 3.
+- Untested test cases: 3.
+- Regression test results: FAIL. PWA and gameplay interactions did not finish successfully. A two-tab save integrity case also failed.
+- Consecutive successful regression runs: 0 of 3 required pairs.
+- Production status: UNCHANGED.
+- Phase approval readiness: NOT READY. No Phase 03.
+
+**30 December 2026.** This status supersedes the earlier delivery and review recommendations. See [the investigation](#regression-remediation), [local attempt ledger](regressions.json), [register](../../KNOWN_DEFECTS.md), [permanent gate](../../PROJECT_MEMORY.md#zero-failure-gate-for-all-80-phases) and [remote receipt](../REMOTE_RECEIPT.md). Phase 02 stays open.
+
+### Counting and acceptance
+
+Count unique verification units once. Runs and retries remain in the history. The 1,440 handling rows already include both boost groups. A browser suite is one mandatory gate even if it stops at its first failing assertion. Downstream checks are unreached, never treated as individual passes. Counts do not estimate unexecuted nested assertions. CI is one build gate per revision, counted once for the reviewed changes. Supplementary probes, expected negative rejections and open product findings are separate. The three blocked items include the requested hardware and archive checks, even though they depend on availability.
+
+| Verification unit | Count | Result |
+|---|---:|---|
+| Steering, including 720 positive and 720 negative boost cases | 1,440 | PASS. No steering-only falls |
+| Seeded crash returns, ordered and sustained | 6 | PASS for state progression only |
+| Diagnostic units | 7 | PASS |
+| Shared Node runner entries across seven files | 37 | PASS. Includes the arcade helper file load |
+| Configured lint and typecheck | 2 | PASS, only configured files |
+| Raw evidence comparison, ordinary routes and saves, disconnected HTTP bridge stub, Android CI, independent recovery | 5 | PASS in the documented configurations |
+| Offline Chromium process restart with a pre-existing record | 1 | PASS. Browser profile only |
+| Cross-tab shared best score | 1 | FAIL. SAVE-01, separate product repair required |
+| PWA browser and gameplay interactions | 2 | FAIL. No full-suite success |
+| Actual file launch, matched hardware-GPU run, original archive recheck | 3 | BLOCKED |
+| Installed Android WebView offline session, real bridge calls, save after forced process termination | 3 | UNTESTED |
+
+**Assessment A.** The registered measurement and isolation checks remain reproduced. The diagnostic changes passed within the tested scope. The fourth checklist item fails because the browser suites stopped, a cross-tab save check failed and native coverage remains incomplete. The fifth lacks current access to the complete archive and owner review. No waiver.
+
+**Assessment B.** Product quality remains below target. None of the future-phase defects were repaired. All 75 original rows including their owners are intact. A return to Riding does not establish realistic animation. No release or progression approval.
+
+
+## Historical review through 02-I
+
 30 December 2026 · TEST only · Owner requested a closure review before deciding whether to accept Phase 02. [Registered brief](../../super-master-v3/phases/phase-02.md) · [technical standards](../../super-master-v3/standards/TECHNICAL_STANDARDS.md) · [execution protocol](../../super-master-v3/standards/EXECUTION_PROTOCOL.md) · [original authorization scope](SCOPE.md) · [02-E report](REPORT.md) · [prior receipt](https://github.com/shararajat1823-tech/MobileApp_FreeGame/blob/991773f5a8a65d9045920ee065af302a1a74fa55/docs/aaa-motorcycle/qa/REMOTE_RECEIPT.md).
 
-**Current decision — [02-I final acceptance review](#02-i--final-acceptance-review). HOLD.** The following sections preserve 02-F through 02-H evidence.
+**Historical decision — [02-I final acceptance review](#02-i--final-acceptance-review). HOLD.** The following sections preserve 02-F through 02-H evidence.
 
 ## 02-F · Scope, prior evidence and negative control
 
@@ -282,3 +325,46 @@ Run each as `node -r "$OUT/compose.cjs" tests/web/pwa-browser.test.js` and `node
 Strict ordinary smoke with browser composition moved off the GPU process passed with the same default 30 s speed wait. Started on 02-L, which has identical game and smoke-test files to 02-M. The captured ordinary.json had SHA-256 8f856c3dd53faebe0d5ccaad0f658829e4cb2b7b788c9b6ba403c73707a811ea and matched [02-G](ordinary.json) except meta.commit. Retained miniPlay sentinel 123 and paint 416501 on 2048, Snake, Tic Tac Toe and return to velocity-x. No diagnostic globals. Do not extrapolate that result to every device or treat the first software timing miss as resolved.
 
 [Local ledger](regressions.json) records the start of the three-pair series on 02-M. Pair 1 failed on Ride (96) and Back (236, button visible and stable, click in progress). Pair 2 PWA also missed Ride. Zero clean pairs at this checkpoint. Finish all attempts, preserve interruptions and reconcile the [independent CI run](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52664591247). Production and TEST website release markers still match the starting versions.
+
+### 02-O · Regression verdict
+
+Test sources identical to 02-M in all three local pairs. 02-N updated records only. Original and attempted runs, including setup and observation errors, stay in this file and the [attempt ledger](regressions.json). Each full invocation started at the normal entry point and failed on an existing assertion. No subtest selection, accelerated graphics assumption, quality adjustment, clock substitution on the races or increased test deadline. No completed clean pair.
+
+| Local pair | PWA | Gameplay interactions |
+|---|---|---|
+| 1 | FAIL 96 · Ride visibility 30 s | FAIL 236 · Back 6 s during click |
+| 2 | FAIL 96 · Ride visibility 30 s | FAIL 236 · Back 6 s following scroll |
+| 3 | FAIL 106 · Offline rain selected, Ride clicked, speed did not exceed 15 km/h within 30 s | FAIL 236 · Back 6 s following scroll |
+
+[Second independent GitHub validation](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52664591247/job/162980973482) with both test fixes reproduced the same two failures as the first validation. PWA line 103 timed out scrolling to rain after offline reload. The button had resolved, visible, enabled and stable. Interaction line 236 timed out waiting for Back to stabilize. Its separate Chromium and WebKit Climb check and the preceding shared and room checks passed. No physical GPU measurement on that runner. [Android CI 02-N](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52665211843) passed independently of web validation.
+
+### Diagnosis and boundary
+
+- **QA-01-Q · FAIL, performance and timing.** Quay startup includes decoding, shader compilation, texture uploads, a warm draw and first render before normal interaction (web/index.html 16336–16424 and 17114–17135). The direct trace below distinguishes those stages. In normal motion the 2.55 s intro and 100 ms elapsed cap per callback require at least 26 callbacks before acceleration, even with arbitrarily long real frames (16983–17044). The historical 16 km/h at 76.189 s and the new offline failure indicate insufficient real-time progress in these environments. No missing offline pack established. No physical-device verdict.
+- **QA-01-V · FAIL, responsiveness and browser configuration sensitivity.** Insertion before long main-thread stalls, the occasional successful wait followed by a blocked Back click and the identical baseline show a real responsiveness issue on the tested stacks. The initial visibility timeout alone does not establish a missing layout or a specific rendering bug. The isolated compositor sweep reached Moto Apex immediately before Back failed. Do not infer which game was active in unlabelled line 236 failures. Preserve the six-second gate.
+- **QA-01-T · test scheduling fault corrected in isolation.** Wall-clock observations and negative controls support the change. The original full-suite countdown result has no complete passing replacement. Keep open. Review dialog-edge sampling separately if indicated. No changes to Snakes & Ladders, Ludo or any gameplay.
+- **Scope.** No isolated gameplay logic regression attributable to Phase 02. Software-rendered performance is a genuine failed observation. A representative accelerated comparison is still required. If confirmed on supported devices, seek separate authorization before staging nonessential startup work across frames, returning control to the navigation UI between batches and profiling the rain draw path. Target the measured hot stages without changing assets, effects, launch behavior, physics, elapsed-time clamps or tests. Recheck identical baseline and candidate, offline speed and Back responsiveness and require three complete clean pairs. No future-phase repair here.
+
+### Save verification · SAVE-01
+
+**New pre-existing product defect.** Same untouched web tree as 01-E. Discovered through test setup and reproduced using two real tabs with no storage injection. This is an actual failed saved-progress regression check. Do not dismiss it as an expected negative or count it as a new Phase 02 code regression.
+
+1. The first disposable profile wrote miniPlay key 5 after the hub had already parsed its records. A 2048 move persisted a score of 4. After offline relaunch, the key was missing. An instrumented repeat showed that the stale in-memory map was empty and the key was **already gone before shutdown**.
+2. Positive restart control with the record saved before page initialization. Seed the 2048 test board with two adjacent twos as in gameplay-interactions, reload the hub, select #2048, focus the board, press Left and verify score 4. Close the persistent browser context, relaunch Chromium offline with the same disposable profile and request /#2048. Confirm a service worker response, offline state, preserved score, board, previous board and sentinel 42. Undo restored the starting board. No real Android transport or force-stop inference.
+3. Reproduction independent of the fixture. Fresh Chromium context, reduced-motion mobile viewport, service workers blocked, two tabs on the same local origin. Load hub A, then open #reaction-test in B. Click Go and the active panel. A can read slot 7 = 499 ms in storage but still has an empty in-memory map. Bring A forward and open #2048. After a Left keypress the shared map has only slot 2 = 0. In a separate control, reloading A after the 493 ms reaction result and before 2048 retained both entries. See tabs-live and tabs-control. No loss of the separate miniplay.reaction.v1 data was established.
+4. web/index.html 3262–3263 reads the map at boot. The Reaction Test sync at 4441 and 2048 save at 4767–4774 write a whole snapshot. Before an authorized change, review all writers. Minimal proposed fix for the demonstrated sequence is to read the latest map at save, merge only the game's best using its scoring direction, and update memory and storage together. Exercise stale and simultaneous writers, both directions, better/worse scores, both tab orders, reload and offline restart. A simple read/merge/write alone does not guarantee atomic simultaneous updates. Obtain explicit shared-game scope before any product change.
+
+### Blockers and next verification
+
+- File navigation blocked by managed Chromium at the original page URL. Use an approved host permitting file URLs without changing policy. Test the installed TEST package on an attached Android device offline, exercise native result and exit, then force-stop and relaunch with actual saved progress. Browser storage and Android CI cannot certify these.
+- No physical accelerator available. Repeat both full suites on an approved accelerated host, record renderer, device, browser, active effects and frame sampling, and compare the exact baseline and revised test code in matched conditions. Retain software results. No lower settings or extended waits to obtain a pass.
+- The original owner ZIP is unavailable. Preserve the [historical verification](https://github.com/shararajat1823-tech/MobileApp_FreeGame/blob/991773f5a8a65d9045920ee065af302a1a74fa55/docs/aaa-motorcycle/qa/REMOTE_RECEIPT.md). Obtain the original in authorized storage and verify the [archive digest](REPORT.md#owner-archive), ZIP integrity, [609 entries](media.sha256) and both videos. The 50 reproduced files do not replace that archive.
+- No engine, asset, licensing, dependency, signing, gameplay or deployment changes. The only code edits since cff669f are in the two named browser tests. The original V3 package is unchanged. Keep Phase 02 open. No Phase 03 work or approval request.
+
+### Direct Quay observation and final repeat checks
+
+The qtrace and qdetail ledger entries are additional failed diagnostics. For reproduction use the PWA test's local server, profile and handset dimensions with the 02-M compositor configuration. After service worker control navigate directly to /?quay=1#velocity-x. In the local response only, log performance.now() at Quay entry, after vxPacks, model completion, around renderer.compile, after texture upload, after the warm draw, at begin and at each HUD write. Frame columns are time in ms, stage, internal clock s, elapsed race s, HUD km/h, drawing width and height. No clock overrides or product edits. This direct path isolates Quay and does not replace the full menu test.
+
+- First trace recorded model readiness at 2324 ms, synchronous compile calls at 2792–3286, texture work through 7473 and warm draw completion at 29996. The 22523 ms interval includes pose, submission and possible waits on queued work. It is not isolated GPU time. The first grid frame arrived at 30024. Ride missed the 30 s assertion.
+- Second trace reached the warm draw at 27443 and the grid at 27490. Selected rain, went offline, reloaded, selected rain and clicked Ride. Offline assets were ready, document visible, navigator.onLine false and no page errors. Offline begin at 68242 ms. At 96340 ms (28.098 s later) the intro had advanced only 1.0 s. At 104380 ms the intro was still at 1.3 s of 2.55, elapsed race time zero and HUD 0 km/h. The 30 s speed wait failed. The game itself adjusted the drawing buffer from 546×1181 to 491×1063 and then 436×945 through its existing adaptive path. No test override. This confirms that slow callbacks plus the production delta cap prevented acceleration in this run. It does not isolate the cost of individual GPU operations. Preserve the intro and physics in any authorized optimization.
+- On the corrected tree the three post-check sets each passed npm run lint, npm run typecheck, all 37 shared Node entries and seven diagnostic units. Test changes affect neither the lint nor typecheck file lists. Negative controls, observed failures and earlier interrupted attempts are retained. Test commands and exact named cases are documented in the sections above. Recheck GitHub and the two website markers independently from the receipt.

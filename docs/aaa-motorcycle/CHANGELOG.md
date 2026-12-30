@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-O · Phase 02 regression remediation
+
+The test corrections passed focused controls. PWA and interactions remain failed. SAVE-01 is open. File policy, absent native hardware and the unavailable original ZIP limit verification. Keep all 75 historical rows. Parent c1d9bfa054a0a2e9f69f7d25f92f9c1a805c3a02. Hold for separate owner authorization of the shared-score repair and access to an accelerated test host. [QA](qa/phase-02/CLOSURE.md#regression-remediation).
+
 ## 2026-12-30 · 02-N · Phase 02 regression remediation
 
 Verified 02-M recovery and Android CI. Routes, paint, scores and diagnostic isolation reproduced. Ride and Back failures remain open. Parent 2b73c952b0186afa287bf1b43835198d1e43516b. Complete the remaining stability attempts and measure Quay startup independently. [QA](qa/phase-02/CLOSURE.md#regression-remediation).

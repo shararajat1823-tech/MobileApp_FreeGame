@@ -1,5 +1,7 @@
 # GameWePlay motorcycle project memory
 
+**30 December 2026 · 02-O · NOT READY.** [Regression remediation](qa/phase-02/CLOSURE.md) supersedes the prior hold for a decision. Both full suites failed in three pairs. SAVE-01 reproduced on the unchanged product. No authority for shared save repairs, gameplay work, production or Phase 03. The permanent gate below applies. See [handover](HANDOVER.md) before attempting further work.
+
 ## Zero-failure gate for all 80 phases
 
 **30 December 2026 · owner directive at 02-J.** Phase 02 remains open for regression verification only. This permanent rule supersedes any earlier suggestion that a mandatory failure or missing test may be waived for progression. Retain the original specifications and instructions.

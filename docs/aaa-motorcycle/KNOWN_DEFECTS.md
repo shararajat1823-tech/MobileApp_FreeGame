@@ -236,3 +236,18 @@ QA-01-T test corrected with three isolated passes and three rejected controls. A
 ## 02-M · Unchanged product and negative controls
 
 QA-01-Q now preserves early readiness failures. No Quay clearance. QA-01-V saw long tasks and Back failures on the alternate configuration. QA-01-T passed a second browser's focused check. Record 29.831 s real active time to expiry and retain pause-boundary precision for separate review under QA-01-T. QA-01-S retains a 30 s >5 km/h ordinary-play timeout in the launch-only Mesa configuration. Numerical figures and assignments preserved. [Controls and raw reproduction](qa/phase-02/CLOSURE.md#regression-remediation).
+
+## 02-O · Final regression disposition
+
+The 75 original records and their phase assignments above remain intact. [Timing and save evidence](qa/phase-02/CLOSURE.md#02-o--regression-verdict) · [attempts](qa/phase-02/regressions.json).
+
+- QA-01-Q · High · OPEN FAIL. Local PWA pairs 1 and 2 failed waiting for Ride, pair 3 failed offline speed. Both GitHub runs missed offline rain. Software rendering, blocking first draw and the capped intro are measured contributors. No proof of a device-wide root cause. Keep 06 and 79.
+- QA-01-V · High · OPEN FAIL. Original 6 s visibility failures on both revisions. Back button timed out in all three corrected interactions attempts. Layout coverage and input responsiveness remain incomplete. Keep 06 and 79.
+- QA-01-T · High · OPEN. Focused test defect corrected, faulty timings rejected, independent wall time checked. Broader runs stopped before the block. Preserve 79 and the separate game owner. No game edit.
+- QA-01-F, QA-01-G and QA-01-Z · no clearance. The offline Chromium restart passed with preloaded storage. Native transport and process death, hardware coverage and original ZIP remain outstanding.
+
+### Additional finding from saved-progress verification
+
+| ID / severity | Actual | Target | Verified cause | Evidence | Responsible scope | Minimal proposed correction | Mandatory regression | Status |
+|---|---|---|---|---|---|---|---|---|
+| SAVE-01 High | Two live tabs, Reaction slot 7 = 499 ms disappeared from miniPlay when an older tab saved 2048. Reload control retained 493 ms | Preserve unrelated personal bests on save and restart | Boot-time map at web/index.html 3262–3263 becomes stale. Whole-map write at 4767–4774 replaces newer entries. No separate game-store loss established | [02-O](qa/phase-02/CLOSURE.md#save-verification--save-01), tabs-live, tabs-control, observed-restart and cold-restart. Web tree 13b677707507259e931b34ede4198f734595285a | Separate shared web owner approval required. Recheck at current regression gate and [79](super-master-v3/phases/phase-79.md) / [80](super-master-v3/phases/phase-80.md) | Preserve current keys. Merge the active game's best into freshly read records, protect simultaneous writers and keep high/low score semantics | Two tabs and both orders, same-game updates, concurrent saves, stale vs reloaded tab, offline restart and Undo | OPEN FAIL. No product edits |
