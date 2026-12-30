@@ -315,3 +315,7 @@ The 75 original records and their phase assignments above remain intact. [Timing
 ## 07-M · source inspection
 
 **S07 Vela · 07-M · Option 05 TEST ride.** Release 600ac36 verified on web and Android CI. [Evidence](qa/phase-07/ride-results.json). Three local repetitions and the public checks passed. Physical phone checks remain untested. Production unchanged. [Design and checks](qa/phase-07/RIDE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.
+
+## 07-N1 · source inspection
+
+**S07 Vela · 07-N1 · Owner review.** Owner locks recorded. Thirteen review groups, including two physical device checks. No runtime edits. [Design and checks](qa/phase-07/REVIEW-N.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.

@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-N1 · S07 Vela · 30 December 2026
+
+Owner locks recorded. Thirteen review groups, including two physical device checks. No runtime edits. Base 6f948aa92ce09149924e78b1b0bed92e5f95d1fd. Compare the two running bikes and build three isolated fronts.
+
 ## 07-M · S07 Vela · 30 December 2026
 
 Release 600ac36 verified on web and Android CI. [Evidence](qa/phase-07/ride-results.json). Three local repetitions and the public checks passed. Physical phone checks remain untested. Production unchanged. Base 788c689e8792a7ad38f683789cda0d15969c8704. Owner to ride the TEST preview and report fit or handling issues. Keep 02-R open. Stop before 08.

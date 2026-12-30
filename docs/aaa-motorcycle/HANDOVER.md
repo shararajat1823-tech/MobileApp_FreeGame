@@ -1,11 +1,11 @@
 # Account handover
 
 Phase: 07
-Checkpoint: 07-M
-State: TEST ride verified, Phase 07 NOT ACCEPTED
-Next action: Owner to ride the TEST preview and report fit or handling issues. Keep 02-R open. Stop before 08.
+Checkpoint: 07-N1
+State: Review in progress, no deployment
+Next action: Compare the two running bikes and build three isolated fronts.
 
-**S07 Vela · 07-M · Option 05 TEST ride.** Release 600ac36 verified on web and Android CI. [Evidence](qa/phase-07/ride-results.json). Three local repetitions and the public checks passed. Physical phone checks remain untested. Production unchanged. [Design and checks](qa/phase-07/RIDE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.
+**S07 Vela · 07-N1 · Owner review.** Owner locks recorded. Thirteen review groups, including two physical device checks. No runtime edits. [Design and checks](qa/phase-07/REVIEW-N.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment.
 
 ## Switch accounts
 
