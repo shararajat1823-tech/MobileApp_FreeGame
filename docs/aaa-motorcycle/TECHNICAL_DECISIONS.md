@@ -121,3 +121,7 @@ Integrated the locked Lance with Moto Apex in an isolated candidate. Owner autho
 ## 07-P18 · Lance integration
 
 Owner-authorized TEST visual preview of Lance in Moto Apex with rider corrections and six new finishes. Playback verified locally. Production, acceptance and Phase 08 remain on hold. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). Retain the base Lance, current engine and release gates.
+
+## 07-P19 · Lance integration
+
+Verified the deployed Lance TEST preview and Android CI at 7a9e7a05b224b0f4b99fb70000ee5a0e002b5228. No production change. Acceptance remains open. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). Retain the base Lance, current engine and release gates.

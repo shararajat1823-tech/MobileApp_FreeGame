@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P19 · Rider and Lance integration
+
+Verified the deployed Lance TEST preview and Android CI at 7a9e7a05b224b0f4b99fb70000ee5a0e002b5228. No production change. Acceptance remains open. Remote base 7a9e7a05b224b0f4b99fb70000ee5a0e002b5228. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P18 · Rider and Lance integration
 
 Owner-authorized TEST visual preview of Lance in Moto Apex with rider corrections and six new finishes. Playback verified locally. Production, acceptance and Phase 08 remain on hold. Remote base 0423b25c54e9c771b9d1c4b3e1b4bc45ed9bc9fc. [Details](qa/phase-07/RIDER.md).

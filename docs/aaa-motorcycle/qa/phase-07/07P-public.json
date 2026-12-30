@@ -1,0 +1,727 @@
+{
+ "sha": "7a9e7a05b224b0f4b99fb70000ee5a0e002b5228",
+ "test": "https://gameweplay.com/test/#velocity-x",
+ "ci": [
+  {
+   "name": "Test website",
+   "id": 52839762257,
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "name": "Android CI",
+   "id": 52839762293,
+   "status": "completed",
+   "conclusion": "success"
+  }
+ ],
+ "productionBranch": "7be03b749a71b583e05019fb57f2e7beb0f2406a",
+ "productionRoot": "3711e5e6562e31d392b692b72f3b24379079bdb854e433ac62178098e69985a7",
+ "servedSha256": {
+  "arcade.css": "535e9d35ebbc025c7341dd05a8670996aab7989abd5ca520785d0f578ddbd0db",
+  "index.html": "9097cdbcdcb654b598507a7544b71226f58bfe32770f2fcbf085679a61155792",
+  "sw.js": "96d9429675ba6c9f9c00c6f2bdda5e86bd85fee4e769c43077bd4904bcf093a0",
+  "vx-vela.js": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52"
+ },
+ "logs": {
+  "public-ride.log": [
+   "Vela 3dd5ddbf0565 94230 1146222",
+   "Release test-7a9e7a05b224b0f4b99fb70000ee5a0e002b5228-7be03b7",
+   "Camera target { x: 316, y: 32, drift: 0 }",
+   "Release, lazy asset, hash, moving race, brake and offline reload passed",
+   "Portrait Quay, rider, acceleration and shaders passed"
+  ],
+  "public-studio.log": [
+   "TEST release test-7a9e7a05b224b0f4b99fb70000ee5a0e002b5228-7be03b7",
+   "Buffer and CSS [ 1512, 1079, 1080, 771 ]",
+   "Buffer and CSS [ 772, 396, 552, 283 ]",
+   "Buffer and CSS [ 431, 298, 308, 213 ]",
+   "Buffer and CSS [ 546, 576, 390, 412 ]",
+   "Buffer and CSS [ 448, 310, 320, 222 ]",
+   "Inspection, geometry counts, orbit, mount, saved build, exit and start passed"
+  ],
+  "staged-qa/handling.log": [
+   "Track 0 complete in 56.17 s",
+   "Track 1 complete in 47.12 s",
+   "Track 2 complete in 45.46 s",
+   "Track 3 complete in 45.39 s",
+   "Track 4 complete in 54.15 s",
+   "Track 5 complete in 52.88 s",
+   "Track 6 complete in 53.16 s",
+   "Track 7 complete in 54.60 s",
+   "Track 8 complete in 53.48 s",
+   "Track 9 complete in 66.12 s",
+   "Passed 1440 steering cases across ten circuits and twelve setups"
+  ],
+  "staged-qa/room.log": [
+   "Velocity X four-player room, readiness, input relay, reconnect, drop, finish, rematch and host exit passed"
+  ],
+  "staged-final.log": [
+   "Quay TEST Lance without stock and stock fallback without Lance passed",
+   "Strada finishes, orbit, themes, rig, input, lap, navigation and missing pack recovery passed",
+   "Lance geometry groups in race order [ 91550, 85716, 85716, 85716 ]",
+   "Settings, cockpit, podium, leaderboard, daily bonus and personal ghost passed",
+   "Garage, tuning, saved progress, career, time trial and championship passed",
+   "Moto Apex sector validation, replay cameras, boost and lockout passed",
+   "Moto Apex contact, AI pass, independent slides, lift, remount, suspension and gamepad passed",
+   "Moto Apex startup, track clearance, controls, pause, three laps, finish, retry and cleanup passed",
+   "Vela 3dd5ddbf0565 94230 1146222",
+   "Standard and missing pack fallback passed",
+   "Release test-0423b25c54e9-local-l",
+   "Camera target { x: 316, y: 32, drift: 0 }",
+   "Release, lazy asset, hash, moving race, brake and offline reload passed",
+   "Portrait Quay, rider, acceleration and shaders passed"
+  ]
+ },
+ "headlessChrome": {
+  "phone": {
+   "tag": "phone",
+   "w": 390,
+   "h": 844,
+   "browser": "159.0.8154.113",
+   "errors": [],
+   "assets": {
+    "https://gameweplay.com/test/": "9097cdbcdcb654b598507a7544b71226f58bfe32770f2fcbf085679a61155792",
+    "https://gameweplay.com/test/vx-vela.js?v=3dd5ddbf0565": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52"
+   },
+   "homeBuffer": [
+    [
+     546,
+     1181
+    ]
+   ],
+   "preview": {
+    "x": 3.890625,
+    "y": 137.640625,
+    "width": 382.21875,
+    "height": 379.84375
+   },
+   "dragDurationMs": 1417,
+   "dragFramesMs": [
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.8,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.7,
+    16.6
+   ],
+   "throttle": "MANUAL",
+   "chase": [
+    1798664865987,
+    "47",
+    "4/4   LAP 1/3   0:01.13",
+    "vx-hud",
+    ""
+   ],
+   "entrants": [
+    "1 \u00b7 K. Silva",
+    "2 \u00b7 A. Mori",
+    "3 \u00b7 N. Costa",
+    "4 \u00b7 Alex (you)"
+   ],
+   "cockpit": [
+    1798664868789,
+    "107",
+    "4/4   LAP 1/3   0:03.80",
+    "vx-hud vx-cockpit",
+    ""
+   ],
+   "raceBuffer": [
+    [
+     546,
+     1181
+    ]
+   ],
+   "pauseMs": 306,
+   "paused": [
+    [
+     1798664870537,
+     "144",
+     "4/4   LAP 1/3   0:05.45",
+     "vx-hud vx-cockpit",
+     ""
+    ],
+    [
+     1798664871172,
+     "144",
+     "4/4   LAP 1/3   0:05.45",
+     "vx-hud vx-cockpit",
+     ""
+    ]
+   ],
+   "resume": [
+    1798664875423,
+    "111",
+    "4/4   LAP 1/3   0:07.21",
+    "vx-hud vx-cockpit",
+    ""
+   ]
+  },
+  "desktop": {
+   "tag": "desktop",
+   "w": 1440,
+   "h": 900,
+   "browser": "159.0.8154.113",
+   "errors": [],
+   "assets": {
+    "https://gameweplay.com/test/": "9097cdbcdcb654b598507a7544b71226f58bfe32770f2fcbf085679a61155792",
+    "https://gameweplay.com/test/vx-vela.js?v=3dd5ddbf0565": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52"
+   },
+   "homeBuffer": [
+    [
+     2015,
+     1260
+    ]
+   ],
+   "preview": {
+    "x": 540,
+    "y": 52,
+    "width": 871.203125,
+    "height": 785
+   },
+   "dragDurationMs": 6218,
+   "dragFramesMs": [
+    16.7,
+    16.7,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    33.4,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    33.4,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7
+   ],
+   "throttle": "MANUAL \u00b7 W",
+   "chase": [
+    1798664915365,
+    "49",
+    "4/4   LAP 1/3   0:01.20",
+    "vx-hud",
+    ""
+   ],
+   "entrants": [
+    "1 \u00b7 K. Silva",
+    "2 \u00b7 A. Mori",
+    "3 \u00b7 N. Costa",
+    "4 \u00b7 Alex (you)"
+   ],
+   "cockpit": [
+    1798664927699,
+    "142",
+    "1/4   LAP 1/3   0:13.08",
+    "vx-hud vx-cockpit",
+    ""
+   ],
+   "raceBuffer": [
+    [
+     2015,
+     1260
+    ]
+   ],
+   "pauseMs": 38,
+   "paused": [
+    [
+     1798664928338,
+     "123",
+     "1/4   LAP 1/3   0:13.68",
+     "vx-hud vx-cockpit",
+     ""
+    ],
+    [
+     1798664928949,
+     "123",
+     "1/4   LAP 1/3   0:13.68",
+     "vx-hud vx-cockpit",
+     ""
+    ]
+   ],
+   "resume": [
+    1798664931632,
+    "109",
+    "1/4   LAP 1/3   0:14.28",
+    "vx-hud vx-cockpit",
+    ""
+   ]
+  }
+ },
+ "screens": {
+  "desktop-cockpit.png": "07f58773a724d7bdd097292bc62c15419020d9ee97f03800b42fa7657870e8ef",
+  "desktop-menu.png": "9a2f5efbf2d82c28bcc3b58df63be07cbc27a02fe8d7cb538a4e7b7087b4adae",
+  "desktop-pause.png": "2eafe0651a3efa21e28e6b13e11cc3938b55f4ada4f2e93cc6733b7e363958cb",
+  "desktop-race.png": "57fa31f86024813902581d900135da2e23afd87fc8e609c8d14795edd5fafc0d",
+  "desktop-rotated.png": "1a83c5dcbc4cf42d80ebc01d7d112e099433ea5a9e17f732a2bf736b563113c3",
+  "phone-cockpit.png": "30bf497ce900b307c31159d688dcd37add25f8df68d5956ba281d14c3fa7ed01",
+  "phone-menu.png": "97663de0e2a37a6f4bb5a85910f99c73f386cf4f91a04b3ba39d46390dbe537a",
+  "phone-pause.png": "d2530fff2996ad44a9c27fb6bb06e515328b30805a57a6b41b69d4e8d1b92de6",
+  "phone-race.png": "94d711124e8924a1971df2fa673259aeaa8bde99b9c70cba871e1679a5c8129e",
+  "phone-rotated.png": "2bd234d35bf2fffefb6850540dee29f3390ceab7fe2707527672e1cb4f14fc57",
+  "brake.png": "f9ed2fa71e9894a58b716640aa327362919a78bb16334bb6ec9f9933b754e59f",
+  "quay-ride.png": "0d349cd3fd63f44ab8b4382b6de0ddd6b93371bdd2a7f269b608cc4327a0dd51",
+  "quay.png": "08266ffd6b3d4e2985f46660926c98892a9498f79ba49acc3205f436a5ec14ea",
+  "race-menu.png": "f32d11052055e62aa4b2dd8c19bda05c96e9b4bf3d1debeaf2327799b505e30a",
+  "race.png": "b92f21fa7dfeb5f0c012835de8862891739103da9aa818c544d15ff8e40eaf9d",
+  "front.png": "c4711730e51011500909e32a0adc0a129ed5eb94a9c24d37e9521b64cde5af92",
+  "full.png": "0705432592c24d76dd45b7518376cda23c07c4cb0d29ef4499eaaf3b08b0f973",
+  "hands.png": "57d1aed6a780576363af87363ff27371b4312db0da19bc984c590ad8eba47cf1",
+  "lance-bike.png": "036c76f87b311a7c1eb7fb4343f9ba1f142e512222367cdac6be6b2c4a290a16",
+  "lean.png": "e5805b4091b3141b90b1db140159a249a4d6b0e1488e35b2d461c9e98c2b685b",
+  "mid-mount.png": "4559769e2f252893adbe299dc5720089d79c4887b53891aa3b0980a1d821b254",
+  "profile.png": "f536a77bfb39c1dfdf58f5a30b26f12c474feae5f96059448957f150e80084c0",
+  "right-mount.png": "49bc4011e99e79907a9c8ee2844cec868ac39a4281263c7d7a151af6f926bff1",
+  "size-320.png": "5b2297735ce0675e90488140cbf1a9cb5465c3872cabe8c7bfc5802250264525",
+  "size-390.png": "f320353af376a2dba27b16e3a1004f104726a925ad2016dcedfa84e8241c092e",
+  "size-568.png": "4633eaf3f9c4ab686439512d1bc87350b59b61177d5f950a161ba768c5c0ac17",
+  "size-844.png": "cafa8fa6625cfd892cfa1f2961c2a72d70c1d53b5be0dd27e5480bfeca5482d1",
+  "wire.png": "134166ca3066ce37d72cc875216ed214eff2d46357a0910fa4348ff7af86433c"
+ },
+ "localWidthCheck": {
+  "results": [
+   {
+    "w": 320,
+    "h": 568,
+    "home": [
+     0,
+     0,
+     320,
+     568
+    ],
+    "console": [
+     0,
+     329,
+     320,
+     568
+    ],
+    "flag": [
+     79,
+     85,
+     241,
+     106
+    ],
+    "swatch": [
+     13,
+     360,
+     48,
+     395
+    ],
+    "arrow": [
+     243,
+     362,
+     304,
+     394
+    ],
+    "go": [
+     16,
+     459,
+     304,
+     505
+    ],
+    "ranks": [
+     252,
+     510,
+     313,
+     558
+    ],
+    "errors": []
+   },
+   {
+    "w": 360,
+    "h": 720,
+    "home": [
+     0,
+     0,
+     360,
+     720
+    ],
+    "console": [
+     0,
+     481,
+     360,
+     720
+    ],
+    "flag": [
+     99,
+     88,
+     261,
+     109
+    ],
+    "swatch": [
+     15,
+     512,
+     44,
+     547
+    ],
+    "arrow": [
+     251,
+     514,
+     342,
+     546
+    ],
+    "go": [
+     18,
+     611,
+     342,
+     657
+    ],
+    "ranks": [
+     283,
+     662,
+     352,
+     710
+    ],
+    "errors": []
+   },
+   {
+    "w": 390,
+    "h": 844,
+    "home": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "console": [
+     0,
+     517,
+     390,
+     844
+    ],
+    "flag": [
+     108,
+     116,
+     282,
+     138
+    ],
+    "swatch": [
+     17,
+     563,
+     50,
+     605
+    ],
+    "arrow": [
+     280,
+     568,
+     371,
+     600
+    ],
+    "go": [
+     20,
+     699,
+     371,
+     760
+    ],
+    "ranks": [
+     307,
+     772,
+     381,
+     834
+    ],
+    "errors": []
+   },
+   {
+    "w": 430,
+    "h": 932,
+    "home": [
+     0,
+     0,
+     430,
+     932
+    ],
+    "console": [
+     0,
+     580,
+     430,
+     932
+    ],
+    "flag": [
+     120,
+     122,
+     310,
+     145
+    ],
+    "swatch": [
+     19,
+     627,
+     58,
+     669
+    ],
+    "arrow": [
+     318,
+     632,
+     409,
+     664
+    ],
+    "go": [
+     22,
+     772,
+     409,
+     840
+    ],
+    "ranks": [
+     338,
+     853,
+     420,
+     922
+    ],
+    "errors": []
+   },
+   {
+    "w": 568,
+    "h": 320,
+    "home": [
+     0,
+     0,
+     568,
+     320
+    ],
+    "console": [
+     0,
+     96,
+     256,
+     313
+    ],
+    "flag": [
+     57,
+     82,
+     198,
+     96
+    ],
+    "swatch": [
+     20,
+     129,
+     44,
+     163
+    ],
+    "arrow": [
+     180,
+     127,
+     240,
+     159
+    ],
+    "go": [
+     20,
+     221,
+     240,
+     263
+    ],
+    "ranks": [
+     200,
+     266,
+     247,
+     313
+    ],
+    "errors": []
+   },
+   {
+    "w": 640,
+    "h": 360,
+    "home": [
+     0,
+     0,
+     640,
+     360
+    ],
+    "console": [
+     0,
+     135,
+     288,
+     352
+    ],
+    "flag": [
+     73,
+     103,
+     215,
+     117
+    ],
+    "swatch": [
+     23,
+     168,
+     51,
+     202
+    ],
+    "arrow": [
+     210,
+     166,
+     271,
+     198
+    ],
+    "go": [
+     23,
+     260,
+     271,
+     302
+    ],
+    "ranks": [
+     226,
+     305,
+     278,
+     352
+    ],
+    "errors": []
+   },
+   {
+    "w": 844,
+    "h": 390,
+    "home": [
+     0,
+     0,
+     844,
+     390
+    ],
+    "console": [
+     0,
+     165,
+     380,
+     382
+    ],
+    "flag": [
+     119,
+     120,
+     260,
+     134
+    ],
+    "swatch": [
+     30,
+     198,
+     59,
+     232
+    ],
+    "arrow": [
+     266,
+     196,
+     357,
+     228
+    ],
+    "go": [
+     30,
+     290,
+     357,
+     332
+    ],
+    "ranks": [
+     298,
+     335,
+     367,
+     382
+    ],
+    "errors": []
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "home": [
+     0,
+     0,
+     1440,
+     900
+    ],
+    "console": [
+     0,
+     310,
+     540,
+     642
+    ],
+    "flag": [
+     160,
+     197,
+     380,
+     223
+    ],
+    "swatch": [
+     40,
+     356,
+     82,
+     398
+    ],
+    "arrow": [
+     417,
+     361,
+     508,
+     393
+    ],
+    "go": [
+     43,
+     498,
+     508,
+     563
+    ],
+    "ranks": [
+     423,
+     576,
+     522,
+     642
+    ],
+    "errors": []
+   }
+  ],
+  "assets": {
+   "http://127.0.0.1:18144/test/": "9097cdbcdcb654b598507a7544b71226f58bfe32770f2fcbf085679a61155792",
+   "http://127.0.0.1:18144/test/vx-vela.js?v=3dd5ddbf0565": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52"
+  },
+  "errors": []
+ },
+ "stagedControls": {
+  "cases": 1440,
+  "requests": 720,
+  "falls": 0,
+  "csvSha256": "dc7ec39f4b4dd23ca33d0bdf00fb6aff30a9274e54dc4ef12d7712035f84e689"
+ }
+}
