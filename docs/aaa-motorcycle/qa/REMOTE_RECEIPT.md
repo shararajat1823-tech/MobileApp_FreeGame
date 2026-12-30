@@ -1,7 +1,22 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 07-P20
-Verified checkpoint SHA: f50eeff34c7162893eb7ab101c49e9b22a68c8a3
+Verified checkpoint ID: UI-TEST-01
+Verified checkpoint SHA: 217dc95d5fbaf851103e03a852bfd0c5d70b9303
+
+**31 December 2026 · TEST only · Owner review pending**
+
+[Play Moto Apex on TEST](https://gameweplay.com/test/#velocity-x) · [Playable checkpoint](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/217dc95d5fbaf851103e03a852bfd0c5d70b9303) · [Verification steps and scope](full-ui-v3-2/OPENING.md) · [Deployed hashes and captures](full-ui-v3-2/public-results.json)
+
+A fresh full-history single-branch clone matched the checkpoint. The remote verifier and V3.2 self-test passed, including 10 negative controls. Optional comparisons with the external ZIP and standalone order were skipped for independent recovery.
+
+The [TEST workflow](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52848974189) and [Pages publication](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52849002026) succeeded. [Android CI](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52848974288) succeeded. The release marker is `test-217dc95d5fbaf851103e03a852bfd0c5d70b9303-7be03b7`. The public TEST index, service worker, arcade stylesheet and Lance asset matched the locally staged release byte for byte. The live branch remained at 7be03b749a71b583e05019fb57f2e7beb0f2406a and the production homepage retained SHA-256 `3711e5e6562e31d392b692b72f3b24379079bdb854e433ac62178098e69985a7`.
+
+Chrome verified 142 menu checks, 266 edition checks, 10 front and rear Ultra views and five race starts with saved selections after reload on the public TEST page. Nine Ultra PNGs exactly matched local cycle one. The Lance front view differed by at most two levels per 8-bit RGB channel, mean absolute difference 0.0504, measured on decoded RGB24 frames. Its buffer and PNG dimensions matched. The evidence records raw screenshot hashes. Large captures remain outside Git. Real phones, full motion quality and all earlier open gates still require review. No production changes or phase approval. Wait for owner feedback.
+
+## Historical receipt through 07-P20
+
+Historical checkpoint ID: 07-P20
+Historical checkpoint SHA: f50eeff34c7162893eb7ab101c49e9b22a68c8a3
 
 **31 December 2026 · TEST preview only**
 

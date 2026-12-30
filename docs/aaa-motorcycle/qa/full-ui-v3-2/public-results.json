@@ -1,0 +1,237 @@
+{
+  "served": {
+    "arcade.css": "535e9d35ebbc025c7341dd05a8670996aab7989abd5ca520785d0f578ddbd0db",
+    "index.html": "8976af91e9ff18bb81ea544bb985e42f153a1130fbff0bdc05ce34f6a0f664eb",
+    "sw.js": "88562a9ec85c875b6a8717755cf19b04f5c805f96c95c3380cbbee6379e90204",
+    "vx-vela.js": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52"
+  },
+  "audits": {
+    "online01": {
+      "started": "2026-12-30T22:03:24.438Z",
+      "browser": "159.0.8154.113",
+      "auditSha256": "718604e49f80429b90dc14e70221a790817c36486592746f8b1426438da37ce6",
+      "observations": 142,
+      "captureCount": 63,
+      "release": "test-217dc95d5fbaf851103e03a852bfd0c5d70b9303-7be03b7",
+      "lance": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52"
+    },
+    "onlineFleet": {
+      "started": "2026-12-30T22:03:30.303Z",
+      "browser": "159.0.8154.113",
+      "auditSha256": "1389e7b856eb16cf3d35e540d850b2ef301a980a815c973bf2735f3bb3e61e75",
+      "observations": 266,
+      "captureCount": 10,
+      "phoneViews": {
+        "touch-rear-1-Lance.png": "64eb3a0d8224b9dbda2c63ca12e27acb19e390daa8117f00decf96b529c5e2ce",
+        "touch-rear-2-Strada.png": "6f0ede43a2e1e59b6c38559de6436f2773dc812cdfd61de269d851d37a73df5a",
+        "touch-rear-3-Vortex.png": "617186f130b099a8e26fc3b5d408d7d9570d58547332d6a709fe96b6f241149e",
+        "touch-rear-4-Marina.png": "820ada5c0be2800f708d6c8793502900918ef69b3922349795fbb9fa6df0df4f",
+        "touch-rear-5-Phantom.png": "d28502f3051818fb327cf231542805a3bd81f15ad2d65724a49c1b971dbdf9cf"
+      }
+    },
+    "onlineUltra": {
+      "started": "2026-12-30T22:03:27.621Z",
+      "browser": "159.0.8154.113",
+      "auditSha256": "e474fc8916ee5b8025a1f47377bc39907c65b7c0ffb4bd5c70bdcfd181ef9d49",
+      "observations": 15,
+      "rawViews": [
+        {
+          "name": "Lance",
+          "file": "Lance-front.png",
+          "buffer": [
+            3840,
+            2160
+          ],
+          "pixels": [
+            3840,
+            2160
+          ],
+          "sha256": "9f729f95a5d20ef42b51bcb01594e3bd3412a8966fe79c49c5948ec25a673414"
+        },
+        {
+          "name": "Lance",
+          "file": "Lance-rear.png",
+          "buffer": [
+            3840,
+            2160
+          ],
+          "pixels": [
+            3840,
+            2160
+          ],
+          "sha256": "5d62fd26aa00bfe88945350265eca1cf83607f0224dc42e0d1af27eabfd90ad4"
+        },
+        {
+          "name": "Strada",
+          "file": "Strada-front.png",
+          "buffer": [
+            3840,
+            2160
+          ],
+          "pixels": [
+            3840,
+            2160
+          ],
+          "sha256": "778d95cea2fdaefcb87751a294ca0e5b234c0c0420bf7d7d564e3331f56d200e"
+        },
+        {
+          "name": "Strada",
+          "file": "Strada-rear.png",
+          "buffer": [
+            3840,
+            2160
+          ],
+          "pixels": [
+            3840,
+            2160
+          ],
+          "sha256": "bf67846a33b17a67b6820e81e3313a027459f85070f242f980ed7bd048029ba9"
+        },
+        {
+          "name": "Vortex",
+          "file": "Vortex-front.png",
+          "buffer": [
+            3840,
+            2160
+          ],
+          "pixels": [
+            3840,
+            2160
+          ],
+          "sha256": "72dd2931cecb770c4c3846b4664c7cd263eb29bac402a676d36f747f3daa2177"
+        },
+        {
+          "name": "Vortex",
+          "file": "Vortex-rear.png",
+          "buffer": [
+            3840,
+            2160
+          ],
+          "pixels": [
+            3840,
+            2160
+          ],
+          "sha256": "71322eeeee603a23fbf14a66ec4753085d691f3c231f5f91dd90cda565213376"
+        },
+        {
+          "name": "Marina",
+          "file": "Marina-front.png",
+          "buffer": [
+            3840,
+            2160
+          ],
+          "pixels": [
+            3840,
+            2160
+          ],
+          "sha256": "22aeb1df6a7caad930182aa264d975713d0ce6f9993cd5007a70b66e6cd20191"
+        },
+        {
+          "name": "Marina",
+          "file": "Marina-rear.png",
+          "buffer": [
+            3840,
+            2160
+          ],
+          "pixels": [
+            3840,
+            2160
+          ],
+          "sha256": "519ea08f4c5d1f8d8a0d37cb211b2779836c022bd1a1e8e71a3bd5236a4fb93a"
+        },
+        {
+          "name": "Phantom",
+          "file": "Phantom-front.png",
+          "buffer": [
+            3840,
+            2160
+          ],
+          "pixels": [
+            3840,
+            2160
+          ],
+          "sha256": "faed87406d379339ae9bb8b33c68c3c8ae3f85999fb8121e2d4a312d7b65c887"
+        },
+        {
+          "name": "Phantom",
+          "file": "Phantom-rear.png",
+          "buffer": [
+            3840,
+            2160
+          ],
+          "pixels": [
+            3840,
+            2160
+          ],
+          "sha256": "a6d753330be980d822f6094ce8ff908cbc9467eefc2564192e64a5310c77c2fa"
+        },
+        {
+          "name": "Lance",
+          "file": "Lance-race.png",
+          "buffer": [
+            1688,
+            780
+          ],
+          "pixels": [
+            1688,
+            780
+          ],
+          "sha256": "6cd3efeb321a50874903ba3bfa6536620b78c0e685d465da32fca36534380db8"
+        },
+        {
+          "name": "Strada",
+          "file": "Strada-race.png",
+          "buffer": [
+            1688,
+            780
+          ],
+          "pixels": [
+            1688,
+            780
+          ],
+          "sha256": "624784a9db1f80c2dea7c0174945d499a794d782929087f4ab16ed13ad844596"
+        },
+        {
+          "name": "Vortex",
+          "file": "Vortex-race.png",
+          "buffer": [
+            1688,
+            780
+          ],
+          "pixels": [
+            1688,
+            780
+          ],
+          "sha256": "d2f910e7976d4448eec34308e591353dd35c51c3012cc870fb318c666c08cbb0"
+        },
+        {
+          "name": "Marina",
+          "file": "Marina-race.png",
+          "buffer": [
+            1688,
+            780
+          ],
+          "pixels": [
+            1688,
+            780
+          ],
+          "sha256": "b4e39b81ea5c4c2e8751eff83f5a28ec0b5818290758a3f82927649b519239ee"
+        },
+        {
+          "name": "Phantom",
+          "file": "Phantom-race.png",
+          "buffer": [
+            1688,
+            780
+          ],
+          "pixels": [
+            1688,
+            780
+          ],
+          "sha256": "2f5b7f5f43b6ce9cd05b49005f11073b20011ea6500d26d21bf6ab86aaab4359"
+        }
+      ],
+      "identicalToLocalUltra": 9
+    }
+  }
+}
