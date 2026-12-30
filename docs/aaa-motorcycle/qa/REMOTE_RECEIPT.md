@@ -1,7 +1,19 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 02-O
-Verified checkpoint SHA: 21386c5d41b59f38a15a4cab7c4a09b95f61a4e3
+Verified checkpoint ID: 02-R
+Verified checkpoint SHA: 13236cd76827b68f4c367938a933bb3c0dcca3db
+
+**30 December 2026 · GitHub test only · NOT READY.** [Closure](phase-02/CLOSURE.md) · [Windows ledger](phase-02/windows.json) · [earlier attempts](phase-02/regressions.json) · [defects](../KNOWN_DEFECTS.md)
+
+- The owner authorized retaining 7bcfe98. Recovered 02-Q from a new full-history GitHub test clone with LF checkout. Fast-forwarded that independent copy to 02-R. The unchanged verifier with --remote confirmed the origin/test, local and remote SHA and the checkpoint ID. The 02-O receipt was older at retrieval. This receipt-only commit records the observed 02-R SHA separately.
+- Independently verified the pinned V3.0 manifest and 89 files, the unchanged 75-ID matrix and owners, frozen summary, clean checkout and no changes to web or app relative to 1ac4aa4. The two suites have no additional changes since 02-O. Android CI completed successfully for [02-P](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52689830618), [02-Q](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52690649197) and [02-R](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52691789748).
+- Both full suites passed on the matched baseline and three successive Windows candidate pairs. Of 1,507 units, 1,503 executed, 1,501 passed, 2 failed, 1 blocked and 3 untested. Preserve SAVE-01 and the strict comparison failure. All 48 trace files reproduced byte for byte in the independent checkout on the same PC. Only 13 of the 49 cross-host comparisons including handling.csv matched the original digests.
+- No original evidence ZIP was available. Preserve the [historical receipt](https://github.com/shararajat1823-tech/MobileApp_FreeGame/blob/991773f5a8a65d9045920ee065af302a1a74fa55/docs/aaa-motorcycle/qa/REMOTE_RECEIPT.md). Browser file and offline checks passed. Android WebView, native bridge and forced restart require an installed device. TEST and production release markers remained unchanged. No gameplay changes or Phase 03.
+
+## Historical verification through 02-O
+
+Historical checkpoint ID: 02-O
+Historical checkpoint SHA: 21386c5d41b59f38a15a4cab7c4a09b95f61a4e3
 
 **30 December 2026 · GitHub test only · NOT READY.** This receipt follows 02-O; it is an independent retrieval and review of the existing remote checkpoint, not a new browser regression execution. Phase 02 remains open. Do not begin Phase 03.
 
