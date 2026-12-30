@@ -1,7 +1,19 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 07-E
-Verified checkpoint SHA: c4ed69485d8f0c7e5ced2f0d5465eeeee75d1b21
+Verified checkpoint ID: 07-H
+Verified checkpoint SHA: 2c3f74e837bc5d59ba9e9045c7cac07e7106b9fe
+
+**30 December 2026 · GitHub test · Option 05, revision 06 · Owner review pending.** [Design and delivery](phase-07/OPTION-05.md) · [source results](phase-07/option-05.json) · [02-R remains open](phase-02/CLOSURE.md)
+
+- A separate full-history LF checkout recovered 07-G and then 07-H on test. The remote verifier matched local HEAD, origin/test and the GitHub server. The previous receipt at retrieval was 07-E. This commit records the subsequently verified 07-H checkpoint.
+- Rechecked all 89 registered files, original 75 issue assignments and protected paths against the prior release. No web, app, gameplay test or workflow delta. No release, production push or APK submission.
+- All 25 offline checks passed three consecutive times. Fixed media were inspected once and verified again by SHA. The previous and revised sources have identical protected base coordinates and face indices for 1,509 meshes. Blender files and media are local. The archive and all members were checked with a separate readback. GitHub retains regeneration scripts and review evidence.
+- This is an isolated revision under the existing sequence exception. Prerequisites, owner acceptance, rights review, approved storage and integration remain pending. No Phase 08.
+
+## Historical receipt through 07-E
+
+Historical checkpoint ID: 07-E
+Historical checkpoint SHA: c4ed69485d8f0c7e5ced2f0d5465eeeee75d1b21
 
 **30 December 2026 · GitHub test · Offline review only · Acceptance pending.** [07-E report](phase-07/REPORT.md) · [source tests and binary fingerprints](phase-07/results.json) · [open 02-R gate](phase-02/CLOSURE.md)
 
