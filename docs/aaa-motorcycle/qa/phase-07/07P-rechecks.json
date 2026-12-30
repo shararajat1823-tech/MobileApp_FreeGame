@@ -1,0 +1,184 @@
+{
+ "description": "Additional staged runs. Original copies of tests/web/velocity-{handling,browser,quay,room}.test.cjs against the corresponding build-site output in place of the raw web directory. Quay at line 102 expects failure after blocking the standard frame. Keep those results separate from the registered standard run and the staged TEST preview. No connection to production rooms.",
+ "staged": {
+  "H": {
+   "indexSHA256": "fda4a58557316d3e23caccc541ccd725afac4136cddcc5974ad8527aa26f73f5",
+   "lanceDigest": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52",
+   "handling": {
+    "status": 0,
+    "hash": "bc28415c6b94c4a64ec7113fd5f6b8bbab1b7a57c61c49da26dbe9b585046917",
+    "report": [
+     "Passed 1440 steering cases across ten circuits and twelve setups"
+    ]
+   },
+   "controls": {
+    "all": 1440,
+    "falls": 0,
+    "positive": 720,
+    "negative": 720
+   },
+   "browser": {
+    "status": 0,
+    "hash": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d",
+    "report": [
+     "Settings, cockpit, podium, leaderboard, daily bonus and personal ghost passed",
+     "Garage, tuning, saved progress, career, time trial and championship passed",
+     "Moto Apex sector validation, replay cameras, boost and lockout passed",
+     "Moto Apex contact, AI pass, independent slides, lift, remount, suspension and gamepad passed",
+     "Moto Apex startup, track clearance, controls, pause, three laps, finish, retry and cleanup passed"
+    ]
+   },
+   "quay": {
+    "status": 1,
+    "hash": "6094f03d57bf84381691532ebfc7ef04c08869f107faa647770d23b6049fa5f9",
+    "report": [
+     "locator.waitFor: Timeout 7000ms exceeded."
+    ]
+   },
+   "room": {
+    "status": 0,
+    "hash": "9d295e295efdcbb8c8966bf397e64bc094a96692adb5812a93adf9b775cb8b1e",
+    "report": [
+     "Velocity X four-player room, readiness, input relay, reconnect, drop, finish, rematch and host exit passed"
+    ]
+   }
+  },
+  "I": {
+   "indexSHA256": "fda4a58557316d3e23caccc541ccd725afac4136cddcc5974ad8527aa26f73f5",
+   "lanceDigest": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52",
+   "handling": {
+    "status": 0,
+    "hash": "bc28415c6b94c4a64ec7113fd5f6b8bbab1b7a57c61c49da26dbe9b585046917",
+    "report": [
+     "Passed 1440 steering cases across ten circuits and twelve setups"
+    ]
+   },
+   "controls": {
+    "all": 1440,
+    "falls": 0,
+    "positive": 720,
+    "negative": 720
+   },
+   "browser": {
+    "status": 0,
+    "hash": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d",
+    "report": [
+     "Settings, cockpit, podium, leaderboard, daily bonus and personal ghost passed",
+     "Garage, tuning, saved progress, career, time trial and championship passed",
+     "Moto Apex sector validation, replay cameras, boost and lockout passed",
+     "Moto Apex contact, AI pass, independent slides, lift, remount, suspension and gamepad passed",
+     "Moto Apex startup, track clearance, controls, pause, three laps, finish, retry and cleanup passed"
+    ]
+   },
+   "quay": {
+    "status": 1,
+    "hash": "57096996fa582c611fb21d3b5635d34506cfaffa57562ce394ce40ece852d742",
+    "report": [
+     "locator.waitFor: Timeout 7000ms exceeded."
+    ]
+   },
+   "room": {
+    "status": 0,
+    "hash": "9d295e295efdcbb8c8966bf397e64bc094a96692adb5812a93adf9b775cb8b1e",
+    "report": [
+     "Velocity X four-player room, readiness, input relay, reconnect, drop, finish, rematch and host exit passed"
+    ]
+   }
+  },
+  "J": {
+   "indexSHA256": "fda4a58557316d3e23caccc541ccd725afac4136cddcc5974ad8527aa26f73f5",
+   "lanceDigest": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52",
+   "handling": {
+    "status": 0,
+    "hash": "bc28415c6b94c4a64ec7113fd5f6b8bbab1b7a57c61c49da26dbe9b585046917",
+    "report": [
+     "Passed 1440 steering cases across ten circuits and twelve setups"
+    ]
+   },
+   "controls": {
+    "all": 1440,
+    "falls": 0,
+    "positive": 720,
+    "negative": 720
+   },
+   "browser": {
+    "status": 0,
+    "hash": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d",
+    "report": [
+     "Settings, cockpit, podium, leaderboard, daily bonus and personal ghost passed",
+     "Garage, tuning, saved progress, career, time trial and championship passed",
+     "Moto Apex sector validation, replay cameras, boost and lockout passed",
+     "Moto Apex contact, AI pass, independent slides, lift, remount, suspension and gamepad passed",
+     "Moto Apex startup, track clearance, controls, pause, three laps, finish, retry and cleanup passed"
+    ]
+   },
+   "quay": {
+    "status": 1,
+    "hash": "24e4386d7aee1181a88d61d8030133f9c8df3377e20e6f1ba112762f8286a69a",
+    "report": [
+     "locator.waitFor: Timeout 7000ms exceeded."
+    ]
+   },
+   "room": {
+    "status": 0,
+    "hash": "9d295e295efdcbb8c8966bf397e64bc094a96692adb5812a93adf9b775cb8b1e",
+    "report": [
+     "Velocity X four-player room, readiness, input relay, reconnect, drop, finish, rematch and host exit passed"
+    ]
+   }
+  }
+ },
+ "isolated": {
+  "velocity-inspection.test.cjs": {
+   "status": 0,
+   "hash": "5ebfac966e2a4a124a968e6e20665ff454e7675873773490d65b48bf2fad36af",
+   "report": [
+    "Inspection, geometry counts, orbit, mount, saved build, exit and start passed"
+   ]
+  },
+  "velocity-room.test.cjs": {
+   "status": 0,
+   "hash": "9d295e295efdcbb8c8966bf397e64bc094a96692adb5812a93adf9b775cb8b1e",
+   "report": [
+    "Velocity X four-player room, readiness, input relay, reconnect, drop, finish, rematch and host exit passed"
+   ]
+  },
+  "without-lance": {
+   "status": 0,
+   "hash": "ab97e22e6ad532ceb4b6dce03054567fe5322ab2d09b4ed7e48c218f562d32e2",
+   "report": [
+    "Strada finishes, orbit, themes, rig, input, lap, navigation and missing pack recovery passed"
+   ]
+  }
+ },
+ "recovery": {
+  "sizes": {
+   "h40": "c75ab300f5c8774daaf1d3e72e8f83fa0e828c95541afb14e3bd296335004963",
+   "verify40": "c75ab300f5c8774daaf1d3e72e8f83fa0e828c95541afb14e3bd296335004963",
+   "cycleH/motion": "c75ab300f5c8774daaf1d3e72e8f83fa0e828c95541afb14e3bd296335004963",
+   "cycleI/motion": "c75ab300f5c8774daaf1d3e72e8f83fa0e828c95541afb14e3bd296335004963",
+   "cycleJ/motion": "c75ab300f5c8774daaf1d3e72e8f83fa0e828c95541afb14e3bd296335004963"
+  },
+  "contact-checks": {
+   "h40": "2bd68dc46819d1bb9e7496cd3ead68ad2941134f6d36854acf77039876130459",
+   "verify40": "2bd68dc46819d1bb9e7496cd3ead68ad2941134f6d36854acf77039876130459",
+   "cycleH/motion": "2bd68dc46819d1bb9e7496cd3ead68ad2941134f6d36854acf77039876130459",
+   "cycleI/motion": "2bd68dc46819d1bb9e7496cd3ead68ad2941134f6d36854acf77039876130459",
+   "cycleJ/motion": "2bd68dc46819d1bb9e7496cd3ead68ad2941134f6d36854acf77039876130459"
+  },
+  "digits": {
+   "h40": "1d59492f9b3d68a03a4c3ac7a9090aee5e3404e2e50cbcc6aa827c083e4bc8aa",
+   "verify40": "1d59492f9b3d68a03a4c3ac7a9090aee5e3404e2e50cbcc6aa827c083e4bc8aa",
+   "cycleH/motion": "1d59492f9b3d68a03a4c3ac7a9090aee5e3404e2e50cbcc6aa827c083e4bc8aa",
+   "cycleI/motion": "1d59492f9b3d68a03a4c3ac7a9090aee5e3404e2e50cbcc6aa827c083e4bc8aa",
+   "cycleJ/motion": "1d59492f9b3d68a03a4c3ac7a9090aee5e3404e2e50cbcc6aa827c083e4bc8aa"
+  },
+  "overlap": {
+   "h40": "d720f79e54652362520cae81a841d6b3a59495827f5f689e8695595bba3f030d",
+   "verify40": "d720f79e54652362520cae81a841d6b3a59495827f5f689e8695595bba3f030d",
+   "cycleH/motion": "d720f79e54652362520cae81a841d6b3a59495827f5f689e8695595bba3f030d",
+   "cycleI/motion": "d720f79e54652362520cae81a841d6b3a59495827f5f689e8695595bba3f030d",
+   "cycleJ/motion": "d720f79e54652362520cae81a841d6b3a59495827f5f689e8695595bba3f030d"
+  }
+ }
+}

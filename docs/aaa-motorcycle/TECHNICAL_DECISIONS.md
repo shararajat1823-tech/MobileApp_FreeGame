@@ -101,3 +101,7 @@ H40 is independently recoverable from e158c46 and verified locally. H passed 21/
 ## 07-P13 · Scoped contact work
 
 I completed 19/23 commands. Voice passed this time. WebKit and three Chrome timeouts remain recorded. The release is blocked. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
+
+## 07-P14 · Scoped contact work
+
+H40 is on hold. Nine of 16 required groups passed, five failed and two are blocked. No complete passing run. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.

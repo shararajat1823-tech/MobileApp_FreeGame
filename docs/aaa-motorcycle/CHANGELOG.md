@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P14 · Rider contact and articulation
+
+H40 is on hold. Nine of 16 required groups passed, five failed and two are blocked. No complete passing run. Remote base 055557a438bff361cfcc20d435b6dc1affa183d5. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P13 · Rider contact and articulation
 
 I completed 19/23 commands. Voice passed this time. WebKit and three Chrome timeouts remain recorded. The release is blocked. Remote base 9eb13fb4b4f080e6e59ae176494e258219c0cd38. [Details](qa/phase-07/RIDER.md).
