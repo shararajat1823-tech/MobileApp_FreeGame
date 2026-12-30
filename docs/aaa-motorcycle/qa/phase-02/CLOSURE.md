@@ -274,3 +274,11 @@ for (const key of ['launch','launchPersistentContext']) {
 ```
 
 Run each as `node -r "$OUT/compose.cjs" tests/web/pwa-browser.test.js` and `node -r "$OUT/compose.cjs" tests/web/gameplay-interactions.test.js`, saving stdout, stderr and each exit before continuing. In the separate observed Android layout block #vx resolved in 2319 ms, followed by Back failing its original 6 s wait. Long tasks reached 11921 ms. In the observed PWA run the Quay root was inserted 40 ms after the click but Ride missed 30 s. Distinguish these focused observations from the consecutive pairs.
+
+### 02-N · Stability checkpoint
+
+[02-M](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/2b73c952b0186afa287bf1b43835198d1e43516b) contains both test fixes. [Android CI passed](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52664564652). Independent full-history checkout fast-forwarded to 02-M. Verified hashes, clean 0/0, unchanged app, web, package and workflow trees, and byte-preserved original register with 75 distinct IDs. No intervening product changes.
+
+Strict ordinary smoke with browser composition moved off the GPU process passed with the same default 30 s speed wait. Started on 02-L, which has identical game and smoke-test files to 02-M. The captured ordinary.json had SHA-256 8f856c3dd53faebe0d5ccaad0f658829e4cb2b7b788c9b6ba403c73707a811ea and matched [02-G](ordinary.json) except meta.commit. Retained miniPlay sentinel 123 and paint 416501 on 2048, Snake, Tic Tac Toe and return to velocity-x. No diagnostic globals. Do not extrapolate that result to every device or treat the first software timing miss as resolved.
+
+[Local ledger](regressions.json) records the start of the three-pair series on 02-M. Pair 1 failed on Ride (96) and Back (236, button visible and stable, click in progress). Pair 2 PWA also missed Ride. Zero clean pairs at this checkpoint. Finish all attempts, preserve interruptions and reconcile the [independent CI run](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52664591247). Production and TEST website release markers still match the starting versions.

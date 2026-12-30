@@ -849,6 +849,78 @@
     ]
   },
   "ordinary-comp": {
-    "startUTC": "2026-12-30T02:38:25Z"
+    "startUTC": "2026-12-30T02:38:25Z",
+    "endUTC": "2026-12-30T02:39:37Z",
+    "nodeExit": 0,
+    "output": [
+      "2048 mounted, progress retained, diagnostics absent",
+      "snake mounted, progress retained, diagnostics absent",
+      "tic-tac-toe mounted, progress retained, diagnostics absent",
+      "velocity-x mounted, progress retained, diagnostics absent"
+    ]
+  },
+  "round1-pwa-browser": {
+    "startUTC": "2026-12-30T02:39:37Z",
+    "endUTC": "2026-12-30T02:40:35Z",
+    "nodeExit": 1,
+    "output": [
+      "Manifest and Chromium installability validation passed",
+      "locator.waitFor: Timeout 30000ms exceeded.",
+      "Call log:",
+      "  - waiting for locator('[data-q=ride]') to be visible",
+      "",
+      "    at tests/web/pwa-browser.test.js:96:39 {",
+      "  name: 'TimeoutError'",
+      "}"
+    ]
+  },
+  "round1-gameplay-interactions": {
+    "startUTC": "2026-12-30T02:40:35Z",
+    "endUTC": "2026-12-30T02:42:42Z",
+    "nodeExit": 1,
+    "output": [
+      "Live site staged from fixture",
+      "Test site staged at /test/ from preview (15 pages)",
+      "Viewport 390 390",
+      "Viewport 820 820",
+      "Viewport 1440 1440",
+      "Viewport 320 320",
+      "Viewport 844 844",
+      "Shared profile, round counts, avatar and literal name persistence passed",
+      "Analytics lifecycle, deduplication and test isolation passed",
+      "All eight Tic Tac Toe lines, result previews, replay and draw passed",
+      "locator.click: Timeout 6000ms exceeded.",
+      "Call log:",
+      "  - waiting for locator('.gwp-back:visible')",
+      "    - locator resolved to <button type=\"button\" id=\"game-back\" class=\"gwp-back\" aria-label=\"Back to games\">…</button>",
+      "  - attempting click action",
+      "    - waiting for element to be visible, enabled and stable",
+      "    - element is visible, enabled and stable",
+      "    - scrolling into view if needed",
+      "    - done scrolling",
+      "    - performing click action",
+      "",
+      "    at tests/web/gameplay-interactions.test.js:236:47 {",
+      "  name: 'TimeoutError'",
+      "}"
+    ]
+  },
+  "round2-pwa-browser": {
+    "startUTC": "2026-12-30T02:42:42Z",
+    "endUTC": "2026-12-30T02:43:36Z",
+    "nodeExit": 1,
+    "output": [
+      "Manifest and Chromium installability validation passed",
+      "locator.waitFor: Timeout 30000ms exceeded.",
+      "Call log:",
+      "  - waiting for locator('[data-q=ride]') to be visible",
+      "",
+      "    at tests/web/pwa-browser.test.js:96:39 {",
+      "  name: 'TimeoutError'",
+      "}"
+    ]
+  },
+  "round2-gameplay-interactions": {
+    "startUTC": "2026-12-30T02:43:36Z"
   }
 }

@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 2026-12-30 · 02-N · Phase 02 regression remediation
+
+Verified 02-M recovery and Android CI. Routes, paint, scores and diagnostic isolation reproduced. Ride and Back failures remain open. Parent 2b73c952b0186afa287bf1b43835198d1e43516b. Complete the remaining stability attempts and measure Quay startup independently. [QA](qa/phase-02/CLOSURE.md#regression-remediation).
+
 ## 2026-12-30 · 02-M · Phase 02 regression remediation
 
 Confirmed 50 evidence hashes, six ordered returns, 1440 steering cases and both boost groups. Negative controls caught missing cards and timer faults. Browser and native gaps remain. Parent 282fda19e80b1e36089781c3597b7c77701b6a8e. Finish three controlled full browser pairs and preserve every attempt. [QA](qa/phase-02/CLOSURE.md#regression-remediation).
