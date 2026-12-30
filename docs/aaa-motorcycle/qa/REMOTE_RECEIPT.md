@@ -1,7 +1,17 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 07-H
-Verified checkpoint SHA: 2c3f74e837bc5d59ba9e9045c7cac07e7106b9fe
+Verified checkpoint ID: 07-M
+Verified checkpoint SHA: fcea380a62281930ce5a9898a66a229de00cf980
+
+**30 December 2026 · GitHub test · playable Option 05 preview.** [Ride and verification](phase-07/RIDE.md) · [Attempts](phase-07/ride-results.json) · [02-R remains open](phase-02/CLOSURE.md)
+
+- Owner authorized this TEST preview only. The website and Android TEST build correspond to [07-K](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/600ac36c60b00a3d42f478914b9255e90afdf525). Follow-up records do not rebuild the preview. [Pages](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52748287182) and [Android CI](https://github.com/shararajat1823-tech/MobileApp_FreeGame/actions/runs/52748263735) succeeded. Confirmed the normal TEST URL and cached player asset, including the actual race, Quay and offline restart. Production remained at 7be03b7.
+- Recovered and verified the release and subsequent 07-M evidence on a separate full-history checkout. HEAD, tracking branch and GitHub test agreed, with no changes to the 89 registered files, 75 historical assignments, signing or workflows. The current game and tests match the published ride revision. Three local passes per scoped group. No inference of physical device performance, production readiness, phase approval or authorization to start 08.
+
+## Historical receipt through 07-H
+
+Historical checkpoint ID: 07-H
+Historical checkpoint SHA: 2c3f74e837bc5d59ba9e9045c7cac07e7106b9fe
 
 **30 December 2026 · GitHub test · Option 05, revision 06 · Owner review pending.** [Design and delivery](phase-07/OPTION-05.md) · [source results](phase-07/option-05.json) · [02-R remains open](phase-02/CLOSURE.md)
 
