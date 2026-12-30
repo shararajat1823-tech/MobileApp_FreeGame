@@ -97,3 +97,7 @@ H40 protects the free elbow through stabilizing and mounting. Ground depth is 6.
 ## 07-P12 · Scoped contact work
 
 H40 is independently recoverable from e158c46 and verified locally. H passed 21/23 commands. Shared voice release and WebKit menu layout failed. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
+
+## 07-P13 · Scoped contact work
+
+I completed 19/23 commands. Voice passed this time. WebKit and three Chrome timeouts remain recorded. The release is blocked. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.

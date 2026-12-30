@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P13 · Rider contact and articulation
+
+I completed 19/23 commands. Voice passed this time. WebKit and three Chrome timeouts remain recorded. The release is blocked. Remote base 9eb13fb4b4f080e6e59ae176494e258219c0cd38. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P12 · Rider contact and articulation
 
 H40 is independently recoverable from e158c46 and verified locally. H passed 21/23 commands. Shared voice release and WebKit menu layout failed. Remote base e158c461f2dc4b305be9067b2e41c897751ef3f8. [Details](qa/phase-07/RIDER.md).

@@ -1357,6 +1357,197 @@
     "voice",
     "game-webkit"
    ]
+  },
+  "cycleI": {
+   "hash": "2e31c9028f44062b22f4b579fb63ec74ee725574b404cfaf188da871467a1923",
+   "asset": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52",
+   "node": "v24.24.0",
+   "playwright": "1.62.1",
+   "tests": [
+    {
+     "name": "build",
+     "command": "node tools/build-site.mjs web local-2e31c9028f44 OUT/stage web 2e31c9028f44",
+     "exit": 0,
+     "seconds": 0.127,
+     "sha256": "24eebd4a2849ad1de1589ae9ec4f4943af594509866fc88f81e14993d6e66894"
+    },
+    {
+     "name": "voice",
+     "command": "node -r RUNNER/channel.cjs tests/web/voice-browser.test.cjs",
+     "exit": 0,
+     "seconds": 47.763,
+     "sha256": "84b0bcbc64cf6a03508356a34bce5eed718d5530131c89dca00b9a6f2e72d608"
+    },
+    {
+     "name": "pwa",
+     "command": "node tests/web/pwa-browser.test.js",
+     "exit": 0,
+     "seconds": 72.81,
+     "sha256": "a0fb697290dea421e26bfcd0757694d26bef77d09cc1061a475f3fb06b55d4ad"
+    },
+    {
+     "name": "climb",
+     "command": "node tests/web/climb-browser.test.js",
+     "exit": 0,
+     "seconds": 82.902,
+     "sha256": "403312b4427ac5606a4612a89c5180666f248a9045559e50a995226c59586ff4"
+    },
+    {
+     "name": "offline",
+     "command": "node docs/aaa-motorcycle/qa/phase-01/offline.cjs OUT/offline",
+     "exit": 0,
+     "seconds": 10.721,
+     "sha256": "ca27ef514006baa95c81d8781723c61ed17da844d5236e88b12295e4e2eddea1"
+    },
+    {
+     "name": "turns",
+     "command": "node tests/web/room-turns-browser.test.cjs",
+     "exit": 0,
+     "seconds": 95.971,
+     "sha256": "e529c53a8dd012477bbb4fa2c7b1e7a8ca0a61bde4cefc6dbaaabb19dc8d7148"
+    },
+    {
+     "name": "game",
+     "command": "node tests/web/gameplay-interactions.test.js",
+     "exit": 1,
+     "seconds": 117.797,
+     "sha256": "72cd88366d5b75eb57ec447b79c9d112e9d17ea8aa52ba7a20dbebc6698509b0"
+    },
+    {
+     "name": "preview",
+     "command": "node tools/bike-audit/vela/ride.test.cjs OUT/stage",
+     "exit": 0,
+     "seconds": 35.317,
+     "sha256": "3ad4419139e634f416d2f2397c9aaa89e3072117caaf089840b87fe925ec9cf2"
+    },
+    {
+     "name": "lint",
+     "command": "eslint web/arcade.js web/friends.js tests/web/arcade.test.cjs",
+     "exit": 0,
+     "seconds": 6.035,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "name": "studio",
+     "command": "node tests/web/velocity-inspection.test.cjs",
+     "exit": 1,
+     "seconds": 50.398,
+     "sha256": "65a98fb03123728bcbc2427b09b812183eb726cb1bffaad9978d239d9a4eb9a5"
+    },
+    {
+     "name": "typecheck",
+     "command": "tsc --noEmit --allowJs --checkJs --skipLibCheck --target es2022 --lib dom,dom.iterable,es2022 web/arcade.js",
+     "exit": 0,
+     "seconds": 44.346,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "name": "unit",
+     "command": "node --test tools/bike-audit/diagnostics/checks.test.cjs",
+     "exit": 0,
+     "seconds": 1.166,
+     "sha256": "5ad709fc6bd8d18f2a59a790228113dbbbe0eceb8d957a3a1dfec743db0f9627"
+    },
+    {
+     "name": "room",
+     "command": "node tests/web/velocity-room.test.cjs",
+     "exit": 1,
+     "seconds": 75.577,
+     "sha256": "d5b8a297f9bc7ec0a5a480e966c0e8ea2bce19b49969f5a855bb6cea95d87dd1"
+    },
+    {
+     "name": "web",
+     "command": "node --test tests/web/arcade.test.cjs tests/web/pwa-contract.test.js tests/web/firebase-peer.test.mjs tests/web/voice-codec.test.mjs tests/web/arrow-engine.test.js tests/web/brick-engine.test.js tests/web/climb-engine.test.js tests/web/2048-goals.test.cjs",
+     "exit": 0,
+     "seconds": 21.946,
+     "sha256": "444400aa08ec92a0cc00671cc450d04f7c4a5479904a914cf3a10c6996244aa6"
+    },
+    {
+     "name": "quay",
+     "command": "node tests/web/velocity-quay.test.cjs",
+     "exit": 0,
+     "seconds": 38.024,
+     "sha256": "ab97e22e6ad532ceb4b6dce03054567fe5322ab2d09b4ed7e48c218f562d32e2"
+    },
+    {
+     "name": "game-webkit",
+     "command": "node tests/web/gameplay-interactions.test.js",
+     "exit": 1,
+     "seconds": 133.17,
+     "sha256": "d4a4e4153392b54c35384a5bbb8f7dc4815b022098fdb1ebb33b8c98b614b32d"
+    },
+    {
+     "name": "file",
+     "command": "node tools/bike-audit/vela/file.test.cjs OUT/file",
+     "exit": 0,
+     "seconds": 24.995,
+     "sha256": "f42e3f083542f67bb528a0fa5d328969863284586779d290fc05248e729d1ad3"
+    },
+    {
+     "name": "ride",
+     "command": "node tests/web/velocity-browser.test.cjs",
+     "exit": 0,
+     "seconds": 73.176,
+     "sha256": "a498d1cfe4717ff7156e379c00c98d57f9668dd27f18affa1400b3a7faa0322d"
+    },
+    {
+     "name": "ordinary",
+     "command": "node tools/bike-audit/diagnostics/ordinary.cjs OUT/ordinary",
+     "exit": 0,
+     "seconds": 23.118,
+     "sha256": "51b9e9f3ead040d597501cbee595bc3d749c20d0a24cbbb1b6458be8f566e946"
+    },
+    {
+     "name": "motion",
+     "command": "node tools/bike-audit/vela/motion.cjs OUT/motion full --articulated",
+     "exit": 0,
+     "seconds": 74.743,
+     "sha256": "9bd12d0750c9d97f2d41cb87075fc9c7109a022f4e95741d29429d87a6f711c1"
+    },
+    {
+     "name": "contact",
+     "command": "node tools/bike-audit/vela/contact.test.cjs OUT/motion",
+     "exit": 0,
+     "seconds": 0.662,
+     "sha256": "d2497ff5edb379f102421e04d1aa5fd0c752de6e8e0eac3fb0bd28d7e9715e77"
+    },
+    {
+     "name": "handling",
+     "command": "node tests/web/velocity-handling.test.cjs",
+     "exit": 0,
+     "seconds": 31.481,
+     "sha256": "bc28415c6b94c4a64ec7113fd5f6b8bbab1b7a57c61c49da26dbe9b585046917"
+    },
+    {
+     "name": "overlap",
+     "command": "node tools/bike-audit/vela/overlap.cjs OUT/motion",
+     "exit": 0,
+     "seconds": 11.442,
+     "sha256": "fa4ede508e372d63f998d6908254778229d8a14adb437b5b09ca487e4927eed5"
+    }
+   ],
+   "handling": {
+    "n": 1440,
+    "positive": 720,
+    "negative": 720,
+    "falls": 0,
+    "sha256": "dc7ec39f4b4dd23ca33d0bdf00fb6aff30a9274e54dc4ef12d7712035f84e689"
+   },
+   "voice": [
+    "Asha → listener 0 energy while talking 0.3989 after release 0.0328",
+    "Asha → listener 1 energy while talking 0.3989 after release 0.0389",
+    "Ravi → listener 0 energy while talking 0.4026 after release 0.0211",
+    "Ravi → listener 1 energy while talking 0.4036 after release 0.0200",
+    "Mia → listener 0 energy while talking 0.4140 after release 0.0130",
+    "Mia → listener 1 energy while talking 0.4086 after release 0.0106",
+    "Voice chat browser test passed."
+   ],
+   "failed": [
+    "game",
+    "studio",
+    "room",
+    "game-webkit"
+   ]
   }
  },
  "voiceControls": [
