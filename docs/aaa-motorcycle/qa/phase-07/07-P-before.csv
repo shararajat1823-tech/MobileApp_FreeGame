@@ -1,0 +1,18 @@
+scenario,ticks,peak penetration mm,ticks over 10 mm,max uncovered vertices,lowest tick,lowest region,stage,max finger delta rad
+drive,480,37.943,78,0,371,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8
+sharp,312,57.533,66,0,94,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8
+shift,360,0.000,0,0,208,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8
+impact-left,1406,253.941,237,0,148,Bip001_L_Calf_050,Sliding,2.9802322387695312e-8
+impact-right,1406,256.015,244,0,148,Bip001_R_Calf_046,Sliding,2.9802322387695312e-8
+wall-right,901,188.550,190,0,144,Bip001_L_Toe0_052,Ground recovery,2.9802322387695312e-8
+wall-left,901,190.700,193,0,144,Bip001_R_Toe0_048,Ground recovery,2.9802322387695312e-8
+rear,1405,139.581,77,0,167,Bip001_R_Foot_047,Ground recovery,2.9802322387695312e-8
+lateral,975,180.386,227,0,191,Bip001_L_Toe0_052,Ground recovery,2.9802322387695312e-8
+boost-on,140,0.000,0,0,133,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8
+boost-off,140,0.000,0,0,140,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8
+boost-slow,24,0.000,0,0,21,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8
+boost-brake,24,0.000,0,0,24,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8
+boost-cool,24,0.000,0,0,24,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8
+boost-empty,24,0.000,0,0,24,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8
+boost-drain,24,0.000,0,0,24,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8
+boost-cap,24,0.000,0,0,24,Bip001_R_Toe0_048,Riding,2.9802322387695312e-8

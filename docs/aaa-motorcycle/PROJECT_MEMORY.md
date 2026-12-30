@@ -1,5 +1,7 @@
 # GameWePlay motorcycle project memory
 
+**07-P1** · Owner authorized road clearance and finger articulation only. Both failures verified against 07-O. [07-P brief](phases/phase-07-P.md) · [QA and reproduction](qa/phase-07/RIDER.md) · [07-O](qa/phase-07/LANCE.md). Keep Lance, 00-R1, 02-R and the zero-failure rule. No previous gate accepted, Phase 08 or production work. Only TEST may receive a candidate after the mandated checks. Test the isolated contact solver against all 17 Lance traces and compare skinned surfaces.
+
 **S07 Vela · 07-O · Lance TEST preview.** TEST e6d2f8a and Android TEST passed. Ten preview groups passed, three local cycles. No new regression detected. Physical phone checks remain blocked. Keep 07-N and earlier defects open. [Design and checks](qa/phase-07/LANCE.md). Preserve [02-R](qa/phase-02/CLOSURE.md) and 00-R1. No earlier gate accepted, no 08 or production deployment. Stop at the TEST preview. Keep device, rider, performance and prior gates open. Await separate owner authorization.
 
 **Open checkpoint 02-R · NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested.** Both complete browser suites passed three consecutive Windows pairs. SAVE-01 and exact raw reproduction failed. Android hardware untested. Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. [Closure](qa/phase-02/CLOSURE.md)

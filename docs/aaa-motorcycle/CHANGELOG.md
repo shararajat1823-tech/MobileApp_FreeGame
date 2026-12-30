@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P1 · Rider contact and articulation
+
+Owner authorized road clearance and finger articulation only. Both failures verified against 07-O. Remote base e9296f2941c1cdd7fe2c42737b4df8f40a609857. [Details](qa/phase-07/RIDER.md).
+
 ## 07-O · S07 Vela · 31 December 2026
 
 TEST e6d2f8a and Android TEST passed. Ten preview groups passed, three local cycles. No new regression detected. Physical phone checks remain blocked. Keep 07-N and earlier defects open. Base c607a240c47275516c7daddf3e40527bc75b7d76. Stop at the TEST preview. Keep device, rider, performance and prior gates open. Await separate owner authorization.

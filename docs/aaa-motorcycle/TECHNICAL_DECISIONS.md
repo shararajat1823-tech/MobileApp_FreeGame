@@ -49,3 +49,7 @@ Give each record an ID, date, phase, question, options compared under the same c
 ## 07-A · isolated design authorization
 
 30 December 2026. Owner explicitly authorized Phase 07 offline motorcycle source ahead of 06 acceptance, including the portable Blender 4.3.2 tool. This exception only changes work order. Keep 02-R open, 03–06 deferred and 08 held. All zero-failure and review gates remain. Preserve 00-R1, Three.js and runtime paths. Use TEST-only source checkpoints with CI skip markers to avoid APK publication. No distribution or store submission. See [control sheet](qa/phase-07/DESIGN.md).
+
+## 07-P1 · Scoped contact work
+
+Owner authorized road clearance and finger articulation only. Both failures verified against 07-O. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). No change to motorcycle design, engine or gate ownership.
