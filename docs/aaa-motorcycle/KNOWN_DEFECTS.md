@@ -443,3 +443,7 @@ Verified the deployed Lance TEST preview and Android CI at 7a9e7a05b224b0f4b99fb
 ## 07-P20 · Rider recheck
 
 Lance is playable on TEST at 7a9e7a0. Twelve of sixteen groups passed. P4, R08 and R09 failed, R01 remains blocked. No phase acceptance. [Measurements and remaining work](qa/phase-07/RIDER.md). Preserve prior failures including SAVE-01 and exact archive reproduction.
+
+## V32-REG · Continuing holds
+
+References to 07-P18 and earlier states in the imported package are historical. Use [07-P20](qa/phase-07/RIDER.md#07-p20) and the [Phase 02 closure review](qa/phase-02/CLOSURE.md). P4, R08 and R09 failed and R01 remains blocked. SAVE-01, exact archive reconstruction and physical device evidence remain open.

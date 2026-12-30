@@ -1,0 +1,81 @@
+Phase,Title,Original phase coverage,Status
+01,Baseline reconciliation,01,Not started
+02,Defect instrumentation,01,Not started
+03,Renderer architecture,02,Not started
+04,Asset pipeline,"04,06,07",Not started
+05,Native 4K and presets,03,Not started
+06,Diagnostics and benchmark harness,"01,29",Not started
+07,Hero motorcycle source,04,Not started
+08,Fairings chassis and tank,04,Not started
+09,Engine and mechanical core,04,Not started
+10,Wheels tires brakes and rims,"04,09",Not started
+11,Suspension forks and swingarm,"04,09",Not started
+12,Handlebars controls dashboard,"04,09",Not started
+13,Exhaust and drivetrain,"04,09,18",Not started
+14,UV and baking,"04,05",Not started
+15,Motorcycle PBR,05,Not started
+16,Mechanical rig and anchors,09,Not started
+17,Bike LOD and quality gate,"04,05,09",Not started
+18,Human anatomy design,06,Not started
+19,Human high-density mesh,06,Not started
+20,Face eyes and head,06,Not started
+21,Hands and fingers,"06,07",Not started
+22,Racing suit and cloth,06,Not started
+23,Helmet visor gloves boots,06,Not started
+24,Skeleton architecture,07,Not started
+25,Skin weights,07,Not started
+26,Corrective deformation,07,Not started
+27,Contact IK,07,Not started
+28,Human mesh quality gate,"06,07",Not started
+29,Animation architecture and motion library,"08,17",Not started
+30,Idle and breathing,08,Not started
+31,Walk jog and run,17,Not started
+32,Turns stops and transitions,17,Not started
+33,Approach and mount,"17,26",Not started
+34,Startup and grid posture,26,Not started
+35,Launch animation,"08,26",Not started
+36,Acceleration tuck,08,Not started
+37,Braking posture,08,Not started
+38,Left cornering,"08,14",Not started
+39,Right cornering,"08,14",Not started
+40,Knee-down and contact,"08,14",Not started
+41,Chicanes and rapid reversals,"08,14",Not started
+42,Gear throttle and brake gestures,"08,09",Not started
+43,Head gaze and anticipation,08,Not started
+44,Secondary motion and blending,08,Not started
+45,Animation quality gate,"08,17",Not started
+46,Engine and drivetrain physics,10,Not started
+47,Tire grip and slip,"10,13",Not started
+48,Suspension and weight transfer,10,Not started
+49,Countersteering and balance,"10,14",Not started
+50,Sharp-turn assistance,14,Not started
+51,Collision detection,15,Not started
+52,Independent rider bike separation,15,Not started
+53,Anatomical ragdoll,16,Not started
+54,Slide tumble and settle,"15,16",Not started
+55,Ground recovery and get-up,17,Not started
+56,Locate and walk to bike,17,Not started
+57,Grip and lift both sides,17,Not started
+58,Remount restart and rejoin,17,Not started
+59,Boost and exhaust,18,Not started
+60,Asphalt and road surface,13,Not started
+61,Hero circuit,12,Not started
+62,Terrain vegetation and scenery,12,Not started
+63,Grandstands crowd and pit,"12,26",Not started
+64,Lighting shadows reflections,11,Not started
+65,Weather and atmosphere,21,Not started
+66,Audio,22,Not started
+67,Racing AI foundation,19,Not started
+68,Overtake defend and avoid,19,Not started
+69,Cameras,20,Not started
+70,Showroom,23,Not started
+71,Customization,24,Not started
+72,Track selection previews,"24,25",Not started
+73,HUD and controls,25,Not started
+74,Pre-race cinematic and grid,26,Not started
+75,Finish and celebration,27,Not started
+76,Podium and results,27,Not started
+77,Replay pause restart,28,Not started
+78,Expansion and optimization,"24,29",Not started
+79,Independent QA and remediation,30,Not started
+80,Verified TEST release,30,Not started

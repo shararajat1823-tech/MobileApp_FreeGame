@@ -1,0 +1,123 @@
+# Exact execution order and dependencies
+
+## Guiding principle
+Prioritize what players see: original premium bike, human anatomy, believable track/background, lighting, movement and HUD. Build a single hero slice before multiplying content. Pro reasoning effort does not change hardware limits, ownership of source art or required quality gates. Preserve Three.js as candidate under decision 00-R1; no engine migration. Formal phase order stays intact because the registered specs require predecessor acceptance. Move only *look-development previews* earlier through explicit, narrow authorizations, with no final gate acceptance or hidden physics change.
+
+## The route from today (not a reset)
+| Order | Work | Why now | Exit/next |
+|---|---|---|---|
+| A | Existing 07-P16 exception: integrate Lance study into real staged race; rider fixes | The current approved design and contact corrections should not be lost. Owner already authorized this narrow task. | Scoped checks, visual review, durable source and TEST verification if authorized; otherwise hold with exact blocker. No formal 07 acceptance. |
+| B | 02 closure (separate authorization) | The shared score bug, historical reproducibility and native checks cannot be ignored. | 02 acceptance only after all mandatory checks pass; no silent exceptions. |
+| C | 03 → 04 → 05 → 06 | Renderer, repeatable editable assets, graphics tiers, benchmark harness are dependencies of premium visuals. | One approval per phase; GPU and device evidence clearly separated. |
+| D | Optional V-A look-development review after 06 | Reuse existing Lance study to approve a shared visual language early. | Separate preview approval, no phase credit, no promotion if required checks fail. |
+| E | 07 formal revalidation → 08 → 09 → 10 → 11 → 12 → 13 → 14 → 15 → 16 → 17 | Finish one original hero bike and verified mechanical rig before fitting a new rider. | Bike Gate component; no content expansion. |
+| F | 18 → 19 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 27 → 28 | Rider anatomy, gear, skeleton and real contacts must be built in that order. | Human Gate component with independent review. |
+| G | Optional V-B early environment/light preview after 28 | See the premium rider and bike together in a compelling background sooner. Visual-only subset of 60–65; actual geometry and renderer, not final physics, not approved phases 60–65. | Owner chooses look; preserve scene/source; formal 29 next. |
+| H | 29 → 30 → 31 → 32 → 33 → 34 → 35 → 36 → 37 → 38 → 39 → 40 → 41 → 42 → 43 → 44 → 45 | Rig first, then state graph and locomotion, riding layers, contacts and final motion QA. | Gate V (17,28,45) must pass. |
+| I | 46 → 47 → 48 → 49 → 50 → 51 → 52 → 53 → 54 → 55 → 56 → 57 → 58 → 59 | Controls/physics, tire and balance before collision and full recovery, then synchronized boost. | Gate M at 58 plus 59 acceptance. |
+| J | 60 → 61 → 62 → 63 → 64 → 65 | Convert approved look-dev assets into a physically correct track and lighting/weather pipeline. | Actual full hero track, physical surface/weather validation. |
+| K | 66 → 67 → 68 → 69 | Audio and AI need the real track and motion, cameras need all final race interactions. | Actual opponents, audio and camera verified. |
+| L | 70 → 71 → 72 → 73 → 74 → 75 → 76 → 77 | Real assets and race state before premium menus, HUD, intro, finish and replay. | Gate R at 77, complete hero race. |
+| M | 78 → 79 → 80 | Expand only once hero passes; independent QA and verified TEST release. | Gate P; separate commercial release approval. |
+
+If mandatory blockers in A or B cannot be cleared, stop affected work. No next formal phase under the existing strict rule. An additional isolated preview requires explicit separate exception and does not close any gate. This plan proposes V-A and V-B only; they are optional, not blanket approval. Do not use a preview to bypass source rights, baseline tests, or publication holds.
+
+## Milestones players can see
+| Milestone | Expected visible outcome (not achieved by this plan) | Review |
+|---|---|---|
+| A | Lance with live mechanical controls and repaired rider contacts | Real TEST only if release gates pass, rider still old mesh |
+| D | Approved style palette, lighting mood and silhouette from existing study | Reuse actual original assets; isolated only |
+| E | Fully detailed hero sportbike in studio and race | Front/side/rear, cockpit, mechanics, material/LOD comparison |
+| F | New believable adult rider, detailed clothing/helmet/hands and natural posed contacts | Human closeups and independent anatomy review |
+| G | A combined bike+rider+hero scene preview with mountains, road, trees and coherent lighting | Actual staged renderer; optional scene preview, not final track/weather |
+| H | Natural riding, walking, mount, turns and gesture transitions | Normal/quarter-speed owner and specialist review |
+| I | Physically coherent cornering, collision and full recovery | No steering-only falls, no routine teleport |
+| J–L | One polished real circuit, lighting, AI, audio, HUD, showroom and podium | Complete continuous race from menu to results |
+| M | Content library, tested physical devices, verified TEST release | Zero mandatory failures, separate store approval |
+
+## Why not complete every background phase immediately?
+Phase 60 also owns surface IDs and physical grip, 65 owns wet response, and later grid/cameras/HUD need real race state. Creating visual assets early is useful; marking full phases accepted without those dependencies is not. The previews preserve creative momentum while preventing rework and contradictory authorization. If the owner wants formal renumbering instead, require a separately reviewed dependency amendment, not a silent rewrite of V3.
+
+## Formal phase-by-phase map
+| Phase | Scope | Additional dependencies | Why this is next | Success criterion summary |
+|---|---|---|---|---|
+| 01 | Baseline reconciliation | None beyond accepted 00 | Establish a trustworthy before-state so visual gains are measurable rather than subjective claims. | Baseline asset IDs, counts and known defects match actual files; every gap has an owner phase and evidence ID. |
+| 02 | Defect instrumentation | 01 | A visual upgrade is unsafe if the measurement and save regression systems cannot detect breakage. | All mandatory Phase 02 units pass; same-condition historical reproduction and original archive verified; installed Android tests recorded, not emulated. |
+| 03 | Renderer architecture | 02 | PBR, skinned humans and lifecycle ownership must work before expensive assets are created. | No double tone mapping, missing-file and context recovery work, no uncontrolled resource growth, baseline gameplay unchanged. |
+| 04 | Professional asset pipeline | 03 | Repeatable editable Blender sources and legal rights prevent a beautiful but unrecoverable game. | Fresh environment exports same approved asset within defined deterministic checks; every asset rights record and dependency recoverable. |
+| 05 | Native 4K and presets | 03,04 | Set actual render and device budgets before judging art quality. | 3840×2160 actual desktop buffer when native 4K selected and supported; fallback explicitly labeled; budgets tested by tier. |
+| 06 | Diagnostics and benchmark harness | 02,03,04,05 | A stable profiling harness lets artists iterate without guessing FPS or losing evidence. | Reproducible benchmark with identical parameters; three warmed trials per setting, no software GPU mislabeled. |
+| 07 | Hero motorcycle source | 04,06 | The approved Lance silhouette sets scale and attachment points for everything downstream. | Source recoverable, original design locked, actual playable asset identity confirmed, all scoped 07-P gates resolved before acceptance. |
+| 08 | Fairings chassis and tank | 07 | Primary silhouette and rider seating envelope determine all detailed components. | No visibly toy-like panels, self intersections or missing thickness in close views; existing anchor coordinates remain valid or migration documented. |
+| 09 | Engine and mechanical core | 08 | Engine detail must fit the locked chassis rather than float inside bodywork. | Mechanical arrangement plausible from exposed angles, mounted to frame and not intersecting wheels; rights clear. |
+| 10 | Wheels tires brakes and rims | 09 | Wheel radius and brake geometry define contact, wheel speed and the next suspension work. | Axles align, tire contacts road at declared radius, rotor and caliper relative motion correct; no visible wobble. |
+| 11 | Suspension forks and swingarm | 10 | Suspension geometry needs finalized wheel dimensions to avoid clipping under travel. | No detached assemblies or tire/frame clipping throughout approved travel; wheels maintain coherent geometry. |
+| 12 | Handlebars controls dashboard | 11 | Human grip targets depend on correct bars, levers and instrument positions. | Control geometry and axes correct, live speed/gear/boost values consistent; no copied branded UI. |
+| 13 | Exhaust and drivetrain | 12 | Real moving chain and exhaust outlets require final engine, wheel and rear swingarm geometry. | Chain speed follows actual state, no texture-only substitute in hero closeup where geometry needed; outlets align and no clipping. |
+| 14 | UV and baking | 13 | Bake detail only after primary meshes and moving part splits are stable. | No unintended overlaps, black seams or inverted normals; baked detail stays aligned across LODs. |
+| 15 | Motorcycle PBR | 14 | Correct UVs and normal maps enable believable metallic, paint, glass and rubber. | No plastic-looking metal, blown highlights or invisible glass; materials remain consistent across race/studio and tiers. |
+| 16 | Mechanical rig and anchors | 10,11,12,13,15 | Finished geometry defines the authoritative pivots and human contact surfaces. | Transforms have one owner, moving parts correct under simultaneous controls, named anchors validated in metres. |
+| 17 | Bike LOD and quality gate | 16 | Lock one premium motorcycle before building the human around it or multiplying content. | Budgets justified by actual measurements, no visible popping or lost silhouette; professional visual sign-off plus zero failed mandatory tests. |
+| 18 | Human anatomy design | 17 | Correct anatomical scale must precede sculpting and fit the actual bike contact points. | Believable adult proportions and reach with no impossible limb lengths; owner and independent art review. |
+| 19 | Human high-density mesh | 18 | The approved anatomy provides topology landmarks before detailed hands and rigging. | Anatomy, silhouette and pose deformation judged visually; no arbitrary subdivision, primitive assembly or count-only acceptance. |
+| 20 | Face eyes and head | 19 | Head geometry and proportions must be stable before helmet fit and gaze rig. | Natural face/eyes at close range, no stretching or visor clipping; retain performance budget. |
+| 21 | Hands and fingers | 19,20 | Hand shape and joint topology must fit actual grip and lever geometry before skinning. | All required digit chains articulated naturally; no detached digits, reversed joints or visibly floating grip. |
+| 22 | Racing suit and cloth | 19,21 | Clothing must follow the body silhouette and bend without replacing anatomy. | No toy-like inflated limbs, obvious suit-body clipping or texture stretching at bend; plausible protective gear. |
+| 23 | Helmet visor gloves boots | 20,21,22 | Protective gear requires finalized head, hand and foot shape and suit boundaries. | Visor sorting correct, glove/boot fit natural, no dangling or penetrating gear; approved original design. |
+| 24 | Skeleton architecture | 19,21,23 | Skeleton must match finished anatomy and gear, not arbitrary bone count. | No invalid transforms, coherent hierarchy and joint ranges; exported skinned fixture animates in Three.js. |
+| 25 | Skin weights | 24 | Good deformation requires correct skeleton and stable mesh topology. | No collapsed joints or detached surfaces in required poses; weights normalized and outliers explained. |
+| 26 | Corrective deformation | 25 | Basic skinning cannot preserve muscles and suit volume at extreme poses alone. | No visible volume loss, fold inversion or snap; no hidden physics changes to pass art. |
+| 27 | Contact IK | 16,25,26 | Natural hands and feet depend on reliable rig and exact mechanical anchors. | Proposed anchor p95 ≤10 mm, surface p95 ≤20 mm, planted drift ≤20 mm; no visible clipping, unnatural stretch or support float. |
+| 28 | Human mesh quality gate | 27 | Complete rider quality gate before authoring a large motion library or expanding rider assets. | All human visual and technical criteria pass; source/rights recoverable; no unresolved mandatory contact failures. |
+| 29 | Animation architecture and motion library | 28 | A reliable rig and contact system is needed before producing natural clips. | No duplicate transform writers; all required transitions defined; rights and editable clips recoverable. |
+| 30 | Idle and breathing | 29 | A stable natural rest pose anchors subsequent locomotion and riding transitions. | No mechanical bobbing, looping seam or unsupported weight shift; stable hands/feet. |
+| 31 | Walk jog and run | 30 | Locomotion must establish grounded foot support before recovery and mount choreography. | Planted foot drift within target, no skating or abrupt limb flips; speed and gait match actual displacement. |
+| 32 | Turns stops and transitions | 31 | Direction changes must blend from validated locomotion without snapping. | No foot sliding beyond tolerance, uncontrolled spin or discontinuous root; responsive state changes. |
+| 33 | Approach and mount | 16,27,32 | Mounting combines real bike anchors with natural approach and support motions. | No routine teleport, unsupported weight shift or leg/tank crossing; final grip and foot anchors valid. |
+| 34 | Startup and grid posture | 33 | A valid mount pose enables credible stationary preparation. | No premature movement, double events or hands detached during preparation. |
+| 35 | Launch animation | 34 | Launch naturally transitions from grid posture to moving race position. | No foot snaps or fake movement; launch motion matches acceleration and authoritative GO. |
+| 36 | Acceleration tuck | 35 | Tuck builds on stable launch and actual speed/acceleration signals. | No anatomy collapse, chin/tank clipping or contact loss; smooth state-driven movement. |
+| 37 | Braking posture | 36 | Braking must transition from tuck with plausible weight transfer. | No body snaps, grip detachment or excessive motion; pose matches actual brake input. |
+| 38 | Left cornering | 37 | Left lean establishes body offset and control conventions before mirrored testing. | No unintended road/bike clipping or steering-only falls; believable lean and support. |
+| 39 | Right cornering | 38 | Right movement must be independently validated, not blindly mirrored through asymmetric controls. | Both sides satisfy contact/penetration limits and plausible pose; no mirrored control errors. |
+| 40 | Knee-down and contact | 38,39 | Knee-down relies on cornering poses and measured ground distance. | Maximum unintended road penetration within 10 mm target; visually plausible touch and no false event. |
+| 41 | Chicanes and rapid reversals | 40 | Rapid switches stress both cornering poses and transition continuity. | No teleport, twitch, steering-only fall or toe clipping; transitions responsive. |
+| 42 | Gear throttle and brake gestures | 21,27,37,41 | Control articulation needs mature riding poses to remain natural under every input. | Required joints articulate independently; hands remain natural and controls reflect actual state; no gratuitous motion. |
+| 43 | Head gaze and anticipation | 41,42 | Gaze is an additive layer that must respect established posture and control states. | Natural head turns and stable gaze; no neck collapse or uncontrolled oscillation. |
+| 44 | Secondary motion and blending | 43 | Secondary motion can polish validated clips without hiding defects. | No competing transforms, visible pose pops or unstable additive accumulation; cost measured. |
+| 45 | Animation quality gate | 29–44 | The complete movement library must be visually accepted before claiming realistic human behavior. | Every mandatory clip/state verified; natural motion approved; no missing licensed rights or phase tests. |
+| 46 | Engine and drivetrain physics | 16,35,42,45 | Validated control animations need credible torque and gearing to drive actual movement. | Acceleration and gear shifts follow documented curves; no speed discontinuities or fake gear feedback. |
+| 47 | Tire grip and slip | 46 | Tire response must use actual drivetrain force before suspension/load transfer calibration. | Grip behaves continuously, no random velocity changes; controlled comparisons and zero steering-only falls maintained. |
+| 48 | Suspension and weight transfer | 11,46,47 | Physical load transfer uses measured traction and correct suspension geometry. | No unstable bouncing, wheel detachment or excessive clipping; stable frame-rate independent response. |
+| 49 | Countersteering and balance | 47,48 | Steering assist must use grip and weight state rather than arbitrary tilt. | Natural lean response, accessible steering, no input-induced fall in default mode. |
+| 50 | Sharp-turn assistance | 49 | Stress tests must validate accessibility before adding collision-triggered falls. | Zero steering-only falls across required 1,440 cases and expanded relevant matrix; no hidden teleport or controls lock. |
+| 51 | Collision detection | 48,50 | External impacts need robust collision before rider and bike can separate realistically. | No tunneling or false steering-only collision; measured contact and repeatability; no hidden global raise. |
+| 52 | Independent rider bike separation | 51,45 | Separation requires reliable collision events and unambiguous transform ownership. | No shared transform after separation, no visual teleport, believable independent momentum. |
+| 53 | Anatomical ragdoll | 24,26,52 | A constrained skeleton and independent bodies are required for physically plausible falls. | No joint collapse, uncontrolled energy or penetration beyond target; believable fall motion. |
+| 54 | Slide tumble and settle | 53 | Ground recovery should start only after the rider has actually settled. | No indefinite sliding, artificial stop or unsupported hovering; reproducible settled pose. |
+| 55 | Ground recovery and get-up | 31,32,54 | Natural rising requires a known settled pose and grounded locomotion motions. | Ground penetration ≤10 mm, planted drift within target, no unsupported upper body or routine teleport; visual review passes. |
+| 56 | Locate and walk to bike | 55,31,32 | The standing rider must navigate naturally to actual bike position. | No skating, clipping or teleport; reaches valid approach pose or logged safe fallback. |
+| 57 | Grip and lift both sides | 56,16,27,42 | Lifting combines calibrated hand anchors, support and independent motorcycle mass. | No unsupported lift, hand/tank clipping, excessive elbow collapse or bike snapping; contact/clearance measured. |
+| 58 | Remount restart and rejoin | 57,33,35,50 | Complete recovery must return to a valid race state only after real remount and control handoff. | All recovery paths pass technically and visually; no routine teleport, steering-only falls or hidden timer shortcut. |
+| 59 | Boost and exhaust | 13,42,46,50,58 | Boost requires calibrated engine and recovery states to synchronize torque, visuals and audio. | All 720 positive and 720 negative baseline controls retained plus new VFX/state tests; zero steering lock. |
+| 60 | Asphalt and road surface | 47,48,59 for full acceptance | Art preview can occur early, but actual surface grip and effects depend on tire/boost/physics contracts. | No obvious tiling or z-fighting, surface IDs match physical response, no collision seams. |
+| 61 | Hero circuit | 60 | Track geometry depends on road profile, surface IDs and a stable hero bike/rider envelope. | No impossible turns or seams, valid lap/checkpoint flow, collision and visual surfaces align. |
+| 62 | Terrain vegetation and scenery | 61 | Background scale and visibility must follow the actual circuit and camera sightlines. | No obvious scenery repetition, floating vegetation or intrusive pop; scalable draw/texture costs. |
+| 63 | Grandstands crowd and pit | 61,62 | Track scale and scenery context are needed for credible human activity and structures. | No copied branding, spectators on track or repetitive distracting animation; target performance retained. |
+| 64 | Lighting shadows reflections | 15,23,60–63 | Lighting should be tuned on approved actual materials and environment, not an empty demo. | Consistent materials, readable road and silhouettes, no double tone mapping or excessive flicker; measured costs. |
+| 65 | Weather and atmosphere | 47,60,64 | Wet visuals and atmosphere must agree with established surface physics and lighting. | No visual/physics mismatch, readable gameplay and stable performance; weather effects stop/reset correctly. |
+| 66 | Audio | 46,59,60,65 | Realistic sound uses verified engine, surface, weather and boost signals. | No clipping, loop clicks or wrong state sounds; original/licensed audio; platform interruptions tested. |
+| 67 | Racing AI foundation | 50,58,61,65 | AI should drive the same verified track, grip and control contracts as players. | No impossible speed, frequent deadlocks or unfair teleport; predictable but varied behavior. |
+| 68 | Overtake defend and avoid | 67 | Competitive behaviors need stable baseline AI and collision recovery. | Safe plausible overtakes, no deadlock or repeated collisions; replay deterministic scenarios. |
+| 69 | Cameras | 16,45,58,64,68 | Cinematic cameras must follow real movement and avoid clipping through rider or terrain. | No severe shake, geometry clipping, motion sickness-inducing snaps or rider disappearance; controls stay responsive. |
+| 70 | Showroom | 17,28,64,69 | A premium showroom must display the same approved assets as the actual race. | No mismatch between showroom and race asset, no broken orbit or load; premium visual owner approval. |
+| 71 | Customization | 70 | Customization should reuse approved materials and preserve player records. | Selection persists across reload/native restart where applicable; asset rights and color consistency; no save regression. |
+| 72 | Track selection previews | 61–65,70 | Track selection must reflect actual circuit and supported weather, not fake backgrounds. | Preview matches loaded track ID and conditions; missing assets handled; no unlock/save issues. |
+| 73 | HUD and controls | 46–50,59,69,72 | UI must read authoritative race/engine data and work with stable cameras and inputs. | HUD values match state, readable across sizes, no input loss or obstructed critical visuals. |
+| 74 | Pre-race cinematic and grid | 33–35,68,69,71–73 | Grid presentation combines selected assets, working AI, cameras and controls. | Full and skipped starts reach identical valid state, no premature move or duplicate events; ≥10 repeat launches. |
+| 75 | Finish and celebration | 74 | A fair race lifecycle must identify actual finish before playing celebrations. | No false finish, duplicate scoring or incorrect ranking; celebration matches result. |
+| 76 | Podium and results | 75 | Results presentation depends on authoritative finish data and safe persistence. | No invented results or duplicate rewards; persistent records verified; visual finish quality approved. |
+| 77 | Replay pause restart | 69,74–76 | Replay and lifecycle must capture actual complete race state, including finish and recovery. | Replay matches recorded state; restart clean, no leaked resources or altered saves; Gate R passes. |
+| 78 | Expansion and optimization | 17,28,45,58,77 | Only after hero visual, motion and race gates can content multiply without multiplying defects. | All hero gates passed first; every variant independently checked; performance budgets and licensing met on supported devices. |
+| 79 | Independent QA and remediation | 78 | Independent review must find remaining cross-platform defects before a release candidate exists. | Zero mandatory failures, blocked or untested; no concealed defects, approved rights and no new regressions; all gates verified. |
+| 80 | Verified TEST release | 79 | Release verification is the final check before separate commercial submission authorization. | Actual TEST identity verified, mandatory gates all pass, production untouched; explicit separate owner approval required for stores/production. |

@@ -1,0 +1,8 @@
+# GameWePlay — Moto Apex | Full UI & visual-first companion V3.2
+Prepared 31 December 2026 • Proposed execution companion; not authorization or game implementation.
+
+This adds an end-to-end UI/UX redesign to the existing visual-first package. It covers Moto Apex from entry/loading to garage, selection, actual race, recovery, pause, podium, replay and exit. It retains the 80 formal phases and the previous V3.1 archive contents byte-for-byte in `reference-v3-1/`, including the original V3.0. The 18 UI work packages are not new formal phases and grant no extra scope. Use them as supplements only at their assigned gates or with a recorded limited preview authorization.
+
+Read `01_EXECUTION_ORDER.md`, `02_UI_DESIGN_SYSTEM.md`, `03_SCREEN_FLOW_AND_STATES.md`, `04_UI_QUALITY_GATE.md`, `05_REGISTER_PROMPT.md`, `06_EARLY_UI_PREVIEW_PROMPT.md`, and `07_CURRENT_STATE_AND_RESUME.md`. `UI_WORK_INDEX.csv` is the dependency map; `ui-work-prompts/` contains 18 detailed work orders. For actual formal execution open `reference-v3-1/phase-prompts/phase-NN.md` and applicable UI work order together. Do not send all prompts at once. Read `reference-v3-1/04_ZERO_FAILURE_AND_CONTINUITY.md` and original standards in full. `SHA256SUMS.txt` verifies every included file except itself.
+
+Current task remains 07-P at checkpoint 07-P18 when checked. No concurrent writer; do not interrupt active work. Register documentation only once current writer has checkpointed. Do not start UI implementation automatically. All new UI choices are proposed, owner approval required. Scope is Moto Apex, not all GameWePlay games or the platform home. No code or deployment changes were made by creating this package.

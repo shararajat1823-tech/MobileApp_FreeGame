@@ -1,8 +1,8 @@
 # Current task
 
 Phase: 07
-Checkpoint: 07-P20
-State: 07-P · NOT READY · Lance race integration and rider repair
-Next action: Review the TEST preview with the owner. Recover the exact original A source or agree on a separately approved replacement. Resolve posture, multiplayer timing and shared regression findings before claiming full verification.
+Checkpoint: V32-REG
+State: 07-P · NOT READY · V3.2 companion registered, single TEST menu review authorized
+Next action: Verify independent recovery of the registration. Deliver only the owner-requested opening menu preview on TEST and stop for feedback.
 
-**07-P20** · Lance is playable on TEST at 7a9e7a0. Twelve of sixteen groups passed. P4, R08 and R09 failed, R01 remains blocked. No phase acceptance. [07-P brief](phases/phase-07-P.md) · [QA and reproduction](qa/phase-07/RIDER.md) · [07-O](qa/phase-07/LANCE.md). Owner permits a labelled TEST-only preview of the locked bike with disclosed open checks after playable verification, plus the single shared WebKit layout fix. The zero-failure acceptance rule, 00-R1, 02-R and other holds still apply. No phase acceptance, Phase 08 or production work.
+**V32-REG** · Registered the [full UI execution order](full-ui-v3-2/01_EXECUTION_ORDER.md) as a supplement, with [verification](qa/full-ui-v3-2/README.md). The [V3.2 companion](full-ui-v3-2/00_START_HERE.md) adds 18 UI work orders to the existing 80 phases. The supplied 07-P18 notes are historical. [07-P20](qa/phase-07/RIDER.md#07-p20) remains the repair record. Preserve 00-R1, 02-R, all deferred phases, the locked Lance asset, zero-failure rule and production hold. No Phase 08, UI-A or UI-B approval. No automatic continuation after this review.

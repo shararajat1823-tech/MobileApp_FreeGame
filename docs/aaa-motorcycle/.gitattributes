@@ -1,0 +1,2 @@
+# Keep the owner-supplied V3.2 archive byte-identical on all platforms.
+full-ui-v3-2/** -text

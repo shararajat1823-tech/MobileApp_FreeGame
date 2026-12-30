@@ -129,3 +129,7 @@ Verified the deployed Lance TEST preview and Android CI at 7a9e7a05b224b0f4b99fb
 ## 07-P20 · Lance integration
 
 Lance is playable on TEST at 7a9e7a0. Twelve of sixteen groups passed. P4, R08 and R09 failed, R01 remains blocked. No phase acceptance. See the [owner exception](phases/phase-07-P.md) and [technical details](qa/phase-07/RIDER.md). Retain the base Lance, current engine and release gates.
+
+## V32-REG · Owner scope
+
+The owner chose the V3.2 order, then requested one immediate UI change on GitHub test and the TEST site for individual review. Keep registration documentation-only. The following implementation is a narrowly scoped exception for the Moto Apex home screen using the existing live 3D preview. It does not accept a phase or grant permission for another screen. Preserve existing modes, saves, offline behavior, shell and the remaining UI gates. Stop after the TEST deployment check.

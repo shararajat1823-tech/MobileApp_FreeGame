@@ -1,0 +1,742 @@
+GAMEWEPLAY — AAA MOTORCYCLE RACING
+Master development directive for Codex | 30 execution phases
+Version 2.0 • 28 December 2026 • Repository-specific execution contract
+
+Repository: https://github.com/shararajat1823-tech/MobileApp_FreeGame  
+Website: https://gameweplay.com/  
+Development branch: existing test branch (user-confirmed name; verify remote and deployment mapping).  
+Mission: transform the EXISTING motorcycle racing game into a photorealistic, high-fidelity, interactive 3D racing experience, from first frame to podium. Realism and animation first; feature count second.
+
+0. Read this entire document before working
+
+You are the engineering and technical-art team responsible for implementation, verification and delivery, not for writing another plan. Execute the numbered phases in order, with prerequisites and gates. Retain the entire original 29-section directive in Appendix A as mandatory scope, except that branch policy in this expanded directive takes precedence. Original section 28 (assisted sharp turns never cause falls solely from steering) overrides incompatible handling/crash rules. Original section 29 (boost) is mandatory. The original 16 implementation steps are expanded by the 30 phases below, not replaced in substance.
+
+Evidence boundary: this document is a specification, not a repository audit. Only the supplied master prompt and discussion were reviewed. No branch, renderer, asset inventory, hardware, performance, live deployment or implementation has been independently verified. All numbers are PROPOSED TARGETS, not achieved results, asset guarantees or promises of native 4K on every phone. Phase 01 establishes real baselines and validates feasibility. Do not silently lower targets; propose a reasoned change and request approval for material scope changes.
+
+0.1 What "major improvement" means
+
+- Replace poor meshes and textures with authored/licensed production-quality assets. Higher canvas resolution does not make a primitive motorcycle realistic. A 4K face texture does not ensure natural anatomy, and a helmeted rider need not render an invisible face in gameplay. Showroom close-ups require real detail.
+- Build an actual PBR pipeline, cinematic lighting, grounded shadows, high-detail environments, real geometry and human skeletal motion. Do not use a 2D photo billboard as a playable bike or rider. Do not cover poor assets with darkness, bloom, motion blur, depth of field, camera framing or particle effects.
+- Use real human proportions, articulated rig, natural weight shifts, foot planting and hand grips, pose-correct blending, independent mechanical animation, physically credible interaction and visibly different collision responses. Fully visible recovery and lifelike walking are mandatory.
+- Reference MotoGP, RIDE 5 and TT Isle of Man only to evaluate quality; build original designs, circuits, interface and animations or use appropriately licensed assets. No extracted game files, copied circuits, logos or proprietary UI. No protected music fetched or reconstructed; use licensed provided audio or original music.
+- Deliver one polished hero bike + rider + playable track + natural motion first, then scale. The original targets remain five distinct bikes, six liveries each, multiple riders and five distinct tracks. Keep a gap list if licensed production assets or time are insufficient.
+- Default game retains accessible assisted handling; do not turn this into a punishing simulator or change controls without reason. Physical plausibility, not exact engineering certification, is the goal.
+
+0.2 Mandatory Git and deployment policy — EXISTING TEST BRANCH ONLY
+
+1. Read root and scoped AGENTS.md, repository docs, CI config and deployment configuration. Run git status --short --branch, git branch --show-current, git remote -v (redact secrets), git fetch origin test, git log -1 --oneline and git rev-list --left-right --count HEAD...origin/test when HEAD is on test.
+2. Verify origin points to the intended repository and remote test exists. Do not create another development branch. If current branch differs, dirty worktree, remote diverges, detached HEAD, missing remote branch or unexpected config, stop before switching/merging; report conflict and preserve user work. If clean and authorized, switch to existing local test or track the existing remote test; use fast-forward only when safe. Never overwrite or discard local changes.
+3. Scope changes to bike racing and explicitly required shared integration. Keep unrelated games, authentication, navigation, assets, API, build and deployment settings intact. No secret exposure, force pushes, destructive resets, branch deletion, uncontrolled rewrites or production changes.
+4. Use meaningful reviewable commits per phase (e.g. bike: phase-04 integrate hero superbike). Stage only intended paths; inspect diff (including binary sizes and licenses), run available lint/build/tests and smoke tests. Record commit SHA. Respect authorization and CI rules before pushing only to origin/test. Do not treat a local commit as pushed.
+5. Check the actual test deployment mapping and URL from configuration, not guesses. Once authorized, push test, observe build/deploy logs if access permits, verify deployed commit or build artifact version and perform live smoke tests. Local, remote and deployed test must correspond to intended commit; report exact SHA and discrepancy when uncertain. Test and production URLs may differ. Never deploy or merge to production without explicit approval.
+6. Rollback by documented safe revert of isolated commits on test with appropriate approval; do not reset history. For asset failures, restore prior compatible assets and retain evidence. No paid asset purchase, API subscription or dependency approval implied.
+
+0.3 Phase execution loop and stop rules
+
+For each phase: inspect actual implementation → capture baseline → define acceptance tests → implement real changes → run project → test motion/graphics/functional behavior → inspect actual output → repair defects → rerun → report → commit when permitted. Continue through unblocked phases, not just planning. For a missing licensed hero asset or animation clip, report exact asset spec, acceptable file format/rig, license/distribution requirements, compatibility and proposed next action. Use placeholders only for development diagnostics, explicitly tagged, NEVER for final visual approval. Do not claim visual validation from tests solely examining code or screenshots of a loading screen.
+
+Status per acceptance criterion: PASS (measured and observed), FAIL (observed deviation), BLOCKED (specific missing permission/asset/tool), UNTESTED (implementation exists but no test evidence), NOT APPLICABLE (justification only; cannot waive a required feature). Track implementation separately: not started / partial / implemented. In the phase summary, any failed mandatory test makes the phase FAIL, prerequisite/asset absence makes it BLOCKED, and unavailable verification means UNTESTED. No phase PASS on compilation alone. Stop dependent gates when incomplete, but independent safe work may continue; never fabricate a result to make a gate green.
+
+0.4 Proposed architecture, adapt to actual stack
+
+Do not impose a new engine merely because it is fashionable. Identify current engine/version, render loop and assets; choose an incremental path if it meets requirements. Evaluate WebGL2 baseline, WebGPU optional enhancement when supported, existing Three.js/Babylon.js or equivalent renderer; Rapier/Havok or compatible rigid-body solver only if supported and justified. Compare real prototypes, library maintenance/licensing, bundle cost, mobile/Safari behavior and integration cost. Verify official docs/version support before using APIs. No unnecessary migration.
+
+Proposed logical modules (names illustrate responsibilities, not mandatory file paths):
+- RaceSession (authoritative race state, countdown, checkpoints, standings, finish); InputRouter (keyboard/touch/gamepad normalized actions).
+- FixedStepClock (e.g. 60 Hz physics, render interpolation; bounded catch-up); VehicleDynamics (forces, drivetrain, steering assist, suspension, contacts).
+- PhysicsWorld (collision masks, static track collision, independent rigid bodies, CCD, solver, restitution/friction); CrashController (severity/event, detach, transfer velocities).
+- RiderAnimator (state machine, blend trees, additive motion); ContactIK (hands/feet/pelvis, gaze, limits); RagdollController; RecoveryController (navigation, interaction anchors, lift/mount).
+- AssetRegistry (async GLB, KTX2/Basis, mesh compression capability, cache/disposal, licenses, quality tiers); BikeRig/CharacterRig adapters; MaterialLibrary.
+- TrackRuntime (collision, spline/arc length, sectors, checkpoints, surface IDs, racing lines, track LOD/streaming); Lighting/Weather; VFXPool.
+- OpponentController (same vehicle/animation, planning and low-level controls); CameraDirector; AudioMixer; BoostController; ReplayRecorder.
+- UI/session bridge receives immutable snapshots/events; UI must not mutate transforms or invent speed/position. Graphics quality controller and instrumentation separate from gameplay.
+- Single owner per transform: physics controls bike/world and ragdoll; animation controls skeletal pose only while active; IK is final contact correction; render interpolates snapshot. Never have physics and animation fight for same joint/body. Coordinate conventions documented (meters, kilograms, seconds, radians; asset import axes, pivots and unit scale). Define simulation timestamps and seeded RNG for replay/test reproducibility. No full determinism claim across engines/devices without testing.
+
+Suggested event contract: tick ID, sim time, racer ID, event type, structured payload for ignition, gear change, brake, contact, traction intervention, crash cause, separation, landing, settle, recover, mount contact, boost enter/exit, checkpoint, lap, finish. Consume events exactly once; reset event cursors on restart. Keep logs privacy-safe.
+
+0.5 Asset production and 4K definition
+
+Use a reproducible pipeline from licensed source (.blend/.fbx or equivalent, if available) → clean topology/UVs → bake high-poly normal/AO to optimized game mesh → author PBR maps → rig/named pivots → author/retarget motion → export GLB/glTF → validate in actual engine → generate LOD + compressed textures → visual test and license manifest. Keep originals separately from runtime builds where licensing permits. Never assume assets include editable skeleton or animation rights.
+
+Manifest fields: asset ID, category, source URL/vendor, creator, license/version, evidence of license, redistribution/embedding rights, attribution, modifications, file/hash, LOD triangle counts, texture sets/dimensions, rig mapping, units, export tool/version, test status and owning phase. Avoid proprietary branding or real likeness without license. If license restricts repository distribution, use approved compliant asset pipeline; never commit license-incompatible sources. No downloading or purchasing paid assets without authorization.
+
+Proposed initial targets (profile and tune, not verified requirements):
+| Item | Ultra desktop target | Scalable game target |
+
+| Output | native 3840x2160 physical render pixels in 16:9 4K mode | 1440p/1080p/720p or adaptive internal resolution |
+| Hero bike geometry | 100k–300k showroom triangles | 50k–120k LOD0, 25k–50k LOD1, 8k–20k LOD2, 2k–8k LOD3 |
+| Rider geometry | 80k–150k showroom triangles | 35k–80k LOD0; reduced skinned LODs, preserved silhouette |
+| Rider rig | about 60–100 deform bones, articulated hands where suitable | validated retargeted rig, reduced distant skeleton where safe |
+| Hero textures | 4096x4096 primary UV sets; 2048 secondary maps | compressed 1K–2K typical mobile, mips; 4K selectively |
+| Tracks | 4K tiling asphalt/materials + macro variation, detailed near assets | instanced/streamed LODs, reduced distant density |
+| Shadows | proposed 4096 map or cascade budget | 2048/1024/512 based on device |
+| Filtering | anisotropic up to 16x where supported | lower hardware-dependent values |
+| Performance | 60 FPS target on capable desktop | stable 30+ FPS on supported low-tier mobile, 60 where feasible |
+
+Native 4K is measured by actual drawing buffer/render target dimensions, not CSS size or screenshot upscale. 4K texture dimensions are distinct from screen resolution and each must be verified. Do not render 4K blindly on high-DPR phones. Set output scaling relative to GPU performance, preserve UI at device resolution, record actual render scale. Dynamic resolution should be disclosed in HUD/debug evidence; capture native 4K still only when capability supports. A 4096² RGBA8 uncompressed map alone is ~64 MiB before mipmaps (~85 MiB with full chain); budget maps, compression, variants, residency and unload. Use proper linear/sRGB treatment, normal map orientation, mipmaps, tangent space, clearcoat etc. No uncontrolled global high-resolution settings.
+
+0.6 Cross-phase evidence and standard test protocol
+
+Create a project-compatible evidence location (suggest docs/bike-racing/qa/phase-XX, keep large recordings in approved artifact storage, not unchecked binaries in Git). For each phase record:
+- baseline vs after at identical camera, quality, track, weather and time; include wide orthographic/three-quarter studio views and closeups, unedited actual gameplay screenshots. Include real raw frame grabs, no generated concept art as evidence.
+- Motion phases: continuous footage at normal speed + 0.25x/0.5x or frame sequence with sim timestamps; include both player/AI, multiple directions, full sequence without cuts hiding faults. Record actual capture resolution/FPS and device. If recording unavailable, explicitly mark motion gate UNTESTED.
+- exact commands, test IDs, expected/actual, logs, reproducibility seed/scenario, browser/version, OS, CPU/GPU, RAM, screen size/DPR, renderer, preset/internal pixels, opponent count, track, duration, commit/build SHA. Trace failures; no fake logs.
+- performance at warmed steady-state and cold load; record FPS median plus 1% low or p95/p99 frame time, physics CPU cost, render CPU/GPU where measurable, draw calls, triangles, texture memory estimates, object counts, heap where supported. Use 60s samples + 10-minute race/stress loop where practical; report instrumentation limits.
+- Asset list and license, modified files/tests, commands, measured delta, side effects, regressions, remaining gaps and deployment state. Include acceptance table and status.
+- Verify normal and severe cases; exercise race with fixed seed, keyboard, touch, gamepad where available, desktop and real mobile device where possible. Emulation is not a substitute for device measurements.
+- Proposed measurable tolerances below are starting QA thresholds. Calibrate against correctly scaled hero assets in Phase 01; any material change documented and approved. Structural tests do not replace independent visual review.
+
+1. Roadmap and gates
+
+| Phase | Deliverable | Dependencies |
+
+| 01 | Audit and baseline | Existing repository |
+| 02 | Renderer architecture | 01 |
+| 03 | True 4K pipeline | 02 |
+| 04 | Hero motorcycle assets | 02–03 |
+| 05 | Motorcycle PBR materials | 04 |
+| 06 | Realistic human rider | 03–05 |
+| 07 | Skeleton and IK | 04,06 |
+| 08 | Natural riding animation | 07, physics signals stubbed only for diagnostics |
+| 09 | Mechanical animation | 04,07–08 |
+| 10 | Motorcycle dynamics | 07–09 |
+| 11 | Lighting and shadows | 03–06 |
+| 12 | Realistic track environments | 10–11 |
+| 13 | Road surface and terrain | 10–12 |
+| 14 | Assisted sharp turns | 10,13 |
+| 15 | Independent crash physics | 10,14 |
+| 16 | Anatomical ragdoll | 07,15 |
+| 17 | Walk, lift, remount | 15–16 |
+| 18 | Boost and contact VFX | 09,10,14–17 |
+| 19 | Racing AI | 10,12–18 |
+| 20 | Cameras | 10,12,15–19 |
+| 21 | Weather | 11–14,18–20 |
+| 22 | Audio | 09–21 |
+| 23 | Garage and showroom | 04–08,11,20,22 |
+| 24 | Customization and asset expansion | 04–08,12,17,23 |
+| 25 | UI, HUD, controls | 14,18–24 |
+| 26 | Pre-race, grid and launch | 19,22–25 |
+| 27 | Finish, podium, results | 19,22,25–26 |
+| 28 | Replay, pause, restart | 15–27 |
+| 29 | Optimization and device validation | 02–28 |
+| 30 | Independent QA and test release | All |
+
+Gate V (03–08, then revalidate on 09–14): photorealistic hero visuals and real skeletal rig; no feature expansion if poor. Gate M (09–17): physically coherent riding and no steering-only crashes + full recovery sequence visible; no adding five variants before this passes. Gate R (18–28): complete race with real AI, boost, cinematic menu-to-podium and replay. Gate P (29–30): device performance, regressions, verified test deployment. Earlier integration is permitted to validate dependencies, not to bypass gates.
+
+2. Detailed implementation phases
+
+Phase 01 — Repository audit, baseline and safe test workflow
+Original coverage: 1, 19–24. Goal: find precisely why current visuals and motion look basic; establish verified architecture, not guesses.
+- Apply branch policy §0.2; read package manifests, lockfiles, routes, existing game entry, build/deploy scripts, CI environment mappings, asset directories, licensing and scoped instructions. Determine repo root and actual install/run commands; run existing tests before editing.
+- Trace input → simulation → transform → renderer → HUD, including physics timestep, collision handling, AI, animation, audio and lifecycle. Inventory all existing models by geometry type, triangles, texture dimensions, rig bones, animations and material maps. Identify primitive assemblies, procedural-only humanoids, rigid lean, fake crashes, teleport recovery, missing assets and visible defects with file/line pointers.
+- Run actual game locally; capture menu, bike/rider close-up, moving chase camera, corner, boost, crash/recovery, finish. If a feature doesn't exist, record as absent. Capture same baseline in test only if accessible; verify deployment SHA when possible.
+- Record device/browser and measured frame times, memory, loading, draw calls. Inventory keyboard/touch/gamepad, existing functionality and regression scope. Identify current scene scale and asset import coordinate conventions; propose compatible module changes and priority.
+- Define test scenario seeds and repeatable routes (straight, slalom, hairpin, high-speed braking, six crash scenarios, both recovery sides). Check availability of capture tooling and real devices.
+Acceptance/test: branch verified test; no unrelated changes; build/tests results recorded; actual architecture diagram, asset deficit table, screenshots and baseline benchmark with facts vs assumptions; missing tools/assets listed. Do not mark PASS if no game launch evidence.
+Evidence: repo/branch/SHA report, baseline captures and metrics, current architecture, before/after comparison setup, risks and dependency decisions.
+Codex prompt: Execute Phase 01 now, inspect actual implementation in test, run it, gather baseline including poor visuals and motion, list file-level deficiencies. Do not create a new development branch or redesign before audit. Report concrete evidence and proceed to Phase 02 if prerequisites satisfied.
+
+Phase 02 — Modern graphics architecture and compatibility
+Original coverage: 2, 12, 19, 23. Goal: a reliable renderer that can ingest realistic art without damaging existing website.
+- Compare current engine against GLB skinning, PBR/IBL, clearcoat/transmission support, compressed textures, mesh LOD, render targets, shadows and postprocessing. Prototype only missing capabilities; compare WebGL2 baseline and optional WebGPU path using same hero scene. Select supported physics integration later in Phase 10; retain working dependencies when adequate.
+- Separate game scene, render loop, simulation clock and UI state; design AssetRegistry with async load, dedup/refcounts, progress/error callbacks, release, GPU resource cleanup and fallback diagnostics. Initialize renderer once per session; cleanly dispose on route exit/restart/context loss.
+- Set camera coordinates, color pipeline (linear lighting, correct texture color spaces, tone mapping once), material capability flags; test transparency order, normal maps, skinned GLB, reflections, texture compression and fallback. Feature-detect rather than UA guess.
+- Add graphics presets in data config and debug diagnostics (renderer, GPU caps, internal pixels, LOD, draw calls). Version dependencies and isolate upgrade; document browser compatibility.
+Acceptance/test: load licensed textured and skinned sample GLB with correct proportions/materials and animation; existing game routes remain working; missing asset, start/exit ten times, lost context/recovery test; unsupported GPU fallback is explicit; renderer chosen with measured A/B comparison if changed.
+Evidence: engine capability matrix, sample real-time captures, architecture diagram, compatibility results, bundle and benchmark delta, resource lifecycle logs.
+Codex prompt: Execute Phase 02; retain existing stack unless measured evidence justifies migration. Build live asset and rendering pipeline, verify animated GLB/PBR actual output, and record fallback behavior. Do not pass on package installs alone.
+
+Phase 03 — Genuine 4K rendering and scalable quality
+Original coverage: 2, 12, 19. Goal: sharp real detail, not upscaled pixels or postprocess tricks.
+- Implement configurable Ultra (native 2160p/4K where supported), High (1440p target), Medium (1080p), Low (720p/adaptive). Distinguish output resolution, internal render target dimensions, device pixel ratio, MSAA/TAA/FXAA option per engine capabilities, and UI resolution. Add GPU cap and max texture size checks.
+- Implement dynamic resolution with rolling frame-time window and hysteresis, e.g. adjustment at most once every 2 seconds; steady frame rate budget 16.67ms or 33.33ms. Keep native 4K benchmark mode fixed for honest capture, avoid abrupt quality oscillation.
+- Use appropriately compressed 4K hero texture maps with mipmaps, anisotropy up to 16x where supported, HDR environment lighting and independent tone mapping; optional AO/reflections/contact shadows/DOF/motion blur with controls and reduced-motion mode. Avoid blur on HUD and helmets in motion. Add actual internal resolution display in debug panel.
+- Profile with high-frequency asphalt, decals, tire tread and visor at near/mid/far. Use original diagnostic texture charts until final art ready; repeat with actual assets before Gate V.
+Acceptance/test: actual drawbuffer/render target reports 3840x2160 in fixed Ultra on capable test device; capture image at that resolution and inspect 100% crop, no upscale; high/medium/low report real dimensions; verify resized/orientation modes, AA artifacts and stable controller. If no capable device, mark native 4K untested; report texture dimensions separately.
+Evidence: per-preset captures including close crops, render dimensions, 60s frame-time logs, GPU caps and texture format/memory.
+Codex prompt: Execute Phase 03; deliver real 4K capable rendering, texture pipeline and measured adaptive presets, reporting exact native versus scaled output. Do not claim 4K merely from image export or CSS canvas dimensions.
+
+Phase 04 — Photorealistic motorcycle geometry
+Original coverage: 2–3, 25B, 26. Goal: one production-quality superbike first, not painted cylinders.
+- Obtain approved licensed/original hero sport bike GLB or source model; validate redistribution rights and source quality before integration. If unavailable, block final art gate and specify required files. Do not use commercial-game extraction or fake 3D from image.
+- Validate wheelbase, wheel diameter, tire width, rake/trail, ground clearance, seat and peg height, tank and fairing shapes in meters against reference dimensions appropriate for fictional design. Check side/front/rear and close views, normals, UV seams, smoothing and mesh intersections. Decimate only noncritical detail, bake normals from high poly.
+- Require actual engine, tire sidewall/tread, rims/spokes, brakes/calipers, forks, rear shock, swingarm, chassis, tank, fairings, windscreen, handlebars/levers, foot pegs, exhaust/outlets, chain/sprockets, dash, bolts and panel gaps. Separate wheel/fork/steer/swingarm pivots; create named local anchors: grip_L/R, peg_L/R, seat, exhaust_0..N, lift_L/R grips, camera, brake/dash as applicable. Document axes, scale, rest transforms.
+- Apply LOD budgets §0.5 and LOD switching with hysteresis; actual draw distance and projected screen size from profiling. Use same design in garage and race. Collision proxy separate (simple proxy acceptable invisible, not visible geometry). Preload and fail clearly for missing assets.
+Acceptance/test: all components visibly present at 4K studio close-up, front/side/rear views, no primitives as final visuals, tire sits on floor, rotation axes correct, no normals/UV flaws; load/render each LOD, silhouette consistent, no popping severe enough to notice; validate anchor IDs and model license. No asset = BLOCKED, not cosmetic success.
+Evidence: actual engine turntable and component crops, mesh/LOD stats, asset manifest, scale/calibration and anchor screenshots.
+Codex prompt: Execute Phase 04; replace crude bike geometry with one fully authored production hero motorcycle and correct rig/pivots. Block if no licensed asset. Validate full turntable and gameplay close-ups, not static external renders.
+
+Phase 05 — Physically convincing motorcycle surfaces
+Original coverage: 3, 12, 25B. Goal: real paint, rubber, carbon, glass, leather and metal under changing light.
+- Inspect UV sets and choose material slots; author/import physically based maps (base color sRGB, normal/metallic/roughness/AO linear); avoid baking direct lighting into base color. Use ORM packing if engine supports it, validate channel convention. Hero primary maps 4096², smaller trim/secondary; compressed runtime variants.
+- Implement paint clearcoat and subtle metallic flakes, natural highlights; metal/brushed exhaust anisotropy approximation where supported; tire roughness and tread/sidewall relief; carbon weave normal/detail; seat leather grain/stitching; windshield/visor transparent/transmission with correct sorting and tint. Physically sensible parameters tuned to reference, no blanket metallic/shiny material.
+- Include realistic panel edges, bolts, brake rotor detail, fine wear/micro-scratches and original decals. Keep wear subtle and avoid oversaturation. Use studio HDRI and daylight test rigs; ensure materials respond to moving light/view.
+- Layer liveries only on paint/decals, never mechanical parts; define original-number decal UV/offset to avoid z-fighting; precompile/load material variants where appropriate.
+Acceptance/test: compare controlled views under white studio and track daylight; paint reflections move naturally, rubber matte, glass transparent without sorting artifacts, metal distinct, 4K crops sharp; six color tests eventually Phase 24; no compression artifacts at typical gameplay distance; record texture budget.
+Evidence: material contact sheet, 4K unedited close crops, map dimensions/color spaces, material inventory, actual reflections orbit clip.
+Codex prompt: Execute Phase 05; implement distinct PBR surfaces and correct reflections on the actual hero model. Prove material realism under multiple light conditions and no whole-model tint.
+
+Phase 06 — Photorealistic 4K human characters
+Original coverage: 4–5, 25C, 26. Goal: lifelike rider anatomy and high-quality racing gear, not capsule mannequin.
+- Source approved original/licensed anatomically proportioned rigged human with high-quality deformation topology; select body and helmet proportion for chosen bike. Validate mesh deformation around shoulders, elbows, hips, knees and fingers. Use a full-face helmet with separate visor and shell, suit protection, gloves, boots, knee sliders, seams/stitching, material grain, fabric folds and separate gear.
+- Hero textures: 4K suit and body/helmet sets where visibly justified, 2K gloves/boots or optimized atlases; proper micro normals and wear. If face is visible, require anatomically correct skin/eyes and facial rig where applicable; use believable skin shading supported by engine. Helmet stays on for podium if no suitable face; never show blank head/mannequin. Do not inflate texture sizes by upsampling.
+- Set bind pose, skeleton hierarchy, root, pelvis, spine, neck/head, shoulders, arms/hands/fingers, thighs/shins/feet. Export GLB with skin weights; verify no detached garment, normal flips or major stretching. Optimize skinned LOD with consistent appearance and rig mapping.
+- Fit suit/helmet on rider and establish seated neutral pose. Test off-bike standing and walking previews before adding variants. Record rider heights and rig scale.
+Acceptance/test: 360° real-time closeups including hands/boots/suit/visor, realistic proportions and surface detail, bent-joint tests and silhouette; no capsule/stick/mannequin, floating or severe intersections. Inspect 4K map content and dimensions; review rig and license. Phase BLOCKED if suitable asset absent.
+Evidence: actual engine rider turntable, seated pose and deformation close-ups; texture/triangle/bone counts; licenses and LOD comparison.
+Codex prompt: Execute Phase 06; integrate realistic rigged human and proper racing equipment with 4K-quality hero materials. Prove animation-safe anatomy and fitting; never pass a primitive humanoid or photo billboard.
+
+Phase 07 — Skeleton, retargeting and inverse kinematics
+Original coverage: 4–5, 26. Goal: believable physical contacts on bike and ground.
+- Map imported bones to canonical names, retain bind/rest transforms, calibrate retarget scale and orientations per model. Define IK targets from bike anchors in world/rig coordinates; use two-bone IK or solver for arms/legs, stable elbow/knee pole directions and joint limits. Pelvis alignment around seat, spine/neck/gaze correction; smooth weight and pole transitions.
+- Order evaluation: state-machine base pose → blended/additive reactions → pelvis/spine → hands/feet IK → fingers/gaze → visual validation. IK contacts vary with state (mounted hand/peg, one foot planted at stop, detach on crash); never lock limbs through ejection. On foot, use terrain raycasts and heel/toe contact, pelvis compensation, planted foot lock; don't solve through bike.
+- Introduce contact diagnostics: target and achieved wrist/palm/boot points, error in meters, penetration markers, joint bounds. Proposed normal riding contact tolerance: p95 hand/foot positional error ≤2 cm with short transition excursions ≤5 cm; calibrate against exact model anchors and glove/boot thickness. No visible penetration even if numerical target passes.
+- Retarget two sample clips and test both steer directions, max lean, seated idle and mount. If model range impossible, adjust anchors/fit/rig rather than stretching bones.
+Acceptance/test: solve both hands/feet across steering range and lean sweep with stable limbs, seat grounded; contact tolerance logged at 60Hz, no visible clipping or IK flips; paused/restart no stale transforms; standalone walking contact tested later Phase 17.
+Evidence: contact debug overlays and footage at normal/slow speed, rig map and joint limit table, error CSV across poses.
+Codex prompt: Execute Phase 07; implement real skeletal retargeting and contact-driven IK on the hero bike and rider. Measure grip/peg error, inspect close footage, fix clipping and limb snapping.
+
+Phase 08 — Natural human riding animation state machine
+Original coverage: 5, 10, 25F, 26. Goal: a living racer with anticipatory movement, not whole-mesh tilt.
+- Inventory authored/licensed clips; initial target 40–60 meaningful clips (not duplicate filenames), including idle, ignition, mount, launch, slow/cruise, tuck, acceleration, normal/emergency brake, coast, shifts, left/right entry/deep lean/exit, chicane, knee down, look ahead, traction wobble, impact/ejection, recovery, celebration. Use motion-capture-quality sources where practical. Track clip asset, rig, trigger, duration, root motion, interruption, blending, audio marker and evidence.
+- Mounted graph: GRID_IDLE → STARTUP → LAUNCH → RIDE blend tree(speed/throttle/brake). Substates CORNER_PREP_L/R → LEAN_L/R → DEEP_L/R → EXIT → RIDE; reversal via blended neutral crossing, no snap. BRAKE/EMERGENCY_BRAKE, SHIFT overlays, BOOST_TUCK; CONTACT_LOSS → CRASH controller; FINISH → COOL_DOWN. Priority crash > race termination > severe brake > traction > normal riding; no boost override of brake or crash. Idle breathing/head changes additive and subtle.
+- Inputs from authoritative physics snapshots: speed, acceleration, lateral acceleration, direction, target/actual lean, steering, torque, brake, RPM, slip, suspension, ground contact. Phase 08 may use deterministic signal harness only until Phase 10 real physics; gate remains provisional until live race test. Typical blend windows 100–350 ms, tune for natural momentum. Pre-position hips/shoulders inward before lean; inside knee opens, outside leg supports, head turns toward curve exit; braking upright with controlled forward weight; acceleration tucks behind screen; hips/spine respond to bumps. Arms stay gripping.
+- Add physically driven secondary movement with damped filters, never oscillatory artificial dancing. Use mirrored clips only after retarget check, separate left/right authored clips when asymmetry requires. Check no double root rotation.
+Acceptance/test: record idle, launch, three acceleration/braking strengths, both corners at multiple angles, deep lean, S curves, gear shift, boosts and bump responses; no whole-body rigid tilt, disconnected limbs, overexaggeration, discontinuity or repeated loop distract; log state transitions/contact error. Full actual-motion revalidation after Phase 10 and 14; no final PASS for mock harness alone.
+Evidence: clip coverage and source/license list, state diagram, before/after normal and slow footage, transition trace, contact telemetry.
+Codex prompt: Execute Phase 08; replace robotic riding with a true skeletal blend tree driven by physics signals. Implement anticipation and distinct body-part motion. Record both directions, braking and rapid transitions; audit actual live gameplay once physics connected.
+
+Phase 09 — Mechanical bike animation
+Original coverage: 3, 5–6, 25E–F. Goal: all mechanical movement matches forces and contact.
+- Connect wheel angular velocity to drivetrain/contact solver (rolling reference ω≈v/r, distinguish slip), front steering to real steering angle, fork travel to front suspension, swingarm/shock to rear, chain/sprocket to actual drive wheel rate; preserve wheel contact while forks move. Keep brake discs rotating with wheels, calipers mounted to appropriate fork/swingarm.
+- Animate levers, throttle/grip, shift pedal with corresponding IK hand/foot action; synchronize RPM and gear dash with actual signals; local subtle engine vibration (not whole-bike wobble), exhaust movement where appropriate. Use bounded interpolation, stable pivots and rest transforms.
+- Validate suspension pivots, fork axis, shock range physically based on asset proportions; no stretches or floating tire. Separate visual spring movement from collision geometry; don't double-apply pitch or roll.
+Acceptance/test: wheel revolution vs speed on no-slip straight within proposed 5% tolerance; stationary wheel doesn't spin except driven appropriate slip; brake compression observed and rebounds damped; steer movement correct; slow-motion chain/shifts/lever contacts; compare telemetry across low/high speeds.
+Evidence: slow-motion side closeups, wheel/steer/suspension telemetry, anchor/pivot debug captures and animation unit tests.
+Codex prompt: Execute Phase 09; animate actual independent mechanical parts without moving decorative meshes randomly. Verify against physics signals and preserve grounded wheels in all camera views.
+
+Phase 10 — Motorcycle physics and handling
+Original coverage: 6, 19, 28. Goal: heavy, grounded, responsive motion; no direct mesh teleport.
+- Evaluate existing physics implementation and compatible solver (e.g. Rapier/Havok only if justified). Choose fixed timestep (proposed 1/60 s, crash/suspension substeps if needed), interpolation and bounded catch-up; suspend clock on pause/background, avoid huge dt.
+- Calibrate mass/inertia/wheelbase/COM, engine torque curve by RPM/throttle, gear ratios/final drive/clutch launch, drag (½ρCdA v²), rolling resistance, front/rear braking force, suspension springs/dampers, geometry. Use units documented by Phase 01 and per-bike configuration. Gravity ~9.81 m/s² in meter scale. Apply forces via contact positions and integrate pose rather than translating mesh.
+- Estimate normal loads using weight transfer, spring travel and contact normals; model longitudinal/lateral slip, surface friction, combined traction constraint (e.g. friction ellipse), progressive saturation. Use physically informed countersteer/lean target arctan(v²κ/g) for basic steady flat-road corner approximation, adjusted for grip/bank and filtered by lean-rate/steering limits. At low speed use upright assisted balance and responsive geometry, no divide-by-zero; at high speed limit curvature.
+- Distinguish assist intervention from genuine crash cause. Controlled brake/torque moderation for exceeding grip, no steering-only falls. Use collision layers static track, bikes, riders, triggers; continuous collision detection for fast bodies where needed; engine/render separation.
+- Instrument speed/RPM, acceleration, gear, front/rear normal forces, slip, steer, lean, compression, torque, assist, collision impulses and crash cause. Tune with straight accel/braking distances, coastdown, constant-radius corner and bumps. Refresh Phase 08/09 with real live signals.
+Acceptance/test: frame-rate consistency across 30/60/120 render FPS (same seeded input; proposed final position/speed variation <1% when same physics schedule), acceleration/braking/coasting plausible and no negative/NaN values; no tunneling through representative barrier, no wildly oscillating suspension, lean responds to radius/speed. Record measured parameters not arbitrary stats. Validate animation live.
+Evidence: physics config and equations/limitations, trace graphs, straight/corner recordings, solver costs and regression tests.
+Codex prompt: Execute Phase 10; build fixed-step believable vehicle dynamics with physics-driven animations and telemetry. Tune using repeatable live scenarios, keep default balance assistance, no cosmetic mesh-only locomotion.
+
+Phase 11 — Cinematic lighting and shadows
+Original coverage: 2, 12, 19. Goal: natural atmosphere, weight and reflections under neutral lights.
+- Use directional sunlight, sky/HDR environment appropriate to scene, calibrated exposure and filmic tone mapping; linear/sRGB correct, avoid double tone map. Reflection probes/IBL and contact shadows; use cascade/partitioned shadow maps if supported, bias, near/far distances, PCF or appropriate filtering to avoid acne/float.
+- Evaluate ambient occlusion, local reflection detail, physically appropriate highlights, optional SSR only on supported quality; use subtle effects not fake gloss. Shadow budget per preset (4096 proposed Ultra, lower tiers). Use baked static environment lighting when sensible while keeping moving bike/rider correct. Garage lighting distinct but same material calibration.
+- Test daylight, cloudy, sunset, optional night later; avoid crushed black rider, oversaturated paint, bloom that hides texture, shadow swimming on fast camera. Ensure tire contact shadow aligns with geometry and ground.
+Acceptance/test: matched actual screenshots in neutral/day/sunset; visible tire contact and rider shadow, moving reflections, no acne/peter-panning at normal view, no flickering during orbit; verify Low preset remains readable. Profile GPU cost with lights/shadows off vs on.
+Evidence: RAW 4K close-up and race crops, shadow settings, before/after video orbit, GPU/CPU delta.
+Codex prompt: Execute Phase 11; use natural physically based lighting/shadows on real assets; prove contact shadows and material response without hiding geometry or overusing post effects.
+
+Phase 12 — Photorealistic racing circuit
+Original coverage: 12, 25D, 26. Goal: one polished original Grand Prix-style playable circuit first, then original distinct layouts.
+- Design track spline/mesh with realistic widths, banking, elevation transitions, camber and corner radii; document units, bounds, start/finish, grid, checkpoints, sectors, pit lane, racing line and safe nav regions. Static collision proxy matches driveable surface (no invisible bumps). Establish proper far scenery and scale cues.
+- Build licensed/original detailed asphalt, curbs, painted markings, grass, gravel, barriers, fencing, grandstands, pit garages, signage without unlicensed brands, crowd, vegetation, distant landscape. Use photorealistic source textures and actual 3D road-edge objects, not a flat repeated plane. LOD/instancing/streaming for vegetation, crowd and buildings.
+- Generate minimap/preview from actual geometry, arc-length track progress and checkpoints; data drives AI, race management and replay. Safety nav and recovery interaction areas clear. Future tracks: mountain road, coast, closed city street, desert endurance; each distinct geometry/elevation/strategies, no recolors. Deliver expansion after Gate M and Phase 24.
+Acceptance/test: continuous lap and reverse route inspection; no visible gaps, floating scenery, repeated obvious tiling or impossible slopes; collision lines and checkpoints align; preview matches geometry; check track boundary and runoff. Record track metrics, navigation and LOD transitions.
+Evidence: complete lap at normal gameplay speed, overhead map, environmental closeups, collision/checkpoint debug overlays, asset inventory and budget.
+Codex prompt: Execute Phase 12; build one detailed original playable circuit with coherent track data and environment. Show actual lap, not concept imagery, and defer extra circuits until core quality passes.
+
+Phase 13 — Road, terrain and surface physics
+Original coverage: 6, 12, 14. Goal: detailed asphalt and materially distinct grip/feedback.
+- Author/import 4K tiling asphalt albedo/normal/roughness and macro variation, aggregate grain, rubber buildup, braking marks, patch seams, drains and curbs. Blend macro/micro mapping by world scale; correct anisotropic filtering and mip transitions. Decals conform to geometry, polygon offset where needed; avoid z-fighting and repetitive patterns.
+- Assign surface IDs to physics triangles/colliders via metadata: asphalt dry/wet later, curb, gravel, grass, runoff. Configure grip/rolling resistance and suspension responses with sensible relative behavior (e.g. gravel lower traction, not random velocity changes). Surface contact emits distinct sound/VFX event with wheel point/normal/slip.
+- Add surface-driven skid marks, terrain dust, gravel and tire deformation where feasible, spatially consistent; high quality and mobile budget, reuse VFX pool (Phase 18).
+Acceptance/test: matching close crops and high-speed passes; no blur/tiling pop, decals stay grounded; same brake/turn scenario on each surface produces documented difference, no collision seams or unrealistic bounce. Verify material ID and contact event telemetry.
+Evidence: 4K road/curb close-ups and race drive clip, surface data/traction curves, memory/performance report.
+Codex prompt: Execute Phase 13; build detailed non-repeating roads and terrain that change actual grip/audio/effects. Verify visual detail and physical response in the live game.
+
+Phase 14 — Sharp turns with assisted balance
+Original coverage: 6, 28 (overrides all earlier conflicting handling). Goal: zero falls solely from steering in default mode.
+- Implement speed-sensitive curvature commands, smoothed input, lean/steer rate limits, automatic upright low-speed balance, grip-aware target and countersteer where supported. Use current available grip (combined longitudinal/lateral) to limit requested curvature and torque.
+- If requested acceleration/curvature exceeds traction, smoothly reduce drive torque, apply controlled braking where appropriate, broaden turn radius and recover throttle on exit; no sudden yaw, teleport or rigid rotation. Maintain responsiveness and direction reversal. Never treat steering magnitude or fixed lean threshold alone as crash trigger. Separate optional hardcore mode explicitly selected and documented.
+- Preserve boost visuals and controls, cap delivered torque within limits; ensure braking remains functional. Use same physical limits for AI planning. Log cause category for any fall: external collision, distinct genuine hazard, validated hard-mode instability, etc.
+- Revalidate rider anticipation, hip/knee/spine lean and contact; camera horizon remains readable.
+Acceptance/test: proposed 20 repeated sequences per device/control path covering full left/right lock, repeated hairpins/U-turn, S curves, reversal, corner braking, curbs and all speeds; boost on/off; repeat across all bikes/tracks as added. Required zero steering-only falls in default mode (not zero crashes from real impacts). Verify severe collision can still crash. Inspect footage, telemetry speed/lean/slip/assist/causes, no instability.
+Evidence: automated scenario logs + actual keyboard/touch footage (gamepad if supported), cause taxonomy, assist tuning comparison.
+Codex prompt: Execute Phase 14; enforce steering-alone never crashes default assisted mode, including sustained full input and boost. Test repeated sharp turns, preserve authentic appearance and collision-driven crashes.
+
+Phase 15 — Independent bike and rider crash physics
+Original coverage: 7, 10, 14, 28. Goal: impact-dependent non-graphic crashes, not identical falls.
+- Implement crash controller evaluating relative velocity, impulse, contact point/normal, orientation, slip and traction state. Thresholds calibrated against mass/impact scenarios; never trigger solely from steering in assisted mode. Gate severe/low-speed cases and prevent multiple detach events per impact.
+- State graph RIDING → DESTABILIZE → SEPARATE → IMPACT → SLIDE/TUMBLE → SETTLING → RECOVERY_READY; direction-specific partial animation before detach where appropriate. On release remove grip/seat/peg constraints, transfer rider pose and velocities (linear plus rotational component at body position), simulate bike independently. Preserve momentum and surface-dependent friction/damping; collisions with environment and other racers, filtered to avoid self-explosion. Ragdoll integration Phase 16.
+- Low-side: gradual inward fall after non-steering-only genuine traction hazard, natural separation; high-side: slip then abrupt grip recovery under appropriate genuine conditions; front impact: relative momentum carries rider forward; side impact: lateral/angular response; rear: forward/angular response; low-speed balance loss from genuine hazard gradual; high-speed: long slide/appropriate tumble, no cartoon bounce. Use controlled QA injection for scenarios not naturally reachable in assisted mode; clearly label injection vs gameplay.
+- Contact-led sparks only scraping metal, dust/gravel by surface, audio contact event; no explosion, no graphic injuries. Camera keeps both bodies visible (Phase 20). Stop boost at crash.
+Acceptance/test: at least three repeated trials per category and multiple impact directions/speeds; separate body IDs/trajectories and collisions with momentum transfer, no 90° snap, random launch, teleport, rigid rider or identical sequence; check 60Hz logs, CCD, settling. No steering-trigger regressions.
+Evidence: crash recordings normal/slow (front/side/rear/low/high-side/low-speed), impulse/velocity traces, state timeline, test seed.
+Codex prompt: Execute Phase 15; replace fake fall/reset with collision-driven independently simulated rider and bike. Demonstrate distinct crash categories and preserve momentum, non-graphic presentation and assisted-turn guarantee.
+
+Phase 16 — Anatomically constrained human ragdoll
+Original coverage: 7–8, 10, 27. Goal: natural physical falling, ground contact and pose continuity.
+- Build articulated colliders for head/neck, torso segments, pelvis, upper/lower arms, hands, thighs, calves and feet. Assign reasonable proportional segment masses summing to rider mass, center of masses, joint axes and anatomical limits calibrated for the actual rig. Use capsule/convex shapes for invisible physics only; adjust body dimensions and contacts to suit. Adjacent body self-collision filtering, environment and bike collision, solver iteration/damping and restitution tuned to prevent overlap/explosion.
+- Transfer animation pose and per-bone velocities at detach; disable animation ownership of dynamic bones, optional partial ragdoll blending only for mild collision reaction. Apply velocity continuity, avoid ragdoll launching from interpenetrating colliders. Track contact normals, body energy and rest orientation. On settle (proposed linear speed <0.15 m/s and angular <0.3 rad/s for 0.5s, tune), choose appropriate get-up pose; smoothly align root, blend motor constraints/animation and re-enable IK.
+- Use safe finite-number guards and report solver failure; no invisible routine teleport. Maintain pause/resume and race termination.
+Acceptance/test: repeat crash categories at low/medium/high speed and different surfaces; anatomy within joint constraints, no stretch or impossible neck/limb rotation, no unintended tunneling or jitter beyond settling; transfer pose and velocity with no obvious snap. Review at 0.25x, frame sequences and from two angles; stress 30 repeated fall/reset tests, note solver exceptions. Recovery logic final in Phase 17.
+Evidence: rig/body/joint map, collision masks, pose transition and telemetry, normal/slow clips, solver costs.
+Codex prompt: Execute Phase 16; implement realistic constrained articulated rider physics and verified animation↔ragdoll continuity. Record full impacts and ground settling; reject broken-looking anatomy, excessive spin or bounce.
+
+Phase 17 — Human locomotion, lift, mount and rejoin
+Original coverage: 9–10, 25F, 27. Goal: one uninterrupted believable interactive recovery, for player and AI, with physical effort.
+- Explicit state and entry/exit contracts:
+  | State | Entry | Exit/interrupt |
+  |---|---|---|
+  | Settling | rider/bike separated, dynamic motion | both stable and safe, otherwise wait/replan |
+  | Ground recovery | inspect actual face-up/down/side pose | roll/plant palms and blend to kneel; no snap |
+  | Kneel/stand | hands/knees supported | stable standing and balance; interruption handled |
+  | Locate/approach | compute actual bike position and safe side | navigable path found; avoid obstacles/racing traffic |
+  | Walk/run | locomotion clip, root/stride matching | stop at interaction point; replan if bike moving |
+  | Approach align | correct side and valid stance | grip and foot targets within tolerance |
+  | Grip/lift | both hands valid, planted feet | gradual constrained bike lift, no snap |
+  | Stabilize | upright supported bike | suspension settles and stance safe |
+  | Mount | accessible seat side | one foot grounded, swing leg, pelvis/seat settle |
+  | Restart | grip/peg contacts attached | ignition event, RPM/audio, valid energy/state |
+  | Safe rejoin | route clear | controlled acceleration, blend ride |
+- Author/license motion for roll, palms push, kneel, stand, walk, jog, start/stop, turning, crouch, grip/lift both sides, mount from accessible side. Retarget to rig, use root motion or stride-synchronized movement, foot IK on terrain, planted foot locking and pelvis correction. Visible heel-toe steps and natural knee/hip/arm/head motion; no foot skating. Proposed planted foot drift ≤2 cm per contact on static level ground; visually inspect uneven ground.
+- Plan safe route using track recovery nav areas/obstacle occupancy, actual bike resting position, collision avoidance and replan if moving/blocked. AI avoids crashed bodies. Choose lift based on actual left/right fall orientation and valid lift anchors; solve stance and grips before constraining bike. Gradually apply rotation/translation using joint/servo/interaction constraint coordinated with authored body movement; use feasible speed and gravity/weight cues, bend knees and shift COM; never simply set upright transform. Avoid clipping at hands, wheels or barriers.
+- Mount uses leg arc clear of fairing/seat, planted outside foot, pelvis seating, grip and peg IK, restart at event. Safe rejoin with collision risk checks; preserve race positions/checkpoints. Handle pause/resume, restart, finish, another impact and inaccessible states. Document explicit fallback only for unrecoverable location or solver corruption (reason, validation, safe placement, penalties where appropriate); never select fallback for normal cases.
+Acceptance/test: uninterrupted normal + slow-motion recordings for face-up/down/side, both lift sides, low/high speed/front/side/low/high-side, uneven surface, obstacle navigation, bike still sliding, repeat crashes, AI recovery, pause/restart mid-lift; proposed zero routine teleport, deadlock, foot skate or hand float; test every bike geometry after Phase 24. Confirm no fake timer-only transitions and actual grip/plant/lift constraints. Record fallback frequency/reason (zero in normal scenarios).
+Evidence: state timeline/event markers, path and anchor debug, contact/foot drift telemetry, continuous fall-to-walk-to-lift-to-remount footage, tests for interruption and repeated recovery.
+Codex prompt: Execute Phase 17; make the rider visibly get up, walk to the actual fallen bike, plant hands/feet, lift with convincing weight, remount and rejoin. Use proper rigged locomotion and physics constraints, not teleport or timer-only animation. Record full continuous sequences before passing Gate M.
+
+Phase 18 — Boost, exhaust fire and realistic surface VFX
+Original coverage: 14, 28–29. Goal: premium visually plausible arcade boost with correct mechanics and emissions.
+- Define READY → ACTIVATION → RAMP_UP → ACTIVE → RAMP_DOWN → COOLDOWN/DEPLETED → RECHARGE; configure capacity, energy consumption per sim second, torque multiplier, safe speed limit, recharge delay/policy. Authoritative physics tick determines delivered boost, energy and intervention; repeat presses cannot bypass capacity. Preserve steering/brakes and simultaneous touch input. Brake/traction limits torque; release/depletion/crash/pause/finish ends VFX/audio cleanly; reset documented rules.
+- Per model, validated local exhaust anchor(s) with orientation and scale; support single/dual/side/under-seat. Transform using actual bike and component pose. Emit compact animated blue-white core, orange flicker edges, taper, turbulence, airflow trailing, optional restrained heat distortion/local light and nonidentical dual flicker. Scale from delivered boost/throttle/RPM; flames originate inside outlets, never from arbitrary transform. Arcade effect, not claimed reality of sustained exhaust flames.
+- Sync rider tuck, arms, RPM/load, suspension, wheels and actual acceleration, subtle camera FOV, wind/engine/boost audio and HUD energy/recharge. Respect reduced-motion, flash reduction and quality settings.
+- Implement pooled contact effects: smoke when slip sufficient, sparks when metal contact and sliding, dust/gravel when surface supports, rain spray later, skid decals along actual contact; cap pool, lifetime, distance and offscreen spawning. No random explosions, effect leakage or oversized rocket jets.
+Acceptance/test: every exhaust layout and camera (including replay later), 20 repeated press/depletion/charge cycles, boost full-lock turns no steering fall, braking/collision/pause/restart/finish; energy nonnegative and never above capacity, effect disappears when state invalid; origin matches outlet within asset-specific tolerance (~1–2 cm proposed), no floating or rider clip; measure multiple boosted racers effects cost. Test correct VFX on asphalt/gravel/grass.
+Evidence: flame anchor closeup and slow clip, state/energy/torque trace, input multi-touch video, pooled counts and frame times, VFX origin demos.
+Codex prompt: Execute Phase 18; build physics-synchronized boost and anchored high-quality exhaust fire, with grip limits and contact-driven effects. Prove correct placement, energy and no steering-only falls.
+
+Phase 19 — Competitive AI and race progress foundation
+Original coverage: 11, 18, 25F. Goal: independent opponents using same physics, animation and recovery.
+- Generate racing line from track spline with braking zones, curvature, apex, exit, grip, elevation and boundaries; sample lookahead and estimate safe target speed based on lateral grip. Use path following and speed control (PID or appropriate controller with saturation) to issue same normalized steer/throttle/brake/boost inputs, not direct position edits.
+- Strategic states: GRID, FOLLOW_LINE, PLAN_PASS, PASS_LEFT/RIGHT, DEFEND, YIELD/AVOID, RECOVER, REJOIN, FINISH. Per-racer identity/skill/aggression/risk/reaction time/consistency/braking/cornering. Seed randomness for reproducible test, no fixed formation. Evaluate nearby racer positions and predicted motion, available lane width, overtaking gap, safe braking and obstacle risk. AI crashes physically, uses same ragdoll/recovery; avoids fallen rider/bike and rejoin.
+- Create authoritative race progress now: ordered checkpoints, direction-aware crossing, lap count, projected along-track progress constrained to valid corridor/sector, sector/best lap times and ranking. Rank finished racers by validated finish, active by validated laps+progress; handle reversing, shortcuts and off-track without false lap or jumps. DNF/quit final Phase 27.
+- Optional difficulty via reaction, precision, target margin and planning, no hidden boosts or teleport. AI boost comparable energy rules. Use configurable opponent count and scalable update rates for planner (physics tick remains fixed).
+Acceptance/test: run seeded races with multiple opponents and difficulty levels, at least 10 documented race simulations in hero track; demonstrate side-by-side racing, overtake under braking/straight, defense, avoidance, real crash/rejoin; zero illegal shortcut/reverse laps or unexplained speed cheating. Test checkpoint order, ties and crashes; compare player/AI physics configs. Log behavior decisions.
+Evidence: actual AI overtaking/avoidance/recovery footage, path debug, lap/position test traces, race outcomes and difficulty data, CPU cost.
+Codex prompt: Execute Phase 19; replace scripted opponents with track-aware controllers that issue physical inputs and make independent decisions. Validate race progress, legal laps, overtaking and shared crash/recovery behavior.
+
+Phase 20 — Professional cinematic cameras
+Original coverage: 13, 25E–H, 27. Goal: communicate speed and weight without hiding problems.
+- Create director for chase/close-follow, first-person rider/cockpit, helmet, trackside, low wheel, crash, cinematic replay and garage cameras. Use correct asset anchors, target offset, velocity lookahead, corner anticipation, critically damped spring or stable frame-rate-independent interpolation; e.g. exponential smoothing using 1-exp(-k*dt). Cap FOV change/rotation; subtle suspension input; horizon stabilization independent from full bike lean. Reduced-motion disables shake/strong FOV effects.
+- Ray/sphere-cast between subject and camera to prevent clipping into scenery/rider; shorten arm smoothly and restore, avoid near-plane interference. First-person visor/cockpit view should not clip face/helmet; keep visibility and race context. Boost FOV smooth, no fake speed motion. Crash camera tracks both independently sliding subjects using bounds or safe framing, never covers up fall or recovery.
+- Manage camera switching, replay timelines, interruptions, pause/resume, restart, orientation/mobile HUD; interpolation uses sim time for gameplay. Preserve user camera choice across appropriate screens.
+Acceptance/test: each camera at idle/high speed/turns/boost/collision/recovery, tunnels/barriers, camera switching, FPS changes; no clipped objects, jumps except deliberate cuts, excessive horizon roll, motion sickness cues or abrupt zoom. Verify collision avoidance and reduced-motion; quantify FOV range and camera penetration events.
+Evidence: unedited multi-camera lap and crash montage, camera config, collision tests and frame timing.
+Codex prompt: Execute Phase 20; implement smooth, physically informed cameras with collision avoidance and accessible motion settings. Prove real gameplay and both crash bodies remain visible.
+
+Phase 21 — Weather, lighting variation and atmosphere
+Original coverage: 12, 14, 25D. Goal: scene variations with real traction and visibility.
+- Provide sunny/cloudy/sunset/night/light rain/heavy rain modes where capability allows. Model weather state as shared timed data (light intensity/color, cloud/fog, wetness, rain intensity, wind/visibility); no merely background tint. Physically plausible night floodlights with sensible shadows; tune exposure transitions, fog distance and sky.
+- Wet asphalt uses lower roughness, wetness masks/puddles and appropriate reflections (probe/SSR fallback), tire spray originates from contact and velocity, rain particles scaled with motion/quality. Avoid water everywhere and heavy postprocessing. Wind affects flags/vegetation; subtle heat haze in desert if supported.
+- Map surface wetness to lower available friction/appropriate rolling behavior with smooth transitions; AI and assist use same surface estimate; do not allow steering-only falling under rain/boost. Tire braking distance difference measured. Keep HUD/readability and reduced motion.
+- Weather config deterministic for replay. If night/rain unavailable, explicitly mark mode blocked/untested and don't advertise visual options.
+Acceptance/test: same bike/track under each implemented mode, compare 4K still and motion; rain spray contact correct, wetness changes actual brake corner response, no steering-only crash; exposure stable, camera visibility and AI correct. Performance with weather on/off; disable costly features per tier without removing traction data.
+Evidence: matched weather captures, surface telemetry/braking results, mode coverage table, benchmark and limitations.
+Codex prompt: Execute Phase 21; implement physically consistent atmosphere and weather, measuring grip as well as appearance, and prove rain/lighting are not purely cosmetic.
+
+Phase 22 — Authentic audio and synchronization
+Original coverage: 15, 25E–G, 27, 29. Goal: mechanical engine character and sound tied to events.
+- Source properly licensed motorcycle audio (start, idle, RPM bands under load/off-throttle, shift, engine braking, exhaust, tire, metal slide/impact, suspension, footsteps, leather/lift, wind, crowd, countdown and finish). Record permissions and provenance. No unauthorized recordings or protected music, no paid assets without permission.
+- Layer loops by RPM/throttle/load/gear, pitch within credible ranges and crossfade band transitions to avoid obvious loops. Distinct engine identity per bike, transient shift/start, throttle/off-throttle behavior. Spatial opponent engines with attenuation/panning and optional Doppler. Separate buses master/engine/VFX/crowd/UI/music if original or authorized, volume settings and mute.
+- Subscribe to physics/animation event markers (step heel strike, grip/lift, impact, boost, ignition, countdown, finish). Avoid repeated event firing; fade on pause/exit, resume properly after audio unlock/user gesture, mobile interruptions and background. Limit voices, distance cull, clipping prevention.
+Acceptance/test: audio-video capture comparing RPM/gear steps, load, coast, shifts, boost, collision intensity/surface, walking/lifting/restart, opponent pass; no monotonous volume-only loop or clipping; proposed sync tolerance for transient events within 80 ms on tested device (measure, report audio latency limits), pause stops relevant sounds, 10 restarts no orphan loops.
+Evidence: audio manifest and event map, measured sync examples, actual race recording with sound, voice count/memory and browser limitations.
+Codex prompt: Execute Phase 22; build dynamic layered engine and event-based sound on actual simulation, with licensed assets and proper lifecycle. Demonstrate shifts, engine load, boost, crash and footsteps in real footage.
+
+Phase 23 — Cinematic garage and showroom
+Original coverage: 16, 25A–C. Goal: premium interactive real-time 3D experience from boot onward.
+- Replace generic selection presentation with original motorsport garage/pit scene, not a copied proprietary UI. Restrained title reveal, real bytes/asset loading progress with honest indeterminate state when size unknown, error/retry; prepare actual selected asset before reveal. Studio lighting and reflections showcase mechanics in detail instead of fake video.
+- Real-time dolly/orbit, 360° inspection, zoom limits, component closeups (brake, engine, fork, wheel, exhaust, fairing), rider turntable and idle with breathing/head/weight/glove movement. Preserve grounded bike pose; no unexplained float/morph. Motorcycle switch with timed camera or lighting transition after preload, cancel/reverse safely.
+- Preview engine start, wheel/steering demo when physically appropriate, optional mounting using same skeleton/IK. Show stats derived from simulation config/validated test runs, distinguish modeled estimate from measured value. Persist selected IDs and quality controls across menus and actual race.
+- Menu focus/back/input immediately responsive, reduced-motion motion off, touch rotate/pinch only within model view; avoid website-wide scroll/zoom issues.
+Acceptance/test: actual loading sequence (cold/warm), 360° and component zoom, switch asset, inspect rider idle and selection, engine/start/mount preview, enter race uses identical model/livery/rider IDs. Missing asset retry and navigation, reduced motion, 10 selection changes no resource leak.
+Evidence: continuous garage-to-track recording, real screenshot close-ups, selected IDs/asset checks, loading stats, UX and accessibility verification.
+Codex prompt: Execute Phase 23; make the real 3D bike and human the centerpiece of premium garage, with genuine loading, inspection and animation. Do not use concept images or substitute prerendered footage.
+
+Phase 24 — Customization and expand production assets
+Original coverage: 3–5, 9, 25B–D, 26. Goal: actual variety with unchanged quality; only after hero Gate V/M.
+- Target five distinct original/licensed designs: lightweight sport, middleweight supersport, liter-class superbike, race prototype, endurance racer. Each model geometry, silhouette, engine sound/torque curve, weight/wheelbase/handling differentiated; same standards Phase 04–10. Reuse pipeline/rig contracts, not duplicate code. For every bike validate anchors, suspension, ride, exhaust orientation, grip, lift both sides and mount height.
+- At least six liveries each: racing red/white, electric blue/white, satin black/carbon, emerald green/black, orange/black, pearl white/silver. Use paint slots, proper UV decals and original numbers; no unauthorized logos, do not tint glass/metal/rubber. Share maps/material variants efficiently. Consistent in showroom, game, replay and podium.
+- Add multiple distinct anatomically plausible rigs/body appearances/equipment, helmet/visor/suit/gloves/boots, retarget and validate contacts per body/bike. Visor closing, glove adjustment and helmet fitting authored clips; face only with suitable licensed rig.
+- Expand to five distinct original tracks when core passes: GP, mountain, coastal, city closed circuit, desert; unique layouts, elevation, sectors, grid, runoff, barriers, surface, scenery, braking zones and strategy. Track preview from actual map, racing-line trace, elevation and flyover; no recolored copies. Validate laps/checkpoints/pathing/weather.
+- Persist selection using stable asset IDs/version, compatibility checks/error fallback not silent default. Pairwise matrix for bikes/riders/liveries/tracks, full critical coverage each bike geometry, all liveries preview/race and all tracks complete lap. Report counts versus target, missing assets as blocked.
+Acceptance/test: five genuinely distinct models target, 30 liveries target, multiple riders, five truly distinct playable tracks target; evidence for every model and livery in showroom/race, every track lap, each exhaust and lift/mount, assisted sharp turns, actual handling data; gate remains blocked/partial if missing quality assets. Hero art must not regress.
+Evidence: asset matrix with counts/license/geometry and tests, 360° views, lap per track, contact/boost tests per bike, retention/variant stats.
+Codex prompt: Execute Phase 24 only after core visuals/motion pass. Expand with genuinely distinct high-quality assets, not recolors labeled new models. Verify every bike/livery/track and report all scope shortfalls honestly.
+
+Phase 25 — Premium motorsport UI, HUD and controls
+Original coverage: 16–18, 25A–H, 28–29. Goal: responsive original game interface using live simulation data.
+- Design original commercial motorsport look: purposeful typography, restrained dark/neutral palette with livery accents, clear information hierarchy, consistent spacing, subtle transitions, no generic cards/emoji or imitation proprietary UI. Actual garage and track previews; menus for bike/rider/track, race setup, difficulty, graphics/audio/control settings, pause/restart/results; preserve existing website shell/nav/auth.
+- HUD live speed (km/h, convert m/s), tachometer RPM, gear, current/total lap, position/competitor count, timer, best and sector, race progress/minimap, boost ready/active/energy/cooldown/unavailable, final lap notification. Use race snapshot/event stream, no fake stats/animations. HUD updates smooth but not inaccurate; alert contrast readable with all weather.
+- InputRouter normalized analog steering/throttle/brake/boost; keyboard remapping, gamepad deadzone/calibration where supported, touch pointer IDs and pointer capture for simultaneous multi-touch inputs, adjustable sensitivity and optional tilt with permission. Handle pointercancel, focus loss/disconnect, orientation and safe areas. Prevent accidental scroll/zoom/text select only game surface; preserve accessibility of settings and nav. Reduce motion setting.
+- Test common phone portrait/landscape, tablet, desktop ultrawide and 4K; keep touch targets ~44px minimum recommended, HUD legible and controls accessible; menu skip responsive. No UI block when loading/asset errors.
+Acceptance/test: actual speed/gear/lap/boost recorded versus HUD values, no fake win; simultaneous steer/throttle/brake/boost touch, keyboard reversal, gamepad where available, focus loss releases actions and pause policy, no scrolling while racing; screenshots on representative breakpoints, no overlaps/clipping; do not regress other games.
+Evidence: real UI captures at sizes, control multichannel recording, HUD snapshot/event parity tests, accessibility checks.
+Codex prompt: Execute Phase 25; implement original premium game UI and reliable mobile/desktop controls bound to actual race data. Validate simultaneous touch actions and preserve unrelated website behavior.
+
+Phase 26 — Race start, grid, launch and cinematic sequencing
+Original coverage: 18, 25E, 26. Goal: continuous opening sequence using selected actual assets and fair race start.
+- Race session graph: BOOT → GARAGE → CONFIG → LOADING → FLYOVER → GRID_PREP → COUNTDOWN → RACING → FINISH/ABANDONED → RESULTS. Pause overlays suspend fixed clock as appropriate. Keep race initialization idempotent (asset load, spawn grid, reset RNG/timers/clips/replay/boost/AI).
+- Use actual track flyover, pit lane, grid and selected models. Animate racers approach/walk, mount with contacts, glove adjust/visor close, hands/feet align, staggered idle, ignition, natural vibrations and suspension settling. Grid personnel/crowd where assets/budget permits. Camera timeline and animation event sync; skip jumps to validated end states without teleporting during active play.
+- Starting lights and 3-2-1-GO authoritative sim/session time, audio/HUD synchronized, explicit false start rule (prevent until GO or documented penalties); no race movement prematurely. Launch with clutch/torque, controlled traction, individual AI reaction, rider tuck and real acceleration. Transition to chosen camera smoothly.
+Acceptance/test: full intro normal and skipped, pause/background during countdown, repeated start/restart, failed asset load recovery; no duplicate racer or premature start; HUD/audio/camera synchronized, validated grid positions; launch motion physically believable. At least 10 repeated launches, compare race clock and input unlock.
+Evidence: continuous menu-to-GO footage with actual model IDs, timeline event logs, state tests and skip equivalence.
+Codex prompt: Execute Phase 26; deliver genuine real-time pre-race sequence and validated starting grid/countdown/launch that can be skipped without corrupting state.
+
+Phase 27 — Valid finish, victory/defeat, podium and results
+Original coverage: 18, 25G, 26. Goal: truthful complete race conclusion with natural celebration.
+- Validate finish only when required ordered laps/checkpoints and direction completed; freeze each racer result time/rank once, handle ties by explicit rule, active racers continue appropriately. DNF, abandoned race and quit have honest status; no false victory, no fabricated rewards or lap records.
+- On finish maintain physics across line, cool-down/decelerate, rider safe low-speed gestures/fist/crowd acknowledgment only when balanced. Checkered flag and crowd reaction from race event. Camera tracks actual winner's model/rider/livery/number/circuit; player losing shows actual winner and player's correct position. No unsafe-looking stunts.
+- Podium first/second/third as available, authored walk/stance, hand contact to trophy and lifting via IK, applause, helmet removal only if proper face/head rig; optional nonalcoholic effects. Avoid floating objects and foot clipping. Animate results, lap/sector records, rewards only if existing supported, replay/rematch/return garage; persist valid results and selected equipment.
+- Race finish stops boost and stale input, control state and audio transition, cinematics skippable. Preserve retry/exit.
+Acceptance/test: first, second, last, DNF, abandon/shortcut, AI wins, ties, finish while boost/collision; correct actual result and visual identity, no freeze/teleport at line, natural low-speed gestures/trophy grip, podium feet grounded. Verify storage and restart/resume no duplicated rewards. Complete victory and defeat footage.
+Evidence: checkpoint/finish logs and standings, win/loss/DNF recordings, podium close-ups and persistence tests.
+Codex prompt: Execute Phase 27; implement accurate results and real winner/loser presentation with physically sensible cool-down and lifelike podium motions. Validate false laps and DNF, never award fake win.
+
+Phase 28 — Actual race replay, pause, restart and transitions
+Original coverage: 13, 25H, 26. Goal: actual race playback, not invented footage.
+- Record time-indexed simulation snapshots/events: bike transforms/velocity, rider pose or animation state + IK inputs, ragdoll bodies, camera anchors, track/weather, racing positions, boost/contacts/audio event markers. Choose validated deterministic resimulation only if engine reliably reproduces states; otherwise capture keyframes/deltas. Budget ring buffer and keyframe interval, e.g. 10–30 Hz snapshots with interpolation and precise event timestamps; measure storage and frame cost. Document limits and data version.
+- Playback isolated from live sim, seek via nearest keyframe and state reconstruction, play/pause/scrub/slow-motion, chase/onboard/trackside/cinematic/crash. No unrelated generated sequence. Restore camera and UI, handle race too long buffer retention explicitly. Replay effects synchronized to recorded events.
+- Pause suspends simulation/race clock/AI/recovery timers/boost/audio, render menu safely; resume without catch-up jumps. Restart cancels timelines/loads, disposes transient resources and resets physics, checkpoints, energy, RNG, HUD, replay and selection. Handle asset errors, background, orientation, context loss and exit cleanly. Race termination interrupts recovery or cinematics consistently.
+Acceptance/test: compare recorded vs live same timestamp: proposed bike transform position error ≤0.05 m at stored samples and rotation ≤2°; exact race results/events, documented interpolation deltas; scrub crash and boost, slow-motion both body paths, pause mid-recovery/boost/countdown, restart 10 times, exit during loading. No black screen, stale FX, time jumps or memory growth.
+Evidence: paired live/replay recordings and snapshot comparisons, buffer memory and state lifecycle logs, pause/restart matrix.
+Codex prompt: Execute Phase 28; implement actual race recording/playback with scrub and cameras plus robust pause/restart/interruptions. Prove replay matches original simulation rather than canned footage.
+
+Phase 29 — Desktop/mobile optimization and stability
+Original coverage: 17, 19, 26. Goal: maintain premium visible quality while achieving measured device performance.
+- Profile representative actual hardware (at minimum capable desktop and supported mobile; Chrome/Safari/Edge/Android/iOS where available). Measure cold/warm load, CPU/GPU/render/physics/AI, p95/p99 frame times, median/1% lows, heap/texture budget where accessible, draw calls and memory. Use representative multi-opponent race, boost/weather/crash, garage, replay, 10-min stress. Declare what cannot be measured (e.g. GPU memory browser limits); no fabricated device results.
+- Optimize by measured bottleneck: KTX2/Basis format selection, geometry compression Draco/Meshopt if supported, texture atlases/shared material, frustum/distance culling, projected-size LOD and hysteresis, instancing for vegetation/crowd/static scenery, light/shadow scalability, particle pools, skinning LOD and planner update budget, async lazy asset load/preload, cache and explicit disposal. Use stable physics clock; quality reduction does not change race outcome or remove mandatory contacts/recovery.
+- Proposed budgets: desktop 60 FPS median with p95 frame time ≤20ms in target benchmark; mobile ≥30 FPS median with p95 ≤40ms, aim 60 capable. Set target device/GPU/renderer/preset/resolution based on audit. Report 1% lows and stalls; calibrate cold load/network budget after Phase 01. No 4K promise on low-power device, no downgrade of hero visible geometry to primitives. Thermal sustained testing if real phone available, report emulation separately.
+- Add adaptive quality hysteresis, no toggling every frame, preserve texture clarity/LOD silhouette, reduced motion; test unsupported GPU, settings transitions and memory lifecycle. Use selection→race→replay→garage loops, monitor retained resources; proposed no monotonic heap/GPU resource count growth and within 10% settled baseline after 10 cycles (instrumentation permitting).
+Acceptance/test: measured results for each device/preset/opponent count, target FPS/frametime thresholds where hardware supports; native 4K tested separately, adaptive mode dimensions reported; 10-minute stress, 10 lifecycle loops, touch multi-input and no regressions/major artifacts. If real devices absent, explicitly UNTESTED on those devices, not PASS from emulation.
+Evidence: device/browser matrix, before/after benchmarks with CSV/raw numbers, CPU/GPU traces, resource counts, side-by-side visual tiers, remaining bottlenecks.
+Codex prompt: Execute Phase 29; optimize using actual profiling, keep realistic art and physics, prove performance on measured desktop/mobile devices. Report native and scaled pixels and untested device classes.
+
+Phase 30 — Independent QA, remediation and test deployment
+Original coverage: 10, 19–24, 26–29. Goal: independent critical verification and safe release to existing test branch.
+- Switch to independent tester perspective; use clean reproducible environment and pinned commit/build, run full regression suite, all critical scenarios below. Play complete races locally and (when authorized and accessible) test environment. Verify before/after actual gameplay, at normal and slow motion, not only unit tests or stills.
+- Review art at native 4K on capable device: hero motorcycle and human closeups/turntable, material readability under neutral light, road and environments, animation contacts, both corner directions, weight transfer, mechanical synchronization, crash categories, constrained ragdoll, full walk/lift/remount, boost correct exhaust across models, AI behavior, cameras, weather, audio and complete intro-to-podium.
+- Validate every bike/livery in race and garage, each track full race/lap, supported cameras/controls/presets, win/loss/DNF, replay, loading errors, focus/background, orientation and repeated sessions. Inspect unrelated games, nav/auth and browser console, CI build checks. Pairwise combinations except full critical path coverage across all bike geometries and all tracks.
+- File defects with severity, steps, expected/actual, capture, commit/seed/device and owner; critical/high defects block release; fix within scope and rerun affected tests plus baseline regression. Medium/low disclosed. If no visual recording ability, do not pass motion gate. Record PASS/FAIL/BLOCKED/UNTESTED separately from code status.
+- Verify git status/diff and commit on existing test branch per §0.2. Push only if permitted; validate actual test deploy mapping and logs, compare commit/build ID, smoke same phase scenarios. Report local/remote/test SHA, URL if verified and deployment status. No production deploy or merge without explicit authorization.
+Acceptance/test: all mandatory gates V/M/R/P verified or release remains blocked, full race recording and test matrix, no unresolved critical/high defects, accurate delivered asset counts and benchmark results. Deployment claim requires evidence; production unchanged. Never label prototype AAA if actual art/motion fails.
+Evidence: final report template below, QA acceptance matrix, before/after captures, raw benchmark and real video, regression/deployment receipts, known issues.
+Codex prompt: Execute Phase 30 as independent QA. Run real game, inspect all critical motion and visual scenarios, fix defects, rerun tests and prepare/verify only authorized test deployment. Never fabricate evidence or declare PASS on compilation.
+
+3. Mandatory final acceptance matrix
+
+Run these end-to-end cases beyond per-phase tests. Record each with scenario/seed, commit, hardware, preset, render pixels, input, expected, actual and evidence path. Never pre-fill passing results. All initial statuses below are UNTESTED. Repeat on player/AI and relevant models/devices as specified.
+
+| ID | Scenario | Must demonstrate |
+
+| V01 | Hero showroom orbit in neutral light | original licensed detailed actual 3D model; all mechanical details and PBR surfaces |
+| V02 | Rider orbit and close-up | anatomically believable human, suit/gear/visor and 4K detail |
+| V03 | Native 4K render | drawbuffer exactly 3840x2160 in fixed native mode on capable hardware, not upscale |
+| V04 | Race tracking close shot | sharp texture mips, no texture alias or fake shadow, natural daylight/lighting |
+| V05 | Track full lap and map | realistic track geometry, correct preview, environment and surface contact |
+| A01 | Idle/start/mount/launch | breathing, preparation, planted foot and real grip, sync with events |
+| A02 | Slow and high speed | actual tuck, stable hands/feet and grounded bike, real suspension |
+| A03 | Left/right deep corner | anticipation, hip and knee shift, gaze, contact error, return to upright |
+| A04 | Chicane | natural left-right blend, no snapping or robot tilt |
+| A05 | Accel/emergency brake/shift | natural weight and mechanical response with RPM and audio |
+| P01 | Full-lock turn at low/high speed | zero steering-only falls in assisted mode |
+| P02 | Hard turn while boosting/braking | assist maintains control, real speed moderation |
+| P03 | Repeated external collisions | collision still produces appropriate crash; no steering false-positive |
+| C01 | Genuine low-side hazard | controlled inward fall and independent slide |
+| C02 | Genuine high-side condition | condition-dependent rotational response and rider release |
+| C03 | Front/side/rear impact | distinct impulse-dependent trajectories |
+| C04 | Low-speed fall and high-speed impact | different severity, no excessive bounce |
+| C05 | Ragdoll settle | pose continuity, joint limits and ground contact |
+| R01 | Face-up/down/side get-up | roll/plant/kneel/stand with no snap |
+| R02 | Path to fallen bike | natural walking, heel contacts, no foot skating/obstacle penetration |
+| R03 | Lift both resting sides | grips, grounded feet, gradual lift and suspension settle |
+| R04 | Mount/restart/rejoin | natural leg swing, hands/feet align, safe acceleration |
+| R05 | Repeated crashes and pause mid-recovery | no deadlock, teleport or stale state |
+| B01 | Boost single/dual/exhaust variations | correct emission origin, axis/scale, subtle flicker |
+| B02 | Energy repeated presses, depletion/recharge | authoritative bounds, no exploit |
+| B03 | Boost with sharp turns and brake | no steering falls, same control |
+| B04 | Boost interrupted | extinguish on crash/pause/finish/restart; no orphaned sound |
+| I01 | AI independent race | divergent strategies and legal racing line |
+| I02 | AI overtake/defend/avoid | real physics and decisions, no cheats |
+| I03 | AI crash/recover | same recovery, obstacle avoidance and rejoin |
+| T01 | Checkpoints/order/reverse/shortcut | validated rank and lap, no fake finish |
+| T02 | Grid launch/skip/false start | synchronized countdown and input lock |
+| T03 | Win/lose/DNF/abandon | actual winner, correct podium and result |
+| T04 | Complete menu-to-podium | uninterrupted footage using actual selected assets |
+| K01 | All cameras including crash | stable, no clipping, actual bodies visible |
+| W01 | All implemented weather | appearance, visibility and friction synchronized |
+| S01 | Engine/steps/impact/boost audio | event and load sync, no stuck loops |
+| X01 | Every bike and livery | true distinct models and preserved non-paint surfaces |
+| X02 | All track full laps | five target distinct circuits, sector/racing line data |
+| X03 | Rider variant and bike geometry | retarget contact and lift/mount validated |
+| U01 | Desktop keyboard/gamepad | responsive inputs, escape/focus release |
+| U02 | Mobile simultaneous controls | steer/throttle/brake/boost, pointer cancel/orientation |
+| U03 | HUD data/accessibility | exact race data, readability, reduced motion |
+| E01 | Replay match, seeking and slow motion | actual recorded race and synchronized events |
+| E02 | Pause/restart/background/errors | clocks and resources reset, no stuck screen |
+| O01 | Desktop performance | measured target FPS/time, native/rescaled disclosure |
+| O02 | Mobile performance | measured sustained stable playable tier, actual device |
+| O03 | Repeated sessions/context loss | no progressive leak or orphaned objects |
+| G01 | Other games/site navigation/auth | no unrelated regressions; safe user session |
+| G02 | Git test code and deployed test | correct intended commit, no production changes |
+
+4. Evidence/report format (use after every phase)
+
+Phase number/name:
+Implementation status:
+Overall acceptance status:
+Branch / baseline SHA / final local SHA / remote SHA / test deployed SHA (verified or unknown):
+Scope and baseline: exact current behavior, screenshot/video paths and metrics.
+Changes: file paths, rationale, tests added, dependencies changed; no unrelated changes.
+Assets: name, source, license, rights, file/hash, dimensions, triangles/bones/clips, LOD, blockers.
+Architecture decisions: alternatives, actual tradeoffs, retained behavior.
+Test matrix: ID | device | seed | expected | actual | PASS/FAIL/BLOCKED/UNTESTED | evidence.
+Performance: actual render dimensions, preset, hardware/browser, p50/p95/p99 frame times, FPS, draw calls/triangles, heap/GPU estimates, physics/AI cost, cold/warm load, baseline vs after.
+Visual review: actual footage/frames, defects observed, corrective iterations; who/what could actually inspect.
+Residual risks: severity, reproduction, affected feature, next step, owner.
+Deployment: local build status, pushed yes/no, CI/test URL verified yes/no, exact commit comparison, production untouched.
+Next phase prerequisites; blockers needing user approval (asset purchase/license, major migration, access, scope).
+Commit message and intended rollback procedure.
+Do not mark any untested row PASS.
+
+Final release report must additionally include
+
+- Target versus delivered counts: distinct bike models / five, liveries / thirty, distinct rigs and equipment, tracks / five, meaningful animation clips / proposed 40–60, exhaust layouts, cameras, weather modes. Include tested counts separately.
+- Mandatory visual evidence: native 4K screenshot on capable hardware if verified, close motorcycle and human; live 3D garage, road, grid, high-speed chase, left/right deep corners, sudden braking, independent crash and full uninterrupted fall-to-walk-to-lift-to-remount, boost shot for every exhaust layout, full race and win/loss podium, replay.
+- Performance summary by hardware and preset, limitations and measured actual improvements. Do not state AAA achieved if visual or motion gates fail.
+- Full asset provenance and licensing, migration notes and rollback plan. No unapproved purchase/production release.
+- Release verdict: READY FOR TEST REVIEW only when successful verified test deployment and mandatory gates pass; otherwise NOT READY with exact missing requirement. Production approval remains with user.
+
+5. Ready-to-paste Codex kickoff prompt
+
+Read this complete master directive including Appendix A. Work directly in my existing repository and existing test branch; do not create another development branch, touch production or unrelated GameWePlay features. Verify local, remote and actual test deployment commit alignment. Begin Phase 01 and execute implementation continuously through unblocked phases, with small reviewable commits and actual validation. I want a major photorealistic 3D overhaul: genuine 4K render capability, professionally authored real-looking motorcycles, realistic rigged humans, 4K hero asset textures, natural human riding/walking/lifting/remounting, authentic materials, environment, independent crash physics, zero steering-only falls with default assistance, premium exhaust boost, real AI, cinematics, mobile controls and full race experience. The original requirements remain mandatory. You are not allowed to claim improvement for changing CSS, primitive meshes, bloom, screenshots of concept art or successful compilation alone. If a suitable licensed asset or real test device is missing, report the precise blocker and status rather than using fake final models or pretending success. Demonstrate actual game output with before/after footage at normal and slow speeds, measurable quality/performance evidence, defect fixes and regression tests. At the end of every phase use the reporting template, and only push/deploy to test when authorized under existing workflow. Continue implementing available unblocked phases; do not stop with a plan. No production deployment without my explicit approval.
+
+6. Ready-to-paste phase continuation prompt
+
+Execute Phase [XX] of the master directive next. Read its dependencies, original section coverage, steps, acceptance tests and evidence contract. Confirm current test branch and prerequisite status. Inspect current implementation and previous evidence before editing. Do the actual work, run real gameplay, compare identical before/after scenarios, inspect normal and slow motion where relevant, correct problems and rerun. Do not use placeholders or cosmetic effects to pass the visual gate. Report phase implementation status separately from test status, asset license, changed files, performance, exact evidence and remaining blockers. Preserve working features, do not create branches, and keep local/remote/test environment aligned when authorized. Only mark PASS if required evidence demonstrates every mandatory criterion. If genuinely blocked, list exact missing artifact/permission or device and proceed only with independent safe work.
+
+Appendix A — Original master directive (complete verbatim source)
+
+This is the complete original source, preserved verbatim for traceability. Its requirements supplement the expanded phases above. Existing test branch rules in §0.2 override any ambiguity about development branch creation. Where the original uses 16 phases, use the expanded 30-phase sequence while preserving every original requirement. Original section 28 overrides conflicting steering crash behavior. The original's asset, animation and quality gates remain mandatory.
+
+MASTER DEVELOPMENT DIRECTIVE
+AAA-Quality Photorealistic 3D Motorcycle Racing Simulator
+
+Act as a complete senior AAA game development studio: principal game engine architect, senior graphics engineer, technical animation director, motorcycle physics engineer, character animation specialist, environment artist, vehicle dynamics engineer, racing AI engineer, cinematic camera specialist, audio engineer, performance engineer, gameplay developer and independent QA engineer.
+
+Transform my existing Bike Racing Game into a visually convincing, physically believable, premium-quality motorcycle racing simulator. This is NOT a basic browser game, casual arcade game, technical demonstration or visually improved prototype. Aim for professional commercial motorcycle racing quality within the existing platform and hardware limits.
+
+1. PROJECT CONTEXT AND EXISTING REPOSITORY
+Repository: https://github.com/shararajat1823-tech/MobileApp_FreeGame
+Live website: https://gameweplay.com/
+Identify and verify the current development branch before modifying anything. Upgrade the existing motorcycle racing game, not a separate replacement. Preserve existing working features and avoid unrelated changes to other games, navigation, authentication and website functionality.
+Before implementation inspect the complete relevant repository, rendering engine, graphics pipeline, models, assets, animation, physics, collision, player movement, input, camera, AI, race management, audio, mobile compatibility, performance bottlenecks, dependencies and deployment architecture. Identify the actual reasons the game looks basic, artificial, robotic or AI-generated. Establish a gameplay baseline, create an implementation plan and proceed through execution without stopping at planning.
+
+2. NON-NEGOTIABLE VISUAL QUALITY STANDARD
+Use MotoGP, RIDE 5 and TT Isle of Man: Ride on the Edge 3 as visual and animation quality references only. Do not copy proprietary assets. The game must not look like a basic Three.js demonstration, geometric primitive collection, low-poly cartoon, hyper-casual game, flat-sprite fake 3D, procedural prototype or generic AI-generated browser game. Communicate weight, speed, mechanical complexity and realistic human movement. Bloom, shadows, motion blur and colorful effects cannot substitute for genuine asset quality. Prioritize realism over feature quantity.
+
+3. GENUINE HIGH-QUALITY 3D MOTORCYCLE ASSETS
+Use properly licensed, production-quality GLTF/GLB or compatible realistic sports motorcycle models. Include correctly proportioned tires, rims, spokes, brake discs, calipers, forks, rear suspension, swingarm, engine, chassis, fuel tank, fairings, exhaust, handlebars, foot pegs, windscreen, chain, sprocket and dashboard. Articulate components independently where needed. Use PBR base color, normal, roughness, metallic and ambient occlusion maps and environment reflections. Metal, rubber, paint, carbon fiber, leather and glass must have distinguishable material properties. Do not assemble primitive cylinders, cubes or spheres as final motorcycle models. If suitable assets are unavailable, report the limitation rather than silently substituting primitives.
+
+4. REALISTIC HUMAN RIDER — CRITICAL REQUIREMENT
+Use an anatomically believable rigged human character with full-face helmet, visor, leather racing suit, shoulder and elbow protection, knee sliders, gloves, boots and realistic fabric folds. No mannequin, robot, stick figure or cartoon. Use skeletal animation with spine, pelvis, neck, head, shoulders, arms, hands, fingers where supported, thighs, knees, ankles and feet. Hands must grip handlebars and feet must rest on pegs. Prevent floating above the seat and intersections with the tank, wheels or fairings. Implement inverse kinematics (IK) and contact constraints where supported.
+
+5. PRODUCTION-QUALITY RIDER ANIMATION SYSTEM — HIGHEST PRIORITY
+Evaluate and rebuild inadequate animation. Do not merely rotate the entire rider left and right or rigidly attach the rider to the motorcycle. Implement an animation state machine, skeletal blending, IK and physics-driven secondary movement.
+Create or integrate realistic clips for seated idle, startup, launch, slow/normal/high-speed riding, aerodynamic tuck, hard acceleration, normal/emergency braking, left/right corner preparation, progressive lean, deep cornering, knee-down, corner exit, rapid direction changes, gear shifting, head movement, looking toward exits, loss of balance, traction loss, collision reactions, ejection, ground impact, sliding, tumbling, getting up, walking, running, lifting, remounting and restarting.
+Drive continuous blending using actual velocity, longitudinal/lateral acceleration, lean, steering, braking force, throttle, tire slip, suspension compression, collision impulse, balance and ground contact.
+The rider must anticipate turns: reposition hips and upper body inward before corner entry; extend inside knee when appropriate; maintain outside leg support; rotate torso and shoulders naturally; look toward the exit; adjust arms while maintaining handlebar contact. During acceleration tuck behind the windscreen and react naturally to forces. During braking rise, shift weight forward, react through arms and synchronize with suspension compression. Avoid exaggerated motion, repetitive oscillations, dancing, shaking, floating and unnatural bending. Include anticipation, momentum, follow-through, settling and recovery with appropriate transition timing.
+
+6. MOTORCYCLE VEHICLE DYNAMICS
+Use believable vehicle dynamics instead of directly translating and rotating meshes. Implement fixed-timestep physics with render interpolation. Evaluate Rapier, Havok or another compatible physics library without unnecessary engine migration. Account for motorcycle and rider mass, center of gravity, rotational inertia, torque curve, RPM, gear ratios, final drive, drag, rolling resistance, longitudinal/lateral tire forces, grip, braking, suspension travel, weight transfer, steering geometry, lean dynamics, traction loss, surface friction and collision impulses.
+Lean must depend on speed, corner radius, gravity, lateral acceleration and available grip, not a fixed angle for input. High-speed direction changes require realistic time and distance; low-speed maneuverability must remain usable. Implement physically informed countersteering where practical, combined braking/cornering traction and progressive grip loss. Provide keyboard and touchscreen rider assistance without sacrificing responsiveness.
+
+7. REALISTIC CRASH SYSTEM — ABSOLUTE PRIORITY
+No simple 90-degree rotation, single falling animation, disappearing rider, instant reset, teleportation, rigidly joined rider and bike, identical crashes, arbitrary launches or rubber-like bouncing. Implement collision-driven reactions, skeletal animation, ragdoll physics, articulated rigid bodies, joint constraints, animation-to-ragdoll and ragdoll-to-animation blending, procedural impacts and ground contact.
+During normal riding maintain appropriate contact constraints. On severe crashes evaluate direction, relative velocity, impulse, contact point, orientation and traction. Trigger loss of control, release constraints when appropriate, transition the rider into partial/full ragdoll, simulate the bike independently, preserve linear/angular momentum, simulate friction, sliding, rotation and settling, and trigger contact-based audio and effects. Rider and bike must have separate collision bodies and independent trajectories.
+Low-side: progressive grip failure, inward fall, natural separation and independent friction-driven sliding.
+High-side: rear lateral grip loss and abrupt recovery under suitable conditions, rotational instability and physically appropriate rider ejection.
+Front impact: sudden bike deceleration with rider momentum continuing forward, possibly over or beside handlebars.
+Side impact: lateral impulse, directional reaction, rotation, fall or slide.
+Rear impact: forward and rotational impulses, balance disruption and severity based on relative impact.
+Low-speed fall: gradual balance loss, stabilization attempt or fall, shorter recovery.
+High-speed crash: believable momentum, speed/surface-dependent sliding, tumbling only when appropriate, no excessive bouncing or spinning.
+Crash motion must emerge from collision conditions rather than random animation selection. Keep presentation non-graphic.
+
+8. RAGDOLL QUALITY AND HUMAN BODY CONSTRAINTS
+Use realistic mass distribution and anatomical joint limits for neck, spine, shoulders, elbows, wrists, hips, knees and ankles. Prevent impossible rotations, stretching, torso intersections, unnatural neck bending, uncontrolled spinning, physics explosions, ground penetration, excessive bouncing and detached-looking limbs. Preserve pose continuity and inherited velocities when switching from skeletal animation to ragdoll. Use appropriate damping, friction, collision filtering and solver settings.
+
+9. REALISTIC POST-CRASH RECOVERY
+Do not teleport during normal recovery. Wait for rider and bike to settle. Select face-up or face-down recovery based on actual resting orientation. Rider gets up, locates bike, walks/runs to interaction point, grips bike, lifts or stabilizes it, mounts, aligns hands and feet, resumes controlled movement and rejoins the race. Use animation matching, IK and environment-aware movement. Do not walk through the bike or magically make it upright. Disclose fallback recovery for inaccessible locations or unrecoverable simulation states. AI uses the same recovery system.
+
+10. ANIMATION QUALITY ACCEPTANCE TEST
+Before adding features, record and inspect actual gameplay at normal speed and in slow motion. Test left/right cornering, rapid direction changes, deep lean, acceleration, braking, body weight transfer, handlebar and foot contact, rider separation, low-side, high-side, front/side impact, independent sliding, ragdoll settling, getting up, walking, lifting and remounting.
+Reject robotic movement, snapping, floating, clipping, weightless motorcycles, identical scripted crashes, rigid riders, unnatural attachment in severe crashes, teleportation and missing momentum or human body mechanics. Code existence is not completion; movement must look convincing in gameplay.
+
+11. INTELLIGENT AND COMPETITIVE RACING AI
+Independently simulate AI using the same fundamental physics and animation as the player. Give each racer identity, bike appearance, suit, skill, aggression, braking behavior, cornering ability, risk tolerance, overtaking decisions, reaction time, consistency and recovery behavior. Implement racing-line generation and track-aware planning: upcoming curvature, safe entry speed, braking zones, apex, exit acceleration, nearby racers, overtaking space, collision risk, boundaries and surface grip. AI must take different lines, overtake on straights and under braking, defend, race side by side, avoid fallen racers, make occasional believable mistakes, lose traction, crash, recover and rejoin. No fixed formation, obvious teleportation or unfair speed manipulation. Dynamic difficulty must not visibly cheat.
+
+12. PHOTOREALISTIC RACING ENVIRONMENT
+Create coherent, correctly scaled circuits with detailed asphalt, imperfections, rubber and skid marks, curbs, painted markings, gravel runoff, grass, safety barriers, fencing, grandstands, spectators, pit buildings, starting grid, finish line, advertising, vegetation and distant scenery. Avoid repeated textures and empty flat environments. Use directional sunlight, environment lighting, HDRI where suitable, contact shadows, ambient occlusion, tone mapping, exposure and compatible reflections. Avoid excessive bloom, saturation, fog and clutter. Weather should affect both appearance and traction if implemented.
+
+13. PROFESSIONAL CAMERA SYSTEM
+Implement third-person chase, close-follow, first-person rider, helmet, cinematic replay and crash cameras. Use smooth position/rotation damping, velocity look-ahead, corner anticipation, acceleration response, subtle suspension response, horizon stabilization, dynamic FOV, collision avoidance and frame-rate-independent smoothing. Communicate speed without excessive shaking. Do not rigidly attach every camera to bike lean. Maintain visibility of rider and bike during crashes where possible. Avoid sudden zooms, clipping and disorienting rotations. Offer motion reduction settings.
+
+14. REALISTIC VISUAL EFFECTS
+Contact-driven tire smoke, dust, gravel, skid marks, sparks from metal scraping asphalt, surface-dependent debris, rain spray and subtle heat effects where appropriate. Effects must originate from correct contact points. Sparks only for appropriate scraping components; dust depends on surface; smoke depends on slip and conditions. No random explosions or particles to disguise poor animation. Use object pooling and scalable particle budgets.
+
+15. AUTHENTIC MOTORCYCLE AUDIO
+Use properly licensed realistic audio. Dynamic engine sound based on RPM, throttle, load, gear, acceleration and deceleration. Layer and crossfade sounds to avoid obvious looping. Include startup, idle, acceleration, high RPM, gear shifts, engine braking, tire slip/squeal, mechanical movement, metal scraping, collision, sliding, wind, opponent engines, crowd, countdown and finish celebration. Use spatial audio, distance attenuation and Doppler where appropriate. Do not use a single monotonous engine loop that only becomes louder with speed.
+
+16. PREMIUM RACING GAME INTERFACE
+Commercial motorsport interface, not a standard website. Cinematic menu, 3D bike showcase, bike/rider/track selection, race configuration, difficulty, graphics/audio/control settings, pause/resume, restart, results and winner presentation. HUD: speed, RPM, gear, position, competitors, lap, total laps, timer, best lap, progress and minimap where appropriate. Use premium motorsport typography, restrained colors, consistent spacing and polished transitions. Avoid generic cards, excessive rounded containers, gradients and emoji controls. Keep HUD readable and unobtrusive.
+
+17. DESKTOP AND MOBILE CONTROLS
+Preserve and improve existing input. Desktop keyboard, gamepad and analog steering/throttle where supported. Mobile responsive touch controls, multi-touch, simultaneous acceleration/steering, adjustable sensitivity, appropriate placement and optional tilt where supported. Progressive input smoothing and realistic steering response without input lag. Prevent accidental scrolling, zooming and text selection. Test screen sizes and orientations.
+
+18. RACE MANAGEMENT
+Starting grid, countdown, launch, multiple opponents, accurate laps, checkpoint validation, positions, sector timing, best laps, finish detection, race completion, results, winner celebration, restart and rematch. Positions based on validated track progress, laps and checkpoints. Prevent incorrect ranking when racers crash, reverse or leave the track.
+
+19. PERFORMANCE AND ENGINEERING QUALITY
+Maintain existing website compatibility. No unnecessary heavier engine or dependencies. Use fixed timestep, render interpolation, efficient collision broadphase, collision layers, continuous collision detection where required, LOD, texture and mesh compression, instancing, frustum culling, scalable shadows, pooling, lazy loading, caching, adaptive quality, capability detection, resource disposal and leak prevention. Do not reduce every model to primitives for performance. Target stable 60 FPS on capable devices and stable playable 30 FPS or better on supported lower-performance mobile devices. These are targets, not assumed results. Measure frame times, loading, memory, draw calls and physics costs; report hardware and browser.
+
+20. IMPLEMENTATION PHASES
+1. Repository audit and gameplay baseline.
+2. Identify graphics, animation, physics and architecture deficiencies.
+3. Integrate production-quality motorcycle and rider assets.
+4. Skeletal animation, IK and natural riding movement.
+5. Motorcycle physics and handling.
+6. Independent rider and motorcycle crash physics.
+7. Recovery and remounting.
+8. Actual gameplay recording and animation quality validation.
+9. Racing AI.
+10. Tracks, environments, lighting and materials.
+11. Camera and audio.
+12. Interface and controls.
+13. Mobile and desktop optimization.
+14. Independent QA and regression testing.
+15. Fix defects and repeat testing.
+16. Deployment preparation.
+Never skip animation quality validation. Do not add unnecessary menu features while rider and bike remain unrealistic.
+
+21. INDEPENDENT QA AND VISUAL INSPECTION
+Switch from developer to independent tester. Launch the actual game and play complete races. Use reproducible scenarios and deterministic seeds where appropriate. Verify motorcycle quality, anatomy, animation transitions, hand/foot contact, both turn directions, high-speed stability, emergency braking, traction loss, suspension, crash categories, independent ragdoll, ground contact, recovery, lifting, remounting, AI overtaking/crashes/recovery, positions, laps, cameras, audio synchronization, pause/resume, restart, touch, keyboard, gamepad where available, memory stability, repeated sessions, asset loading failures, browser console and unrelated website regressions.
+Inspect actual screenshots and recorded motion, frame sequences and slow-motion footage. Screenshots alone cannot validate animation. Never claim visual inspection without access to footage. Fix critical and high-severity defects within project scope and repeat relevant tests after fixes.
+
+22. STRICT DEFINITION OF DONE
+Code written, functions existing, animation files added, libraries installed, build success, attractive screenshots, launch, responsive buttons or automated tests alone do not establish completion. Actual gameplay must satisfy acceptance criteria. Reject artificial visuals, mechanically incorrect movement and unprofessional results. Improve unrealistic animation, replace inadequate assets, fix fake crashes through physics, blending and contact behavior. Do not describe basic AI-generated visuals as AAA quality. Never silently downgrade requirements.
+
+23. ASSET LICENSING AND PROJECT SAFETY
+Use assets licensed for intended use and distribution. Maintain asset manifest: name, source, license, attribution, modifications and location. No stolen or extracted commercial game assets. No unnecessary paid dependencies without approval. Protect credentials and private information. Do not remove working features without documented technical reasons. Organize reviewable changes. Do not deploy to production without required authorization.
+
+24. FINAL DELIVERY REPORT
+Provide existing architecture and deficiencies, implementation summary, modified files/modules, assets/libraries, licenses, graphics improvements, animation improvements, physics improvements, crash/recovery details, AI improvements, camera/environment/audio improvements, actual gameplay screenshots, actual video or recorded frame sequences where available, independent QA results, measured performance, remaining defects and limitations, deployment readiness and exact reasons for unmet requirements. Distinguish implemented, tested, partially implemented, blocked and untested features. Never fabricate results, screenshots, footage, performance or deployment success.
+
+25. COMPLETE GAME ANIMATION DIRECTION — FROM FIRST FRAME TO WINNER CELEBRATION
+Treat the entire game as one continuous premium audiovisual experience. Every screen, interaction, camera cut and gameplay state must have a deliberate animation design. Do not confuse CSS transitions with realistic 3D character animation. Use real-time 3D scenes, skeletal clips, procedural animation, IK, camera timelines and physics as appropriate. Establish an animation inventory with state, trigger, clip, blend, duration, interruption rules, audio cue, fallback and acceptance test for every sequence below.
+
+A. BOOT AND MAIN MENU
+- Display a restrained studio/title reveal, real asset-loading progress and seamless transition into a cinematic garage or pit lane. Never fake loading progress.
+- Reveal the selected motorcycle with a slow dolly/orbit, moving reflections, detailed close-ups of tires, brake discs, engine and fairings, and natural ambient lighting. Keep the motorcycle grounded.
+- Animate rider idle breathing, head turns, weight shifts, glove adjustments and helmet visor interaction with actual hand contact. Avoid repetitive synchronized loops.
+- Animate menu focus, selection, back navigation and panel transitions with consistent timing; support reduced motion and immediate input response. Avoid excessive zoom, bounce or spinning UI.
+
+B. MOTORCYCLE SHOWROOM AND SELECTION
+- Target at least five genuinely distinct licensed or original motorcycle designs: lightweight sport bike, middleweight supersport, liter-class superbike, race-prepared prototype and endurance racer. Each must have distinct silhouette, fairings, chassis details, wheelbase, engine character and handling parameters. Do not count recolors as different models.
+- Target at least six coherent liveries per model: racing red/white, electric blue/white, satin black/carbon, emerald green/black, orange/black and pearl white/silver. Additional liveries may use original racing numbers and graphics. Avoid unauthorized sponsor logos.
+- Use material variants, proper UV mapping, decals and realistic paint finishes. Preserve tire, metal, glass and mechanical material properties when changing paint. Avoid tinting the entire model.
+- Provide interactive 360-degree inspection, zoom and component close-ups. Animate bike selection using a grounded camera transition or showroom reveal; no unexplained floating or morphing between meshes. Preload assets before transitions and retain selection across menus and races.
+- Provide a short engine-start preview, accurate wheel/steering demonstrations and optional rider mounting preview. Engine audio and mechanical movement must match the selected motorcycle.
+- Show meaningful acceleration, top speed, braking, handling and stability comparisons derived from actual game parameters. Balance the bikes through testing, not arbitrary cosmetic statistics.
+
+C. RIDER AND EQUIPMENT SELECTION
+- Provide multiple distinct rigged rider appearances, suit liveries, helmet designs, visor finishes, gloves and boots. Match competitor colors and racing numbers consistently across showroom, race, replay and results.
+- Animate rider turntable inspection, helmet fitting, glove adjustment, visor closing and mounting previews using suitable clips and contact constraints. Retarget and validate animations for each body and motorcycle geometry.
+
+D. MAP AND TRACK SELECTION
+- Target five genuinely distinct circuit environments: international grand prix circuit, mountain road course, coastal circuit, closed city street circuit and desert endurance circuit. Start with one fully polished circuit, then expand only when the quality gate passes. Do not count recolored copies of the same layout as new tracks.
+- Give each track a distinct layout, elevation profile, corner types, braking zones, scenery, road surface and racing strategy. Include track-specific starting grids, pit lanes, safety barriers, runoff and checkpoint data.
+- Build track previews from actual game geometry: animated overhead map, racing-line trace, sector highlights, elevation preview, start/finish marker and a short cinematic flyover. Preview must match the playable circuit exactly.
+- Animate track selection and environment transitions smoothly. Provide time-of-day and weather options only when implemented consistently in visuals, visibility and traction. Keep loading progress genuine and allow skipping cinematics.
+
+E. PRE-RACE CINEMATIC AND STARTING GRID
+- Show establishing shots of the chosen circuit, pit lane, grandstands and starting grid. Use the actual selected bikes, liveries and riders, not unrelated prerecorded footage.
+- Animate racers walking to motorcycles, mounting, adjusting gloves, closing visors, placing hands on handlebars and feet on pegs or ground as appropriate. Use staggered idle animations for competitors.
+- Animate engine startup, subtle vibration, RPM buildup, suspension settling and wheel movement only when physically appropriate. Show grid personnel and crowd motion where assets and performance permit.
+- Transition smoothly into the playable camera. Synchronize starting lights, 3-2-1-GO, audio, HUD and input lock. Prevent false starts or handle them according to explicit race rules.
+- At launch, show clutch/throttle response, rider tuck, weight transfer, suspension reaction, tire rotation and controlled traction. AI launch timing should vary naturally.
+
+F. COMPLETE IN-RACE ANIMATION COVERAGE
+- Include acceleration, coasting, braking, shifting, steering, countersteering, lean anticipation, knee-down cornering, corner exit, chicanes, bumps, curbs, elevation changes, traction loss and recovery. Animate hands, feet, head, hips, torso, suspension and wheels independently but coherently.
+- Animate competitor overtaking, defensive lines, close racing, near misses and avoidance through real AI decisions and physical movement, not canned cutscenes.
+- Animate HUD speed/RPM/gear changes, lap completion, sector timing, position changes and final-lap notification without obstructing the track. Use actual race events.
+- Include surface-driven dust, spray, tire deformation where feasible, skid marks, sparks, flag movement, spectators, trackside screens and environmental motion. Effects must respond to simulation conditions and never disguise poor animation.
+- Implement the full crash and recovery sequences in sections 7-9 for both player and AI, including smooth camera transitions, independent momentum, ragdoll settling, getting up, lifting, remounting and rejoining. Never use identical canned crash motion for every impact.
+
+G. FINISH LINE, WINNING AND POST-RACE CELEBRATION
+- Trigger finish only after validated race completion. Preserve physical movement across the finish line; do not abruptly freeze or teleport the winner.
+- Animate a controlled cool-down lap, natural deceleration and rider celebration appropriate to speed. Use safe low-speed gestures, fist raise or crowd acknowledgment only when balance and control are maintained. Avoid unrealistic stunts.
+- Create cinematic winner shots using the actual winning motorcycle, rider, livery, race number and circuit. Show checkered flag movement, crowd reactions and appropriate audio.
+- Provide a podium sequence with first, second and third place riders, realistic walking, helmet removal only if suitable rigged head assets exist, trophy presentation, trophy lifting, applause and optional non-alcoholic celebration effects. Use IK for trophy and hand contact; avoid floating objects and clipping.
+- If the player loses, show the actual winner and the player's correct finishing position. Do not play a false victory sequence. Support DNF and abandoned-race results without awarding a fabricated win.
+- Animate results presentation, lap records, position changes, rewards if already supported, replay entry, rematch, next race and return to garage. Persist valid results and selected equipment.
+
+H. REPLAY, PAUSE, RESTART AND TRANSITIONS
+- Implement a replay system using recorded simulation states or another validated deterministic approach. Include trackside, chase, onboard and cinematic cameras, slow motion and replay scrubbing where feasible. Replay must reflect the actual race, not generated substitute footage.
+- Pause must suspend simulation, race timers, AI and relevant audio consistently. Resume without physics jumps. Restart must reset all race and animation states, release stale resources and restore the selected bike, rider and track.
+- Handle loading errors, missing assets, device interruptions, orientation changes, background/resume and race exit gracefully. Never leave the player stuck in an animation or black screen.
+
+26. ANIMATION PRODUCTION AND QUALITY GATES
+- Maintain a coverage matrix for every screen, rider, motorcycle, track, camera and race state. Record source asset, rig compatibility, animation type, trigger, transition, contact constraints, audio sync and test status.
+- Use authored or properly licensed motion-capture-quality clips where suitable. Use procedural movement only where it produces physically believable results. Validate retargeting and IK across all bike geometries and rider sizes.
+- Use consistent world scale, root motion where appropriate, foot locking, hand locking, joint limits, animation layers, additive motion, blend trees and frame-rate-independent interpolation. Never allow animation and physics to fight for the same transform.
+- Inspect actual recorded gameplay at normal speed and slow motion, including complete menu-to-podium sequences. Check for snapping, clipping, foot sliding, floating, robotic movement, repeated loops, camera jitter, incorrect shadows, missing materials and audio mismatch.
+- Test every bike and livery in the showroom and race, every track from start to finish, every camera, victory and defeat, crash and recovery, pause/resume, restart and replay. Include mobile and desktop. Use pairwise coverage for large combinations plus full tests of critical paths.
+- Report target versus delivered bike count, livery count, rider count, track count and animation coverage. These are scope targets, not permission to fabricate assets or results. If resources are insufficient, disclose the shortfall and prioritize the polished core rather than silently substituting low-quality placeholders.
+- Provide actual gameplay recordings of the complete flow: launch, showroom, bike and color selection, rider selection, map preview, grid cinematic, countdown, racing, overtaking, crash, recovery, finish, winner celebration, podium and results. If recording tools are unavailable, report that limitation and provide verified test evidence available instead.
+
+27. ADVANCED RACER FALL, WALKING, BIKE LIFT AND REMOUNT ANIMATION
+Treat the complete recovery sequence as a production-quality interactive character animation system, not a canned cutscene. Apply to player and AI. Preserve all earlier crash requirements.
+- Implement explicit states: riding, destabilization, separation, impact, slide/tumble, settling, ground recovery, kneeling, standing, locating bike, walking/running, approach alignment, gripping, lifting, stabilizing, mounting, engine restart, safe rejoin. Each state needs entry/exit conditions, interruption handling and animation blending. Do not advance based solely on arbitrary timers.
+- Preserve rider pose and momentum at separation. Use anatomically constrained ragdoll with realistic friction, damping and contact. Select recovery clips based on actual face-up, face-down or side resting pose. Wait for safe settling; do not snap to standing.
+- Use authored or licensed rigged human motion clips for rolling over, planting palms, pushing up, kneeling, standing, walking, jogging, turning, stopping, crouching, gripping, lifting and mounting. Retarget to the actual skeleton. Use root motion or synchronized locomotion, foot IK, foot locking, pelvis adjustment and terrain-aware placement. Walking must show alternating heel/toe contacts, natural knee flexion, hip rotation, subtle arm swing, head direction and weight transfer. No foot skating, floating, stiff limbs or moving the whole character like a statue.
+- Locate the actual fallen bike and calculate a safe navigable path around obstacles and other racers. Match walking speed to stride length, blend acceleration/deceleration, turn naturally and stop at a valid interaction point. Do not walk through wheels, barriers or the bike. If bike is still sliding, wait or replan. AI should avoid fallen riders and bikes.
+- Determine which side the motorcycle rests on. Choose compatible lift animation and grip anchors for handlebars and chassis. Align feet, hands and hips before lifting. Synchronize the bike's rotation and translation with the rider's physical effort using constraints and animation events. Show bent knees, shifting center of mass, gradual lifting, suspension settling and stabilization. Never snap bike upright or make it float. Release constraints safely after lift.
+- Mount from an accessible side with one planted foot, natural leg swing over seat, pelvis settling, hand grip and foot peg alignment. Support different bike seat heights and rider sizes through retargeting and IK. Restart engine only at appropriate animation event, then blend into riding pose and rejoin with safe acceleration and collision awareness.
+- Use a smooth crash camera that keeps rider and bike visible without hiding poor animation. Provide grounded footstep, suit movement, scrape, lift and engine restart audio. No graphic injury depiction. Recovery must remain responsive to pause, restart and race termination. Provide a documented fallback only for genuinely inaccessible or invalid physics states; do not use it for normal recovery.
+- QA: record low-speed fall, front/side impact, low-side and high-side crash, both bike resting sides, face-up/down recovery, walking around obstacles, lifting, remounting and rejoining at normal speed and slow motion. Test all bike geometries and player/AI. Reject foot sliding, hand clipping, floating, snapping, unnatural joint movement, bike teleportation, recovery deadlocks and mismatched audio. Verify repeated crashes and pause/resume mid-recovery.
+
+28. STABLE SHARP TURNING AND PLAYER-FRIENDLY MOTORCYCLE HANDLING
+This section overrides any earlier requirement that would cause a crash merely from sharp steering. Default gameplay must be assisted, realistic-looking racing rather than punishing full simulation.
+- Sharp steering input alone must never trigger a fall, including full keyboard input, touch steering, hairpins, U-turns, S-curves, rapid direction reversal and boost-assisted cornering. Do not use steering magnitude, fixed lean threshold or turn angle alone as a crash trigger.
+- Implement speed-sensitive steering, progressive input response, automatic balance control, lean-rate limits, grip-aware lean targets, traction assistance and controlled countersteering where appropriate. Use physically informed lateral acceleration and tire grip estimates; preserve natural suspension and weight transfer. Maintain tire contact and smooth lean transitions. Avoid sudden yaw, roll snapping, oscillation and unrealistic sideways translation.
+- When requested curvature exceeds available grip, smoothly reduce drive torque, apply controlled braking as appropriate, widen the turning radius if necessary and restore acceleration at corner exit. Never silently teleport, rotate instantly or force impossible cornering. At low speeds use upright balance assistance and suitable steering geometry. Default assisted mode should prevent steering-induced traction falls even under sustained maximum steering. Severe external collisions and other genuine hazards may still cause crashes. Any optional hardcore mode must be explicitly selected and clearly described.
+- Animate anticipation, hip shift, inside knee, shoulder rotation, head look-ahead, hand contact, countersteering and corner exit. Blend left-to-right changes with natural momentum. Keep camera stable and readable; do not roll horizon excessively. AI must use comparable physical limits and corner planning.
+- Boost and turning must coexist: limit delivered torque according to grip, smoothly moderate speed if needed, preserve boost feedback and avoid automatic falls. Do not disable steering during boost.
+- QA: test full-lock left/right, repeated hairpins, U-turns, chicanes, abrupt input reversal, braking while cornering, curbs, low/high speeds, keyboard, touch and gamepad. Repeat with boost active and on each track/bike. Require zero falls caused solely by steering in default assisted mode; verify severe collisions still produce appropriate crash responses. Log speed, lean, slip, steering, assistance and crash cause. Inspect gameplay footage for believable motion and responsive control.
+
+29. PREMIUM BOOST MODE WITH EXHAUST FIRE AND SYNCHRONIZED ANIMATION
+Implement or upgrade the existing boost feature without replacing working controls. Boost is a deliberate arcade racing effect with realistic-looking presentation, not a claim that real motorcycles produce sustained exhaust flames during acceleration.
+- Define boost states: ready, activation, ramp-up, active, ramp-down, depleted/cooldown, recharge. Trigger through the existing boost button or a clearly mapped keyboard/gamepad/touch control. Use a configurable energy capacity, duration, torque multiplier, recharge policy and safe speed limits. Prevent repeated input from bypassing energy limits. Preserve steering and braking. Use frame-rate-independent simulation and synchronize HUD with actual energy.
+- Add named exhaust outlet anchors to each motorcycle model, with local position, direction and scale matching its real exhaust geometry. Support single, dual, side and under-seat exhaust layouts. Transform anchors with the actual motorcycle pose and suspension where applicable. Flames must originate inside the outlet and extend outward along its axis, with airflow-aware trailing motion. No fire from wheels, rider, bodywork or arbitrary world coordinates.
+- Create high-quality animated flame VFX with a compact bright blue/white core, orange outer flicker, soft edges, tapered shape, controlled turbulence and natural variation. Use suitable shader or particle techniques, additive/emissive rendering and optional heat distortion on capable devices. Avoid oversized rocket jets, cartoon sprites, opaque blobs, excessive bloom and repetitive identical loops. Scale intensity with delivered boost, throttle and RPM. Add restrained local illumination on nearby exhaust and bodywork where supported. Dual outlets must emit coherently without identical synchronized flicker.
+- On activation, smoothly ramp torque, RPM and engine load; animate rider tucking forward, arms adjusting and suspension responding. Wheels must rotate according to actual speed. Add synchronized engine roar, exhaust note and restrained boost sound. Smoothly increase camera FOV and subtle peripheral speed cues; keep road, opponents and HUD readable. No violent camera shake or fake speed via camera movement alone.
+- On release, depletion, braking intervention, crash, pause or race finish, transition boost safely and extinguish flames with a short natural decay when appropriate. Do not leave orphaned effects or audio loops. Resume and restart must restore consistent energy and state. Respect reduced-motion and graphics settings; use pooled effects and scalable budgets for mobile. Avoid flashing or excessive brightness.
+- Provide premium HUD feedback: ready state, active glow, remaining energy, cooldown/recharge, and unavailable state. Touch boost must work simultaneously with acceleration, steering and braking. Keep boost balanced for competition; AI boost, if enabled, follows documented rules and comparable limits.
+- QA: verify every exhaust anchor and livery in all camera modes, single/dual outlets, activation/release, depleted energy, repeated presses, boost during sharp turns, braking, collisions, pause/resume, restart and finish. Inspect normal-speed and slow-motion footage for correct flame origin, orientation, natural flicker, rider posture and audio synchronization. Measure frame times with multiple boosted racers. Reject flames that float, clip through the rider, persist after boost, or cause avoidable steering crashes.
+
+ADDITIONAL DELIVERY GATE
+Include actual gameplay evidence of the complete fall-to-walk-to-lift-to-remount sequence, sharp turns without steering-induced falls, and boost flames on every motorcycle exhaust layout. Report implementation and test status separately; do not claim success without evidence. If assets or tooling are unavailable, identify the blocker explicitly. Preserve all 26 earlier sections and their quality requirements.
+
+FINAL MASTER INSTRUCTION
+Realism is the primary objective. One exceptionally realistic motorcycle, one believable human rider, one detailed circuit and one convincing crash system are preferable to twenty motorcycles and ten tracks with poor animations. Prioritize natural human movement, realistic handling, believable collision reactions, independent rider and bike physics and professional visual quality. Do not produce another basic AI-generated racing game. Do not deliver only a plan, mockup, prototype or superficial graphics update. Inspect, implement, run, observe, test, identify weaknesses, correct them and repeat. Continue through available implementation and testing phases. Explicitly report genuine technical, asset, licensing, permission or platform blockers. Judge the final result by what players actually see, hear and experience, not by how much code was written. Work to professional game development studio standards.

@@ -1,5 +1,7 @@
 # Roadmap and gates
 
+**V32-REG** · Registered the [full UI execution order](full-ui-v3-2/01_EXECUTION_ORDER.md) as a supplement, with [verification](qa/full-ui-v3-2/README.md). Verify independent recovery of the registration. Deliver only the owner-requested opening menu preview on TEST and stop for feedback.
+
 | Phase | Scope | Implementation | Verification | Owner acceptance and next action |
 | --- | --- | --- | --- | --- |
 | 000 | Project memory and recovery | Implemented | PASS for the [document and recovery checks](qa/PHASE_000.md) | Historical setup. V3 recognizes this preparation milestone. |

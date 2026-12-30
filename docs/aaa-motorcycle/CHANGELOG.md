@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## V32-REG · 31 December 2026
+
+Registered the [full UI execution order](full-ui-v3-2/01_EXECUTION_ORDER.md) as a supplement, with [verification](qa/full-ui-v3-2/README.md). Base 028d797b9f700e5fda66ef0d3c92f7c5938668e6. The [registration report](qa/full-ui-v3-2/README.md) lists package hashes, reference resolution and repeatable tests. This checkpoint does not change the game or deployments.
+
 ## 07-P20 · Rider and Lance integration
 
 Lance is playable on TEST at 7a9e7a0. Twelve of sixteen groups passed. P4, R08 and R09 failed, R01 remains blocked. No phase acceptance. Remote base 8fdc0c8363c8b4e859d88380e179b481a0b89bd7. [Details](qa/phase-07/RIDER.md).
