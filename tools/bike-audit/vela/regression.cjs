@@ -5,17 +5,31 @@ if(!path.relative(repo,dir).startsWith('..'+path.sep))throw Error('Use a new ext
 const sha=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 const ledger={hash:sha('web/index.html'),asset:sha('web/vx-vela.js'),node:process.version,playwright:require('playwright/package.json').version,tests:[]}
 fs.mkdirSync(dir)
+// Keep the default sequence. Concurrency is optional within each pass.
+// Each test has its own process. Staging and audio always run separately.
+const jobs=new Map()
 function run(name,command,...args){
- if(sha('web/index.html')!==ledger.hash)throw Error('Playable bytes changed')
- const log=path.join(dir,name+'.log')
- const start=Date.now(),fd=fs.openSync(log,'w')
- const {status,error,signal}=cp.spawnSync(command,args,{env:{...process.env,MOTO_APEX_CSV:dir+'/handling.csv',MOTO_STAGED_DIR:dir+'/stage/test',MOTO_INSPECTION_DIR:dir+'/shots'},stdio:['ignore',fd,fd]})
- fs.closeSync(fd)
- const item={name,command:[command,...args].map(s=>s.replaceAll(dir,'OUT').replaceAll(__dirname,'RUNNER')).join(' '),exit:status,seconds:(Date.now()-start)/1000,sha256:sha(log)}
- ledger.tests.push(item)
- console.log(name,status,item.seconds)
- if(status!==0){process.exitCode=1;console.log(error||signal||fs.readFileSync(log,'utf8').slice(-660))}
- fs.writeFileSync(dir+'/ledger.json',JSON.stringify(ledger,null,1)+'\n')
+ if(jobs.has(name))throw Error('Duplicate job '+name)
+ jobs.set(name,async()=>{
+  const browserExtra=name==='climb'||name==='game-webkit'
+  const overrides=browserExtra?{NODE_PATH:process.env.WEBKIT_NODE_PATH||process.env.NODE_PATH,
+   PLAYWRIGHT_BROWSERS_PATH:process.env.WEBKIT_CACHE||process.env.PLAYWRIGHT_BROWSERS_PATH,
+   GWP_CLIMB_BROWSERS:'both',PLAYWRIGHT_CHANNEL:name==='climb'?process.env.PLAYWRIGHT_CHANNEL:'webkit'}:{}
+  if(sha('web/index.html')!==ledger.hash)throw Error('Playable bytes changed')
+  const log=path.join(dir,name+'.log')
+  const start=Date.now(),fd=fs.openSync(log,'w')
+  const child=cp.spawn(command,args,{env:{...process.env,...overrides,MOTO_APEX_CSV:dir+'/handling.csv',MOTO_STAGED_DIR:dir+'/stage/test',MOTO_INSPECTION_DIR:dir+'/shots'},stdio:['ignore',fd,fd]})
+  fs.closeSync(fd)
+  const {status,error,signal}=await new Promise(resolve=>{
+   child.once('error',error=>resolve({status:null,error}))
+   child.once('close',(status,signal)=>resolve({status,signal}))
+  })
+  const item={name,command:[command,...args].map(s=>s.replaceAll(dir,'OUT').replaceAll(__dirname,'RUNNER')).join(' '),exit:status,seconds:(Date.now()-start)/1000,sha256:sha(log)}
+  ledger.tests.push(item)
+  console.log(name,status,item.seconds)
+  if(status!==0){process.exitCode=1;console.log(error||signal||fs.readFileSync(log,'utf8').slice(-660))}
+  fs.writeFileSync(dir+'/ledger.json',JSON.stringify(ledger,null,1)+'\n')
+ })
 }
 const test=(name,...args)=>run(name,'node',...args)
 const v='tools/bike-audit/vela/'
@@ -34,3 +48,27 @@ test('ordinary','tools/bike-audit/diagnostics/ordinary.cjs',dir+'/ordinary')
 test('motion',v+'motion.cjs',dir+'/motion','full','--articulated')
 test('contact',v+'contact.test.cjs',dir+'/motion')
 test('overlap',v+'overlap.cjs',dir+'/motion')
+
+if(process.argv.includes('--webkit')){
+ test('climb','tests/web/climb-browser.test.js')
+ test('game-webkit','tests/web/gameplay-interactions.test.js')
+}
+async function execute(){
+ if(!process.argv.includes('--parallel')){
+  for(const task of jobs.values())await task()
+  return
+ }
+ const groups=[
+  ['game','studio','ride','handling'],
+  ['turns','room','quay','file','ordinary'],
+  ['pwa','offline','preview','lint','typecheck','unit','web','motion','contact','overlap'],
+  ['climb','game-webkit'].filter(id=>jobs.has(id))
+ ]
+ const ids=['build','voice',...groups.flat()]
+ if(new Set(ids).size!==jobs.size||ids.length!==jobs.size||ids.some(id=>!jobs.has(id)))throw Error('Incomplete parallel schedule')
+ await jobs.get('build')()
+ await jobs.get('voice')()
+ await Promise.all(groups.map(async group=>{for(const id of group)await jobs.get(id)()}))
+ if(ledger.tests.length!==jobs.size)throw Error('Incomplete result set')
+}
+execute().catch(e=>{console.error(e);process.exitCode=1})

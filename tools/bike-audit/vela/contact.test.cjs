@@ -46,7 +46,11 @@ for(const [name,n] of Object.entries(sizes)){
   const hold=rows.filter(t=>['Lifting','Stabilizing','Mounting'].includes(t.stage))
   for(const stage of ['Lifting','Stabilizing','Mounting']){
    const a=hold.filter(t=>t.stage===stage).map(t=>t[t.side<0?'left':'right'].anchor)
+   // Guard against the new 14-degree brace collapse seen on H32.
+   // This is a regression guard, not an anatomical certification.
+   const elbows=hold.filter(t=>t.stage===stage).flatMap(t=>[t.LElbowDeg,t.RElbowDeg])
    range[stage]=p95(a)
+   assert(Math.min(...elbows)>=40,name+' '+stage+' elbow fold')
    assert(range[stage]<=10,name+' '+stage+' palm')
   }
  }

@@ -1,5 +1,9 @@
 # Motorcycle project change history
 
+## 07-P11 · Rider contact and articulation
+
+H40 protects the free elbow through stabilizing and mounting. Ground depth is 6.362 mm with 30 active finger joints. The zero-failure release gate is still closed. Remote base 78e4969f40d5a235fd49d67496c40aa4b715ef75. [Details](qa/phase-07/RIDER.md).
+
 ## 07-P10 · Rider contact and articulation
 
 H32 recorded and timed on Apple M5. The 17 traces and 972 matched frames verify the repair locally. No TEST release. Remote base 437533d74d3cb6ca7dafe271b0625c9331ff23ee. [Details](qa/phase-07/RIDER.md).

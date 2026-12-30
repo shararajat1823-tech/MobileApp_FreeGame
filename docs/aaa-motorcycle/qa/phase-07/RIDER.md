@@ -129,3 +129,19 @@ Matched films via contact-film.cjs on both traces with 768 × 432 viewport, 1075
 Next action: Finish E/F/G on the same playable bytes. Verify reconstruction from GitHub and document any remaining release blockers.
 
 Verified parent 437533d74d3cb6ca7dafe271b0625c9331ff23ee.
+
+## 07-P11
+
+H40 protects the free elbow through stabilizing and mounting. Ground depth is 6.362 mm with 30 active finger joints. The zero-failure release gate is still closed.
+
+A fresh single-branch full-history GitHub clone passed remote verification at 78e4969. Applying the H32 reconstruction in that disposable clone produced identical web bytes, digits, overlap and contact reports. A local TEST file-layout race reached 66 km/h. Independent frame review then found a new elbow collapse. Holding a fixed point while the shoulder came over it folded the free elbow to 14.38° for an instant and left it under 30° for 63 ticks per front return including stabilization.
+
+[Sampled reach attempts and all six traces](07P-arm.json) · [H40 per-scenario measurements](07P-after.csv) · [patch data](candidate-07P.json). H33 and H37 moved through the tank. H34 and H35 lost the brace. H36 and H38 improved the extremes but left sampled crossings. H39 sweeps the contact forward during the rise. At the same time an early change to knee direction caused a 0.756 rad step at lateral 562. H40 keeps support until the chassis starts to rise, then turns the knees over the feet. Peak lift knee spacing 833 → 601 mm versus 603 original. Minimum included elbow angle across both arms on all six remounts 14.38 → 44.94 degrees. Stabilizing 20.97 → 63.28 degrees. Added a 40-degree diagnostic floor against recurrence, not an owner acceptance threshold. H40 peak across all joints 0.489 rad/tick. The high boot swing over the tail and procedural gait still warrant owner review. Historical attempts are retained. A formatting error in the first external stance reporter was corrected before reading the same captured data. No new design or skeleton.
+
+[Attempts](07P-regression.json) E and F on H32 passed 20/21 each, failing voice. A separate read-only sender/receiver observation on e9296f2 recorded two enabled connections before release and zero at +31 ms. Listener 1 energy went from 0.37915 at +17 ms to 0.41925 at +117 ms then 0.42088 by the end. Receiver energy can continue growing after track disable. This observation does not establish the exact network or timing cause. WebKit 26.0 and Chromium climb checks passed three times. Additional WebKit gameplay reached all 14 iPhone screens but failed tests/web/gameplay-interactions.test.js line 390 on original and all three H32 attempts. Three columns instead of six after resizing to 1280 × 800. No home or audio edits. The live Firebase checks create external rooms. Only isolated room tests were run.
+
+H40 SHA-256 2e31c9028f44062b22f4b579fb63ec74ee725574b404cfaf188da871467a1923. Run `node tools/bike-audit/vela/regression.cjs OUT --parallel --webkit` for each new directory. PLAYWRIGHT_CHANNEL=chrome. Set WEBKIT_NODE_PATH to the CI Playwright 1.58.2 modules and WEBKIT_CACHE to its browser cache (WebKit revision 2248). Each run isolates staging and voice, then four independent groups with fresh browser processes, 23 commands and a complete ledger. The original sequential option remains. One external code-generation script failed syntax checking before writing the new runner and was replaced. Modified two QA scripts, four QA data files, this report and eight memory records. No published game changes.
+
+Next action: Verify the final matched footage, all three H40 cycles H/I/J, timing and independent GitHub reconstruction. Retain the voice, WebKit and R01 blockers.
+
+Verified parent 78e4969f40d5a235fd49d67496c40aa4b715ef75.

@@ -7,7 +7,7 @@
 | 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | Complete | [01-E](qa/phase-01/REPORT.md) and both CI runs verified | Owner accepted the baseline only on 29 December 2026. |
 | 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested. | [02-R](qa/phase-02/CLOSURE.md) | Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. |
 | 03–06 | [Roadmap](super-master-v3/README.md) | Deferred | UNTESTED | No acceptance granted |
-| 07 | [Rider contact repair](qa/phase-07/RIDER.md) | 07-P10 · NOT READY | H32 recorded and timed on Apple M5. The 17 traces and 972 matched frames verify the repair locally. No TEST release. | Finish E/F/G on the same playable bytes. Verify reconstruction from GitHub and document any remaining release blockers. |
+| 07 | [Rider contact repair](qa/phase-07/RIDER.md) | 07-P11 · NOT READY | H40 protects the free elbow through stabilizing and mounting. Ground depth is 6.362 mm with 30 active finger joints. The zero-failure release gate is still closed. | Verify the final matched footage, all three H40 cycles H/I/J, timing and independent GitHub reconstruction. Retain the voice, WebKit and R01 blockers. |
 | 08–80 | [Roadmap](super-master-v3/README.md) | Not started | UNTESTED | Separate authorization required |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 

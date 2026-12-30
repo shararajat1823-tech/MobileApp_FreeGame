@@ -1,0 +1,5226 @@
+{
+ "units": "All distances in mm. Angles between shoulder, elbow and hand vectors in degrees at the elbow. Steps in radians per tick. Trial samples only for left front. Tank distance is nearest glove vertex to painted, metal or trim body, not an exact load point.",
+ "diagnostics": {
+  "h33": [
+   {
+    "tick": 984,
+    "kneeSpan": 270.22197953171155,
+    "rightElbow": 166.05202205459227,
+    "nearGrip": 336.9504647740601,
+    "braceClearance": 89.16763434993561,
+    "crossingPairs": {}
+   },
+   {
+    "tick": 996,
+    "kneeSpan": 290.7914909287653,
+    "rightElbow": 162.5380642111482,
+    "nearGrip": 24.792052390011744,
+    "braceClearance": 56.73619999999979,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 36,
+     "L_Hand/Steer_Trim": 42,
+     "L_Finger32/Steer_Trim": 54,
+     "L_Finger42/Steer_Trim": 47,
+     "L_Finger02/Steer_Trim": 23
+    }
+   },
+   {
+    "tick": 997,
+    "kneeSpan": 323.58106041107914,
+    "rightElbow": 163.81739345258362,
+    "nearGrip": 21.045594088228405,
+    "braceClearance": 61.90789999999624,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 30,
+     "L_Hand/Steer_Trim": 49,
+     "L_Finger32/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 46,
+     "L_Finger02/Steer_Trim": 22
+    }
+   },
+   {
+    "tick": 1008,
+    "kneeSpan": 378.72993632362363,
+    "rightElbow": 163.3434523418052,
+    "nearGrip": 5.475648384364896,
+    "braceClearance": 61.71709999999631,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1020,
+    "kneeSpan": 544.5936235977662,
+    "rightElbow": 115.05372839601112,
+    "nearGrip": 5.475499887268033,
+    "braceClearance": 4.957500000003501,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1032,
+    "kneeSpan": 618.7371987796748,
+    "rightElbow": 96.24091594228757,
+    "nearGrip": 5.475413654552506,
+    "braceClearance": 1.7007000000017758,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1044,
+    "kneeSpan": 440.6027224970204,
+    "rightElbow": 91.03588465872132,
+    "nearGrip": 5.475382916362515,
+    "braceClearance": 0.02130000000089005,
+    "crossingPairs": {
+     "R_Finger02/Body_Metal": 85,
+     "R_Finger02/Body_Trim": 16,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1056,
+    "kneeSpan": 312.05171699051994,
+    "rightElbow": 129.54189167785034,
+    "nearGrip": 5.475401935519411,
+    "braceClearance": 0.049725731129044444,
+    "crossingPairs": {
+     "R_Finger02/Body_Metal": 70,
+     "R_Finger02/Body_Paint": 7,
+     "R_Finger02/Body_Trim": 37,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1068,
+    "kneeSpan": 468.9102309978605,
+    "rightElbow": 160.31704478409975,
+    "nearGrip": 5.475483805055477,
+    "braceClearance": 0.05440000000023204,
+    "crossingPairs": {
+     "R_Hand/Body_Metal": 57,
+     "R_Finger02/Body_Metal": 30,
+     "R_Forearm/Body_Metal": 8,
+     "R_Finger02/Body_Paint": 44,
+     "R_Finger02/Body_Trim": 32,
+     "R_Hand/Body_Trim": 11,
+     "R_Forearm/Body_Trim": 1,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1080,
+    "kneeSpan": 601.9139217274081,
+    "rightElbow": 152.1591058481423,
+    "nearGrip": 5.475550953127703,
+    "braceClearance": 0.29249999999958476,
+    "crossingPairs": {
+     "R_Forearm/Body_Forged": 4,
+     "R_Forearm/Body_Metal": 128,
+     "R_Hand/Body_Metal": 56,
+     "R_Finger02/Body_Metal": 5,
+     "R_Forearm/Body_Paint": 67,
+     "R_Finger02/Body_Paint": 40,
+     "R_Forearm/Body_Trim": 63,
+     "R_Finger02/Body_Trim": 14,
+     "R_Hand/Body_Trim": 17,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1095,
+    "kneeSpan": 488.86224053666996,
+    "rightElbow": 104.84381959289779,
+    "nearGrip": 5.4756441784003735,
+    "braceClearance": 0.8677999999997521,
+    "crossingPairs": {
+     "R_Hand/Body_Trim": 5,
+     "R_Finger02/Body_Trim": 3,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 35,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1109,
+    "kneeSpan": 293.12724488765747,
+    "rightElbow": 73.5302277297751,
+    "nearGrip": 5.475690586719593,
+    "braceClearance": 0.8647999999997769,
+    "crossingPairs": {
+     "R_Hand/Body_Metal": 10,
+     "R_Finger02/Body_Metal": 6,
+     "R_Forearm/Body_Trim": 4,
+     "R_Hand/Body_Trim": 7,
+     "R_Finger02/Body_Trim": 6,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1136,
+    "kneeSpan": 457.07387520833635,
+    "rightElbow": 57.619219550965,
+    "nearGrip": 5.4756292898314705,
+    "braceClearance": 1.0992999999996922,
+    "crossingPairs": {
+     "R_Hand/Body_Metal": 10,
+     "R_Forearm/Body_Metal": 2,
+     "R_Finger02/Body_Metal": 6,
+     "R_Forearm/Body_Trim": 4,
+     "R_Finger02/Body_Trim": 8,
+     "R_Hand/Body_Trim": 7,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1152,
+    "kneeSpan": 318.05030166136794,
+    "rightElbow": 55.4148601071352,
+    "nearGrip": 5.475585989366324,
+    "braceClearance": 0.8626482464917995,
+    "crossingPairs": {
+     "R_Hand/Body_Metal": 12,
+     "R_Forearm/Body_Metal": 3,
+     "R_Finger02/Body_Metal": 5,
+     "R_Forearm/Body_Trim": 4,
+     "R_Finger02/Body_Trim": 8,
+     "R_Hand/Body_Trim": 7,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1180,
+    "kneeSpan": 505.23052900188816,
+    "rightElbow": 71.29716143074708,
+    "nearGrip": 5.475527765076576,
+    "braceClearance": 5.813268042868209,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1200,
+    "kneeSpan": 785.4210161269797,
+    "rightElbow": 63.659015774241595,
+    "nearGrip": 5.4755295227168945,
+    "braceClearance": 28.777840400714467,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1210,
+    "kneeSpan": 897.3306181524038,
+    "rightElbow": 61.93638062470861,
+    "nearGrip": 5.475537003099446,
+    "braceClearance": 42.51950577300052,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1248,
+    "kneeSpan": 1008.0053956590802,
+    "rightElbow": 118.34801268352649,
+    "nearGrip": 5.475574640312339,
+    "braceClearance": 39.02317610324401,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 39
+    }
+   }
+  ],
+  "h34": [
+   {
+    "tick": 984,
+    "kneeSpan": 297.3263215900203,
+    "rightElbow": 166.05202205459227,
+    "nearGrip": 336.9504647740601,
+    "braceClearance": 89.16763434993561,
+    "crossingPairs": {}
+   },
+   {
+    "tick": 996,
+    "kneeSpan": 260.82771489810125,
+    "rightElbow": 162.5380642111482,
+    "nearGrip": 24.792052390011744,
+    "braceClearance": 56.73619999999979,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 36,
+     "L_Hand/Steer_Trim": 42,
+     "L_Finger32/Steer_Trim": 54,
+     "L_Finger42/Steer_Trim": 47,
+     "L_Finger02/Steer_Trim": 23
+    }
+   },
+   {
+    "tick": 997,
+    "kneeSpan": 291.86369844937536,
+    "rightElbow": 163.81739345258362,
+    "nearGrip": 21.045594088228405,
+    "braceClearance": 61.90789999999624,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 30,
+     "L_Hand/Steer_Trim": 49,
+     "L_Finger32/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 46,
+     "L_Finger02/Steer_Trim": 22
+    }
+   },
+   {
+    "tick": 1008,
+    "kneeSpan": 348.25354359042916,
+    "rightElbow": 163.3434523418052,
+    "nearGrip": 5.475648384364896,
+    "braceClearance": 61.71709999999631,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1020,
+    "kneeSpan": 507.5787882282569,
+    "rightElbow": 115.05372839601112,
+    "nearGrip": 5.475499887268033,
+    "braceClearance": 4.957500000003501,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1032,
+    "kneeSpan": 593.1378806347491,
+    "rightElbow": 96.07515617703278,
+    "nearGrip": 5.475413654552506,
+    "braceClearance": 8.202100000001655,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1044,
+    "kneeSpan": 417.02599887106163,
+    "rightElbow": 84.20085417479784,
+    "nearGrip": 5.475382916362515,
+    "braceClearance": 16.88547296909834,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1056,
+    "kneeSpan": 302.5489665055333,
+    "rightElbow": 100.49976554803413,
+    "nearGrip": 5.475401935519411,
+    "braceClearance": 27.433199999999935,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1068,
+    "kneeSpan": 467.3098616893413,
+    "rightElbow": 136.93778342590582,
+    "nearGrip": 5.475483805055477,
+    "braceClearance": 35.62459999999956,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1080,
+    "kneeSpan": 601.9139217274081,
+    "rightElbow": 130.00614739193932,
+    "nearGrip": 5.475550953127703,
+    "braceClearance": 51.30246782222016,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1095,
+    "kneeSpan": 488.86224053666996,
+    "rightElbow": 88.36177570921484,
+    "nearGrip": 5.4756441784003735,
+    "braceClearance": 48.38838659669107,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 35,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1109,
+    "kneeSpan": 293.12724488765747,
+    "rightElbow": 65.23935422918045,
+    "nearGrip": 5.475690586719593,
+    "braceClearance": 28.32215616052182,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1136,
+    "kneeSpan": 457.07387520833635,
+    "rightElbow": 49.48973771534881,
+    "nearGrip": 5.4756292898314705,
+    "braceClearance": 28.32207347715016,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1152,
+    "kneeSpan": 318.05030166136794,
+    "rightElbow": 45.11422205515495,
+    "nearGrip": 5.475585989366324,
+    "braceClearance": 28.32207347715016,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1180,
+    "kneeSpan": 505.23052900188816,
+    "rightElbow": 52.944820148905706,
+    "nearGrip": 5.475527765076576,
+    "braceClearance": 23.404402478454415,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1200,
+    "kneeSpan": 785.4210161269797,
+    "rightElbow": 51.60790574829288,
+    "nearGrip": 5.4755295227168945,
+    "braceClearance": 14.723195127190815,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1210,
+    "kneeSpan": 897.3306181524038,
+    "rightElbow": 53.41155173670124,
+    "nearGrip": 5.475537003099446,
+    "braceClearance": 29.85946149124874,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1248,
+    "kneeSpan": 1008.0053956590802,
+    "rightElbow": 117.60793092401377,
+    "nearGrip": 5.475574640312339,
+    "braceClearance": 37.10458490418789,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 39
+    }
+   }
+  ],
+  "h35": [
+   {
+    "tick": 984,
+    "kneeSpan": 297.3263215900203,
+    "rightElbow": 166.05202205459227,
+    "nearGrip": 336.9504647740601,
+    "braceClearance": 89.16763434993561,
+    "crossingPairs": {}
+   },
+   {
+    "tick": 996,
+    "kneeSpan": 260.82771489810125,
+    "rightElbow": 162.5380642111482,
+    "nearGrip": 24.792052390011744,
+    "braceClearance": 56.73619999999979,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 36,
+     "L_Hand/Steer_Trim": 42,
+     "L_Finger32/Steer_Trim": 54,
+     "L_Finger42/Steer_Trim": 47,
+     "L_Finger02/Steer_Trim": 23
+    }
+   },
+   {
+    "tick": 997,
+    "kneeSpan": 291.86369844937536,
+    "rightElbow": 163.81739345258362,
+    "nearGrip": 21.045594088228405,
+    "braceClearance": 61.90789999999624,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 30,
+     "L_Hand/Steer_Trim": 49,
+     "L_Finger32/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 46,
+     "L_Finger02/Steer_Trim": 22
+    }
+   },
+   {
+    "tick": 1008,
+    "kneeSpan": 348.25354359042916,
+    "rightElbow": 163.3434523418052,
+    "nearGrip": 5.475648384364896,
+    "braceClearance": 61.71709999999631,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1020,
+    "kneeSpan": 507.5787882282569,
+    "rightElbow": 115.05372839601112,
+    "nearGrip": 5.475499887268033,
+    "braceClearance": 4.957500000003501,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1032,
+    "kneeSpan": 593.1378806347491,
+    "rightElbow": 95.5675004473491,
+    "nearGrip": 5.475413654552506,
+    "braceClearance": 3.6547371969627642,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1044,
+    "kneeSpan": 417.02599887106163,
+    "rightElbow": 79.71675571162724,
+    "nearGrip": 5.475382916362515,
+    "braceClearance": 3.3501999999989707,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1056,
+    "kneeSpan": 302.5489665055333,
+    "rightElbow": 89.09575127089644,
+    "nearGrip": 5.475401935519411,
+    "braceClearance": 3.0690411533034707,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1068,
+    "kneeSpan": 467.3098616893413,
+    "rightElbow": 120.87197301453125,
+    "nearGrip": 5.475483805055477,
+    "braceClearance": 5.150558795064619,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1080,
+    "kneeSpan": 601.9139217274081,
+    "rightElbow": 121.08291453079678,
+    "nearGrip": 5.475550953127703,
+    "braceClearance": 20.36918488354839,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1095,
+    "kneeSpan": 488.86224053666996,
+    "rightElbow": 95.88242427132926,
+    "nearGrip": 5.4756441784003735,
+    "braceClearance": 43.59936694764463,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 35,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1109,
+    "kneeSpan": 293.12724488765747,
+    "rightElbow": 74.144650760333,
+    "nearGrip": 5.475690586719593,
+    "braceClearance": 33.49870541919983,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1136,
+    "kneeSpan": 457.07387520833635,
+    "rightElbow": 57.55004663675964,
+    "nearGrip": 5.4756292898314705,
+    "braceClearance": 33.49873776494829,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1152,
+    "kneeSpan": 318.05030166136794,
+    "rightElbow": 53.82306261016868,
+    "nearGrip": 5.475585989366324,
+    "braceClearance": 33.49865566135542,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1180,
+    "kneeSpan": 505.23052900188816,
+    "rightElbow": 64.52069730719204,
+    "nearGrip": 5.475527765076576,
+    "braceClearance": 26.052063699109716,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1200,
+    "kneeSpan": 785.4210161269797,
+    "rightElbow": 59.86352992278731,
+    "nearGrip": 5.4755295227168945,
+    "braceClearance": 9.06225312135457,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1210,
+    "kneeSpan": 897.3306181524038,
+    "rightElbow": 59.59305247697176,
+    "nearGrip": 5.475537003099446,
+    "braceClearance": 26.403334509386426,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1248,
+    "kneeSpan": 1008.0053956590802,
+    "rightElbow": 118.06748052106482,
+    "nearGrip": 5.475574640312339,
+    "braceClearance": 38.36452013614391,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 39
+    }
+   }
+  ],
+  "h36": [
+   {
+    "tick": 984,
+    "kneeSpan": 297.3263215900203,
+    "rightElbow": 166.05202205459227,
+    "nearGrip": 336.9504647740601,
+    "braceClearance": 89.16763434993561,
+    "crossingPairs": {}
+   },
+   {
+    "tick": 996,
+    "kneeSpan": 260.82771489810125,
+    "rightElbow": 162.5380642111482,
+    "nearGrip": 24.792052390011744,
+    "braceClearance": 56.73619999999979,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 36,
+     "L_Hand/Steer_Trim": 42,
+     "L_Finger32/Steer_Trim": 54,
+     "L_Finger42/Steer_Trim": 47,
+     "L_Finger02/Steer_Trim": 23
+    }
+   },
+   {
+    "tick": 997,
+    "kneeSpan": 291.86369844937536,
+    "rightElbow": 163.81739345258362,
+    "nearGrip": 21.045594088228405,
+    "braceClearance": 61.90789999999624,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 30,
+     "L_Hand/Steer_Trim": 49,
+     "L_Finger32/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 46,
+     "L_Finger02/Steer_Trim": 22
+    }
+   },
+   {
+    "tick": 1008,
+    "kneeSpan": 348.25354359042916,
+    "rightElbow": 163.3434523418052,
+    "nearGrip": 5.475648384364896,
+    "braceClearance": 61.71709999999631,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1020,
+    "kneeSpan": 507.5787882282569,
+    "rightElbow": 115.05372839601112,
+    "nearGrip": 5.475499887268033,
+    "braceClearance": 4.957500000003501,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1032,
+    "kneeSpan": 593.1378806347491,
+    "rightElbow": 95.5675004473491,
+    "nearGrip": 5.475413654552506,
+    "braceClearance": 3.6547371969627642,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1044,
+    "kneeSpan": 417.02599887106163,
+    "rightElbow": 79.72094432774168,
+    "nearGrip": 5.475382916362515,
+    "braceClearance": 3.2946999999989846,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1056,
+    "kneeSpan": 302.5489665055333,
+    "rightElbow": 88.35230746296749,
+    "nearGrip": 5.475401935519411,
+    "braceClearance": 0.9097855575793943,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1068,
+    "kneeSpan": 467.3098616893413,
+    "rightElbow": 115.2937391278483,
+    "nearGrip": 5.475483805055477,
+    "braceClearance": 0.05600000000027805,
+    "crossingPairs": {
+     "R_Finger32/Body_Metal": 23,
+     "R_Finger02/Body_Trim": 8,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1080,
+    "kneeSpan": 601.9139217274081,
+    "rightElbow": 109.7978355187143,
+    "nearGrip": 5.475550953127703,
+    "braceClearance": 0.9035999999997824,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1095,
+    "kneeSpan": 488.86224053666996,
+    "rightElbow": 84.62741361768101,
+    "nearGrip": 5.4756441784003735,
+    "braceClearance": 9.743783875434838,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 35,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1109,
+    "kneeSpan": 293.12724488765747,
+    "rightElbow": 64.60847232202632,
+    "nearGrip": 5.475690586719593,
+    "braceClearance": 10.729087036139184,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1136,
+    "kneeSpan": 457.07387520833635,
+    "rightElbow": 49.07759600047653,
+    "nearGrip": 5.4756292898314705,
+    "braceClearance": 10.969825319029017,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1152,
+    "kneeSpan": 318.05030166136794,
+    "rightElbow": 46.6628457903746,
+    "nearGrip": 5.475585989366324,
+    "braceClearance": 10.951293350588323,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1180,
+    "kneeSpan": 505.23052900188816,
+    "rightElbow": 61.03806515869501,
+    "nearGrip": 5.475527765076576,
+    "braceClearance": 16.999425586083103,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1200,
+    "kneeSpan": 785.4210161269797,
+    "rightElbow": 56.84476765141751,
+    "nearGrip": 5.4755295227168945,
+    "braceClearance": 20.301478720993668,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1210,
+    "kneeSpan": 897.3306181524038,
+    "rightElbow": 57.29744024018048,
+    "nearGrip": 5.475537003099446,
+    "braceClearance": 16.99135272233122,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1248,
+    "kneeSpan": 1008.0053956590802,
+    "rightElbow": 118.14865777123343,
+    "nearGrip": 5.475574640312339,
+    "braceClearance": 37.52692027831266,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 39
+    }
+   }
+  ],
+  "h37": [
+   {
+    "tick": 984,
+    "kneeSpan": 297.3263215900203,
+    "rightElbow": 166.05202205459227,
+    "nearGrip": 336.9504647740601,
+    "braceClearance": 89.16763434993561,
+    "crossingPairs": {}
+   },
+   {
+    "tick": 996,
+    "kneeSpan": 260.82771489810125,
+    "rightElbow": 162.5380642111482,
+    "nearGrip": 24.792052390011744,
+    "braceClearance": 56.73619999999979,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 36,
+     "L_Hand/Steer_Trim": 42,
+     "L_Finger32/Steer_Trim": 54,
+     "L_Finger42/Steer_Trim": 47,
+     "L_Finger02/Steer_Trim": 23
+    }
+   },
+   {
+    "tick": 997,
+    "kneeSpan": 291.86369844937536,
+    "rightElbow": 163.81739345258362,
+    "nearGrip": 21.045594088228405,
+    "braceClearance": 61.90789999999624,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 30,
+     "L_Hand/Steer_Trim": 49,
+     "L_Finger32/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 46,
+     "L_Finger02/Steer_Trim": 22
+    }
+   },
+   {
+    "tick": 1008,
+    "kneeSpan": 348.25354359042916,
+    "rightElbow": 163.3434523418052,
+    "nearGrip": 5.475648384364896,
+    "braceClearance": 61.71709999999631,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1020,
+    "kneeSpan": 507.5787882282569,
+    "rightElbow": 115.05372839601112,
+    "nearGrip": 5.475499887268033,
+    "braceClearance": 4.957500000003501,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1032,
+    "kneeSpan": 593.1378806347491,
+    "rightElbow": 95.5675004473491,
+    "nearGrip": 5.475413654552506,
+    "braceClearance": 3.6547371969627642,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1044,
+    "kneeSpan": 417.02599887106163,
+    "rightElbow": 79.73896986250509,
+    "nearGrip": 5.475382916362515,
+    "braceClearance": 3.313699999998976,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1056,
+    "kneeSpan": 302.5489665055333,
+    "rightElbow": 89.66453657883706,
+    "nearGrip": 5.475401935519411,
+    "braceClearance": 1.0079000000000615,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1068,
+    "kneeSpan": 467.3098616893413,
+    "rightElbow": 120.31339199007715,
+    "nearGrip": 5.475483805055477,
+    "braceClearance": 0.007500000000382201,
+    "crossingPairs": {
+     "R_Finger32/Body_Metal": 13,
+     "R_Finger02/Body_Metal": 30,
+     "R_Finger02/Body_Trim": 35,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1080,
+    "kneeSpan": 601.9139217274081,
+    "rightElbow": 117.08899337930467,
+    "nearGrip": 5.475550953127703,
+    "braceClearance": 0.1006000000003393,
+    "crossingPairs": {
+     "R_Finger02/Body_Metal": 72,
+     "R_Finger02/Body_Paint": 22,
+     "R_Finger02/Body_Trim": 49,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1095,
+    "kneeSpan": 488.86224053666996,
+    "rightElbow": 92.00119618457342,
+    "nearGrip": 5.4756441784003735,
+    "braceClearance": 0.06479999999986497,
+    "crossingPairs": {
+     "R_Finger02/Body_Metal": 33,
+     "R_Hand/Body_Metal": 25,
+     "R_Forearm/Body_Metal": 3,
+     "R_Finger02/Body_Paint": 26,
+     "R_Finger02/Body_Trim": 22,
+     "R_Hand/Body_Trim": 2,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 35,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1109,
+    "kneeSpan": 293.12724488765747,
+    "rightElbow": 69.34785498236549,
+    "nearGrip": 5.475690586719593,
+    "braceClearance": 0.09089074419274379,
+    "crossingPairs": {
+     "R_Forearm/Body_Forged": 5,
+     "R_Finger02/Body_Forged": 3,
+     "R_Hand/Body_Metal": 35,
+     "R_Forearm/Body_Metal": 7,
+     "R_Finger02/Body_Metal": 19,
+     "R_Finger02/Body_Paint": 10,
+     "R_Finger02/Body_Trim": 16,
+     "R_Hand/Body_Trim": 9,
+     "R_Forearm/Body_Trim": 1,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1136,
+    "kneeSpan": 457.07387520833635,
+    "rightElbow": 53.8104149054156,
+    "nearGrip": 5.4756292898314705,
+    "braceClearance": 0.014999999999654179,
+    "crossingPairs": {
+     "R_Forearm/Body_Forged": 3,
+     "R_Finger02/Body_Forged": 5,
+     "R_Hand/Body_Metal": 35,
+     "R_Forearm/Body_Metal": 9,
+     "R_Finger02/Body_Metal": 18,
+     "R_Finger02/Body_Paint": 10,
+     "R_Finger02/Body_Trim": 16,
+     "R_Hand/Body_Trim": 11,
+     "R_Forearm/Body_Trim": 1,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1152,
+    "kneeSpan": 318.05030166136794,
+    "rightElbow": 51.772783464875715,
+    "nearGrip": 5.475585989366324,
+    "braceClearance": 0.04339999999958266,
+    "crossingPairs": {
+     "R_Forearm/Body_Forged": 3,
+     "R_Finger02/Body_Forged": 5,
+     "R_Hand/Body_Metal": 33,
+     "R_Forearm/Body_Metal": 10,
+     "R_Finger02/Body_Metal": 19,
+     "R_Finger02/Body_Paint": 10,
+     "R_Finger02/Body_Trim": 16,
+     "R_Hand/Body_Trim": 11,
+     "R_Forearm/Body_Trim": 1,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1180,
+    "kneeSpan": 505.23052900188816,
+    "rightElbow": 67.97427199891864,
+    "nearGrip": 5.475527765076576,
+    "braceClearance": 1.3751999999997988,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1200,
+    "kneeSpan": 785.4210161269797,
+    "rightElbow": 61.16247167599585,
+    "nearGrip": 5.4755295227168945,
+    "braceClearance": 33.346863602702555,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1210,
+    "kneeSpan": 897.3306181524038,
+    "rightElbow": 60.03890856617741,
+    "nearGrip": 5.475537003099446,
+    "braceClearance": 39.48286660287229,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1248,
+    "kneeSpan": 1008.0053956590802,
+    "rightElbow": 118.2547665825784,
+    "nearGrip": 5.475574640312339,
+    "braceClearance": 38.620002594492846,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 39
+    }
+   }
+  ],
+  "h38": [
+   {
+    "tick": 984,
+    "kneeSpan": 297.3263215900203,
+    "rightElbow": 166.05202205459227,
+    "nearGrip": 336.9504647740601,
+    "braceClearance": 89.16763434993561,
+    "crossingPairs": {}
+   },
+   {
+    "tick": 996,
+    "kneeSpan": 260.82771489810125,
+    "rightElbow": 162.5380642111482,
+    "nearGrip": 24.792052390011744,
+    "braceClearance": 56.73619999999979,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 36,
+     "L_Hand/Steer_Trim": 42,
+     "L_Finger32/Steer_Trim": 54,
+     "L_Finger42/Steer_Trim": 47,
+     "L_Finger02/Steer_Trim": 23
+    }
+   },
+   {
+    "tick": 997,
+    "kneeSpan": 291.86369844937536,
+    "rightElbow": 163.81739345258362,
+    "nearGrip": 21.045594088228405,
+    "braceClearance": 61.90789999999624,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 30,
+     "L_Hand/Steer_Trim": 49,
+     "L_Finger32/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 46,
+     "L_Finger02/Steer_Trim": 22
+    }
+   },
+   {
+    "tick": 1008,
+    "kneeSpan": 348.25354359042916,
+    "rightElbow": 163.3434523418052,
+    "nearGrip": 5.475648384364896,
+    "braceClearance": 61.71709999999631,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1020,
+    "kneeSpan": 507.5787882282569,
+    "rightElbow": 115.05372839601112,
+    "nearGrip": 5.475499887268033,
+    "braceClearance": 4.957500000003501,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1032,
+    "kneeSpan": 593.1378806347491,
+    "rightElbow": 95.5675004473491,
+    "nearGrip": 5.475413654552506,
+    "braceClearance": 3.6547371969627642,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1044,
+    "kneeSpan": 417.02599887106163,
+    "rightElbow": 79.71731295489832,
+    "nearGrip": 5.475382916362515,
+    "braceClearance": 3.313699999998976,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1056,
+    "kneeSpan": 302.5489665055333,
+    "rightElbow": 88.1347146850245,
+    "nearGrip": 5.475401935519411,
+    "braceClearance": 2.0210720377884757,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1068,
+    "kneeSpan": 467.3098616893413,
+    "rightElbow": 114.57752815311318,
+    "nearGrip": 5.475483805055477,
+    "braceClearance": 0.028899999999776327,
+    "crossingPairs": {
+     "R_Finger32/Body_Metal": 13,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1080,
+    "kneeSpan": 601.9139217274081,
+    "rightElbow": 108.33698148202356,
+    "nearGrip": 5.475550953127703,
+    "braceClearance": 0.11170000000038094,
+    "crossingPairs": {
+     "R_Finger42/Body_Metal": 11,
+     "R_Hand/Body_Metal": 5,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1095,
+    "kneeSpan": 488.86224053666996,
+    "rightElbow": 82.97713302920414,
+    "nearGrip": 5.4756441784003735,
+    "braceClearance": 1.9924066019291884,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 35,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1109,
+    "kneeSpan": 293.12724488765747,
+    "rightElbow": 63.565776606039826,
+    "nearGrip": 5.475690586719593,
+    "braceClearance": 0.5268999999996637,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1136,
+    "kneeSpan": 457.07387520833635,
+    "rightElbow": 48.27473435118127,
+    "nearGrip": 5.4756292898314705,
+    "braceClearance": 0.9383999999996728,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1152,
+    "kneeSpan": 318.05030166136794,
+    "rightElbow": 46.24353143414692,
+    "nearGrip": 5.475585989366324,
+    "braceClearance": 0.9472999999997622,
+    "crossingPairs": {
+     "R_Hand/Body_Trim": 4,
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1180,
+    "kneeSpan": 505.23052900188816,
+    "rightElbow": 61.49831543004922,
+    "nearGrip": 5.475527765076576,
+    "braceClearance": 6.781696813160417,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1200,
+    "kneeSpan": 785.4210161269797,
+    "rightElbow": 57.03983791328496,
+    "nearGrip": 5.4755295227168945,
+    "braceClearance": 23.485190007491248,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1210,
+    "kneeSpan": 897.3306181524038,
+    "rightElbow": 57.423562954266785,
+    "nearGrip": 5.475537003099446,
+    "braceClearance": 13.872686146167295,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1248,
+    "kneeSpan": 1008.0053956590802,
+    "rightElbow": 118.20956655764223,
+    "nearGrip": 5.475574640312339,
+    "braceClearance": 37.40043420544204,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 39
+    }
+   }
+  ],
+  "h39": [
+   {
+    "tick": 984,
+    "kneeSpan": 297.3263215900203,
+    "rightElbow": 166.05202205459227,
+    "nearGrip": 336.9504647740601,
+    "braceClearance": 89.16763434993561,
+    "crossingPairs": {}
+   },
+   {
+    "tick": 996,
+    "kneeSpan": 260.82771489810125,
+    "rightElbow": 162.5380642111482,
+    "nearGrip": 24.792052390011744,
+    "braceClearance": 56.73619999999979,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 36,
+     "L_Hand/Steer_Trim": 42,
+     "L_Finger32/Steer_Trim": 54,
+     "L_Finger42/Steer_Trim": 47,
+     "L_Finger02/Steer_Trim": 23
+    }
+   },
+   {
+    "tick": 997,
+    "kneeSpan": 291.86369844937536,
+    "rightElbow": 163.81739345258362,
+    "nearGrip": 21.045594088228405,
+    "braceClearance": 61.90789999999624,
+    "crossingPairs": {
+     "L_Finger12/Steer_Metal": 30,
+     "L_Hand/Steer_Trim": 49,
+     "L_Finger32/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 46,
+     "L_Finger02/Steer_Trim": 22
+    }
+   },
+   {
+    "tick": 1008,
+    "kneeSpan": 348.25354359042916,
+    "rightElbow": 163.3434523418052,
+    "nearGrip": 5.475648384364896,
+    "braceClearance": 61.71709999999631,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1020,
+    "kneeSpan": 507.5787882282569,
+    "rightElbow": 115.05372839601112,
+    "nearGrip": 5.475499887268033,
+    "braceClearance": 4.957500000003501,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1032,
+    "kneeSpan": 593.1378806347491,
+    "rightElbow": 95.5675004473491,
+    "nearGrip": 5.475413654552506,
+    "braceClearance": 3.6547371969627642,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1044,
+    "kneeSpan": 417.02599887106163,
+    "rightElbow": 79.70864994584606,
+    "nearGrip": 5.475382916362515,
+    "braceClearance": 3.3690999999991256,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1056,
+    "kneeSpan": 302.5489665055333,
+    "rightElbow": 87.93225935211518,
+    "nearGrip": 5.475401935519411,
+    "braceClearance": 4.703751829466553,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1068,
+    "kneeSpan": 467.3098616893413,
+    "rightElbow": 114.96754349954621,
+    "nearGrip": 5.475483805055477,
+    "braceClearance": 6.6270429577009935,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1080,
+    "kneeSpan": 601.9139217274081,
+    "rightElbow": 109.31366472020756,
+    "nearGrip": 5.475550953127703,
+    "braceClearance": 6.675298264480353,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1095,
+    "kneeSpan": 488.86224053666996,
+    "rightElbow": 82.89191334772605,
+    "nearGrip": 5.4756441784003735,
+    "braceClearance": 7.339206626193987,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 35,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 31
+    }
+   },
+   {
+    "tick": 1109,
+    "kneeSpan": 293.12724488765747,
+    "rightElbow": 63.26090204366506,
+    "nearGrip": 5.475690586719593,
+    "braceClearance": 4.540099999999825,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 37,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1136,
+    "kneeSpan": 457.07387520833635,
+    "rightElbow": 47.93184537727925,
+    "nearGrip": 5.4756292898314705,
+    "braceClearance": 4.946599999999801,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1152,
+    "kneeSpan": 318.05030166136794,
+    "rightElbow": 45.789678169216124,
+    "nearGrip": 5.475585989366324,
+    "braceClearance": 4.95689999999982,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1180,
+    "kneeSpan": 505.23052900188816,
+    "rightElbow": 60.82078235946047,
+    "nearGrip": 5.475527765076576,
+    "braceClearance": 9.877448315216972,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1200,
+    "kneeSpan": 785.4210161269797,
+    "rightElbow": 56.564947868115546,
+    "nearGrip": 5.4755295227168945,
+    "braceClearance": 23.80264383418104,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1210,
+    "kneeSpan": 897.3306181524038,
+    "rightElbow": 57.0591679644626,
+    "nearGrip": 5.475537003099446,
+    "braceClearance": 15.01300320634039,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 32,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 33
+    }
+   },
+   {
+    "tick": 1248,
+    "kneeSpan": 1008.0053956590802,
+    "rightElbow": 118.16888668730898,
+    "nearGrip": 5.475574640312339,
+    "braceClearance": 37.39414718306128,
+    "crossingPairs": {
+     "L_Finger32/Steer_Trim": 61,
+     "L_Hand/Steer_Trim": 44,
+     "L_Finger42/Steer_Trim": 43,
+     "L_Finger02/Steer_Trim": 39
+    }
+   }
+  ]
+ },
+ "comparisons": {
+  "before": {
+   "impact-left": {
+    "Gripping": {
+     "minElbow": 177.75899212767618,
+     "under30": 0,
+     "maxKneeSpan": 227.6488287286672,
+     "maxStep": 0.10285091788864843,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 973
+    },
+    "Lifting": {
+     "minElbow": 87.24401822894033,
+     "under30": 0,
+     "maxKneeSpan": 603.1677910396028,
+     "maxStep": 0.3999037499218333,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 1013
+    },
+    "Stabilizing": {
+     "minElbow": 109.62376061893974,
+     "under30": 0,
+     "maxKneeSpan": 611.4312000196015,
+     "maxStep": 0.06093699839055084,
+     "bone": "Bip001_R_UpperArm_027",
+     "tick": 1090
+    },
+    "Mounting": {
+     "minElbow": 66.25941185392387,
+     "under30": 0,
+     "maxKneeSpan": 1015.4153600729215,
+     "maxStep": 0.3148662477340166,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 1109
+    }
+   },
+   "impact-right": {
+    "Gripping": {
+     "minElbow": 177.75899587591223,
+     "under30": 0,
+     "maxKneeSpan": 228.63630509424635,
+     "maxStep": 0.10183583686483137,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 973
+    },
+    "Lifting": {
+     "minElbow": 87.2434818605904,
+     "under30": 0,
+     "maxKneeSpan": 603.1677486621917,
+     "maxStep": 0.3999241875560392,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 1013
+    },
+    "Stabilizing": {
+     "minElbow": 109.62388323010677,
+     "under30": 0,
+     "maxKneeSpan": 611.4311641171017,
+     "maxStep": 0.06093654927776192,
+     "bone": "Bip001_L_UpperArm_00",
+     "tick": 1090
+    },
+    "Mounting": {
+     "minElbow": 66.25951151469894,
+     "under30": 0,
+     "maxKneeSpan": 1015.4156655710125,
+     "maxStep": 0.31486734790387744,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 1109
+    }
+   },
+   "wall-left": {
+    "Gripping": {
+     "minElbow": 177.75899568822103,
+     "under30": 0,
+     "maxKneeSpan": 220.77137565521986,
+     "maxStep": 0.10991740596631353,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 468
+    },
+    "Lifting": {
+     "minElbow": 88.34131999822432,
+     "under30": 0,
+     "maxKneeSpan": 603.1677486621876,
+     "maxStep": 0.45621781085124946,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 508
+    },
+    "Stabilizing": {
+     "minElbow": 109.62388323010433,
+     "under30": 0,
+     "maxKneeSpan": 611.4311641171054,
+     "maxStep": 0.06093654927778378,
+     "bone": "Bip001_L_UpperArm_00",
+     "tick": 585
+    },
+    "Mounting": {
+     "minElbow": 66.2595115147008,
+     "under30": 0,
+     "maxKneeSpan": 1015.4156655710162,
+     "maxStep": 0.31486734790389725,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 604
+    }
+   },
+   "wall-right": {
+    "Gripping": {
+     "minElbow": 177.75899335992526,
+     "under30": 0,
+     "maxKneeSpan": 220.70081345058475,
+     "maxStep": 0.109990009554126,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 468
+    },
+    "Lifting": {
+     "minElbow": 88.34108070207417,
+     "under30": 0,
+     "maxKneeSpan": 603.1677910396027,
+     "maxStep": 0.45617572766096315,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 508
+    },
+    "Stabilizing": {
+     "minElbow": 109.6237606189416,
+     "under30": 0,
+     "maxKneeSpan": 611.4312000196037,
+     "maxStep": 0.06093699839055084,
+     "bone": "Bip001_R_UpperArm_027",
+     "tick": 585
+    },
+    "Mounting": {
+     "minElbow": 66.25941185392412,
+     "under30": 0,
+     "maxKneeSpan": 1015.4153600729217,
+     "maxStep": 0.31486624773401095,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 604
+    }
+   },
+   "rear": {
+    "Gripping": {
+     "minElbow": 177.75899572964275,
+     "under30": 0,
+     "maxKneeSpan": 224.09316765203488,
+     "maxStep": 0.1065047400421564,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 511
+    },
+    "Lifting": {
+     "minElbow": 88.05461991760377,
+     "under30": 0,
+     "maxKneeSpan": 603.1677486621875,
+     "maxStep": 0.4172143379035012,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 551
+    },
+    "Stabilizing": {
+     "minElbow": 109.62388323010815,
+     "under30": 0,
+     "maxKneeSpan": 611.4311641171016,
+     "maxStep": 0.06093654927773276,
+     "bone": "Bip001_L_UpperArm_00",
+     "tick": 628
+    },
+    "Mounting": {
+     "minElbow": 66.25951151470011,
+     "under30": 0,
+     "maxKneeSpan": 1015.4156655710149,
+     "maxStep": 0.31486734790388876,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 647
+    }
+   },
+   "lateral": {
+    "Gripping": {
+     "minElbow": 177.7589928487646,
+     "under30": 0,
+     "maxKneeSpan": 229.21234540733727,
+     "maxStep": 0.10124383631228843,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 542
+    },
+    "Lifting": {
+     "minElbow": 87.42323188800283,
+     "under30": 0,
+     "maxKneeSpan": 603.1677910396044,
+     "maxStep": 0.4129959578291925,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 582
+    },
+    "Stabilizing": {
+     "minElbow": 109.62376061894027,
+     "under30": 0,
+     "maxKneeSpan": 611.4312000196019,
+     "maxStep": 0.06093699839055084,
+     "bone": "Bip001_R_UpperArm_027",
+     "tick": 659
+    },
+    "Mounting": {
+     "minElbow": 66.2594118539239,
+     "under30": 0,
+     "maxKneeSpan": 1015.4153600729214,
+     "maxStep": 0.31486624773402794,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 678
+    }
+   }
+  },
+  "h32": {
+   "impact-left": {
+    "Gripping": {
+     "minElbow": 119.02881880394213,
+     "under30": 0,
+     "maxKneeSpan": 461.17196365095924,
+     "maxStep": 0.3245670723622284,
+     "bone": "Bip001_Spine1_04",
+     "tick": 984
+    },
+    "Lifting": {
+     "minElbow": 73.13784683796415,
+     "under30": 0,
+     "maxKneeSpan": 833.4195914960272,
+     "maxStep": 0.13004698625929667,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 997
+    },
+    "Stabilizing": {
+     "minElbow": 20.97190283502332,
+     "under30": 8,
+     "maxKneeSpan": 603.7404848604469,
+     "maxStep": 0.07085664621303692,
+     "bone": "Bip001_R_Hand_029",
+     "tick": 1100
+    },
+    "Mounting": {
+     "minElbow": 14.383540378334303,
+     "under30": 55,
+     "maxKneeSpan": 1040.8073930325004,
+     "maxStep": 0.13118447652656792,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 1210
+    }
+   },
+   "impact-right": {
+    "Gripping": {
+     "minElbow": 118.91188242847105,
+     "under30": 0,
+     "maxKneeSpan": 462.83479772822295,
+     "maxStep": 0.3246051274480316,
+     "bone": "Bip001_Spine1_04",
+     "tick": 984
+    },
+    "Lifting": {
+     "minElbow": 73.13769550167348,
+     "under30": 0,
+     "maxKneeSpan": 833.4193453162809,
+     "maxStep": 0.1281728148725869,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 997
+    },
+    "Stabilizing": {
+     "minElbow": 20.971865374683695,
+     "under30": 8,
+     "maxKneeSpan": 603.7404803633431,
+     "maxStep": 0.07085682252579216,
+     "bone": "Bip001_L_Hand_010",
+     "tick": 1100
+    },
+    "Mounting": {
+     "minElbow": 14.383734287639237,
+     "under30": 55,
+     "maxKneeSpan": 1040.8076859367359,
+     "maxStep": 0.13118483943741396,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 1210
+    }
+   },
+   "wall-left": {
+    "Gripping": {
+     "minElbow": 123.51102897591856,
+     "under30": 0,
+     "maxKneeSpan": 449.3918938427371,
+     "maxStep": 0.3251427989227363,
+     "bone": "Bip001_Spine1_04",
+     "tick": 479
+    },
+    "Lifting": {
+     "minElbow": 72.04306859680047,
+     "under30": 0,
+     "maxKneeSpan": 833.4193453162795,
+     "maxStep": 0.14354853554628103,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 492
+    },
+    "Stabilizing": {
+     "minElbow": 20.97186537468309,
+     "under30": 8,
+     "maxKneeSpan": 603.7404803633381,
+     "maxStep": 0.07085682252584857,
+     "bone": "Bip001_L_Hand_010",
+     "tick": 595
+    },
+    "Mounting": {
+     "minElbow": 14.383734287639289,
+     "under30": 55,
+     "maxKneeSpan": 1040.8076859367327,
+     "maxStep": 0.13118483943741396,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 705
+    }
+   },
+   "wall-right": {
+    "Gripping": {
+     "minElbow": 123.52006872071806,
+     "under30": 0,
+     "maxKneeSpan": 449.2752762865837,
+     "maxStep": 0.32514730863053953,
+     "bone": "Bip001_Spine1_04",
+     "tick": 479
+    },
+    "Lifting": {
+     "minElbow": 72.04273290960798,
+     "under30": 0,
+     "maxKneeSpan": 833.4195914960229,
+     "maxStep": 0.1436879735665087,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 492
+    },
+    "Stabilizing": {
+     "minElbow": 20.971902835024707,
+     "under30": 8,
+     "maxKneeSpan": 603.7404848604499,
+     "maxStep": 0.07085664621308706,
+     "bone": "Bip001_R_Hand_029",
+     "tick": 595
+    },
+    "Mounting": {
+     "minElbow": 14.383540378334354,
+     "under30": 55,
+     "maxKneeSpan": 1040.8073930325004,
+     "maxStep": 0.13118447652656792,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 705
+    }
+   },
+   "rear": {
+    "Gripping": {
+     "minElbow": 122.52092498564056,
+     "under30": 0,
+     "maxKneeSpan": 455.1133915597285,
+     "maxStep": 0.3251239709805314,
+     "bone": "Bip001_Spine1_04",
+     "tick": 522
+    },
+    "Lifting": {
+     "minElbow": 72.14408695967275,
+     "under30": 0,
+     "maxKneeSpan": 833.4193453162789,
+     "maxStep": 0.1369331113804066,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 535
+    },
+    "Stabilizing": {
+     "minElbow": 20.971865374684,
+     "under30": 8,
+     "maxKneeSpan": 603.7404803633412,
+     "maxStep": 0.07085682252575454,
+     "bone": "Bip001_L_Hand_010",
+     "tick": 638
+    },
+    "Mounting": {
+     "minElbow": 14.383734287638726,
+     "under30": 55,
+     "maxKneeSpan": 1040.807685936734,
+     "maxStep": 0.13118483943741396,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 748
+    }
+   },
+   "lateral": {
+    "Gripping": {
+     "minElbow": 120.55426374912732,
+     "under30": 0,
+     "maxKneeSpan": 463.81077653778163,
+     "maxStep": 0.3250824408588183,
+     "bone": "Bip001_Spine1_04",
+     "tick": 553
+    },
+    "Lifting": {
+     "minElbow": 72.46003281543616,
+     "under30": 0,
+     "maxKneeSpan": 833.4195914960266,
+     "maxStep": 0.12708221960752655,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 566
+    },
+    "Stabilizing": {
+     "minElbow": 20.971902835023624,
+     "under30": 8,
+     "maxKneeSpan": 603.7404848604499,
+     "maxStep": 0.07085664621305572,
+     "bone": "Bip001_R_Hand_029",
+     "tick": 669
+    },
+    "Mounting": {
+     "minElbow": 14.383540378334866,
+     "under30": 55,
+     "maxKneeSpan": 1040.8073930325004,
+     "maxStep": 0.13118447652656792,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 779
+    }
+   }
+  },
+  "h39": {
+   "impact-left": {
+    "Gripping": {
+     "minElbow": 119.02881880394213,
+     "under30": 0,
+     "maxKneeSpan": 297.57281577943354,
+     "maxStep": 0.7330381428070658,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 993
+    },
+    "Lifting": {
+     "minElbow": 73.79253091333153,
+     "under30": 0,
+     "maxKneeSpan": 601.1475073642459,
+     "maxStep": 0.13004698625929667,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 997
+    },
+    "Stabilizing": {
+     "minElbow": 63.281859627685435,
+     "under30": 0,
+     "maxKneeSpan": 603.7404848604469,
+     "maxStep": 0.06771456661399242,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 1083
+    },
+    "Mounting": {
+     "minElbow": 44.94407774629788,
+     "under30": 0,
+     "maxKneeSpan": 1040.8073930325004,
+     "maxStep": 0.13118447652656792,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 1210
+    }
+   },
+   "impact-right": {
+    "Gripping": {
+     "minElbow": 118.91188242847105,
+     "under30": 0,
+     "maxKneeSpan": 294.4811481377361,
+     "maxStep": 0.7478307825455588,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 993
+    },
+    "Lifting": {
+     "minElbow": 73.7923693989966,
+     "under30": 0,
+     "maxKneeSpan": 601.1471069287493,
+     "maxStep": 0.1281728148725869,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 997
+    },
+    "Stabilizing": {
+     "minElbow": 63.28160553309087,
+     "under30": 0,
+     "maxKneeSpan": 603.7404803633431,
+     "maxStep": 0.06821570499034706,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 1083
+    },
+    "Mounting": {
+     "minElbow": 44.94387907483746,
+     "under30": 0,
+     "maxKneeSpan": 1040.8076859367359,
+     "maxStep": 0.13118483943741396,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 1210
+    }
+   },
+   "wall-left": {
+    "Gripping": {
+     "minElbow": 123.51102897591856,
+     "under30": 0,
+     "maxKneeSpan": 319.40872827634774,
+     "maxStep": 0.6138161203566166,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 488
+    },
+    "Lifting": {
+     "minElbow": 72.59556983198368,
+     "under30": 0,
+     "maxKneeSpan": 601.1471069287483,
+     "maxStep": 0.14354853554628103,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 492
+    },
+    "Stabilizing": {
+     "minElbow": 63.28160553309187,
+     "under30": 0,
+     "maxKneeSpan": 603.7404803633381,
+     "maxStep": 0.06821570499035357,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 578
+    },
+    "Mounting": {
+     "minElbow": 44.94387907483861,
+     "under30": 0,
+     "maxKneeSpan": 1040.8076859367327,
+     "maxStep": 0.13118483943741396,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 705
+    }
+   },
+   "wall-right": {
+    "Gripping": {
+     "minElbow": 123.52006872071806,
+     "under30": 0,
+     "maxKneeSpan": 319.63481401057993,
+     "maxStep": 0.6124879732783849,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 488
+    },
+    "Lifting": {
+     "minElbow": 72.59519849479463,
+     "under30": 0,
+     "maxKneeSpan": 601.1475073642475,
+     "maxStep": 0.1436879735665087,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 492
+    },
+    "Stabilizing": {
+     "minElbow": 63.2818596276882,
+     "under30": 0,
+     "maxKneeSpan": 603.7404848604499,
+     "maxStep": 0.06771456661399242,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 578
+    },
+    "Mounting": {
+     "minElbow": 44.94407774629823,
+     "under30": 0,
+     "maxKneeSpan": 1040.8073930325004,
+     "maxStep": 0.13118447652656792,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 705
+    }
+   },
+   "rear": {
+    "Gripping": {
+     "minElbow": 122.52092498564056,
+     "under30": 0,
+     "maxKneeSpan": 308.77245736269964,
+     "maxStep": 0.6752192402833099,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 531
+    },
+    "Lifting": {
+     "minElbow": 72.71239815113948,
+     "under30": 0,
+     "maxKneeSpan": 601.1471069287502,
+     "maxStep": 0.1369331113804066,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 535
+    },
+    "Stabilizing": {
+     "minElbow": 63.28160553309222,
+     "under30": 0,
+     "maxKneeSpan": 603.7404803633412,
+     "maxStep": 0.06821570499030147,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 621
+    },
+    "Mounting": {
+     "minElbow": 44.94387907483677,
+     "under30": 0,
+     "maxKneeSpan": 1040.807685936734,
+     "maxStep": 0.13118483943741396,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 748
+    }
+   },
+   "lateral": {
+    "Gripping": {
+     "minElbow": 120.55426374912732,
+     "under30": 0,
+     "maxKneeSpan": 292.67850106481126,
+     "maxStep": 0.7563350966717738,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 562
+    },
+    "Lifting": {
+     "minElbow": 73.07889880743129,
+     "under30": 0,
+     "maxKneeSpan": 601.1475073642517,
+     "maxStep": 0.12708221960752655,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 566
+    },
+    "Stabilizing": {
+     "minElbow": 63.281859627686146,
+     "under30": 0,
+     "maxKneeSpan": 603.7404848604499,
+     "maxStep": 0.06771456661397929,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 652
+    },
+    "Mounting": {
+     "minElbow": 44.94407774629784,
+     "under30": 0,
+     "maxKneeSpan": 1040.8073930325004,
+     "maxStep": 0.13118447652656792,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 779
+    }
+   }
+  },
+  "h40": {
+   "impact-left": {
+    "Gripping": {
+     "minElbow": 119.02881880394213,
+     "under30": 0,
+     "maxKneeSpan": 461.17196365095924,
+     "maxStep": 0.3245670723622284,
+     "bone": "Bip001_Spine1_04",
+     "tick": 984
+    },
+    "Lifting": {
+     "minElbow": 73.79253091333153,
+     "under30": 0,
+     "maxKneeSpan": 601.1475073642459,
+     "maxStep": 0.13004698625929667,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 997
+    },
+    "Stabilizing": {
+     "minElbow": 63.281859627685435,
+     "under30": 0,
+     "maxKneeSpan": 603.7404848604469,
+     "maxStep": 0.06771456661399242,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 1083
+    },
+    "Mounting": {
+     "minElbow": 44.94407774629788,
+     "under30": 0,
+     "maxKneeSpan": 1040.8073930325004,
+     "maxStep": 0.13118447652656792,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 1210
+    }
+   },
+   "impact-right": {
+    "Gripping": {
+     "minElbow": 118.91188242847105,
+     "under30": 0,
+     "maxKneeSpan": 462.83479772822295,
+     "maxStep": 0.3246051274480316,
+     "bone": "Bip001_Spine1_04",
+     "tick": 984
+    },
+    "Lifting": {
+     "minElbow": 73.7923693989966,
+     "under30": 0,
+     "maxKneeSpan": 601.1471069287493,
+     "maxStep": 0.1281728148725869,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 997
+    },
+    "Stabilizing": {
+     "minElbow": 63.28160553309087,
+     "under30": 0,
+     "maxKneeSpan": 603.7404803633431,
+     "maxStep": 0.06821570499034706,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 1083
+    },
+    "Mounting": {
+     "minElbow": 44.94387907483746,
+     "under30": 0,
+     "maxKneeSpan": 1040.8076859367359,
+     "maxStep": 0.13118483943741396,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 1210
+    }
+   },
+   "wall-left": {
+    "Gripping": {
+     "minElbow": 123.51102897591856,
+     "under30": 0,
+     "maxKneeSpan": 449.3918938427371,
+     "maxStep": 0.3251427989227363,
+     "bone": "Bip001_Spine1_04",
+     "tick": 479
+    },
+    "Lifting": {
+     "minElbow": 72.59556983198368,
+     "under30": 0,
+     "maxKneeSpan": 601.1471069287483,
+     "maxStep": 0.14354853554628103,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 492
+    },
+    "Stabilizing": {
+     "minElbow": 63.28160553309187,
+     "under30": 0,
+     "maxKneeSpan": 603.7404803633381,
+     "maxStep": 0.06821570499035357,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 578
+    },
+    "Mounting": {
+     "minElbow": 44.94387907483861,
+     "under30": 0,
+     "maxKneeSpan": 1040.8076859367327,
+     "maxStep": 0.13118483943741396,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 705
+    }
+   },
+   "wall-right": {
+    "Gripping": {
+     "minElbow": 123.52006872071806,
+     "under30": 0,
+     "maxKneeSpan": 449.2752762865837,
+     "maxStep": 0.32514730863053953,
+     "bone": "Bip001_Spine1_04",
+     "tick": 479
+    },
+    "Lifting": {
+     "minElbow": 72.59519849479463,
+     "under30": 0,
+     "maxKneeSpan": 601.1475073642475,
+     "maxStep": 0.1436879735665087,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 492
+    },
+    "Stabilizing": {
+     "minElbow": 63.2818596276882,
+     "under30": 0,
+     "maxKneeSpan": 603.7404848604499,
+     "maxStep": 0.06771456661399242,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 578
+    },
+    "Mounting": {
+     "minElbow": 44.94407774629823,
+     "under30": 0,
+     "maxKneeSpan": 1040.8073930325004,
+     "maxStep": 0.13118447652656792,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 705
+    }
+   },
+   "rear": {
+    "Gripping": {
+     "minElbow": 122.52092498564056,
+     "under30": 0,
+     "maxKneeSpan": 455.1133915597285,
+     "maxStep": 0.3251239709805314,
+     "bone": "Bip001_Spine1_04",
+     "tick": 522
+    },
+    "Lifting": {
+     "minElbow": 72.71239815113948,
+     "under30": 0,
+     "maxKneeSpan": 601.1471069287502,
+     "maxStep": 0.1369331113804066,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 535
+    },
+    "Stabilizing": {
+     "minElbow": 63.28160553309222,
+     "under30": 0,
+     "maxKneeSpan": 603.7404803633412,
+     "maxStep": 0.06821570499030147,
+     "bone": "Bip001_R_Forearm_028",
+     "tick": 621
+    },
+    "Mounting": {
+     "minElbow": 44.94387907483677,
+     "under30": 0,
+     "maxKneeSpan": 1040.807685936734,
+     "maxStep": 0.13118483943741396,
+     "bone": "Bip001_L_Calf_050",
+     "tick": 748
+    }
+   },
+   "lateral": {
+    "Gripping": {
+     "minElbow": 120.55426374912732,
+     "under30": 0,
+     "maxKneeSpan": 463.81077653778163,
+     "maxStep": 0.3250824408588183,
+     "bone": "Bip001_Spine1_04",
+     "tick": 553
+    },
+    "Lifting": {
+     "minElbow": 73.07889880743129,
+     "under30": 0,
+     "maxKneeSpan": 601.1475073642517,
+     "maxStep": 0.12708221960752655,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 566
+    },
+    "Stabilizing": {
+     "minElbow": 63.281859627686146,
+     "under30": 0,
+     "maxKneeSpan": 603.7404848604499,
+     "maxStep": 0.06771456661397929,
+     "bone": "Bip001_L_Forearm_09",
+     "tick": 652
+    },
+    "Mounting": {
+     "minElbow": 44.94407774629784,
+     "under30": 0,
+     "maxKneeSpan": 1040.8073930325004,
+     "maxStep": 0.13118447652656792,
+     "bone": "Bip001_R_Calf_046",
+     "tick": 779
+    }
+   }
+  }
+ },
+ "contact": {
+  "drive": {
+   "n": 480,
+   "peak": 0,
+   "p95": {
+    "left": 5.51080408052205,
+    "right": 6.495373951573773
+   },
+   "maxStep": 0.04197279093788956
+  },
+  "sharp": {
+   "n": 312,
+   "peak": 0,
+   "p95": {
+    "left": 5.55151481562808,
+    "right": 6.495351586678645
+   },
+   "maxStep": 0.05053930620115239
+  },
+  "shift": {
+   "n": 360,
+   "peak": 0,
+   "p95": {
+    "left": 5.563227255887474,
+    "right": 6.495362762629568
+   },
+   "maxStep": 0.027366700788786724
+  },
+  "impact-left": {
+   "n": 1406,
+   "peak": 5.118425709861828,
+   "p95": {
+    "left": 5.47563861685263,
+    "right": 6.495357658282598,
+    "Lifting": 5.475733965373556,
+    "Stabilizing": 5.475690070673817,
+    "Mounting": 5.47567320682782
+   },
+   "maxStep": 0.43990915921626716
+  },
+  "impact-right": {
+   "n": 1406,
+   "peak": 6.362204468003854,
+   "p95": {
+    "left": 5.47564104252444,
+    "right": 6.495358020636941,
+    "Lifting": 3.8599139355507783,
+    "Stabilizing": 3.8598282117730527,
+    "Mounting": 3.8598251500484344
+   },
+   "maxStep": 0.43990915921626716
+  },
+  "wall-right": {
+   "n": 901,
+   "peak": 5.113639508469871,
+   "p95": {
+    "left": 5.475641172801235,
+    "right": 6.495357347348858,
+    "Lifting": 5.475762617925381,
+    "Stabilizing": 5.475690070674797,
+    "Mounting": 5.475673206841375
+   },
+   "maxStep": 0.4705209478262438
+  },
+  "wall-left": {
+   "n": 901,
+   "peak": 6.346714158390429,
+   "p95": {
+    "left": 5.475639558509133,
+    "right": 6.495358017128133,
+    "Lifting": 3.8598797870819967,
+    "Stabilizing": 3.8598282117763056,
+    "Mounting": 3.859825150064363
+   },
+   "maxStep": 0.4705209478262438
+  },
+  "rear": {
+   "n": 1405,
+   "peak": 6.307559050031145,
+   "p95": {
+    "left": 5.475641750895069,
+    "right": 6.4953692883643095,
+    "Lifting": 3.859883207195826,
+    "Stabilizing": 3.8598282117620184,
+    "Mounting": 3.859825150042935
+   },
+   "maxStep": 0.4886529917849897
+  },
+  "lateral": {
+   "n": 975,
+   "peak": 5.106932265320226,
+   "p95": {
+    "left": 5.475639674037272,
+    "right": 6.495358023565991,
+    "Lifting": 5.4757513708798164,
+    "Stabilizing": 5.475690070668968,
+    "Mounting": 5.475673206826962
+   },
+   "maxStep": 0.4476509778910577
+  },
+  "boost-on": {
+   "n": 140,
+   "peak": 0,
+   "p95": {
+    "left": 5.524694503307448,
+    "right": 6.495359775277602
+   },
+   "maxStep": 0.027321259488902346
+  },
+  "boost-off": {
+   "n": 140,
+   "peak": 0,
+   "p95": {
+    "left": 5.475633992597754,
+    "right": 6.4953606332023055
+   },
+   "maxStep": 0.004636786652546384
+  },
+  "boost-slow": {
+   "n": 24,
+   "peak": 0,
+   "p95": {
+    "left": 5.475641121058872,
+    "right": 6.495357912729559
+   },
+   "maxStep": 0.0012922027415131696
+  },
+  "boost-brake": {
+   "n": 24,
+   "peak": 0,
+   "p95": {
+    "left": 5.47564021062258,
+    "right": 6.053434434705906
+   },
+   "maxStep": 0.020004390275706493
+  },
+  "boost-cool": {
+   "n": 24,
+   "peak": 0,
+   "p95": {
+    "left": 5.475637590397845,
+    "right": 6.495357635532019
+   },
+   "maxStep": 0.005301282758820268
+  },
+  "boost-empty": {
+   "n": 24,
+   "peak": 0,
+   "p95": {
+    "left": 5.475636577223286,
+    "right": 6.495357527056981
+   },
+   "maxStep": 0.005122627516880067
+  },
+  "boost-drain": {
+   "n": 24,
+   "peak": 0,
+   "p95": {
+    "left": 5.47563606360449,
+    "right": 6.495357488237538
+   },
+   "maxStep": 0.005370306918008807
+  },
+  "boost-cap": {
+   "n": 24,
+   "peak": 0,
+   "p95": {
+    "left": 5.581487324781663,
+    "right": 6.053434144587128
+   },
+   "maxStep": 0.028014583285448397
+  }
+ },
+ "summary": {
+  "name": "h40",
+  "ticks": 8570,
+  "depth": [
+   0,
+   3.3133,
+   6.3622
+  ],
+  "over": 0,
+  "missing": 0,
+  "maxStep": [
+   0.0002,
+   0.2055,
+   0.4887
+  ],
+  "drift": [
+   0,
+   2.1543,
+   5.5244
+  ],
+  "hip": [
+   110.108,
+   114.6498,
+   115.5543
+  ],
+  "spine": [
+   35.9301,
+   42.1117,
+   42.5311
+  ],
+  "angles": [
+   {
+    "name": "Bip001_L_Finger0_011",
+    "min": 0.05913232405751285,
+    "max": 0.5359629851062172
+   },
+   {
+    "name": "Bip001_L_Finger01_012",
+    "min": 0.03463216665280948,
+    "max": 0.3145720690143942
+   },
+   {
+    "name": "Bip001_L_Finger02_013",
+    "min": 0.021667416378215298,
+    "max": 0.19693324924654498
+   },
+   {
+    "name": "Bip001_L_Finger4_014",
+    "min": 0.036299911661924894,
+    "max": 0.32999991166196735
+   },
+   {
+    "name": "Bip001_L_Finger41_015",
+    "min": 0.03850000197856921,
+    "max": 0.3500000019785995
+   },
+   {
+    "name": "Bip001_L_Finger42_016",
+    "min": 0.018699996950403735,
+    "max": 0.16999999695047366
+   },
+   {
+    "name": "Bip001_L_Finger1_017",
+    "min": 0.02497011016030549,
+    "max": 0.22700011016034957
+   },
+   {
+    "name": "Bip001_L_Finger11_018",
+    "min": 0.01199000004645454,
+    "max": 0.13693866431858656
+   },
+   {
+    "name": "Bip001_L_Finger12_019",
+    "min": 0.01331001478049271,
+    "max": 0.14893867905260894
+   },
+   {
+    "name": "Bip001_L_Finger3_020",
+    "min": 0.05939990705574821,
+    "max": 0.5399999070557636
+   },
+   {
+    "name": "Bip001_L_Finger31_021",
+    "min": 0.06819998521066019,
+    "max": 0.6199999852106605
+   },
+   {
+    "name": "Bip001_L_Finger32_022",
+    "min": 0.02419998621438855,
+    "max": 0.21999998621443334
+   },
+   {
+    "name": "Bip001_L_Finger2_023",
+    "min": 0.0015400919871295892,
+    "max": 0.039183151073447386
+   },
+   {
+    "name": "Bip001_L_Finger21_024",
+    "min": 0.01980000124742133,
+    "max": 0.20290970595059646
+   },
+   {
+    "name": "Bip001_L_Finger22_025",
+    "min": 0.016500001416222508,
+    "max": 0.1729097061194198
+   },
+   {
+    "name": "Bip001_R_Finger0_030",
+    "min": 0.05913242509854647,
+    "max": 0.5359630255253051
+   },
+   {
+    "name": "Bip001_R_Finger01_031",
+    "min": 0.034632245413367076,
+    "max": 0.3145721714479128
+   },
+   {
+    "name": "Bip001_R_Finger02_032",
+    "min": 0.021667449397475308,
+    "max": 0.1969332805005955
+   },
+   {
+    "name": "Bip001_R_Finger4_033",
+    "min": 0.036300067011877636,
+    "max": 0.3300000670118323
+   },
+   {
+    "name": "Bip001_R_Finger41_034",
+    "min": 0.0384999938855178,
+    "max": 0.3499999938855118
+   },
+   {
+    "name": "Bip001_R_Finger42_035",
+    "min": 0.018699990963730796,
+    "max": 0.16999999096377566
+   },
+   {
+    "name": "Bip001_R_Finger3_036",
+    "min": 0.05939999668523521,
+    "max": 0.5399999966849517
+   },
+   {
+    "name": "Bip001_R_Finger31_037",
+    "min": 0.06820000421081965,
+    "max": 0.6200000042108212
+   },
+   {
+    "name": "Bip001_R_Finger32_038",
+    "min": 0.024200018389048485,
+    "max": 0.22000001838903244
+   },
+   {
+    "name": "Bip001_R_Finger2_039",
+    "min": 0.00018556529657424913,
+    "max": 0.03930004320551096
+   },
+   {
+    "name": "Bip001_R_Finger21_040",
+    "min": 0.019799998646025354,
+    "max": 0.20295999748510127
+   },
+   {
+    "name": "Bip001_R_Finger22_041",
+    "min": 0.016499998603598694,
+    "max": 0.17295999744264282
+   },
+   {
+    "name": "Bip001_R_Finger1_042",
+    "min": 0.02497001205700091,
+    "max": 0.2270000120565002
+   },
+   {
+    "name": "Bip001_R_Finger11_043",
+    "min": 0.011990006044360034,
+    "max": 0.13700000462853779
+   },
+   {
+    "name": "Bip001_R_Finger12_044",
+    "min": 0.01330997543985622,
+    "max": 0.14899997402404427
+   }
+  ],
+  "moved": 30,
+  "scenarios": {
+   "drive": {
+    "ticks": 480,
+    "min": 28.832,
+    "tick": 371,
+    "region": "Bip001_R_Toe0_048",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.042,
+    "stepTick": 229,
+    "bone": "Bip001_L_Foot_051"
+   },
+   "sharp": {
+    "ticks": 312,
+    "min": 10.374,
+    "tick": 98,
+    "region": "Bip001_R_Calf_046",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.051,
+    "stepTick": 117,
+    "bone": "Bip001_R_Foot_047"
+   },
+   "shift": {
+    "ticks": 360,
+    "min": 218.986,
+    "tick": 208,
+    "region": "Bip001_R_Toe0_048",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.027,
+    "stepTick": 36,
+    "bone": "Bip001_L_Foot_051"
+   },
+   "impact-left": {
+    "ticks": 1406,
+    "min": -5.118,
+    "tick": 992,
+    "region": "Bip001_L_Hand_010",
+    "over": 0,
+    "missing": 0,
+    "drift": 5.52,
+    "maxStep": 0.44,
+    "stepTick": 351,
+    "bone": "Bip001_R_Forearm_028",
+    "settle": 2.2
+   },
+   "impact-right": {
+    "ticks": 1406,
+    "min": -6.362,
+    "tick": 992,
+    "region": "Bip001_R_Hand_029",
+    "over": 0,
+    "missing": 0,
+    "drift": 5.38,
+    "maxStep": 0.44,
+    "stepTick": 351,
+    "bone": "Bip001_R_Forearm_028",
+    "settle": 1.3
+   },
+   "wall-right": {
+    "ticks": 901,
+    "min": -5.114,
+    "tick": 487,
+    "region": "Bip001_L_Hand_010",
+    "over": 0,
+    "missing": 0,
+    "drift": 3.56,
+    "maxStep": 0.471,
+    "stepTick": 207,
+    "bone": "Bip001_R_Forearm_028",
+    "settle": 2.5
+   },
+   "wall-left": {
+    "ticks": 901,
+    "min": -6.347,
+    "tick": 487,
+    "region": "Bip001_R_Hand_029",
+    "over": 0,
+    "missing": 0,
+    "drift": 3.56,
+    "maxStep": 0.471,
+    "stepTick": 207,
+    "bone": "Bip001_R_Forearm_028",
+    "settle": 1.3
+   },
+   "rear": {
+    "ticks": 1405,
+    "min": -6.308,
+    "tick": 530,
+    "region": "Bip001_R_Hand_029",
+    "over": 0,
+    "missing": 0,
+    "drift": 3.6,
+    "maxStep": 0.489,
+    "stepTick": 215,
+    "bone": "Bip001_L_Forearm_09",
+    "settle": 5
+   },
+   "lateral": {
+    "ticks": 975,
+    "min": -5.107,
+    "tick": 561,
+    "region": "Bip001_L_Hand_010",
+    "over": 0,
+    "missing": 0,
+    "drift": 3.26,
+    "maxStep": 0.448,
+    "stepTick": 258,
+    "bone": "Bip001_R_Forearm_028",
+    "settle": 2.2
+   },
+   "boost-on": {
+    "ticks": 140,
+    "min": 268.163,
+    "tick": 133,
+    "region": "Bip001_R_Toe0_048",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.027,
+    "stepTick": 125,
+    "bone": "Bip001_L_Foot_051"
+   },
+   "boost-off": {
+    "ticks": 140,
+    "min": 261.104,
+    "tick": 140,
+    "region": "Bip001_R_Toe0_048",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.005,
+    "stepTick": 2,
+    "bone": "Bip001_L_Forearm_09"
+   },
+   "boost-slow": {
+    "ticks": 24,
+    "min": 319.272,
+    "tick": 21,
+    "region": "Bip001_R_Toe0_048",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.001,
+    "stepTick": 2,
+    "bone": "Bip001_R_Forearm_028"
+   },
+   "boost-brake": {
+    "ticks": 24,
+    "min": 311.823,
+    "tick": 24,
+    "region": "Bip001_R_Toe0_048",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.02,
+    "stepTick": 2,
+    "bone": "Bip001_R_Hand_029"
+   },
+   "boost-cool": {
+    "ticks": 24,
+    "min": 310.395,
+    "tick": 24,
+    "region": "Bip001_R_Toe0_048",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.005,
+    "stepTick": 2,
+    "bone": "Bip001_L_Forearm_09"
+   },
+   "boost-empty": {
+    "ticks": 24,
+    "min": 311.326,
+    "tick": 24,
+    "region": "Bip001_R_Toe0_048",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.005,
+    "stepTick": 2,
+    "bone": "Bip001_L_Forearm_09"
+   },
+   "boost-drain": {
+    "ticks": 24,
+    "min": 311.943,
+    "tick": 24,
+    "region": "Bip001_R_Toe0_048",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.005,
+    "stepTick": 2,
+    "bone": "Bip001_L_Forearm_09"
+   },
+   "boost-cap": {
+    "ticks": 24,
+    "min": 152.136,
+    "tick": 24,
+    "region": "Bip001_R_Toe0_048",
+    "over": 0,
+    "missing": 0,
+    "drift": 0,
+    "maxStep": 0.028,
+    "stepTick": 24,
+    "bone": "Bip001_L_Foot_051"
+   }
+  },
+  "left": {
+   "anchor": [
+    5.4756,
+    5.5515,
+    5.5839
+   ],
+   "bar": [
+    [
+     -0.8359,
+     -0.5134,
+     -0.3518
+    ],
+    [
+     -0.789,
+     -0.7581,
+     -0.7498
+    ],
+    [
+     23.2606,
+     23.6797,
+     23.6797
+    ],
+    [
+     33.866,
+     34.7961,
+     34.7961
+    ],
+    [
+     -1.8515,
+     -1.8405,
+     -1.8383
+    ],
+    [
+     -0.6586,
+     -0.6531,
+     -0.6522
+    ]
+   ],
+   "lever": [
+    [
+     16.002,
+     16.2063,
+     16.2982
+    ],
+    [
+     54.0274,
+     55.052,
+     55.096
+    ],
+    [
+     -1.6796,
+     1.5227,
+     1.5237
+    ],
+    [
+     0.1449,
+     2.3974,
+     2.398
+    ],
+    [
+     14.612,
+     14.62,
+     14.6215
+    ],
+    [
+     36.1487,
+     36.1621,
+     36.1648
+    ]
+   ],
+   "wrist": [
+    0.0003,
+    0.0004,
+    0.0004
+   ],
+   "elbow": [
+    117.3407,
+    130.3584,
+    132.5583
+   ],
+   "knee": [
+    65.8407,
+    69.8911,
+    69.8987
+   ],
+   "ankle": [
+    0.0002,
+    9.3435,
+    16.2708
+   ],
+   "active": [
+    -1.6796,
+    -1.2376,
+    -1.233
+   ],
+   "atLift": [
+    5.4754,
+    5.4758,
+    21.0456
+   ],
+   "strain": [
+    0.3953,
+    0.4717,
+    0.4774
+   ]
+  },
+  "right": {
+   "anchor": [
+    3.8853,
+    6.4954,
+    6.4954
+   ],
+   "bar": [
+    [
+     1.2474,
+     1.7396,
+     1.7396
+    ],
+    [
+     -3.1013,
+     -1.9718,
+     -1.9643
+    ],
+    [
+     24.4003,
+     24.8563,
+     24.8563
+    ],
+    [
+     36.8203,
+     37.8385,
+     37.8385
+    ],
+    [
+     -1.4484,
+     -1.434,
+     -1.4339
+    ],
+    [
+     0.4304,
+     0.4372,
+     0.4375
+    ]
+   ],
+   "lever": [
+    [
+     13.7725,
+     16.3432,
+     16.3432
+    ],
+    [
+     51.2179,
+     52.3656,
+     52.6751
+    ],
+    [
+     -0.4989,
+     7.6772,
+     7.6773
+    ],
+    [
+     1.5532,
+     7.437,
+     7.4377
+    ],
+    [
+     11.5825,
+     18.6325,
+     18.6327
+    ],
+    [
+     33.9114,
+     37.2869,
+     37.2872
+    ]
+   ],
+   "wrist": [
+    0.0002,
+    0.0003,
+    0.0003
+   ],
+   "elbow": [
+    118.0482,
+    134.2618,
+    136.6542
+   ],
+   "knee": [
+    64.6608,
+    69.5625,
+    69.8341
+   ],
+   "ankle": [
+    0.0001,
+    31.3615,
+    32.2801
+   ],
+   "active": [
+    -0.4768,
+    0.113,
+    0.6945
+   ],
+   "atLift": [
+    3.8597,
+    3.8599,
+    20.941
+   ],
+   "strain": [
+    0.4104,
+    0.6034,
+    0.6065
+   ]
+  }
+ },
+ "surface": {
+  "Destabilizing": {
+   "rubber": [
+    -2.863103779819948,
+    "impact-left",
+    1
+   ],
+   "lever": [
+    -0.7819063932069179,
+    "wall-left",
+    3
+   ],
+   "step": [
+    -0.35300963933265755,
+    "impact-left",
+    10
+   ],
+   "over": 0
+  },
+  "Gripping": {
+   "rubber": [
+    -5.690592783359698,
+    "impact-right",
+    990
+   ],
+   "lever": [
+    -1.988374243691335,
+    "impact-left",
+    995
+   ],
+   "step": [
+    -0.32514730863053953,
+    "wall-right",
+    479
+   ],
+   "over": 0
+  },
+  "Lifting": {
+   "rubber": [
+    -1.8526325210939856,
+    "impact-right",
+    1079
+   ],
+   "lever": [
+    -1.3774150268292935,
+    "impact-left",
+    997
+   ],
+   "step": [
+    -0.1436879735665087,
+    "wall-right",
+    492
+   ],
+   "over": 0
+  },
+  "Mounting": {
+   "rubber": [
+    -3.7264318295681136,
+    "impact-left",
+    1260
+   ],
+   "lever": [
+    -5.941436993602637,
+    "wall-left",
+    752
+   ],
+   "step": [
+    -0.13118483943741396,
+    "impact-right",
+    1210
+   ],
+   "over": 0
+  },
+  "Riding": {
+   "rubber": [
+    -3.10127997648485,
+    "sharp",
+    15
+   ],
+   "lever": [
+    -1.6795505326775677,
+    "sharp",
+    17
+   ],
+   "step": [
+    -0.05053930620115239,
+    "sharp",
+    117
+   ],
+   "over": 0
+  },
+  "all": {
+   "rubber": [
+    -5.690592783359698,
+    "impact-right",
+    990
+   ],
+   "lever": [
+    -5.941436993602637,
+    "wall-left",
+    752
+   ],
+   "step": [
+    -0.4886529917849897,
+    "rear",
+    215
+   ],
+   "over": 0
+  },
+  "road": [
+   -6.362204468003854,
+   "impact-right",
+   992
+  ]
+ },
+ "support": {
+  "impact-left": {
+   "face": 1,
+   "first": 254,
+   "last": 297,
+   "skin": [
+    -2.3147499584024995,
+    2.4856897452568383
+   ],
+   "left": [
+    -2.3147499584024995,
+    2.568469742297726
+   ],
+   "right": [
+    -0.09918432142700469,
+    5.843490680212408
+   ]
+  },
+  "impact-right": {
+   "face": 1,
+   "first": 254,
+   "last": 297,
+   "skin": [
+    -2.906888317990206,
+    1.7945035259441224
+   ],
+   "left": [
+    -2.906888317990206,
+    6.166786717211349
+   ],
+   "right": [
+    -0.4744296328913917,
+    3.6618846955349516
+   ]
+  },
+  "wall-right": {
+   "face": 1,
+   "first": 122,
+   "last": 165,
+   "skin": [
+    -2.3668081859764216,
+    2.4013863814740946
+   ],
+   "left": [
+    -2.3668081859764216,
+    2.4013863814740946
+   ],
+   "right": [
+    -0.21895050354587853,
+    6.770461435778091
+   ]
+  },
+  "wall-left": {
+   "face": 1,
+   "first": 122,
+   "last": 165,
+   "skin": [
+    -3.0260348816390374,
+    1.1810821490538967
+   ],
+   "left": [
+    -3.0260348816390374,
+    7.128590704888616
+   ],
+   "right": [
+    -1.31516931033564,
+    3.8705333702488383
+   ]
+  },
+  "rear": {
+   "face": -1,
+   "first": 129,
+   "last": 172,
+   "skin": [
+    -2.856766659269209,
+    5.375243633667967
+   ],
+   "left": [
+    225.36448891518359,
+    329.2942678213955
+   ],
+   "right": [
+    182.39919813011304,
+    273.1348132260059
+   ]
+  },
+  "lateral": {
+   "face": 1,
+   "first": 168,
+   "last": 211,
+   "skin": [
+    -2.2907256941581804,
+    2.4561333553287414
+   ],
+   "left": [
+    -2.2907256941581804,
+    2.5877911770796347
+   ],
+   "right": [
+    -0.001584781884008497,
+    5.744663234428963
+   ]
+  }
+ },
+ "intersection": {
+  "drive": [
+   {
+    "tick": 1,
+    "pairs": 1144,
+    "LTank": 58.4626395990636,
+    "RTank": 52.741084947034246,
+    "seatMm": 0.5246193626503501,
+    "LGloveTrimMm": 0.02898894413302637,
+    "RGloveTrimMm": 0.288547302053325,
+    "LPalmRadialMm": -0.8358793081129374,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8411416631592785,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.247330958142067,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.9643747621334722,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 48,
+    "pairs": 1141,
+    "LTank": 58.399921008004256,
+    "RTank": 52.71722135279053,
+    "seatMm": 0.5015090511464371,
+    "LGloveTrimMm": 0.028945252050987018,
+    "RGloveTrimMm": 0.28673206388819683,
+    "LPalmRadialMm": -0.835935689287224,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.841118384888459,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2474168404961288,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.9711195799789853,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 96,
+    "pairs": 1126,
+    "LTank": 58.17009408007927,
+    "RTank": 52.76777974732438,
+    "seatMm": 0.4184746207895807,
+    "LGloveTrimMm": 0.028913517350864476,
+    "RGloveTrimMm": 0.28360129720956806,
+    "LPalmRadialMm": -0.8359174280911374,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8410860544114984,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2474223687576267,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.983087108397539,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 144,
+    "pairs": 1122,
+    "LTank": 54.60083133099359,
+    "RTank": 56.3739945831436,
+    "seatMm": 0.2149623118715734,
+    "LGloveTrimMm": 0.02863364200651253,
+    "RGloveTrimMm": 0.2787456742803639,
+    "LPalmRadialMm": -0.8359008027011023,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8408275057253798,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2474056651241017,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.126102617199574,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 148,
+    "pairs": 1139,
+    "LTank": 53.74169989503962,
+    "RTank": 57.2304592753321,
+    "seatMm": 0.18040274415312282,
+    "LGloveTrimMm": 0.028620108082097823,
+    "RGloveTrimMm": 0.278014377164474,
+    "LPalmRadialMm": -0.8358719820042576,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407006664599106,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.247413254567474,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.1596306912269236,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 192,
+    "pairs": 1322,
+    "LTank": 50.039464197713194,
+    "RTank": 61.04663920479501,
+    "seatMm": 0.026467643269529054,
+    "LGloveTrimMm": 0.0284077342441501,
+    "RGloveTrimMm": 0.27427037633261664,
+    "LPalmRadialMm": -0.8359312502538349,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8405040693146215,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -6.12218600395625,
+    "LBootInside": 4,
+    "RPalmRadialMm": 1.2473834070264451,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.341040227541308,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 240,
+    "pairs": 1205,
+    "LTank": 54.22054135786703,
+    "RTank": 56.73429960459796,
+    "seatMm": 0.0435691055599629,
+    "LGloveTrimMm": 0.028468865301905906,
+    "RGloveTrimMm": 0.27511782901513326,
+    "LPalmRadialMm": -0.8359277012461932,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407221574812862,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729420407845305,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2473625802283081,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.254587010475699,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 288,
+    "pairs": 1264,
+    "LTank": 61.45693132038129,
+    "RTank": 49.018997324305616,
+    "seatMm": 0.30030338818040636,
+    "LGloveTrimMm": 0.028781449502422434,
+    "RGloveTrimMm": 0.2809727189815627,
+    "LPalmRadialMm": -0.835881456863561,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8412123813169694,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2474341728656997,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.998709356516264,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -8.435965331747614,
+    "RBootInside": 1,
+    "headOrArm": {}
+   },
+   {
+    "tick": 336,
+    "pairs": 1445,
+    "LTank": 62.87612304471714,
+    "RTank": 46.31775002831682,
+    "seatMm": 0.7152061421417315,
+    "LGloveTrimMm": 0.028617730847683775,
+    "RGloveTrimMm": 0.2845851817186783,
+    "LPalmRadialMm": -0.8358994792351492,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.841112480000389,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2473790300027778,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.9876659645108614,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -0.5220405765244719,
+    "RBootInside": 1,
+    "headOrArm": {
+     "R_Calf/Arm_Forged": 28,
+     "R_Foot/Arm_Forged": 25,
+     "R_Calf/Arm_Metal": 14,
+     "R_Foot/Arm_Metal": 25
+    }
+   },
+   {
+    "tick": 384,
+    "pairs": 1510,
+    "LTank": 62.524535408686425,
+    "RTank": 49.97234235746845,
+    "seatMm": 0.5654873178209691,
+    "LGloveTrimMm": 0.02847254285448128,
+    "RGloveTrimMm": 0.35058862823413095,
+    "LPalmRadialMm": -0.8358608747051389,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8409805123135292,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.5926099567342282,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.2741212113344504,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -2.383434947730051,
+    "RBootInside": 2,
+    "headOrArm": {
+     "R_Calf/Arm_Forged": 14,
+     "R_Foot/Arm_Forged": 18,
+     "R_Foot/Arm_Metal": 13
+    }
+   },
+   {
+    "tick": 432,
+    "pairs": 1180,
+    "LTank": 59.962481634665195,
+    "RTank": 55.45808437279286,
+    "seatMm": 0.016309134021566186,
+    "LGloveTrimMm": 0.028168021369921876,
+    "RGloveTrimMm": 0.202914054902492,
+    "LPalmRadialMm": -0.8359583145407644,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407070236982261,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.7384034756808622,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.690421699630342,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 480,
+    "pairs": 1155,
+    "LTank": 58.92859207226665,
+    "RTank": 56.56015354523071,
+    "seatMm": 0.24484398513860126,
+    "LGloveTrimMm": 0.027975956501587743,
+    "RGloveTrimMm": 0.20303479225486584,
+    "LPalmRadialMm": -0.8359333658201265,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8406580447444305,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.7396571877017104,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.759393759321025,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   }
+  ],
+  "sharp": [
+   {
+    "tick": 1,
+    "pairs": 1164,
+    "LTank": 56.00337893453296,
+    "RTank": 59.66465742907904,
+    "seatMm": 0.5071226502276506,
+    "LGloveTrimMm": 0.024304291075317452,
+    "RGloveTrimMm": 0.21103883309211185,
+    "LPalmRadialMm": -0.8358663071853512,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.838314807939289,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2945577475905121,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.863659529610808,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 48,
+    "pairs": 1536,
+    "LTank": 51.4178125535737,
+    "RTank": 63.54108032870457,
+    "seatMm": 0.6464063899393367,
+    "LGloveTrimMm": 0.03656371334459348,
+    "RGloveTrimMm": 0.20362336524301322,
+    "LPalmRadialMm": -0.8358762678886914,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.851411356859683,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.7356422937740597,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.8748866509704043,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -2.01733922715544,
+    "RBootInside": 2,
+    "headOrArm": {
+     "R_Calf/Arm_Forged": 23,
+     "R_Foot/Arm_Forged": 22,
+     "R_Calf/Arm_Metal": 9,
+     "R_Foot/Arm_Metal": 16
+    }
+   },
+   {
+    "tick": 96,
+    "pairs": 1501,
+    "LTank": 62.65254365065216,
+    "RTank": 51.630834775632565,
+    "seatMm": 0.730538847129781,
+    "LGloveTrimMm": 0.03689123152261368,
+    "RGloveTrimMm": 0.20111787768073272,
+    "LPalmRadialMm": -0.8359277474967141,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8500418071369824,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.739649937167652,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.4848779734990503,
+    "RDigitsInside": 8,
+    "RBootRadialMm": 0.7725086591601326,
+    "RBootInside": 0,
+    "headOrArm": {
+     "R_Calf/Arm_Forged": 30,
+     "R_Foot/Arm_Forged": 24,
+     "R_Calf/Arm_Metal": 18,
+     "R_Foot/Arm_Metal": 23
+    }
+   },
+   {
+    "tick": 144,
+    "pairs": 1180,
+    "LTank": 60.98032142680107,
+    "RTank": 49.57933510718056,
+    "seatMm": 0.13464757779958528,
+    "LGloveTrimMm": 0.03265620413776869,
+    "RGloveTrimMm": 0.28693272901912914,
+    "LPalmRadialMm": -0.835942799609038,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8436489202015154,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.251950601921556,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.9991775922085093,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 148,
+    "pairs": 1165,
+    "LTank": 61.29852858296695,
+    "RTank": 49.221504290770206,
+    "seatMm": 0.16617816826289658,
+    "LGloveTrimMm": 0.03242972562577806,
+    "RGloveTrimMm": 0.2876895802412544,
+    "LPalmRadialMm": -0.8359550423244245,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.843223807048681,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2504527698622738,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.997654430966004,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 192,
+    "pairs": 1269,
+    "LTank": 60.84942666999648,
+    "RTank": 49.757047614872015,
+    "seatMm": 0.2210750099707456,
+    "LGloveTrimMm": 0.034986911642336,
+    "RGloveTrimMm": 0.2910676914066007,
+    "LPalmRadialMm": -0.8358662205423216,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.847007568433645,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2475037909377567,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.9973451741195687,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -5.459728355937756,
+    "RBootInside": 4,
+    "headOrArm": {}
+   },
+   {
+    "tick": 240,
+    "pairs": 1157,
+    "LTank": 60.4282312786375,
+    "RTank": 50.120583668825695,
+    "seatMm": 0.10511512114771149,
+    "LGloveTrimMm": 0.03067407982937349,
+    "RGloveTrimMm": 0.28697641917989414,
+    "LPalmRadialMm": -0.835894951911071,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.840736514325092,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2474024506910417,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.0077990490879984,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 288,
+    "pairs": 1155,
+    "LTank": 56.31073279869172,
+    "RTank": 54.44108366868839,
+    "seatMm": 0.2536780288885015,
+    "LGloveTrimMm": 0.03197484886447191,
+    "RGloveTrimMm": 0.2848530207117526,
+    "LPalmRadialMm": -0.8359166649468102,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8434123190699208,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.247368984647664,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.0956158271837713,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   }
+  ],
+  "shift": [
+   {
+    "tick": 1,
+    "pairs": 1144,
+    "LTank": 58.04120188210794,
+    "RTank": 53.18706167177772,
+    "seatMm": 0.5162426244124606,
+    "LGloveTrimMm": 0.02890347886370894,
+    "RGloveTrimMm": 0.28824565901439164,
+    "LPalmRadialMm": -0.8359354241995031,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8411456334369944,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2473242911798035,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.96524911415538,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 48,
+    "pairs": 1160,
+    "LTank": 57.80941291567587,
+    "RTank": 52.89772425467918,
+    "seatMm": 0.18489684601901143,
+    "LGloveTrimMm": 0.028880730712334633,
+    "RGloveTrimMm": 0.2784479538448846,
+    "LPalmRadialMm": -0.83587930966369,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.841205480603349,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.247424983324464,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.025072640947475,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 96,
+    "pairs": 1178,
+    "LTank": 58.07638607960664,
+    "RTank": 52.555617430629006,
+    "seatMm": 0.11102657270529707,
+    "LGloveTrimMm": 0.0288134623224343,
+    "RGloveTrimMm": 0.27678245810489455,
+    "LPalmRadialMm": -0.8359188939908498,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.841173798554422,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2474443759713585,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.025439246989714,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 144,
+    "pairs": 1193,
+    "LTank": 58.25131333206149,
+    "RTank": 52.42695581422488,
+    "seatMm": 0.11438745746341131,
+    "LGloveTrimMm": 0.0286223102680834,
+    "RGloveTrimMm": 0.27780068613360215,
+    "LPalmRadialMm": -0.8359038966951269,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8410849909353493,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2474348166039533,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.005656481723633,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 148,
+    "pairs": 1190,
+    "LTank": 58.273637872156584,
+    "RTank": 52.419836761055514,
+    "seatMm": 0.12122571073036668,
+    "LGloveTrimMm": 0.02860468365745783,
+    "RGloveTrimMm": 0.2781232171471328,
+    "LPalmRadialMm": -0.8359248352957892,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8410194612656707,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.247421890821783,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.0043755722634735,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 192,
+    "pairs": 1182,
+    "LTank": 58.31733713283737,
+    "RTank": 52.44153246178292,
+    "seatMm": 0.1360651767531667,
+    "LGloveTrimMm": 0.028478461267538627,
+    "RGloveTrimMm": 0.2792576877933855,
+    "LPalmRadialMm": -0.835947566628449,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8409892570944233,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2473647178849294,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.999284362954549,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 240,
+    "pairs": 1184,
+    "LTank": 58.969817535623235,
+    "RTank": 56.36327787280651,
+    "seatMm": 0.158518119869643,
+    "LGloveTrimMm": 0.028298128925960547,
+    "RGloveTrimMm": 0.20302049240888398,
+    "LPalmRadialMm": -0.835920878853983,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8408804417860969,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.7356067673194655,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.7389275598708203,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 288,
+    "pairs": 1170,
+    "LTank": 58.92362535360496,
+    "RTank": 56.47839567765615,
+    "seatMm": 0.20788479024764236,
+    "LGloveTrimMm": 0.028068470991328254,
+    "RGloveTrimMm": 0.20294990890930023,
+    "LPalmRadialMm": -0.8358711071586745,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407009802529055,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.7396360808295819,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.7616210779506414,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 336,
+    "pairs": 1147,
+    "LTank": 58.834382602670246,
+    "RTank": 56.60346677014027,
+    "seatMm": 0.2681989774412611,
+    "LGloveTrimMm": 0.027924028150138218,
+    "RGloveTrimMm": 0.20301416198246564,
+    "LPalmRadialMm": -0.8358745390190676,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.840651889890136,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.7396234955676242,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.7789663477981765,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   }
+  ],
+  "impact-left": [
+   {
+    "tick": 1,
+    "pairs": 1086,
+    "LTank": 57.877810241122766,
+    "RTank": 56.74577728567382,
+    "seatMm": 1.3378791762565583,
+    "LGloveTrimMm": 0.028298489883139613,
+    "RGloveTrimMm": 0.2027283305700305,
+    "LPalmRadialMm": -0.836029841084121,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8410111305314694,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -4.062217979065657,
+    "LBootInside": 1,
+    "RPalmRadialMm": 1.2473654159350402,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.8631347913847924,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.91731106823927,
+    "RBootInside": 1,
+    "headOrArm": {}
+   },
+   {
+    "tick": 12,
+    "pairs": 309,
+    "LTank": 340.1660351313726,
+    "RTank": 472.0362948814316,
+    "seatMm": 304.77403179119295,
+    "LGloveTrimMm": 561.1874003562525,
+    "RGloveTrimMm": 461.73339887738274,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": 364.2684365937668,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": 166.4567521938796,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 48,
+    "pairs": 0,
+    "LTank": 1511.3737777018912,
+    "RTank": 1721.8368468608035,
+    "seatMm": 1658.1242745381307,
+    "LGloveTrimMm": 1572.7561946621145,
+    "RGloveTrimMm": 1793.1404103256812,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 96,
+    "pairs": 0,
+    "LTank": 3419.6617856371354,
+    "RTank": 2519.2561298139294,
+    "seatMm": 3795.194367742045,
+    "LGloveTrimMm": 3653.6709681285674,
+    "RGloveTrimMm": 2728.455798925696,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 113,
+    "pairs": 0,
+    "LTank": 4651.021513620344,
+    "RTank": 4150.609072416271,
+    "seatMm": 4966.737625565604,
+    "LGloveTrimMm": 4918.042112898421,
+    "RGloveTrimMm": 4450.777916800532,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 128,
+    "pairs": 0,
+    "LTank": 5873.678220215187,
+    "RTank": 5841.404070568122,
+    "seatMm": 6030.2165138244445,
+    "LGloveTrimMm": 6176.080788175828,
+    "RGloveTrimMm": 6165.13668701116,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 144,
+    "pairs": 0,
+    "LTank": 6839.762929499957,
+    "RTank": 6831.6135787168105,
+    "seatMm": 7072.806301663757,
+    "LGloveTrimMm": 7157.222038303766,
+    "RGloveTrimMm": 7133.469035502041,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 148,
+    "pairs": 0,
+    "LTank": 7056.841591199926,
+    "RTank": 7022.626683061734,
+    "seatMm": 7319.411466205471,
+    "LGloveTrimMm": 7372.29490803263,
+    "RGloveTrimMm": 7323.454228313277,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 192,
+    "pairs": 0,
+    "LTank": 9478.01692555824,
+    "RTank": 9243.630883738342,
+    "seatMm": 9725.851967726916,
+    "LGloveTrimMm": 9784.023685632867,
+    "RGloveTrimMm": 9536.27802856166,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 240,
+    "pairs": 0,
+    "LTank": 11135.08050729553,
+    "RTank": 10927.127229736941,
+    "seatMm": 11406.696037765303,
+    "LGloveTrimMm": 11434.426295287834,
+    "RGloveTrimMm": 11214.63702180112,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 245,
+    "pairs": 0,
+    "LTank": 11188.974312409464,
+    "RTank": 10982.692781290627,
+    "seatMm": 11462.003418707467,
+    "LGloveTrimMm": 11488.046161777076,
+    "RGloveTrimMm": 11269.982689858472,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 254,
+    "pairs": 0,
+    "LTank": 11226.631946762996,
+    "RTank": 11023.046430625785,
+    "seatMm": 11502.01572777471,
+    "LGloveTrimMm": 11525.393037758633,
+    "RGloveTrimMm": 11310.093358126349,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 288,
+    "pairs": 0,
+    "LTank": 11323.02400779694,
+    "RTank": 11026.807867578977,
+    "seatMm": 11476.507676066478,
+    "LGloveTrimMm": 11619.163797767906,
+    "RGloveTrimMm": 11312.752848403501,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 298,
+    "pairs": 0,
+    "LTank": 11244.057472405035,
+    "RTank": 10876.23915252644,
+    "seatMm": 11468.88522856964,
+    "LGloveTrimMm": 11538.507388515769,
+    "RGloveTrimMm": 11161.892208165558,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 336,
+    "pairs": 0,
+    "LTank": 10683.889490847489,
+    "RTank": 10169.346331886116,
+    "seatMm": 11480.633465274404,
+    "LGloveTrimMm": 10975.532099801527,
+    "RGloveTrimMm": 10463.243108038536,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 361,
+    "pairs": 0,
+    "LTank": 10471.417686287428,
+    "RTank": 10310.990293040855,
+    "seatMm": 11507.192629477122,
+    "LGloveTrimMm": 10769.299708210721,
+    "RGloveTrimMm": 10619.558080153278,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 384,
+    "pairs": 0,
+    "LTank": 10359.255253157235,
+    "RTank": 10394.383887147955,
+    "seatMm": 11531.998404548172,
+    "LGloveTrimMm": 10658.494065592406,
+    "RGloveTrimMm": 10704.909158121502,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 409,
+    "pairs": 0,
+    "LTank": 10375.90358751857,
+    "RTank": 10425.193687905505,
+    "seatMm": 11538.299863273154,
+    "LGloveTrimMm": 10675.294872489792,
+    "RGloveTrimMm": 10735.217841849528,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 432,
+    "pairs": 0,
+    "LTank": 10040.617940260245,
+    "RTank": 10354.516351476897,
+    "seatMm": 11322.976540731113,
+    "LGloveTrimMm": 10338.90307094933,
+    "RGloveTrimMm": 10663.353724112387,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 480,
+    "pairs": 0,
+    "LTank": 9047.22746592627,
+    "RTank": 9168.718220092607,
+    "seatMm": 10246.150940722286,
+    "LGloveTrimMm": 9346.403337634418,
+    "RGloveTrimMm": 9479.881621097815,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 528,
+    "pairs": 0,
+    "LTank": 8035.856997999233,
+    "RTank": 7870.723364991168,
+    "seatMm": 9157.926215220996,
+    "LGloveTrimMm": 8336.83230602739,
+    "RGloveTrimMm": 8185.794958827782,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 576,
+    "pairs": 0,
+    "LTank": 7025.563882494664,
+    "RTank": 6839.634932697927,
+    "seatMm": 8071.187534380254,
+    "LGloveTrimMm": 7328.853910109256,
+    "RGloveTrimMm": 7158.73859049422,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 624,
+    "pairs": 0,
+    "LTank": 5992.407007123074,
+    "RTank": 5854.323582586781,
+    "seatMm": 6991.794314928715,
+    "LGloveTrimMm": 6297.858364660033,
+    "RGloveTrimMm": 6177.351926499553,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 672,
+    "pairs": 0,
+    "LTank": 4705.599086990546,
+    "RTank": 4881.143973972265,
+    "seatMm": 5917.059250546649,
+    "LGloveTrimMm": 5014.721605455787,
+    "RGloveTrimMm": 5200.755932989596,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 720,
+    "pairs": 0,
+    "LTank": 3530.677960882983,
+    "RTank": 3919.694648585872,
+    "seatMm": 4840.313837911087,
+    "LGloveTrimMm": 3845.269385692041,
+    "RGloveTrimMm": 4217.438842740424,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 768,
+    "pairs": 0,
+    "LTank": 2578.901029773729,
+    "RTank": 3003.5199658258334,
+    "seatMm": 3776.1164651907775,
+    "LGloveTrimMm": 2864.796858590465,
+    "RGloveTrimMm": 3260.575146189833,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 816,
+    "pairs": 0,
+    "LTank": 1729.7142960740478,
+    "RTank": 2106.7692060632294,
+    "seatMm": 2733.6296398835393,
+    "LGloveTrimMm": 1928.4619414649644,
+    "RGloveTrimMm": 2266.6169535050067,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 864,
+    "pairs": 0,
+    "LTank": 1029.59735984563,
+    "RTank": 1250.3173245283426,
+    "seatMm": 1736.2492116925544,
+    "LGloveTrimMm": 1109.8852828639951,
+    "RGloveTrimMm": 1350.6570605088862,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": 1457.097680993475,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": 1429.16381893419,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 912,
+    "pairs": 0,
+    "LTank": 676.6075260260885,
+    "RTank": 1054.4598123384974,
+    "seatMm": 948.7111363040982,
+    "LGloveTrimMm": 732.0512458457368,
+    "RGloveTrimMm": 1198.65734798678,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 938,
+    "pairs": 0,
+    "LTank": 569.4086603254815,
+    "RTank": 966.0759327783393,
+    "seatMm": 894.7752247057268,
+    "LGloveTrimMm": 742.0040444300132,
+    "RGloveTrimMm": 1152.3407691592017,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 960,
+    "pairs": 0,
+    "LTank": 461.9870392782607,
+    "RTank": 824.8009244922338,
+    "seatMm": 888.1370492006874,
+    "LGloveTrimMm": 579.6121899642083,
+    "RGloveTrimMm": 1047.4954088557859,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 973,
+    "pairs": 0,
+    "LTank": 332.5112719965183,
+    "RTank": 343.7302261743405,
+    "seatMm": 778.4988593438947,
+    "LGloveTrimMm": 512.1363602701475,
+    "RGloveTrimMm": 657.5313297677505,
+    "LPalmRadialMm": null,
+    "LPalmInside": 0,
+    "LDigitsRadialMm": null,
+    "LDigitsInside": 0,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": 724.805905031512,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": 703.6830668270956,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 997,
+    "pairs": 191,
+    "LTank": 42.93405424625163,
+    "RTank": 61.90789999999624,
+    "seatMm": 540.0487637930919,
+    "LGloveTrimMm": 0.007374092215835667,
+    "RGloveTrimMm": 329.34186038875737,
+    "LPalmRadialMm": -0.8362235409827556,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.840618371095056,
+    "LDigitsInside": 13,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1008,
+    "pairs": 172,
+    "LTank": 56.58727850990793,
+    "RTank": 61.71709999999631,
+    "seatMm": 536.4249884952097,
+    "LGloveTrimMm": 0.027843314155669218,
+    "RGloveTrimMm": 334.7194880749693,
+    "LPalmRadialMm": -0.836118004202753,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8403892570090385,
+    "LDigitsInside": 13,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1056,
+    "pairs": 167,
+    "LTank": 59.73499384086584,
+    "RTank": 4.703751829466553,
+    "seatMm": 488.0959948294589,
+    "LGloveTrimMm": 0.028319627682828995,
+    "RGloveTrimMm": 333.69576809772184,
+    "LPalmRadialMm": -0.8359000444620439,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8406208609694965,
+    "LDigitsInside": 13,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1080,
+    "pairs": 169,
+    "LTank": 59.72328442450321,
+    "RTank": 6.675298264480353,
+    "seatMm": 405.8730319783321,
+    "LGloveTrimMm": 0.028160114381362327,
+    "RGloveTrimMm": 279.38340728658244,
+    "LPalmRadialMm": -0.8361091333446581,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8409440889485713,
+    "LDigitsInside": 13,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1104,
+    "pairs": 174,
+    "LTank": 56.75093661634455,
+    "RTank": 5.208899999999739,
+    "seatMm": 206.85845015112199,
+    "LGloveTrimMm": 0.028135875178483455,
+    "RGloveTrimMm": 218.0698798713835,
+    "LPalmRadialMm": -0.836029841084121,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8408894137946565,
+    "LDigitsInside": 13,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1109,
+    "pairs": 174,
+    "LTank": 56.71176242635504,
+    "RTank": 4.540099999999825,
+    "seatMm": 192.16793698490756,
+    "LGloveTrimMm": 0.028135875178483455,
+    "RGloveTrimMm": 215.84177592141356,
+    "LPalmRadialMm": -0.836029841084121,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8408894137946565,
+    "LDigitsInside": 13,
+    "LBootRadialMm": null,
+    "LBootInside": 0,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1152,
+    "pairs": 337,
+    "LTank": 58.25803505715683,
+    "RTank": 4.95689999999982,
+    "seatMm": 122.12446117910872,
+    "LGloveTrimMm": 0.028190080079457336,
+    "RGloveTrimMm": 215.84177592141356,
+    "LPalmRadialMm": -0.8360194330616719,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407704085184988,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -6.228245881229851,
+    "LBootInside": 4,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1200,
+    "pairs": 377,
+    "LTank": 57.56920655740936,
+    "RTank": 23.80264383418104,
+    "seatMm": 192.16569710682134,
+    "LGloveTrimMm": 0.028295388477040526,
+    "RGloveTrimMm": 207.27285120847174,
+    "LPalmRadialMm": -0.8359200930461423,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.840760228157821,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729534998514332,
+    "LBootInside": 2,
+    "RPalmRadialMm": null,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": null,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1248,
+    "pairs": 352,
+    "LTank": 58.00805326348757,
+    "RTank": 37.39414718306128,
+    "seatMm": 109.11679801917676,
+    "LGloveTrimMm": 0.028270274243902185,
+    "RGloveTrimMm": 17.76021018577852,
+    "LPalmRadialMm": -0.8359200930461423,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407704085184988,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 18.059596145746635,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": 21.011529375047648,
+    "RDigitsInside": 0,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1273,
+    "pairs": 754,
+    "LTank": 58.259051624379694,
+    "RTank": 57.00391826594552,
+    "seatMm": 18.61384666027052,
+    "LGloveTrimMm": 0.028295388477040526,
+    "RGloveTrimMm": 0.2028958348811331,
+    "LPalmRadialMm": -0.8359200930461423,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407704085184988,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2474442465304942,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.7494175186696026,
+    "RDigitsInside": 8,
+    "RBootRadialMm": null,
+    "RBootInside": 0,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1287,
+    "pairs": 1160,
+    "LTank": 58.458994538819624,
+    "RTank": 57.219984072408174,
+    "seatMm": 0.5251358695812363,
+    "LGloveTrimMm": 0.028241183578144327,
+    "RGloveTrimMm": 0.20289583488254823,
+    "LPalmRadialMm": -0.8359305010004099,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407923928493146,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2473464540831876,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.8109653586649817,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1296,
+    "pairs": 1149,
+    "LTank": 58.456597078602925,
+    "RTank": 56.354434496764554,
+    "seatMm": 0.5251357336712805,
+    "LGloveTrimMm": 0.028241183600891766,
+    "RGloveTrimMm": 0.32754621359927455,
+    "LPalmRadialMm": -0.8359305009881003,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407923928328678,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2473555501507325,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.6425742512658066,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1344,
+    "pairs": 1147,
+    "LTank": 58.448165622283355,
+    "RTank": 53.864684696712665,
+    "seatMm": 0.5217307791908264,
+    "LGloveTrimMm": 0.02825140932565877,
+    "RGloveTrimMm": 0.3194308294780114,
+    "LPalmRadialMm": -0.835911276851566,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407728850053113,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2474143341097663,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -2.2388099949516884,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   },
+   {
+    "tick": 1392,
+    "pairs": 1144,
+    "LTank": 58.430927230196474,
+    "RTank": 52.72068981584024,
+    "seatMm": 0.505490787652701,
+    "LGloveTrimMm": 0.02824014268497368,
+    "RGloveTrimMm": 0.2861385125617366,
+    "LPalmRadialMm": -0.8359248369981045,
+    "LPalmInside": 2,
+    "LDigitsRadialMm": -1.8407802611206547,
+    "LDigitsInside": 13,
+    "LBootRadialMm": -9.729436262913195,
+    "LBootInside": 2,
+    "RPalmRadialMm": 1.2474096554634315,
+    "RPalmInside": 0,
+    "RDigitsRadialMm": -1.968634048575793,
+    "RDigitsInside": 8,
+    "RBootRadialMm": -7.017915839663885,
+    "RBootInside": 3,
+    "headOrArm": {}
+   }
+  ]
+ }
+}
