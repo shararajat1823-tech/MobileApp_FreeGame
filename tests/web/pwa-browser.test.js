@@ -74,6 +74,7 @@ const slugs=['ludo','snake','2048','memory-match','brick-breaker','tic-tac-toe',
   assert(cacheURLs.includes(base+'/'));assert(cacheURLs.includes(base+'/ninja.png'));
   assert(!cacheURLs.includes(base+'/snake-game-over.webp'));
   assert(cacheURLs.includes(base+'/climb-setup.webp'));
+  assert(cacheURLs.includes(base+'/climb-snakes.webp'));
   assert(cacheURLs.includes(base+'/climb-podium.webp'));
   // Both large files should be requested by the first race, never by the hub.
   assert(!cacheURLs.includes(base+'/three-160.min.js'));

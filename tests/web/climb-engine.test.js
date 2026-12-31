@@ -48,6 +48,15 @@ test('snakes and ladders leave clearance between routes',()=>{
   paths.push({from,points})
  }
 })
+test('each snake keeps its own design and only the 99 to 43 route uses the Ruby Emperor',()=>{
+ const routes=climbBoardRoutes(),heads=[96,55,79,99,92,53,24,42,48]
+ assert.equal(new Set(heads.map(n=>routes.get(n).base)).size,snakes.length)
+ heads.forEach((from,skin)=>{
+  const r=routes.get(from)
+  assert.equal(r.skin,skin,'Wrong design on '+from)
+  assert.equal(r.ruby,from===99)
+ })
+})
 test('five removed snake heads are ordinary squares, including resumed pending rolls',()=>{
  for(const at of [89,86,43,32,15]){
   for(let roll=1;roll<=6;roll++){

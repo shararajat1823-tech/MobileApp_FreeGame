@@ -1540,7 +1540,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;background:#f4f5f9;color:var(--ink);
  font-family:"Avenir Next",system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;text-align:left
 }
-#climb button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;border:1px solid var(--rim);border-radius:13px;background:white;color:var(--ink);padding:0 12px;font:700 14px/1.2 system-ui,sans-serif;cursor:pointer}
+#climb button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;border:1px solid var(--rim);border-radius:13px;background:white;color:var(--ink);padding:0 12px;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}
 #climb button:not(:disabled):active{transform:translateY(1px);filter:brightness(.96)}
 #climb button:focus-visible,#climb input:focus-visible{outline:3px solid #a892ef;outline-offset:2px}
 #climb button:disabled{cursor:default;opacity:1}
@@ -1552,82 +1552,106 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #climb .primary svg{width:19px;height:19px}
 /* The setup and finish share a light backdrop and a compact action area. */
 #climb .lobby,#climb dialog.climb-result{
- --ink:#102344;--blue:#064ee8;--muted:#596984;--space:clamp(7px,1.9dvh,18px);
+ --ink:#132147;--blue:#3649d9;--muted:#566786;--space:clamp(8px,1.6dvh,16px);
+ --card:0 4px 12px #27326a12;--rim:#dfe6fa;
  width:100%;max-width:none;height:100%;max-height:100%;margin:0;border:0;border-radius:0;
  padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
- background:radial-gradient(circle,#ffffffd9 .7px,transparent 1.2px) 50% 0/13px 13px,linear-gradient(#d9ebff,#fff 56%);
+ background:radial-gradient(ellipse at 0 0,#d9eeff,transparent 52%),radial-gradient(ellipse at 100% 25%,#ebe9ff,transparent 53%),linear-gradient(135deg,#fff,#f3f4ff);
  color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;text-align:center
 }
 #climb .lobby,#climb .climb-result[open]{display:flex;flex-direction:column;align-items:center;justify-content:safe center}
 #climb :is(.lobby,.climb-result) button{font-family:inherit}
-#climb .lobby header{max-width:466px;display:grid;grid-template-columns:44px 1fr 44px}
+#climb .lobby header{max-width:466px;display:grid;align-items:center;grid-template-columns:44px 1fr 44px}
 #climb .lobby .icon{color:var(--ink);border:0;border-radius:50%;box-shadow:0 4px 12px #1e40611a}
 #climb .lobby .icon svg{width:23px;height:23px}
-#climb .lobby-title,#climb .result-head{margin:0;font-size:clamp(24px,min(8.4vw,4.25dvh),36px);font-weight:800;line-height:1.03;letter-spacing:-1px}
-#climb .lobby-title span{color:var(--blue)}
+#climb .lobby-title,#climb .result-head{margin:0;font-size:clamp(18px,5.55vw,24px);font-weight:800;line-height:1.1;letter-spacing:-.7px}
 #climb img{display:block;max-width:100%;object-fit:contain;pointer-events:none}
 #climb .hero,#climb .result-art{width:min(100%,440px);flex:1 1 0;min-height:88px;max-height:390px;display:grid;place-items:center;margin:var(--space) 0;container-type:size}
-#climb .jungle,#climb .winner-pawn{width:min(100%,125cqh);filter:drop-shadow(0 10px 8px #18315524)}
-#climb .settings{width:min(100%,365px);flex:none}
+#climb .miniature,#climb .winner-pawn{position:relative;width:min(100%,125cqh);aspect-ratio:1402/1122;filter:drop-shadow(0 10px 8px #18315524)}
+#climb .settings{width:min(100%,365px);flex:none;text-align:left}
 #climb .row{display:flex;align-items:center;gap:6px;min-width:0}
 #climb .row>*{flex:1;min-width:0}
-#climb :is(.modes,.sizes){background:#e5effb;padding:4px;border-radius:18px}
-#climb :is(.modes,.sizes) button{border:0;background:none;padding:0 3px;gap:6px;white-space:nowrap;font-size:clamp(13px,3.9vw,16px)}
-#climb .modes svg{width:24px;height:24px;stroke-width:2.2}
-#climb :is(.modes,.sizes) button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 3px 9px #17365d26}
-#climb .profile{padding-inline:9px}
-#climb .caption{color:var(--muted);font-size:clamp(13px,3.8vw,15px);font-weight:650}
-#climb .field,#climb .names .row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #aab9d2}
-#climb .field{margin:var(--space) 0 calc(var(--space) * 1.4)}
+#climb .lobby :is(.modes,.sizes) button{min-height:clamp(44px,5.9dvh,50px);padding:0 3px;gap:5px;white-space:nowrap;font-size:clamp(12px,3.62vw,15px);font-weight:600;box-shadow:var(--card);border-radius:15px}
+#climb .modes svg{width:18px;height:18px;stroke-width:2.2;flex:none}
+#climb .modes .friends svg{border:2px solid currentColor;border-radius:50%}
+#climb .lobby :is(.modes,.sizes,.swatches) button[aria-pressed=true]{color:var(--blue);background:#efeeff;border-color:#545eff;box-shadow:inset 0 0 0 1px #545eff,var(--card)}
+#climb .caption{font-size:clamp(14px,4vw,16px);font-weight:600;margin-bottom:calc(.65 * var(--space))}
+#climb .field,#climb .names .row{display:flex;align-items:center;gap:8px;border-radius:15px;background:white;border:1px solid var(--rim);box-shadow:var(--card);padding:0 12px}
+#climb .field{margin:var(--space) 0}
+#climb .field .caption{margin:0;font-family:system-ui,sans-serif;font-weight:400;color:var(--muted)}
+#climb .field input{text-align:right}
 #climb .field svg{order:1;flex:none;width:19px;color:var(--muted);stroke-width:2}
-#climb input{flex:1;min-width:0;height:44px;background:none;color:var(--ink);border:0;padding:0 4px;font-family:inherit;font-size:16px;font-weight:700;user-select:auto;-webkit-user-select:auto}
+#climb input{flex:1;min-width:0;height:44px;background:none;color:var(--ink);border:0;padding:0 4px;font-family:inherit;font-size:16px;font-weight:600;user-select:auto;-webkit-user-select:auto}
 #climb input::placeholder{color:var(--ink);opacity:1}
-#climb .swatches{display:flex;justify-content:space-between;margin:calc(6px + var(--space) / 2) 0 calc(10px + var(--space))}
+#climb .swatches{display:flex;gap:10px;margin-bottom:calc(1.5 * var(--space))}
 #climb .token{display:grid;place-items:center;position:relative;flex:none;width:var(--h,44px);height:var(--h,44px);border-radius:13px;background:var(--pale)}
 #climb .token img{height:86%;width:100%;filter:drop-shadow(0 2px 2px #0e274b36)}
 #climb button.token{padding:0;border:0;border-radius:50%;grid-template:100% / 100%}
-#climb .swatches .token{--h:clamp(48px,min(18vw,9dvh),74px)}
-#climb .token[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:2px}
-#climb .token[aria-pressed=true]::after{content:'✓';position:absolute;right:-4px;bottom:-3px;width:20px;height:20px;display:grid;place-items:center;background:var(--blue);border:2px solid white;color:white;font-size:13px;font-weight:800;border-radius:50%}
+#climb .swatches .token{--h:clamp(48px,7.3dvh,66px);flex:1;background:white;border:1px solid var(--rim);border-radius:16px;box-shadow:var(--card)}
+#climb .swatches .token img{height:76%}
+#climb .token[aria-pressed=true]::after{content:'✓';position:absolute;right:-4px;top:-5px;width:19px;height:19px;display:grid;place-items:center;background:#5262fa;border:2px solid white;color:white;font-size:12px;font-weight:600;border-radius:50%}
 #climb .sizes{margin-top:8px}
 #climb .sizes button{font-size:13px}
-#climb .names{display:grid;gap:6px;margin:10px 4px var(--space)}
-#climb .names .row{padding-bottom:3px}
-#climb .lobby .play,#climb .climb-result .primary{margin:0 auto;width:min(59%,210px);min-height:clamp(44px,6.2dvh,50px);background:var(--blue);border:0;box-shadow:none;font-size:18px}
-#climb .play svg{fill:currentColor}
-#climb .rules,#climb .result-links button{margin:2px auto 0;background:none;border:0;font-size:14px}
+#climb .names{display:grid;gap:6px;margin:10px 0 var(--space)}
+#climb .names .row{padding-left:3px}
+#climb .lobby .play,#climb .climb-result .primary{margin:0 auto 6px;width:min(100%,365px);min-height:clamp(44px,6.6dvh,56px);background:linear-gradient(#ffe173,#ffbf17);color:#4c2a00;border:1px solid #ffcb36;box-shadow:inset 0 1px 1px #fff8c2,0 4px #de8a00,0 9px 17px #faac1533;border-radius:17px;font-size:18px;font-weight:800}
+#climb .rules{margin:1px auto 0;background:none;border:0;color:#42578b;font-size:14px;font-family:system-ui,sans-serif;font-weight:400}
 #climb .rules svg{width:18px;height:18px;border:2px solid currentColor;border-radius:50%}
-#climb .resume{width:100%;margin-bottom:9px;gap:6px;background:#fff;border-color:#c0d8ff;color:var(--blue);font-size:14px}
-#climb .resume span{display:flex;margin-left:auto}
-#climb .resume span img{width:16px;height:24px}
-#climb .resume svg{width:18px;height:18px}
+#climb .resume{width:100%;margin-bottom:var(--space);gap:10px;background:linear-gradient(95deg,#f1f8ff,#e9eaff);border-color:#d1ddff;color:var(--blue);font-size:15px;font-weight:600;box-shadow:var(--card)}
+#climb .resume span{display:flex;gap:2px}
+#climb .resume span img{width:18px;height:28px}
+#climb .resume svg{width:18px;height:18px;margin-left:auto;transform:rotate(-90deg)}
+/* Pivot the transparent head and tongue regions around the neck and mouth. */
+@media(prefers-reduced-motion:no-preference){
+ body:not(:has(#gwp-intro[open])) #climb .miniature{animation:climbSettle .65s cubic-bezier(.22,.86,.35,1.18)}
+ #climb .miniature div{position:absolute;inset:0;pointer-events:none}
+ #climb .miniature .jungle{clip-path:polygon(0 0,47% 0,47% 17%,58% 17%,58% 12%,74% 12%,74% 0,100% 0,100% 100%,0 100%)}
+ #climb .emerald::before,#climb .ivory,#climb .emerald span{background:url(./climb-setup.webp) center/contain no-repeat}
+ #climb .emerald{clip-path:polygon(47% 0,74% 0,74% 12%,58% 12%,58% 19%,47% 19%);transform-origin:53% 17%;animation:climbBreathe 5s ease-in-out infinite}
+ #climb .emerald::before{content:"";position:absolute;inset:0;clip-path:inset(0 32.6% 0 0)}
+ #climb .emerald span{position:absolute;inset:0;clip-path:inset(0 26% 88% 67%);transform-origin:67% 7.6%;animation:climbFlick 4.7s ease-in-out infinite}
+ #climb .glint{clip-path:polygon(63% 47%,79% 0,82% 1%,80% 6%,88% 9%,90% 3%,91% 4%,77% 54%,74% 52%,87% 11%,79% 8%,66% 48%);overflow:hidden}
+ #climb .glint::before{content:"";position:absolute;inset:0;background:linear-gradient(15deg,transparent 41%,#fffaca 50%,transparent 59%);animation:climbGlint 5.2s ease-in-out infinite}
+ #climb .ivory{clip-path:polygon(52% 56%,60% 48.7%,68.6% 55%,68.6% 68%,60% 74%,52% 68.5%);transform-origin:60% 73%;animation:climbDieRock 6s ease-in-out infinite}
+ #climb .token[aria-pressed=true] img{animation:climbSelect .36s ease-out}
+ #climb .lobby .play,#climb .climb-result .primary{transition:transform .16s,box-shadow .16s}
+ #climb :is(.lobby .play,.climb-result .primary):active{transform:translateY(3px) scale(.98);box-shadow:0 1px #de8a00}
+ #climb .lobby:has(~dialog[open]) .miniature *{animation-play-state:paused}
+ @keyframes climbSettle{from{opacity:0;transform:translateY(12px) scale(.89)}}
+ @keyframes climbBreathe{45%{transform:rotate(-2.5deg) scaleY(1.025)}}
+ @keyframes climbFlick{0%,68%,74%,80%,100%{transform:scaleX(.08)}71%,77%{transform:scaleX(1) rotate(-4deg)}}
+ @keyframes climbGlint{0%,60%{transform:translateY(34%)}85%,100%{transform:translateY(-72%)}}
+ @keyframes climbDieRock{0%,68%,100%{transform:none}77%{transform:perspective(300px) rotateY(9deg) rotate(2.8deg)}86%{transform:rotate(-1.6deg)}}
+ @keyframes climbSelect{45%{transform:translateY(-6px)}78%{transform:scale(1.04,.92)}}
+}
 @media(max-height:700px),(max-width:355px){
  #climb .lobby{--space:7px}
- #climb .modes svg{width:19px}
+ #climb .modes svg{width:15px}
  #climb .names{gap:2px;margin:5px 0}
  #climb .names .row{padding-bottom:0}
  #climb .custom:has(.names .row:nth-child(4)) .hero,#climb .custom.saved:has(.names .row:nth-child(3)) .hero{min-height:0}
 }
+@media(max-width:355px){#climb .modes:has(.friends) svg{display:none}}
 /* Match */
 #climb:has(.match){background:#f3f4f8}
-#climb .match{height:100%;max-width:min(100%,max(320px,71dvh));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;min-height:0;font-family:Arial,sans-serif;color:#1e2e47}
-#climb .match header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;row-gap:4px;padding:4px 6px 10px}
-#climb .match-title{margin:0 0 0 clamp(0px,100% - 164px,44px);text-align:center;font:700 clamp(15px,5.1vw,20px)/1.1 Arial,sans-serif;letter-spacing:-.7px;white-space:nowrap}
-#climb .match .icon{border:none;box-shadow:none;color:inherit;border-radius:50%;background:#f5f7fb;background-clip:content-box;padding:4px}
+#climb .match{height:100%;max-width:min(100%,max(320px,71dvh));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;min-height:0;font-family:Nunito,sans-serif;color:#162558;background:linear-gradient(#f3f5ff,#fff 24%,#f3f5ff)}
+#climb .match header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;row-gap:6px;padding:3px 8px 9px}
+#climb .match-title{margin:0 0 0 clamp(0px,100% - 164px,44px);text-align:center;font:800 clamp(15px,5.35vw,21px)/1.1 Nunito,sans-serif;letter-spacing:-.8px;white-space:nowrap}
+#climb .match .icon{border:none;box-shadow:none;color:inherit;border-radius:50%;background:#fff;background-clip:content-box;padding:4px;filter:drop-shadow(0 2px 3px #13305317)}
 #climb .match .icon svg{width:19px;height:19px}
 #climb .players{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;padding-inline:4px}
-#climb .player{min-width:0;display:flex;align-items:center;gap:9px;height:48px;padding:0 13px 0 11px;border:1px solid #e7edf6;border-radius:15px;background:#f2f6fc;color:#24344c;font-size:clamp(14px,4.1vw,16px);font-weight:700}
+#climb .player{min-width:0;display:flex;align-items:center;gap:6px;height:42px;padding:0 10px;border:1px solid #e7edf6;border-radius:15px;background:#f7faff;color:#20334c;font:500 clamp(14px,3.85vw,15px) system-ui,sans-serif}
 #climb .player .token{--h:32px;width:23px;grid-template:100% / 100%;background:transparent}
 #climb .player .token img{height:100%;filter:drop-shadow(0 2px 2px #18356129)}
 #climb .player bdi{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:374px){#climb .player.computer{padding-inline:6px;gap:5px}}
-#climb .position{margin-left:auto;font-size:1.3em;color:var(--c);letter-spacing:-.5px}
+#climb .position{margin-left:auto;font-weight:600;font-size:1.3em;color:var(--c);letter-spacing:-.5px}
 #climb .active{background:var(--pale);background:color-mix(in srgb,var(--c) 7%,white);border-color:var(--c);border-color:color-mix(in srgb,var(--c) 59%,white);color:color-mix(in srgb,var(--c) 80%,#161c28)}
 /* Turn clock: a line around the card of the player whose turn it is runs down over 30 seconds,
    from the top, like the ring around a Ludo player's face. */
 #climb .player{position:relative;isolation:isolate}
 #climb .timed:after{
- content:"";position:absolute;inset:-2px;z-index:-1;border:3px solid transparent;border-radius:inherit;pointer-events:none;
+ content:"";position:absolute;inset:-1px;z-index:-1;border:2px solid transparent;border-radius:inherit;pointer-events:none;
  background:linear-gradient(var(--fill),var(--fill)) padding-box,conic-gradient(var(--ring,var(--c)) calc(var(--time,1) * 360deg),#dde2ec 0) border-box;
  transition:--time .25s linear
 }
@@ -1641,28 +1665,47 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #climb .player.gone .position{font-size:.85em;color:#6b7487}
 #climb .many .player{height:32px;gap:5px;padding:0 9px;font-size:14px;border-radius:10px}
 #climb .many .player .token{--h:24px;width:18px}
-#climb .board{min-height:0;background:#fff;padding:0 6px}
+#climb .board{min-height:0;padding:3px 10px}
+#climb .player .countdown{font-size:10px;font-weight:500;border-radius:9px;padding:2px 5px;background:var(--pale);color:inherit}
+#climb .player .countdown:empty,#climb .hurry .countdown{display:none}
+#climb .board .track{border-radius:11px;box-shadow:0 0 0 3px #fff,0 0 0 4px #d9dced,0 6px 0 2px #d9dced,0 10px 14px #1b2e5421}
+body:has(#climb .match)>#game-back{border:none;box-shadow:none;background:transparent;overflow:visible}
+body:has(#climb .match)>#game-back svg{box-sizing:border-box;width:36px;height:36px;padding:8px;background:white;border-radius:50%;box-shadow:0 2px 6px #13305317;transform:translateY(-7px)}
+#climb .pad:not(:disabled){background:radial-gradient(ellipse 48% 16% at 50% 89%,var(--pale),transparent)}
+#climb .match:has(dialog[open]) *{animation-play-state:paused}
+#climb .onboard.current:not(.dazed)::before{content:"";position:absolute;inset:70% -28% -14%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.5;z-index:-1}
+#climb .onboard.passing img{filter:drop-shadow(0 0 5px #ffbd08)}
+#climb .onboard.airborne img{filter:drop-shadow(1px 6px 3px #20264033)}
+#climb .onboard.airborne::after{content:"";position:absolute;inset:95% 9% -13%;background:radial-gradient(closest-side,#1b27405c,transparent);transform:translateY(var(--hop,0))}
+@media(prefers-reduced-motion:no-preference){
+ #climb .onboard.dazed::before{animation:climbDizzy .33s ease-in-out alternate infinite}
+ #climb .player.active .token{animation:climbTurn .3s ease-out}
+ #climb .pad.bonus:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px dotted #ffbd14;pointer-events:none;animation:climbBonus .6s ease-out both}
+}
+@keyframes climbBonus{from{transform:scale(.55)}to{opacity:0;transform:scale(1.45) rotate(50deg)}}
+@keyframes climbTurn{50%{transform:translateY(-3px) scale(1.06)}}
+@keyframes climbDizzy{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
 #climb .track{position:relative;height:100%;border-radius:7px;overflow:hidden}
 #climb .track canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+#climb .viper-heads{pointer-events:none}
 #climb .fx{pointer-events:none;z-index:2}
-#climb .onboard{position:absolute;width:8%;height:6.3%;transform:translate(-50%,-50%);pointer-events:none}
+#climb .onboard{position:absolute;width:6.8%;height:5.355%;transform:translate(-50%,-50%);pointer-events:none}
 #climb .onboard img{height:100%;width:100%;filter:drop-shadow(1px 3px 2px #20264049)}
 #climb .dazed::after{content:'× ×';color:white;position:absolute;inset:5% 0 auto;font:bold 9px Arial;text-shadow:0 1px 2px #331220}
 #climb .dazed::before{content:'✦ ★ ✦';position:absolute;bottom:95%;left:-60%;width:220%;font-size:11px;color:#ffda24;text-shadow:0 1px 2px #a45500}
 /* The die comes first, centred, with the player's name and the hint below it. */
-#climb .actions{--die:clamp(54px,8.55dvh,72px);display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:var(--die) auto;align-items:center;align-content:center;column-gap:10px;row-gap:6px;min-height:calc(var(--die) + 23px);padding-bottom:8px;text-align:center;font:700 clamp(13px,4.1vw,16px)/1.15 Arial,sans-serif;letter-spacing:-.35px}
+#climb .actions{--die:clamp(54px,7.1dvh,66px);display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:var(--die) auto;align-items:center;align-content:center;column-gap:10px;row-gap:6px;min-height:calc(var(--die) + 23px);padding:10px 0 7px;text-align:center;font:600 clamp(13px,3.85vw,15px)/1.15 Nunito,sans-serif;letter-spacing:-.35px}
 #climb .turn{grid-area:2/2;display:flex;align-items:center;justify-content:flex-end;gap:8px}
 #climb .turn::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--pale)}
 #climb .turn bdi{min-width:0;overflow-wrap:anywhere}
 #climb .hint{grid-area:2/3;justify-self:start;color:#6654bd;text-align:left}
 #climb .hint:empty{display:none}
-#climb .pad{grid-area:1/2/2/4;justify-self:center;width:var(--die);height:var(--die);padding:1px;border:1px solid #dcd4fa;border-radius:32%;background:#f2efff;box-shadow:0 4px 0 #e4ddfb,0 6px 15px #5247911a}
-#climb .pad{border-color:color-mix(in srgb,var(--c) 30%,white);background:var(--pale);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 20%,white),0 6px 15px #5247911a}
-#climb .pad:disabled{filter:saturate(.7);box-shadow:inset 0 1px white;cursor:wait}
-#climb .pad canvas{width:100%;height:100%;pointer-events:none}
+#climb .pad{position:relative;grid-area:1/2/2/4;justify-self:center;width:var(--die);height:var(--die);padding:0;border:none;background:transparent;box-shadow:none}
+#climb .pad:disabled{filter:saturate(.85);cursor:wait}
+#climb .pad canvas{filter:drop-shadow(0 2px 2px #56392926);width:100%;height:100%;pointer-events:none}
 #climb .climb-fallback{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 #climb .climb-pawn-fallback{font-size:clamp(20px,6vw,38px);line-height:1;color:var(--c,#207542);text-shadow:0 1px 2px white}
-#climb .die-number{font-size:33px;color:var(--primary-dark);font-weight:900}
+#climb .die-number{font-size:33px;color:var(--primary-dark);font-weight:600}
 #climb canvas[hidden]{display:none!important}
 @media(max-height:740px){
  #climb .match header{padding-block:0 5px;row-gap:2px}
@@ -1671,7 +1714,9 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #climb .players{row-gap:3px}
  #climb .many .player{height:24px;font-size:13px}
  #climb .many .player .token{--h:21px;width:16px}
- #climb .actions{--die:clamp(46px,7.6dvh,64px);min-height:calc(var(--die) + 19px);row-gap:2px;padding-bottom:3px;font-size:13px}
+ #climb .actions{--die:clamp(44px,7.6dvh,64px);min-height:calc(var(--die) + 19px);row-gap:2px;padding:3px 0 1px;font-size:13px}
+ #climb .player .countdown{font-size:9px;padding:1px 3px}
+ #climb .many .player{gap:4px;padding-inline:6px}
 }
 @media(min-aspect-ratio:4/3) and (max-height:680px){
  #climb .match{max-width:920px;grid-template-columns:minmax(0,1fr) min(41%,320px);grid-template-rows:auto auto;align-content:center;align-items:center;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
@@ -1686,12 +1731,12 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 /* Consistent dialogs, pause/resume and static match results. */
 #climb dialog{position:fixed;width:min(92%,410px);max-height:calc(100dvh - 24px);padding:20px;border:1px solid #e5e7ef;border-radius:23px;color:var(--ink);background:#fff;text-align:center;box-shadow:0 20px 85px #14213b38;overflow:auto;margin:auto}
 #climb dialog::backdrop{background:#16263b77;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-#climb dialog h2{margin:0 0 16px;font:850 25px/1.15 system-ui;letter-spacing:-.75px;color:#273348;overflow-wrap:anywhere}
+#climb dialog h2{margin:0 0 16px;font:800 25px/1.15 system-ui;letter-spacing:-.75px;color:#273348;overflow-wrap:anywhere}
 #climb dialog button{width:100%;margin-top:9px}
 #climb .standings{display:grid;gap:6px}
 #climb .standing{display:flex;gap:9px;align-items:center;padding:6px 10px;background:#f7f8fb;border:1px solid #e8eaf2;border-radius:12px;text-align:left}
 #climb .standing .token{--h:30px;background:var(--pale)}
-#climb .standing bdi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750;font-size:14px}
+#climb .standing bdi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:14px}
 #climb .pause-menu[open]{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
 #climb .pause-menu :is(h2,.standings,.primary,button:last-child){grid-column:1/-1}
 #climb .pause-menu button:not(.primary){font-size:13px;gap:4px;background:#f8f9fc;color:#43506a;padding:0 5px}
@@ -1699,10 +1744,9 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #climb .pause-menu button:last-child{background:none;color:#c34552;border:0}
 #climb dialog ol{padding-left:21px;margin:0 0 12px;font-size:14px;text-align:left;line-height:1.5;color:#49576c}
 #climb dialog li+li{margin-top:9px}
-#climb dialog ol li::marker{color:var(--primary);font-weight:800}
-#climb .result-head{order:-2;font-size:clamp(21px,6.8vw,30px);padding-block:var(--space)}
-#climb .result-art{order:-1;max-height:420px;margin:0 0 var(--space)}
-#climb .winner-pawn{position:relative;aspect-ratio:1402/1122}
+#climb dialog ol li::marker{color:var(--primary);font-weight:600}
+#climb .result-head{order:-1;display:grid;align-items:center;min-height:44px;flex:none;margin:0 0 var(--space)}
+#climb .result-art{max-height:350px;margin:var(--space) 0}
 #climb .winner-pawn .win-fx{position:absolute;width:100%;height:100%}
 /* Tint only the pawn between the gold crown and base of the 1402 × 1122 artwork. */
 #climb .winner-pawn[data-color=Blue]{--tint:hue-rotate(-125deg) brightness(1.15)}
@@ -1712,37 +1756,70 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  content:"";position:absolute;inset:0;background:url(./climb-podium.webp) center/contain no-repeat;filter:var(--tint);
  clip-path:polygon(42% 13%,46% 11.4%,49% 10.9%,52% 11%,56% 12.8%,55.5% 29%,54.4% 30%,52% 30.7%,49% 31%,46% 30.6%,44% 30%,43% 29%)
 }
-#climb .climb-result h2{flex:none;max-width:100%;font:800 clamp(28px,min(10vw,5.8dvh),46px)/1.1 ui-rounded,"Avenir Next",system-ui,sans-serif;letter-spacing:-1.3px;color:var(--ink);margin:0 0 calc(1.5 * var(--space))}
-#climb .climb-result-stats,#climb .result-details{flex:none;width:min(100%,365px)}
-#climb .climb-result-stats{display:grid;grid-template-columns:1fr 1fr;padding:calc(5px + var(--space) / 1.5) 0;background:#e8f2ff;border-radius:20px}
-#climb .climb-result-stats>div{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:8px}
-#climb .climb-result-stats>div+div{border-left:1px solid #c1d3ec}
-#climb .climb-result-stats svg{width:25px;height:25px;color:var(--blue);stroke-width:2.2}
-#climb .climb-result-stats small{color:var(--muted);margin:0;font-size:14px;font-weight:600;grid-column:1/-1}
-#climb .climb-result-stats b{font-size:clamp(19px,6.3vw,25px);line-height:1.25;font-variant-numeric:tabular-nums}
-#climb .result-details{margin:var(--space) 0 calc(1.5 * var(--space))}
-#climb .result-details summary{list-style:none;min-height:44px;display:flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:15px}
+#climb .climb-result h2{flex:none;max-width:100%;font:800 clamp(25px,min(9vw,5.8dvh),39px)/1.1 Nunito,sans-serif;letter-spacing:-1px;color:var(--ink);margin:0}
+#climb .finish-note{color:var(--muted);margin:5px 0 0;font-size:14px;font-family:system-ui,sans-serif;font-weight:400;overflow-wrap:anywhere}
+#climb .climb-result-stats,#climb .result-details,#climb .ranks,#climb .result-links{flex:none;width:min(100%,365px)}
+#climb .ranks,#climb .climb-result-stats{background:white;border:1px solid var(--rim);border-radius:17px;box-shadow:var(--card)}
+#climb .climb-result-stats{display:grid;grid-template-columns:repeat(4,1fr);padding:var(--space) 0}
+#climb .climb-result-stats>div{display:grid;justify-items:center;gap:3px}
+#climb .climb-result-stats>div+div{border-left:1px solid var(--rim)}
+#climb .climb-result-stats svg{width:19px;height:19px;color:var(--blue);stroke-width:2.2}
+#climb .climb-result-stats small{color:var(--muted);margin:0;font-size:clamp(10px,3vw,12px);font-family:system-ui,sans-serif;font-weight:400}
+#climb .climb-result-stats b{font-size:clamp(16px,4.8vw,20px);line-height:1.2;font-weight:600}
+#climb .climb-result .caption{width:min(100%,365px);margin-top:var(--space);text-align:left}
+#climb .ranks{overflow:hidden;list-style:none;padding:0;margin:0}
+#climb .ranks li{display:flex;align-items:center;gap:10px;padding:4px 13px;min-height:clamp(39px,6.1dvh,56px);font-family:system-ui,sans-serif;font-weight:400}
+#climb .ranks li+li{border-top:1px solid var(--rim)}
+#climb .ranks li:first-child{background:linear-gradient(90deg,#fff5d6,#fffdf4)}
+#climb .ranks b{display:grid;place-items:center;flex:none;width:23px;height:23px;background:#e9edfa;font-size:13px;border-radius:50%}
+#climb .ranks li:first-child b{background:#ffca40;color:#643500}
+#climb .ranks img{width:22px;height:32px}
+#climb .ranks bdi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#climb .ranks small{margin:0 0 0 auto;white-space:nowrap;color:var(--muted);font-family:system-ui,sans-serif;font-weight:400}
+#climb .result-details{margin-bottom:4px}
+#climb .result-details summary{list-style:none;min-height:44px;display:flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;font-weight:600;font-size:15px}
 #climb .result-details summary::-webkit-details-marker{display:none}
 #climb .result-details summary svg{width:18px}
 #climb .result-details[open] summary svg{transform:rotate(180deg)}
 #climb .result-details table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;text-align:center}
 #climb .result-details :is(th,td){padding:6px 2px;border-bottom:1px solid #e8eaf0}
-#climb .result-details th{color:var(--muted);font-weight:700}
+#climb .result-details th{color:var(--muted);font-weight:600}
 #climb .result-details :first-child:is(th,td){width:36%;text-align:left;overflow-wrap:anywhere}
-#climb .result-details td:first-child{color:var(--c);font-weight:800}
-#climb .result-links{display:flex;align-items:center;justify-content:center;flex:none}
-#climb .result-links button{width:auto}
+#climb .result-details td:first-child{color:var(--c);font-weight:600}
+#climb .result-links{display:flex;gap:10px}
+#climb .result-links button{flex:1;box-shadow:var(--card);color:#42578b}
+#climb .result-links svg{width:18px}
+@media(prefers-reduced-motion:no-preference){
+ #climb .result-art{isolation:isolate}
+ #climb .result-art::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 36%,#ffdf73,transparent 65%);animation:climbRadiance 1.3s .15s both}
+ #climb .winner-pawn{animation:climbSettle .45s ease-out}
+ #climb .winner-pawn img{clip-path:polygon(0 0,42% 0,42% 14%,46% 11%,49% 10.5%,52% 11%,56% 13%,56% 0,100% 0,100% 100%,0 100%)}
+ #climb .winner-pawn::before{content:"";position:absolute;inset:0;background:url(./climb-podium.webp) center/contain no-repeat;clip-path:polygon(42% 0,56% 0,56% 13%,52% 11%,49% 10.8%,46% 11.4%,42% 14%);animation:climbCrown .58s .15s cubic-bezier(.24,.84,.32,1.23) both}
+ #climb .climb-result h2,#climb .finish-note{animation:climbSettle .38s .41s both}
+ #climb .climb-result-stats>div{animation:roomIn .38s ease-out calc(.63s + var(--delay,0ms)) both}
+ #climb .ranks li{animation:roomIn .34s .94s both}
+ @keyframes climbRadiance{0%{transform:scale(.2);opacity:0}40%{opacity:.85}100%{transform:scale(1.24);opacity:0}}
+ @keyframes climbCrown{from{transform:translateY(-17%);opacity:0}}
+}
 @media(min-width:760px),(min-width:560px) and (orientation:landscape){
  #climb .lobby,#climb .climb-result[open]{
   display:grid;grid-template-columns:minmax(0,500px) minmax(270px,365px);column-gap:clamp(16px,5vw,80px);
   align-content:safe center;justify-content:center;justify-items:center
  }
  #climb .lobby header,#climb .result-head{grid-column:1/-1;margin-bottom:clamp(6px,4dvh,48px);max-width:950px}
- #climb .lobby-title br{display:none}
  #climb .hero,#climb .result-art{grid-area:2/1/-1/2;width:100%;height:min(60dvh,430px);max-height:none;margin:0}
  #climb .lobby{grid-template-rows:auto auto}
- #climb .climb-result[open]{grid-template-rows:repeat(6,auto)}
- #climb .climb-result h2,#climb .climb-result-stats,#climb .result-details,#climb .climb-result .primary,#climb .result-links{grid-column:2}
+ #climb .climb-result[open]{grid-template-rows:repeat(9,auto)}
+ #climb .climb-result>:not(.result-head,.result-art,.gwp-back){grid-column:2}
+ #climb .finish-note{margin-bottom:var(--space)}
+}
+@media(max-height:700px){
+ #climb dialog.climb-result{--space:6px}
+ #climb .result-art{min-height:40px}
+ #climb .climb-result .caption{margin-bottom:3px}
+ #climb .climb-result-stats svg{display:none}
+ #climb .ranks li{font-size:14px;min-height:32px}
+ #climb .ranks img{height:24px}
 }
 @media(orientation:landscape) and (max-height:510px){
  #climb .lobby,#climb dialog.climb-result{--space:5px;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
@@ -1754,6 +1831,11 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
  #climb .custom .settings{display:grid;grid-template-columns:1fr 1fr;align-items:center}
  #climb .custom .settings>div,#climb .custom .resume{grid-column:1/-1}
  #climb .custom .play{width:100%}
+ #climb .climb-result[open]{grid-template-rows:repeat(8,auto)}
+ #climb .climb-result .caption{display:none}
+ #climb .ranks{margin-top:5px}
+ #climb .result-head{grid-column:1;grid-row:1}
+ #climb .climb-result h2{grid-row:1}
 }
 
 /* GameWePlay static result cards — artwork from the owner's approved concept.
@@ -2339,14 +2421,12 @@ button.gwp-back:focus-visible{outline:3px solid #508aff;outline-offset:2px}
 .friends-notice .end-room{margin-top:9px;background:#ffedf0;color:#ae2143}
 .friends-notice .end-room:focus-visible{outline:2px solid #ae2143}
 .friends-notice::backdrop{background:#0e193368;backdrop-filter:blur(4px)}
-#ludo .friends,#climb .friends{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid #c7d6fb;background:#eff4ff;color:#274bbe;border-radius:15px;font-size:15px;font-weight:750}
-#ludo .friends svg,#climb .friends svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
-#climb .launch{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
-#climb .launch .play{width:100%;min-width:0}
+#ludo .friends{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid #c7d6fb;background:#eff4ff;color:#274bbe;border-radius:15px;font-size:15px;font-weight:750}
+#ludo .friends svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
 #ludo .launch{display:grid;grid-template-columns:1fr 1.28fr;gap:8px}
 #ludo .launch .start{margin:0}
-#ludo .launch button,#climb .launch button{padding-inline:5px;white-space:nowrap;font-size:clamp(13px,3.7vw,16px);gap:5px}
-@media(max-width:355px){#ludo .launch svg,#climb .launch .friends svg{display:none}}
+#ludo .launch button{padding-inline:5px;white-space:nowrap;font-size:clamp(13px,3.7vw,16px);gap:5px}
+@media(max-width:355px){#ludo .launch svg{display:none}}
 @media(max-height:690px){
  #friends .people,#friends .pawns{display:none}
  #friends section{padding-block:16px}
@@ -7966,6 +8046,9 @@ function ludoAvatar(k,cpu){
 
 function boardIcon(id){
  const icons={
+  globe:'M0 12h24M12 0C4 5 4 19 12 24C20 19 20 5 12 0Z',
+  ladder:'M8 2 3 22M21 2l-5 20M7 6h13M5.5 12h13M4 18h13',
+  serpent:'M18 4q0-3-4-2t-1 7c6 10-4 16-9 11q-3-3-1-7M16 7l3 2 2-3-3-2M21 9l2 2',
   home:'M3 11 12 3 21 11V21H15V14H9V21H3Z',
   grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
   down:'M5 9l7 7 7-7',
@@ -9074,9 +9157,16 @@ function winEffect(game,result){
    const style=game==='snake'?'font-size:'+(19+i%4*3)+'px':'width:8px;height:14px;border-radius:2px;background:'+colors[i%5]
    piece(game==='snake'?fruit[i%7]:'',style,[pose(x,-20),pose(x+14,drop*.16,1,angle*.24),pose(x-7,drop*.63,.95,angle),pose(x+9,drop,.5,angle*2)],i*67%690,1300)
   }
-  if(game==='climb')for(let i=0;i<3;i++){
-   const x=w*(.45+i*.05),y=h*(i===1?.1:.14)
-   piece('✦',gold+';font-size:32px',[pose(x,y,0),pose(x,y,1.2,45),pose(x,y,.7,75),pose(x,y,0,90)],i*460,980)
+  if(game==='climb'){
+   for(let i=0;i<3;i++){
+    const x=w*(.45+i*.05),y=h*(i===1?.1:.14)
+    piece('✦',gold+';font-size:32px',[pose(x,y,0),pose(x,y,1.2,45),pose(x,y,.7,75),pose(x,y,0,90)],i*460,980)
+   }
+   for(let i=0;i<20;i++){
+    const side=i%2,angle=i*Math.PI/10,x=w*(side?.8:.2),y=h*(side?.24:.18)
+    const dx=w*.15*Math.cos(angle),dy=h*.16*Math.sin(angle)
+    piece('✦',gold+';font-size:14px',[pose(x,y,.1),pose(x+dx*.6,y+dy*.6),pose(x+dx,y+dy,.7),pose(x+dx,y+dy+35,0)],490+side*290,930)
+   }
   }
  }else if(game==='reaction'){
   // Two waves of lightning down either side of the score.
@@ -9253,6 +9343,24 @@ function diceImpacts(ctx){
 // CLIMB-ENGINE-START: deterministic Snakes & Ladders rules and board geometry.
 const CLIMB_LADDERS=Object.freeze([[2,38],[6,27],[9,31],[36,56],[41,80],[54,88],[64,95]].map(Object.freeze));
 const climbHeight=1780
+// Keep skin IDs stable across resumed games, the Ludo shortcut and online rooms.
+// Stable IDs for the nine pearl-board snakes. The fourth colour lights the belly.
+const CLIMB_SKINS=[
+ ['#013921','#009348','#69f77d','#ffcb49'], // emerald
+ ['#052719','#0d5d3c','#79cb92','#f6d690'], // jade
+ ['#042058','#007fa3','#39f5d0','#c8f6df'], // aqua
+ ['#520719','#df0b28','#ff8181','#ffc865'], // ruby
+ ['#061449','#0447cd','#66bfff','#ebf3ff'], // sapphire
+ ['#320964','#8d27c5','#eb96ff','#d6b1ff'], // amethyst
+ ['#70310a','#ec8b0d','#ffde64','#ffe7a4'], // gold
+ ['#641016','#fa5341','#ffb492','#fff0c8'], // coral
+ ['#010a21','#102d55','#467d9f','#e89055']  // midnight
+]
+const CLIMB_SKIN_AT={96:0,55:1,79:2,99:3,92:4,53:5,24:6,42:7,48:8}
+function climbSkin(from){
+ const skin=CLIMB_SKIN_AT[from],[ink,base,light,belly]=CLIMB_SKINS[skin]
+ return {from,skin,ink,base,light,belly,ruby:from===99}
+}
 const CLIMB_SNAKES=Object.freeze([
  [96,77,'C386 88 344 135 365 207 S438 299 369 378 Q342 411'],
  [92,51,'C942 68 975 135 969 202 S928 291 972 377 C1000 458 930 494 969 560 S982 654 968 737 Q965 783'],
@@ -9263,8 +9371,7 @@ const CLIMB_SNAKES=Object.freeze([
  [42,21,'C107 993 196 1087 165 1150 S45 1200 68 1290 Q80 1320'],
  [24,4,'C443 1373 335 1410 370 1504 S427 1556 366 1624 Q340 1664'],
  [99,43,'C203 73 270 120 270 199 C270 273 226 287 267 378 C303 454 218 489 267 557 C328 647 222 662 269 740 Q317 810 272 884 Q253 923']
-].map(([from,to,path])=>Object.freeze([from,to,path,...(from===99?['#581023','#bb1234','#f84d58']:
- [94,86,55,42,48,15].includes(from)?['#052925','#147058','#55b695']:['#113326','#248247','#86bf51'])])));
+].map(Object.freeze));
 const CLIMB_ROUTES=new Map([...CLIMB_LADDERS,...CLIMB_SNAKES].map(([from,to])=>[from,to]));
 function climbCell(n){
  const row=Math.floor((n-1)/10),col=(n-1)%10
@@ -9355,23 +9462,24 @@ function climbCurve(begin,end,bends){
 }
 function climbBoardRoutes(){
  const routes=new Map();
- CLIMB_LADDERS.forEach(([from,to])=>{const {x,y}=ladderPosition(from),{x:u,y:v}=ladderPosition(to),length=Math.hypot(u-x,v-y);routes.set(from,{x,y,u,v,to,steps:Math.max(1,Math.round(length/39))})});
- CLIMB_SNAKES.forEach(([from,to,bends,ink,base,light])=>{
+ CLIMB_LADDERS.forEach(([from,to])=>{const {x,y}=ladderPosition(from),{x:u,y:v}=ladderPosition(to),length=Math.hypot(u-x,v-y);routes.set(from,{from,x,y,u,v,to,steps:Math.max(1,Math.round(length/39))})});
+ CLIMB_SNAKES.forEach(([from,to,bends])=>{
   const route=climbCurve(ladderPosition(from),ladderPosition(to),bends)
-  routes.set(from,{...route,to,ruby:from===99,ink,base,light});
+  routes.set(from,{...route,to,...climbSkin(from)});
  })
  return routes;
 }
 // CLIMB-ENGINE-END
 function climbTile(n){
- const tones=['#e5f6ee','#f0edfc','#fff0e8','#e8f3fc','#fff5d9','#fce9f1']
- const {x,y}=climbCell(n),col=x/100,row=y/178;
- return n===100||n===1?'#ccf2df':tones[(col+row*5)%tones.length]
+ const tones=['#fff8ed','#eefcf7','#f7f3ff','#fff2f7','#eff8ff']
+ const {x,y}=climbCell(n)
+ return n===100?'#fff9e6':n===1?'#eafff5':tones[(x/100+2*y/178)%5]
 }
 function climbLabel(n){
  const {x,y}=climbCell(n)
- // Keep the number clear of the rail on these six tiles.
- return {x:x+([11,14,18,65,68,86].includes(n)?56:8),y:y+38}
+ // Tuck numbers against the free edge of tiles with a rail or a bend.
+ const offset=[11,14,18,65,68,86].includes(n)?56:n===53?16:[6,17,23,26,30,32,54,63,76,78,84].includes(n)?4:8
+ return {x:x+offset,y:y+(n===32?30:n===63?44:36)}
 }
 function climbLadderSegments({x,y,u,v,steps},draw){
  const dx=u-x,dy=v-y,len=Math.hypot(dx,dy),nx=dy/len,ny=-dx/len
@@ -9389,12 +9497,56 @@ function fallbackClimbBoard(track,paths){
   let d=''
   climbLadderSegments(paths.get(from),(x,y,u,v)=>{d+='M'+x+' '+y+'L'+u+' '+v})
   return `<path d="${d}" stroke="#985113" stroke-linecap="round" stroke-width="6"/>`
- }),...CLIMB_SNAKES.map(([from,to,bends,ink,base])=>{const a=ladderPosition(from),b=ladderPosition(to),d='M'+a.x+' '+a.y+' '+bends+' '+b.x+' '+b.y;return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="25" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${base}" stroke-width="18" stroke-linecap="round"/><ellipse cx="${a.x}" cy="${a.y}" rx="23" ry="18" fill="${base}" stroke="${ink}" stroke-width="4"/><circle cx="${a.x-7}" cy="${a.y-5}" r="4" fill="white"/><circle cx="${a.x+7}" cy="${a.y-5}" r="4" fill="white"/>`})].join('')
- const labels=Array.from({length:100},(_,i)=>{const n=i+1,{x,y}=climbLabel(n);return `<text x="${x}" y="${y}" fill="#183451" font-size="32" font-family="Arial,sans-serif" font-weight="bold" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${n}</text>`}).join('')
+ }),...CLIMB_SNAKES.map(([from,to,bends])=>{const {ink,base}=climbSkin(from),a=ladderPosition(from),b=ladderPosition(to),d='M'+a.x+' '+a.y+' '+bends+' '+b.x+' '+b.y;return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="25" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${base}" stroke-width="18" stroke-linecap="round"/><ellipse cx="${a.x}" cy="${a.y}" rx="23" ry="18" fill="${base}" stroke="${ink}" stroke-width="4"/><circle cx="${a.x-7}" cy="${a.y-5}" r="4" fill="white"/><circle cx="${a.x+7}" cy="${a.y-5}" r="4" fill="white"/>`})].join('')
+ const labels=Array.from({length:100},(_,i)=>{const n=i+1,{x,y}=climbLabel(n);return `<text x="${x}" y="${y}" fill="#183451" font-size="27.9" font-family="Nunito,Arial,sans-serif" font-weight="600" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${n}</text>`}).join('')
  const first=track.querySelector('.surface');first.hidden=true;
  track.insertAdjacentHTML('afterbegin',`<svg class="surface climb-fallback" viewBox="0 0 1000 ${climbHeight}" preserveAspectRatio="none" role="img" aria-label="Snakes and ladders board, squares 1 to 100">${tiles}${routes}${labels}</svg>`)
 }
 
+// Use the five approved portraits as a sprite atlas. Coordinates are local to each
+// portrait. The chin hinges independently; the forked tongue is drawn at play size.
+const CLIMB_PORTRAITS=[
+ // left, eye centre, mouth hinge, snout, silhouette
+ [0,213,116,170,163,279,145,'M100 111Q146 69 230 77Q259 78 275 99Q300 108 292 134L279 143L286 151Q282 172 199 184Q166 195 129 178Q65 148 100 111Z'],
+ [355,216,142,167,177,278,172,'M96 132Q141 94 206 100Q259 96 279 131Q305 148 290 166L280 170L285 179Q275 204 190 201Q138 208 104 186Q70 156 96 132Z'],
+ [710,211,110,157,156,271,127,'M96 114Q148 69 232 77Q292 81 283 119L270 126L278 133Q272 151 206 170Q149 193 112 164Q73 139 96 114Z'],
+ [1065,211,113,165,159,274,135,'M96 109Q145 66 226 74Q260 72 276 93Q298 109 287 129L275 135L282 142Q274 164 205 176Q149 189 109 163Q67 137 96 109Z'],
+ [1420,208,121,164,163,267,142,'M92 123Q124 92 181 84Q231 81 254 98Q290 110 277 136L267 142L273 150Q269 171 195 184Q143 194 104 168Q71 145 92 123Z']
+]
+let climbAtlas
+function climbArtwork(){
+ if(!climbAtlas){
+  climbAtlas=new Image()
+  climbAtlas.src='./climb-snakes.webp'
+ }
+ return climbAtlas
+}
+
+// Four colour variants share approved portraits. Tint once per portrait, including
+// WebViews without canvas filters, instead of recolouring each animation frame.
+const climbFaces=[0,1,2,3,4,4,1,3,4],climbTints=[
+ 'hue-rotate(49deg)','sepia(1) saturate(3.15) brightness(1.78) hue-rotate(-9deg)',
+ 'saturate(.78) hue-rotate(13deg) brightness(1.32)','saturate(.42) brightness(.72)'
+]
+const climbVariants=[]
+function climbPortrait(skin,atlas,left){
+ if(skin<5)return atlas
+ if(!climbVariants[skin]){
+  const c=document.createElement('canvas')
+  c.width=303;c.height=160
+  const ctx=c.getContext('2d')
+  if(!ctx)return atlas
+  if('filter' in ctx)ctx.filter=climbTints[skin-5]
+  ctx.drawImage(atlas,left,60,303,160,0,0,303,160)
+  if(!('filter' in ctx)){
+   ctx.globalCompositeOperation='color'
+   ctx.fillStyle=CLIMB_SKINS[skin][1]
+   ctx.fillRect(0,0,303,160)
+  }
+  climbVariants[skin]=c
+ }
+ return climbVariants[skin]
+}
 function climbPainter(g){
  function path(c,d,fill,stroke,width=2){
   const p=new Path2D(d)
@@ -9405,151 +9557,234 @@ function climbPainter(g){
   c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fillStyle=fill;c.fill()
  }
  g.lineJoin=g.lineCap='round'
- function ladder(route){
-  climbLadderSegments(route,(x,y,u,v,rung)=>{
-   const w=rung?6.2:6.7
-   for(const [width,color,d] of [[w+2,'#70451e2a',2.3],[w,'#835026',0],[w*.73,'#cb8843',-.25],[w*.32,'#ffe2a2',-1.05]]){
-    g.lineWidth=width;g.strokeStyle=color
-    g.beginPath();g.moveTo(x+d,y+d);g.lineTo(u+d,v+d);g.stroke()
+ function ladder({x,y,u,v,steps}){
+  const len=Math.hypot(u-x,v-y)
+  g.save();g.translate(x,y);g.rotate(Math.atan2(y-v,x-u)+Math.PI/2)
+  function rod(a,b,w,h,vertical){
+   const line=g.createLinearGradient(a,b,vertical?a+w:a,vertical?b:b+h)
+   ;['#723208','#b35b14','#ffd574','#f8a337','#89410c'].forEach((c,i)=>line.addColorStop(i/4,c))
+   const p=new Path2D()
+   if(p.roundRect)p.roundRect(a,b,w,h,3.3)
+   else p.rect(a,b,w,h)
+   g.save();g.translate(2.5,4.5);g.fillStyle='#51220939';g.fill(p);g.restore()
+   g.fillStyle=line;g.fill(p);g.strokeStyle='#723208';g.lineWidth=1.15;g.stroke(p)
+  }
+  for(let i=0;i<=steps;i++)rod(-16,7.7+(len-22)*i/steps,32,7.4,false)
+  for(const dx of [-14,14]){
+   rod(dx-4.1,-1,8.2,len+2,true)
+   for(const d of [6,len-6]){
+    oval(g,dx,d,2.45,2.45,'#723208')
+    oval(g,dx-.5,d-.6,1.5,1.5,'#fff0ad')
    }
-   if(rung){
-    oval(g,x,y,1.75,1.75,'#805026')
-    oval(g,u,v,1.75,1.75,'#805026')
-   }
-  })
+  }
+  g.restore()
  }
- // The visual palette is deliberately separate from the game rules.
- const skins=[
-  ['#10452b','#2a9956','#b7e875','#e3c576'],
-  ['#301a64','#8050c4','#d7a8f6','#e4b8ef'],
-  ['#123a70','#287fc5','#a6daf3','#38558e'],
-  ['#7b3412','#d99028','#ffe999','#994710'],
-  ['#66182d','#bd3154','#f89c9d','#54272a'],
-  ['#0b443f','#178f8a','#a6e9ce','#f3d5a1']
- ]
- const skinFor=(s,index)=>s.ruby?{...s,ink:'#501027',base:'#d52b46',light:'#ffac8f',mark:'#7b182f',pattern:4}:{...s,ink:skins[index%skins.length][0],base:skins[index%skins.length][1],light:skins[index%skins.length][2],mark:skins[index%skins.length][3],pattern:index%3}
  const colorParts=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
  function mix(a,b,t){const aa=colorParts(a),bb=colorParts(b);return '#'+aa.map((x,i)=>Math.round(x+(bb[i]-x)*t).toString(16).padStart(2,'0')).join('')}
- function head(c,s,open=0){
-  const {x,y,angle,ink,base,light}=s
-  c.save();c.translate(x,y);c.rotate(angle)
-  const scale=(s.ruby?1.07:.88)*(1+open*.15)
-  c.scale(scale,scale)
-  c.lineJoin=c.lineCap='round'
-  // Natural short, tapered reptile snout with a subtle raised head shadow.
-  const shape='M-29 -2 Q-29 -10 -17 -12 Q-9 -15 0 -16 Q16 -20 23 -12 Q28 -5 19 0 Q28 5 23 12 Q16 20 0 16 Q-9 15 -17 12 Q-29 10 -29 -2Z'
-  c.save();c.translate(3,6);c.shadowColor='#18292b65';c.shadowBlur=7;path(c,shape,'#1a222646');c.restore()
-  const g=c.createLinearGradient(0,-22,0,22)
-  g.addColorStop(0,ink);g.addColorStop(.2,base);g.addColorStop(.38,light);g.addColorStop(.6,base);g.addColorStop(1,ink)
-  path(c,shape,g,ink,.8)
-  c.save();c.clip(new Path2D(shape))
-  // Broad scale plates on the crown, smaller textured scales toward the neck.
-  for(let i=-22;i<25;i+=7){for(let j=-14;j<15;j+=6){
-   const z=j+(Math.floor((i+22)/7)%2?3:0)
-   path(c,`M${i-3} ${z}q3 -4 6 0q-3 4 -6 0Z`,null,'#1c223344',.7)
-   path(c,`M${i-1} ${z-1}l2 -1`,null,'#ffffff65',.65)
-  }}
-  c.restore()
-  path(c,'M-21 -2Q-15 -1 -10 0Q-16 1 -21 2',null,ink,.8)
-  for(const j of [-1,1]){
-   oval(c,-12,j*12,4.8,3.4,ink)
-   oval(c,-12.5,j*12,3.6,2.45,'#d1a852')
-   oval(c,-12.7,j*12,1.1,2.3,'#171821')
-   oval(c,-13.8,j*12-.8,.9,.9,'#fff')
-   oval(c,-25,j*4,1.15,1,ink)
+ function head(c,s,open=0,lift=0,flick=0){
+  const {skin,ink,base,light,mini,size,neck}=s
+  const [left,eyeX,eyeY,hx,hy,mx,my,outline]=CLIMB_PORTRAITS[climbFaces[skin]]
+  const face=s.face,scale=size*(1+open*.09)
+  c.save()
+  c.translate(neck.x,neck.y)
+  c.scale(face,1)
+  c.rotate(s.tilt-lift*.095-open*.19)
+  c.scale(scale,scale);c.translate(86-eyeX,-32-eyeY)
+  const atlas=climbArtwork(),shape=new Path2D(outline)
+  function sprite(){
+   // Portrait loading or decoding must never block a game, even offline.
+   if(atlas.complete&&atlas.naturalWidth){
+    try{
+     const portrait=climbPortrait(skin,atlas,left)
+     if(portrait===atlas)c.drawImage(atlas,left,60,303,160,0,60,303,160)
+     else c.drawImage(portrait,0,60)
+     return
+    }catch{}
+   }
+   const fill=c.createLinearGradient(0,eyeY-40,0,eyeY+50)
+   fill.addColorStop(0,light);fill.addColorStop(.55,base);fill.addColorStop(1,ink)
+   c.fillStyle=fill;c.fill(shape)
+   oval(c,eyeX,eyeY,15,15,ink);oval(c,eyeX-4,eyeY-4,5,5,'white')
   }
-  // A fine forked tongue, not an exaggerated cartoon mouth.
-  path(c,'M-29 0L-39 0M-38 0l-6 -3M-38 0l-6 3',null,'#b84c59',1.7)
-  if(open>.09){
-   oval(c,-25,0,5,6*open,'#4c1528')
-   path(c,'M-30 0h-6',null,'#c15a68',1.6)
+  c.save()
+  c.shadowColor='#0b172d56';c.shadowBlur=mini?4:7;c.shadowOffsetY=mini?3:6
+  c.fillStyle=ink;c.globalAlpha=1-open;c.fill(shape)
+  c.restore()
+  if(open>.01){
+   const jaw=new Path2D(`M${hx} ${hy}Q${mx-20} ${hy} ${mx} ${my-3}H309V226H${hx}Z`)
+   c.save();c.clip(shape)
+   const upper=new Path2D(shape)
+   upper.addPath(jaw);c.clip(upper,'evenodd');sprite();c.restore()
+   const angle=open*.47
+   const chinX=hx+(mx-hx)*Math.cos(angle)-(my-hy)*Math.sin(angle)
+   const chinY=hy+(mx-hx)*Math.sin(angle)+(my-hy)*Math.cos(angle)
+   const mouth=c.createLinearGradient(hx,hy,mx,my)
+   mouth.addColorStop(0,'#3c0a17');mouth.addColorStop(1,'#b01e3f')
+   path(c,`M${hx-3} ${hy-3}Q${mx-20} ${hy-2} ${mx} ${my-4}Q${mx-14*open} ${my+22*open} ${chinX} ${chinY+5}Q${hx+49} ${hy+angle*88} ${hx-3} ${hy-3}Z`,mouth)
+   c.save();c.translate(hx,hy);c.rotate(angle);c.translate(-hx,-hy)
+   c.clip(shape);c.clip(jaw);sprite();c.restore()
+  }else{
+   c.save();c.clip(shape);sprite();c.restore()
+  }
+  if(open<.18){
+   c.translate(mx-2,my)
+   c.scale((1-open*4)*(.53+flick*.28),1)
+   const tip=flick*12-2
+   path(c,`M0 0Q20 9 43 ${tip}l17 -12M43 ${tip}l16 13`,null,'#c71231',5.2)
   }
   c.restore()
  }
- function viper(s){
-  const {curve,len,ink,base,light,mark,ruby,pattern}=s,point=curve.getPointAtLength
+ function snake(from,s,showHead=true){
+  if(s.skin===undefined)Object.assign(s,climbSkin(from))
+  const {curve,len,ink,base,light,belly,skin,ruby,mini}=s,point=curve.getPointAtLength
   const angle=d=>{const a=point(d-1),b=point(d+1);return Math.atan2(b.y-a.y,b.x-a.x)}
-  const width=d=>Math.max(.025,(1-(d/len)**2.2)*(.9+.1*Math.sin(Math.PI*Math.min(1,d/len))))
-  const lines=[],half=ruby?14:Math.min(12,7+len/142)
-  for(let d=0;d<=len;d+=4){const p=point(d),a=angle(d),w=half*width(d);lines.push([p.x,p.y,-Math.sin(a)*w,Math.cos(a)*w])}
+  s.face=Math.cos(s.angle)>0?-1:1
+  const raised=Math.sin(s.angle)<0
+  s.tilt=raised?.25:.045
+  s.size=mini?.18:ruby?.327:.297
+  const half=s.half=mini?10.5:ruby?14.8:from===92?11.4:13
+  const lead=mini?44:raised?95:76
+  // Fit the mouth and the fully extended tongue inside the landing cell.
+  // Keep the game anchor intact. Only the neck leading into the route bends.
+  const [,eyeX,eyeY,,,mx,my]=CLIMB_PORTRAITS[climbFaces[skin]]
+  const ax=84+mx-eyeX,ay=my-32-eyeY,cs=Math.cos(s.tilt),sn=Math.sin(s.tilt)
+  const reachX=s.size*(ax*cs-ay*sn),offset=({99:18,96:21,92:16,48:15,24:21})[from]??23
+  const nx=mini?s.x-s.face*14:climbCell(from).x+50+s.face*(offset-reachX)
+  const neck=s.neck={x:nx,y:s.y+(mini?1:raised?-5:4)}
+  s.snout={x:nx+s.face*reachX,y:neck.y+s.size*(ax*sn+ay*cs)}
+  // Join the jaw to the existing route with a tangent-matched neck. The
+  // painted section and the swallow animation share this curve.
+  const end=point(lead),a=angle(lead),reach=lead*.32
+  const join=climbCurve(neck,end,`C${neck.x-s.face*reach*(raised?1:.67)} ${neck.y+(raised?3:reach)} ${end.x-reach*Math.cos(a)} ${end.y-reach*Math.sin(a)}`)
+  const back=s.back=d=>d<lead?join.curve.getPointAtLength(d*join.len/lead):point(d)
+  const turn=d=>{const a=back(d-8),b=back(d+8);return Math.atan2(b.y-a.y,b.x-a.x)}
+  const width=d=>half*(1-(d/len)**3.1)**.85*(.94+.06*Math.min(1,d/50))
+  s.width=width
+  // Round the joint under the moving jaw so it stays joined as the head lifts.
+  const lines=[],start=turn(0),dx=Math.cos(start),dy=Math.sin(start)
+  for(let i=0;i<5;i++){
+   const t=i*Math.PI/10,r=width(0)*Math.sin(t),d=width(0)*Math.cos(t)
+   lines.push([neck.x-d*dx,neck.y-d*dy,-dy*r,dx*r])
+  }
+  for(let d=0;d<len;d+=3){
+   const p=back(d),a=turn(d),w=width(d)
+   lines.push([p.x,p.y,-Math.sin(a)*w,Math.cos(a)*w])
+  }
   const tail=point(len);lines.push([tail.x,tail.y,0,0])
-  function band(a,b,fill){
-   const side=k=>lines.map(([px,py,u,v])=>[px+k*u,py+k*v])
-   path(g,'M'+side(a).concat(side(b).reverse()).join('L')+'Z',fill)
-  }
-  // Soft contact shadow under the raised body.
-  g.save();g.translate(3,5);g.shadowColor='#25303e78';g.shadowBlur=8;band(-1,1,'#26384535');g.restore()
-  // Cross-section shading simulates a rounded, lit reptile body.
-  band(-1,1,ink)
-  const shades=[[-.97,-.80,mix(ink,base,.55)],[-.80,-.61,mix(base,light,.4)],[-.61,-.40,mix(base,light,.74)],[-.40,-.18,mix(base,light,.85)],[-.18,.07,mix(base,light,.6)],[.07,.30,mix(base,light,.24)],[.30,.53,base],[.53,.76,mix(base,ink,.3)],[.76,.96,mix(base,ink,.69)]]
-  for(const [a,b,col] of shades)band(a,b,col)
-  g.save()
-  // Clip all markings and overlapping scale plates to the exact tapered body.
-  const clipSide=k=>lines.map(([px,py,u,v])=>[px+k*u,py+k*v])
-  g.clip(new Path2D('M'+clipSide(-1).concat(clipSide(1).reverse()).join('L')+'Z'))
-  for(let d=18;d<len-5;d+=pattern===4?40:pattern===1?29:34){
-   const p=point(d),w=width(d);if(w<.1)continue
-   g.save();g.translate(p.x,p.y);g.rotate(angle(d));g.scale(.85+w*.15,w)
-   if(pattern===4||pattern===1){
-    path(g,'M-8 -18Q-2 -9 -5 0Q1 8 -7 18H2Q10 7 5 0Q9 -8 4 -18Z',mark)
-    path(g,'M-9 -17Q-3 -8 -6 0Q0 8 -8 17',null,'#ffe7ae88',1.2)
-   }else{
-    path(g,'M-10 -2Q-6 -11 0 -9Q7 -12 12 -3Q9 4 3 6Q-5 5 -10 -2Z',mark)
-    path(g,'M-7 -2Q-2 -7 5 -5Q8 0 2 3Z',mix(mark,base,.48))
+  // Sample both sides of the same centreline used by the travelling pawn.
+  function strip(a,b){
+   const p=new Path2D()
+   for(const [x,y,u,v] of lines)p.lineTo(x+a*u,y+a*v)
+   for(let i=lines.length-1;i>=0;i--){
+    const [x,y,u,v]=lines[i];p.lineTo(x+b*u,y+b*v)
    }
-   g.restore()
+   p.closePath();return p
   }
-  // Shingled, offset scale rows follow the curvature and taper of the body.
-  for(let d=13,i=0;d<len-4;d+=6.5,i++){
-   const p=point(d),w=width(d);if(w<.08)continue
-   g.save();g.translate(p.x,p.y);g.rotate(angle(d));g.scale(.75+.25*w,w)
-   for(let k=-2;k<=2;k++){
-    const y=k*half*.37+(i%2?half*.16:0)
-    path(g,`M-3.8 ${y}q3.6 -4.2 7.2 0q-3.6 4.2 -7.2 0Z`,null,'#12263461',.72)
-    path(g,`M-2.1 ${y-1}q2.6 -2.1 4.5 -.5`,null,'#ffffff6e',.74)
+  const shape=strip(-1,1)
+  g.save();g.translate(3,5);g.shadowColor='#14273a85';g.shadowBlur=8;g.fillStyle='#152d4342';g.fill(shape);g.restore()
+  g.fillStyle=ink;g.fill(shape)
+  const band=(a,b,color)=>{g.fillStyle=color;g.fill(strip(a*s.face,b*s.face))}
+  // Curved enamel back with a narrow, segmented belly visible on the inside.
+  for(const [a,b,tone] of [[-.95,.94,mix(ink,base,.42)],[-.81,.73,mix(ink,base,.72)],[-.65,.48,base],[-.51,.21,mix(base,light,.42)],[-.4,-.16,mix(base,light,.75)]])band(a,b,tone)
+  const shade=mix(belly,ink,.46)
+  band(-.97,-.49,shade);band(-.91,-.56,belly);band(-.86,-.71,mix(belly,'#fff',.55))
+  g.save();g.clip(shape)
+  const scale=new Path2D('M-4 0Q-1 -5 4 0Q1 5 -4 0Z')
+  const leaf=new Path2D('M0 0Q-9 1 -9 -7Q-1 -8 0 0Z')
+  for(let d=16,i=0;d<len-6;d+=8,i++){
+   const p=back(d),w=width(d)
+   if(w<2)break
+   g.save();g.translate(p.x,p.y);g.rotate(turn(d));g.scale(mini?.75:1,s.face*w/16)
+   g.lineWidth=.8;g.strokeStyle='#06132759'
+   for(let k=-1;k<=2;k++){
+    g.save();g.translate((k%2)*3.8,k*6)
+    g.stroke(scale)
+    path(g,'M-3 0Q0 -3 3 0',null,'#ffffff63',.65)
+    g.restore()
+   }
+   path(g,'M0 -16Q2 -13 0 -10',null,'#29120060',1.2)
+
+   if(i%10===5){
+    if(from===99||from===53){
+      path(g,'M-16 2L-2 -8L14 2L-2 14Z',from===99?'#ffd05a':'#dfb5ff',ink,1.4)
+      path(g,'M-9 2L-2 -3L6 2L-2 8Z',from===99?'#a60d26':'#7520ab')
+      path(g,'M-12 1L-2 -6L8 1',null,'#fff8d5',1.4)
+    }
+    if(from===92||from===48){
+      path(g,'M-8 -8L3 2L-8 15M-3 -8L8 2L-3 15',null,from===92?'#d3edff':'#f2a963',3.8)
+      path(g,'M-8 -8L3 2L-8 15',null,'#ffffffad',1.2)
+    }
+    if(from===42||from===24){
+      path(g,'M-8 -10Q0 0 -7 16L5 16Q12 0 3 -10Z',from===42?'#fff4cc':'#783412',ink,.7)
+      path(g,'M-6 -10Q2 0 -5 16',null,'#fff7cc9c',2)
+    }
+    if(from===79||from===55) {
+      for(const x of [-8,0,8]){oval(g,x,x?4:-2,x?3.3:5,x?3.3:5,from===79?'#effff5':'#b1e445');oval(g,x-1,x?3:-3,1.55,1.55,'#fff')}
+    }
+   }
+   if(from===96&&i%11===5){
+    for(let j=0;j<4;j++){
+     g.fillStyle=j%2?'#ffbd23':'#fff09a';g.fill(leaf)
+     g.strokeStyle='#935212';g.stroke(leaf);g.rotate(Math.PI/2)
+    }
    }
    g.restore()
   }
   g.restore()
-  band(-.40,-.24,'#ffffff37')
-  head(g,s)
- }
- // Stable visual palette: retaining a snake also retains its original skin.
- const skinIndex={96:0,94:1,92:2,79:5,55:6,53:7,48:8,42:10,24:12,99:14}
- function snake(from,route){
-  Object.assign(route,skinFor(route,skinIndex[from]))
-  viper(route)
+  if(from===55){band(.34,.49,'#b47a29');band(.38,.45,'#ffe998')}
+  const shine=g.createLinearGradient(s.x,s.y,tail.x,tail.y)
+  const glints=Math.max(2,Math.round(len/90))*2
+  for(let i=0;i<=glints;i++)shine.addColorStop(i/glints,i%2?'#ffffff05':'#ffffffaf')
+  band(-.38,-.19,shine)
+  if(showHead)head(g,s)
  }
  return {path,ladder,snake,head}
 }
 
-function drawLadderBoard(canvas,routes=climbBoardRoutes()){
+function drawLadderBoard(canvas,routes=climbBoardRoutes(),separateHeads=false,opening=false){
  const g=canvas.getContext('2d');if(!g)throw Error('Board canvas unavailable')
  g.scale(canvas.width/1000,canvas.height/climbHeight)
  const {path,ladder,snake,head}=climbPainter(g)
- g.fillStyle='#fff';g.fillRect(0,0,1000,climbHeight)
+ g.fillStyle='#d9dced';g.fillRect(0,0,1000,climbHeight)
  for(let n=1;n<=100;n++){
-  const {x:a,y:b}=climbCell(n)
-  g.save();g.translate(a,b)
-  const tile='M11 2H89Q98 2 98 12V166Q98 176 89 176H11Q2 176 2 166V12Q2 2 11 2Z'
-  path(g,tile,climbTile(n),'#fff',1.5)
+  const {x,y}=climbCell(n)
+  g.save();g.translate(x,y)
+  const tile='M12 1H88Q99 1 99 12V166Q99 177 88 177H12Q1 177 1 166V12Q1 1 12 1Z'
+  const sheen=g.createLinearGradient(0,0,30,174)
+  sheen.addColorStop(0,'#ffffff38');sheen.addColorStop(.5,'#ffffff00');sheen.addColorStop(1,'#28395702')
+  path(g,tile,climbTile(n),'#ffffff30',.65);path(g,tile,sheen)
+  path(g,'M9 5H91',null,'#ffffffcc',3)
+  path(g,'M8 173H92',null,'#5d769909',3)
   g.restore()
  }
- // Start and finish markers supplement the numbers without replacing them.
- path(g,'M25 1710H70M55 1695L71 1710 55 1725',null,'#128e63',7)
- path(g,'M26 115L20 92 38 99 51 83 64 99 82 92 76 115Z M29 122H73','#f8bd47','#ce962d',2.2)
- for(const [from] of CLIMB_LADDERS)ladder(routes.get(from))
- for(const [from] of CLIMB_SNAKES)snake(from,routes.get(from))
- g.font='700 32px Arial,sans-serif';g.fillStyle='#183451';g.strokeStyle='#fff';g.lineJoin='round';g.lineWidth=7
- for(let n=1;n<=100;n++){
-  const {x,y}=climbLabel(n)
-  g.strokeText?.(n,x,y);g.fillText(n,x,y)
+ path(g,'M25 1710H70M55 1695L71 1710 55 1725',null,'#008967',7)
+ const gold=g.createLinearGradient(30,84,38,120)
+ ;['#ffab06','#fff3a3','#ffbe13','#d47903'].forEach((c,i)=>gold.addColorStop(i/3,c))
+ path(g,'M26 115L20 92 38 99 51 83 64 99 82 92 76 115Z M29 122H73',gold,'#bd6900',2.6)
+ function labels(c){
+  c.font='600 27.9px Nunito,Arial,sans-serif';c.fillStyle='#23375e';c.strokeStyle='#ffffffc9';c.lineJoin='round';c.lineWidth=4.95
+  for(let n=1;n<=100;n++){
+   const {x,y}=climbLabel(n)
+   c.strokeText?.(n,x,y);c.fillText(n,x,y)
+  }
  }
- return {routes,head}
+ // Only a new match needs an unoccupied board while the pieces arrive.
+ let tiles=null
+ if(opening){
+  tiles=document.createElement('canvas');tiles.width=1000;tiles.height=climbHeight
+  const ctx=tiles.getContext('2d')
+  if(ctx){ctx.drawImage(canvas,0,0,1000,climbHeight);labels(ctx)}
+  else tiles=null
+ }
+ for(const [from] of CLIMB_LADDERS)ladder(routes.get(from))
+ for(const [from] of CLIMB_SNAKES)snake(from,routes.get(from),!separateHeads)
+ labels(g)
+ return {routes,head,tiles}
 }
 // In Ludo and Snakes & Ladders each player has 30 seconds to play their turn.
 const turnTime=30000
 function snakesAndLadders(net){
+ const artwork=climbArtwork()
  const key='gameweplay.ladders.v1',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const palette=[
   ['Red',0,'#e62f55','#ffe3eb'],['Blue',3,'#2259e4','#dfebff'],
@@ -9578,7 +9813,7 @@ function snakesAndLadders(net){
   const lobby=style==='lobby'
   main.innerHTML=`<div id="climb"><div class="shell ${style}"><header>
     <span class="gwp-back-slot" aria-hidden="true"></span>
-    <h1 class="${lobby?'lobby':'match'}-title">${lobby?'Snakes <br><span>&amp;</span> Ladders':'Snakes &amp; Ladders'}</h1>${soundButton}
+    <h1 class="${lobby?'lobby':'match'}-title">Snakes &amp; Ladders</h1>${soundButton}
     ${lobby?'':`<button class="icon pause" aria-label="Pause">${icon('pause')}</button><div class="players"></div>`}
    </header>${body}</div><dialog aria-labelledby="climbTitle"></dialog></div>`
   const sound=find('.sound')
@@ -9618,18 +9853,21 @@ function snakesAndLadders(net){
    </ol>`,[['Got it']],onClose)
  }
  function lobby(){
-  layout('lobby',`<div class="hero"><img class="jungle" alt="" src="./climb-setup.webp"></div>
-   <div class="settings">${saved?'<button class="resume" aria-label="Resume saved game">Resume game<span></span>'+icon('play')+'</button>':''}
+  layout('lobby',`<div class="hero"><div class="miniature" aria-hidden="true">
+    <img class="jungle" alt="" src="./climb-setup.webp">
+    <div class="emerald"><span></span></div><div class="glint"></div><div class="ivory"></div>
+   </div></div>
+   <div class="settings">${saved?'<button class="resume" aria-label="Resume saved game"><span></span>Resume game'+icon('down')+'</button>':''}
+   <div class="caption">Game mode</div>
    <div class="row modes" role="group" aria-label="Game mode"><button>${icon('monitor')} Computer</button><button>${icon('people')} Pass &amp; Play</button></div>
    <div class="choices"></div>
-   <button class="primary play">${icon('play')} Play</button>
+   <button class="primary play">${icon('play')} Start Game</button>
    <button class="rules">${icon('help')} How to play</button></div>`)
   const modes=find('.modes').children,choices=find('.choices')
   if(friendsAvailable()){
-   const launch=document.createElement('div'),play=find('.play')
-   launch.className='launch';play.before(launch);launch.append(play)
-   const online=btn(launch,'Play with friends',()=>friends())
-   online.className='friends';online.insertAdjacentHTML('afterbegin',icon('people'))
+   const online=btn(find('.modes'),'Online',()=>friends())
+   online.setAttribute('aria-label','Play with friends')
+   online.className='friends';online.insertAdjacentHTML('afterbegin',icon('globe'))
   }
   if(saved){
    find('.shell').classList.add('saved')
@@ -9695,6 +9933,7 @@ function snakesAndLadders(net){
   const a=s.players
   layout('match'+(a.length>2?' many':''),`<div class="board"><div class="track">
     <canvas class="surface" width="1500" height="${climbHeight*1.5}" aria-label="Race from 1 to 100 with ${CLIMB_SNAKES.length} snakes and ${CLIMB_LADDERS.length} ladders"></canvas>
+    <canvas class="viper-heads" width="1000" height="${climbHeight}" aria-hidden="true"></canvas>
     <canvas class="fx" width="1000" height="${climbHeight}"></canvas>
    </div></div>
    <div class="actions">
@@ -9703,19 +9942,75 @@ function snakesAndLadders(net){
     <div class="hint" role="status"></div>
    </div>`)
   const track=find('.track'),hint=find('.hint'),pad=find('.pad'),cube=pad.firstChild,box=find('dialog')
-  const routes=climbBoardRoutes();let head=()=>{},fx=null
-  try{head=drawLadderBoard(find('.surface'),routes).head}catch{fallbackClimbBoard(track,routes)}
+  const routes=climbBoardRoutes();let head=()=>{},heads=null,fx=null,tiles=null
+  try{heads=find('.viper-heads').getContext('2d')}catch{}
+  try{
+   const board=drawLadderBoard(find('.surface'),routes,!!heads,freshGame&&!reduced)
+   head=board.head;tiles=board.tiles
+  }catch{heads=null;fallbackClimbBoard(track,routes)}
   try{fx=find('.fx').getContext('2d')}catch{}
   const seats=find('.players'),turn=find('.turn'),secondsLeft=turn.lastChild,computer=()=>s.cpu&&s.turn===1
   let since=freshGame?null:performance.now(),over=false,busy=false,disposed=false
   const active=()=>track.isConnected&&!disposed
+  // Only the head-sized patch changes. The board and scales are painted once.
+  function pose(r,open=0,lift=0,flick=0){
+   if(!heads)return
+   heads.clearRect(climbCell(r.from).x-18,r.y-66,136,132)
+   head(heads,r,open,lift,flick)
+  }
+  function portraits(){
+   if(!heads||!active())return
+   for(const [from] of CLIMB_SNAKES)pose(routes.get(from))
+   if(artwork.naturalWidth)track.dataset.snakes='ready'
+  }
+  portraits()
+  if(heads&&!artwork.complete)artwork.addEventListener('load',portraits,{once:true})
+  let idleTimer,idleIndex=0,biting=null,idlePatch=null
+  function rest(){
+   if(!idlePatch)return
+   pose(idlePatch);idlePatch=null;clear()
+  }
+  async function breathe(){
+   if(!active()||over)return
+   if(!busy&&!box.open&&!document.hidden){
+    const route=routes.get(CLIMB_SNAKES[idleIndex][0])
+    idleIndex=(idleIndex+1+Math.floor(Math.random()*8))%CLIMB_SNAKES.length
+    idlePatch=route
+    await animate(1650,t=>{
+     if(biting===route||busy||idlePatch!==route)return
+     const lift=Math.sin(Math.PI*t)**2
+     const flick=t>.32&&t<.68?Math.sin((t-.32)*Math.PI/.18)**2:0
+     pose(route,0,lift,flick)
+     if(!fx)return
+     clear()
+     const d=t*route.len,p=route.back(d)
+     // A brief glint follows the rounded back and the tapered tip flexes last.
+     const shine=fx.createRadialGradient(p.x-2,p.y-3,0,p.x,p.y,route.width(d)+5)
+     shine.addColorStop(0,'rgba(255,255,255,'+(.55*lift)+')');shine.addColorStop(1,'#ffffff00')
+     fx.fillStyle=shine;fx.fillRect(p.x-22,p.y-22,44,44)
+     if(t>.65){
+      const tip=route.back(route.len),bend=route.back(route.len-32),tail=route.back(route.len-68)
+      const sway=7*Math.sin((t-.65)*Math.PI/.35)
+      fx.beginPath();fx.moveTo(tail.x,tail.y);fx.quadraticCurveTo(bend.x+sway,bend.y,tip.x+sway,tip.y)
+      fx.lineWidth=2;fx.strokeStyle=route.base;fx.stroke()
+     }
+    })
+    if(active()&&idlePatch===route)rest()
+   }
+   if(active()&&!reduced)idleTimer=setTimeout(breathe,850+Math.random()*1450)
+  }
+  if(heads&&!reduced)idleTimer=setTimeout(breathe,650)
   let lastSaved=null
   const persist=()=>{if(active()&&!over)save()}
   const observer=new MutationObserver(()=>{if(!track.isConnected)dispose()})
   observer.observe(main,{childList:true})
   window.addEventListener('pagehide',persist)
   leaveGame=()=>{persist();dispose()}
-  function dispose(){if(disposed)return;disposed=true;observer.disconnect();window.removeEventListener('pagehide',persist)}
+  function dispose(){
+   if(disposed)return
+   disposed=true;tiles=null;clearTimeout(idleTimer);clearTimeout(clockTimer);artwork.removeEventListener('load',portraits)
+   observer.disconnect();window.removeEventListener('pagehide',persist)
+  }
   function save(){
    if(!active()||over)return
    const now=performance.now()
@@ -9749,7 +10044,7 @@ function snakesAndLadders(net){
   const pieces=a.map((p,i)=>{
    const seat=document.createElement('div')
     seat.className=s.cpu&&i?'player computer':'player';seat.style.cssText=paint(p.color);seat.dataset.seat=i
-   seat.innerHTML=`<div class="token">${pawn(p.color)}</div><bdi></bdi><span class="position"></span>`
+   seat.innerHTML=`<div class="token">${pawn(p.color)}</div><bdi></bdi><span class="countdown"></span><span class="position"></span>`
    seat.children[1].textContent=p.name;seats.append(seat)
    const piece=document.createElement('div')
    piece.className='onboard';piece.style.cssText=paint(p.color);piece.innerHTML=pawn(p.color);track.append(piece)
@@ -9759,10 +10054,10 @@ function snakesAndLadders(net){
    const {x,y}=climbCell(n)
    return {x:x+54,y:y+110}
   }
-  function place(i,x,y,z=1){
+  function place(i,x,y,z=1,angle=0,squash=0){
    const piece=pieces[i]
    piece.hidden=false;piece.style.left=x/10+'%';piece.style.top=100*y/climbHeight+'%'
-   piece.style.transform='translate(-50%,-50%) scale('+z+')'
+   piece.style.transform='translate(-50%,-50%) rotate('+angle+'rad) scale('+z*(1+squash*.5)+','+z*(1-squash)+')'
   }
   function sync(){
    a.forEach((p,i)=>{
@@ -9771,7 +10066,8 @@ function snakesAndLadders(net){
     // A friend who left the room keeps their card, marked Left, and their pawn leaves the board.
     seat.classList.toggle('gone',!!p.left)
     seat.lastChild.textContent=p.left?'Left':p.at
-    pieces[i].style.zIndex=i===s.turn?1:0
+    pieces[i].classList.toggle('current',i===s.turn)
+    pieces[i].style.zIndex=i===s.turn?4:3
     if(!p.at||p.left){pieces[i].hidden=true;return}
     const group=a.filter(q=>q.at===p.at&&!q.left),j=group.indexOf(p)
     const {x,y}=pawnCenter(p.at)
@@ -9782,7 +10078,7 @@ function snakesAndLadders(net){
    turn.style.cssText=pad.style.cssText=paint(p.color)
    turn.firstChild.textContent=s.cpu&&!s.turn?'Your turn':p.name+'’s turn'
    // As in Ludo, the die takes the colour of the player whose turn it is.
-   cube.dataset.tint=ludoHues[k];cube.dataset.color=k
+   cube.dataset.color=k
   }
   // A roll remains pending until travel ends. Visual failures are skipped,
   // and detached matches resolve without writing over a newer match.
@@ -9827,53 +10123,209 @@ function snakesAndLadders(net){
     if(!settled)requestAnimationFrame(monitor)
    })
   }
+  // All beats share the match clock, including their sound cues during a pause.
+  function tileGlow(n,alpha,color){
+   if(!fx||reduced||alpha<=0)return
+   const {x,y}=climbCell(n)
+   fx.save()
+   fx.globalAlpha=alpha*.5;fx.fillStyle=fx.strokeStyle=color
+   fx.beginPath()
+   if(fx.roundRect)fx.roundRect(x+3,y+3,94,172,10)
+   else fx.rect(x+3,y+3,94,172)
+   fx.fill();fx.lineWidth=4;fx.globalAlpha=Math.min(1,alpha*1.8);fx.stroke()
+   fx.restore()
+  }
+  // Stretch only the moving length of the back. Reuse its tangent and scale colours
+  // so the swallow follows the exact bends and stays joined to the resting body.
+  function drawWave(g,r,t){
+   const amp=Math.min(1,t*10,(1-t)*10)
+   const d=t*r.len,p=r.back(d),a=r.back(d-4),b=r.back(d+4)
+   const radius=r.width(d)+amp*(14+t*12)
+   const dx=b.x-a.x,dy=b.y-a.y,h=Math.hypot(dx,dy)||1
+   const nx=-dy/h*r.face,ny=dx/h*r.face
+   const skin=g.createLinearGradient(p.x-nx*radius,p.y-ny*radius,p.x+nx*radius,p.y+ny*radius)
+   ;[r.ink,r.belly,r.light,r.base,r.ink].forEach((c,i)=>skin.addColorStop(i/4,c))
+   g.save()
+   const shape=new Path2D(),scales=new Path2D()
+   for(let side=-1;side<=1;side+=2){
+    for(let j=-12;j<=12;j++){
+     const q=-side*j/12,l=Math.max(0,Math.min(r.len,d+q*56)),mid=r.back(l),u=r.back(l-4),v=r.back(l+4)
+     const theta=Math.atan2(v.y-u.y,v.x-u.x),x=-Math.sin(theta),y=Math.cos(theta)
+     const swell=(1-q*q)**3*amp,w=r.width(l)+swell*(14+t*12),flex=swell*q*12
+     shape.lineTo(mid.x+x*(w*side+flex),mid.y+y*(w*side+flex))
+     if(side===1&&j%2===0){
+      scales.moveTo(mid.x-x*w,mid.y-y*w)
+      scales.quadraticCurveTo(mid.x+8*y,mid.y-8*x,mid.x+x*w,mid.y+y*w)
+     }
+    }
+   }
+   shape.closePath();g.fillStyle=skin;g.fill(shape)
+   g.clip(shape);g.strokeStyle='#321c273b';g.lineWidth=1;g.stroke(scales)
+   g.fillStyle='white';g.globalAlpha=.85*amp;g.font='bold 18px Arial';g.fillText('✦',p.x-9,p.y+4)
+   g.restore()
+  }
+  async function reveal(){
+   if(!active())return
+   if(!tiles||!fx||reduced){tiles=null;resume();ready();return}
+   const board=track.parentElement
+   let last=0,settled=false,dropped=false
+   track.classList.add('opening')
+   seats.children[s.turn].classList.remove('active')
+   hint.textContent='Get ready'
+   fx.fillStyle='#f5f7ff';fx.fillRect(0,0,1000,climbHeight)
+   await animate(1740,t=>{
+    const rise=travelEase(t,0,.28),die=travelEase(t,.72,.98)
+    board.style.transform='translateY('+((1-rise)*22)+'px) scale('+(.94+.06*rise)+')'
+    pad.style.transform='translateY('+((1-die)*23)+'px) rotate('+(-48*(1-die))+'deg) scale('+(die+.13*Math.sin(Math.PI*die))+')'
+    pad.style.opacity=die
+    if(!settled){
+     // Each tile is copied from the cached layer only during its own short reveal.
+     for(let i=0;i<100;i++){
+      const x=i%10*100,y=Math.floor(i/10)*178,delay=(9-Math.floor(i/10)+i%10)*.012
+      if(t<=delay||last>=delay+.11)continue
+      const z=travelEase(t,delay,delay+.11)
+      fx.drawImage(tiles,x,y,100,178,x+50*(1-z),y+89*(1-z),100*z,178*z)
+     }
+     if(t>=.326){fx.drawImage(tiles,0,0);settled=true}
+    }
+    if(settled){
+     fx.save()
+     fx.globalCompositeOperation='destination-out';fx.lineCap='round';fx.lineJoin='round'
+     fx.lineWidth=54
+     for(const [n] of CLIMB_LADDERS){
+      const r=routes.get(n),q=travelEase(t,.327,.58),x=r.x+(r.u-r.x)*q,y=r.y+(r.v-r.y)*q
+      fx.beginPath();fx.moveTo(r.x,r.y);fx.lineTo(x,y);fx.stroke()
+      if(q<1){
+       fx.globalCompositeOperation='source-over';fx.fillStyle='#fff7b9';fx.font='bold 32px Arial'
+       fx.fillText('✦',x-12,y+9);fx.globalCompositeOperation='destination-out'
+      }
+     }
+     for(const [n] of CLIMB_SNAKES){
+      const r=routes.get(n),q=travelEase(t,.44,.8)
+      if(!q)continue
+      fx.lineWidth=62;fx.beginPath()
+      for(let d=Math.max(0,r.len*(1-q)-6);d<=r.len;d+=10){
+       const p=r.back(d);fx.lineTo(p.x,p.y)
+      }
+      fx.stroke()
+      if(q>.93)fx.clearRect(climbCell(n).x-5,r.y-58,110,110)
+     }
+     fx.restore()
+    }
+    if(t>.77)fx.canvas.style.opacity=1-travelEase(t,.77,.87)
+    pieces.forEach((piece,i)=>{
+     const q=travelEase(t,.64+i*.03,.88+i*.03)
+     if(!q)return
+     const x=50+(i%2-.5)*40,y=1716-(i>>1)*57
+     place(i,x,y+110*(1-q)-28*Math.sin(q*Math.PI),.5*q)
+     piece.style.opacity=1-travelEase(t,.93,1)
+    })
+    if(!dropped&&t>.88){dropped=true;note(880,.13)}
+    last=t
+   })
+   if(!active())return
+   tiles=null;clear();fx.canvas.style.opacity=''
+   track.classList.remove('opening')
+   board.style.transform=pad.style.transform=pad.style.opacity=''
+   pieces.forEach(p=>p.style.opacity='')
+   resume();ready()
+  }
+  function travelEase(t,start,end){
+   const u=Math.max(0,Math.min(1,(t-start)/(end-start)))
+   return u*u*(3-2*u)
+  }
+  function touchdown(r,end,t){
+   if(!fx||reduced||t<=0||t>=1)return
+   tileGlow(r.to,.85*Math.sin(Math.PI*t),'#ffc331')
+   fx.save();fx.globalAlpha=1-t;fx.lineWidth=5-3*t;fx.strokeStyle='#ffb728'
+   fx.beginPath();fx.ellipse(end.x,end.y+41,22+52*t,6+21*t,0,0,2*Math.PI);fx.stroke()
+   fx.restore()
+  }
   async function climb(r){
+   const dx=r.u-r.x,dy=r.v-r.y,len=Math.hypot(dx,dy),end=pawnCenter(r.to)
+   const rung=i=>(11+(len-22)*i/r.steps)/len
+   const duration=240+r.steps*100
    let last=-1
-   await animate(1500,t=>{
-    const phase=t*r.steps,rung=Math.floor(phase),rise=Math.sin(Math.PI*(phase-rung))
-    const x=r.x+(r.u-r.x)*t,y=r.y+(r.v-r.y)*t-10*rise
-    if(rung!==last){last=rung;stepSound(scaleHz(392,1+Math.round(t*7)),.17)}
-    place(s.turn,x,y,1+.09*rise)
+   await animate(duration,t=>{
+    const time=t*duration,jump=travelEase(time,35,240),phase=Math.max(0,(time-240)/100)
+    const i=Math.floor(phase),part=phase-i,at=rung(i+travelEase(part,0,1))*jump
+    const rise=Math.sin(Math.PI*jump)*30+Math.sin(Math.PI*part)*12
+    const x=r.x+dx*at,y=r.y+dy*at
+    // The base of the pawn touches the same rung as the light and the note.
+    if(time>=240&&i!==last){last=i;stepSound(scaleHz(392,1+Math.round(i*7/r.steps)),.17)}
+    place(s.turn,Math.min(966,x),y-41*jump-rise,1+rise*.004,.1*Math.sin(phase*Math.PI),jump*.08*Math.max(0,1-part*4))
     clear()
-    if(!fx)return
-    const light=fx.createRadialGradient(x,y,4,x,y,65)
-    light.addColorStop(0,'#fff09599');light.addColorStop(1,'#ffd20000')
-    fx.fillStyle=light;fx.fillRect(x-65,y-65,130,130)
-    fx.save();fx.fillStyle='#fff5a8';fx.shadowColor='#ed8f00';fx.shadowBlur=6;fx.font='bold 32px Arial'
-    for(let i=0;i<6;i++){
-     const angle=t*5+i*Math.PI/3
-     fx.fillText('✦',x-13+Math.cos(angle)*47,y+10+Math.sin(angle)*47)
+    if(!fx||reduced)return
+    tileGlow(r.from,.85*Math.sin(Math.PI*travelEase(time,0,420)),'#ffbf19')
+    const lead=Math.min(1,at+.07*jump),lx=r.x+dx*lead,ly=r.y+dy*lead
+    const light=fx.createRadialGradient(lx,ly,4,lx,ly,69)
+    light.addColorStop(0,'#fffaaaed');light.addColorStop(1,'#ffd20000')
+    fx.fillStyle=light;fx.fillRect(lx-69,ly-69,138,138)
+    fx.save();fx.lineCap='round';fx.shadowColor='#ed8f00';fx.shadowBlur=6
+    const rx=r.x+dx*rung(i),ry=r.y+dy*rung(i),nx=14*dy/len,ny=-14*dx/len
+    fx.lineWidth=7;fx.strokeStyle='#fffbc6'
+    fx.beginPath();fx.moveTo(rx-nx,ry-ny);fx.lineTo(rx+nx,ry+ny);fx.stroke()
+    fx.fillStyle='#fff5a8';fx.font='bold 28px Arial'
+    for(let j=0;j<6;j++){
+     const angle=t*5+j*Math.PI/3,trail=(phase/4+j/6)%1
+     fx.globalAlpha=1-.8*trail
+     fx.fillText('✦',x-10+Math.cos(angle)*46,y-16+Math.sin(angle)*42+trail*64)
     }
     fx.restore()
    })
    if(!active())return
-   clear();note(1046,.3)
-   const end=pawnCenter(r.to)
-   await animate(150,t=>place(s.turn,r.u+(end.x-r.u)*t,r.v+(end.y-r.v)*t))
+   const x=Math.min(966,r.x+dx*rung(r.steps)),y=r.y+dy*rung(r.steps)-41
+   let landed=false
+   await animate(510,t=>{
+    const jump=travelEase(t,0,.52),arc=Math.sin(Math.PI*jump)
+    const bounce=Math.sin(Math.PI*travelEase(t,.52,.85))
+    if(!landed&&t>=.52){landed=true;note(1046,.3)}
+    place(s.turn,x+(end.x-x)*jump,y+(end.y-y)*jump-35*arc-9*bounce,1+.06*arc,.12*arc,.15*Math.max(0,1-Math.abs(t-.52)*12))
+    clear();touchdown(r,end,travelEase(t,.5,1))
+   })
+   clear()
   }
   async function slide(r){
-   hiss()
-   const piece=pieces[s.turn]
-   await animate(790,t=>{
-    clear();if(fx)head(fx,r,Math.sin(Math.PI*t))
-    if(t>.64)piece.hidden=true
-   })
-   if(!active())return
-   clear();note(587.33,1.42,98)
-   await animate(r.ruby?2250:1410,t=>{
-    const p=r.curve.getPointAtLength(t*r.len)
+   const piece=pieces[s.turn],mouth=r.snout||r,face=r.face||1
+   const slideMs=r.ruby?1820:r.len<500?690:1150
+   let detected=false
+   biting=r
+   await animate(r.ruby?760:640,t=>{
+    const lift=travelEase(t,0,.37)-travelEase(t,.76,1)
+    const bite=travelEase(t,.18,.5)-travelEase(t,.66,.92)
+    const recoil=travelEase(t,.18,.48),swallow=travelEase(t,.48,.79)
+    if(!detected&&t>=.12){detected=true;hiss()}
     clear()
-    if(!fx){place(s.turn,p.x,p.y);return}
-    const radius=29-t*10,skin=fx.createRadialGradient(p.x-7,p.y-8,0,p.x,p.y,radius)
-    skin.addColorStop(0,r.light);skin.addColorStop(.48,r.base);skin.addColorStop(1,r.ink)
-    fx.fillStyle=skin;fx.beginPath();fx.arc(p.x,p.y,radius,0,2*Math.PI);fx.fill()
+    if(fx&&!reduced)tileGlow(r.from,.85*lift,'#ffbd36')
+    if(heads)pose(r,bite,lift,Math.sin(Math.PI*travelEase(t,0,.23)))
+    else if(fx)head(fx,r,bite,lift)
+    if(t>=.79){piece.hidden=true;return}
+    const x=r.x+(mouth.x+face*24-r.x)*recoil,y=r.y-22*recoil
+    place(s.turn,x+(mouth.x-face*12-x)*swallow,y+(mouth.y-y)*swallow,
+     1-.94*swallow,face*(.27*recoil-.95*swallow),.12*bite)
+   })
+   biting=null
+   if(!active())return
+   clear();note(587.33,slideMs/1000,98)
+   await animate(slideMs,t=>{
+    clear()
+    if(fx&&r.back){if(!reduced)drawWave(fx,r,t);return}
+    const p=r.curve.getPointAtLength(t*r.len)
+    place(s.turn,p.x,p.y,.58)
    })
    if(!active())return
-   clear();piece.classList.add('dazed')
    const tail=ladderPosition(r.to),end=pawnCenter(r.to)
-   note(160,.35,75)
-   await animate(580,t=>place(s.turn,tail.x+(end.x-tail.x)*t+6*Math.sin(t*Math.PI*5),tail.y+(end.y-tail.y)*t-20*Math.sin(t*Math.PI)))
-   if(active())piece.classList.remove('dazed')
+   clear();note(160,.35,75)
+   await animate(580,t=>{
+    const jump=travelEase(t,0,.45),bounce=travelEase(t,.45,.78)
+    const shake=(1-t)*Math.sin(t*Math.PI*6)
+    if(t>=.4&&!reduced)piece.classList.add('dazed')
+    place(s.turn,tail.x+(end.x-tail.x)*jump+6*shake,
+     tail.y+(end.y-tail.y)*jump-37*Math.sin(Math.PI*jump)-13*Math.sin(Math.PI*bounce),
+     .16+.84*travelEase(t,0,.36),face*(Math.PI*1.6*(1-jump)+.32*shake),.17*Math.max(0,1-Math.abs(.45-t)*12))
+    clear();touchdown(r,end,travelEase(t,.4,1))
+   })
+   clear();piece.classList.remove('dazed')
   }
   function win(){
    if(!active()||over)return
@@ -9883,25 +10335,44 @@ function snakesAndLadders(net){
    appResult({score:a[0].at,won:s.cpu?s.turn===0:null,ms:s.ms,...(net?{roomPlace:s.turn===net.seat?1:0,roomSize:a.length}:{})})
    const sec=Math.floor(s.ms/1000),time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')
    const winner=a[s.turn],color=palette[winner.color][0]
+   const total=k=>a.reduce((sum,p)=>sum+p[k],0)
+   const behind=s.cpu&&s.turn?100-a[0].at:0
+   const summary=behind?(behind<=6?'So close! ':'')+'You were '+behind+' square'+(behind===1?'':'s')+' away.':
+    winner.at===100?(s.cpu&&winner.name!=='You'?winner.name+' reached':'First to')+' square 100!':'Last player in the room.'
    const result=panel(s.cpu&&!s.turn?'You win!':winner.name+' wins!',
     `<div class="result-head">Snakes &amp; Ladders</div>
+     <div class="finish-note"></div>
      <div class="result-art"><div class="winner-pawn" data-color="${color}"><img src="./climb-podium.webp" alt="${color} pawn on square 100"></div></div>
      <div class="climb-result-stats">
-      <div>${icon('clock')}<b>${time}</b><small>Time</small></div>
-      <div>${icon('die')}<b>${winner.rolls}</b><small>Rolls</small></div>
+      <div>${icon('clock')}<b>${time}</b><small>Duration</small></div>
+      <div style="--blue:#9158e8;--delay:80ms">${icon('die')}<b>${total('rolls')}</b><small>Total rolls</small></div>
+      <div style="--blue:#bc7700;--delay:160ms">${icon('ladder')}<b>${total('up')}</b><small>Ladders</small></div>
+      <div style="--blue:#009876;--delay:240ms">${icon('serpent')}<b>${total('down')}</b><small>Snake bites</small></div>
      </div>
+     <div class="caption">Final standings</div><ol class="ranks" aria-label="Final standings"></ol>
      <details class="result-details"><summary>Match details ${icon('down')}</summary><table>
       <thead><tr><th>Player</th><th>Rolls</th><th>Climbs</th><th>Bites</th></tr></thead><tbody></tbody>
      </table></details>`,[['Play again',net?net.again:fresh,'restart']])
    result.classList.add('climb-result')
+   result.querySelector('.finish-note').textContent=summary
+   const ranks=result.querySelector('.ranks')
+   const ranking=[winner,...a.filter(p=>p!==winner).sort((p,q)=>Number(!!p.left)-Number(!!q.left)||q.at-p.at)]
+   ranking.forEach((p,i)=>{
+    const row=document.createElement('li')
+    row.innerHTML='<b>'+(p.left?'–':i+1)+'</b>'+pawn(p.color)+'<bdi></bdi><small>'+(p.left?'Left':'Square '+p.at)+'</small>'
+    const you=net?a[net.seat]:s.cpu?a[0]:null
+    row.querySelector('bdi').textContent=p.name+(p===you&&p.name!=='You'?' (You)':'')
+    ranks.append(row)
+   })
    addDialogBack(result)
    const links=document.createElement('div')
    links.className='result-links'
    if(!net){
-    btn(links,'Setup',snakesAndLadders).setAttribute('aria-label','Back to setup')
-    links.append('•')
+    const setup=btn(links,'Setup',snakesAndLadders)
+    setup.setAttribute('aria-label','Back to setup')
+    setup.insertAdjacentHTML('afterbegin',icon('setup'))
    }
-   btn(links,'All games',home)
+   btn(links,'Home',home).insertAdjacentHTML('afterbegin',icon('home'))
    result.append(links)
    result.oncancel=e=>{e.preventDefault();home()}
    const body=result.querySelector('tbody')
@@ -9914,7 +10385,7 @@ function snakesAndLadders(net){
   async function ready(extra=false){
    if(!active()||over)return
    sync();busy=false
-   // Show the last roll in the new player's colour.
+   // Use the ivory die with the incoming player's colour in the turn indicator.
    if(!cube.hidden)try{ludoDie(cube,+pad.dataset.value||5)}catch{}
    if(computer()){
     stopClock()
@@ -9944,7 +10415,7 @@ function snakesAndLadders(net){
   }
   function stopClock(){
    clearTimeout(clockTimer);clockTimer=0
-   for(const seat of seats.children){seat.classList.remove('timed','hurry');seat.style.removeProperty('--time')}
+   for(const seat of seats.children){seat.classList.remove('timed','hurry');seat.style.removeProperty('--time');seat.querySelector('.countdown').textContent=''}
    secondsLeft.textContent=''
   }
   function tickClock(){
@@ -9956,6 +10427,8 @@ function snakesAndLadders(net){
    const seat=seats.children[s.turn],hurry=clockLeft<=10000
    seat.style.setProperty('--time',Math.max(0,clockLeft/turnTime).toFixed(4))
    seat.classList.toggle('hurry',hurry)
+   const counter=seat.querySelector('.countdown'),label=Math.ceil(clockLeft/1000)+'s'
+   if(counter.textContent!==label)counter.textContent=label
    secondsLeft.textContent=hurry&&clockLeft>0?Math.ceil(clockLeft/1000)+'s':''
    if(clockLeft<=0)return expire()
    clockTimer=setTimeout(tickClock,Math.min(250,clockLeft))
@@ -10002,7 +10475,7 @@ function snakesAndLadders(net){
   }
   async function roll(pending=false,value){
    if(!active()||busy||over||box.open)return
-   stopClock()
+   stopClock();rest()
    if(!pending){if(s.die)return;s.die=net?value:climbDie(a[s.turn].at);save()}
    if(!s.die)return
    busy=true;pad.disabled=true
@@ -10013,16 +10486,49 @@ function snakesAndLadders(net){
    try{
     if(!await showDie(n,!pending&&!reduced))return
     hint.textContent='Rolled '+n
+    if(n===6&&!move.overshoot&&!move.won){
+     pad.classList.add('bonus')
+     note(880,.16,1175)
+    }
     if(!await wait(260))return
     if(move.overshoot){
      hint.textContent='Too high! Stay on '+start
      note(230,.28,145);if(!await wait(960))return
     }else{
+     const piece=pieces[i]
+     piece.classList.add('airborne')
      for(let j=start+1;j<=target;j++){
       const from=pawnCenter(Math.max(1,j-1)),to=j===target&&move.route?ladderPosition(j):pawnCenter(j)
       if(j===1)from.x-=46
       stepSound(scaleHz(392,j-start-1),.085) // G4 up to E5
-      if(!await animate(155,t=>place(i,from.x+(to.x-from.x)*t,from.y+(to.y-from.y)*t-24*Math.sin(Math.PI*t))))return
+      const passed=a.map((p,k)=>!p.left&&k!==i&&p.at===j&&j<move.at?pieces[k]:null).filter(Boolean)
+      for(const token of passed)token.classList.add('passing')
+      if(!await animate(155,t=>{
+       const q=travelEase(t,.07,.96),hop=24*Math.sin(Math.PI*q)
+       piece.style.setProperty('--hop',hop+'%')
+       place(i,from.x+(to.x-from.x)*q,from.y+(to.y-from.y)*q-hop,1,.04*Math.sin(t*2*Math.PI),.12*Math.max(0,1-t*6)+.09*Math.max(0,1-Math.abs(t-.92)*14))
+       if(fx&&!reduced){
+        clear()
+        if(j===91)tileGlow(100,Math.sin(t*Math.PI),'#ffb120')
+        if(j===target)tileGlow(j,.64*Math.sin(t*Math.PI),palette[p.color][2])
+       }
+      }))return
+      for(const token of passed)token.classList.remove('passing')
+     }
+     piece.classList.remove('airborne');clear()
+     if(move.won&&!reduced){
+      const end=pawnCenter(100)
+      await animate(530,t=>{
+       const hop=Math.sin(Math.PI*travelEase(t,.06,.6))
+       place(i,end.x,end.y-hop*52,1+.15*hop,0,.17*Math.max(0,1-Math.abs(t-.61)*9))
+       clear();tileGlow(100,travelEase(t,0,.65),'#ffc12b')
+       if(fx){
+        fx.save();fx.fillStyle='#e19814'
+        const height=travelEase(t,.33,.64)*19
+        fx.fillRect(12,163-height,77,height);fx.fillStyle='#ffdf63';fx.fillRect(10,159-height,81,6)
+        fx.restore()
+       }
+      })
      }
      const route=routes.get(target)
      if(route){
@@ -10034,6 +10540,8 @@ function snakesAndLadders(net){
     }
    }catch{/* The rule engine below completes the pending roll even if art failed. */}
    if(!active()||over)return
+   clear();pad.classList.remove('bonus')
+   for(const piece of pieces)piece.classList.remove('passing','airborne','dazed')
    const committed=climbCommit(s,i,n,expectedRolls)
    if(!committed){busy=false;ready();return}
    save();sync()
@@ -10043,9 +10551,15 @@ function snakesAndLadders(net){
   pad.onclick=()=>{unlock();net?net.send():roll()}
   sync();save()
   if(s.die)roll(true)
-  else {showDie(5);if(!net)ready()}
-  if(freshGame&&net)music.intro(()=>{resume();ready()},{color:palette[a[0].color][1]})
-  else if(freshGame)resume()
+  else{
+   showDie(5)
+   if(!freshGame)ready()
+   else{
+    busy=true
+    if(net)music.intro(reveal,{color:palette[a[0].color][1]})
+    else reveal()
+   }
+  }
  }
  if(net){
   solo=false;count=net.names.length
@@ -10085,7 +10599,11 @@ function addClimbCard(settings){
  if(!g||!r||typeof Path2D==='undefined')return
  g.scale(2,2)
  const route=climbCurve({x:104,y:26},{x:97,y:145},'C46 7 20 61 79 70 S101 109 69 120 Q42 149')
- climbPainter(g).snake(96,route)
+ route.mini=true
+ const draw=()=>{g.clearRect(0,0,220,180);climbPainter(g).snake(96,route)}
+ const artwork=climbArtwork()
+ draw()
+ if(!artwork.complete)artwork.addEventListener('load',()=>{if(body.isConnected)draw()},{once:true})
  r.scale(2.65,2.65)
  climbPainter(r).ladder({x:114,y:75,u:140,v:10,steps:3})
 }
