@@ -228,6 +228,48 @@ const server=http.createServer((req,res)=>{
   }
   await daily.close()
   console.log('Analytics lifecycle, deduplication and test isolation passed')
+  // The Android WebView keeps #ludo as its entry point, including after a shortcut.
+  const app=await browser.newPage({viewport:{width:360,height:640},hasTouch:true,isMobile:true,reducedMotion:'reduce',serviceWorkers:'block'})
+  try{
+   const errors=[]
+   app.on('pageerror',e=>errors.push(e.message))
+   await app.addInitScript(()=>{
+    window.exits=0
+    window.MiniPlayApp={exit:()=>window.exits++}
+    localStorage['ludo.match.v1']=JSON.stringify({mode:1,first:3,difficulty:1,pieces:[[8,-1,-1,-1],[-1,-1,-1,-1]],turn:0,sixes:0,die:0,pending:-1})
+    localStorage['gameweplay.ladders.v1']=JSON.stringify({cpu:false,turn:0,die:0,ms:1234,players:[0,1].map(color=>({name:'Player '+color,color,at:9+color,up:0,down:0,rolls:2}))})
+   })
+   await app.goto(url+'/#ludo')
+   const card=app.getByRole('button',{name:'Play Snakes & Ladders',exact:true})
+   const saves=()=>app.evaluate(()=>[localStorage['ludo.match.v1'],localStorage['gameweplay.ladders.v1']])
+   const before=await saves()
+   assert(await card.isVisible())
+   assert(await card.locator('.viper').evaluate(c=>c.getAnimations().length===0&&c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v)))
+   await app.locator('#ludo .setting').first().getByText('Pass & play').tap()
+   await app.getByRole('button',{name:'4',exact:true}).tap()
+   for(const [width,height] of [[320,568],[390,844],[640,360],[844,390]]){
+    await app.setViewportSize({width,height})
+    assert(await card.evaluate(b=>{
+     const r=b.getBoundingClientRect(),start=document.querySelector('#ludo .start').getBoundingClientRect()
+     return r.height>=44&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&
+      (r.top>=start.bottom||r.left>=start.right)&&b.scrollWidth<=b.clientWidth+1
+    }),'Android shortcut fit at '+width)
+   }
+   await card.tap()
+   await app.locator('#climb .lobby .resume').waitFor()
+   assert.equal(await app.evaluate(()=>current),10)
+   assert.deepEqual(await saves(),before)
+   await app.locator('#game-back').tap()
+   await app.locator('#ludo .resume button').tap()
+   assert.equal(await card.count(),0)
+   assert.equal(await app.evaluate(()=>current),0)
+   assert.equal(await app.evaluate(()=>JSON.parse(localStorage['ludo.match.v1']).pieces[0][0]),8)
+   assert.equal((await saves())[1],before[1])
+   await app.locator('#game-back').tap()
+   assert.equal(await app.evaluate(()=>window.exits),1)
+   assert.deepEqual(errors,[])
+   console.log('Android Ludo shortcut, both saves, game IDs, Back and layout passed')
+  }finally{await app.close()}
   // Check viewport anchoring independent of each game's header and internal scroll.
   const nav=await browser.newPage({hasTouch:true,isMobile:true,reducedMotion:'reduce',serviceWorkers:'block'})
   await nav.route('https://**/*',r=>r.abort())
@@ -239,6 +281,7 @@ const server=http.createServer((req,res)=>{
   try{
    await nav.locator('main .card').first().tap({timeout:5000})
    await nav.locator('#ludo .start').waitFor({timeout:3000})
+   assert.equal(await nav.locator('#ludo .climb-card').count(),0,'Android shortcut stays out of the browser lobby')
   }finally{releaseCSS()}
   await launch
   await nav.locator('#game-back').tap()
