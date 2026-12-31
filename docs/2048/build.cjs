@@ -1,0 +1,13 @@
+// Build the portable review from the unmodified game's pure helpers and official icon.
+const fs=require('node:fs'),path=require('node:path')
+const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8')
+const source=read('../../web/index.html')
+const engine=source.slice(source.indexOf('function gwp2048Move('),source.indexOf('function merge(){'))
+if(!engine.startsWith('function gwp2048Move')||!engine.includes('function gwp2048Progress')||/localStorage|document\.|window\./.test(engine))throw Error('Review engine extraction')
+const logo=fs.readFileSync(path.join(__dirname,'../../web/icons/icon-192.png')).toString('base64')
+const html=read('review.html').replace('/* STYLE */',()=>read('design.css'))
+ .replace('/* PURE */',()=>engine).replace('/* SCREENS */',()=>read('screens.js'))
+ .replace('/* ICON */',()=>logo)
+const file=path.resolve(process.argv[2]||'GameWePlay-2048.html')
+fs.writeFileSync(file,html)
+console.log(file)

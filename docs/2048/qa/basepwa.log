@@ -1,0 +1,8 @@
+Manifest and Chromium installability validation passed
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-q=ride]') to be visible[22m
+
+    at /workspace/tiles-review/baseline/tests/web/pwa-browser.test.js:96:39 {
+  name: 'TimeoutError'
+}

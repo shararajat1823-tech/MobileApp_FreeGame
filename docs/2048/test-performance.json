@@ -1,0 +1,44 @@
+{
+  "browser": "145.0.7632.6",
+  "url": "https://gameweplay.com/test/#2048",
+  "load": {
+    "load": 3053.5,
+    "dom": 2682.100000000093
+  },
+  "before": {
+    "Nodes": 351,
+    "LayoutCount": 10,
+    "RecalcStyleCount": 23,
+    "JSHeapUsedSize": 3133580
+  },
+  "after": {
+    "Nodes": 534,
+    "LayoutCount": 170,
+    "RecalcStyleCount": 335,
+    "JSHeapUsedSize": 2554416
+  },
+  "result": {
+    "ms": 4001.399999999907,
+    "moves": 60,
+    "checked": 60,
+    "frameCount": 240,
+    "fps": 59.97900734742979,
+    "frameMs": [
+      16.7,
+      17.2,
+      20
+    ],
+    "syncMs": [
+      2.3,
+      3.7,
+      5.5
+    ],
+    "nextFrameMs": [
+      16.6,
+      17.2,
+      37.6
+    ],
+    "longTasks": [],
+    "ghosts": 0
+  }
+}

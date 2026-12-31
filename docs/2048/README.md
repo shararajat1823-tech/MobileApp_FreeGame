@@ -32,3 +32,41 @@ The official Option F controller asset, web/icons/icon-192.png from a81d518, has
 ### Recovery
 
 Fetch origin test and confirm the head with git rev-parse HEAD origin/test. Inspect git log -1 -- docs/2048 and git diff --name-only 02c66a6..HEAD. Only this directory belongs to this review. Do not import the earlier unapproved local draft or update motorcycle memory. If the remote changes while writing, stop before pushing and reconcile. A documentation-only rollback should revert just these review commits with a new forward commit on test. Do not reset a branch. There is no game release to reverse.
+
+## 2048-02 · Design selection pending
+
+The verified audit checkpoint is [fe507f2cdcd90e48ad9280c2d5e06dfc38393492](https://github.com/shararajat1823-tech/MobileApp_FreeGame/commit/fe507f2cdcd90e48ad9280c2d5e06dfc38393492). This review is confined to docs/2048. The website and Android bundle still use the unchanged source. Use the commit shown by git log -1 -- docs/2048 for the self-containing review version.
+
+**Recommendation · E, Signature GameWePlay.** It carries the sky blue, purple and yellow from the game catalogue into the opening and results. During play the main action switches to navy, leaving the highest-value tiles as the strongest color. A separate score row makes five-digit numbers readable at phone size. The current goal retains its compact icon slot and the lavender card shows the next target. The championship badge stays below the buttons. At 390 × 844, the board interior remains close to the existing 350 × 423 px area. B is the best alternative if the owner prefers more emphasis on medals.
+
+| Concept | Main design choices | Tradeoff |
+| --- | --- | --- |
+| A · Arctic Blue | Frosted controls, a faceted mountain horizon, blue-dominant tiles, restrained outlines | Very quiet. The opening resembles the hub less closely. |
+| B · Royal Pastel | Lavender arch, gold laurel, serif titles and centered scorecards | Strong award hierarchy. Serif scores look more formal. |
+| C · Pearl Edition | Open white space, crisp rules, matte tiles and reduced elevation | Least visual friction. Less distinctive at first launch. |
+| D · Modern Gradient | Orbital illustration, one gradient score strip and moving reflections | Strong score emphasis can compete with the board. |
+| E · Signature GameWePlay | Option F icon, sky illustration, hub-inspired yellow entry and replay, navy in-game actions | Closest to the existing hub. Yellow is reserved for entry and exit scenes. |
+
+### Browser comparisons
+
+[Portable review](preview/GameWePlay-2048.html) · [Actual TEST recording](preview/current-test.mp4) · [E design walkthrough with independent sample scenes](preview/concept-E.mp4)
+
+The two silent recordings are separate. The concept walkthrough uses the scene selector to jump to saved and terminal fixtures. Nothing in this folder was deployed to the player site.
+
+[Opening](preview/opening.png) · [Continue](preview/resume.png) · [Board](preview/play.png) · [Progress](preview/progress.png) · [Crown](preview/crown.png) · [Settings](preview/settings.png) · [Game over](preview/over.png) · [Results](preview/results.png)
+
+[Current TEST vs. E](preview/compare-play.png) · [QA and outstanding work](QA.md)
+
+### Run the portable design review
+
+From the repository root with Node available, run the following command.
+
+```sh
+node docs/2048/build.cjs /tmp/GameWePlay-2048.html
+```
+
+Open the generated HTML in a browser. No server, network, installation or player data is needed. The source file review.html is the build template. The packaged HTML includes the official icon and copies the existing pure movement and progress helpers at build time. The reviewed output has SHA-256 0e2d89dc3f4a9ef11e8ebada22f39a5eefd731cef224bada1d5671276f42565c.
+
+The scene picker loads matching sample data in each concept. Choose **Gameplay** and swipe left once to earn Bronze. Try Undo and the two goal cards. **Game over** loads a separate finished example. **Tiles & crowns** is a labeled style reference. The demonstration has no storage, external requests, audio, real haptics or result submission. Real saves are never loaded. Switch and offline states illustrate the design. Input and crown transitions are demonstrations of timing. The selector reflects the starting scene while you interact.
+
+The existing game remains the sole product implementation. Keep the selected concept, navigation decisions and supporting visual references in this directory. Await a choice of A, B, C, D or E before any work on opening, gameplay, production integrations or deployment. Do not run release workflows for this review.

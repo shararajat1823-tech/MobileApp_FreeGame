@@ -1,0 +1,21 @@
+{"browser":"145.0.7632.6","total":960,"passed":960,"failed":0,"fails":[]}
+A navigation, help, options, play, win, undo, results and exit passed
+B navigation, help, options, play, win, undo, results and exit passed
+C navigation, help, options, play, win, undo, results and exit passed
+D navigation, help, options, play, win, undo, results and exit passed
+E navigation, help, options, play, win, undo, results and exit passed
+PASS · offline file route, legacy board, score, goal, hint, crown, reported, Undo, unrelated data, mock result and exit
+✔ merge once per tile in all four directions (3.990662ms)
+✔ crowns and goals derive from saved board (0.671467ms)
+✔ hint selects a legal merge without mutation (3.058446ms)
+✔ 1024 direction/board combinations conserve tiles and points (31.153445ms)
+✔ progress matches real board, milestones, current, next and locked goals (1.646894ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 446.926234
+{"action":"restart","offline":true,"serviceWorker":true,"saved":{"2":4,"5":42},"undo":true}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GameWePlay · 2048 design review</title>
+<style>
+*{box-sizing:border-box}
+body{background:#e9eef6;margin:0;color:#172b4e;font:500 15px/1.35 system-ui,sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:0;background:none}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #1379eb;outline-offset:2px}
+svg{display:block}
+.reviewBar{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:16px 3vw;background:white;border-bottom:1px solid #dce4f1}
+.reviewTitle{display:flex;align-items:center;gap:12px}
+.reviewTitle b{font-size:19px;letter-spacing:-.65px}
+.reviewTitle small{display:block;color:#556684;font-size:13px}
+.reviewTitle img{width:40px;height:40px;border-radius:13px}
+.filters,.pager{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center}
+.filters select,.pager button,.label button{font-weight:650;font-size:14px;background:#f3f6fb;border:1px solid #dbe4f2;border-radius:12px;padding:0 12px;min-height:44px}
+.filters select{padding-right:9px}
+.filters button{min-width:44px;min-height:44px;border-radius:12px;background:#1f3966;color:white}
+.stage{display:grid;justify-content:center;align-items:start;gap:clamp(10px,1.3vw,26px);padding:18px 2vw 10px;margin:auto}
+.label{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:10px;text-align:center}
+.label button{min-height:36px;border:0;font-size:clamp(13px,1.05vw,17px);letter-spacing:-.4px;background:transparent;padding:2px}
+.label b{display:inline-grid;place-items:center;background:#fff;border-radius:10px;color:#2551a0;width:29px;height:29px;margin-right:4px}
+.device{position:relative;border-radius:20px;box-shadow:0 0 0 1px #1932591a,0 9px 23px #2c497c13;overflow:hidden}
+.viewport{container-type:size;position:absolute;top:0;left:0;transform-origin:0 0;overflow:hidden}
+.pager{margin:12px 10px 20px}
+.pager button{border-radius:30px;background:white;min-height:40px}
+.pager button[aria-pressed=true]{background:#1e3961;color:white}
+.footnote{text-align:center;margin:15px auto 30px;max-width:720px;padding:0 17px;font-size:13px;color:#51627e}
+.capture .reviewBar,.capture .pager,.capture .label,.capture .footnote{display:none}
+.capture .stage{display:block;padding:0}
+.capture .device,.capture .viewport{width:100vw;height:100dvh;border-radius:0}
+@media(max-width:720px){
+ .reviewBar{justify-content:center;padding:10px 6px;gap:8px}
+ .reviewTitle img{width:28px;height:28px;border-radius:8px}
+ .reviewTitle b{font-size:15px}
+ .reviewTitle small{display:none}
+ .filters{gap:5px}
+ .filters select{max-width:34vw;font-size:13px}
+ .filters #device{display:none}
+ .stage{padding-top:7px}
+ .label{margin-bottom:5px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* STYLE */
+</style></head><body>
+<header class="reviewBar">
+ <div class="reviewTitle"><img alt=""><div><b>GameWePlay · 2048</b><small>Design review · Sample games only</small></div></div>
+ <div class="filters">
+  <select id="choice" aria-label="Concept"><option value="all">Compare all five</option></select>
+  <select id="device" aria-label="Viewport"><option value="390,844">Phone</option><option value="844,390">Landscape</option><option value="768,1024">Tablet</option><option value="1440,900">Desktop</option></select>
+  <button id="prev" aria-label="Previous scene">←</button>
+  <select id="scene" aria-label="Scene"></select>
+  <button id="next" aria-label="Next scene">→</button>
+ </div>
+</header>
+<main class="stage"></main>
+<nav class="pager" aria-label="Compare scenes"></nav>
+<p class="footnote">Choose a scene to compare the same example in every design. Select a title to enlarge it. Try a swipe, the arrow keys, or a control. Scenes use temporary data. No account, real saves, sound, haptics or native services are connected.</p>
+<script>
+'use strict'
+const logo='data:image/png;base64,/* ICON */'
+const variants={A:'Arctic Blue',B:'Royal Pastel',C:'Pearl Edition',D:'Modern Gradient',E:'Signature GameWePlay'}
+const scenes={opening:'Opening',resume:'Continue game',play:'Gameplay',progress:'Goals & Progress',crown:'Achievement',settings:'Settings',over:'Game over',results:'Final results',help:'Tutorial',hint:'Hint',undo:'Undo',restart:'Restart',best:'New best',offline:'Offline',exit:'Return',library:'Tiles & crowns'}
+const sample=[1024,1024,128,16,512,256,64,8,128,32,16,4,32,8,0,0]
+const won=[2048,128,16,0,512,256,64,8,128,32,16,4,32,8,2,0]
+const last=[2048,128,16,2,512,256,64,8,128,32,16,4,32,8,4,2]
+const fmt=n=>n.toLocaleString('en-US')
+const $=s=>document.querySelector(s)
+const params=new URLSearchParams(location.search)
+const capture=Object.hasOwn(variants,params.get('capture'))
+const choice=$('#choice'),scene=$('#scene'),device=$('#device'),stage=$('.stage')
+$('.reviewTitle img').src=logo
+for(const [id,title] of Object.entries(variants))choice.add(new Option(id+' · '+title,id))
+for(const [id,title] of Object.entries(scenes))scene.add(new Option(title,id))
+choice.value=capture?params.get('capture'):innerWidth<800?'E':'all'
+scene.value=Object.hasOwn(scenes,params.get('screen'))?params.get('screen'):'opening'
+document.body.classList.toggle('capture',capture)
+/* PURE */
+/* SCREENS */
+function layout(){
+ if(capture)return
+ const [w,h]=device.value.split(',').map(Number),count=stage.children.length
+ const columns=Math.min(count,Math.max(1,Math.floor(innerWidth/(w>800?480:258))))
+ const scale=Math.min(1,(innerWidth*.96-(columns-1)*Math.max(10,innerWidth*.013))/columns/w,Math.max(570,innerHeight-165)/h)
+ stage.style.gridTemplateColumns='repeat('+columns+','+(w*scale)+'px)'
+ for(const vp of document.querySelectorAll('.viewport')){
+  Object.assign(vp.style,{width:w+'px',height:h+'px',transform:'scale('+scale+')'})
+  Object.assign(vp.parentNode.style,{width:w*scale+'px',height:h*scale+'px'})
+ }
+}
+function show(){
+ stage.replaceChildren()
+ for(const [id,title] of Object.entries(variants)){
+  if(choice.value!=='all'&&choice.value!==id)continue
+  const panel=document.createElement('section')
+  panel.innerHTML=`<div class="label"><button><b>${id}</b> ${title}</button></div><div class="device"><div class="viewport"></div></div>`
+  panel.querySelector('button').onclick=()=>{choice.value=choice.value==='all'?id:'all';show()}
+  stage.append(panel)
+  mount(panel.querySelector('.viewport'),id,scene.value)
+ }
+ $('.pager').innerHTML=Object.entries(scenes).map(([id,title])=>`<button data-screen="${id}" aria-pressed="${id===scene.value}">${title}</button>`).join('')
+ layout()
+}
+$('.pager').onclick=e=>{if(e.target.dataset.screen){scene.value=e.target.dataset.screen;show()}}
+for(const n of [scene,device,choice])n.onchange=show
+function step(dir){scene.selectedIndex=(scene.selectedIndex+scene.length+dir)%scene.length;show()}
+$('#next').onclick=()=>step(1)
+$('#prev').onclick=()=>step(-1)
+addEventListener('resize',layout)
+show()
+</script></body></html>

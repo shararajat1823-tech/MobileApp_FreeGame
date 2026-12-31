@@ -1,0 +1,32 @@
+✔ merge once per tile in all four directions (4.098313ms)
+✔ crowns and goals derive from saved board (0.462035ms)
+✔ hint selects a legal merge without mutation (2.626206ms)
+✔ 1024 direction/board combinations conserve tiles and points (29.569195ms)
+✔ progress matches real board, milestones, current, next and locked goals (1.316685ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.898872
+2048 computed theme verified (background, board, empty cells, action and next goal)
+2048 crowns, goal upgrades, legacy resume, hint, undo and rapid inputs passed
+Live site staged from fixture
+Test site staged at /test/ from preview (15 pages)
+Viewport 390 390
+Viewport 820 820
+Viewport 1440 1440
+Viewport 320 320
+Viewport 844 844
+Shared profile, round counts, avatar and literal name persistence passed
+Analytics lifecycle, deduplication and test isolation passed
+All eight Tic Tac Toe lines, result previews, replay and draw passed
+locator.waitFor: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for locator('#vx') to be visible[22m
+
+    at /workspace/GWP-2048-v4/tests/web/gameplay-interactions.test.js:328:16 {
+  name: 'TimeoutError'
+}

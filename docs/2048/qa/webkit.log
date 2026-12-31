@@ -1,0 +1,12 @@
+browserType.launch:
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Missing libraries:                                   ║
+║     libcairo-script-interpreter.so.2                 ║
+║     libhidapi-hidraw.so.0                            ║
+║     libGLESv2.so.2                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /workspace/GWP-2048-v4/docs/2048/check.cjs:15:29
+    at Object.<anonymous> (/workspace/GWP-2048-v4/docs/2048/check.cjs:108:3) {
+  name: 'Error'
+}
