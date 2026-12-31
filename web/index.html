@@ -381,6 +381,48 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #ludo .resume small{margin:2px 0 0;color:#586078}
 #ludo .resume button{margin-left:auto;padding:0 16px;background:var(--indigo);font-size:15px}
 #ludo .start{margin-top:3px;min-height:56px}
+/* Android lobby shortcut. Keep the whole card a single touch target. */
+#ludo .climb-card{
+ display:grid;grid-template: minmax(0,1fr) / 28% 1fr auto;gap:4px;align-items:center;
+ width:100%;height:clamp(60px,8.5dvh,76px);margin:6px 0 3px;padding:0 10px 0 0;
+ background:linear-gradient(105deg,#f1f0ff,#fff 43%);border:2px solid #e4e1fa;border-radius:19px;
+ color:var(--ink);font-size:clamp(14px,4vw,17px);letter-spacing:-.45px;font-weight:800;
+ box-shadow:0 4px 0 #d5d1f2,0 9px 16px #3631791a;transition:transform .15s
+}
+#ludo .climb-card:active{transform:translateY(2px)}
+#ludo .climb-card .play-chip{
+ display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;
+ border-radius:24px;background:linear-gradient(155deg,#5449e9,#3022ad);color:white;
+ font-size:14px;font-weight:750;box-shadow:0 2px 0 #241888,0 4px 7px #271b9b30
+}
+#ludo .play-chip::after{content:"";border:6px solid transparent;border-right:0;border-left:9px solid white}
+#ludo .climb-mini{
+ position:relative;display:block;width:100%;max-width:113px;aspect-ratio:220/180;
+ justify-self:center;transform:translate(-2%,-5%);filter:drop-shadow(0 6px 4px #37204638)
+}
+#ludo .climb-mini::before{
+ content:"";position:absolute;inset:12% 10%;border-radius:11%;border:3px solid #f7bb43;
+ transform:rotate(-17deg) skewX(9deg);box-shadow:inset 0 0 0 1px white,0 2px #cb7d21,0 5px #86501e;
+ background:linear-gradient(135deg,#ffffff65,transparent 60%),repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/50% 50%,conic-gradient(#ff8465 25%,#ffce58 0 50%,#58cdbf 0 75%,#ff9b6e 0)
+}
+#ludo .climb-mini canvas{position:absolute;inset:0;width:100%;height:100%}
+#ludo .climb-mini img{position:absolute;width:18%;bottom:14%;left:48%;filter:drop-shadow(0 2px 1px #32122063)}
+@media(prefers-reduced-motion:no-preference){
+ #ludo .climb-mini .viper{transform-origin:38% 77%;animation:climbSway 3.4s ease-in-out infinite}
+}
+@keyframes climbSway{50%{transform:rotate(3deg) translateY(-1px)}}
+@media(orientation:portrait) and (min-height:760px){
+ #ludo .climb-card{margin:12px 0 4dvh}
+}
+@media(max-height:660px),(max-width:360px){
+ #ludo .climb-card{height:55px;margin:3px 0;padding-right:7px;font-size:13px;gap:2px}
+ #ludo .climb-mini{max-width:82px}
+ #ludo .climb-card .play-chip{padding:6px 9px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:560px){
+ #ludo .climb-card{height:48px;margin:0;font-size:13px}
+ #ludo .climb-mini{max-width:69px}
+}
 @media(max-height:800px){
  #ludo .lobby.local{gap:8px}
  #ludo .local .settings{gap:10px}
@@ -4092,6 +4134,8 @@ const playerProfile=(()=>{
  return {mount,finish,read,visit,swap}
 })()
 function home(){
+ // The Android WebView keeps the original game slug when a lobby opens another game.
+ if(inApp()&&location.hash==='#ludo'&&current===gameSlugs['snakes-and-ladders'])return play(gameSlugs.ludo)
  if(inApp()){try{MiniPlayApp.exit();return}catch{}}
  if(activeRoom?.confirmExit(home))return
  // Consume the game entry, so repeated visits never stack duplicate home pages.
@@ -9283,8 +9327,8 @@ function climbReadSave(s){
 }
 // Sample the same cubic/quadratic curves as the painted path. No detached SVG
 // getTotalLength()/getPointAtLength() dependency (works in mobile WebViews too).
-function climbCurve(from,to,bends){
- const begin=ladderPosition(from),end=ladderPosition(to),tokens=(bends+' '+end.x+' '+end.y).match(/[CSQ]|-?\d+(?:\.\d+)?/g)||[];
+function climbCurve(begin,end,bends){
+ const tokens=(bends+' '+end.x+' '+end.y).match(/[CSQ]|-?\d+(?:\.\d+)?/g)||[];
  let start=begin,lastControl=null,previous='',i=0;const points=[begin],lengths=[0];
  const point=()=>({x:Number(tokens[i++]),y:Number(tokens[i++])})
  const add=p=>{const a=points[points.length-1];lengths.push(lengths[lengths.length-1]+Math.hypot(p.x-a.x,p.y-a.y));points.push(p)}
@@ -9306,15 +9350,15 @@ function climbCurve(from,to,bends){
   const a=points[lo],b=points[hi],t=(d-lengths[lo])/(lengths[hi]-lengths[lo]||1);
   return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}
  }
- return {len,getPointAtLength}
+ const next=getPointAtLength(1)
+ return {...begin,curve:{len,getPointAtLength},len,angle:Math.atan2(next.y-begin.y,next.x-begin.x)}
 }
 function climbBoardRoutes(){
  const routes=new Map();
  CLIMB_LADDERS.forEach(([from,to])=>{const {x,y}=ladderPosition(from),{x:u,y:v}=ladderPosition(to),length=Math.hypot(u-x,v-y);routes.set(from,{x,y,u,v,to,steps:Math.max(1,Math.round(length/39))})});
  CLIMB_SNAKES.forEach(([from,to,bends,ink,base,light])=>{
-  const {x,y}=ladderPosition(from),curve=climbCurve(from,to,bends),len=curve.len,point=d=>curve.getPointAtLength(d);
-  const p=point(1),q=point(0);
-  routes.set(from,{x,y,to,ruby:from===99,ink,base,light,curve,len,angle:Math.atan2(p.y-q.y,p.x-q.x)});
+  const route=climbCurve(ladderPosition(from),ladderPosition(to),bends)
+  routes.set(from,{...route,to,ruby:from===99,ink,base,light});
  })
  return routes;
 }
@@ -9351,9 +9395,7 @@ function fallbackClimbBoard(track,paths){
  track.insertAdjacentHTML('afterbegin',`<svg class="surface climb-fallback" viewBox="0 0 1000 ${climbHeight}" preserveAspectRatio="none" role="img" aria-label="Snakes and ladders board, squares 1 to 100">${tiles}${routes}${labels}</svg>`)
 }
 
-function drawLadderBoard(canvas,routes=climbBoardRoutes()){
- const g=canvas.getContext('2d');if(!g)throw Error('Board canvas unavailable')
- g.scale(canvas.width/1000,canvas.height/climbHeight)
+function climbPainter(g){
  function path(c,d,fill,stroke,width=2){
   const p=new Path2D(d)
   if(fill){c.fillStyle=fill;c.fill(p)}
@@ -9363,19 +9405,8 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
   c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fillStyle=fill;c.fill()
  }
  g.lineJoin=g.lineCap='round'
- g.fillStyle='#fff';g.fillRect(0,0,1000,climbHeight)
- for(let n=1;n<=100;n++){
-  const {x:a,y:b}=climbCell(n)
-  g.save();g.translate(a,b)
-  const tile='M11 2H89Q98 2 98 12V166Q98 176 89 176H11Q2 176 2 166V12Q2 2 11 2Z'
-  path(g,tile,climbTile(n),'#fff',1.5)
-  g.restore()
- }
- // Start and finish markers supplement the numbers without replacing them.
- path(g,'M25 1710H70M55 1695L71 1710 55 1725',null,'#128e63',7)
- path(g,'M26 115L20 92 38 99 51 83 64 99 82 92 76 115Z M29 122H73','#f8bd47','#ce962d',2.2)
- for(const [from] of CLIMB_LADDERS){
-  climbLadderSegments(routes.get(from),(x,y,u,v,rung)=>{
+ function ladder(route){
+  climbLadderSegments(route,(x,y,u,v,rung)=>{
    const w=rung?6.2:6.7
    for(const [width,color,d] of [[w+2,'#70451e2a',2.3],[w,'#835026',0],[w*.73,'#cb8843',-.25],[w*.32,'#ffe2a2',-1.05]]){
     g.lineWidth=width;g.strokeStyle=color
@@ -9485,11 +9516,30 @@ function drawLadderBoard(canvas,routes=climbBoardRoutes()){
  }
  // Stable visual palette: retaining a snake also retains its original skin.
  const skinIndex={96:0,94:1,92:2,79:5,55:6,53:7,48:8,42:10,24:12,99:14}
- for(const [from] of CLIMB_SNAKES){
-  const route=routes.get(from),skin=skinFor(route,skinIndex[from])
-  Object.assign(route,skin)
+ function snake(from,route){
+  Object.assign(route,skinFor(route,skinIndex[from]))
   viper(route)
  }
+ return {path,ladder,snake,head}
+}
+
+function drawLadderBoard(canvas,routes=climbBoardRoutes()){
+ const g=canvas.getContext('2d');if(!g)throw Error('Board canvas unavailable')
+ g.scale(canvas.width/1000,canvas.height/climbHeight)
+ const {path,ladder,snake,head}=climbPainter(g)
+ g.fillStyle='#fff';g.fillRect(0,0,1000,climbHeight)
+ for(let n=1;n<=100;n++){
+  const {x:a,y:b}=climbCell(n)
+  g.save();g.translate(a,b)
+  const tile='M11 2H89Q98 2 98 12V166Q98 176 89 176H11Q2 176 2 166V12Q2 2 11 2Z'
+  path(g,tile,climbTile(n),'#fff',1.5)
+  g.restore()
+ }
+ // Start and finish markers supplement the numbers without replacing them.
+ path(g,'M25 1710H70M55 1695L71 1710 55 1725',null,'#128e63',7)
+ path(g,'M26 115L20 92 38 99 51 83 64 99 82 92 76 115Z M29 122H73','#f8bd47','#ce962d',2.2)
+ for(const [from] of CLIMB_LADDERS)ladder(routes.get(from))
+ for(const [from] of CLIMB_SNAKES)snake(from,routes.get(from))
  g.font='700 32px Arial,sans-serif';g.fillStyle='#183451';g.strokeStyle='#fff';g.lineJoin='round';g.lineWidth=7
  for(let n=1;n<=100;n++){
   const {x,y}=climbLabel(n)
@@ -10023,6 +10073,22 @@ const ludoHues=['#E74A6C','#23B26D','#F5B921','#2F6FE4']
 function ludoColors(count){
  return range(count).map(t=>(ludoFirst+t*(count===2?2:1))%4)
 }
+function addClimbCard(settings){
+ const card=btn(settings,'',()=>play(gameSlugs['snakes-and-ladders']))
+ card.className='climb-card'
+ card.setAttribute('aria-label','Play Snakes & Ladders')
+ card.innerHTML=`<span class="climb-mini" aria-hidden="true"><canvas class="viper" width="440" height="360"></canvas><canvas width="440" height="360"></canvas>${ludoPawn(0)}</span>
+  <span>Snakes &amp; Ladders</span><span class="play-chip">Play</span>`
+ // Paint once with the board renderer. Only the snake layer moves.
+ const [body,rail]=card.querySelectorAll('canvas')
+ const g=body.getContext('2d'),r=rail.getContext('2d')
+ if(!g||!r||typeof Path2D==='undefined')return
+ g.scale(2,2)
+ const route=climbCurve({x:104,y:26},{x:97,y:145},'C46 7 20 61 79 70 S101 109 69 120 Q42 149')
+ climbPainter(g).snake(96,route)
+ r.scale(2.65,2.65)
+ climbPainter(r).ladder({x:114,y:75,u:140,v:10,steps:3})
+}
 function ludo(match,net){
  const ring=[81,66,51,36,21,6,7,8,23,38,53,68,83,99,100,101,102,103,104,119,134,133,132,131,130,129,143,158,173,188,203,218,217,216,201,186,171,156,141,125,124,123,122,121,120,105,90,91,92,93,94,95]
  const starts=[47,8,21,34],index=(k,v)=>(starts[k]+v)%ring.length
@@ -10166,6 +10232,7 @@ function ludo(match,net){
   })
   startButton.className='gold start'
   startButton.insertAdjacentHTML('afterbegin',icon('play'))
+  if(inApp())addClimbCard(settings)
   if(friendsAvailable()){
    const launch=document.createElement('div')
    launch.className='launch';settings.append(launch);launch.append(startButton)
