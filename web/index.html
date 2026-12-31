@@ -499,9 +499,11 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 @supports not (height:1cqh){#ludo .display{display:none}}
 @media(prefers-reduced-motion:reduce){#ludo *,#ludo *:before,#ludo *:after{animation:none!important;transition:none!important}#ludo .spark{display:none}}
 /* 2048 */
-#tiles{position:fixed;inset:0;overflow:auto;background:linear-gradient(145deg,#f8fbff,#e3effc 65%,#edf2ff);color:#192b54;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));display:flex;user-select:none;font-family:system-ui,sans-serif;color-scheme:light}
+#tiles{position:fixed;inset:0;overflow:auto;background:linear-gradient(145deg,#f8fbff,#e3effc 65%,#edf2ff);color:#192b54;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;--tile-gap:clamp(8px,1.6dvh,14px);user-select:none;font-family:system-ui,sans-serif;color-scheme:light}
 #tiles:focus{outline:none}
-#tiles section{width:min(100%,480px);margin:auto;display:grid;gap:clamp(8px,1.6dvh,14px)}
+/* Balance the new link on tall phones. Give that space back before shrinking the board. */
+#tiles::before{content:"";flex:0 1 calc(44px + var(--tile-gap))}
+#tiles section{width:min(100%,480px);margin:auto;display:grid;gap:var(--tile-gap);flex:none;max-height:100%;grid-template-rows:auto auto minmax(0,1fr) auto auto}
 #tiles header{height:44px}
 #tiles h1{margin:0;font:800 clamp(25px,8vw,40px)/1 system-ui;letter-spacing:-.035em}
 #tiles .head-actions{display:flex;gap:5px}
@@ -516,6 +518,8 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #tiles .scores>:is(div,button){min-width:0;background:linear-gradient(#fbfdff,#e9f2fc);border:1px solid #fff;border-radius:12px;padding:7px 2px;position:relative;box-shadow:0 2px 8px #355e9b12}
 #tiles .scores>button{display:block;min-height:0;gap:0;font:inherit;box-shadow:0 2px 8px #355e9b12}
 #tiles .scores .current-goal{background:linear-gradient(#eaf4ff,#d0e4fc)}
+#tiles .goal-meter{position:absolute;bottom:3px;left:10px;right:10px;height:3px;background:#b3c9eb;border-radius:4px}
+#tiles .goal-meter::after{content:"";display:block;width:var(--progress);height:100%;border-radius:inherit;background:linear-gradient(90deg,#538acb,#6564bd);transition:width .22s ease-out}
 #tiles .scores .next-goal{background:linear-gradient(#f7efff,#e9dffb);color:#53468c}
 #tiles small{display:block;color:inherit;font:650 clamp(9px,2.8vw,12px)/1.2 system-ui;white-space:nowrap;margin:0}
 #tiles strong{display:block;overflow-wrap:anywhere;font:750 clamp(13px,4.2vw,23px)/1.2 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.035em;margin-top:3px}
@@ -524,7 +528,7 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #tiles .crown[hidden]{display:none}
 #tiles .crown svg{width:100%;height:100%;stroke:var(--crown-edge);fill:var(--crown-fill);stroke-width:1.2}
 #tiles .gain{position:absolute;right:4%;top:40%;font-size:13px;font-weight:800;color:#174a91;text-shadow:0 1px 3px white;z-index:3;pointer-events:none}
-#tiles .well{height:min(calc(100dvh - 166px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),calc((100vw - 24px)*1.2),570px);min-height:205px;padding:7px;border:1px solid #fff;border-radius:19px;background:#c9ddf4;box-shadow:inset 0 0 0 3px #ffffff75,0 5px 18px #41699822}
+#tiles .well{height:min(calc((100vw - 24px)*1.2),570px);max-height:100%;min-height:205px;padding:7px;border:1px solid #fff;border-radius:19px;background:#c9ddf4;box-shadow:inset 0 0 0 3px #ffffff75,0 5px 18px #41699822}
 #tiles .grid{position:relative;width:100%;height:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:2.4%;touch-action:none;container-type:inline-size;isolation:isolate}
 #tiles .slot,#tiles .tile{border-radius:clamp(7px,2.5vw,15px)}
 #tiles .slot{background:#bcd3ec;box-shadow:inset 0 1px 3px #496a9620}
@@ -532,23 +536,35 @@ footer{justify-content:center;flex-wrap:wrap}canvas{width:100%;height:100%;displ
 #tiles .tile.milestone{box-shadow:inset 0 0 0 1.5px #fff8d8,0 1px 6px #876b3730}
 #tiles .tile.ghost{z-index:2}
 #tiles footer{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:6px}
+#tiles .goals-link{justify-self:center;gap:7px;font-weight:550;letter-spacing:-.015em;background:none;border:0;box-shadow:none;color:#435d94}
+#tiles .goals-link svg{width:18px;height:18px}
+#tiles .goals-link svg:last-child{width:15px;height:15px}
 #tiles .primary{background:linear-gradient(145deg,#294c80,#192f57);color:#fff;border-color:#fff;box-shadow:0 3px 8px #233f7129}
 #tiles p{margin:0;color:#435776;font:550 14px/1.4 system-ui;min-height:0}
 #tiles dialog{background:#f6faff;color:#192b54;width:min(88vw,320px);border:1px solid #fff;border-radius:19px;padding:18px;box-shadow:0 12px 35px #18224735}
 #tiles dialog::backdrop{background:#19234366}
 #tiles dialog h2{font-size:21px;margin:0 0 8px}
 #tiles dialog button{width:100%;margin-top:9px}
+#tiles .tutorial{display:grid;gap:9px;margin:13px 0 15px}
+#tiles .tutorial p{color:inherit;font-weight:425;line-height:1.44}
+#tiles .examples{display:grid;gap:7px;padding:6px 0}
+#tiles .merge-example{display:flex;justify-content:center;align-items:center;gap:11px;font:500 17px system-ui;color:#435d94}
+#tiles .merge-example span{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--paint);box-shadow:inset 0 0 0 1px #ffffffac,0 2px 3px #24385a19;color:#192b54;font-weight:660}
 #tiles .milestone-note[open]{position:fixed;inset:auto 8px calc(5px + env(safe-area-inset-bottom));margin:0 auto;z-index:5;padding:7px 9px;width:min(95vw,440px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;text-align:left;pointer-events:none}
 #tiles .milestone-note h2{font-size:15px;margin:0}
 #tiles .milestone-note p{font-size:11px}
 #tiles .milestone-note button{grid-column:2;grid-row:1/3;min-height:44px;margin:0;padding:0 9px;pointer-events:auto}
 @media(max-height:580px) and (orientation:landscape){
- #tiles section{width:min(100%,740px);grid-template-columns:min(calc(100dvh - 38px),55%) 1fr;align-items:center}
- #tiles .well{grid-row:1/4;grid-column:1;height:100%;min-height:0;aspect-ratio:1}
+ #tiles{padding-left:calc(64px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}
+ #tiles::before{display:none}
+ #tiles section{width:min(100%,740px);grid-template-columns:min(calc(100dvh - 38px - env(safe-area-inset-bottom) - env(safe-area-inset-top)),51%) minmax(0,1fr);grid-template-rows:repeat(4,auto);align-items:center}
+ #tiles .well{grid-row:1/5;grid-column:1;width:100%;height:auto;min-height:0;aspect-ratio:1}
+ #tiles header>.gwp-back-slot{display:none}
  #tiles header button{min-height:40px;width:40px}
  #tiles h1{font-size:24px}
  #tiles .scores{grid-template-columns:1fr 1fr}
- #tiles footer button{font-size:12px;padding:0 4px}
+ #tiles footer button{font-size:12px;padding:0 3px;gap:2px;white-space:nowrap}
+ #tiles footer svg{width:16px;height:16px}
 }
 @media(prefers-reduced-motion:reduce){#tiles *,#tiles *:before,#tiles *:after{animation:none!important;transition:none!important}}
 
@@ -1701,11 +1717,12 @@ body:has(#climb .match)>#game-back svg{box-sizing:border-box;width:36px;height:3
 #climb .hint{grid-area:2/3;justify-self:start;color:#6654bd;text-align:left}
 #climb .hint:empty{display:none}
 #climb .pad{position:relative;grid-area:1/2/2/4;justify-self:center;width:var(--die);height:var(--die);padding:0;border:none;background:transparent;box-shadow:none}
-#climb .pad:disabled{filter:saturate(.85);cursor:wait}
+#climb .pad:disabled{cursor:wait}
 #climb .pad canvas{filter:drop-shadow(0 2px 2px #56392926);width:100%;height:100%;pointer-events:none}
 #climb .climb-fallback{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 #climb .climb-pawn-fallback{font-size:clamp(20px,6vw,38px);line-height:1;color:var(--c,#207542);text-shadow:0 1px 2px white}
-#climb .die-number{font-size:33px;color:var(--primary-dark);font-weight:600}
+#climb .die-number{display:grid;place-items:center;width:74%;height:74%;border-radius:20%;background-color:var(--die-tint);color:white;font:600 calc(var(--die)*.51)/1 system-ui;box-shadow:inset 0 -3px 2px #17123224,0 2px 4px #15234926}
+#climb .pad canvas[data-color="2"]+.die-number{color:#18223b}
 #climb canvas[hidden]{display:none!important}
 @media(max-height:740px){
  #climb .match header{padding-block:0 5px;row-gap:2px}
@@ -5499,7 +5516,7 @@ function merge(){
   <header><span class="gwp-back-slot" aria-hidden="true"></span><h1>2048</h1><div class="head-actions">
    <button class="sound"></button><button class="options" aria-label="Game options">${icon('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2')}</button></div></header>
   <div class="scores">
-   <button type="button" class="current-goal" aria-haspopup="dialog"><small class="goal-name"><span class="crown" hidden></span>Current Goal</small><strong></strong></button>
+   <button type="button" class="current-goal" aria-haspopup="dialog"><small class="goal-name"><span class="crown" hidden></span>Current Goal</small><strong></strong><span class="goal-meter" aria-hidden="true"></span></button>
    <button type="button" class="next-goal" aria-haspopup="dialog"><small>Next Goal</small><strong></strong></button>
    <div class="score"><small>Score</small><strong aria-live="polite"></strong></div>
    <div class="best"><small>Best</small><strong></strong></div>
@@ -5508,6 +5525,7 @@ function merge(){
   <footer><button class="undo">${icon('M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2')}Undo</button>
    <button class="hint">${icon('M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z')}<span>Hint</span></button>
    <button class="primary">${icon('M4 10a8 8 0 1 1 1 7M4 4v6h6')}New Game</button></footer>
+  <button type="button" class="goals-link" aria-haspopup="dialog">${icon('M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 7-7m-2 2V4l3-3v3h3l-3 3Z')}Goals &amp; Progress${icon('M9 5l7 7-7 7')}</button>
   <dialog aria-labelledby="tile-title"></dialog>
  </section></div>`
  const root=main.firstChild,find=s=>root.querySelector(s)
@@ -5515,7 +5533,7 @@ function merge(){
  const board=area,dialog=find('dialog'),undo=find('.undo'),sound=find('.sound'),hint=find('.hint'),crown=find('.crown')
  const scoreLabel=find('.score strong'),bestLabel=find('.best strong'),goalLabel=find('.current-goal strong'),nextLabel=find('.next-goal strong')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- const palette=['#e6f1ff','#c7dff9','#b2c9f5','#a7b3eb','#9ca1e7','#9291dc','#8980d4','#7d73cb','#7565bb','#6659ad']
+ const palette=['#e6f1ff','#d4ccff','#b2c9f5','#a7b3eb','#9ca1e7','#9291dc','#8980d4','#7d73cb','#7565bb','#6659ad']
  const metals=[['#e1ad78','#945a30'],['#e1e8f0','#677a90'],['#f7d575','#a77918'],['#c8e2ec','#52768b'],['#9ee6f3','#187997'],['#d5b3f5','#7046a2'],['#ffd989','#a86422']]
  const fmt=n=>Number(n).toLocaleString('en-US')
  let cells,score,prev,muted=false,vibration=true,reported=false,kind='',hintTimer
@@ -5532,7 +5550,8 @@ function merge(){
  function showGoal(celebrate=false){
   const m=gwp2048Milestone(cells)
   goalLabel.textContent=fmt(m.current);nextLabel.textContent=fmt(m.next)
-  find('.current-goal').setAttribute('aria-label','Current Goal '+fmt(m.current)+', Goals & Progress')
+  find('.goal-meter').style.setProperty('--progress',100*m.highest/m.current+'%')
+  find('.current-goal').setAttribute('aria-label','Current Goal '+fmt(m.current)+', highest tile '+fmt(m.highest)+', Goals & Progress')
   find('.next-goal').setAttribute('aria-label','Next Goal '+fmt(m.next)+', Goals & Progress')
   crown.hidden=!m.crown;crown.dataset.tier=m.crown||''
   if(m.crown){
@@ -5638,9 +5657,8 @@ function merge(){
   closeNote();clearHint();cells=prev.cells;score=prev.score;prev=null;save();draw()
  }
  function openProgress(){
-  if(dialog.open&&kind!=='milestone'&&kind!=='options')return
+  if(dialog.open&&kind!=='milestone')return
   closeNote()
-  if(dialog.open)dialog.close()
   clearHint();kind='progress';dialog.className='progress-screen'
   dialog.innerHTML='<div class="progress-header"><button type="button" aria-label="Back to board">'+icon('M15 5l-7 7 7 7')+'</button><h2 id="tile-title">Goals &amp; Progress</h2></div><div class="progress-body"><p class="progress-summary"></p><ol class="progress-list"></ol><div class="progress-end"><b aria-hidden="true">∞</b>Keep merging. Your next goal doubles as you progress.</div></div>'
   const m=gwp2048Milestone(cells)
@@ -5670,13 +5688,20 @@ function merge(){
   const active=list.querySelector('[aria-current]')
   if(active&&active.offsetTop>dialog.querySelector('.progress-body').clientHeight*.75)active.scrollIntoView({block:'center'})
  }
+ function tileTutorial(){
+  const sample=n=>`<span style="--paint:${palette[Math.log2(n)-1]}">${n}</span>`
+  const example=n=>`<div class="merge-example" role="img" aria-label="${n} plus ${n} makes ${n*2}">${sample(n)} + ${sample(n)}${icon('M4 12h16m-6-6 6 6-6 6')}${sample(n*2)}</div>`
+  const move=matchMedia('(pointer:fine)').matches?'Swipe or use the arrow keys':'Swipe'
+  return `<div class="tutorial"><p>${move} to move all tiles. Matching tiles combine into one.</p>
+   <div class="examples">${example(2)}${example(4)}</div><p>Reach 2,048 to earn a crown.</p></div>`
+ }
  function promptGame(type,m=null){
   closeNote();kind=type
   const won=type==='milestone',restart=type==='restart',options=type==='options'
   dialog.className=won?'milestone-note':''
-  dialog.innerHTML='<h2 id="tile-title"></h2><p></p>'
+  dialog.innerHTML='<h2 id="tile-title"></h2>'+(options?tileTutorial():'<p></p>')
   dialog.querySelector('h2').textContent=won?fmt(m.highest)+' reached!':restart?'Start a new game?':options?'How to play':'Game over'
-  dialog.querySelector('p').textContent=won?m.crown+' Crown earned · Target '+fmt(m.current):restart?'Your current board will be cleared.':options?'Swipe or use the arrow keys to move tiles. Equal numbers merge once per move. Reach 2048 and keep doubling your goal.':'Score '+fmt(score)+' · Best '+fmt(records[current])
+  if(!options)dialog.querySelector('p').textContent=won?m.crown+' Crown earned · Target '+fmt(m.current):restart?'Your current board will be cleared.':'Score '+fmt(score)+' · Best '+fmt(records[current])
   if(won){
    btn(dialog,'Keep playing',closeNote).className='primary'
    dialog.show()
@@ -5687,7 +5712,6 @@ function merge(){
    btn(dialog,vibration?'Vibration: On':'Vibration: Off',()=>{
     vibration=!vibration;save();dialog.querySelector('button').textContent=vibration?'Vibration: On':'Vibration: Off'
    })
-   btn(dialog,'Goals & Progress',openProgress)
    btn(dialog,'Close',()=>{dialog.close();kind='';root.focus({preventScroll:true})}).className='primary'
   }else{
    if(!restart&&!reported){reported=true;save();appResult({score,won:gwp2048Milestone(cells).rank>0})}
@@ -5732,7 +5756,7 @@ function merge(){
  undo.onclick=restore
  find('footer .primary').onclick=()=>promptGame('restart')
  find('.options').onclick=()=>promptGame('options')
- find('.current-goal').onclick=find('.next-goal').onclick=openProgress
+ find('.current-goal').onclick=find('.next-goal').onclick=find('.goals-link').onclick=openProgress
  hint.onclick=()=>{
   closeNote();clearHint();const d=gwp2048Hint(cells);if(d===null)return
   const arrows=['↑','→','↓','←'],names=['up','right','down','left']
@@ -7863,13 +7887,15 @@ function brick(){
  if(S.full||S.full==null&&matchMedia('(pointer:coarse)').matches)setFocus(true)
  fit();sync(true);raf=requestAnimationFrame(frame)
 }
+const LUDO_PAWN_TINT=['#e8202f','#04ab5e','#ffb505','#1b6aea']
+function ludoRGB(tint){return tint.slice(1).match(/../g).map(hex=>parseInt(hex,16))}
 // Render each turned pawn once, projecting its circular profile from above.
 function ludoPawn(k){
  const cache=ludoPawn.images??=[]
  if(cache[k])return cache[k]
  const c=document.createElement('canvas'),w=c.width=180,h=c.height=250
  const ctx=c.getContext('2d'),img=ctx.createImageData(w,h)
- const rgb=[[232,32,47],[4,171,94],[255,181,5],[27,106,234]][k]
+ const rgb=ludoRGB(LUDO_PAWN_TINT[k])
  const profile=[[0,0],[0,67],[2,72],[5,76],[11,76],[14,74],[16,69],[17,65],[19,65],[20,69],[24,69],[28,64],[32,55],[36,48],[42,41],[52,34],[64,28],[77,24],[92,22],[100,23],[104,26],[105,33],[108,36],[112,36],[115,34],[117,29],[118,26],[124,26]]
  for(let n=-59;n<=90;n++){
   const a=n*Math.PI/180
@@ -7908,7 +7934,7 @@ function ludoDie(canvas,value,animate=false,done,onVisualError){
  canvas.width=canvas.height=Math.round(120*dpr)
  const compact=!!canvas.closest('.seat')
  const tint=canvas.dataset.tint
- const rgb=tint&&tint.slice(1).match(/../g).map(hex=>parseInt(hex,16))
+ const rgb=tint&&ludoRGB(tint)
  const whitePips=tint&&canvas.dataset.color!=='2'
  const top=[0,2,6,2,2,1,5][value],right=[0,3,3,6,1,3,3][value]
  let last=performance.now(),elapsed=0
@@ -10079,6 +10105,8 @@ function snakesAndLadders(net){
    turn.firstChild.textContent=s.cpu&&!s.turn?'Your turn':p.name+'’s turn'
    // As in Ludo, the die takes the colour of the player whose turn it is.
    cube.dataset.color=k
+   cube.dataset.tint=LUDO_PAWN_TINT[k]
+   pad.style.setProperty('--die-tint',cube.dataset.tint)
   }
   // A roll remains pending until travel ends. Visual failures are skipped,
   // and detached matches resolve without writing over a newer match.
@@ -10385,8 +10413,8 @@ function snakesAndLadders(net){
   async function ready(extra=false){
    if(!active()||over)return
    sync();busy=false
-   // Use the ivory die with the incoming player's colour in the turn indicator.
-   if(!cube.hidden)try{ludoDie(cube,+pad.dataset.value||5)}catch{}
+   // Keep the last roll visible as the die changes to the incoming pawn's colour.
+   if(!cube.hidden)showDie(+pad.dataset.value||5)
    if(computer()){
     stopClock()
     pad.disabled=true

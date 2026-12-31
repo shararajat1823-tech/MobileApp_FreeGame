@@ -25,6 +25,26 @@ async function setup(page,s){
  await page.locator('#climb .track').waitFor()
 }
 async function force(page,n){await page.evaluate(n=>{Math.random=()=> (n-.5)/6},n)}
+// Saved colours are red, blue, green, gold. Check the painted face as well as the pawn index.
+const pawnRGB=[[232,32,47],[27,106,234],[4,171,94],[255,181,5]]
+async function dieColour(page,colour){
+ const cube=page.locator('#climb .pad canvas')
+ assert(await cube.isVisible())
+ assert.equal(await cube.getAttribute('data-color'),String([0,3,1,2][colour]))
+ const {face,pips}=await cube.evaluate((c,{rgb,gold})=>{
+  const {width:w,height:h}=c
+  const data=c.getContext('2d').getImageData(w/4,h/4,w/2,h/2).data
+  let face=0,pips=0
+  for(let i=0;i<data.length;i+=4){
+   if(data[i+3]<250)continue
+   if(rgb.every((value,k)=>Math.abs(value-data[i+k])<72))face++
+   if(gold?Math.max(data[i],data[i+1],data[i+2])<95:Math.min(data[i],data[i+1],data[i+2])>230)pips++
+  }
+  return {face:face/(data.length/4),pips}
+ },{rgb:pawnRGB[colour],gold:colour===3})
+ assert(face>.5,'Die face matches pawn '+colour)
+ assert(pips>10,'Contrasting pips on die '+colour)
+}
 async function snakeArtwork(page){
  const heads=page.locator('#climb .track[data-snakes="ready"] canvas.viper-heads')
  await heads.waitFor({timeout:5000})
@@ -133,6 +153,7 @@ async function runEngine(name,engine,base){
    assert.equal(fresh.players.length,4);assert.equal(new Set(fresh.players.map(p=>p.color)).size,4);assert.equal(fresh.players[0].name,'Friend 1')
    assert.equal(await page.locator('#climb .track.opening').count(),0,'Reduced motion bypasses the opening')
    assert(await page.locator('#climb .pad').isEnabled())
+   await dieColour(page,fresh.players[0].color)
    const moved=await snakeArtwork(page)
    await force(page,3)
    await page.locator('#climb .pad').evaluate(b=>{b.click();b.click();b.click()})
@@ -140,8 +161,7 @@ async function runEngine(name,engine,base){
    assert.equal(await moved.evaluate(changed=>changed()),false,'Reduced motion keeps resting heads still')
    await moved.dispose()
    assert.equal((await saved(page)).players[0].rolls,1)
-   // The die now takes the second player's colour (Red, Blue, Green, Gold → Ludo colours 0, 3, 1, 2).
-   assert.equal(await page.locator('#climb .pad canvas').getAttribute('data-color'),String([0,3,1,2][fresh.players[1].color]))
+   await dieColour(page,fresh.players[1].color)
    await page.locator('#climb .pause').click()
    assert.deepEqual(await page.locator('.standing bdi').allTextContents(),fresh.players.map(p=>p.name))
    assert.equal(await page.locator('.standing b,.meter').count(),0,'pause menu has no score counters')
@@ -186,6 +206,14 @@ async function runEngine(name,engine,base){
     return clear
    })
    assert.deepEqual(labels,Array.from({length:100},(_,i)=>i+1),'All tiles have an unobstructed number')
+   // Resume on seat two and play through all remaining colours back to the first.
+   for(const [i,roll] of [1,4,5].entries()){
+    await dieColour(page,fresh.players[i+1].color)
+    await force(page,roll);await page.locator('#climb .pad').click()
+    await completed(page,i+1,1,roll,(i+2)%4)
+   }
+   await dieColour(page,fresh.players[0].color)
+   console.log(name+': die faces and pips match all four pawn choices across resume and turn changes')
    // Exercise every real painted route via the saved pending-roll mechanism.
    for(const [from,to] of routes){
     const s=state();s.players[0].at=from-1;s.die=1
@@ -336,7 +364,10 @@ async function runEngine(name,engine,base){
    assert(await page.locator('#climb .climb-fallback').isVisible())
    assert(await page.locator('#climb .die-number').isVisible())
    assert.equal(await page.locator('#climb .die-number').textContent(),'1')
+   const fallbackColour=()=>page.locator('#climb .die-number').evaluate(el=>getComputedStyle(el).backgroundColor)
+   assert.equal(await fallbackColour(),'rgb('+pawnRGB[1].join(', ')+')')
    await force(page,1);await page.locator('#climb .pad').click();await completed(page,1,1,1,0)
+   assert.equal(await fallbackColour(),'rgb('+pawnRGB[0].join(', ')+')')
    console.log(name+': board, numeric die and pawn fallbacks survived simulated rendering/audio failures')
   }finally{await broken.context.close()}
   assert.deepEqual(errors,[],name+' uncaught errors')
