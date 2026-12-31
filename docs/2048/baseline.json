@@ -1,0 +1,37 @@
+{
+  "url": "https://gameweplay.com/test/#2048",
+  "title": "GameWePlay – Play Free Online Games: Ludo, Snake, 2048 & More",
+  "body": "2048\nCurrent Goal\n2,048\nNext Goal\n4,096\nScore\n0\nBest\n0\n2\n2\nUndo\nHint\nNew Game",
+  "board": {
+    "x": 20,
+    "y": 242.015625,
+    "width": 350,
+    "height": 423.1875,
+    "top": 242.015625,
+    "right": 370,
+    "bottom": 665.203125,
+    "left": 20
+  },
+  "background": "linear-gradient(145deg, rgb(248, 251, 255), rgb(227, 239, 252) 65%, rgb(237, 242, 255))",
+  "ink": "rgb(25, 43, 84)",
+  "well": "rgb(201, 221, 244)",
+  "empty": "rgb(188, 211, 236)",
+  "next": "linear-gradient(rgb(247, 239, 255), rgb(233, 223, 251))",
+  "primary": "linear-gradient(145deg, rgb(41, 76, 128), rgb(25, 47, 87))",
+  "/test/sw.js": "const RELEASE = 'test-ab80937dee272b66b9a856d47dcdb2b631217dd7-7be03b7';",
+  "/sw.js": "const RELEASE = '7be03b749a71b583e05019fb57f2e7beb0f2406a';",
+  "timings": {
+    "cost": 9.900000000139698,
+    "animations": [
+      120,
+      72,
+      72,
+      72,
+      72,
+      80
+    ],
+    "frame": 10.800000000046566,
+    "score": 20768,
+    "unrelated": 499
+  }
+}
