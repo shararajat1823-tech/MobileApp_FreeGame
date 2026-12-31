@@ -10,6 +10,148 @@ const server=http.createServer((req,res)=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port
  const channel=process.env.PLAYWRIGHT_CHANNEL
  const browser=channel==='webkit'?await webkit.launch():await chromium.launch({channel})
+ // Run 2048 in a fresh browser context before unrelated shared-game checks.
+ // Keep all original shared-game regressions below; failures still fail this job.
+ try {
+  require('node:child_process').execFileSync(process.execPath,['--test',path.join(__dirname,'2048-goals.test.cjs')],{stdio:'inherit'})
+  const tileContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
+  try {
+   const page=await tileContext.newPage(),tileErrors=[]
+   page.on('pageerror',e=>tileErrors.push(e.message))
+   await page.route('https://**/*',r=>r.abort())
+   await page.goto(url)
+   // 2048 crown milestones, legacy saves, undo and rapid input.
+   const tileKey='miniplay.2048.v1'
+   const seedTiles=async values=>{
+    await page.evaluate(({key,values})=>{
+     localStorage.setItem(key,JSON.stringify({cells:[...values,...Array(16-values.length).fill(0)],score:0,prev:null,muted:true}))
+     play(2)
+    },{key:tileKey,values})
+    await page.locator('#tiles .grid').waitFor()
+   }
+   await seedTiles([1024,1024])
+   // Check the rendered cascade, not just the earlier 2048 CSS declaration.
+   // A later shared theme previously turned this board brown on the published site.
+   const theme=await page.locator('#tiles').evaluate(el=>{
+    const style=s=>getComputedStyle(s?el.querySelector(s):el)
+    return {background:style().backgroundImage,ink:style().color,well:style('.well').backgroundColor,slot:style('.slot').backgroundColor,primary:style('footer .primary').backgroundImage,primaryInk:style('footer .primary').color,next:style('.next-goal').backgroundImage}
+   })
+   assert.match(theme.background,/rgb\(248, 251, 255\)/,'light-blue game background')
+   assert.equal(theme.ink,'rgb(25, 43, 84)','navy game typography')
+   assert.equal(theme.well,'rgb(201, 221, 244)','light-blue board frame')
+   assert.equal(theme.slot,'rgb(188, 211, 236)','light-blue empty tile')
+   assert.match(theme.primary,/rgb\(25, 47, 87\)/,'navy New Game button')
+   assert.equal(theme.primaryInk,'rgb(255, 255, 255)','readable New Game label')
+   assert.match(theme.next,/rgb\(247, 239, 255\)/,'lavender next goal')
+   console.log('2048 computed theme verified (background, board, empty cells, action and next goal)')
+   const meter=()=>page.locator('#tiles .goal-meter').evaluate(el=>parseFloat(getComputedStyle(el,'::after').width)/el.clientWidth)
+   assert(Math.abs(await meter()-.5)<.01,'1,024 fills half the 2,048 goal')
+   assert.equal(await page.locator('#tiles .crown').isVisible(),false)
+   assert.equal(await page.locator('#tiles .current-goal strong').textContent(),'2,048')
+   await page.locator('#tiles').press('ArrowLeft')
+   assert.equal(await page.locator('#tiles .crown').getAttribute('data-tier'),'Bronze')
+   assert.equal(await page.locator('#tiles .current-goal strong').textContent(),'4,096')
+   assert.equal(await page.locator('#tiles .next-goal strong').textContent(),'8,192')
+   await page.getByRole('button',{name:'Keep playing'}).click()
+   await page.getByRole('button',{name:'Undo'}).click()
+   assert.equal(await page.locator('#tiles .crown').isVisible(),false)
+   assert.equal(await page.locator('#tiles .current-goal strong').textContent(),'2,048')
+   await seedTiles([2048,2048])
+   assert.equal(await page.locator('#tiles .crown').getAttribute('data-tier'),'Bronze')
+   // The separate progress screen never alters the current run or gameplay board.
+   const beforeProgress=await page.evaluate(k=>localStorage[k],tileKey)
+   await page.locator('#tiles .current-goal').click()
+   await page.getByRole('heading',{name:'Goals & Progress'}).waitFor()
+   assert.equal(await page.locator('#tiles .progress-row[data-goal="2048"]').getAttribute('data-status'),'completed')
+   assert.match(await page.locator('#tiles .progress-row[data-goal="2048"]').innerText(),/Bronze Crown/)
+   assert.equal(await page.locator('#tiles .progress-row[data-goal="4096"]').getAttribute('data-status'),'current')
+   assert.equal(await page.locator('#tiles .progress-row[data-goal="8192"]').getAttribute('data-status'),'next')
+   assert.equal(await page.locator('#tiles .progress-row[data-goal="16384"]').getAttribute('data-status'),'locked')
+   await page.keyboard.press('ArrowDown')
+   assert.equal(await page.evaluate(k=>localStorage[k],tileKey),beforeProgress)
+   await page.getByRole('button',{name:'Back to board'}).click()
+   assert.equal(await page.locator('#tiles dialog[open]').count(),0)
+   await page.locator('#tiles .next-goal').click()
+   await page.keyboard.press('Escape')
+   assert.equal(await page.locator('#tiles dialog[open]').count(),0)
+   const goals=page.getByRole('button',{name:'Goals & Progress',exact:true})
+   for(const [width,height] of [[320,568],[390,844],[568,320],[844,390],[1280,720]]){
+    await page.setViewportSize({width,height})
+    const box=await goals.boundingBox(),footer=await page.locator('#tiles footer').boundingBox()
+    assert(box.height>=44&&box.y>=footer.y+footer.height-1&&box.y+box.height<=height,'Visible progress link below controls at '+width)
+    const board=await page.locator('#tiles .well').boundingBox(),back=await page.locator('#game-back').boundingBox()
+    assert(back.x+back.width<=board.x||back.y+back.height<=board.y,'Back must clear the board at '+width)
+    assert(await page.locator('#tiles').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'No horizontal scrolling at '+width)
+   }
+   await page.setViewportSize({width:390,height:844})
+   await goals.tap()
+   await page.locator('#tiles .progress-screen[open]').waitFor()
+   await page.getByRole('button',{name:'Back to board'}).click()
+   assert.equal(await page.evaluate(k=>localStorage[k],tileKey),beforeProgress)
+
+   await page.locator('#tiles').press('ArrowLeft')
+   assert.equal(await page.locator('#tiles .crown').getAttribute('data-tier'),'Silver')
+   assert.equal(await page.locator('#tiles .current-goal strong').textContent(),'8,192')
+   assert.equal(await page.locator('#tiles .next-goal strong').textContent(),'16,384')
+   await page.evaluate(()=>play(2))
+   assert.equal(await page.locator('#tiles .crown').getAttribute('data-tier'),'Silver')
+   await page.getByRole('button',{name:'Undo'}).click()
+   assert.equal(await page.locator('#tiles .crown').getAttribute('data-tier'),'Bronze')
+   await seedTiles([256,256,4])
+   const lavender='rgb(212, 204, 255)'
+   assert.equal(await page.locator('#tiles .tile[data-cell="2"]').evaluate(el=>getComputedStyle(el).backgroundColor),lavender)
+   assert(Math.abs(await meter()-.125)<.01)
+   await page.locator('#tiles').press('ArrowLeft')
+   assert(Math.abs(await meter()-.25)<.01,'Progress follows the highest tile')
+   await page.getByRole('button',{name:'Undo',exact:true}).click()
+   assert(Math.abs(await meter()-.125)<.01,'Undo restores progress')
+   await seedTiles([2,2])
+   await page.getByRole('button',{name:'Hint',exact:true}).click()
+   assert.match(await page.locator('#tiles .hint').getAttribute('aria-label'),/^Hint: swipe /)
+   assert.equal(await page.evaluate(k=>JSON.parse(localStorage[k]).score,tileKey),0)
+   await page.getByRole('button',{name:'Game options'}).click()
+   assert.match(await page.locator('#tiles dialog').innerText(),/How to play/)
+   const examples=page.locator('#tiles .merge-example')
+   assert.deepEqual(await examples.locator('span').allTextContents(),['2','2','4','4','4','8'])
+   assert.equal(await examples.first().locator('span').last().evaluate(el=>getComputedStyle(el).backgroundColor),lavender)
+   assert.equal(await page.locator('#tiles dialog').getByText('Goals & Progress').count(),0)
+   await page.getByRole('button',{name:'Vibration: On'}).click()
+   await page.getByRole('button',{name:'Vibration: Off'}).click()
+   await page.getByRole('button',{name:'Close',exact:true}).click()
+   await page.emulateMedia({reducedMotion:'no-preference'})
+   await seedTiles([2,2])
+   if(await page.locator('#gwp-intro').isVisible())await page.locator('#gwp-intro button').first().click()
+   const fast=await page.evaluate(k=>{
+    const root=document.querySelector('#tiles')
+    root.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}))
+    const first=JSON.parse(localStorage[k])
+    root.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}))
+    return {first,second:JSON.parse(localStorage[k])}
+   },tileKey)
+   assert.equal(fast.first.score,4)
+   assert.deepEqual(fast.second.prev.cells,fast.first.cells,'second input accepted before the first slide finishes')
+   assert.notDeepEqual(fast.second.cells,fast.first.cells)
+   await page.emulateMedia({reducedMotion:'reduce'})
+   const boardBox=await page.locator('#tiles .grid').boundingBox()
+   assert(boardBox.height>=boardBox.width,'portrait board prioritizes tall tiles')
+   console.log('2048 crowns, goal upgrades, legacy resume, hint, undo and rapid inputs passed')
+
+
+   // 2048 awards a moving crown instead of using the shared particle layer.
+   // Observe the actual merge synchronously so a slow frame cannot miss it.
+   await page.emulateMedia({reducedMotion:'no-preference'})
+   await seedTiles([1024,1024])
+   assert(await page.locator('#tiles').evaluate(board=>{
+    const crown=board.querySelector('.crown')
+    if(!crown.hidden||winEffect('tiles',board)!==undefined)return false
+    board.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true,cancelable:true}))
+    return crown.dataset.tier==='Bronze'&&crown.clientWidth>0&&crown.clientHeight>0&&
+     crown.getAnimations().some(a=>a.effect.getTiming().duration>0&&
+      new Set(a.effect.getKeyframes().map(k=>k.transform)).size>1)
+   }),'tiles victory crown must move on a real merge')
+   assert.deepEqual(tileErrors,[],'2048 browser runtime errors')
+  } finally {await tileContext.close()}
+ } catch(error) {await browser.close();throw error}
  try { await require('./arcade.test.cjs')(browser,url) } catch(error) { await browser.close();throw error }
  const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort())
@@ -837,19 +979,27 @@ const server=http.createServer((req,res)=>{
   {
    const timed=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'})
    const p=await timed.newPage();p.on('pageerror',e=>errors.push(e.message));await p.route('https://**/*',r=>r.abort())
-   await p.clock.install()
+   // Playwright's installed clock otherwise keeps ticking while clicks wait for paint.
+   // Use exact intervals for this turn, then restore normal time for the Computer.
+   const epoch=Date.now()
+   await p.clock.install({time:epoch})
+   await p.clock.pauseAt(epoch+1000)
    await p.goto(url+'/#snakes-and-ladders')
+   const remaining=()=>p.evaluate(()=>document.querySelector('#climb .player.timed')?.style.getPropertyValue('--time'))
    await p.locator('#climb .play').click()
    await p.locator('#climb .pad:enabled').waitFor()
    assert.equal(await p.locator('#climb .player.timed bdi').textContent(),'You')
    await p.clock.fastForward(15000)
+   assert.equal(await remaining(),'0.5000','Half the turn remains after 15 seconds')
    await p.locator('#climb .pause').click()
    await p.clock.fastForward(60000)
+   assert.equal(await remaining(),'0.5000','A minute on the pause sheet costs no time')
    await p.getByRole('button',{name:'Resume',exact:true}).click()
    assert.equal(await p.locator('#climb .turn .left').textContent(),'','15 seconds are left after the pause')
    await p.clock.fastForward(5500)
    await p.locator('#climb .player.hurry').waitFor()
    assert.match(await p.locator('#climb .turn .left').textContent(),/^(9|10)s$/)
+   assert.equal(await remaining(),'0.3167','9.5 seconds remain after 20.5 seconds of play')
    // Watch the Computer's card through its short turn.
    await p.evaluate(()=>{
     const card=document.querySelector('#climb .player[data-seat="1"]')
@@ -859,6 +1009,7 @@ const server=http.createServer((req,res)=>{
    })
    await p.clock.fastForward(10000)
    await p.locator('#climb .hint',{hasText:'Time’s up! Turn passed'}).waitFor()
+   await p.clock.resume()
    // The Computer rolls, and the clock starts again for you.
    await p.locator('#climb .player.timed bdi',{hasText:'You'}).waitFor({timeout:15000})
    assert.deepEqual(await p.evaluate(()=>cpu),{active:true,timed:false},'The Computer gets the turn, without a clock')
@@ -973,10 +1124,10 @@ const server=http.createServer((req,res)=>{
    [9,'tap','#tc .go'],[10,'climb','#climb .play'],[11,'arrow','#arrows .ae-play'],
    [12,'chess','#royal .rc-lobby [data-action=start]']
   ]
-  // Arrow Escape and Chess are checked on real wins. Exercise each other game's
+  // Arrow Escape, Chess and 2048 are checked on real wins. Exercise each other game's
   // particle renderer without requiring a score record or a completed campaign.
   for(const [,name] of starts){
-   if(name==='arrow'||name==='chess')continue
+   if(name==='arrow'||name==='chess'||name==='tiles')continue
    assert(await page.evaluate(id=>{
     const host=document.createElement('div')
     host.innerHTML='<div class="winner-pawn" style="height:240px"></div>'
