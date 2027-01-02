@@ -311,3 +311,12 @@ Totals across the registered 16 groups are 15 exercised, 12 passed, 3 failed (P4
 Next action: Review the TEST preview with the owner. Recover the exact original A source or agree on a separately approved replacement. Resolve posture, multiplayer timing and shared regression findings before claiming full verification.
 
 Verified parent 8fdc0c8363c8b4e859d88380e179b481a0b89bd7.
+
+
+## 07-P21
+
+Searched all 2,306 blobs reachable through the fetched repository references for the exact SHA-256 of the original editable study A and the owner’s review ZIP. Neither digest matched. Mounted project file storage contained no matching source. The GitHub releases contained two APKs. R01 remains pending.
+
+Run `python3 tools/bike-audit/vela/verify-source.py <file>` on the recovered source or review archive. The verifier streams the raw file or a single `studies/A/Vela.blend` member, including ZIPs with an enclosing directory, and compares the source digest against `f8f463b9b09940268c2dfcae58bb76430d0c2168e9eb2250121eab8e7f1b3270`. A raw test file and an archived copy produced the same digest. A ZIP containing two candidate sources and an unrelated file both failed verification as expected.
+
+The last complete ledger still records 3 failed, 12 passed and 1 pending. The rider, private-room and shared-browser corrections require subsequent retests.

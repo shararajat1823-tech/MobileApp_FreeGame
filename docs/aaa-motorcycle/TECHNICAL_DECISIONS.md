@@ -1,5 +1,7 @@
 # Technical decisions
 
+**07-P21** · Checked 2,306 locally available Git blobs against the editable study A and review archive digests, along with available project files and GitHub release assets. The original source is still pending. The new source verifier accepts an original Blender file or its review ZIP. [Evidence and recovery command](qa/phase-07/RIDER.md#07-p21).
+
 ## Established constraints
 
 | Source | Status | Constraint and reason |

@@ -1,5 +1,7 @@
 # Defects and open verification
 
+**07-P21** · Checked 2,306 locally available Git blobs against the editable study A and review archive digests, along with available project files and GitHub release assets. The original source is still pending. The new source verifier accepts an original Blender file or its review ZIP. [Evidence and recovery command](qa/phase-07/RIDER.md#07-p21).
+
 ## 02-H and 02-I · Traceability matrix · 30 December 2026
 
 All B, C and D records below remain **OPEN**. Affected build for 02 measurements is the unchanged [01-E receipt tree](https://github.com/shararajat1823-tech/MobileApp_FreeGame/tree/1ac4aa46c2d2913a8547087a9f650c120febb917). [02-G](qa/phase-02/CLOSURE.md) retested the diagnostics, with no game fix, workaround or game retest SHA. Historical hardware figures retain their original environments. No individual developer assigned. Severity is review triage. Critical blocks use or release, High threatens a quality gate, Medium requires correction or evidence. Phase numbers refer to the [registered V3 missions](super-master-v3/README.md). First number is the primary owner, others supply prerequisites or verification. These assignments confer no authorization.

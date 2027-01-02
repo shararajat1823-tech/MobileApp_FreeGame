@@ -1,5 +1,7 @@
 # Motorcycle project change history
 
+**07-P21** · Checked 2,306 locally available Git blobs against the editable study A and review archive digests, along with available project files and GitHub release assets. The original source is still pending. The new source verifier accepts an original Blender file or its review ZIP. [Evidence and recovery command](qa/phase-07/RIDER.md#07-p21).
+
 ## UI-TEST-03 · 31 December 2026
 
 Implemented [optional auto turn and blue boost](qa/full-ui-v3-2/CONTROLS.md). All 20 scoped test groups passed three consecutive cycles. Base a7175d79221981ef5148aa677441d8db8346f4d2. Updated web/index.html, four Moto Apex test suites, turbo.cjs, jets.cjs, motorcycle records and [checks](qa/full-ui-v3-2/controls-results.json). The controlled speed comparison reached 160–161 km/h with boost and 78 km/h without it after 1.15 seconds starting at 35 km/h. See the [remote receipt](qa/REMOTE_RECEIPT.md).
