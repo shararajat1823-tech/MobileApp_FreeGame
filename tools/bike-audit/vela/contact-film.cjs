@@ -81,7 +81,7 @@ async function capture(){
  fs.mkdirSync(folder,{recursive:true})
  const writeImage=(file,data)=>fs.writeFileSync(path.join(folder,file),Buffer.from(data.split(',')[1],'base64'))
  const frames=[]
- const {page,finish,meta}=await open({width,height})
+ const {page,finish,meta}=await open({assisted:true,width,height})
  try{
   await page.evaluate(probe+'()')
   await page.evaluate(replay+'('+JSON.stringify({fixtures,observe:true,renderEvery:5})+')')

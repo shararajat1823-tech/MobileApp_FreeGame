@@ -1,10 +1,12 @@
 # Live checkpoint
 
 Phase: 07
-Checkpoint: 07-P23
+Checkpoint: 07-P24
 State: 07-P · NOT READY · 1 failed, 14 passed, 1 pending
 Next action: Complete the shared gameplay and web regressions. Check any recovered editable study A by digest.
-Last confirmed remote SHA: ebfb848306de121e43c61a2dc450edd284e8bceb
+Last confirmed remote SHA: 7a9d1e2227fbafd02598603b496a1d440c4edee6
+
+**07-P24** · The rider, private-room, and shared-game repair candidate is now present in the normal source tree. Local Chromium verified the staged lazy load, asset digest, both race views, braking, offline relaunch and Quay acceleration. [Verification record](qa/phase-07/RIDER.md#07-p24).
 
 **07-P23** · P4 rider recovery and R08 handling and four-player recovery passed three consecutive local runs. R09 shared gameplay remains failed and R01 awaits the original editable study. [Results](qa/phase-07/RIDER.md#07-p23).
 

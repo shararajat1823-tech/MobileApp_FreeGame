@@ -93,7 +93,7 @@ function instruments(){
 const names={drive:480,sharp:312,shift:360,...Object.fromEntries(fixtures.map(([n])=>[n,2400])),
  ...Object.fromEntries(['on','off','slow','brake','cool','empty','drain','cap'].map(n=>['boost-'+n,n==='on'||n==='off'?140:24]))}
 async function measure(){
- const {page,meta,finish}=await open({width:768,height:432})
+ const {page,meta,finish}=await open({assisted:true,width:768,height:432})
  try{
   write('device.json',meta)
   const model=await page.evaluate(probe+'()')
@@ -144,7 +144,11 @@ async function measure(){
    logs[name]=rows
    console.log(name,rows.length,'ticks',Math.max(...rows.map(x=>x.gear)),'max gear',rows.filter(x=>x.flame).length,'lit')
   }
-  for(const key of ['off','slow','brake','cool','empty'])assert(logs['boost-'+key].every(x=>!x.flame&&!x.delivery),key)
+  for(const key of ['off','brake','cool','empty'])assert(logs['boost-'+key].every(x=>!x.flame&&!x.delivery),key)
+  // UI-TEST-03 added launch boost. Keep the original 3 m/s input and
+  // require actual acceleration, delivered thrust and a visible flame.
+  const launch=logs['boost-slow']
+  assert(launch.some(r=>r.flame&&r.delivery>0)&&launch.at(-1).speedMps>launch[0].speedMps)
   assert.equal(logs['boost-cap'][0].delivery,0)
   assert(logs['boost-drain'].some(r=>r.boostState==='Empty')&&logs['boost-drain'].at(-1).delivery===0)
   const on=logs['boost-on']
@@ -229,7 +233,7 @@ async function movie(){
  const save=(name,v)=>fs.writeFileSync(path.join(dir,name),Buffer.from(v.split(',')[1],'base64'))
  const list=[]
  for(const name of mode==='walk'?['wall-right']:['drive','shift','impact-left']){
-  const {page,meta,finish}=await open({width:800,height:450})
+  const {page,meta,finish}=await open({assisted:true,width:800,height:450})
   try{
    const rows=JSON.parse(fs.readFileSync(path.join(out,name+'.json')))
    await page.evaluate(instruments)

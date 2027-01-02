@@ -223,7 +223,12 @@ export function createVoice({send,duck=()=>{}}){
    const c=e.candidate
    if(c&&p.pc===pc)signal(p,{k:'ice',c:{candidate:c.candidate,sdpMid:c.sdpMid,sdpMLineIndex:c.sdpMLineIndex}})
   }
-  pc.ontrack=e=>{if(p.pc===pc)hear(p,e.track)}
+  pc.ontrack=e=>{
+   if(p.pc!==pc)return
+   // Push-to-talk benefits from the shortest playout buffer available.
+   if('jitterBufferTarget' in e.receiver)e.receiver.jitterBufferTarget=0
+   hear(p,e.track)
+  }
   const watch=()=>{
    if(p.pc!==pc)return
    const s=pc.connectionState||pc.iceConnectionState
@@ -240,7 +245,7 @@ export function createVoice({send,duck=()=>{}}){
  }
  function useSender(p,sender){
   p.sender=sender
-  if(track)sender.replaceTrack(track).catch(()=>{})
+  if(talking&&track)sender.replaceTrack(track).catch(()=>{})
  }
  async function offer(p){
   if(closed||pairs.get(p.vid)!==p)return
@@ -323,6 +328,7 @@ export function createVoice({send,duck=()=>{}}){
    p.audio.autoplay=true;p.audio.setAttribute('playsinline','')
    speakers.append(p.audio)
   }
+  remote.enabled=p.directSpeech!==false
   p.audio.srcObject=new MediaStream([remote])
   p.audio.muted=!audible(p)
   listen(p)
@@ -336,12 +342,11 @@ export function createVoice({send,duck=()=>{}}){
   if(track?.readyState==='live')return Promise.resolve(track)
   if(micAsk)return micAsk
   if(!navigator.mediaDevices?.getUserMedia)return Promise.reject(Object.assign(Error('No microphone'),{name:'NotFoundError'}))
-  micAsk=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+  micAsk=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,latency:{ideal:.01}}})
    .then(s=>{
     if(closed){s.getTracks().forEach(t=>t.stop());throw Error('Closed')}
     stream=s;track=s.getAudioTracks()[0];track.enabled=false
     track.addEventListener('ended',()=>releaseMic(true))
-    for(const p of pairs.values())p.sender?.replaceTrack(track).catch(()=>{})
     return track
    })
    .finally(()=>{micAsk=null})
@@ -384,6 +389,7 @@ export function createVoice({send,duck=()=>{}}){
  function startTalk(){
   talking=true;burst++;chunkNo=0;noteText=''
   track.enabled=true
+  for(const p of pairs.values())p.sender?.replaceTrack(track).catch(()=>{})
   mic.setAttribute('aria-pressed','true')
   tell({k:'talk',on:1})
   startCapture()
@@ -397,6 +403,7 @@ export function createVoice({send,duck=()=>{}}){
  function stopTalk(){
   talking=false;clearTimeout(pressTimer)
   if(track)track.enabled=false
+  for(const p of pairs.values())p.sender?.replaceTrack(null).catch(()=>{})
   stopCapture(true)
   mic.setAttribute('aria-pressed','false')
   tell({k:'talk',on:0})
@@ -636,6 +643,10 @@ export function createVoice({send,duck=()=>{}}){
    if(!p)return
    if(msg.k==='talk'){
     p.pressing=msg.on===1
+    // Stop buffered direct audio as soon as the sender signals release.
+    // The backup has its own queue, and the listener's mute stays independent.
+    p.directSpeech=p.pressing
+    for(const remote of p.audio?.srcObject?.getAudioTracks()||[])remote.enabled=p.pressing
     // Keep the glow on until any backup audio that's still queued has played.
     const queued=ctx&&p.playAt>ctx.currentTime?(p.playAt-ctx.currentTime)*1000+300:0
     if(p.pressing)talk(from,true)

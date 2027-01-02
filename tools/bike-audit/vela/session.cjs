@@ -5,7 +5,7 @@ const {instrument,device,out,write}=require('../browser.cjs')
 const root=path.resolve(__dirname,'../../../web')
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8')
 const replace=(s,a,b)=>{ assert.equal(s.split(a).length,2,String(a));return s.replace(a,b) }
-async function open({manual=true,vela=true,film=true,width=1280,height=720}={}){
+async function open({manual=true,vela=true,film=true,assisted=false,width=1280,height=720}={}){
  const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL,args:['--enable-precise-memory-info']})
  try{
   const page=await browser.newPage({viewport:{width,height},serviceWorkers:'block'})
@@ -29,6 +29,10 @@ async function open({manual=true,vela=true,film=true,width=1280,height=720}={}){
   })
   await page.goto('http://game.test/#velocity-x',{waitUntil:'domcontentloaded'})
   await page.waitForSelector('.vx-go',{timeout:90000})
+  if(assisted)await page.evaluate(()=>{
+   if(audit.title!=='Skyline GP')throw Error('Phase 7 motion fixtures require Skyline GP')
+   audit.settings.autoTurn=true
+  })
   const meta=await page.evaluate(()=>{
    let tris=0,meshes=0
    vxFleet.bike.traverse(o=>{if(o.isMesh){tris+=(o.geometry.index||o.geometry.attributes.position).count/3;meshes++}})

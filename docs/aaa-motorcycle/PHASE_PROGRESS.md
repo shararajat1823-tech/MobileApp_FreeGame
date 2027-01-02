@@ -1,5 +1,7 @@
 # Roadmap and gates
 
+**07-P24** · The rider, private-room, and shared-game repair candidate is now present in the normal source tree. Local Chromium verified the staged lazy load, asset digest, both race views, braking, offline relaunch and Quay acceleration. [Verification record](qa/phase-07/RIDER.md#07-p24).
+
 **07-P23** · P4 rider recovery and R08 handling and four-player recovery passed three consecutive local runs. R09 shared gameplay remains failed and R01 awaits the original editable study. [Results](qa/phase-07/RIDER.md#07-p23).
 
 **07-P22** · The [repair checkpoint](qa/phase-07/RIDER.md#07-p22) preserves the candidate and the observed results for rider contact, room delivery and shared gameplay. Scope is Phase 07 on TEST.
@@ -27,7 +29,7 @@
 | 01 | [Baseline reconciliation](super-master-v3/phases/phase-01.md) | Complete | [01-E](qa/phase-01/REPORT.md) and both CI runs verified | Owner accepted the baseline only on 29 December 2026. |
 | 02 | [Defect instrumentation](super-master-v3/phases/phase-02.md) | NOT READY. 1,501 passed, 2 failed, 1 blocked, 3 untested. | [02-R](qa/phase-02/CLOSURE.md) | Obtain separate SAVE-01 authorization, original archive, reference stack and installed Android device. Retest all gates. |
 | 03–06 | [Roadmap](super-master-v3/README.md) | Deferred | UNTESTED | No acceptance granted |
-| 07 | [Rider contact repair](qa/phase-07/RIDER.md) | 07-P23 · NOT READY | Fourteen of sixteen groups have passed. R09 failed and R01 is pending. | Complete the shared gameplay and web regressions. Check any recovered editable study A by digest. |
+| 07 | [Rider contact repair](qa/phase-07/RIDER.md) | 07-P24 · NOT READY | Fourteen of sixteen groups have passed. R09 failed and R01 is pending. | Complete the shared gameplay and web regressions. Check any recovered editable study A by digest. |
 | 08–80 | [Roadmap](super-master-v3/README.md) | Not started | UNTESTED | Separate authorization required |
 | Final release | Website and store validation and release | Not started | BLOCKED pending platform evidence and authorization | No release approved. |
 

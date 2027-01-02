@@ -160,6 +160,7 @@ const server=http.createServer((req,res)=>{
   window.outputs=new Map()
   window.audible=new Set()
   window.tracks=[]
+  const meters=new Map()
   if(!window.AudioNode)return
   const startBuffer=AudioBufferSourceNode.prototype.start
   AudioBufferSourceNode.prototype.start=function(when,offset,...rest){
@@ -178,18 +179,21 @@ const server=http.createServer((req,res)=>{
     this.track=track
     this.addEventListener('ended',()=>track.ended=true)
    // The silent one-sample sound that wakes iPhone audio on a tap isn't a game sound.
-   }else if(id&&target===this.context.destination&&!outputs.has(id)&&this.buffer?.length!==1){
-    const meter=this.context.createAnalyser(),samples=new Float32Array(4096)
-    meter.fftSize=samples.length
+   }else if(id&&target===this.context.destination&&this.buffer?.length!==1){
+    // Meter actual audio blocks. A short first effect can fit between two
+    // animation frames, particularly on WebKit right after a gesture resumes audio.
+    let meter=meters.get(id)
+    if(!meter||meter.context!==this.context){
+     meter=this.context.createScriptProcessor(1024,1,1)
+     meter.onaudioprocess=event=>{
+      if(!audible.has(id)&&event.inputBuffer.getChannelData(0).some(x=>Math.abs(x)>.0001))audible.add(id)
+     }
+     // The probe's output stays silent. Keep the original speaker route intact.
+     connect.call(meter,target)
+     meters.set(id,meter)
+    }
     connect.call(this,meter)
     outputs.set(id,this.context)
-    const until=performance.now()+1800
-    function check(){
-     meter.getFloatTimeDomainData(samples)
-     if(samples.some(x=>Math.abs(x)>.0001))audible.add(id)
-     else if(performance.now()<until)requestAnimationFrame(check)
-    }
-    requestAnimationFrame(check)
    }
    return result
   }
@@ -539,7 +543,7 @@ const server=http.createServer((req,res)=>{
    await page.touchscreen.tap(x,y)
    await arrow.locator('canvas[aria-busy=false]').waitFor({timeout:3000})
   }
-  if(webAudio)await page.evaluate(()=>gameContext.suspend())
+  if(webAudio)await page.evaluate(async()=>{await gameContext.suspend();audible.delete('arrows')})
   await arrow.locator('.hint').tap()
   await hear('arrows')
   await arrow.locator('.hint').tap()
@@ -721,7 +725,14 @@ const server=http.createServer((req,res)=>{
    const fruit=e=>e.querySelector('.front').textContent
    const first=es.shift()
    es.splice(es.findIndex(e=>fruit(e)===fruit(first)),1)[0].click()
-   es.sort((a,b)=>fruit(a).localeCompare(fruit(b))).forEach(e=>e.click())
+   // Emoji collation differs between engines. Play each exact matching pair.
+   const pairs=new Map()
+   for(const card of es){
+    const face=fruit(card),mate=pairs.get(face)
+    if(mate){mate.click();card.click();pairs.delete(face)}
+    else pairs.set(face,card)
+   }
+   if(pairs.size)throw Error('Unpaired cards in the test board')
   })
   await page.locator('#mem dialog[open]').waitFor({timeout:2500})
   const stats=await page.locator('#mem dialog .row b').allTextContents()

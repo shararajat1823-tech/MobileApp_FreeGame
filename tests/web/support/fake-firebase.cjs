@@ -20,14 +20,29 @@ export async function signInAnonymously(auth){
 
 const databaseModule=`const base=location.origin+'${PREFIX}',client=crypto.getRandomValues(new Uint32Array(2)).join('-')
 const listeners=new Map(),connected=new Set()
-let source,online=false,next=0,serial=0,chain=Promise.resolve()
+let source,online=false,next=0,serial=0,writing=false
+const pending=[]
 const ref=(db,path='')=>({path,key:path.split('/').at(-1)||null,toString(){return path}})
 const snap=(path,val)=>({key:path.split('/').at(-1),ref:ref(null,path),val:()=>val,exists:()=>val!=null})
 function op(body){
- const result=chain.then(()=>fetch(base+'op',{method:'POST',body:JSON.stringify({client,...body})})).then(r=>r.json())
-  .then(j=>{if(j.error)throw Error(j.error);return j})
- chain=result.catch(()=>{})
- return result
+ return new Promise((resolve,reject)=>{
+  pending.push({body,resolve,reject})
+  if(!writing){writing=true;queueMicrotask(flush)}
+ })
+}
+// The real SDK multiplexes writes on one connection. Preserve all operations,
+// their order and individual replies without a round trip per listener event.
+async function flush(){
+ while(pending.length){
+  const batch=pending.splice(0,32)
+  try{
+   const response=await fetch(base+'op',{method:'POST',body:JSON.stringify({client,batch:batch.map(item=>item.body)})})
+   const results=await response.json()
+   if(!response.ok||results.length!==batch.length)throw Error('Incomplete Firebase test reply')
+   results.forEach((reply,i)=>reply.error?batch[i].reject(Error(reply.error)):batch[i].resolve(reply))
+  }catch(error){for(const item of batch)item.reject(error)}
+ }
+ writing=false
 }
 function start(){
  if(source)return
@@ -122,7 +137,13 @@ function createFakeFirebase(){
    req.on('data',d=>body+=d)
    req.on('end',()=>{
     let reply
-    try{const m=JSON.parse(body);reply=ops[m.op](getClient(m.client),m)||{}}catch(e){reply={error:String(e.message||e)}}
+    try{
+     const m=JSON.parse(body),client=getClient(m.client)
+     const apply=item=>{
+      try{return ops[item.op](client,item)||{}}catch(e){return {error:String(e.message||e)}}
+     }
+     reply=Array.isArray(m.batch)?m.batch.map(apply):apply(m)
+    }catch(e){reply={error:String(e.message||e)}}
     res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(reply))
    })
    return true

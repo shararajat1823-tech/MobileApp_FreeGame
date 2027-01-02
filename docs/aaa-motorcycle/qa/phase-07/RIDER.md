@@ -344,3 +344,13 @@ Fourteen of the sixteen Phase 7 groups have passed. R09 shared gameplay remains 
 - **R01 remains pending.** A further GitHub search found neither the archive nor the Blender file in issues or pull requests. All 341 retained Actions artifacts carry one of the two Android APK artifact names. See [07-P21](#07-p21) for the verified source digest and import command.
 
 Reproduce the rider results by running motion.cjs with full --articulated, contact.test.cjs, overlap.cjs and posture.test.cjs on a new external output directory, then file.test.cjs in a fresh subdirectory. For multiplayer and handling use tests/web/velocity-room.test.cjs and tests/web/velocity-handling.test.cjs. Preserve the 07-P22 trial record and the original 07-P20 counts as history.
+
+## 07-P24
+
+The normal TEST source tree contains the rider, private-room and shared-game repairs. The staged index has SHA-256 bd57e1d922a0180e3118e571d9818e99b4c9d7c46343e7b2d707b27378a58a49. No production or website workflow is requested by this partial checkpoint.
+
+A full Chromium run verified the existing player asset, fallback, versioned cache, live circuit acceleration, cameras, brake, offline reload, Quay rider selection and acceleration. An earlier software-rendered Quay run advanced 11 frames in over 24 seconds while the intro clock still read zero. Auto graphics now selects the existing compact Quay settings on a software renderer, and slow paints on this path catch up in bounded 120 Hz steps. The original offline file and Android bridge fixture passed. The build, lint, types, diagnostic unit and shared web unit commands also passed.
+
+Two outstanding shared checks were reproduced in Linux browsers. One direct voice listener accumulated 0.0376 additional inbound RTP energy after sending 0.3681 during speech. A WebKit run that reached Memory Match failed waiting for its win dialog. Three isolated legacy-save wins then completed. Later WebKit checks also exposed the running mock clock advancing during UI waits. The previous candidate's full run was superseded after twelve recorded commands, with eight passing and four failing (staged Quay acceleration, classic-scrollbar width, PWA Quay startup and the studio-to-race start). These failures and all wider verification remain open for the shared repair cycle. The P4 and R08 three-cycle results and pending source are recorded in [07-P23](#07-p23).
+
+Sixteen groups, fourteen passed, one failed (R09) and one pending (R01).

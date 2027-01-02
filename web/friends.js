@@ -32,6 +32,8 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
  const sharedLimit=()=>Math.min(arrowLimit,...members.slice(1).map(m=>m.limit))
  let pickedLevel
  const pendingTaps=[]
+ const earlyDrive=new Map()
+ let gridReceiver
  let counts,pausedAt=0,startedAt=0
  let sawRoom=false,missingRoom=false
  preloadFirebase().catch(()=>{})
@@ -47,10 +49,30 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   const msg={t:'drive',round:net.round,value}
   if(host){
    if(value.end)finalGrid=msg
-   broadcast(msg)
+   for(const m of members)if(m.conn?.open)sendGrid(m.conn,msg)
   }else write(link,msg)
  }
- const net={drive,skipMissing(seats){if(host&&bikes&&playing&&!finished)seats.forEach(drop)},seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting||closed,info,again:rematch,onleave:null,
+ function sendGrid(conn,msg){
+  // Every snapshot contains the whole grid. Keep only the most recent one
+  // behind an outstanding write so a slow player can catch up after a fall.
+  if(msg.value.end){conn.nextGrid=null;write(conn,msg);return}
+  if(conn.sendingGrid){conn.nextGrid=msg;return}
+  conn.sendingGrid=true
+  Promise.resolve(write(conn,msg)).then(()=>{
+   conn.sendingGrid=false
+   const next=conn.nextGrid
+   conn.nextGrid=null
+   if(next&&conn.open&&!closed&&!finished&&!waiting&&next.round===net.round)sendGrid(conn,next)
+  })
+ }
+ function receiveDrive(seat,value){
+  if(gridReceiver)gridReceiver(seat,value)
+  else earlyDrive.set(seat,value)
+ }
+ const net={drive,set onDrive(handler){
+  gridReceiver=handler
+  if(handler){for(const [seat,value] of earlyDrive)handler(seat,value);earlyDrive.clear()}
+ },skipMissing(seats){if(host&&bikes&&playing&&!finished)seats.forEach(drop)},seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting||closed,info,again:rematch,onleave:null,
   listen,submit,pending:()=>!!request||!!pendingTaps.length,now:()=>Math.round((waiting?pausedAt:performance.now())-startedAt),finish(){
   finished=true;prompt=null;hideNotice()
   // With everyone else gone, there's nobody to play again with.
@@ -290,9 +312,11 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   one('.shared-level').textContent=max===1?'Everyone can play Level 1':'Levels 1–'+max+' unlocked by everyone'
   broadcast({t:'level',level:net.level})
  }
+ function lobbyState(){
+  return {names:members.map(m=>m.name),grid:members.map((m,i)=>!i||!!m.ready)}
+ }
  function update(){
-  const names=members.map(m=>m.name)
-  const grid=members.map((m,i)=>!i||!!m.ready)
+  const {names,grid}=lobbyState()
   list(names,0,grid)
   members.forEach((m,i)=>{if(i)write(m.conn,{t:'lobby',names,seat:i,...(bikes?{grid,circuit}:{})})})
   if(race&&!playing)syncLevel()
@@ -310,7 +334,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    if(host){
     if(members[0])members[0].vid=voice.id
     shareVoice()
-   }else if(link?.accepted)write(link,{t:'v',k:'hi',v:voice.id})
+   }else introduceVoice()
   })
  }
  function sendVoice(seats,data){
@@ -322,11 +346,21 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    write(link,message)
   }
  }
+ function introduceVoice(){
+  if(!voice||!link?.accepted||link.voiceID===voice.id)return
+  link.voiceID=voice.id
+  write(link,{t:'v',k:'hi',v:voice.id})
+ }
  function shareVoice(){
   if(!host||!voice)return
   const ids=members.map(m=>m.vid||'')
   voice.roster(ids,0,members.map(m=>m.name))
-  members.forEach((m,i)=>{if(i)write(m.conn,{t:'v',k:'roster',ids})})
+  const roster=ids.join(',')
+  for(const m of members){
+   if(!m.conn?.open||m.conn.voiceRoster===roster)continue
+   m.conn.voiceRoster=roster
+   write(m.conn,{t:'v',k:'roster',ids})
+  }
  }
  function voiceFromGuest(conn,msg){
   const from=members.findIndex(m=>m.conn===conn)
@@ -358,7 +392,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   if(bikes){
    if(!host&&!validCircuit(msg.circuit))return fail('Invalid track.')
    net.track=host?circuit:msg.circuit
-   finalGrid=null
+   finalGrid=null;gridReceiver=null;earlyDrive.clear()
   }
   if(chess){
    net.white=host?(net.round?1-net.white:crypto.getRandomValues(new Uint8Array(1))[0]%2):msg.white
@@ -374,13 +408,22 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    net.level=level
    pendingTaps.length=0
   }
-  if(host)broadcast({t:'start',round:net.round+1,...(bikes?{circuit}:chess?{white:net.white,minutes:net.minutes}:race?{level:net.level,independent:true}:{})})
+  const round=net.round+1
+  const msgStart={t:'start',round,...(bikes?{circuit}:chess?{white:net.white,minutes:net.minutes}:race?{level:net.level,independent:true}:{})}
+  const delivery=host&&bikes?members.slice(1).map(m=>write(m.conn,msgStart)):null
+  if(host&&!bikes)broadcast(msgStart)
   counts=net.names.map(()=>0);startedAt=performance.now()
   net.round++;seq=0;grant=-1;queue=[];history=[];leaving=[];prompt=null;request=null
   playing=true;finished=false;waiting=false;again.clear();hideNotice()
   voice?.newGame()
-  start(net)
-  voice?.mount()
+  const launch=()=>{
+   if(closed||net.round!==round)return
+   start(net)
+   voice?.mount()
+  }
+  // Deliver the grid invitation before building the host's WebGL scene.
+  if(delivery)Promise.all(delivery).then(launch)
+  else launch()
  }
  // Simultaneous inputs (race taps, resignations) need a per-player sequence.
  // The host orders them in the same replay log as turns, with its own clock.
@@ -524,7 +567,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   begin()
  }
  function write(conn,data){
-  if(conn?.open)try{conn.send(data)}catch{/* The connection monitor handles retries. */}
+  if(conn?.open)try{return conn.send(data)}catch{/* The connection monitor handles retries. */}
  }
  function broadcast(data){for(const m of members)write(m.conn,data)}
  // own: this guest lost the room and gives up after a while. When a friend loses the
@@ -622,8 +665,8 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   if(seat<1)return admit(conn,msg)
   // A retried request must only resend this seat's lobby, never add another player.
   if(!playing&&msg.t==='join'&&msg.key===members[seat].key){
-   if(bikes)return update()
-   return write(conn,{t:'lobby',names:members.map(m=>m.name),seat})
+   const {names,grid}=lobbyState()
+   return write(conn,{t:'lobby',names,seat,...(bikes?{grid,circuit}:{})})
   }
   if(bikes&&!playing&&msg.t==='grid'&&msg.circuit===circuit&&typeof msg.ready==='boolean'){
    members[seat].ready=msg.ready;return update()
@@ -633,7 +676,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    lost(conn);conn.close();return
   }
   if(!playing||msg.round!==net.round)return
-  if(bikes&&msg.t==='drive'&&!finished&&!waiting)return net.onDrive?.(seat,msg.value)
+  if(bikes&&msg.t==='drive'&&!finished&&!waiting)return receiveDrive(seat,msg.value)
   if(bikes&&msg.t!=='again')return
   if(msg.t==='action')commitAction(seat,msg)
   if(msg.t==='input'&&msg.seq===seq)commit(seat,msg.value)
@@ -656,7 +699,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
     circuit=msg.circuit
    }
    list(a,msg.seat,msg.grid)
-   if(voice)write(link,{t:'v',k:'hi',v:voice.id})
+   if(voice)introduceVoice()
    else startVoice()
   }
   if(race&&msg.t==='level'&&!playing&&net.seat&&validLevel(msg.level,arrowLimit)){
@@ -673,7 +716,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
   }
   if(msg.round!==net.round)return
   if(bikes){
-   if(msg.t==='drive'&&!finished)net.onDrive?.(0,msg.value)
+   if(msg.t==='drive'&&!finished)receiveDrive(0,msg.value)
    return
   }
   if(msg.t==='ready'&&Number.isInteger(msg.seq)){grant=msg.seq;flush()}
@@ -823,11 +866,17 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
    window.addEventListener('online',wake)
    document.addEventListener('visibilitychange',wake)
    openPeer()
+   let lastHeartbeat=Date.now()
    heartbeat=setInterval(()=>{
-    if(document.hidden)return
+    const now=Date.now(),gap=now-lastHeartbeat
+    lastHeartbeat=now
     const links=host?members.slice(1).map(m=>m.conn):[link]
     for(const conn of links)if(conn?.open){
-     if(Date.now()-conn.seen>45000){lost(conn);conn.close()}
+     // A backgrounded or blocked local event loop could not process
+     // incoming heartbeats. Give the link a chance to answer a fresh ping.
+     if(document.hidden||gap>10000)conn.seen=Math.max(conn.seen,now-Math.min(gap,5000))
+     if(document.hidden)continue
+     if(now-conn.seen>45000){lost(conn);conn.close()}
      else write(conn,{t:'ping'})
     }
    },5000)

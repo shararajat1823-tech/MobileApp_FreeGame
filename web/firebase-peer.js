@@ -58,7 +58,7 @@ export function makeFirebasePeer(sdk,db,uid){
    if(!this.open||this.closed)throw Error('Connection closed')
    const value=JSON.stringify(data)
    if(value.length>4096)throw Error('Message too large')
-   set(push(this.outgoing),value).catch(e=>this.error(e))
+   return set(push(this.outgoing),value).catch(e=>this.error(e))
   }
   error(e){if(!this.closed){this.emit('error',e);this.end(true)}}
   end(deleteRemote){
