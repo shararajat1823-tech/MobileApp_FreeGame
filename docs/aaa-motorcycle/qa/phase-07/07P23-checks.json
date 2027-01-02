@@ -1,0 +1,123 @@
+{
+  "checkpoint": "07-P23",
+  "candidate_index_sha256": "3761cc3f4fdbd35e477fb9360104cd36be1b59671c08fb2a28a356dca40c7069",
+  "asset_sha256": "3dd5ddbf056507eb2d9a4c00c373431eabcea90cfcbbf0d4c1b20a3f67839f52",
+  "groups": {
+    "failed": 1,
+    "passed": 14,
+    "pending": 1
+  },
+  "rider": [
+    {
+      "cycle": "A",
+      "scenarios": 17,
+      "ticks": 8570,
+      "road_peak_mm": 6.3622076466729425,
+      "worst_scenario_p95_palm_mm": 6.495368214564726,
+      "wrist_residual_mm": 2.618455766672135e-13,
+      "pose_count": 90,
+      "contact_sha256": "f778c0cc0dae07d9ad48ba0e603bda60a4ca96202a845d55093bfc1ea400b94f",
+      "overlap_sha256": "a35868d4b2daf5296ff28bc947741c2e0612347361c64c0a740e0f68af26e8ab",
+      "digits_sha256": "ff43d377f5f02846faef0056a1e3a0d32e9ba2d77ece376435f27f75c9cf4502"
+    },
+    {
+      "cycle": "B",
+      "scenarios": 17,
+      "ticks": 8570,
+      "road_peak_mm": 6.3622076466729425,
+      "worst_scenario_p95_palm_mm": 6.495368214564726,
+      "wrist_residual_mm": 2.618455766672135e-13,
+      "pose_count": 90,
+      "contact_sha256": "f778c0cc0dae07d9ad48ba0e603bda60a4ca96202a845d55093bfc1ea400b94f",
+      "overlap_sha256": "a35868d4b2daf5296ff28bc947741c2e0612347361c64c0a740e0f68af26e8ab",
+      "digits_sha256": "ff43d377f5f02846faef0056a1e3a0d32e9ba2d77ece376435f27f75c9cf4502"
+    },
+    {
+      "cycle": "C",
+      "scenarios": 17,
+      "ticks": 8570,
+      "road_peak_mm": 6.3622076466729425,
+      "worst_scenario_p95_palm_mm": 6.495368214564726,
+      "wrist_residual_mm": 2.618455766672135e-13,
+      "pose_count": 90,
+      "contact_sha256": "f778c0cc0dae07d9ad48ba0e603bda60a4ca96202a845d55093bfc1ea400b94f",
+      "overlap_sha256": "a35868d4b2daf5296ff28bc947741c2e0612347361c64c0a740e0f68af26e8ab",
+      "digits_sha256": "ff43d377f5f02846faef0056a1e3a0d32e9ba2d77ece376435f27f75c9cf4502"
+    }
+  ],
+  "room_and_handling": [
+    {
+      "cycle": "A",
+      "room": "four players, ready, drive, forced fall, recovery, reconnect, drop, finish, rematch, host exit",
+      "handling": {
+        "rows": 1440,
+        "circuits": 10,
+        "setups": 12,
+        "boost": 720,
+        "falls": 0,
+        "sha256": "efebca8573dd0e2c54251a2e53fa819a2701e7d079140bc3a23f43084de23de1"
+      }
+    },
+    {
+      "cycle": "B",
+      "room": "four players, ready, drive, forced fall, recovery, reconnect, drop, finish, rematch, host exit",
+      "handling": {
+        "rows": 1440,
+        "circuits": 10,
+        "setups": 12,
+        "boost": 720,
+        "falls": 0,
+        "sha256": "efebca8573dd0e2c54251a2e53fa819a2701e7d079140bc3a23f43084de23de1"
+      }
+    },
+    {
+      "cycle": "C",
+      "room": "four players, ready, drive, forced fall, recovery, reconnect, drop, finish, rematch, host exit",
+      "handling": {
+        "rows": 1440,
+        "circuits": 10,
+        "setups": 12,
+        "boost": 720,
+        "falls": 0,
+        "sha256": "efebca8573dd0e2c54251a2e53fa819a2701e7d079140bc3a23f43084de23de1"
+      }
+    }
+  ],
+  "visual": {
+    "views": 2,
+    "distinct_ticks": 97,
+    "step_ticks": 5,
+    "scenario": "impact-left",
+    "tick_ranges": [
+      [
+        520,
+        620
+      ],
+      [
+        925,
+        1300
+      ]
+    ],
+    "checksums": {
+      "running": "7a7efd38c5541d04760227d39e532fc1408a202de9889e442cbaf64af4f3d46f",
+      "lift": "4236c60ffa1eed80061aeec35cadd2ddf796b79db83a8253ba79a516ad574d6b",
+      "mount": "14c87f73f81f4a848b937f74aad4d6bfe19060bf14730bf0ff7a1a61c8629a86"
+    },
+    "numeric_postures_per_cycle": {
+      "seated": 34,
+      "planted": 5,
+      "deep_lean": 3,
+      "mounting": 4
+    }
+  },
+  "source_search": {
+    "git_blobs": 2306,
+    "retained_github_artifact_count": 341,
+    "artifact_names": [
+      "GameWePlay-debug-apk",
+      "MiniPlay-debug-apk"
+    ],
+    "matching_release_attachments": 0,
+    "matching_issue_or_pull_request_results": 0
+  }
+}

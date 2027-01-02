@@ -333,3 +333,14 @@ The [candidate patch](07P22-repairs.patch) applies to TEST revision `3726899cd85
 - **R01.** The source search and verification command remain recorded in [07-P21](#07-p21).
 
 The last complete Phase 7 ledger is 3 failed, 12 passed and 1 pending. This checkpoint publishes documentation and a recovery patch only.
+
+## 07-P23
+
+Fourteen of the sixteen Phase 7 groups have passed. R09 shared gameplay remains failed. R01 editable source recovery remains pending. The [local test measurements](07P23-checks.json) identify the playable bytes and each recorded cycle. The candidate is recoverable from the 07-P22 patch. The following verdicts cover P4 and R08.
+
+- **P4 passed.** Each of the three consecutive local runs completed 17 scenarios and 8,570 ticks, six recoveries, 30 moving finger joints and 90 offline steering, lean, tuck and brake combinations. The peak ground depth was 6.363 mm or less. The worst per-scenario p95 palm distance was under 6.50 mm. The new posture check compares actual suit and rigid bike triangles at seated, planted, deep-lean and mounting samples. It rejects the previous candidate's right calf striking the swingarm. Each final run passed all 34 seated and four mounting samples. Two camera angles across 97 timestamps showed the running footfalls, braced lift, lower leg crossing and return to the seat. The contact sheets and raw captures are retained outside Git.
+- **R08 passed.** The original four-window room test finished three consecutive cycles in full Chromium 145 with a Mesa software renderer. Each covered four live participants, input, host and client recovery, rejoin, drop, finish, rematch and exit. Three handling cycles each exercised all ten circuits, twelve setups and 1,440 steering cases, including 720 boost requests, with zero falls.
+- **R09 remains failed.** The broader suite passed the voice, offline launch, mounted rig and staged preview checks during this checkpoint. A full Linux WebKit gameplay run reached Arrow Escape but its audio assertion timed out. Record subsequent retests separately.
+- **R01 remains pending.** A further GitHub search found neither the archive nor the Blender file in issues or pull requests. All 341 retained Actions artifacts carry one of the two Android APK artifact names. See [07-P21](#07-p21) for the verified source digest and import command.
+
+Reproduce the rider results by running motion.cjs with full --articulated, contact.test.cjs, overlap.cjs and posture.test.cjs on a new external output directory, then file.test.cjs in a fresh subdirectory. For multiplayer and handling use tests/web/velocity-room.test.cjs and tests/web/velocity-handling.test.cjs. Preserve the 07-P22 trial record and the original 07-P20 counts as history.
