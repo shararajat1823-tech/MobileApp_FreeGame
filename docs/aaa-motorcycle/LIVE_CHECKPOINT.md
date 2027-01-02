@@ -1,10 +1,12 @@
 # Live checkpoint
 
 Phase: 07
-Checkpoint: 07-P21
-State: 07-P · NOT READY · rider and shared regression repairs in progress
-Next action: Repair and repeat P4, R08 and R09. Verify the original study A file when it becomes available.
-Last confirmed remote SHA: 451159d5dc44c4a4b78f0996815c46bccfbe9639
+Checkpoint: 07-P22
+State: 07-P · NOT READY · reproducible repair candidate in verification
+Next action: Verify the candidate in three consecutive rider, multiplayer and shared browser cycles. Check any recovered editable study A by digest.
+Last confirmed remote SHA: 3726899cd8503188eeb04a5ae22af70950d594d5
+
+**07-P22** · The [repair checkpoint](qa/phase-07/RIDER.md#07-p22) preserves the candidate and the observed results for rider contact, room delivery and shared gameplay. Scope is Phase 07 on TEST.
 
 **07-P21** · Checked 2,306 locally available Git blobs against the editable study A and review archive digests, along with available project files and GitHub release assets. The original source is still pending. The new source verifier accepts an original Blender file or its review ZIP. [Evidence and recovery command](qa/phase-07/RIDER.md#07-p21).
 

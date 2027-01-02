@@ -1,0 +1,902 @@
+diff --git a/tests/web/support/fake-firebase.cjs b/tests/web/support/fake-firebase.cjs
+index 410b6e5..6a0abc6 100644
+--- a/tests/web/support/fake-firebase.cjs
++++ b/tests/web/support/fake-firebase.cjs
+@@ -20,14 +20,29 @@ export async function signInAnonymously(auth){
+ 
+ const databaseModule=`const base=location.origin+'${PREFIX}',client=crypto.getRandomValues(new Uint32Array(2)).join('-')
+ const listeners=new Map(),connected=new Set()
+-let source,online=false,next=0,serial=0,chain=Promise.resolve()
++let source,online=false,next=0,serial=0,writing=false
++const pending=[]
+ const ref=(db,path='')=>({path,key:path.split('/').at(-1)||null,toString(){return path}})
+ const snap=(path,val)=>({key:path.split('/').at(-1),ref:ref(null,path),val:()=>val,exists:()=>val!=null})
+ function op(body){
+- const result=chain.then(()=>fetch(base+'op',{method:'POST',body:JSON.stringify({client,...body})})).then(r=>r.json())
+-  .then(j=>{if(j.error)throw Error(j.error);return j})
+- chain=result.catch(()=>{})
+- return result
++ return new Promise((resolve,reject)=>{
++  pending.push({body,resolve,reject})
++  if(!writing){writing=true;queueMicrotask(flush)}
++ })
++}
++// The real SDK multiplexes writes on one connection. Preserve all operations,
++// their order and individual replies without a round trip per listener event.
++async function flush(){
++ while(pending.length){
++  const batch=pending.splice(0,32)
++  try{
++   const response=await fetch(base+'op',{method:'POST',body:JSON.stringify({client,batch:batch.map(item=>item.body)})})
++   const results=await response.json()
++   if(!response.ok||results.length!==batch.length)throw Error('Incomplete Firebase test reply')
++   results.forEach((reply,i)=>reply.error?batch[i].reject(Error(reply.error)):batch[i].resolve(reply))
++  }catch(error){for(const item of batch)item.reject(error)}
++ }
++ writing=false
+ }
+ function start(){
+  if(source)return
+@@ -122,7 +137,13 @@ function createFakeFirebase(){
+    req.on('data',d=>body+=d)
+    req.on('end',()=>{
+     let reply
+-    try{const m=JSON.parse(body);reply=ops[m.op](getClient(m.client),m)||{}}catch(e){reply={error:String(e.message||e)}}
++    try{
++     const m=JSON.parse(body),client=getClient(m.client)
++     const apply=item=>{
++      try{return ops[item.op](client,item)||{}}catch(e){return {error:String(e.message||e)}}
++     }
++     reply=Array.isArray(m.batch)?m.batch.map(apply):apply(m)
++    }catch(e){reply={error:String(e.message||e)}}
+     res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(reply))
+    })
+    return true
+diff --git a/tools/bike-audit/vela/contact-film.cjs b/tools/bike-audit/vela/contact-film.cjs
+index a6ed2b8..a5128fd 100644
+--- a/tools/bike-audit/vela/contact-film.cjs
++++ b/tools/bike-audit/vela/contact-film.cjs
+@@ -81,7 +81,7 @@ async function capture(){
+  fs.mkdirSync(folder,{recursive:true})
+  const writeImage=(file,data)=>fs.writeFileSync(path.join(folder,file),Buffer.from(data.split(',')[1],'base64'))
+  const frames=[]
+- const {page,finish,meta}=await open({width,height})
++ const {page,finish,meta}=await open({assisted:true,width,height})
+  try{
+   await page.evaluate(probe+'()')
+   await page.evaluate(replay+'('+JSON.stringify({fixtures,observe:true,renderEvery:5})+')')
+diff --git a/tools/bike-audit/vela/motion.cjs b/tools/bike-audit/vela/motion.cjs
+index 83e46cf..a9618f2 100644
+--- a/tools/bike-audit/vela/motion.cjs
++++ b/tools/bike-audit/vela/motion.cjs
+@@ -93,7 +93,7 @@ function instruments(){
+ const names={drive:480,sharp:312,shift:360,...Object.fromEntries(fixtures.map(([n])=>[n,2400])),
+  ...Object.fromEntries(['on','off','slow','brake','cool','empty','drain','cap'].map(n=>['boost-'+n,n==='on'||n==='off'?140:24]))}
+ async function measure(){
+- const {page,meta,finish}=await open({width:768,height:432})
++ const {page,meta,finish}=await open({assisted:true,width:768,height:432})
+  try{
+   write('device.json',meta)
+   const model=await page.evaluate(probe+'()')
+@@ -144,7 +144,11 @@ async function measure(){
+    logs[name]=rows
+    console.log(name,rows.length,'ticks',Math.max(...rows.map(x=>x.gear)),'max gear',rows.filter(x=>x.flame).length,'lit')
+   }
+-  for(const key of ['off','slow','brake','cool','empty'])assert(logs['boost-'+key].every(x=>!x.flame&&!x.delivery),key)
++  for(const key of ['off','brake','cool','empty'])assert(logs['boost-'+key].every(x=>!x.flame&&!x.delivery),key)
++  // UI-TEST-03 added launch boost. Keep the original 3 m/s input and
++  // require actual acceleration, delivered thrust and a visible flame.
++  const launch=logs['boost-slow']
++  assert(launch.some(r=>r.flame&&r.delivery>0)&&launch.at(-1).speedMps>launch[0].speedMps)
+   assert.equal(logs['boost-cap'][0].delivery,0)
+   assert(logs['boost-drain'].some(r=>r.boostState==='Empty')&&logs['boost-drain'].at(-1).delivery===0)
+   const on=logs['boost-on']
+@@ -229,7 +233,7 @@ async function movie(){
+  const save=(name,v)=>fs.writeFileSync(path.join(dir,name),Buffer.from(v.split(',')[1],'base64'))
+  const list=[]
+  for(const name of mode==='walk'?['wall-right']:['drive','shift','impact-left']){
+-  const {page,meta,finish}=await open({width:800,height:450})
++  const {page,meta,finish}=await open({assisted:true,width:800,height:450})
+   try{
+    const rows=JSON.parse(fs.readFileSync(path.join(out,name+'.json')))
+    await page.evaluate(instruments)
+diff --git a/tools/bike-audit/vela/session.cjs b/tools/bike-audit/vela/session.cjs
+index 4ff1c85..eec267c 100644
+--- a/tools/bike-audit/vela/session.cjs
++++ b/tools/bike-audit/vela/session.cjs
+@@ -5,7 +5,7 @@ const {instrument,device,out,write}=require('../browser.cjs')
+ const root=path.resolve(__dirname,'../../../web')
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8')
+ const replace=(s,a,b)=>{ assert.equal(s.split(a).length,2,String(a));return s.replace(a,b) }
+-async function open({manual=true,vela=true,film=true,width=1280,height=720}={}){
++async function open({manual=true,vela=true,film=true,assisted=false,width=1280,height=720}={}){
+  const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL,args:['--enable-precise-memory-info']})
+  try{
+   const page=await browser.newPage({viewport:{width,height},serviceWorkers:'block'})
+@@ -29,6 +29,10 @@ async function open({manual=true,vela=true,film=true,width=1280,height=720}={}){
+   })
+   await page.goto('http://game.test/#velocity-x',{waitUntil:'domcontentloaded'})
+   await page.waitForSelector('.vx-go',{timeout:90000})
++  if(assisted)await page.evaluate(()=>{
++   if(audit.title!=='Skyline GP')throw Error('Phase 7 motion fixtures require Skyline GP')
++   audit.settings.autoTurn=true
++  })
+   const meta=await page.evaluate(()=>{
+    let tris=0,meshes=0
+    vxFleet.bike.traverse(o=>{if(o.isMesh){tris+=(o.geometry.index||o.geometry.attributes.position).count/3;meshes++}})
+diff --git a/web/firebase-peer.js b/web/firebase-peer.js
+index 26ab1b7..7d1fab5 100644
+--- a/web/firebase-peer.js
++++ b/web/firebase-peer.js
+@@ -58,7 +58,7 @@ export function makeFirebasePeer(sdk,db,uid){
+    if(!this.open||this.closed)throw Error('Connection closed')
+    const value=JSON.stringify(data)
+    if(value.length>4096)throw Error('Message too large')
+-   set(push(this.outgoing),value).catch(e=>this.error(e))
++   return set(push(this.outgoing),value).catch(e=>this.error(e))
+   }
+   error(e){if(!this.closed){this.emit('error',e);this.end(true)}}
+   end(deleteRemote){
+diff --git a/web/friends.js b/web/friends.js
+index 02e1c68..87cc52b 100644
+--- a/web/friends.js
++++ b/web/friends.js
+@@ -32,6 +32,8 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+  const sharedLimit=()=>Math.min(arrowLimit,...members.slice(1).map(m=>m.limit))
+  let pickedLevel
+  const pendingTaps=[]
++ const earlyDrive=new Map()
++ let gridReceiver
+  let counts,pausedAt=0,startedAt=0
+  let sawRoom=false,missingRoom=false
+  preloadFirebase().catch(()=>{})
+@@ -47,10 +49,30 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+   const msg={t:'drive',round:net.round,value}
+   if(host){
+    if(value.end)finalGrid=msg
+-   broadcast(msg)
++   for(const m of members)if(m.conn?.open)sendGrid(m.conn,msg)
+   }else write(link,msg)
+  }
+- const net={drive,skipMissing(seats){if(host&&bikes&&playing&&!finished)seats.forEach(drop)},seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting||closed,info,again:rematch,onleave:null,
++ function sendGrid(conn,msg){
++  // Every snapshot contains the whole grid. Keep only the most recent one
++  // behind an outstanding write so a slow player can catch up after a fall.
++  if(msg.value.end){conn.nextGrid=null;write(conn,msg);return}
++  if(conn.sendingGrid){conn.nextGrid=msg;return}
++  conn.sendingGrid=true
++  Promise.resolve(write(conn,msg)).then(()=>{
++   conn.sendingGrid=false
++   const next=conn.nextGrid
++   conn.nextGrid=null
++   if(next&&conn.open&&!closed&&!finished&&!waiting&&next.round===net.round)sendGrid(conn,next)
++  })
++ }
++ function receiveDrive(seat,value){
++  if(gridReceiver)gridReceiver(seat,value)
++  else earlyDrive.set(seat,value)
++ }
++ const net={drive,set onDrive(handler){
++  gridReceiver=handler
++  if(handler){for(const [seat,value] of earlyDrive)handler(seat,value);earlyDrive.clear()}
++ },skipMissing(seats){if(host&&bikes&&playing&&!finished)seats.forEach(drop)},seat:0,names:[],round:0,PASS,turn,send,pass,held:()=>waiting||closed,info,again:rematch,onleave:null,
+   listen,submit,pending:()=>!!request||!!pendingTaps.length,now:()=>Math.round((waiting?pausedAt:performance.now())-startedAt),finish(){
+   finished=true;prompt=null;hideNotice()
+   // With everyone else gone, there's nobody to play again with.
+@@ -290,9 +312,11 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+   one('.shared-level').textContent=max===1?'Everyone can play Level 1':'Levels 1–'+max+' unlocked by everyone'
+   broadcast({t:'level',level:net.level})
+  }
++ function lobbyState(){
++  return {names:members.map(m=>m.name),grid:members.map((m,i)=>!i||!!m.ready)}
++ }
+  function update(){
+-  const names=members.map(m=>m.name)
+-  const grid=members.map((m,i)=>!i||!!m.ready)
++  const {names,grid}=lobbyState()
+   list(names,0,grid)
+   members.forEach((m,i)=>{if(i)write(m.conn,{t:'lobby',names,seat:i,...(bikes?{grid,circuit}:{})})})
+   if(race&&!playing)syncLevel()
+@@ -310,7 +334,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+    if(host){
+     if(members[0])members[0].vid=voice.id
+     shareVoice()
+-   }else if(link?.accepted)write(link,{t:'v',k:'hi',v:voice.id})
++   }else introduceVoice()
+   })
+  }
+  function sendVoice(seats,data){
+@@ -322,11 +346,21 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+    write(link,message)
+   }
+  }
++ function introduceVoice(){
++  if(!voice||!link?.accepted||link.voiceID===voice.id)return
++  link.voiceID=voice.id
++  write(link,{t:'v',k:'hi',v:voice.id})
++ }
+  function shareVoice(){
+   if(!host||!voice)return
+   const ids=members.map(m=>m.vid||'')
+   voice.roster(ids,0,members.map(m=>m.name))
+-  members.forEach((m,i)=>{if(i)write(m.conn,{t:'v',k:'roster',ids})})
++  const roster=ids.join(',')
++  for(const m of members){
++   if(!m.conn?.open||m.conn.voiceRoster===roster)continue
++   m.conn.voiceRoster=roster
++   write(m.conn,{t:'v',k:'roster',ids})
++  }
+  }
+  function voiceFromGuest(conn,msg){
+   const from=members.findIndex(m=>m.conn===conn)
+@@ -358,7 +392,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+   if(bikes){
+    if(!host&&!validCircuit(msg.circuit))return fail('Invalid track.')
+    net.track=host?circuit:msg.circuit
+-   finalGrid=null
++   finalGrid=null;gridReceiver=null;earlyDrive.clear()
+   }
+   if(chess){
+    net.white=host?(net.round?1-net.white:crypto.getRandomValues(new Uint8Array(1))[0]%2):msg.white
+@@ -374,13 +408,22 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+    net.level=level
+    pendingTaps.length=0
+   }
+-  if(host)broadcast({t:'start',round:net.round+1,...(bikes?{circuit}:chess?{white:net.white,minutes:net.minutes}:race?{level:net.level,independent:true}:{})})
++  const round=net.round+1
++  const msgStart={t:'start',round,...(bikes?{circuit}:chess?{white:net.white,minutes:net.minutes}:race?{level:net.level,independent:true}:{})}
++  const delivery=host&&bikes?members.slice(1).map(m=>write(m.conn,msgStart)):null
++  if(host&&!bikes)broadcast(msgStart)
+   counts=net.names.map(()=>0);startedAt=performance.now()
+   net.round++;seq=0;grant=-1;queue=[];history=[];leaving=[];prompt=null;request=null
+   playing=true;finished=false;waiting=false;again.clear();hideNotice()
+   voice?.newGame()
+-  start(net)
+-  voice?.mount()
++  const launch=()=>{
++   if(closed||net.round!==round)return
++   start(net)
++   voice?.mount()
++  }
++  // Deliver the grid invitation before building the host's WebGL scene.
++  if(delivery)Promise.all(delivery).then(launch)
++  else launch()
+  }
+  // Simultaneous inputs (race taps, resignations) need a per-player sequence.
+  // The host orders them in the same replay log as turns, with its own clock.
+@@ -524,7 +567,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+   begin()
+  }
+  function write(conn,data){
+-  if(conn?.open)try{conn.send(data)}catch{/* The connection monitor handles retries. */}
++  if(conn?.open)try{return conn.send(data)}catch{/* The connection monitor handles retries. */}
+  }
+  function broadcast(data){for(const m of members)write(m.conn,data)}
+  // own: this guest lost the room and gives up after a while. When a friend loses the
+@@ -622,8 +665,8 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+   if(seat<1)return admit(conn,msg)
+   // A retried request must only resend this seat's lobby, never add another player.
+   if(!playing&&msg.t==='join'&&msg.key===members[seat].key){
+-   if(bikes)return update()
+-   return write(conn,{t:'lobby',names:members.map(m=>m.name),seat})
++   const {names,grid}=lobbyState()
++   return write(conn,{t:'lobby',names,seat,...(bikes?{grid,circuit}:{})})
+   }
+   if(bikes&&!playing&&msg.t==='grid'&&msg.circuit===circuit&&typeof msg.ready==='boolean'){
+    members[seat].ready=msg.ready;return update()
+@@ -633,7 +676,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+    lost(conn);conn.close();return
+   }
+   if(!playing||msg.round!==net.round)return
+-  if(bikes&&msg.t==='drive'&&!finished&&!waiting)return net.onDrive?.(seat,msg.value)
++  if(bikes&&msg.t==='drive'&&!finished&&!waiting)return receiveDrive(seat,msg.value)
+   if(bikes&&msg.t!=='again')return
+   if(msg.t==='action')commitAction(seat,msg)
+   if(msg.t==='input'&&msg.seq===seq)commit(seat,msg.value)
+@@ -656,7 +699,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+     circuit=msg.circuit
+    }
+    list(a,msg.seat,msg.grid)
+-   if(voice)write(link,{t:'v',k:'hi',v:voice.id})
++   if(voice)introduceVoice()
+    else startVoice()
+   }
+   if(race&&msg.t==='level'&&!playing&&net.seat&&validLevel(msg.level,arrowLimit)){
+@@ -673,7 +716,7 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+   }
+   if(msg.round!==net.round)return
+   if(bikes){
+-   if(msg.t==='drive'&&!finished)net.onDrive?.(0,msg.value)
++   if(msg.t==='drive'&&!finished)receiveDrive(0,msg.value)
+    return
+   }
+   if(msg.t==='ready'&&Number.isInteger(msg.seq)){grant=msg.seq;flush()}
+@@ -823,11 +866,17 @@ export function openRoom({page,slug,title,code,join,home,start,pawns,exit,duck,p
+    window.addEventListener('online',wake)
+    document.addEventListener('visibilitychange',wake)
+    openPeer()
++   let lastHeartbeat=Date.now()
+    heartbeat=setInterval(()=>{
+-    if(document.hidden)return
++    const now=Date.now(),gap=now-lastHeartbeat
++    lastHeartbeat=now
+     const links=host?members.slice(1).map(m=>m.conn):[link]
+     for(const conn of links)if(conn?.open){
+-     if(Date.now()-conn.seen>45000){lost(conn);conn.close()}
++     // A backgrounded or blocked local event loop could not process
++     // incoming heartbeats. Give the link a chance to answer a fresh ping.
++     if(document.hidden||gap>10000)conn.seen=Math.max(conn.seen,now-Math.min(gap,5000))
++     if(document.hidden)continue
++     if(now-conn.seen>45000){lost(conn);conn.close()}
+      else write(conn,{t:'ping'})
+     }
+    },5000)
+diff --git a/web/index.html b/web/index.html
+index 9d52cff..539dec2 100644
+--- a/web/index.html
++++ b/web/index.html
+@@ -2067,7 +2067,7 @@ body:has(#climb .match)>#game-back svg{box-sizing:border-box;width:36px;height:3
+ #arrows dialog::backdrop{background:#11193966;backdrop-filter:blur(4px)}
+ #arrows dialog h2{margin:0 0 12px;font-size:24px}
+ #arrows dialog p{color:#4b5377;min-height:0;line-height:1.5;font-size:15px;margin:0 0 15px}
+-#arrows dialog>button{width:100%;margin-top:8px}
++#arrows dialog>button{width:100%;margin-top:8px;touch-action:manipulation}
+ #arrows button.ae-primary{background:#4656da;color:white}
+ #arrows .ae-picker{max-height:52dvh;overflow:auto;overscroll-behavior:contain;padding:1px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;align-content:start;scrollbar-width:thin}
+ #arrows .ae-picker strong{grid-column:1/-1;text-align:left;font-size:14px;margin:10px 0 3px}
+@@ -2223,8 +2223,8 @@ body:has(#climb .match)>#game-back svg{box-sizing:border-box;width:36px;height:3
+ @keyframes aeTip{from{opacity:0;transform:scale(.2)}}
+ @keyframes aeTwinkle{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.03)}}
+ @keyframes aeLift{from{opacity:0;transform:translateY(9px)}}
+-#arrows button.ae-play{width:min(72%,300px);background:#5365ef;color:#fff;box-shadow:0 5px 0 #354ac6,0 9px 18px #455ce024;font-size:22px;font-weight:850;min-height:58px;border-radius:32px;gap:12px;margin-bottom:clamp(28px,9dvh,94px)}
+-#arrows .ae-play svg{width:18px;fill:currentColor}
++#arrows button.ae-play{display:block;text-align:center;width:min(72%,300px);background:#5365ef;color:#fff;box-shadow:0 5px 0 #354ac6,0 9px 18px #455ce024;font-size:22px;font-weight:850;min-height:58px;border-radius:32px;margin-bottom:clamp(28px,9dvh,94px)}
++#arrows .ae-play svg{display:inline-block;width:18px;margin-inline-end:12px;vertical-align:-.08em;fill:currentColor}
+ #arrows .ae-launch{width:100%;display:grid;justify-items:center}
+ #arrows .ae-launch:has(.ae-online) .ae-play{margin-bottom:13px}
+ #arrows button.ae-online{width:min(72%,300px);background:var(--ae-surface);color:var(--ae-accent);margin-bottom:12px;font-weight:750}
+@@ -4275,7 +4275,7 @@ async function friends(code='',join=false){
+  page.id='friends'
+  page.textContent='Opening Play with Friends…'
+  main.replaceChildren(page)
+- let cleanup
++ let cleanup,softwareRoom=false
+  const leave=()=>{activeRoom?.close();activeRoom=null;cleanup?.()}
+  leaveGame=leave
+  function start(net){
+@@ -4286,7 +4286,7 @@ async function friends(code='',join=false){
+   if(id===0)ludo({mode:net.names.length-1,difficulty:1,playerNames:net.names},net)
+   else if(slug==='velocity-x'){
+    main.innerHTML='<div id="vx"></div>'
+-   vxRace(main.firstChild,window.THREE,{...vxSession(),net,track:net.track,model:0,mode:4})
++   vxRace(main.firstChild,window.THREE,{...vxSession(),net,softwareRoom,track:net.track,model:0,mode:4})
+   }else games[id][4](net)
+   cleanup=leaveGame
+   leaveGame=leave
+@@ -4297,6 +4297,7 @@ async function friends(code='',join=false){
+    const canvas=document.createElement('canvas')
+    const gl=canvas.getContext('webgl2')||canvas.getContext('webgl')
+    if(!gl){page.textContent='Enable WebGL to join a 3D race.';return}
++   softwareRoom=!vxSession().save.settings?.render&&vxSoftwareGL(gl)
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+   }
+   const {openRoom}=await import('./friends.js')
+@@ -8506,7 +8507,7 @@ function gameMusic(game,enabled){
+   function stop(proceed=false){
+    if(stopMusic!==stop)return
+    releaseWorker()
+-   if(player){player.stop();player.disconnect();player=null}
++   if(player){player.stop();player=null}
+    effect?.remove()
+    result?.removeEventListener('close',onClose)
+    stopMusic=()=>{}
+@@ -8522,7 +8523,7 @@ function gameMusic(game,enabled){
+     paused=true
+     if(!player)return
+     offset+=Math.max(0,player.context.currentTime-startedAt)
+-    player.stop();player.disconnect();player=null
++    player.stop();player=null
+    }
+    stop.resume=()=>{
+     if(!paused||stopMusic!==stop||document.hidden)return
+@@ -8553,6 +8554,9 @@ function gameMusic(game,enabled){
+     startedAt=output.currentTime+.015
+     player=output.createBufferSource()
+     player.buffer=buffers[i]
++    // WebKit needs the source connected until the audio thread delivers
++    // its ended event. stop() still silences it on the next render quantum.
++    player.addEventListener('ended',e=>e.currentTarget.disconnect(),{once:true})
+     player.connect(output.destination)
+     player.start(startedAt,from)
+     opening?.start(output,startedAt-from)
+@@ -12325,8 +12329,24 @@ function arrowEscape(net){
+   rating.setAttribute('aria-label',t('# stars',earned))
+   rating.querySelector('span').textContent=level%10===0?'🏆 '+t('Milestone #',level):t('Clear · All hearts · No hints')
+   box.querySelector('p').append(rating)
+-  if(level<ARROW_LEVELS)box.querySelector('.ae-primary').insertAdjacentHTML('beforeend',icon('down'))
++  const primary=box.querySelector('.ae-primary')
++  if(level<ARROW_LEVELS)primary.insertAdjacentHTML('beforeend',icon('down'))
++  // WebKit can retarget the synthesized click to the dialog after its
++  // picker is replaced. Activate a stationary tap on the original button.
++  let tap
++  primary.ontouchstart=e=>{tap=e.touches.length===1?e.touches[0]:null}
++  primary.ontouchcancel=()=>{tap=null}
++  primary.addEventListener('touchend',e=>{
++   const up=e.changedTouches[0],down=tap
++   tap=null
++   if(!down||e.touches.length||up.identifier!==down.identifier||Math.hypot(up.clientX-down.clientX,up.clientY-down.clientY)>8)return
++   if(!primary.contains(document.elementFromPoint(up.clientX,up.clientY)))return
++   e.preventDefault()
++   primary.click()
++  },{passive:false})
+   award(level,celebrate)
++  primary.focus({preventScroll:true})
++  box.scrollTop=0
+  }
+  function award(level,celebrate){
+   const prize=document.createElement('div')
+@@ -13013,7 +13033,9 @@ function royalChess(net){
+    // The weight of the piece presses it down for a moment.
+    path.push({offset:(flight+50)/total,transform:'scale(1.02,.965)'},{transform:'none'})
+    const timing={delay,duration:total,fill:'backwards'},landed=delay+flight
+-   man.animate(path,timing)
++   // Keep early arrivals in their landing pose until the whole board unlocks.
++   // finishDeal releases all piece animations together, including on skip.
++   man.animate(path,{...timing,fill:'both'})
+    cell.animate(shade,{...timing,pseudoElement:'::before'})
+    cell.animate([{opacity:0,transform:'scale(.5)'},{opacity:king?1:.85,offset:.25},{opacity:0,transform:'scale('+(king?1.5:1.15)+')'}],
+     {delay:landed-20,duration:king?440:420,easing:'ease-out',pseudoElement:'::after'})
+@@ -13937,7 +13959,10 @@ function vxRider(T,rider,artwork,number,bar){
+   setBone(a,qa,parent);setBone(b,qb,a);setBone(c,tip||qb,b)
+  }
+  const pitchQ=x=>Q().setFromAxisAngle(xAxis,x)
+- const seatHeight=bar ? .941 : .96,seatZ=vxSeat.z,pegX=bar ? .247 : .255,pegY=.48,knee=.76
++ // Fit the suit over the rear of the Lance saddle. Splay the knees
++ // around the tank while the balls of the feet rest on the two pegs.
++ const seatHeight=bar ? .959 : .96,seatZ=vxSeat.z-(bar?.045:0)
++ const pegX=bar ? .268 : .255,pegY=bar ? .490 : .48,knee=bar ? 1.35 : .76
+  const wrist=bar||(s=>V(s*.307,1.148,.26))
+  // The bind metacarpals point down and out. Map that basis to the
+  // bar's longitudinal, dorsal and forward axes. Mirror in the sagittal
+@@ -13960,7 +13985,9 @@ function vxRider(T,rider,artwork,number,bar){
+     parent=key
+    }
+   }
+-  hands[k]={bind,across,dorsal,chain,yaw:Q(),q:Q(),thumb:Q(),curl:Q(),splay:Q().setFromAxisAngle(V(0,1,0),side*.185)}
++  const shoulder=bones[k+'UpperArm'].pos,elbow=bones[k+'Forearm'].pos
++  const reach=.96*(shoulder.distanceTo(elbow)+elbow.distanceTo(bones[k+'Hand'].pos))
++  hands[k]={bind,across,dorsal,chain,reach,yaw:Q(),q:Q(),thumb:Q(),curl:Q(),splay:Q().setFromAxisAngle(V(0,1,0),side*.185)}
+  }
+  function glove(k,closure,lever=0){
+   if(!bar)return
+@@ -13980,11 +14007,27 @@ function vxRider(T,rider,artwork,number,bar){
+   const h=hands[k]
+   return h.q.copy(bar.attitude(s,roll,h.yaw)).multiply(h.curl.setFromAxisAngle(xAxis,roll)).multiply(h.splay).multiply(h.bind)
+  }
++ function reachGrip(k,hand){
++  const key=k+'Clavicle',joint=bones[key]
++  const shoulder=pointOf(k+'UpperArm',key),reach=hands[k].reach
++  if(shoulder.distanceToSquared(hand)<=reach*reach)return
++  // Let the collarbone follow the far grip as the bars turn. Rotate
++  // the shoulder on its anatomical arc and keep both arm lengths fixed.
++  const radial=shoulder.sub(joint.goal),axis=hand.clone().sub(joint.goal)
++  const radius=radial.length(),distance=axis.length()
++  radial.divideScalar(radius);axis.divideScalar(distance)
++  const cosine=T.MathUtils.clamp((radius*radius+distance*distance-reach*reach)/(2*radius*distance),-1,1)
++  const lateral=radial.clone().addScaledVector(axis,-radial.dot(axis)).normalize()
++  const direction=axis.multiplyScalar(cosine).addScaledVector(lateral,Math.sqrt(1-cosine*cosine))
++  setBone(key,Q().setFromUnitVectors(radial,direction).multiply(joint.delta),'Neck')
++ }
+  const peg=s=>V(s*pegX,pegY,-.327)
+  function pose(bank,tuck,braking,pulse,cheer=0,look=0,change=0,roll=bank,gas=0,support=0,sag=0){
+-  const shift=bank*.022
++  // Move onto the supporting thigh when the left boot is on the road.
++  // This keeps the extended leg outside the side panel at a standstill.
++  const shift=bank*.022+(bar?.15*support:0)
+   const fold=(bar?1.154+tuck*.143-.024*braking:.885+tuck*.368-.089*braking)+.008*Math.sin(pulse)
+-  pivot.position.set(shift,seatHeight,seatZ+.01*tuck)
++  pivot.position.set(shift,seatHeight,seatZ+.01*tuck-(bar?.04*support:0))
+   const base=bones['01']
+   base.goal.copy(pivot.position);base.delta.identity()
+   setBone('Pelvis',pitchQ(.25),'01')
+@@ -14005,18 +14048,19 @@ function vxRider(T,rider,artwork,number,bar){
+    const foot=pitchQ((.17+(s>0?.092*change:0)-.35*edge)*(1-plant))
+    foot.premultiply(Q().setFromAxisAngle(V(0,0,1),-s*.24*edge))
+    const contact=peg(s)
+-   contact.x-=s*.031*edge
+-   contact.y+=.009*edge
++   contact.x-=s*(bar?.040:.031)*edge
++   contact.y+=(bar?.018:.009)*edge
+    if(plant){
+-    contact.x+=.098*plant+.062*Math.sin(Math.PI*plant)
++    contact.x+=(bar?.15:.098)*plant+.062*Math.sin(Math.PI*plant)
+     contact.y+=(.108+sag-pegY)*plant
+     contact.z+=.151*plant+.034*Math.sin(Math.PI*plant)
+    }
+-   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],contact,V(s*(knee+inside*.34-.29*edge),0,1),foot)
++   ik(['Spine',k+'Thigh',k+'Calf',k+'Foot'],contact,V(s*(knee+.4*plant+inside*.34-(bar?.44:.29)*edge),0,1),foot)
+    const twistGrip=.08-(s<0?.17*gas*(1-braking):0)
+    const attitude=hold(s,k,twistGrip)
+    const hand=wrist(s)
+    if(cheer&&s<0)hand.lerp(V(-.45,1.73,.12),cheer)
++   if(bar)reachGrip(k,hand)
+    ik([k+'Clavicle',k+'UpperArm',k+'Forearm',k+'Hand'],hand,V(s*.63,-1,-.38),attitude)
+    glove(k,s<0?1-.86*cheer:1,s<0?braking:change)
+   }
+@@ -14034,7 +14078,7 @@ function vxRider(T,rider,artwork,number,bar){
+   }
+  }
+  // Rider and motorcycle share this coordinate system once upright. The
+- // loading boot goes onto the peg first. The other boot clears the high tail
++ // loading boot goes onto the peg first. The other boot clears the saddle
+  // before it crosses the centreline. Knees stay outside the tank on descent.
+  function mountBike(side,u){
+   const {lerp,smoothstep}=T.MathUtils,step=(a,b)=>smoothstep(u,a,b)
+@@ -14043,7 +14087,7 @@ function vxRider(T,rider,artwork,number,bar){
+   const x=-side*(vxSeat.approach-.17*load-.36*across-.075*(1-step(0,.35)))
+   const crown=bar?1.062:1.164
+   const y=lerp(vxSeat.start,crown,rise)-(crown-seatHeight)*settle
+-  const z=seatZ+(bar?.035:-.038)*Math.sin(Math.PI*u)+.061*(1-step(0,.35))
++  const z=lerp(vxSeat.z,seatZ,across)+(bar?.035:-.038)*Math.sin(Math.PI*u)+.061*(1-step(0,.35))
+   pivot.position.set(x,y,z)
+   const base=bones['01']
+   base.goal.copy(pivot.position);base.delta.identity()
+@@ -14066,16 +14110,15 @@ function vxRider(T,rider,artwork,number,bar){
+     boot.y=lerp(.108+vxSeat.sag,1.23,swing)-(1.23-pegY)*lower
+     boot.z=lerp(seatZ-.055,-.959,step(.21,.49))+.632*step(.63,.96)-.157*Math.sin(Math.PI*over)**2
+     if(bar){
+-     // Fold the heel under the pelvis, then sweep the boot in an arc
+-     // over the tail. Unfold as soon as the toe clears the far edge.
+-     const cross=step(.39,.80)
+-     boot.y-=(.131-.09*Math.sin(Math.PI*cross)**2)*Math.sin(Math.PI*step(.25,.96))
+-     boot.z+=.057*Math.sin(Math.PI*step(.28,.94))
++     // Cross the 0.83 m saddle ahead of the high tail. Keep the heel
++     // folded until the boot has cleared the far edge of the cushion.
++     boot.y=lerp(.108+vxSeat.sag,1.025,swing)-(1.025-pegY)*lower
++     boot.z=lerp(vxSeat.z-.055,-.546,swing)+.219*lower
+     }
+     const arc=Math.sin(Math.PI*step(.24,.91))
+     pole.x=s*(lerp(-.12,knee,step(.4,.79))-1.35*arc*Math.cos(Math.PI*over))
+-    pole.y=(bar?1.23:.76)*arc
+-    pole.z=1-arc
++    pole.y=(bar?.36:.76)*arc
++    pole.z=1-(bar?.56:1)*arc
+    }else{
+     boot.x=lerp(-side*.655,boot.x,step(.055,.27))+(bar?.032*s*Math.sin(Math.PI*step(.08,.95)):0)
+     boot.y=lerp(.108+vxSeat.sag,boot.y,step(0,.22))+.037*Math.sin(Math.PI*load)
+@@ -14107,12 +14150,13 @@ function vxRider(T,rider,artwork,number,bar){
+   base.goal.set(0,0,0);base.delta.identity()
+   const pelvis=Q().setFromEuler(new T.Euler(lerp(.23*fold,.25,ready),sway,0))
+   const crouch=gait?.squat||0
++  const rising=bar?smoothstep(1-crouch,.25,.65):0
+   const waist=pitchQ(lerp(fold*.45,.45,ready))
+-  waist.premultiply(Q().setFromAxisAngle(V(0,0,1),-side*1.18*crouch))
++  waist.premultiply(Q().setFromAxisAngle(V(0,0,1),-side*(1.18-.30*rising)*crouch))
+   const brace=Q().setFromEuler(new T.Euler(0,-sway*.75+side*(.44*reach+.32*ready),-side*(1.85*reach+.67*ready+.63*crouch),'YXZ'))
+   let orient
+   if(grip?.frame&&bar){
+-    const aim=Q().setFromEuler(new T.Euler(1.40+.39*crouch,side*.88*(1-crouch),0,'YXZ'))
++    const aim=Q().setFromEuler(new T.Euler(1.40+.39*crouch-(.13+.14*crouch)*rising,side*(.88-.12*rising)*(1-crouch),0,'YXZ'))
+     // Let the stride turn first. Blending directly against an opposing
+     // heading can cross the quaternion hemisphere and flip the shoulders.
+     const bearing=Q().setFromAxisAngle(V(0,0,1),-side*1.34)
+@@ -14135,7 +14179,7 @@ function vxRider(T,rider,artwork,number,bar){
+    const axis=V(0,1,0)
+    const tilt=Q().setFromUnitVectors(axis.clone().applyQuaternion(waist),axis.applyQuaternion(hinge))
+    const blend=.65*reach
+-   pelvis.premultiply(Q().slerp(tilt,.38*blend))
++   pelvis.premultiply(Q().slerp(tilt,(.38+.08*rising)*blend))
+    waist.premultiply(Q().slerp(tilt,blend))
+   }
+   setBone('Pelvis',pelvis,'01')
+@@ -14146,7 +14190,7 @@ function vxRider(T,rider,artwork,number,bar){
+   // Keep the head above the shoulders during the crouch. Release the
+   // look-down with the last step, before the foot leaves the ground.
+   const gaze=pitchQ(lerp(fold*.31+.15*ground,.27,ready))
+-  gaze.slerp(bones.Neck.delta,.72*reach)
++  gaze.slerp(bones.Neck.delta,(bar?.58:.72)*reach)
+   setBone('Head',gaze,'Neck')
+   for(const [s,k] of [[1,'L_'],[-1,'R_']]){
+    setBone(k+'Clavicle',bones.Neck.delta,'Neck')
+@@ -15637,7 +15681,11 @@ function vxDensity(w,h,render,limited){
+  const native=Math.max(devicePixelRatio||1,floor)
+  return Math.min(native,cap,Math.sqrt(pixels/(w*h)))
+ }
+-function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),opening){
++function vxSoftwareGL(gl){
++ const driver=gl.getExtension('WEBGL_debug_renderer_info')
++ return !!driver&&/swiftshader|llvmpipe|software rasterizer|basic render driver/i.test(gl.getParameter(driver.UNMASKED_RENDERER_WEBGL))
++}
++function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antialias:!session.softwareRoom,powerPreference:'high-performance'}),opening){
+  const {save,track,mode,net}=session,course=vxTracks[track]
+  const [title,skyTone,horizon,haze,accent,terrain,heightScale,layout]=course
+  const teamColors=[0xff620c,0x18caff,0xff2456,0xa772ff]
+@@ -15819,7 +15867,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+   return tex
+  }
+  // Shared linear HDR light probe and filmic tone curve.
+- const tier=settings.render===0?(matchMedia('(pointer:coarse)').matches?1:2):[2,0,2,1,3][settings.render]??2
++ // Leave time for input and room traffic when WebGL runs on the CPU.
++ // Explicit graphics choices still select their requested rendering path.
++ const autoSoftware=settings.render===0&&vxSoftwareGL(renderer.getContext())
++ const tier=settings.render===0?(autoSoftware?0:matchMedia('(pointer:coarse)').matches?1:2):[2,0,2,1,3][settings.render]??2
+  const wet=[0,4,5,9].includes(track),night=wet||track===7
+  const midnight=track===9&&window.GAMEWEPLAY_ENV==='test'
+  let midnightPreviewStation=0
+@@ -15833,7 +15884,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+  const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has('EXT_color_buffer_float')
+  const hd=hdr?T.HalfFloatType:T.UnsignedByteType
+  const env=vxFleet.env
+- if(hdr)scene.environment=env
++ if(hdr&&!(net&&autoSoftware))scene.environment=env
+  renderer.toneMapping=T.ACESFilmicToneMapping
+  renderer.toneMappingExposure=1.04
+  const mirror=new T.PerspectiveCamera(),reflected=new T.WebGLRenderTarget(1,1,{type:hd})
+@@ -18747,7 +18798,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+  document.onvisibilitychange=()=>{if(document.hidden)pause()}
+  // A private race is simulated by the host only. The other screens predict
+  // motion between compact snapshots and ease small corrections over a few frames.
+- let frameId=0,nextSync=0,lastDrive=-1,gridReady=false,lastInputAt=0,hostTime=-3
++ let frameId=0,nextSync=0,lastDrive=-1,gridReady=false,gridWait=0,lastInputAt=0,hostTime=-3
+  const mask=()=>Number(down('left'))+2*down('right')+4*down('brake')+8*(down('boost')||boostTapped)
+  const standings=()=>racers.slice().sort((a,b)=>Number(!!a.out)-Number(!!b.out)||(a.finished||Infinity)-(b.finished||Infinity)||b.s-a.s||a.id-b.id)
+  const roster=document.createElement('div')
+@@ -18827,8 +18878,16 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+   return [f.phase,f.side,['side','front','rear','high','slide'].indexOf(f.kind),...poseKeys.map(k=>Math.round((k==='offset'?f.s-r.s:f[k]||0)*1000))]
+  }
+  function unpackFall(r,row){
++  if(row==null){
++   if(r.fall){
++    r.fall=null
++    // Apply the host's remount even when this rider is outside the camera.
++    riderVisual(r)
++   }
++   return
++  }
+   if(!Array.isArray(row)||row.length!==poseKeys.length+3||!row.every(n=>Number.isSafeInteger(n)&&Math.abs(n)<=300000)||
+-    row[0]<0||row[0]>4||Math.abs(row[1])!==1){r.fall=null;return}
++    row[0]<0||row[0]>4||Math.abs(row[1])!==1)return
+   const target={}
+   poseKeys.forEach((k,i)=>target[k]=row[i+3]/1000)
+   const first=!r.fall
+@@ -18901,7 +18960,6 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+  function connectGrid(){
+   workshop.visible=false
+   hud.insertAdjacentHTML('beforeend','<div class="room-mic"></div>')
+-  net.onDrive=receiveGrid
+   net.onleave=i=>{racers[i].out=true;racers[i].ready=true;nextSync=0}
+   const info=find('.vx-bar button')
+   info.textContent='☰';info.setAttribute('aria-label','Room options')
+@@ -18909,6 +18967,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+   find('[data-key="gas"]').hidden=true
+   begin(false)
+   racers[0].ready=true
++  net.onDrive=receiveGrid
++  if(net.seat){
++   lastDrive=mask();lastInputAt=performance.now()
++   net.drive({mask:lastDrive,autoTurn:settings.autoTurn})
++  }
+  }
+  function roomFrame(dt,now){
+   if(net.held()){clearKeys();lastDrive=-1;return}
+@@ -18916,7 +18979,11 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+    if(racers.filter(r=>!r.out).length===1)return publish(true)
+    if(!gridReady){
+     gridReady=racers.every(r=>r.ready)
+-    if(!gridReady){if(time>25)net.skipMissing(racers.filter(r=>!r.ready).map(r=>r.id));return}
++    if(!gridReady){
++     gridWait+=dt
++     if(gridWait>25)net.skipMissing(racers.filter(r=>!r.ready).map(r=>r.id))
++     return
++    }
+    }
+    if(now>=nextSync){publish();nextSync=now+120}
+   }else{
+@@ -19433,15 +19500,16 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+  }
+  const turnDuration=.54,liftDuration=1.42,mountDuration=1.48,beside=1.62
+  const stepCount=run=>Math.max(2,Math.ceil(run/.64)+1)
++ const approachSteps=f=>Math.max(2,Math.ceil(f.run/(f.run>3?.74:.64))+1)
+  // Ease into the first footfall and shorten the last. Subtract hip travel
+  // from both targets so each planted boot stays still in world space.
+  function returnGait(f){
+-  const n=stepCount(f.run),length=f.run/(n-1)
++  const n=approachSteps(f),length=f.run/(n-1)
+   const cycle=n*clamp(f.age/Math.max(.01,f.stride),0,1)
+   const i=Math.min(n-1,Math.floor(cycle)),u=cycle-i
+   const distance=length*(cycle<1?.5*cycle*cycle:cycle>n-1?n-1-.5*(n-cycle)**2:cycle-.5)
+   const support=i*length-distance
+-  const swing=T.MathUtils.lerp(Math.max(0,i-1),Math.min(n-1,i+1),T.MathUtils.smootherstep(u,.12,.88))*length-distance
++  const swing=T.MathUtils.lerp(Math.max(0,i-1),Math.min(n-1,i+1),T.MathUtils.smootherstep(u,0,1))*length-distance
+   const scale=Math.min(1,length/.48),arc=.128*scale*Math.sin(pi*u)**2
+   const pace=scale*smooth(Math.min(cycle,n-cycle))
+   const drop=.091*(length/.64)**2*pace*(.46+.54*Math.cos(pi*u)**2)
+@@ -19451,14 +19519,16 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+  // machine first, then bring the outside foot alongside without crossing it.
+  function liftGait(age,side,angle){
+   if(age<turnDuration){
+-   // Pivot in three footfalls. The hips bisect the two boot headings.
+-   const cycle=3*age/turnDuration,i=Math.floor(cycle),u=cycle-i
+-   const leading=angle>0?-1:1,first=.5*(1-smooth(cycle))+.5*(1-smooth(cycle-2))
++   // Give a tight half-turn a third footfall. Smaller turns use one
++   // pivot per boot. The hips bisect the two planted headings.
++   const halfTurn=Math.abs(angle)>.25,cycle=(halfTurn?3:2)*age/turnDuration
++   const i=Math.floor(cycle),u=cycle-i,leading=angle>0?-1:1
++   const first=halfTurn?.5*(1-smooth(cycle))+.5*(1-smooth(cycle-2)):1-smooth(cycle)
+    const second=1-smooth(cycle-1)
+    return {offset:beside,sign:i===1?-leading:leading,turn:(first+second)*.5,
+     twist:leading*angle*(first-second)*.5,support:0,swing:0,arc:.064*Math.sin(pi*u)**2}
+   }
+-  const pairs=3,cycle=2*pairs*clamp((age-turnDuration)/(liftDuration-turnDuration),0,1)
++  const pairs=2,cycle=2*pairs*clamp((age-turnDuration)/(liftDuration-turnDuration),0,1)
+   const i=Math.min(2*pairs-1,Math.floor(cycle)),u=cycle-i
+   const delta=(beside-vxSeat.approach)/pairs
+   const spread=delta*.5*(i%2?1-smooth(u):smooth(u))
+@@ -19511,7 +19581,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+   }else if(f.phase===1){
+    if(f.age>=riseTime(f))next()
+   }else if(f.phase===2){
+-   const step=Math.floor(stepCount(f.run)*f.age/f.stride)
++   const step=Math.floor(approachSteps(f)*f.age/f.stride)
+    if(step!==f.contact&&r===me)audio.ground('step',step%2?1:-1)
+    f.contact=step
+    f.feet=returnGait(f).distance
+@@ -19588,7 +19658,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+    // lying flatter than the chest. Fade continuously into the rise.
+    const restTime=t-(f.landed??t)
+    const compress=rag.face<0?.052*smooth(restTime/.17):.018*smooth((restTime-.18)/.24)
+-   const height=T.MathUtils.lerp(f.y-compress,.966-drop-.243*reach-.032*ready-.309*squat,rise)+.075*Math.sin(pi*rise)
++   const extension=rig.vela?.055*T.MathUtils.smoothstep(1-squat,.25,.65):0
++   const height=T.MathUtils.lerp(f.y-compress,.966-drop-.243*reach-.032*ready-(.309-extension)*squat,rise)+.075*Math.sin(pi*rise)
+    const turn=phase===1?smooth(stand):phase===2?1:gait?.turn||0
+    runner.rotation.y=yaw+angle*turn
+    runner.rotation.x=-Math.atan2(dir.y,Math.hypot(dir.x,dir.z))
+@@ -19731,7 +19802,8 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+   const w=root.clientWidth,h=root.clientHeight
+   if(!w||!h)return
+   portrait=w<h;camera.aspect=w/h;framing=null
+-  const dpr=vxDensity(w,h,settings.render,limited)
++  const density=vxDensity(w,h,settings.render,limited)
++  const dpr=autoSoftware?Math.min(density,1,Math.sqrt(230400/(w*h))):density
+   // Recenter the active route after rotating or resizing the phone.
+   if(session.page==='tracks'&&state==='grid'&&!panel.hidden)
+    panel.querySelector('.vx-routes [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})
+@@ -19764,9 +19836,39 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+  }
+  let resized=true
+  const observer=new ResizeObserver(()=>{resized=true});observer.observe(root)
++ // The room clock also runs between paints. A busy renderer must not hold
++ // back inputs, the host's recovery simulation, or its next snapshot.
++ let roomTime=performance.now(),roomCatchup
++ function advancePhysics(seconds){
++  acc+=seconds
++  while(acc>=1/120){tick(1/120);acc-=1/120}
++ }
++ function advanceRoom(){
++  if(disposed||state==='finish')return
++  const now=performance.now()
++  roomTime=Math.max(roomTime,now-2000)
++  const delta=Math.min(.25,(now-roomTime)/1000)
++  roomTime+=delta*1000
++  if(net.held()||!gridReady){acc=0;roomTime=now}
++  else if(!net.seat)advancePhysics(delta)
++  if(state!=='finish')roomFrame(delta,now)
++  if(now-roomTime>1&&!roomCatchup)roomCatchup=setTimeout(()=>{
++   roomCatchup=null;advanceRoom()
++  },0)
++ }
++ const roomTimer=net?setInterval(advanceRoom,1000/30):null
++ let nextRoomPaint=0,roomParked=false
+  function frame(now){
+   if(disposed)return
+   const redraw=resized
++  if(net){
++   // A stationary loading grid needs one paint. Leave time for the
++   // remaining clients to finish their handshakes and for input to arrive.
++   const parked=!gridReady||net.held()
++   if(!redraw&&((parked&&roomParked)||now<nextRoomPaint)){raf=requestAnimationFrame(frame);return}
++   roomParked=parked
++   nextRoomPaint=now+(autoSoftware?85:0)
++  }
+   if(resized){size();resized=false}
+   const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now
+   const buttons=pad.poll()
+@@ -19777,11 +19879,10 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+   // The WebGL canvas keeps its last displayed frame. Poll the controller
+   // while paused, but leave the exact frame on screen until resize or resume.
+   if(previewUI&&state==='pause'&&!redraw){raf=requestAnimationFrame(frame);return}
+-  if(net&&state!=='finish')roomFrame(dt,now)
++  if(net)advanceRoom()
+   if(state!=='pause'&&(!replay||replay.playing))time+=dt*(replay?.speed||1)
+   pace(dt)
+-  acc+=dt
+-  while(acc>=1/120){tick(1/120);acc-=1/120}
++  if(!net)advancePhysics(dt)
+   if(replay)playFrame(dt)
+   const racing=state==='race'||state==='count'
+   const orbit=state==='finish'&&motion&&!skipShot&&time-finishTime<parade
+@@ -19963,7 +20064,7 @@ function vxRace(root,T,session=vxSession(),renderer=new T.WebGLRenderer({antiali
+   raf=requestAnimationFrame(frame)
+  }
+  leaveGame=(reuse=false)=>{
+-  disposed=true;cancelAnimationFrame(raf);observer.disconnect()
++  disposed=true;clearInterval(roomTimer);clearTimeout(roomCatchup);cancelAnimationFrame(raf);observer.disconnect()
+   window.removeEventListener('keydown',keyEvent);window.removeEventListener('keyup',keyEvent);window.removeEventListener('blur',pause)
+   if(net){net.onDrive=null;net.onleave=null}
+   audio.ctx?.close()
+diff --git a/web/voice.js b/web/voice.js
+index bcf5ead..3a7180a 100644
+--- a/web/voice.js
++++ b/web/voice.js
+@@ -223,7 +223,12 @@ export function createVoice({send,duck=()=>{}}){
+    const c=e.candidate
+    if(c&&p.pc===pc)signal(p,{k:'ice',c:{candidate:c.candidate,sdpMid:c.sdpMid,sdpMLineIndex:c.sdpMLineIndex}})
+   }
+-  pc.ontrack=e=>{if(p.pc===pc)hear(p,e.track)}
++  pc.ontrack=e=>{
++   if(p.pc!==pc)return
++   // Push-to-talk benefits from the shortest playout buffer available.
++   if('jitterBufferTarget' in e.receiver)e.receiver.jitterBufferTarget=0
++   hear(p,e.track)
++  }
+   const watch=()=>{
+    if(p.pc!==pc)return
+    const s=pc.connectionState||pc.iceConnectionState
+@@ -240,7 +245,7 @@ export function createVoice({send,duck=()=>{}}){
+  }
+  function useSender(p,sender){
+   p.sender=sender
+-  if(track)sender.replaceTrack(track).catch(()=>{})
++  if(talking&&track)sender.replaceTrack(track).catch(()=>{})
+  }
+  async function offer(p){
+   if(closed||pairs.get(p.vid)!==p)return
+@@ -323,6 +328,7 @@ export function createVoice({send,duck=()=>{}}){
+    p.audio.autoplay=true;p.audio.setAttribute('playsinline','')
+    speakers.append(p.audio)
+   }
++  remote.enabled=p.directSpeech!==false
+   p.audio.srcObject=new MediaStream([remote])
+   p.audio.muted=!audible(p)
+   listen(p)
+@@ -336,12 +342,11 @@ export function createVoice({send,duck=()=>{}}){
+   if(track?.readyState==='live')return Promise.resolve(track)
+   if(micAsk)return micAsk
+   if(!navigator.mediaDevices?.getUserMedia)return Promise.reject(Object.assign(Error('No microphone'),{name:'NotFoundError'}))
+-  micAsk=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
++  micAsk=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,latency:{ideal:.01}}})
+    .then(s=>{
+     if(closed){s.getTracks().forEach(t=>t.stop());throw Error('Closed')}
+     stream=s;track=s.getAudioTracks()[0];track.enabled=false
+     track.addEventListener('ended',()=>releaseMic(true))
+-    for(const p of pairs.values())p.sender?.replaceTrack(track).catch(()=>{})
+     return track
+    })
+    .finally(()=>{micAsk=null})
+@@ -384,6 +389,7 @@ export function createVoice({send,duck=()=>{}}){
+  function startTalk(){
+   talking=true;burst++;chunkNo=0;noteText=''
+   track.enabled=true
++  for(const p of pairs.values())p.sender?.replaceTrack(track).catch(()=>{})
+   mic.setAttribute('aria-pressed','true')
+   tell({k:'talk',on:1})
+   startCapture()
+@@ -397,6 +403,7 @@ export function createVoice({send,duck=()=>{}}){
+  function stopTalk(){
+   talking=false;clearTimeout(pressTimer)
+   if(track)track.enabled=false
++  for(const p of pairs.values())p.sender?.replaceTrack(null).catch(()=>{})
+   stopCapture(true)
+   mic.setAttribute('aria-pressed','false')
+   tell({k:'talk',on:0})
+@@ -636,6 +643,10 @@ export function createVoice({send,duck=()=>{}}){
+    if(!p)return
+    if(msg.k==='talk'){
+     p.pressing=msg.on===1
++    // Stop buffered direct audio as soon as the sender signals release.
++    // The backup has its own queue, and the listener's mute stays independent.
++    p.directSpeech=p.pressing
++    for(const remote of p.audio?.srcObject?.getAudioTracks()||[])remote.enabled=p.pressing
+     // Keep the glow on until any backup audio that's still queued has played.
+     const queued=ctx&&p.playAt>ctx.currentTime?(p.playAt-ctx.currentTime)*1000+300:0
+     if(p.pressing)talk(from,true)
