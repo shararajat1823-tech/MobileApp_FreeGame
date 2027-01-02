@@ -1,7 +1,14 @@
 # Remote verification receipt
 
-Verified checkpoint ID: UI-TEST-03
-Verified checkpoint SHA: ab80937dee272b66b9a856d47dcdb2b631217dd7
+Verified checkpoint ID: 07-P21
+Verified checkpoint SHA: 7c13392fe238dd53aa2d0e5de65b8f6f51b25b65
+
+A fresh single-branch clone of TEST matched the checkpoint and passed the remote verifier. This documentation and source-verification checkpoint carried no deployment changes.
+
+## Previous receipt
+
+Prior checkpoint ID: UI-TEST-03
+Prior checkpoint SHA: ab80937dee272b66b9a856d47dcdb2b631217dd7
 
 **31 December 2026 · TEST only · Owner review pending**
 
