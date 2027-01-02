@@ -1,7 +1,14 @@
 # Remote verification receipt
 
-Verified checkpoint ID: 07-P21
-Verified checkpoint SHA: 7c13392fe238dd53aa2d0e5de65b8f6f51b25b65
+Verified checkpoint ID: 07-P24
+Verified checkpoint SHA: 73a3c4f2cf428127ad2cd74179fd35ac6f7108fe
+
+An independent checkout fetched TEST and fast-forwarded through 07-P22, 07-P23 and 07-P24. The remote verifier passed at each checkpoint. The source at 07-P24 matches the tested index SHA-256 bd57e1d922a0180e3118e571d9818e99b4c9d7c46343e7b2d707b27378a58a49. The verified earlier checkpoint revisions were ebfb848306de121e43c61a2dc450edd284e8bceb and 7a9d1e2227fbafd02598603b496a1d440c4edee6. These saves retained the TEST website hold and the production branch tip c1444c8b587cc6d9a847d157f98f75e35e83d897.
+
+## Previous receipt
+
+Prior checkpoint ID: 07-P21
+Prior checkpoint SHA: 7c13392fe238dd53aa2d0e5de65b8f6f51b25b65
 
 A fresh single-branch clone of TEST matched the checkpoint and passed the remote verifier. This documentation and source-verification checkpoint carried no deployment changes.
 
